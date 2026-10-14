@@ -1,0 +1,207 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Fits the portrait selection composition inside the current display's safe area.</summary>
+    [ExecuteAlways, RequireComponent(typeof(Canvas))]
+    public sealed class ChoiceSelectionLayout : MonoBehaviour
+    {
+        [SerializeField] private bool _isCharacterSelection;
+        [SerializeField] private RectTransform _background;
+        [SerializeField] private RectTransform _safeArea;
+        [SerializeField] private RectTransform _eyebrow;
+        [SerializeField] private RectTransform _title;
+        [SerializeField] private RectTransform _subtitle;
+        [SerializeField] private RectTransform _backButton;
+        [SerializeField] private RectTransform _detailTitle;
+        [SerializeField] private RectTransform _detailDescription;
+        [SerializeField] private RectTransform _confirmButton;
+        [SerializeField] private RectTransform _errorLabel;
+        [SerializeField] private RectTransform _detailPanel;
+        [SerializeField] private RectTransform _headerRule;
+        [SerializeField] private RectTransform _stepOrnament;
+        [SerializeField] private RectTransform[] _cards;
+        [SerializeField] private RectTransform[] _portraits;
+        [SerializeField] private RectTransform[] _names;
+        [SerializeField] private RectTransform[] _types;
+        [SerializeField] private RectTransform[] _states;
+        [SerializeField] private RectTransform[] _cardRules;
+
+        private Canvas _canvas;
+        private RectTransform _canvasRect;
+        private Vector2 _lastSize;
+        private Vector2 _lastDisplay;
+        private Rect _lastSafeArea;
+        private bool _hasApplied;
+
+        private void OnEnable()
+        {
+            _hasApplied = false;
+            ApplyLayout();
+        }
+
+        private void LateUpdate()
+        {
+            CacheCanvas();
+            GetDisplayBounds(out Vector2 display, out Rect safeArea);
+            if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
+                display != _lastDisplay || safeArea != _lastSafeArea))
+                ApplyLayout();
+        }
+
+        public void ApplyLayout()
+        {
+            CacheCanvas();
+            if (_canvasRect == null || _background == null || _safeArea == null || _cards == null)
+                return;
+            Vector2 canvasSize = _canvasRect.rect.size;
+            GetDisplayBounds(out Vector2 display, out Rect safeArea);
+            if (canvasSize.x <= 0 || canvasSize.y <= 0 || display.x <= 0 || display.y <= 0)
+                return;
+
+            _safeArea.anchorMin = new Vector2(Mathf.Clamp01(safeArea.xMin / display.x),
+                Mathf.Clamp01(safeArea.yMin / display.y));
+            _safeArea.anchorMax = new Vector2(Mathf.Clamp01(safeArea.xMax / display.x),
+                Mathf.Clamp01(safeArea.yMax / display.y));
+            _safeArea.offsetMin = _safeArea.offsetMax = Vector2.zero;
+            Vector2 safeSize = Vector2.Scale(canvasSize, _safeArea.anchorMax - _safeArea.anchorMin);
+            Image cover = _background.GetComponent<Image>();
+            float aspect = cover != null && cover.sprite != null
+                ? cover.sprite.rect.width / cover.sprite.rect.height : 941f / 1672f;
+            float coverWidth = Mathf.Max(canvasSize.x, canvasSize.y * aspect);
+            _background.anchorMin = _background.anchorMax = new Vector2(0.5f, 0.5f);
+            _background.pivot = new Vector2(0.5f, 0.5f);
+            _background.anchoredPosition = Vector2.zero;
+            _background.sizeDelta = new Vector2(coverWidth, coverWidth / aspect);
+
+            // Selection has one portrait composition. A wide Editor or render-test viewport
+            // contains that composition instead of rearranging it into a landscape screen.
+            float maxAspect = safeSize.x > safeSize.y ? 9f / 16f : 0.75f;
+            float width = Mathf.Min(safeSize.x, safeSize.y * maxAspect);
+            float height = Mathf.Min(safeSize.y, width * 2f);
+            float originX = (safeSize.x - width) * 0.5f;
+            float originY = (safeSize.y - height) * 0.5f;
+            float unit = Mathf.Min(width / 1080f, height / 1920f);
+            float inset = 64f * unit;
+            float contentWidth = width - inset * 2f;
+
+            PlaceInSafeArea(_backButton, originX, originY, inset + 92f * unit,
+                height - 72f * unit, 184f * unit, 76f * unit);
+            PlaceInSafeArea(_eyebrow, originX, originY, width * 0.58f,
+                height - 72f * unit, width * 0.54f, 42f * unit);
+            PlaceInSafeArea(_stepOrnament, originX, originY, width - inset - 16f * unit,
+                height - 72f * unit, 32f * unit, 32f * unit);
+            PlaceInSafeArea(_title, originX, originY, width * 0.5f,
+                height - 202f * unit, contentWidth, 94f * unit);
+            PlaceInSafeArea(_subtitle, originX, originY, width * 0.5f,
+                height - 290f * unit, contentWidth, 54f * unit);
+            PlaceInSafeArea(_headerRule, originX, originY, width * 0.5f,
+                height - 342f * unit, contentWidth * 0.84f, 2f * unit);
+
+            float cardTop = height - 390f * unit;
+            float cardBottom = 517f * unit;
+            float cardAreaHeight = cardTop - cardBottom;
+            float gap = (_isCharacterSelection ? 28f : 24f) * unit;
+
+            for (int i = 0; i < _cards.Length; i++)
+            {
+                float cardWidth;
+                float cardHeight;
+                if (_isCharacterSelection)
+                {
+                    cardWidth = (contentWidth - (_cards.Length - 1) * gap) / _cards.Length;
+                    cardHeight = cardAreaHeight;
+                    float centerX = inset + cardWidth * 0.5f + i * (cardWidth + gap);
+                    PlaceInSafeArea(_cards[i], originX, originY, centerX,
+                        cardBottom + cardHeight * 0.5f, cardWidth, cardHeight);
+
+                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.59f,
+                        cardWidth * 1.02f, cardHeight * 0.735f);
+                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.218f,
+                        cardWidth * 0.78f, 2f * unit);
+                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.159f,
+                        cardWidth * 0.86f, 66f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.110f,
+                        cardWidth * 0.86f, 36f * unit);
+                    PlaceAt(_states, i, cardWidth * 0.5f, Mathf.Max(cardHeight * 0.060f, 64f * unit),
+                        cardWidth * 0.86f, 32f * unit);
+                }
+                else
+                {
+                    cardWidth = contentWidth;
+                    cardHeight = (cardAreaHeight - (_cards.Length - 1) * gap) / _cards.Length;
+                    float centerY = cardTop - cardHeight * 0.5f - i * (cardHeight + gap);
+                    PlaceInSafeArea(_cards[i], originX, originY, width * 0.5f,
+                        centerY, cardWidth, cardHeight);
+
+                    PlaceAt(_portraits, i, cardWidth * 0.205f, cardHeight * 0.51f,
+                        cardWidth * 0.385f, cardHeight * 0.91f);
+                    PlaceAt(_cardRules, i, cardWidth * 0.41f, cardHeight * 0.5f,
+                        2f * unit, cardHeight * 0.64f);
+                    PlaceAt(_names, i, cardWidth * 0.68f, cardHeight * 0.72f,
+                        cardWidth * 0.50f, 66f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.68f, cardHeight * 0.46f,
+                        cardWidth * 0.50f, 42f * unit);
+                    PlaceAt(_states, i, cardWidth * 0.68f, cardHeight * 0.22f,
+                        cardWidth * 0.50f, 36f * unit);
+                }
+            }
+
+            PlaceInSafeArea(_detailPanel, originX, originY, width * 0.5f,
+                358f * unit, contentWidth, 190f * unit);
+            PlaceInSafeArea(_detailTitle, originX, originY, width * 0.5f,
+                397f * unit, contentWidth - 72f * unit, 54f * unit);
+            PlaceInSafeArea(_detailDescription, originX, originY, width * 0.5f,
+                327f * unit, contentWidth - 88f * unit, 80f * unit);
+            PlaceInSafeArea(_confirmButton, originX, originY, width * 0.5f,
+                168f * unit, contentWidth, 110f * unit);
+            PlaceInSafeArea(_errorLabel, originX, originY, width * 0.5f,
+                60f * unit, contentWidth, 44f * unit);
+            _lastSize = canvasSize;
+            _lastDisplay = display;
+            _lastSafeArea = safeArea;
+            _hasApplied = true;
+        }
+
+        private void CacheCanvas()
+        {
+            if (_canvas == null) _canvas = GetComponent<Canvas>();
+            if (_canvasRect == null) _canvasRect = transform as RectTransform;
+        }
+
+        private void GetDisplayBounds(out Vector2 display, out Rect safeArea)
+        {
+            Camera camera = _canvas != null ? _canvas.worldCamera : null;
+            if (camera != null && camera.targetTexture != null)
+            {
+                display = new Vector2(camera.targetTexture.width, camera.targetTexture.height);
+                safeArea = new Rect(Vector2.zero, display);
+                return;
+            }
+            display = new Vector2(Screen.width, Screen.height);
+            safeArea = Screen.safeArea;
+            if (safeArea.width <= 0 || safeArea.height <= 0) safeArea = new Rect(Vector2.zero, display);
+        }
+
+        private static void PlaceAt(RectTransform[] rects, int index, float x, float y, float width, float height)
+        {
+            if (rects != null && index < rects.Length) Place(rects[index], x, y, width, height);
+        }
+
+        private static void PlaceInSafeArea(RectTransform rect, float originX, float originY,
+            float x, float y, float width, float height)
+        {
+            Place(rect, originX + x, originY + y, width, height);
+        }
+
+        private static void Place(RectTransform rect, float x, float y, float width, float height)
+        {
+            if (rect == null) return;
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(x, y);
+            rect.sizeDelta = new Vector2(width, height);
+        }
+    }
+}

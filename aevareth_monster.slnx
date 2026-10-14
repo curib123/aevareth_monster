@@ -1,2 +1,6 @@
 ﻿<Solution>
+  <Project Path="Aevareth.Runtime.csproj" />
+  <Project Path="Aevareth.EditModeTests.csproj" />
+  <Project Path="Aevareth.PlayModeTests.csproj" />
+  <Project Path="Aevareth.Editor.csproj" />
 </Solution>

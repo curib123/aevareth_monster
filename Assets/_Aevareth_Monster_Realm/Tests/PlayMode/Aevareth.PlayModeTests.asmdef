@@ -1,0 +1,21 @@
+{
+  "name": "Aevareth.PlayModeTests",
+  "rootNamespace": "Aevareth.Tests.PlayMode",
+  "references": [
+    "Aevareth.Runtime",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

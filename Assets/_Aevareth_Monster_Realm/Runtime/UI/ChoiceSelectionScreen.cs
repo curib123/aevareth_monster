@@ -1,0 +1,369 @@
+using System;
+using Aevareth.Core;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Presents either the adventurer or starter choice in the journey setup.</summary>
+    public sealed class ChoiceSelectionScreen : MonoBehaviour
+    {
+        [SerializeField] private bool _isCharacterSelection;
+        [SerializeField] private string[] _choiceIds = Array.Empty<string>();
+        [SerializeField] private Button[] _choiceButtons = Array.Empty<Button>();
+        [SerializeField] private Image[] _choiceBorders = Array.Empty<Image>();
+        [SerializeField] private Text[] _choiceStateLabels = Array.Empty<Text>();
+        [SerializeField] private Image[] _choicePortraits = Array.Empty<Image>();
+        [SerializeField] private Image[] _choicePanels = Array.Empty<Image>();
+        [SerializeField] private Image[] _choiceOrnaments = Array.Empty<Image>();
+        [SerializeField] private Image[] _choiceAccents = Array.Empty<Image>();
+        [SerializeField] private Color[] _choiceAccentColors = Array.Empty<Color>();
+        [SerializeField] private Button _confirmButton;
+        [SerializeField] private Text _confirmLabel;
+        [SerializeField] private Button _backButton;
+        [SerializeField] private Text _detailTitle;
+        [SerializeField] private Text _detailDescription;
+        [SerializeField] private Text _errorLabel;
+        [SerializeField] private string _nextScenePath;
+        [SerializeField] private string _backScenePath;
+        [SerializeField] private Color _selectedColor = new Color(0.91f, 0.79f, 0.53f);
+        [SerializeField] private Color _idleColor = new Color(0.56f, 0.61f, 0.69f, 0.44f);
+        [SerializeField] private Color _selectedPanelColor = new Color(0.07f, 0.12f, 0.22f, 0.96f);
+        [SerializeField] private Color _idlePanelColor = new Color(0.035f, 0.065f, 0.13f, 0.90f);
+
+        private Button[] _listeningChoiceButtons = Array.Empty<Button>();
+        private UnityAction[] _choiceListeners = Array.Empty<UnityAction>();
+        private Button _listeningConfirmButton;
+        private Button _listeningBackButton;
+        private string _selectedId;
+        private bool _isLoading;
+
+        public string SelectedId => _selectedId;
+        public bool IsLoading => _isLoading;
+
+        private void OnEnable()
+        {
+            BindButtons();
+            RestoreSelection();
+        }
+
+        private void Start()
+        {
+            // Start also supports components whose references were assigned after AddComponent.
+            BindButtons();
+            if (!ValidateChoices())
+            {
+                ShowError("The choices are unavailable. Please return and try again.");
+                SetControlsInteractable(false);
+                return;
+            }
+
+            RestoreSelection();
+            FocusSelectedChoice();
+        }
+
+        private void OnDisable()
+        {
+            UnbindButtons();
+        }
+
+        public void SelectChoice(int index)
+        {
+            if (_isLoading || _choiceIds == null || index < 0 || index >= _choiceIds.Length)
+                return;
+            if (!IsKnownChoice(_choiceIds[index]))
+            {
+                ShowError("This choice is unavailable.");
+                return;
+            }
+
+            _selectedId = _choiceIds[index];
+            if (!_isCharacterSelection)
+            {
+                AppRoot root = GetOrCreateAppRoot();
+                // Retain the unsaved starter draft when returning to the adventurer screen.
+                if (root.Profile.HasCharacter)
+                    root.SelectStarter(_selectedId);
+            }
+            ShowError(string.Empty);
+            RefreshPresentation();
+        }
+
+        public void ConfirmSelection()
+        {
+            if (_isLoading)
+                return;
+            if (!ValidateChoices() || !IsKnownChoice(_selectedId))
+            {
+                ShowError("Choose an option before continuing.");
+                return;
+            }
+            if (!CanLoadScene(_nextScenePath))
+                return;
+
+            _isLoading = true;
+            ShowError(string.Empty);
+            SetControlsInteractable(false);
+            try
+            {
+                AppRoot root = GetOrCreateAppRoot();
+                if (_isCharacterSelection)
+                {
+                    root.SelectCharacter(_selectedId);
+                }
+                else
+                {
+                    if (!root.Profile.HasCharacter)
+                    {
+                        FailAction("Choose your adventurer before your starter.");
+                        return;
+                    }
+
+                    root.SelectStarter(_selectedId);
+                    if (!root.SaveProfile())
+                    {
+                        FailAction("Your journey could not be saved. Please try again.");
+                        return;
+                    }
+                }
+
+                LoadScene(_nextScenePath);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+                FailAction("Your journey could not continue. Please try again.");
+            }
+        }
+
+        public void GoBack()
+        {
+            if (_isLoading || !CanLoadScene(_backScenePath))
+                return;
+
+            _isLoading = true;
+            ShowError(string.Empty);
+            SetControlsInteractable(false);
+            try
+            {
+                LoadScene(_backScenePath);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+                FailAction("The previous screen could not open. Please try again.");
+            }
+        }
+
+        private void RestoreSelection()
+        {
+            if (_choiceIds == null || _choiceIds.Length == 0)
+                return;
+
+            JourneyProfile profile = GetOrCreateAppRoot().Profile;
+            string storedId = _isCharacterSelection ? profile.CharacterId : profile.StarterId;
+            int storedIndex = Array.IndexOf(_choiceIds, storedId);
+            if (storedIndex >= 0)
+                _selectedId = storedId;
+            else if (Array.IndexOf(_choiceIds, _selectedId) < 0)
+                _selectedId = _choiceIds[0];
+
+            RefreshPresentation();
+        }
+
+        private bool ValidateChoices()
+        {
+            if (_choiceIds == null || _choiceIds.Length == 0 || _choiceButtons == null ||
+                _choiceButtons.Length != _choiceIds.Length || _confirmButton == null)
+                return false;
+
+            for (int i = 0; i < _choiceIds.Length; i++)
+            {
+                if (!IsKnownChoice(_choiceIds[i]) || _choiceButtons[i] == null)
+                    return false;
+                for (int j = 0; j < i; j++)
+                    if (_choiceIds[j] == _choiceIds[i])
+                        return false;
+            }
+            return true;
+        }
+
+        private bool IsKnownChoice(string id)
+        {
+            return _isCharacterSelection
+                ? JourneyProfile.IsValidCharacterId(id)
+                : JourneyProfile.IsValidStarterId(id);
+        }
+
+        private void RefreshPresentation()
+        {
+            for (int i = 0; i < _choiceIds.Length; i++)
+            {
+                bool selected = _choiceIds[i] == _selectedId;
+                if (_choiceBorders != null && i < _choiceBorders.Length && _choiceBorders[i] != null)
+                    _choiceBorders[i].color = selected ? _selectedColor : _idleColor;
+                SetImageColor(_choicePanels, i, selected ? _selectedPanelColor : _idlePanelColor);
+                SetImageColor(_choicePortraits, i, selected
+                    ? Color.white : new Color(0.89f, 0.92f, 0.98f, 0.86f));
+                SetImageColor(_choiceOrnaments, i, new Color(1f, 1f, 1f, selected ? 0.96f : 0.48f));
+                Color accent = _choiceAccentColors != null && i < _choiceAccentColors.Length
+                    ? _choiceAccentColors[i] : _selectedColor;
+                accent.a = selected ? 1f : 0.46f;
+                SetImageColor(_choiceAccents, i, accent);
+                if (_choiceStateLabels != null && i < _choiceStateLabels.Length &&
+                    _choiceStateLabels[i] != null)
+                {
+                    _choiceStateLabels[i].text = selected ? "SELECTED" : "SELECT";
+                    _choiceStateLabels[i].color = selected
+                        ? _selectedColor : new Color(0.68f, 0.74f, 0.83f);
+                }
+            }
+
+            string title;
+            string description;
+            GetChoiceDetails(_selectedId, out title, out description);
+            if (_detailTitle != null)
+                _detailTitle.text = title;
+            if (_detailDescription != null)
+                _detailDescription.text = description;
+            if (_confirmLabel != null)
+                _confirmLabel.text = _isCharacterSelection ? "CONTINUE" : "BEGIN TOGETHER";
+            if (_confirmButton != null)
+                _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
+        }
+
+        private static void SetImageColor(Image[] images, int index, Color color)
+        {
+            if (images != null && index < images.Length && images[index] != null)
+                images[index].color = color;
+        }
+
+        private static void GetChoiceDetails(string id, out string title, out string description)
+        {
+            switch (id)
+            {
+                case "wanderer":
+                    title = "Wanderer";
+                    description = "A fearless heart, drawn to the light beyond the horizon.";
+                    break;
+                case "wayfarer":
+                    title = "Wayfarer";
+                    description = "A curious soul, guided by starlight and untold stories.";
+                    break;
+                case "leafkit":
+                    title = "Leafkit \u00b7 Grass";
+                    description = "A playful forest spirit. Small paws, boundless courage.";
+                    break;
+                case "aquafin":
+                    title = "Aquafin \u00b7 Water";
+                    description = "A gentle tideborn friend, with a heart as deep as the sea.";
+                    break;
+                case "flampio":
+                    title = "Flampio \u00b7 Fire";
+                    description = "A bright little spark, always ready to leap into adventure.";
+                    break;
+                default:
+                    title = "Choose your companion";
+                    description = string.Empty;
+                    break;
+            }
+        }
+
+        private void FocusSelectedChoice()
+        {
+            int index = Array.IndexOf(_choiceIds, _selectedId);
+            if (EventSystem.current != null && index >= 0 && index < _choiceButtons.Length &&
+                _choiceButtons[index] != null)
+                EventSystem.current.SetSelectedGameObject(_choiceButtons[index].gameObject);
+        }
+
+        private bool CanLoadScene(string path)
+        {
+            if (!string.IsNullOrWhiteSpace(path) && Application.CanStreamedLevelBeLoaded(path))
+                return true;
+
+            ShowError("This screen is unavailable. Please try again.");
+            Debug.LogError($"Journey scene is not enabled in Build Settings: {path}", this);
+            return false;
+        }
+
+        private static void LoadScene(string path)
+        {
+            if (SceneManager.LoadSceneAsync(path, LoadSceneMode.Single) == null)
+                throw new InvalidOperationException("Unity did not start loading the journey scene.");
+        }
+
+        private void FailAction(string message)
+        {
+            _isLoading = false;
+            SetControlsInteractable(true);
+            ShowError(message);
+            FocusSelectedChoice();
+        }
+
+        private void ShowError(string message)
+        {
+            if (_errorLabel != null)
+                _errorLabel.text = message;
+        }
+
+        private void SetControlsInteractable(bool interactable)
+        {
+            if (_choiceButtons != null)
+                foreach (Button button in _choiceButtons)
+                    if (button != null)
+                        button.interactable = interactable;
+            if (_confirmButton != null)
+                _confirmButton.interactable = interactable && IsKnownChoice(_selectedId);
+            if (_backButton != null)
+                _backButton.interactable = interactable;
+        }
+
+        private void BindButtons()
+        {
+            UnbindButtons();
+            if (_choiceButtons != null)
+            {
+                _listeningChoiceButtons = (Button[])_choiceButtons.Clone();
+                _choiceListeners = new UnityAction[_listeningChoiceButtons.Length];
+                for (int i = 0; i < _listeningChoiceButtons.Length; i++)
+                {
+                    int index = i;
+                    _choiceListeners[i] = () => SelectChoice(index);
+                    if (_listeningChoiceButtons[i] != null)
+                        _listeningChoiceButtons[i].onClick.AddListener(_choiceListeners[i]);
+                }
+            }
+
+            _listeningConfirmButton = _confirmButton;
+            if (_listeningConfirmButton != null)
+                _listeningConfirmButton.onClick.AddListener(ConfirmSelection);
+            _listeningBackButton = _backButton;
+            if (_listeningBackButton != null)
+                _listeningBackButton.onClick.AddListener(GoBack);
+        }
+
+        private void UnbindButtons()
+        {
+            for (int i = 0; i < _listeningChoiceButtons.Length; i++)
+                if (_listeningChoiceButtons[i] != null)
+                    _listeningChoiceButtons[i].onClick.RemoveListener(_choiceListeners[i]);
+            _listeningChoiceButtons = Array.Empty<Button>();
+            _choiceListeners = Array.Empty<UnityAction>();
+            if (_listeningConfirmButton != null)
+                _listeningConfirmButton.onClick.RemoveListener(ConfirmSelection);
+            if (_listeningBackButton != null)
+                _listeningBackButton.onClick.RemoveListener(GoBack);
+            _listeningConfirmButton = null;
+            _listeningBackButton = null;
+        }
+
+        private static AppRoot GetOrCreateAppRoot()
+        {
+            return AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
+        }
+    }
+}

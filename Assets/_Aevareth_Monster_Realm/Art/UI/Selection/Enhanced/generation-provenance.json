@@ -1,0 +1,108 @@
+{
+    "schema_version":  1,
+    "created_date":  "2026-10-14",
+    "tool_mode":  "built-in image_gen",
+    "intent":  "Portrait-only Aevareth selection art and fantasy UI enhancement",
+    "reference_style":  "Polished original anime fantasy RPG art inspired by Genshin Impact",
+    "assets":  [
+                   {
+                       "filename":  "realm-backdrop.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: production-quality portrait 9:16 environmental game UI background for Aevareth Monster Realm, an original anime fantasy monster-adventure RPG. Create a lush cinematic hand-painted anime fantasy sanctuary at dawn, premium art direction with the visual finish of high-budget anime action RPGs such as Genshin Impact. Elegant ivory stone terrace, distant floating emerald islands and grand white spires above a sea of pastel blue clouds, crystalline aqua water, delicate gold celestial architectural inlays, subtle hanging foliage near upper corners. The horizon and beautiful detailed castle occupy the upper third, the center is airy softly illuminated open atmosphere, and the lower third is a quiet marble platform with restrained star-map etching. Very high quality painterly color gradients, precise architectural perspective, rich light, beautiful atmospheric depth. Colors deep cerulean and muted turquoise, warm ivory/champagne gold, luminous daylight. Vertical 9:16 full canvas, no characters or creatures, no foreground objects obstructing the central 80 percent, no letters, words, labels, UI cards, border, logos, or watermark. Keep central middle and bottom detail subdued enough for readable overlaid selection UI. Opaque complete background.",
+                                       "transparent_background":  false
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-fb595d54-ac8b-479f-84eb-6b53588e563c.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "FC0AB67B140CDD67CAF0E4FCF578472D69ED137701658EF9312DBC3826A140D9"
+                   },
+                   {
+                       "filename":  "wanderer.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: transparent full-body original adult male protagonist splash art for a premium anime fantasy RPG character selection screen. Reference image is an identity and costume-design reference, not a composition to preserve. Upgrade this adventurer to polished high-budget anime RPG key art with the finish and graceful cel-painted lighting associated with Genshin Impact: crisp confident draftsmanship, beautiful face and eyes, refined highly readable silhouette, nuanced painted fabric and leather, exquisite restrained gold embroidered celestial details. Keep his identity as a young adult brown-haired male adventurer with red scarf, navy-and-ivory travel outfit, brown leather bracers, belt/satchel, and tall boots. Refine outfit into coherent premium fantasy design, elegantly tailored short navy coat with gold accents, flowing red scarf, practical fitted trousers, restrained sapphire crystal clasp. Relaxed heroic three-quarter standing pose facing toward the viewer, slight movement in scarf, gentle confident expression. Exactly one adult, full body head to both boot soles, natural two arms/hands and two legs, no weapon, no companions. Character fits inside central 84 percent of portrait 2:3 canvas with clean transparent padding on every side. Warm face light and subtle cool rim light. Genuine transparent alpha background, NO hazy background aura, no floor, no drop-shadow plane, no scenery, no text or UI, no logo or watermark. Deliver clean antialiased transparent PNG cutout.",
+                                       "referenced_image_paths":  [
+                                                                      "C:\\Users\\studi\\aevareth_monster\\Assets\\_Aevareth_Monster_Realm\\Art\\UI\\Selection\\adventurer-male.png"
+                                                                  ],
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-ee437b22-3c01-47b9-98a0-61895ea30015.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "9085350474F8C4B0904F1F68CE1A45DAFA79E85E1EA0FB42E8834C2D595F1D0C"
+                   },
+                   {
+                       "filename":  "wayfarer.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: transparent full-body original adult female protagonist splash art for a premium anime fantasy RPG character selection screen. Reference image is identity and costume-design reference, not a composition to preserve. Upgrade this adventurer to polished high-budget anime RPG key art with the finish and graceful cel-painted lighting associated with Genshin Impact: crisp confident draftsmanship, beautiful warm face and eyes, refined highly readable silhouette, nuanced fabric and leather, exquisite restrained gold embroidered botanical/celestial details. Keep her identity as young adult chestnut-haired female adventurer with long flowing ponytail tied green ribbon, forest-green capelet, ivory blouse, tailored brown leather travel tunic/shorts, leather bracers and tall travel boots. Refine to a coherent premium fantasy outfit, elegantly draped emerald capelet with gold accents, cream tailored blouse, tasteful leather tunic/satchel, restrained aqua crystal clasp. Fully clothed functional adventuring costume. Relaxed heroic three-quarter standing pose facing viewer, delicate movement in cape and ponytail, warm confident expression. Exactly one adult, full body from hair to both boot soles, natural two arms/hands and two legs, no weapon, no companions. Fits inside central 84 percent of portrait 2:3 canvas with clean transparent padding on each edge. Warm face light and subtle cool rim light. Genuine transparent alpha background, NO hazy background aura, no floor or shadow plane, no scenery, text, UI, logo or watermark. Deliver clean antialiased transparent PNG cutout.",
+                                       "referenced_image_paths":  [
+                                                                      "C:\\Users\\studi\\aevareth_monster\\Assets\\_Aevareth_Monster_Realm\\Art\\UI\\Selection\\adventurer-female.png"
+                                                                  ],
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-28b1a692-b27e-4252-aeb0-02d2ddb2689d.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "7FD16ABAACB7EB1CC6BC8420D3470835B3E84F3A694BEEDCFB95A5421AC966C4"
+                   },
+                   {
+                       "filename":  "leafkit.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: transparent premium monster companion selection splash art for original anime fantasy RPG Aevareth. The input image is an identity/species reference. Reillustrate and refine this exact first-form Leafkit species as exquisite high-budget anime RPG companion key art: emerald/lime leaf-furred small fox-kitten, cream muzzle/chest/paws, very large leaf-shaped pointed ears, brilliant green eyes, layered leaf neck ruff, fluffy curled leafy tail. Keep it an adorable small first-form companion, not a humanoid or evolved imposing beast. Graceful lively three-quarter pose standing with all four paws, smile, one subtle swirl of luminous leaves near its tail; emerald and soft gold elemental sparkle. Premium clean linework, believable cute anatomy, delicately layered fur, refined soft cel painting, sophisticated color gradients, crisp face, beauty and charm comparable to high-budget anime fantasy game mascots. Exactly one creature, complete ears and tail and all paws fit comfortably within central 80 percent of a square canvas with transparent padding. Genuine transparent alpha, isolated creature and restrained separate leaf particles only, no scenery, no floor/ground/shadow plane, no atmospheric colored background, no UI, text, logo or watermark. Clean antialiased transparent PNG.",
+                                       "referenced_image_paths":  [
+                                                                      "C:\\Users\\studi\\aevareth_monster\\Assets\\_Aevareth_Monster_Realm\\Art\\Monsters\\leafkit\\stage_1\\front.png"
+                                                                  ],
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-040b7113-1881-4092-a43e-af16920f46d2.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "F93D3D85A8C2029714C27EAEC4CB7BFA21FF97EB4473E2A91F72F8625914D438"
+                   },
+                   {
+                       "filename":  "aquafin.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: transparent premium monster companion selection splash art for original anime fantasy RPG Aevareth. Input image is identity/species reference. Reillustrate and refine this exact first-form Aquafin as exquisite high-budget anime RPG companion key art: tiny adorable blue-and-ivory aquatic otter/seal creature with flowing watery fin ears, luminous turquoise wave-like head crest, big bright blue eyes, subtle coral cheek markings, little fin flippers and graceful watery tail. Keep a friendly small first-form companion; not humanoid, not an evolved beast. Lively buoyant three-quarter pose, happy face, restrained clear aquamarine bubbles and a little water ribbon around its tail. Premium crisp confident linework, believable cute anatomy, translucent luminous water highlights, soft cel-painted volume, sophisticated sapphire/aqua/pearl gradients. Magical charm and exquisite finish of high-budget anime fantasy game mascots. Exactly one creature with entire crest, fin ears, tail and all fins inside central 80 percent square canvas and genuine transparent padding. Genuine transparent alpha background, isolated creature and restrained separate water particles only; no scenery, no floor/ground/shadow plane, no atmospheric colored backdrop, no text/UI/logo/watermark. Clean antialiased transparent PNG.",
+                                       "referenced_image_paths":  [
+                                                                      "C:\\Users\\studi\\aevareth_monster\\Assets\\_Aevareth_Monster_Realm\\Art\\Monsters\\aquafin\\stage_1\\front.png"
+                                                                  ],
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-814d1862-427a-471b-875f-e5ef40a1d592.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "9B49673191776F20CE298124C1AA63B69D1C5F742E88E5D13F6F7CE4741AEAFD"
+                   },
+                   {
+                       "filename":  "flampio.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: transparent premium monster companion selection splash art for original anime fantasy RPG Aevareth. Input image is identity/species reference. Reillustrate and refine this exact first-form Flampio as exquisite high-budget anime RPG companion key art: adorable small ivory and warm orange fox-kitten, giant pointed ears with orange/red edges, bright amber eyes, orange flame markings, delicate flame crest on forehead, fluffy tail ending in a gentle golden flame. Keep small cute first-form friendly companion; no humanoid, no imposing evolution. Spirited three-quarter standing pose with four clear paws, curious happy expression, restrained drifting warm sparks by tail. Premium clean expressive linework, believable cute anatomy, delicate fur layers, luminous translucent amber flames, nuanced cel-painted lighting, sophisticated pearl/orange/coral/gold gradients. Magical charm and polish comparable to high-budget anime fantasy game mascots. Exactly one creature; all ears, flame tips, paws, full tail comfortably inside central 80 percent square canvas with generous transparent padding. Genuine transparent alpha background, isolated creature and restrained separate sparks only; no scene, no ground/floor/shadow plane, no colored background haze, no UI, text, logo, watermark. Clean antialiased transparent PNG.",
+                                       "referenced_image_paths":  [
+                                                                      "C:\\Users\\studi\\aevareth_monster\\Assets\\_Aevareth_Monster_Realm\\Art\\Monsters\\flampio\\stage_1\\front.png"
+                                                                  ],
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-148690d5-d127-451f-83ea-1c31707c7a79.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "99184FF27A2A3F080106B98EFE617554981CD4CA97404C6E0030015265A0B01D"
+                   },
+                   {
+                       "filename":  "ornate-frame.png",
+                       "request":  {
+                                       "prompt":  "Use case: stylized-concept. Asset type: one reusable transparent ornamental UI card frame for a premium original anime fantasy mobile RPG. Create ONE refined rectangular portrait 3:4 frame, straight vertical and horizontal edges, subtle slightly clipped corners, delicate champagne-gold double line, elegant tiny ivory-gold celestial filigree in the four corners, one small faceted sapphire diamond centered on the top edge and one tiny star on bottom edge. Minimal exquisite high-budget fantasy game UI finish, precision symmetry, fine metallic painted highlights, restrained soft aqua shimmer only immediately on the frame. Border should occupy roughly the outer 8 percent, the entire large center is absolutely empty transparent alpha, with no fill/panel/color texture behind it. Outer 3 percent of canvas empty transparent padding. Frame centered squarely, flat front view, perfectly straight geometry, no perspective. Designed to be stretched with 9-slicing: 80 percent of each straight edge is simple thin parallel gold lines; decorative motifs concentrated within corners, no elaborate mid-edge ornaments apart from tiny top/bottom crystal. One frame only, no sheet, no buttons, no text, symbols resembling letters, logo or watermark, no shadow plane or background. Genuine transparent PNG.",
+                                       "transparent_background":  true
+                                   },
+                       "visually_inspected":  true,
+                       "source_image":  "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-9bd8827c-a737-4ad6-bef5-a69567ab2a3d.png",
+                       "output_policy":  "Exact generated PNG bytes copied without raster post-processing",
+                       "sha256":  "E0BFA28282414E44398162C99958122BB9A4F9A718D31F385E3DA78E5F24B4CE"
+                   }
+               ],
+    "font":  {
+                 "name":  "Cinzel",
+                 "source":  "https://github.com/google/fonts/tree/main/ofl/cinzel",
+                 "font_url":  "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+                 "license":  "SIL Open Font License 1.1",
+                 "license_file":  "Fonts/OFL.txt"
+             }
+}
