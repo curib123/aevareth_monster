@@ -52,10 +52,9 @@ namespace Aevareth.Editor
                 BuildSelection(false, background, ornament, gradient, headingFont,
                     new[] { ImportSprite(Art + "/leafkit.png"), ImportSprite(Art + "/aquafin.png"),
                         ImportSprite(Art + "/flampio.png") });
-                // The existing Home scaffold intentionally remains empty for this milestone.
-                if (!File.Exists(HomePath)) throw new FileNotFoundException("Home scene scaffold is missing.", HomePath);
+                HomeSceneBuilder.Build();
                 AssetDatabase.SaveAssets();
-                Debug.Log("Aevareth character and starter selection scenes authored. Home remains empty.");
+                Debug.Log("Aevareth character, starter selection, and Home scenes authored.");
             }
             finally
             {

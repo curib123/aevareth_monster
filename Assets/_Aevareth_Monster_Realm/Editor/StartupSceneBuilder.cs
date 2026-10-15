@@ -433,6 +433,7 @@ namespace Aevareth.Editor
                 Canvas.ForceUpdateCanvases();
                 canvas.GetComponent<OnboardingLayout>()?.ApplyLayout();
                 canvas.GetComponent<ChoiceSelectionLayout>()?.ApplyLayout();
+                canvas.GetComponent<HomeLayout>()?.ApplyLayout();
                 Canvas.ForceUpdateCanvases();
                 if (GraphicsSettings.currentRenderPipeline == null)
                     camera.Render();

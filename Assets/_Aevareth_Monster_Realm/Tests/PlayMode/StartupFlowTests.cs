@@ -241,7 +241,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ConfirmedChoicesSurviveBackNavigationAndReloadIntoEmptyHome()
+        public IEnumerator ConfirmedChoicesSurviveBackNavigationAndReloadIntoVisibleHome()
         {
             yield return OpenBootstrap();
             var original = OnlyPersistentAppRoot();
@@ -285,8 +285,7 @@ namespace Aevareth.Tests.PlayMode
                     "Repeated confirmation during loading should open Home once.");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
                 Assert.That(AppRoot.Instance.HasCompleteProfile, Is.True);
-                Assert.That(SceneManager.GetActiveScene().GetRootGameObjects(), Is.Empty,
-                    "Home should remain an empty destination scene.");
+                AssertHomeDestination("Wayfarer", "Aquafin");
 
                 var saved = new JourneyProfileStore(ProfilePath).Load();
                 Assert.That(saved.CharacterId, Is.EqualTo("wayfarer"));
@@ -300,6 +299,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("aquafin"));
                 FindButton("BeginJourneyButton").onClick.Invoke();
                 yield return WaitForScene(HomePath);
+                AssertHomeDestination("Wayfarer", "Aquafin");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(resumed));
                 Assert.That(homeLoads, Is.EqualTo(2),
                     "Continue should return directly to Home after a completed journey reloads.");
@@ -357,8 +357,117 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
         }
 
+        [UnityTest]
+        public IEnumerator SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer", "aquafin"));
+            using var inputScope = new BackgroundInputScope();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var ignoreHostState = IgnoreOtherDeviceState(mouse);
+            InputSystem.onEvent += ignoreHostState;
+            try
+            {
+                yield return OpenBootstrap();
+                var original = OnlyPersistentAppRoot();
+                var begin = FindButton("BeginJourneyButton");
+                Assert.That(begin.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
+                yield return ClickButton(mouse, begin);
+                yield return WaitForScene(HomePath);
+                AssertHomeDestination("Wayfarer", "Aquafin");
+
+                yield return ClickButton(mouse, FindButton("EditPartyButton"));
+                yield return WaitForScene(CharacterPath);
+                Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("wayfarer"));
+                yield return ClickButton(mouse, FindButton("CharacterChoice_wanderer"));
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(HomePath);
+
+                AssertHomeDestination("Wanderer", "Flampio");
+                Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
+                var saved = new JourneyProfileStore(ProfilePath).Load();
+                Assert.That(saved.CharacterId, Is.EqualTo("wanderer"));
+                Assert.That(saved.StarterId, Is.EqualTo("flampio"));
+            }
+            finally
+            {
+                InputSystem.onEvent -= ignoreHostState;
+                if (mouse.added)
+                    InputSystem.RemoveDevice(mouse);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator HomeReturnToTitleAndContinueUsePointerWithSavedChoices()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio"));
+            using var inputScope = new BackgroundInputScope();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var ignoreHostState = IgnoreOtherDeviceState(mouse);
+            InputSystem.onEvent += ignoreHostState;
+            try
+            {
+                yield return OpenBootstrap();
+                var original = OnlyPersistentAppRoot();
+                yield return ClickButton(mouse, FindButton("BeginJourneyButton"));
+                yield return WaitForScene(HomePath);
+                AssertHomeDestination("Wanderer", "Flampio");
+
+                yield return ClickButton(mouse, FindButton("ReturnToTitleButton"));
+                yield return WaitForScene(OnboardingPath);
+                var begin = FindButton("BeginJourneyButton");
+                Assert.That(begin.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
+                yield return ClickButton(mouse, begin);
+                yield return WaitForScene(HomePath);
+
+                AssertHomeDestination("Wanderer", "Flampio");
+                Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
+                Assert.That(AppRoot.Instance.HasCompleteProfile, Is.True);
+                var saved = new JourneyProfileStore(ProfilePath).Load();
+                Assert.That(saved.CharacterId, Is.EqualTo("wanderer"));
+                Assert.That(saved.StarterId, Is.EqualTo("flampio"));
+            }
+            finally
+            {
+                InputSystem.onEvent -= ignoreHostState;
+                if (mouse.added)
+                    InputSystem.RemoveDevice(mouse);
+            }
+        }
+
         private static string ProfilePath =>
             Path.Combine(Application.persistentDataPath, "journey-profile.json");
+
+        private static void AssertHomeDestination(string characterName, string starterName)
+        {
+            var scene = SceneManager.GetActiveScene();
+            Assert.That(scene.path, Is.EqualTo(HomePath));
+            var canvas = Resources.FindObjectsOfTypeAll<Canvas>().FirstOrDefault(candidate =>
+                candidate.gameObject.scene == scene && candidate.isActiveAndEnabled);
+            Assert.That(canvas, Is.Not.Null,
+                "A successful journey must open a visible Home canvas instead of a blank scene.");
+            var screen = Resources.FindObjectsOfTypeAll<MonoBehaviour>().SingleOrDefault(candidate =>
+                candidate != null && candidate.gameObject.scene == scene &&
+                candidate.GetType().FullName == "Aevareth.UI.HomeScreen");
+            Assert.That(screen, Is.Not.Null, "Home should own its journey summary and navigation.");
+            Assert.That(screen.isActiveAndEnabled, Is.True);
+
+            AssertHomeLabel("CharacterName", characterName);
+            AssertHomeLabel("StarterName", starterName);
+            Assert.That(FindButton("EditPartyButton").isActiveAndEnabled, Is.True);
+            Assert.That(FindButton("ReturnToTitleButton").isActiveAndEnabled, Is.True);
+        }
+
+        private static void AssertHomeLabel(string name, string expectedText)
+        {
+            var label = Resources.FindObjectsOfTypeAll<Text>().SingleOrDefault(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene() && candidate.name == name);
+            Assert.That(label, Is.Not.Null, $"Home should display {name}.");
+            Assert.That(label.isActiveAndEnabled, Is.True, $"{name} should be visible.");
+            Assert.That(label.text, Is.EqualTo(expectedText));
+        }
 
         private static Button FindButton(string name)
         {
