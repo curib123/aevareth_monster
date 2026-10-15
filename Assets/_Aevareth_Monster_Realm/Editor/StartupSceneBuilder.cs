@@ -37,8 +37,9 @@ namespace Aevareth.Editor
 
         public static void BuildAndRender()
         {
+            string output = GetPreviewOutputDirectory();
             Build();
-            RenderPreviews();
+            RenderPreviewsToDirectory(output);
         }
 
         public static void Build()
@@ -66,9 +67,14 @@ namespace Aevareth.Editor
 
         public static void RenderPreviews()
         {
+            RenderPreviewsToDirectory(GetPreviewOutputDirectory());
+        }
+
+        private static string GetPreviewOutputDirectory()
+        {
             string output = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
             if (string.IsNullOrWhiteSpace(output))
-                throw new InvalidOperationException("Set AEVARETH_PREVIEW_DIR to an output directory outside Assets.");
+                output = Path.Combine(Application.dataPath, "..", "Logs", "StartupPreviews");
             output = Path.GetFullPath(output);
             string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
             if ((output.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar)
@@ -76,6 +82,11 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Preview output must be outside Assets.");
 
             Directory.CreateDirectory(output);
+            return output;
+        }
+
+        private static void RenderPreviewsToDirectory(string output)
+        {
             SceneSetup[] previousScenes = EditorSceneManager.GetSceneManagerSetup();
             try
             {

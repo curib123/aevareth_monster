@@ -2,7 +2,7 @@
 
 <!-- unity-onboarding:generated:start -->
 
-Analyzed 2026-10-15 against commit `cf0817b` and the medieval character-creation implementation.
+Analyzed 2026-10-16 against commit `d89053d` and the startup preview-output correction.
 Project root: `C:/Users/studi/aevareth_monster`.
 
 ## Environment and conventions
@@ -53,6 +53,8 @@ Home presents the character's custom name, body type, age, and selected companio
 
 `JourneySceneBuilder.BuildSelectionsAndHomeAndRender` is the focused presentation entry point: it authors Onboarding, both selection screens, and Home, then renders all previews without rewriting Bootstrap, AppRoot, build settings, or player settings. Generated/serialized scenes are validated in the isolated project before copying them into the workspace.
 
+`StartupSceneBuilder.BuildAndRender` and `RenderPreviews` use `Logs/StartupPreviews` under the project root when `AEVARETH_PREVIEW_DIR` is unset. An explicit output path is resolved, checked to be outside Assets, and created before startup authoring begins. Invalid output therefore cannot cause partial startup rewrites. Journey/Home-specific preview entry points still require their documented environment variable.
+
 Profile validation earlier on 2026-10-14 passed 18 `Aevareth.Tests.EditMode.JourneyProfileStoreTests` cases. Fresh validation after the portrait art/UI changes passed all 10 `Aevareth.Tests.PlayMode.StartupFlowTests` tests. Coverage includes startup/reentry, duplicate rejection, repeated activation, virtual mouse selection through raycasting, keyboard navigation/Submit, draft/back navigation, save/reload/Continue, and incomplete-profile resume. Input tests restore settings and virtual devices. The isolated project's distinct company/product names separate test saves from the user's project; `JourneyProfileFileScope` additionally preserves and restores saves at the test path.
 
 Selection previews at standard/tall/tablet portrait sizes and wide Editor fallback were visually inspected. The opening-screen portrait preview was also inspected. Visual iteration corrected the native opening button's height and kept character selection labels clear of engraved frame borders. Native device safe areas, controller input, and a target player build were not exercised.
@@ -62,6 +64,8 @@ Current art/UI evidence is stored outside Assets in `Logs/ArtEnhancement/2026-10
 Home navigation validation on 2026-10-15 passed all 18 EditMode and 12 PlayMode tests in the isolated project. A pointer regression first reproduced the missing Home canvas against the original empty scene, then passed after the correction. Coverage now verifies visible saved-party names, Continue to Home, Edit Party through both selections back to Home, and Return to Title followed by Continue. Four Home preview sizes were visually inspected. The validated Home scene was applied with its existing GUID; the user's save hash remained unchanged. Baseline failure, final XML results, authoring/test logs, original Home backup, previews, and application receipt are in `Logs/ButtonNavigation/2026-10-15/`. No target player build or physical-device test was performed for this correction.
 
 Medieval journey validation passed 51 EditMode and 18 PlayMode cases. New coverage includes schema migration, required/invalid identity, pointer-focused uGUI text processing, saving before companion selection, restored inputs, drag/wheel snapping, keyboard selection, unchanged-pointer confirmations across scenes, and UI-module disable/re-enable. Red/green evidence reproduced both the original routing/schema gaps and the stationary-pointer input issue. Input fixtures preserve the settings object's lifetime, restore two temporary focus preferences, and wait for entrance fades. Legacy InputField text tests use its GUI-event ProcessEvent API; virtual keyboard navigation remains independently tested. Final previews were inspected at portrait, tall, tablet, and contained wide sizes. Evidence is in `Logs/MedievalJourney/2026-10-15/`. CLI validation disables Burst compilation after Windows blocked loading a cached JIT DLL (error 4551); no packages or graphics settings were changed. Physical keyboards/touchscreens, mobile soft-keyboard behavior, and a target player build remain untested.
+
+Startup builder validation on 2026-10-16 passed 53 EditMode and 18 PlayMode tests. The two added builder integration tests run only in batch validation, preserve/restore authored files and existing previews, verify real PNG exports with no environment variable, and verify that invalid Assets output preserves startup file hashes and timestamps. Both regressions failed against the original implementation and passed after the fix. Full `StartupSceneBuilder.BuildAndRender` also exited successfully with the variable unset. Evidence is in `Logs/StartupBuilderFix/2026-10-16/`. Only editor tooling, editor tests, and this context document changed; workspace scenes and player saves were not regenerated.
 
 Validation uses Unity 6000.5.6f1 with the following test arguments (one platform/filter pair per run):
 

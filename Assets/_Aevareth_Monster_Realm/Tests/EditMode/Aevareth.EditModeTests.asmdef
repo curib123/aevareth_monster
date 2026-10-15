@@ -1,7 +1,7 @@
 {
   "name": "Aevareth.EditModeTests",
   "rootNamespace": "Aevareth.Tests.EditMode",
-  "references": ["Aevareth.Runtime"],
+  "references": ["Aevareth.Runtime", "Aevareth.Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
