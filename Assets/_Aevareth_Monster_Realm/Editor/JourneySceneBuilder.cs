@@ -27,6 +27,8 @@ namespace Aevareth.Editor
         private static readonly Color Ivory = new Color(0.97f, 0.95f, 0.89f);
         private static readonly Color SelectedPanel = new Color(0.07f, 0.12f, 0.22f, 0.96f);
         private static readonly Color IdlePanel = new Color(0.035f, 0.065f, 0.13f, 0.90f);
+        private static readonly Color Parchment = new Color(0.91f, 0.84f, 0.68f);
+        private static readonly Color Ink = new Color(0.22f, 0.16f, 0.11f);
 
         public static void BuildAndRender()
         {
@@ -37,12 +39,27 @@ namespace Aevareth.Editor
 
         public static void Build()
         {
+            StartupSceneBuilder.Build();
+            ConfigurePortraitOnly();
+            BuildSelectionsAndHome();
+        }
+
+        /// <summary>Regenerates only selection and Home assets without touching the opening flow.</summary>
+        public static void BuildSelectionsAndHomeAndRender()
+        {
+            StartupSceneBuilder.BuildTitle();
+            BuildSelectionsAndHome();
+            StartupSceneBuilder.RenderPreviews();
+            RenderPreviews();
+        }
+
+        private static void BuildSelectionsAndHome()
+        {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
-                StartupSceneBuilder.Build();
-                ConfigurePortraitOnly();
-                Sprite background = ImportSprite(Art + "/realm-backdrop.png");
+                string sanctuary = Art + "/medieval-sanctuary.png";
+                Sprite background = ImportSprite(File.Exists(sanctuary) ? sanctuary : Art + "/realm-backdrop.png");
                 Sprite wanderer = ImportSprite(Art + "/wanderer.png");
                 Sprite wayfarer = ImportSprite(Art + "/wayfarer.png");
                 Sprite ornament = ImportOrnament(Art + "/ornate-frame.png");
@@ -84,7 +101,8 @@ namespace Aevareth.Editor
                     RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, prefix + "-tablet.png"));
                     RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-editor-wide.png"));
                 }
-                Debug.Log("Aevareth selection previews exported to " + output);
+                HomeSceneBuilder.RenderPreviews();
+                Debug.Log("Aevareth selection and Home previews exported to " + output);
             }
             finally
             {
@@ -160,15 +178,20 @@ namespace Aevareth.Editor
             Image shade = CreateImage("Readability", canvasRect, gradient);
             Stretch(shade.rectTransform);
             shade.color = new Color(1, 1, 1, 0.58f);
+            RectTransform effects = CreateRect("Sanctuary Light and Runes", canvasRect);
+            Stretch(effects);
             var safe = CreateRect("Safe Area", canvasRect);
             Stretch(safe);
+            CanvasGroup entranceGroup = safe.gameObject.AddComponent<CanvasGroup>();
+            CreateAtmosphere(effects, entranceGroup);
             Text eyebrow = TextNode("Step", safe,
                 character ? "01  /  02   \u00b7   YOUR ADVENTURER" : "02  /  02   \u00b7   YOUR FIRST BOND", 23);
             eyebrow.color = Selected;
             Text title = TextNode("Title", safe, character ? "Choose your adventurer" : "Choose your companion", 64);
             title.font = headingFont;
             Text subtitle = TextNode("Subtitle", safe,
-                character ? "A new face. An extraordinary journey." : "Every great adventure begins with a friend.", 28);
+                character ? "Choose a face. Write the first line of your legend."
+                    : "Three kindred spirits await your first bond.", 28);
             subtitle.color = new Color(0.79f, 0.83f, 0.89f);
             Image headerRule = CreateImage("Header Gold Rule", safe, null);
             headerRule.color = new Color(0.83f, 0.74f, 0.54f, 0.40f);
@@ -178,6 +201,33 @@ namespace Aevareth.Editor
             Image ornamentInset = CreateImage("Inset", stepOrnament.rectTransform, null);
             Inset(ornamentInset.rectTransform, 4f);
             ornamentInset.color = new Color(0.04f, 0.07f, 0.13f);
+
+            RectTransform carouselViewport = null;
+            RectTransform carouselContent = null;
+            ScrollRect scrollRect = null;
+            CompanionCarousel companionCarousel = null;
+            Text swipeHint = null;
+            if (!character)
+            {
+                Image viewportImage = CreateImage("Companion Carousel Viewport", safe, null);
+                viewportImage.color = Color.clear;
+                viewportImage.raycastTarget = true;
+                carouselViewport = viewportImage.rectTransform;
+                viewportImage.gameObject.AddComponent<RectMask2D>();
+                scrollRect = viewportImage.gameObject.AddComponent<ScrollRect>();
+                scrollRect.horizontal = true;
+                scrollRect.vertical = false;
+                scrollRect.movementType = ScrollRect.MovementType.Clamped;
+                scrollRect.inertia = true;
+                scrollRect.decelerationRate = 0.08f;
+                scrollRect.scrollSensitivity = 72f;
+                scrollRect.viewport = carouselViewport;
+                carouselContent = CreateRect("Companion Carousel Content", carouselViewport);
+                scrollRect.content = carouselContent;
+                companionCarousel = viewportImage.gameObject.AddComponent<CompanionCarousel>();
+                swipeHint = TextNode("Swipe to Choose", safe, "\u2039   SWIPE TO CHOOSE   \u203a", 23);
+                swipeHint.color = Selected;
+            }
 
             string[] ids = character ? new[] { "wanderer", "wayfarer" } : new[] { "leafkit", "aquafin", "flampio" };
             string[] names = character ? new[] { "Wanderer", "Wayfarer" } : new[] { "Leafkit", "Aquafin", "Flampio" };
@@ -200,7 +250,8 @@ namespace Aevareth.Editor
             var rules = new RectTransform[ids.Length];
             for (int i = 0; i < ids.Length; i++)
             {
-                Image border = CreateImage((character ? "CharacterChoice_" : "StarterChoice_") + ids[i], safe, null);
+                Image border = CreateImage((character ? "CharacterChoice_" : "StarterChoice_") + ids[i],
+                    character ? safe : carouselContent, null);
                 border.color = i == 0 ? Selected : Idle;
                 border.raycastTarget = true;
                 cards[i] = border.rectTransform;
@@ -233,11 +284,11 @@ namespace Aevareth.Editor
                 Image accent = CreateImage("Element Accent", cards[i], null);
                 accent.color = typeColors[i];
                 accent.color = new Color(accent.color.r, accent.color.g, accent.color.b, i == 0 ? 1f : 0.46f);
-                accent.rectTransform.anchorMin = character ? new Vector2(0.25f, 1f) : new Vector2(0f, 0.17f);
-                accent.rectTransform.anchorMax = character ? new Vector2(0.75f, 1f) : new Vector2(0f, 0.83f);
-                accent.rectTransform.pivot = character ? new Vector2(0.5f, 1f) : new Vector2(0f, 0.5f);
-                accent.rectTransform.anchoredPosition = character ? new Vector2(0f, -3f) : new Vector2(3f, 0f);
-                accent.rectTransform.sizeDelta = character ? new Vector2(0f, 3f) : new Vector2(3f, 0f);
+                accent.rectTransform.anchorMin = new Vector2(0.25f, 1f);
+                accent.rectTransform.anchorMax = new Vector2(0.75f, 1f);
+                accent.rectTransform.pivot = new Vector2(0.5f, 1f);
+                accent.rectTransform.anchoredPosition = new Vector2(0f, -3f);
+                accent.rectTransform.sizeDelta = new Vector2(0f, 3f);
                 accentImages[i] = accent;
                 Image rule = CreateImage("Card Gold Rule", cards[i], null);
                 rule.color = new Color(0.88f, 0.78f, 0.56f, 0.25f);
@@ -249,6 +300,7 @@ namespace Aevareth.Editor
                 type.color = typeColors[i];
                 typeRects[i] = type.rectTransform;
                 Text state = TextNode("Selection State", cards[i], i == 0 ? "SELECTED" : "SELECT", 23, true);
+                state.resizeTextMinSize = 8;
                 state.color = i == 0 ? Selected : new Color(0.68f, 0.74f, 0.83f);
                 states[i] = state;
                 stateRects[i] = state.rectTransform;
@@ -267,6 +319,36 @@ namespace Aevareth.Editor
                 choiceButton.colors = focusColors;
             }
 
+            Image identityPanel = null;
+            Text nameLabel = null;
+            Text ageLabel = null;
+            InputField nameInput = null;
+            InputField ageInput = null;
+            if (character)
+            {
+                identityPanel = CreateImage("Adventurer Identity Parchment", safe, null);
+                identityPanel.color = Selected;
+                Image parchment = CreateImage("Parchment", identityPanel.rectTransform, null);
+                Inset(parchment.rectTransform, 2f);
+                parchment.color = Parchment;
+                Image identityFrame = CreateImage("Engraved Parchment Frame", identityPanel.rectTransform, ornament);
+                Inset(identityFrame.rectTransform, 1f);
+                identityFrame.type = Image.Type.Sliced;
+                identityFrame.fillCenter = false;
+                identityFrame.pixelsPerUnitMultiplier = 5f;
+                identityFrame.color = new Color(0.54f, 0.39f, 0.20f, 0.55f);
+                nameLabel = TextNode("Name Label", safe, "NAME", 25, true);
+                ageLabel = TextNode("Age Label", safe, "AGE", 25, true);
+                foreach (Text label in new[] { nameLabel, ageLabel })
+                {
+                    label.color = Ink;
+                    label.alignment = TextAnchor.MiddleLeft;
+                    label.GetComponent<Shadow>().enabled = false;
+                }
+                nameInput = CreateIdentityInput("CharacterNameInput", safe, "Your name", false);
+                ageInput = CreateIdentityInput("CharacterAgeInput", safe, "Age", true);
+            }
+
             Image detailPanel = CreateImage("Selected Choice Detail Panel", safe, null);
             detailPanel.color = new Color(0.75f, 0.66f, 0.48f, 0.48f);
             Image detailInterior = CreateImage("Interior", detailPanel.rectTransform, null);
@@ -281,7 +363,8 @@ namespace Aevareth.Editor
                     : "A playful forest spirit. Small paws, boundless courage.", 28);
             detailDescription.color = new Color(0.78f, 0.83f, 0.90f);
             Image confirmImage = CreateNativeButton("ConfirmSelectionButton", safe, true, out Button confirm);
-            Text confirmLabel = TextNode("Label", confirmImage.rectTransform, character ? "CONTINUE" : "BEGIN TOGETHER", 34, true);
+            Text confirmLabel = TextNode("Label", confirmImage.rectTransform,
+                character ? "SAVE & CONTINUE" : "BEGIN TOGETHER", 34, true);
             confirmLabel.color = new Color(0.13f, 0.17f, 0.23f);
             confirmLabel.GetComponent<Shadow>().enabled = false;
             confirmLabel.rectTransform.anchorMin = new Vector2(0.10f, 0.18f);
@@ -308,6 +391,14 @@ namespace Aevareth.Editor
             Set(layout, "_detailDescription", detailDescription.rectTransform);
             Set(layout, "_confirmButton", confirmImage.rectTransform);
             Set(layout, "_errorLabel", error.rectTransform);
+            Set(layout, "_identityPanel", identityPanel != null ? identityPanel.rectTransform : null);
+            Set(layout, "_nameLabel", nameLabel != null ? nameLabel.rectTransform : null);
+            Set(layout, "_ageLabel", ageLabel != null ? ageLabel.rectTransform : null);
+            Set(layout, "_nameInput", nameInput != null ? (RectTransform)nameInput.transform : null);
+            Set(layout, "_ageInput", ageInput != null ? (RectTransform)ageInput.transform : null);
+            Set(layout, "_carouselViewport", carouselViewport);
+            Set(layout, "_carouselContent", carouselContent);
+            Set(layout, "_swipeHint", swipeHint != null ? swipeHint.rectTransform : null);
             SetArray(layout, "_cards", cards);
             SetArray(layout, "_portraits", artRects);
             SetArray(layout, "_names", nameRects);
@@ -338,6 +429,9 @@ namespace Aevareth.Editor
             Set(screen, "_detailTitle", detailTitle);
             Set(screen, "_detailDescription", detailDescription);
             Set(screen, "_errorLabel", error);
+            Set(screen, "_nameInput", nameInput);
+            Set(screen, "_ageInput", ageInput);
+            Set(screen, "_companionCarousel", companionCarousel);
             screen.FindProperty("_nextScenePath").stringValue = character ? StarterPath : HomePath;
             screen.FindProperty("_backScenePath").stringValue = character ? OnboardingPath : CharacterPath;
             screen.FindProperty("_selectedColor").colorValue = Selected;
@@ -346,7 +440,17 @@ namespace Aevareth.Editor
             screen.FindProperty("_idlePanelColor").colorValue = IdlePanel;
             screen.ApplyModifiedPropertiesWithoutUndo();
 
-            EventSystem events = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule)).GetComponent<EventSystem>();
+            if (companionCarousel != null)
+            {
+                var carousel = new SerializedObject(companionCarousel);
+                Set(carousel, "_scrollRect", scrollRect);
+                Set(carousel, "_selectionScreen", canvasObject.GetComponent<ChoiceSelectionScreen>());
+                SetArray(carousel, "_cards", cards);
+                SetArray(carousel, "_portraits", artRects);
+                carousel.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            EventSystem events = new GameObject("EventSystem", typeof(EventSystem), typeof(JourneyInputModule)).GetComponent<EventSystem>();
             ConfigureInput(events.GetComponent<InputSystemUIInputModule>());
             events.GetComponent<InputSystemUIInputModule>().deselectOnBackgroundClick = false;
             events.firstSelectedGameObject = buttons[0].gameObject;
@@ -354,6 +458,96 @@ namespace Aevareth.Editor
             canvasObject.GetComponent<ChoiceSelectionLayout>().ApplyLayout();
             Canvas.ForceUpdateCanvases();
             EditorSceneManager.SaveScene(scene, character ? CharacterPath : StarterPath);
+        }
+
+        private static InputField CreateIdentityInput(string name, Transform parent, string placeholder, bool age)
+        {
+            Image border = CreateImage(name, parent, null);
+            border.color = new Color(0.56f, 0.41f, 0.22f);
+            border.raycastTarget = true;
+            Image face = CreateImage("Parchment Input Face", border.rectTransform, null);
+            Inset(face.rectTransform, 2f);
+            face.color = new Color(1f, 0.96f, 0.85f);
+            Text value = TextNode("Text", border.rectTransform, string.Empty, 34);
+            value.alignment = TextAnchor.MiddleLeft;
+            value.color = Ink;
+            value.GetComponent<Shadow>().enabled = false;
+            Stretch(value.rectTransform);
+            value.rectTransform.offsetMin = new Vector2(22f, 10f);
+            value.rectTransform.offsetMax = new Vector2(-22f, -10f);
+            Text hint = TextNode("Placeholder", border.rectTransform, placeholder, 30);
+            hint.alignment = TextAnchor.MiddleLeft;
+            hint.color = new Color(0.40f, 0.31f, 0.21f, 0.70f);
+            hint.fontStyle = FontStyle.Italic;
+            hint.GetComponent<Shadow>().enabled = false;
+            Stretch(hint.rectTransform);
+            hint.rectTransform.offsetMin = new Vector2(22f, 10f);
+            hint.rectTransform.offsetMax = new Vector2(-22f, -10f);
+            InputField input = border.gameObject.AddComponent<InputField>();
+            input.targetGraphic = face;
+            input.textComponent = value;
+            input.placeholder = hint;
+            input.contentType = age ? InputField.ContentType.IntegerNumber : InputField.ContentType.Standard;
+            input.lineType = InputField.LineType.SingleLine;
+            // uGUI changes the preset to Custom here, retaining Integer validation with a NumberPad.
+            input.keyboardType = age ? TouchScreenKeyboardType.NumberPad : TouchScreenKeyboardType.Default;
+            input.characterLimit = age ? 3 : 24;
+            input.customCaretColor = true;
+            input.caretColor = Ink;
+            input.selectionColor = new Color(0.52f, 0.38f, 0.16f, 0.26f);
+            input.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+            ColorBlock colors = input.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, 0.97f, 0.89f);
+            colors.selectedColor = new Color(1f, 0.99f, 0.95f);
+            colors.pressedColor = new Color(0.94f, 0.88f, 0.74f);
+            colors.disabledColor = new Color(0.78f, 0.76f, 0.69f, 0.78f);
+            input.colors = colors;
+            return input;
+        }
+
+        private static void CreateAtmosphere(RectTransform effects, CanvasGroup entranceGroup)
+        {
+            var motes = new Image[28];
+            for (int i = 0; i < motes.Length; i++)
+            {
+                Image mote = CreateImage("Drifting Sanctuary Mote " + (i + 1), effects, null);
+                mote.color = i % 4 == 0 ? new Color(0.66f, 0.83f, 1f, 0.40f)
+                    : new Color(1f, 0.86f, 0.52f, 0.52f);
+                mote.rectTransform.anchorMin = mote.rectTransform.anchorMax = Vector2.zero;
+                mote.rectTransform.anchoredPosition = new Vector2(50f + (i * 347f) % 980f,
+                    180f + (i * 521f) % 1600f);
+                float size = 4f + i % 4 * 1.5f;
+                mote.rectTransform.sizeDelta = new Vector2(size, size);
+                mote.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                motes[i] = mote;
+            }
+
+            var rings = new RectTransform[2];
+            for (int ring = 0; ring < rings.Length; ring++)
+            {
+                RectTransform orbit = CreateRect("Sanctuary Rune Orbit " + (ring + 1), effects);
+                orbit.anchorMin = orbit.anchorMax = new Vector2(0.5f, ring == 0 ? 0.61f : 0.35f);
+                orbit.anchoredPosition = Vector2.zero;
+                float diameter = ring == 0 ? 840f : 590f;
+                orbit.sizeDelta = Vector2.one * diameter;
+                for (int segment = 0; segment < 32; segment++)
+                {
+                    float angle = (segment * 360f / 32f + ring * 5.625f) * Mathf.Deg2Rad;
+                    Image line = CreateImage("Rune Segment " + (segment + 1), orbit, null);
+                    line.color = new Color(0.95f, 0.80f, 0.48f, ring == 0 ? 0.19f : 0.14f);
+                    line.rectTransform.anchorMin = line.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                    line.rectTransform.anchoredPosition = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * diameter * 0.5f;
+                    line.rectTransform.sizeDelta = new Vector2(diameter * Mathf.PI / 32f * 0.62f, 2f);
+                    line.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle * Mathf.Rad2Deg + 90f);
+                }
+                rings[ring] = orbit;
+            }
+            var atmosphere = new SerializedObject(effects.gameObject.AddComponent<SelectionAtmosphere>());
+            SetArray(atmosphere, "_motes", motes);
+            SetArray(atmosphere, "_rings", rings);
+            Set(atmosphere, "_entranceGroup", entranceGroup);
+            atmosphere.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static Text TextNode(string name, Transform parent, string text, int size, bool bold = false)

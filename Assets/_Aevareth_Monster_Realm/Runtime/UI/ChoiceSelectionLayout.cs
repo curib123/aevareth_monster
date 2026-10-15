@@ -21,6 +21,14 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _detailPanel;
         [SerializeField] private RectTransform _headerRule;
         [SerializeField] private RectTransform _stepOrnament;
+        [SerializeField] private RectTransform _identityPanel;
+        [SerializeField] private RectTransform _nameLabel;
+        [SerializeField] private RectTransform _ageLabel;
+        [SerializeField] private RectTransform _nameInput;
+        [SerializeField] private RectTransform _ageInput;
+        [SerializeField] private RectTransform _carouselViewport;
+        [SerializeField] private RectTransform _carouselContent;
+        [SerializeField] private RectTransform _swipeHint;
         [SerializeField] private RectTransform[] _cards;
         [SerializeField] private RectTransform[] _portraits;
         [SerializeField] private RectTransform[] _names;
@@ -100,9 +108,31 @@ namespace Aevareth.UI
                 height - 342f * unit, contentWidth * 0.84f, 2f * unit);
 
             float cardTop = height - 390f * unit;
-            float cardBottom = 517f * unit;
+            float cardBottom = (_isCharacterSelection ? 990f : 560f) * unit;
             float cardAreaHeight = cardTop - cardBottom;
             float gap = (_isCharacterSelection ? 28f : 24f) * unit;
+
+            ScrollRect carousel = _carouselViewport != null ? _carouselViewport.GetComponent<ScrollRect>() : null;
+            float scrollPosition = carousel != null && carousel.content != null
+                ? Mathf.Clamp01(carousel.horizontalNormalizedPosition) : 0f;
+            float companionCardWidth = contentWidth * 0.76f;
+            float viewportWidth = width;
+            float contentPadding = (viewportWidth - companionCardWidth) * 0.5f;
+            if (!_isCharacterSelection)
+            {
+                PlaceInSafeArea(_carouselViewport, originX, originY, width * 0.5f,
+                    cardBottom + cardAreaHeight * 0.5f, viewportWidth, cardAreaHeight);
+                if (_carouselContent != null)
+                {
+                    _carouselContent.anchorMin = _carouselContent.anchorMax = new Vector2(0f, 0.5f);
+                    _carouselContent.pivot = new Vector2(0f, 0.5f);
+                    _carouselContent.anchoredPosition = Vector2.zero;
+                    _carouselContent.sizeDelta = new Vector2(viewportWidth + Mathf.Max(0, _cards.Length - 1)
+                        * (companionCardWidth + gap), cardAreaHeight);
+                }
+                PlaceInSafeArea(_swipeHint, originX, originY, width * 0.5f,
+                    518f * unit, contentWidth, 34f * unit);
+            }
 
             for (int i = 0; i < _cards.Length; i++)
             {
@@ -116,36 +146,64 @@ namespace Aevareth.UI
                     PlaceInSafeArea(_cards[i], originX, originY, centerX,
                         cardBottom + cardHeight * 0.5f, cardWidth, cardHeight);
 
-                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.59f,
-                        cardWidth * 1.02f, cardHeight * 0.735f);
-                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.218f,
+                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.64f,
+                        cardWidth * 0.98f, cardHeight * 0.64f);
+                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.275f,
                         cardWidth * 0.78f, 2f * unit);
-                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.159f,
-                        cardWidth * 0.86f, 66f * unit);
-                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.110f,
-                        cardWidth * 0.86f, 36f * unit);
-                    PlaceAt(_states, i, cardWidth * 0.5f, Mathf.Max(cardHeight * 0.060f, 64f * unit),
-                        cardWidth * 0.86f, 32f * unit);
+                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.205f,
+                        cardWidth * 0.86f, 46f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.15f,
+                        cardWidth * 0.86f, 26f * unit);
+                    PlaceAt(_states, i, cardWidth * 0.5f, cardHeight * 0.105f,
+                        cardWidth * 0.86f, 24f * unit);
                 }
                 else
                 {
-                    cardWidth = contentWidth;
-                    cardHeight = (cardAreaHeight - (_cards.Length - 1) * gap) / _cards.Length;
-                    float centerY = cardTop - cardHeight * 0.5f - i * (cardHeight + gap);
-                    PlaceInSafeArea(_cards[i], originX, originY, width * 0.5f,
-                        centerY, cardWidth, cardHeight);
+                    cardWidth = companionCardWidth;
+                    cardHeight = cardAreaHeight * 0.94f;
+                    Place(_cards[i], contentPadding + cardWidth * 0.5f + i * (cardWidth + gap),
+                        cardAreaHeight * 0.5f, cardWidth, cardHeight);
 
-                    PlaceAt(_portraits, i, cardWidth * 0.205f, cardHeight * 0.51f,
-                        cardWidth * 0.385f, cardHeight * 0.91f);
-                    PlaceAt(_cardRules, i, cardWidth * 0.41f, cardHeight * 0.5f,
-                        2f * unit, cardHeight * 0.64f);
-                    PlaceAt(_names, i, cardWidth * 0.68f, cardHeight * 0.72f,
-                        cardWidth * 0.50f, 66f * unit);
-                    PlaceAt(_types, i, cardWidth * 0.68f, cardHeight * 0.46f,
-                        cardWidth * 0.50f, 42f * unit);
-                    PlaceAt(_states, i, cardWidth * 0.68f, cardHeight * 0.22f,
-                        cardWidth * 0.50f, 36f * unit);
+                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.61f,
+                        cardWidth * 0.96f, cardHeight * 0.69f);
+                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.25f,
+                        cardWidth * 0.78f, 2f * unit);
+                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.184f,
+                        cardWidth * 0.86f, 66f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.117f,
+                        cardWidth * 0.86f, 42f * unit);
+                    PlaceAt(_states, i, cardWidth * 0.5f, cardHeight * 0.085f,
+                        cardWidth * 0.86f, 32f * unit);
                 }
+            }
+
+            if (_isCharacterSelection)
+            {
+                PlaceInSafeArea(_identityPanel, originX, originY, width * 0.5f,
+                    790f * unit, contentWidth, 280f * unit);
+                float fieldLeft = inset + 56f * unit;
+                float fieldGap = 30f * unit;
+                float fieldWidth = contentWidth - 112f * unit;
+                float ageWidth = 188f * unit;
+                float nameWidth = fieldWidth - fieldGap - ageWidth;
+                float nameX = fieldLeft + nameWidth * 0.5f;
+                float ageX = fieldLeft + nameWidth + fieldGap + ageWidth * 0.5f;
+                PlaceInSafeArea(_nameLabel, originX, originY, nameX, 865f * unit,
+                    nameWidth, 40f * unit);
+                PlaceInSafeArea(_ageLabel, originX, originY, ageX, 865f * unit,
+                    ageWidth, 40f * unit);
+                PlaceInSafeArea(_nameInput, originX, originY, nameX, 770f * unit,
+                    nameWidth, 104f * unit);
+                PlaceInSafeArea(_ageInput, originX, originY, ageX, 770f * unit,
+                    ageWidth, 104f * unit);
+            }
+
+            if (carousel != null && carousel.content != null && _carouselContent != null)
+            {
+                _carouselViewport.ForceUpdateRectTransforms();
+                _carouselContent.ForceUpdateRectTransforms();
+                carousel.StopMovement();
+                carousel.horizontalNormalizedPosition = scrollPosition;
             }
 
             PlaceInSafeArea(_detailPanel, originX, originY, width * 0.5f,
@@ -157,7 +215,8 @@ namespace Aevareth.UI
             PlaceInSafeArea(_confirmButton, originX, originY, width * 0.5f,
                 168f * unit, contentWidth, 110f * unit);
             PlaceInSafeArea(_errorLabel, originX, originY, width * 0.5f,
-                60f * unit, contentWidth, 44f * unit);
+                (_isCharacterSelection ? 950f : 60f) * unit, contentWidth,
+                (_isCharacterSelection ? 32f : 44f) * unit);
             _lastSize = canvasSize;
             _lastDisplay = display;
             _lastSafeArea = safeArea;

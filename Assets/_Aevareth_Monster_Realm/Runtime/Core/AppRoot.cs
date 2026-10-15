@@ -15,7 +15,8 @@ namespace Aevareth.Core
 
         public JourneyProfile Profile => _profile;
         public bool HasCompleteProfile => _savedProfile.IsComplete &&
-            _profile.CharacterId == _savedProfile.CharacterId && _profile.StarterId == _savedProfile.StarterId;
+            _profile.CharacterId == _savedProfile.CharacterId && _profile.StarterId == _savedProfile.StarterId &&
+            _profile.CharacterName == _savedProfile.CharacterName && _profile.CharacterAge == _savedProfile.CharacterAge;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetInstance()
@@ -50,6 +51,11 @@ namespace Aevareth.Core
         public void SelectCharacter(string characterId)
         {
             _profile = _profile.WithCharacter(characterId);
+        }
+
+        public void SetCharacterDetails(string characterName, int characterAge)
+        {
+            _profile = _profile.WithCharacterDetails(characterName, characterAge);
         }
 
         public void SelectStarter(string starterId)

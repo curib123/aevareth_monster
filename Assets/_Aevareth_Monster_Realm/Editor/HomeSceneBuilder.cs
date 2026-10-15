@@ -35,7 +35,8 @@ namespace Aevareth.Editor
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
-                Sprite backdrop = RequireAsset<Sprite>(Art + "/realm-backdrop.png");
+                Sprite backdrop = RequireAsset<Sprite>(File.Exists(Art + "/medieval-sanctuary.png")
+                    ? Art + "/medieval-sanctuary.png" : Art + "/realm-backdrop.png");
                 Sprite ornament = RequireAsset<Sprite>(Art + "/ornate-frame.png");
                 Sprite wanderer = RequireAsset<Sprite>(Art + "/wanderer.png");
                 Sprite wayfarer = RequireAsset<Sprite>(Art + "/wayfarer.png");
@@ -191,6 +192,7 @@ namespace Aevareth.Editor
             var screen = new SerializedObject(canvasObject.GetComponent<HomeScreen>());
             Set(screen, "_characterName", characterName);
             Set(screen, "_starterName", starterName);
+            Set(screen, "_identityLabel", subtitle);
             Set(screen, "_characterPortrait", characterPortrait);
             Set(screen, "_starterPortrait", starterPortrait);
             Set(screen, "_wandererSprite", wanderer);
@@ -205,7 +207,7 @@ namespace Aevareth.Editor
             screen.FindProperty("_titleScenePath").stringValue = TitlePath;
             screen.ApplyModifiedPropertiesWithoutUndo();
 
-            var events = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule))
+            var events = new GameObject("EventSystem", typeof(EventSystem), typeof(JourneyInputModule))
                 .GetComponent<EventSystem>();
             ConfigureInput(events.GetComponent<InputSystemUIInputModule>());
             events.GetComponent<InputSystemUIInputModule>().deselectOnBackgroundClick = false;

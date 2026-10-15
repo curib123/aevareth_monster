@@ -94,6 +94,22 @@ namespace Aevareth.Editor
             }
         }
 
+        public static void BuildTitle()
+        {
+            SceneSetup[] previousScenes = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                BuildOnboarding(AssetDatabase.LoadAssetAtPath<Sprite>(Art + "/onboarding-cover.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>(Art + "/Aevareth Monster Realm Crystal Emblem.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>(GradientPath));
+                AssetDatabase.SaveAssets();
+            }
+            finally
+            {
+                RestoreScenes(previousScenes);
+            }
+        }
+
         private static void BuildAppRoot()
         {
             GameObject root = new GameObject("AppRoot", typeof(AppRoot));
@@ -219,7 +235,7 @@ namespace Aevareth.Editor
             colors.disabledColor = new Color(0.65f, 0.67f, 0.70f, 0.70f);
             colors.fadeDuration = 0.12f;
             button.colors = colors;
-            Text label = CreateText("Label", buttonImage.rectTransform, "BEGIN YOUR JOURNEY", 40, FontStyle.Bold);
+            Text label = CreateText("Label", buttonImage.rectTransform, "CONTINUE", 40, FontStyle.Bold);
             label.color = new Color(0.13f, 0.17f, 0.23f);
             label.GetComponent<Shadow>().enabled = false;
             RectTransform labelRect = label.rectTransform;
@@ -242,14 +258,12 @@ namespace Aevareth.Editor
             layout.ApplyModifiedPropertiesWithoutUndo();
             SerializedObject screen = new SerializedObject(canvasObject.GetComponent<OnboardingScreen>());
             screen.FindProperty("_beginButton").objectReferenceValue = button;
-            screen.FindProperty("_mainMenuScenePath").stringValue = HomePath;
             screen.FindProperty("_characterScenePath").stringValue = CharacterPath;
-            screen.FindProperty("_starterScenePath").stringValue = StarterPath;
             screen.FindProperty("_beginLabel").objectReferenceValue = label;
             screen.FindProperty("_errorLabel").objectReferenceValue = errorLabel;
             screen.ApplyModifiedPropertiesWithoutUndo();
 
-            EventSystem events = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule))
+            EventSystem events = new GameObject("EventSystem", typeof(EventSystem), typeof(JourneyInputModule))
                 .GetComponent<EventSystem>();
             events.firstSelectedGameObject = button.gameObject;
             InputSystemUIInputModule module = events.GetComponent<InputSystemUIInputModule>();

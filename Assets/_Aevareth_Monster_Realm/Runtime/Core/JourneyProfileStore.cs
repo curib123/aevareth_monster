@@ -14,6 +14,8 @@ namespace Aevareth.Core
             public int version;
             public string characterId;
             public string starterId;
+            public string characterName;
+            public int characterAge;
         }
 
         public string FilePath { get; }
@@ -36,10 +38,13 @@ namespace Aevareth.Core
             try
             {
                 ProfileData data = JsonUtility.FromJson<ProfileData>(json);
-                if (data == null || data.version != JourneyProfile.CurrentSchemaVersion)
+                if (data == null || (data.version != 1 && data.version != JourneyProfile.CurrentSchemaVersion))
                     return new JourneyProfile();
 
-                return new JourneyProfile(data.characterId, data.starterId);
+                // Legacy choices remain intact until the owner explicitly saves the missing details.
+                return data.version == 1
+                    ? new JourneyProfile(data.characterId, data.starterId)
+                    : new JourneyProfile(data.characterId, data.starterId, data.characterName, data.characterAge);
             }
             catch (ArgumentException)
             {
@@ -60,7 +65,9 @@ namespace Aevareth.Core
             {
                 version = profile.SchemaVersion,
                 characterId = profile.CharacterId,
-                starterId = profile.StarterId
+                starterId = profile.StarterId,
+                characterName = profile.CharacterName,
+                characterAge = profile.CharacterAge
             };
             string temporaryPath = FilePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try

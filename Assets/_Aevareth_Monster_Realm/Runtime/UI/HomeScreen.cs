@@ -12,6 +12,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private Text _characterName;
         [SerializeField] private Text _starterName;
+        [SerializeField] private Text _identityLabel;
         [SerializeField] private Image _characterPortrait;
         [SerializeField] private Image _starterPortrait;
         [SerializeField] private Sprite _wandererSprite;
@@ -80,7 +81,9 @@ namespace Aevareth.UI
                 case "aquafin": starter = "Aquafin"; starterSprite = _aquafinSprite; break;
                 case "flampio": starter = "Flampio"; starterSprite = _flampioSprite; break;
             }
-            if (_characterName != null) _characterName.text = character;
+            if (_identityLabel != null) _identityLabel.text = profile.HasCharacterDetails
+                ? $"{character} · Age {profile.CharacterAge}" : "Your next chapter starts here.";
+            if (_characterName != null) _characterName.text = profile.HasCharacterDetails ? profile.CharacterName : character;
             if (_starterName != null) _starterName.text = starter;
             SetPortrait(_characterPortrait, characterSprite);
             SetPortrait(_starterPortrait, starterSprite);

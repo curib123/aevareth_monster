@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Globalization;
 using Aevareth.Core;
 using UnityEngine;
 using UnityEngine.Events;
@@ -27,6 +29,9 @@ namespace Aevareth.UI
         [SerializeField] private Text _detailTitle;
         [SerializeField] private Text _detailDescription;
         [SerializeField] private Text _errorLabel;
+        [SerializeField] private InputField _nameInput;
+        [SerializeField] private InputField _ageInput;
+        [SerializeField] private CompanionCarousel _companionCarousel;
         [SerializeField] private string _nextScenePath;
         [SerializeField] private string _backScenePath;
         [SerializeField] private Color _selectedColor = new Color(0.91f, 0.79f, 0.53f);
@@ -40,6 +45,7 @@ namespace Aevareth.UI
         private Button _listeningBackButton;
         private string _selectedId;
         private bool _isLoading;
+        private Coroutine _portraitAnimation;
 
         public string SelectedId => _selectedId;
         public bool IsLoading => _isLoading;
@@ -67,6 +73,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if (_portraitAnimation != null) StopCoroutine(_portraitAnimation);
+            _portraitAnimation = null;
             UnbindButtons();
         }
 
@@ -101,6 +109,10 @@ namespace Aevareth.UI
                 ShowError("Choose an option before continuing.");
                 return;
             }
+            string characterName = string.Empty;
+            int characterAge = 0;
+            if (_isCharacterSelection && !TryGetCharacterDetails(out characterName, out characterAge))
+                return;
             if (!CanLoadScene(_nextScenePath))
                 return;
 
@@ -113,12 +125,18 @@ namespace Aevareth.UI
                 if (_isCharacterSelection)
                 {
                     root.SelectCharacter(_selectedId);
+                    root.SetCharacterDetails(characterName, characterAge);
+                    if (!root.SaveProfile())
+                    {
+                        FailAction("Your adventurer could not be saved. Please try again.");
+                        return;
+                    }
                 }
                 else
                 {
-                    if (!root.Profile.HasCharacter)
+                    if (!root.Profile.HasCharacterDetails)
                     {
-                        FailAction("Choose your adventurer before your starter.");
+                        FailAction("Save your adventurer's name and age before choosing a companion.");
                         return;
                     }
 
@@ -171,7 +189,13 @@ namespace Aevareth.UI
             else if (Array.IndexOf(_choiceIds, _selectedId) < 0)
                 _selectedId = _choiceIds[0];
 
-            RefreshPresentation();
+            if (_isCharacterSelection)
+            {
+                if (_nameInput != null) _nameInput.SetTextWithoutNotify(profile.CharacterName);
+                if (_ageInput != null) _ageInput.SetTextWithoutNotify(profile.CharacterAge > 0
+                    ? profile.CharacterAge.ToString(CultureInfo.InvariantCulture) : string.Empty);
+            }
+            RefreshPresentation(true);
         }
 
         private bool ValidateChoices()
@@ -198,7 +222,7 @@ namespace Aevareth.UI
                 : JourneyProfile.IsValidStarterId(id);
         }
 
-        private void RefreshPresentation()
+        private void RefreshPresentation(bool immediate = false)
         {
             for (int i = 0; i < _choiceIds.Length; i++)
             {
@@ -230,9 +254,88 @@ namespace Aevareth.UI
             if (_detailDescription != null)
                 _detailDescription.text = description;
             if (_confirmLabel != null)
-                _confirmLabel.text = _isCharacterSelection ? "CONTINUE" : "BEGIN TOGETHER";
+                _confirmLabel.text = _isCharacterSelection ? "SAVE & CONTINUE" : "BEGIN TOGETHER";
             if (_confirmButton != null)
                 _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
+            int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
+            if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
+            if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
+        }
+
+        private bool TryGetCharacterDetails(out string characterName, out int characterAge)
+        {
+            characterName = _nameInput != null ? _nameInput.text : string.Empty;
+            characterAge = 0;
+            if (_nameInput == null || _ageInput == null)
+            {
+                ShowError("Your adventurer details are unavailable. Please return and try again.");
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(characterName))
+            {
+                ShowError("Give your adventurer a name (1–24 characters).");
+                FocusInput(_nameInput);
+                return false;
+            }
+            if (!int.TryParse(_ageInput.text, NumberStyles.None, CultureInfo.InvariantCulture, out characterAge) ||
+                characterAge < 1 || characterAge > 120)
+            {
+                ShowError("Enter an age from 1 to 120.");
+                FocusInput(_ageInput);
+                return false;
+            }
+            try
+            {
+                characterName = new JourneyProfile(_selectedId)
+                    .WithCharacterDetails(characterName, characterAge).CharacterName;
+                return true;
+            }
+            catch (ArgumentException)
+            {
+                ShowError("Use a name from 1 to 24 characters without line breaks.");
+                FocusInput(_nameInput);
+                return false;
+            }
+        }
+
+        private static void FocusInput(InputField field)
+        {
+            field.Select();
+            field.ActivateInputField();
+        }
+
+        private void AnimateCharacterPortraits(int selectedIndex, bool immediate)
+        {
+            if (_choicePortraits == null) return;
+            if (_portraitAnimation != null) StopCoroutine(_portraitAnimation);
+            _portraitAnimation = null;
+            if (immediate || !isActiveAndEnabled)
+            {
+                for (int i = 0; i < _choicePortraits.Length; i++)
+                    if (_choicePortraits[i] != null)
+                        _choicePortraits[i].rectTransform.localScale = Vector3.one * (i == selectedIndex ? 1.025f : 0.97f);
+                return;
+            }
+            _portraitAnimation = StartCoroutine(EasePortraits(selectedIndex));
+        }
+
+        private IEnumerator EasePortraits(int selectedIndex)
+        {
+            var starts = new Vector3[_choicePortraits.Length];
+            for (int i = 0; i < starts.Length; i++)
+                if (_choicePortraits[i] != null) starts[i] = _choicePortraits[i].rectTransform.localScale;
+            float elapsed = 0f;
+            while (elapsed < 0.2f)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float blend = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / 0.2f));
+                for (int i = 0; i < starts.Length; i++)
+                    if (_choicePortraits[i] != null)
+                        _choicePortraits[i].rectTransform.localScale = Vector3.LerpUnclamped(starts[i],
+                            Vector3.one * (i == selectedIndex ? 1.025f : 0.97f), blend);
+                yield return null;
+            }
+            _portraitAnimation = null;
         }
 
         private static void SetImageColor(Image[] images, int index, Color color)
@@ -320,6 +423,8 @@ namespace Aevareth.UI
                 _confirmButton.interactable = interactable && IsKnownChoice(_selectedId);
             if (_backButton != null)
                 _backButton.interactable = interactable;
+            if (_nameInput != null) _nameInput.interactable = interactable;
+            if (_ageInput != null) _ageInput.interactable = interactable;
         }
 
         private void BindButtons()

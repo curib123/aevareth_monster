@@ -14,12 +14,6 @@ namespace Aevareth.UI
         [SerializeField] private Text _errorLabel;
         [SerializeField] private string _characterScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Character Creation/Character Creation.unity";
-        [SerializeField] private string _starterScenePath =
-            "Assets/_Aevareth_Monster_Realm/Scenes/Starter Selection/Starter Selection.unity";
-        // Retain the serialized field so existing scene and builder references remain valid.
-        [SerializeField] private string _mainMenuScenePath =
-            "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
-
         private Button _listeningButton;
         private bool _isLoading;
 
@@ -57,9 +51,8 @@ namespace Aevareth.UI
             if (_isLoading)
                 return;
 
-            AppRoot root = GetOrCreateAppRoot();
-            string destination = root.HasCompleteProfile ? _mainMenuScenePath :
-                root.Profile.HasCharacter ? _starterScenePath : _characterScenePath;
+            GetOrCreateAppRoot();
+            string destination = _characterScenePath;
             if (string.IsNullOrWhiteSpace(destination) ||
                 !Application.CanStreamedLevelBeLoaded(destination))
             {
@@ -97,7 +90,7 @@ namespace Aevareth.UI
             if (_beginLabel == null && _beginButton != null)
                 _beginLabel = _beginButton.GetComponentInChildren<Text>(true);
             if (_beginLabel != null)
-                _beginLabel.text = GetOrCreateAppRoot().HasCompleteProfile ? "Continue" : "Begin Your Journey";
+                _beginLabel.text = "Continue";
         }
 
         private static AppRoot GetOrCreateAppRoot()

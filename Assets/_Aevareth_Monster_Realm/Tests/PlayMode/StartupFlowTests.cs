@@ -161,6 +161,44 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DisablingAndReenablingUiInputRetainsStationaryPointer()
+        {
+            using var inputScope = new BackgroundInputScope();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var ignoreHostState = IgnoreOtherDeviceState(mouse);
+            InputSystem.onEvent += ignoreHostState;
+            try
+            {
+                yield return OpenBootstrap();
+                var button = FindButton("BeginJourneyButton");
+                var rect = (RectTransform)button.transform;
+                var canvas = button.GetComponentInParent<Canvas>();
+                var position = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                    rect.TransformPoint(rect.rect.center));
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+                yield return null;
+
+                var module = EventSystem.current.currentInputModule as
+                    UnityEngine.InputSystem.UI.InputSystemUIInputModule;
+                Assert.That(module, Is.Not.Null);
+                module.enabled = false;
+                yield return null;
+                Assert.That(module.point.action.enabled, Is.False,
+                    "Disabling the input module must release its owned Point action.");
+
+                module.enabled = true;
+                yield return null;
+                yield return ClickButton(mouse, button);
+                yield return WaitForScene(CharacterPath);
+            }
+            finally
+            {
+                InputSystem.onEvent -= ignoreHostState;
+                if (mouse.added) InputSystem.RemoveDevice(mouse);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator KeyboardNavigationSelectsWayfarerAndConfirmsCharacter()
         {
             using var inputScope = new BackgroundInputScope();
@@ -173,6 +211,7 @@ namespace Aevareth.Tests.PlayMode
                 var original = OnlyPersistentAppRoot();
                 FindButton("BeginJourneyButton").onClick.Invoke();
                 yield return WaitForScene(CharacterPath);
+                SetCharacterInputs("Aelia", "21");
 
                 yield return PressKey(keyboard, Key.RightArrow);
                 Assert.That(EventSystem.current.currentSelectedGameObject,
@@ -188,8 +227,20 @@ namespace Aevareth.Tests.PlayMode
 
                 Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wayfarer"));
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
-                Assert.That(File.Exists(ProfilePath), Is.False,
-                    "Confirming an adventurer must leave the starter choice uncommitted.");
+                var saved = new JourneyProfileStore(ProfilePath).Load();
+                Assert.That(saved.CharacterId, Is.EqualTo("wayfarer"));
+                Assert.That(saved.CharacterName, Is.EqualTo("Aelia"));
+                Assert.That(saved.CharacterAge, Is.EqualTo(21));
+                Assert.That(saved.StarterId, Is.Empty,
+                    "The character details must be saved before a companion is confirmed.");
+
+                yield return PressKey(keyboard, Key.RightArrow);
+                Assert.That(EventSystem.current.currentSelectedGameObject,
+                    Is.SameAs(FindButton("StarterChoice_aquafin").gameObject));
+                yield return PressKey(keyboard, Key.Enter);
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin" &&
+                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 0.5f) < 0.015f,
+                    "Keyboard navigation should select and center the next companion.");
             }
             finally
             {
@@ -216,20 +267,19 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(button, Is.Not.Null, "Onboarding should expose Begin Your Journey.");
                 yield return ClickButton(mouse, button);
 
-                yield return WaitFor(() => SceneManager.GetActiveScene().path == CharacterPath,
-                    "A pointer click should activate character selection through the UI raycaster.");
-                yield return null;
+                yield return WaitForScene(CharacterPath);
+                SetCharacterInputs("Aelia", "21");
                 yield return ClickButton(mouse, FindButton("CharacterChoice_wayfarer"));
                 Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("wayfarer"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
-                yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
-                Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("flampio"));
+                yield return ClickButton(mouse, FindButton("StarterChoice_leafkit"));
+                Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("leafkit"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(HomePath);
 
                 Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wayfarer"));
-                Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("flampio"));
+                Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("leafkit"));
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
             }
             finally
@@ -247,6 +297,7 @@ namespace Aevareth.Tests.PlayMode
             var original = OnlyPersistentAppRoot();
             FindButton("BeginJourneyButton").onClick.Invoke();
             yield return WaitForScene(CharacterPath);
+            SetCharacterInputs("Aelia", "21");
 
             FindButton("CharacterChoice_wayfarer").onClick.Invoke();
             FindButton("ConfirmSelectionButton").onClick.Invoke();
@@ -285,7 +336,7 @@ namespace Aevareth.Tests.PlayMode
                     "Repeated confirmation during loading should open Home once.");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
                 Assert.That(AppRoot.Instance.HasCompleteProfile, Is.True);
-                AssertHomeDestination("Wayfarer", "Aquafin");
+                AssertHomeDestination("Aelia", "Aquafin");
 
                 var saved = new JourneyProfileStore(ProfilePath).Load();
                 Assert.That(saved.CharacterId, Is.EqualTo("wayfarer"));
@@ -298,11 +349,16 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wayfarer"));
                 Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("aquafin"));
                 FindButton("BeginJourneyButton").onClick.Invoke();
+                yield return WaitForScene(CharacterPath);
+                AssertCharacterInputs("Aelia", "21");
+                FindButton("ConfirmSelectionButton").onClick.Invoke();
+                yield return WaitForScene(StarterPath);
+                FindButton("ConfirmSelectionButton").onClick.Invoke();
                 yield return WaitForScene(HomePath);
-                AssertHomeDestination("Wayfarer", "Aquafin");
+                AssertHomeDestination("Aelia", "Aquafin");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(resumed));
                 Assert.That(homeLoads, Is.EqualTo(2),
-                    "Continue should return directly to Home after a completed journey reloads.");
+                    "Confirming the restored character and companion should return to Home.");
             }
             finally
             {
@@ -311,19 +367,20 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator UnsavedStarterDraftReturnsToStarterSelectionFromOnboarding()
+        public IEnumerator UnsavedStarterDraftReturnsThroughCharacterSelectionFromOnboarding()
         {
             yield return OpenBootstrap();
             var original = OnlyPersistentAppRoot();
             FindButton("BeginJourneyButton").onClick.Invoke();
             yield return WaitForScene(CharacterPath);
+            SetCharacterInputs("Aelia", "21");
             FindButton("CharacterChoice_wayfarer").onClick.Invoke();
             FindButton("ConfirmSelectionButton").onClick.Invoke();
             yield return WaitForScene(StarterPath);
             FindButton("StarterChoice_aquafin").onClick.Invoke();
             Assert.That(AppRoot.Instance.HasCompleteProfile, Is.False,
                 "An unconfirmed starter draft must not unlock Continue to Home.");
-            Assert.That(File.Exists(ProfilePath), Is.False);
+            Assert.That(new JourneyProfileStore(ProfilePath).Load().StarterId, Is.Empty);
 
             FindButton("BackButton").onClick.Invoke();
             yield return WaitForScene(CharacterPath);
@@ -331,25 +388,41 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(OnboardingPath);
 
             FindButton("BeginJourneyButton").onClick.Invoke();
+            yield return WaitForScene(CharacterPath);
+            AssertCharacterInputs("Aelia", "21");
+            FindButton("ConfirmSelectionButton").onClick.Invoke();
             yield return WaitForScene(StarterPath);
 
             Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
             Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("aquafin"));
             Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wayfarer"));
-            Assert.That(AppRoot.Instance.HasCompleteProfile, Is.False);
-            Assert.That(File.Exists(ProfilePath), Is.False,
-                "Returning through the title must not save an unconfirmed starter.");
+            Assert.That(AppRoot.Instance.Profile.HasCharacterDetails, Is.True);
+            Assert.That(File.Exists(ProfilePath), Is.True,
+                "Returning through character selection must keep the saved character details.");
         }
 
         [UnityTest]
-        public IEnumerator SavedCharacterResumesAtStarterSelection()
+        public IEnumerator ContinueOpensCharacterSelectionForSavedProfile()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21));
+            yield return OpenBootstrap();
+
+            FindButton("BeginJourneyButton").onClick.Invoke();
+            yield return WaitForScene(CharacterPath);
+            AssertCharacterInputs("Aelia", "21");
+            Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("wanderer"));
+            Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("flampio"));
+        }
+
+        [UnityTest]
+        public IEnumerator SavedCharacterResumesAtCharacterSelection()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer"));
             yield return OpenBootstrap();
             var original = OnlyPersistentAppRoot();
 
             FindButton("BeginJourneyButton").onClick.Invoke();
-            yield return WaitForScene(StarterPath);
+            yield return WaitForScene(CharacterPath);
 
             Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wanderer"));
             Assert.That(AppRoot.Instance.Profile.StarterId, Is.Empty);
@@ -360,7 +433,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices()
         {
-            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer", "aquafin"));
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer", "aquafin", "Aelia", 21));
             using var inputScope = new BackgroundInputScope();
             var mouse = InputSystem.AddDevice<Mouse>();
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
@@ -372,8 +445,13 @@ namespace Aevareth.Tests.PlayMode
                 var begin = FindButton("BeginJourneyButton");
                 Assert.That(begin.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
                 yield return ClickButton(mouse, begin);
+                yield return WaitForScene(CharacterPath);
+                AssertCharacterInputs("Aelia", "21");
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(HomePath);
-                AssertHomeDestination("Wayfarer", "Aquafin");
+                AssertHomeDestination("Aelia", "Aquafin");
 
                 yield return ClickButton(mouse, FindButton("EditPartyButton"));
                 yield return WaitForScene(CharacterPath);
@@ -381,11 +459,12 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("CharacterChoice_wanderer"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
+                yield return ScrollToLastStarter(mouse);
                 yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(HomePath);
 
-                AssertHomeDestination("Wanderer", "Flampio");
+                AssertHomeDestination("Aelia", "Flampio");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
                 var saved = new JourneyProfileStore(ProfilePath).Load();
                 Assert.That(saved.CharacterId, Is.EqualTo("wanderer"));
@@ -402,7 +481,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeReturnToTitleAndContinueUsePointerWithSavedChoices()
         {
-            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio"));
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21));
             using var inputScope = new BackgroundInputScope();
             var mouse = InputSystem.AddDevice<Mouse>();
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
@@ -412,17 +491,26 @@ namespace Aevareth.Tests.PlayMode
                 yield return OpenBootstrap();
                 var original = OnlyPersistentAppRoot();
                 yield return ClickButton(mouse, FindButton("BeginJourneyButton"));
+                yield return WaitForScene(CharacterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(HomePath);
-                AssertHomeDestination("Wanderer", "Flampio");
+                AssertHomeDestination("Aelia", "Flampio");
 
                 yield return ClickButton(mouse, FindButton("ReturnToTitleButton"));
                 yield return WaitForScene(OnboardingPath);
                 var begin = FindButton("BeginJourneyButton");
                 Assert.That(begin.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
                 yield return ClickButton(mouse, begin);
+                yield return WaitForScene(CharacterPath);
+                AssertCharacterInputs("Aelia", "21");
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(HomePath);
 
-                AssertHomeDestination("Wanderer", "Flampio");
+                AssertHomeDestination("Aelia", "Flampio");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
                 Assert.That(AppRoot.Instance.HasCompleteProfile, Is.True);
                 var saved = new JourneyProfileStore(ProfilePath).Load();
@@ -437,8 +525,236 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator InvalidCharacterDetailsBlockNavigationAndDoNotCreateASave()
+        {
+            yield return OpenBootstrap();
+            FindButton("BeginJourneyButton").onClick.Invoke();
+            yield return WaitForScene(CharacterPath);
+
+            var invalidDetails = new[]
+            {
+                new[] { "", "" },
+                new[] { "   ", "21" },
+                new[] { "Aelia", "" },
+                new[] { "Aelia", "0" },
+                new[] { "Aelia", "121" }
+            };
+            foreach (var details in invalidDetails)
+            {
+                SetCharacterInputs(details[0], details[1]);
+                FindButton("ConfirmSelectionButton", false).onClick.Invoke();
+                yield return null;
+
+                Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(CharacterPath),
+                    "Missing or invalid character details must keep the form open.");
+                Assert.That(CurrentChoiceScreen().IsLoading, Is.False);
+                Assert.That(File.Exists(ProfilePath), Is.False,
+                    "An invalid character form must not create a journey save.");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TypedCharacterDetailsSaveBeforeCompanionAndRestoreOnBack()
+        {
+            using var inputScope = new BackgroundInputScope();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var ignoreHostState = IgnoreOtherDeviceState(mouse);
+            InputSystem.onEvent += ignoreHostState;
+            try
+            {
+                yield return OpenBootstrap();
+                yield return ClickButton(mouse, FindButton("BeginJourneyButton"));
+                yield return WaitForScene(CharacterPath);
+                yield return TypeIntoInput(mouse, FindCharacterInput("CharacterNameInput"), "Aelia");
+                yield return TypeIntoInput(mouse, FindCharacterInput("CharacterAgeInput"), "21");
+                yield return ClickButton(mouse, FindButton("CharacterChoice_wayfarer"));
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+
+                var saved = new JourneyProfileStore(ProfilePath).Load();
+                Assert.That(saved.CharacterId, Is.EqualTo("wayfarer"));
+                Assert.That(saved.CharacterName, Is.EqualTo("Aelia"));
+                Assert.That(saved.CharacterAge, Is.EqualTo(21));
+                Assert.That(saved.StarterId, Is.Empty);
+                Assert.That(saved.HasCharacterDetails, Is.True);
+                Assert.That(saved.IsComplete, Is.False,
+                    "Save & Continue must persist the character before choosing a companion.");
+
+                yield return ClickButton(mouse, FindButton("BackButton"));
+                yield return WaitForScene(CharacterPath);
+                AssertCharacterInputs("Aelia", "21");
+                Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("wayfarer"));
+            }
+            finally
+            {
+                InputSystem.onEvent -= ignoreHostState;
+                if (mouse.added) InputSystem.RemoveDevice(mouse);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator LegacyContinueRepairsDetailsWithoutLosingSavedChoices()
+        {
+            const string legacy = "{\"version\":1,\"characterId\":\"wanderer\",\"starterId\":\"aquafin\"}";
+            File.WriteAllText(ProfilePath, legacy);
+            yield return OpenBootstrap();
+            FindButton("BeginJourneyButton").onClick.Invoke();
+            yield return WaitForScene(CharacterPath);
+
+            Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("wanderer"));
+            Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("aquafin"));
+            AssertCharacterInputs("", "");
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(legacy),
+                "Opening an old journey must preserve its original save until details are confirmed.");
+
+            SetCharacterInputs("Aelia", "21");
+            FindButton("ConfirmSelectionButton").onClick.Invoke();
+            yield return WaitForScene(StarterPath);
+
+            Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("aquafin"));
+            var saved = new JourneyProfileStore(ProfilePath).Load();
+            Assert.That(saved.CharacterId, Is.EqualTo("wanderer"));
+            Assert.That(saved.StarterId, Is.EqualTo("aquafin"));
+            Assert.That(saved.CharacterName, Is.EqualTo("Aelia"));
+            Assert.That(saved.CharacterAge, Is.EqualTo(21));
+        }
+
+        [UnityTest]
+        public IEnumerator CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion()
+        {
+            new JourneyProfileStore(ProfilePath).Save(
+                new JourneyProfile("wanderer", characterName: "Aelia", characterAge: 21));
+            using var inputScope = new BackgroundInputScope();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var ignoreHostState = IgnoreOtherDeviceState(mouse);
+            InputSystem.onEvent += ignoreHostState;
+            try
+            {
+                yield return OpenBootstrap();
+                yield return ClickButton(mouse, FindButton("BeginJourneyButton"));
+                yield return WaitForScene(CharacterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return DragCompanionsToMiddle(mouse);
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin" &&
+                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 0.5f) < 0.015f,
+                    "Dragging halfway must select and snap to the nearest companion.");
+                Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("aquafin"));
+                Assert.That(new JourneyProfileStore(ProfilePath).Load().StarterId, Is.Empty,
+                    "Carousel movement is a draft until the companion is confirmed.");
+
+                yield return ScrollToLastStarter(mouse);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(HomePath);
+                AssertHomeDestination("Aelia", "Flampio");
+                Assert.That(new JourneyProfileStore(ProfilePath).Load().StarterId, Is.EqualTo("flampio"));
+
+                yield return ClickButton(mouse, FindButton("EditPartyButton"));
+                yield return WaitForScene(CharacterPath);
+                yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
+                yield return WaitForScene(StarterPath);
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio" &&
+                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 1f) < 0.015f,
+                    "Returning to the companion screen must center the saved companion.");
+            }
+            finally
+            {
+                InputSystem.onEvent -= ignoreHostState;
+                if (mouse.added) InputSystem.RemoveDevice(mouse);
+            }
+        }
+
         private static string ProfilePath =>
             Path.Combine(Application.persistentDataPath, "journey-profile.json");
+
+        private static InputField FindCharacterInput(string name)
+        {
+            var input = Resources.FindObjectsOfTypeAll<InputField>().SingleOrDefault(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene() && candidate.name == name);
+            Assert.That(input, Is.Not.Null, $"Character selection should expose {name}.");
+            Assert.That(input.isActiveAndEnabled && input.interactable, Is.True);
+            return input;
+        }
+
+        private static void SetCharacterInputs(string characterName, string characterAge)
+        {
+            FindCharacterInput("CharacterNameInput").text = characterName;
+            FindCharacterInput("CharacterAgeInput").text = characterAge;
+        }
+
+        private static void AssertCharacterInputs(string characterName, string characterAge)
+        {
+            Assert.That(FindCharacterInput("CharacterNameInput").text, Is.EqualTo(characterName));
+            Assert.That(FindCharacterInput("CharacterAgeInput").text, Is.EqualTo(characterAge));
+        }
+
+        private static ScrollRect FindCarousel()
+        {
+            var scroll = Resources.FindObjectsOfTypeAll<ScrollRect>().SingleOrDefault(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene() &&
+                candidate.name == "Companion Carousel Viewport");
+            Assert.That(scroll, Is.Not.Null, "Companion selection should expose its scrollable gallery.");
+            Assert.That(scroll.content, Is.Not.Null);
+            Assert.That(scroll.viewport, Is.Not.Null);
+            Assert.That(scroll.content.rect.width, Is.GreaterThan(scroll.viewport.rect.width));
+            return scroll;
+        }
+
+        private static IEnumerator TypeIntoInput(Mouse mouse, InputField input, string text)
+        {
+            yield return ClickRect(mouse, (RectTransform)input.transform);
+            yield return WaitFor(() => input.isFocused, "A pointer click should focus the character input.");
+            foreach (char character in text)
+            {
+                // Legacy uGUI consumes GUI key events; QueueTextEvent only invokes Keyboard.onTextInput.
+                // Exercise InputField's key processing after focusing through the actual UI raycaster.
+                input.ProcessEvent(new Event { type = EventType.KeyDown, character = character });
+                yield return null;
+            }
+            Assert.That(input.text, Is.EqualTo(text), "GUI text events must reach the focused input field.");
+        }
+
+        private static IEnumerator DragCompanionsToMiddle(Mouse mouse)
+        {
+            Canvas.ForceUpdateCanvases();
+            var scroll = FindCarousel();
+            var canvas = scroll.GetComponentInParent<Canvas>();
+            var start = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(scroll.viewport.rect.center));
+            float distance = (scroll.content.rect.width - scroll.viewport.rect.width) * 0.5f;
+            var end = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(scroll.viewport.rect.center + Vector2.left * distance));
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = start });
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = start }.WithButton(MouseButton.Left));
+            yield return null;
+            for (int step = 1; step <= 8; step++)
+            {
+                InputSystem.QueueStateEvent(mouse,
+                    new MouseState { position = Vector2.Lerp(start, end, step / 8f) }.WithButton(MouseButton.Left));
+                yield return null;
+            }
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = end });
+            yield return null;
+        }
+
+        private static IEnumerator ScrollToLastStarter(Mouse mouse)
+        {
+            Canvas.ForceUpdateCanvases();
+            var scroll = FindCarousel();
+            var canvas = scroll.GetComponentInParent<Canvas>();
+            var position = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(scroll.viewport.rect.center));
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position, scroll = new Vector2(0f, 12000f) });
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+            yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio" &&
+                Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 1f) < 0.015f,
+                "A mouse wheel gesture must select and center the last companion.");
+        }
 
         private static void AssertHomeDestination(string characterName, string starterName)
         {
@@ -469,12 +785,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(label.text, Is.EqualTo(expectedText));
         }
 
-        private static Button FindButton(string name)
+        private static Button FindButton(string name, bool requireInteractable = true)
         {
             var button = Resources.FindObjectsOfTypeAll<Button>().SingleOrDefault(candidate =>
                 candidate.gameObject.scene == SceneManager.GetActiveScene() && candidate.name == name);
             Assert.That(button, Is.Not.Null, $"The active scene should expose {name}.");
-            Assert.That(button.interactable, Is.True, $"{name} should be ready for activation.");
+            if (requireInteractable)
+                Assert.That(button.interactable, Is.True, $"{name} should be ready for activation.");
             return button;
         }
 
@@ -491,13 +808,22 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => SceneManager.GetActiveScene().path == path,
                 $"The requested scene should become active: {path}");
             yield return null;
+            yield return WaitFor(() => Resources.FindObjectsOfTypeAll<CanvasGroup>()
+                    .Where(group => group.gameObject.scene == SceneManager.GetActiveScene() && group.isActiveAndEnabled)
+                    .All(group => group.alpha >= 0.99f),
+                "The scene entrance should finish before a user can interact with its visible controls.");
+            yield return null;
         }
 
         private static IEnumerator ClickButton(Mouse mouse, Button button)
         {
+            yield return ClickRect(mouse, (RectTransform)button.transform);
+        }
+
+        private static IEnumerator ClickRect(Mouse mouse, RectTransform rect)
+        {
             Canvas.ForceUpdateCanvases();
-            var rect = (RectTransform)button.transform;
-            var canvas = button.GetComponentInParent<Canvas>();
+            var canvas = rect.GetComponentInParent<Canvas>();
             var position = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
                 rect.TransformPoint(rect.rect.center));
 
@@ -523,40 +849,33 @@ namespace Aevareth.Tests.PlayMode
 
         private sealed class BackgroundInputScope : IDisposable
         {
-            private readonly InputSettings _originalSettings;
-            private readonly HideFlags _originalHideFlags;
-            private readonly InputSettings _testSettings;
+            private readonly InputSettings _settings;
+            private readonly InputSettings.BackgroundBehavior _originalBackgroundBehavior;
+            private readonly InputSettings.EditorInputBehaviorInPlayMode _originalEditorInputBehavior;
 
             public BackgroundInputScope()
             {
-                _originalSettings = InputSystem.settings;
-                _originalHideFlags = _originalSettings.hideFlags;
-                _originalSettings.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                // InputManager.settings destroys exact HideAndDontSave defaults on replacement.
-                // Temporarily take ownership while retaining the hidden and unload-protection flags.
-                if (_originalSettings.hideFlags == HideFlags.HideAndDontSave)
-                    _originalSettings.hideFlags &= ~HideFlags.NotEditable;
-                _testSettings = Object.Instantiate(_originalSettings);
-                _testSettings.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                _testSettings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-                _testSettings.editorInputBehaviorInPlayMode =
+                _settings = InputSystem.settings;
+                _originalBackgroundBehavior = _settings.backgroundBehavior;
+                _originalEditorInputBehavior = _settings.editorInputBehaviorInPlayMode;
+                // Retain the settings object's lifetime and restore only the two temporary preferences.
+                _settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                _settings.editorInputBehaviorInPlayMode =
                     InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-                InputSystem.settings = _testSettings;
             }
 
             public void Dispose()
             {
-                InputSystem.settings = _originalSettings;
-                _originalSettings.hideFlags = _originalHideFlags;
-                Object.DestroyImmediate(_testSettings);
+                _settings.backgroundBehavior = _originalBackgroundBehavior;
+                _settings.editorInputBehaviorInPlayMode = _originalEditorInputBehavior;
             }
         }
 
-        private static Action<InputEventPtr, InputDevice> IgnoreOtherDeviceState(InputDevice testDevice)
+        private static Action<InputEventPtr, InputDevice> IgnoreOtherDeviceState(params InputDevice[] testDevices)
         {
             return (eventPtr, device) =>
             {
-                if (device != testDevice &&
+                if (!testDevices.Contains(device) &&
                     (eventPtr.IsA<StateEvent>() || eventPtr.IsA<DeltaStateEvent>()))
                     eventPtr.handled = true;
             };
