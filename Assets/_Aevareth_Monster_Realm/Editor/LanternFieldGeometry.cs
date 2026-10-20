@@ -21,7 +21,7 @@ namespace Aevareth.Editor
                 node.FieldPosition = position;
             }
             Sprite art = map.ExplorationArt;
-            map.FieldSize = new Vector2(1800f, art != null ? 1800f * art.rect.height / art.rect.width : 3200f);
+            map.FieldSize = new Vector2(3200f, art != null ? 3200f * art.rect.height / art.rect.width : 3200f * 16f / 9f);
             var traces = new Dictionary<string, Vector2[]>(StringComparer.Ordinal);
             if (forest) ForestTraces(traces); else CoastTraces(traces);
             var routes = new List<MapRouteDefinition>();
@@ -55,13 +55,13 @@ namespace Aevareth.Editor
 
         private static Dictionary<string, Vector2> CoastPositions() => new Dictionary<string, Vector2>
         {
-            ["arrival"] = P(475,1338), ["keeper"] = P(478,1257), ["path-brook"] = P(475,1137),
+            ["arrival"] = P(478,1298), ["keeper"] = P(478,1257), ["path-brook"] = P(475,1137),
             ["wild-meadow"] = P(475,1068), ["path-bridge"] = P(478,982), ["wild-canopy"] = P(480,737),
             ["lorekeeper"] = P(477,574), ["wild-ruins"] = P(748,531), ["path-rise"] = P(779,438),
             ["sentinel"] = P(740,350), ["shrine"] = P(828,239), ["guardian"] = P(831,168),
-            ["traveler"] = P(213,1224), ["crossroads"] = P(248,978), ["treasure-cove"] = P(111,899),
+            ["traveler"] = P(320,1212), ["crossroads"] = P(248,978), ["treasure-cove"] = P(111,899),
             ["sparring"] = P(715,992), ["villager"] = P(853,537), ["rival"] = P(538,367),
-            ["beacon"] = P(696,1248), ["echo-pearl"] = P(799,901), ["beacon-vault"] = P(797,1292),
+            ["beacon"] = P(696,1248), ["echo-pearl"] = P(855,1030), ["beacon-vault"] = P(797,1292),
             ["world-passage"] = P(115,170)
         };
 
@@ -97,7 +97,7 @@ namespace Aevareth.Editor
 
         private static void CoastTraces(Dictionary<string, Vector2[]> paths)
         {
-            T(paths,"arrival","keeper", 477,1304, 477,1279);
+            T(paths,"arrival","keeper", 478,1285, 478,1270);
             T(paths,"keeper","path-brook", 478,1225, 472,1182);
             T(paths,"path-brook","wild-meadow", 477,1107, 476,1085);
             T(paths,"wild-meadow","path-bridge", 471,1033, 467,1005);
@@ -108,8 +108,8 @@ namespace Aevareth.Editor
             T(paths,"path-rise","sentinel", 759,405, 747,376);
             T(paths,"sentinel","shrine", 768,317, 810,282, 840,257);
             T(paths,"shrine","guardian", 845,215, 834,192);
-            T(paths,"keeper","traveler", 425,1243, 363,1242, 306,1246, 258,1233);
-            T(paths,"traveler","crossroads", 244,1178, 287,1125, 301,1063, 278,1010);
+            T(paths,"keeper","traveler", 430,1257, 417,1240, 417,1200, 407,1182, 363,1177, 317,1181, 320,1196);
+            T(paths,"traveler","crossroads", 320,1180, 350,1140, 353,1100, 339,1055, 300,1015);
             T(paths,"crossroads","path-brook", 303,990, 359,1009, 412,1026, 475,1068, 477,1107);
             T(paths,"crossroads","treasure-cove", 190,965, 148,942, 128,920);
             T(paths,"wild-meadow","sparring", 526,1044, 596,1042, 652,1017);
@@ -120,8 +120,9 @@ namespace Aevareth.Editor
             T(paths,"rival","shrine", 562,365, 601,364, 647,356, 691,349, 740,350, 768,317, 810,282, 840,257);
             T(paths,"keeper","beacon", 548,1249, 602,1243, 650,1234);
             T(paths,"beacon","echo-pearl", 650,1234, 609,1198, 575,1144, 543,1103, 526,1044, 596,1042,
-                652,1017, 715,992, 765,970, 798,936);
-            T(paths,"echo-pearl","wild-ruins", 826,846, 846,778, 850,716, 817,677, 831,614, 853,537, 824,549, 790,538);
+                652,1017, 715,992, 765,970, 825,972, 880,990, 880,1010);
+            T(paths,"echo-pearl","wild-ruins", 880,1010, 889,960, 915,930, 916,876, 899,821,
+                851,766, 818,700, 831,614, 853,537, 824,549, 790,538);
             T(paths,"beacon","beacon-vault", 736,1253, 774,1273);
             T(paths,"crossroads","world-passage", 198,953, 148,942, 121,890, 146,835, 171,777, 195,735, 185,687,
                 118,656, 80,607, 91,555, 142,514, 210,487, 214,450, 164,406, 121,362, 106,310,

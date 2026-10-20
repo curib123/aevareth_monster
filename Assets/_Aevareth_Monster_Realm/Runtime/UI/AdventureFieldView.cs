@@ -12,7 +12,7 @@ namespace Aevareth.UI
     /// <summary>Permanent exploration locations over the selected world's painted terrain.</summary>
     public sealed class AdventureFieldView : MonoBehaviour
     {
-        private const float FieldWidth = 1080f;
+        private const float FieldWidth = 3200f;
         private static readonly float[] CaptionOffsets = { 197f, 245f, 300f, -197f, -245f, -300f };
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private Sprite[] _fieldSprites = Array.Empty<Sprite>();
@@ -45,10 +45,7 @@ namespace Aevareth.UI
         [SerializeField] private MapRouteGraphic[] _routes = Array.Empty<MapRouteGraphic>();
         [SerializeField] private Sprite[] _groundSprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
-        // Retained for existing scene serialization; permanent locations and routes now belong to the map.
-        [SerializeField] private Vector2[] _stopPositions = Array.Empty<Vector2>();
-        [SerializeField] private Vector2[] _terrainTrail = Array.Empty<Vector2>();
-        [SerializeField, Min(1f)] private float _fieldHeight = 2046.213f;
+        [SerializeField, Min(1f)] private float _fieldHeight = 5688.889f;
 
         private MapNodeDefinition[] _displayedNodes = Array.Empty<MapNodeDefinition>();
         private UnityAction[] _stopActions = Array.Empty<UnityAction>();
@@ -76,6 +73,7 @@ namespace Aevareth.UI
         private Vector2 ContentSize => _content != null ? _content.sizeDelta : new Vector2(FieldWidth, _fieldHeight);
 
         public void ConfigureSession(WorldSession session) => _session = session;
+        public void ApplyLayout() => ApplyOverlayLayout();
         public void SetFacing(NodeFacing facing)
         {
             if (_avatar != null) _avatar.SetFacing(facing);
@@ -163,7 +161,7 @@ namespace Aevareth.UI
             SetEnvironment();
             if (_travelling) return;
             BuildStops();
-            ShowFeedback("Follow connected golden stops. Tap your current stop to explore.");
+            ShowFeedback("Drag to look around. Follow the trail; tap your current stop to explore.");
             SetInteraction(CanInteract());
             if (changedLocation && IsOpen)
             {
@@ -355,6 +353,11 @@ namespace Aevareth.UI
                 ConfigureStop(i, node);
             }
             BuildRoutes();
+            // Landmark hit areas take priority where a traced trail passes close to another location.
+            for (int i = 0; i < _displayedNodes.Length && i < _stopRoots.Length; i++)
+                if (_stopRoots[i] != null && _displayedNodes[i] != null &&
+                    !_displayedNodes[i].Id.StartsWith("trail-", StringComparison.Ordinal))
+                    _stopRoots[i].SetAsLastSibling();
             ConfigureNavigation();
             RefreshCaptions();
             if (isActiveAndEnabled) BindButtons();
@@ -399,10 +402,12 @@ namespace Aevareth.UI
             bool unlocked = _owner != null && _owner.IsNodeUnlocked(node);
             bool current = _current != null && node.Id == _current.Id;
             bool hasEvent = _session == null || _session.HasNodeEvent(_map, node);
+            bool quiet = node.Id.StartsWith("trail-", StringComparison.Ordinal);
             if (index < _stopButtons.Length && _stopButtons[index] != null)
             {
                 _stopButtons[index].name = "FieldStop_" + node.Id;
-                if (_stopButtons[index].transform is RectTransform hit) hit.sizeDelta = new Vector2(140f, 110f);
+                if (_stopButtons[index].transform is RectTransform hit)
+                    hit.sizeDelta = quiet ? new Vector2(88f, 80f) : new Vector2(140f, 110f);
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
                 if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
                 nodeView.Configure(this, node.Id);
@@ -429,7 +434,7 @@ namespace Aevareth.UI
             if (index < _stopRings.Length && _stopRings[index] != null)
             {
                 Image ring = _stopRings[index];
-                ring.rectTransform.localScale = new Vector3(0.68f, 0.68f, 1f);
+                ring.rectTransform.localScale = Vector3.one * (quiet ? 0.38f : 0.68f);
                 ring.color = current ? new Color(0.3f, 0.92f, 1f) : unlocked
                     ? new Color(1f, 0.83f, 0.42f) : new Color(0.61f, 0.58f, 0.49f);
                 if (_stopHalos[index] == null)
@@ -444,7 +449,7 @@ namespace Aevareth.UI
                 _stopHalos[index].enabled = current;
             }
             Transform shadow = root.Find("Landing Edge");
-            if (shadow != null) shadow.localScale = new Vector3(0.68f, 0.68f, 1f);
+            if (shadow != null) shadow.localScale = Vector3.one * (quiet ? 0.38f : 0.68f);
             if (index < _stopSymbols.Length && _stopSymbols[index] != null)
             {
                 MapElementGraphic symbol = _stopSymbols[index];
@@ -461,7 +466,9 @@ namespace Aevareth.UI
             if (index < _stopPortraits.Length && _stopPortraits[index] != null)
             {
                 Image portrait = _stopPortraits[index];
-                SetGroundedPortrait(portrait, NodePortrait(node), Vector2.zero, new Vector2(108f, 134f));
+                Vector2 size = node.Trigger == NodeTrigger.Boss ? new Vector2(150f, 150f)
+                    : node.Trigger == NodeTrigger.Wild ? new Vector2(112f, 112f) : new Vector2(96f, 128f);
+                SetGroundedPortrait(portrait, NodePortrait(node), Vector2.zero, size);
                 portrait.enabled = portrait.sprite != null && !current && hasEvent;
                 portrait.color = unlocked ? Color.white : new Color(0.65f, 0.69f, 0.71f, 0.9f);
             }
@@ -847,7 +854,8 @@ namespace Aevareth.UI
                 MapNodeDefinition node = _displayedNodes[i];
                 if (node == null || _stopRoots[i] == null) continue;
                 bool visible = node.Id == _hoveredNode || (_current != null && (node.Id == _current.Id ||
-                    (HasNeighbor(_current, node.Id) && (_owner == null || _owner.IsNodeUnlocked(node)))));
+                    (!node.Id.StartsWith("trail-", StringComparison.Ordinal) && HasNeighbor(_current, node.Id) &&
+                        (_owner == null || _owner.IsNodeUnlocked(node)))));
                 if (i < _stopLabels.Length && _stopLabels[i] != null) _stopLabels[i].gameObject.SetActive(visible);
                 if (i < _stopTypes.Length && _stopTypes[i] != null) _stopTypes[i].gameObject.SetActive(visible);
                 Transform plate = _stopRoots[i].Find("Field Location Nameplate");
@@ -877,7 +885,7 @@ namespace Aevareth.UI
             Overlay(_navigation, new Vector2(0.5f, 0f), new Vector2(0f, 68f + bottom));
             Overlay(_feedbackRoot, new Vector2(0.5f, 0f), new Vector2(0f, 175f + bottom));
             SetEnvironment();
-            if (_camera != null && _current != null) _camera.Focus(GetNodePosition(_current.Id));
+            if (_camera != null && _current != null) _camera.Focus(GetNodePosition(_current.Id), !Application.isPlaying);
         }
 
         private static void Overlay(RectTransform rect, Vector2 anchor, Vector2 position)

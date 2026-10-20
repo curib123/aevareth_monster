@@ -168,7 +168,7 @@ namespace Aevareth.Editor
                 modalOverlay.color = Color.clear;
                 modalOverlay.raycastTarget = true;
                 Image modalBackdrop = CreateImage("Adventure Dialogue Environment", modalOverlay.transform,
-                    ImportSprite(Root + "/Art/Worlds/Reference/grass-field.png"));
+                    maps[0].ExplorationArt);
                 Stretch(modalBackdrop.rectTransform);
                 modalBackdrop.preserveAspect = false;
                 Image modalShade = CreateImage("Dialogue Atmosphere Shade", modalOverlay.transform, null);

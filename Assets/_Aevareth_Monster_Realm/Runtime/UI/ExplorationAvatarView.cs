@@ -137,12 +137,18 @@ namespace Aevareth.UI
                 Sprite sprite = Sprite.Create(Atlas, frame.Pixels, frame.Pivot, 100f, 0, SpriteMeshType.FullRect);
                 sprite.name = _characterId + "_" + i;
                 sprite.hideFlags = HideFlags.HideAndDontSave;
-                if (frame.Outline != null && frame.Outline.Length >= 3)
+                // Unity permits runtime mesh overrides; editor previews use the tightly cropped pose rectangle.
+                if (Application.isPlaying && frame.Outline != null && frame.Outline.Length >= 3)
                 {
                     var vertices = new Vector2[frame.Outline.Length];
                     var triangles = new ushort[(vertices.Length - 2) * 3];
                     for (int point = 0; point < vertices.Length; point++)
-                        vertices[point] = (frame.Outline[point] - sprite.pivot) / 100f;
+                    {
+                        // OverrideGeometry takes sprite-local pixels and applies the pivot/PPU conversion itself.
+                        Vector2 pixel = new Vector2(Mathf.Clamp(frame.Outline[point].x, 0.01f, sprite.rect.width - 0.01f),
+                            Mathf.Clamp(frame.Outline[point].y, 0.01f, sprite.rect.height - 0.01f));
+                        vertices[point] = pixel;
+                    }
                     for (int triangle = 0; triangle < vertices.Length - 2; triangle++)
                     {
                         triangles[triangle * 3] = 0;

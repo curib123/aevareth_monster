@@ -27,7 +27,6 @@ namespace Aevareth.Editor
         private const string Art = Root + "/Art/UI/Onboarding";
         private const string BootstrapPath = Root + "/Scenes/Bootstrap/Bootstrap.unity";
         private const string OnboardingPath = Root + "/Scenes/Onboarding/Onboarding.unity";
-        private const string MainMenuPath = Root + "/Scenes/Main Menu/Main Menu.unity";
         private const string CharacterPath = Root + "/Scenes/Character Creation/Character Creation.unity";
         private const string StarterPath = Root + "/Scenes/Starter Selection/Starter Selection.unity";
         private const string HomePath = Root + "/Scenes/Home/Home.unity";
@@ -430,15 +429,14 @@ namespace Aevareth.Editor
 
         private static void ConfigureBuildScenes()
         {
-            string[] startupPaths = { BootstrapPath, OnboardingPath, CharacterPath, StarterPath, HomePath, MainMenuPath };
-            if (!File.Exists(MainMenuPath))
-                throw new FileNotFoundException("The existing Main Menu scene is missing.", MainMenuPath);
+            string[] startupPaths = { BootstrapPath, OnboardingPath, CharacterPath, StarterPath, HomePath };
             EditorBuildSettings.scenes = startupPaths.Select(path => new EditorBuildSettingsScene(path, true))
                 .Concat(EditorBuildSettings.scenes.Where(scene => !startupPaths.Contains(scene.path)))
                 .GroupBy(scene => scene.path).Select(group => group.First()).ToArray();
         }
 
-        internal static void RenderPreview(Canvas canvas, Camera camera, int width, int height, string path)
+        internal static void RenderPreview(Canvas canvas, Camera camera, int width, int height, string path,
+            Action afterLayout = null)
         {
             CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
             bool scalerEnabled = scaler.enabled;
@@ -460,6 +458,9 @@ namespace Aevareth.Editor
                 canvas.GetComponent<ChoiceSelectionLayout>()?.ApplyLayout();
                 canvas.GetComponent<HomeLayout>()?.ApplyLayout();
                 canvas.GetComponent<PortraitFrame>()?.ApplyLayout();
+                foreach (AdventureFieldView field in canvas.GetComponentsInChildren<AdventureFieldView>())
+                    if (field.IsOpen) field.ApplyLayout();
+                afterLayout?.Invoke();
                 // PreviewMap can populate text at the Editor viewport's smaller scale.
                 // Invalidate those meshes after applying the capture scale for crisp export.
                 foreach (Text text in canvas.GetComponentsInChildren<Text>())

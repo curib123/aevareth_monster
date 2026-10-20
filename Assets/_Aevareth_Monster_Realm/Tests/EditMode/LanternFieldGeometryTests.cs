@@ -24,8 +24,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Nodes, Has.Length.EqualTo(22));
                 Assert.That(map.Nodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(22));
                 Assert.That(map.FieldRoutes, Has.Length.EqualTo(expectedRoutes));
-                Assert.That(map.FieldSize.x, Is.EqualTo(1800f));
-                Assert.That(map.FieldSize.y, Is.EqualTo(3200f));
+                Assert.That(map.FieldSize.x, Is.EqualTo(3200f));
+                Assert.That(map.FieldSize.y, Is.EqualTo(3200f * 16f / 9f));
                 foreach (MapNodeDefinition node in map.Nodes)
                 {
                     Assert.That(node.FieldPosition.x, Is.InRange(0.05f, 0.95f), node.Id);

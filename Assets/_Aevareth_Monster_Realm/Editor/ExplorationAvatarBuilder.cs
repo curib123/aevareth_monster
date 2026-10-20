@@ -106,8 +106,8 @@ namespace Aevareth.Editor
                         Vector2[] outline = hull.Select(point =>
                         {
                             Vector2 expanded = point + (point - center).normalized * 1.4f;
-                            return new Vector2(Mathf.Clamp(expanded.x - rect.x, 0f, rect.width),
-                                Mathf.Clamp(expanded.y - rect.y, 0f, rect.height));
+                            return new Vector2(Mathf.Clamp(expanded.x - rect.x, 0.01f, rect.width - 0.01f),
+                                Mathf.Clamp(expanded.y - rect.y, 0.01f, rect.height - 0.01f));
                         }).ToArray();
                         frames[row * 6 + column] = new ExplorationAvatarFrame
                         {

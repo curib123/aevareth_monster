@@ -17,8 +17,7 @@ namespace Aevareth.Editor
         private const string Root = AdventureUiBuilder.Root;
         private const string MapPath = Root + "/Scenes/World Map/World Map.unity";
         private const string BattlePath = Root + "/Scenes/Battle/Battle.unity";
-        private static readonly string[] RegionIds = { "verdant-reach", "tideglass-coast", "emberfall-peaks" };
-        private static readonly string[] ActiveRegionIds = { "verdant-reach", "tideglass-coast" };
+        private static readonly string[] RegionIds = { "verdant-reach", "tideglass-coast" };
         private static readonly string[][] Species =
         {
             new[] { "leafkit", "barkskip", "bramblekin", "mosshellet", "tuskroot" },
@@ -142,7 +141,7 @@ namespace Aevareth.Editor
                 RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "world-selection-tall.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "world-selection-tablet.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "world-selection-wide.png"));
-                foreach (string id in ActiveRegionIds.Skip(1))
+                foreach (string id in RegionIds.Skip(1))
                 {
                     map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
                     screen.PreviewWorldSelection(map);
@@ -152,17 +151,36 @@ namespace Aevareth.Editor
                 screen.PreviewWorldSelection(RequireExistingMaps()[0], true);
                 PrimeText(canvas);
                 RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-discovered.png"));
-                foreach (string id in ActiveRegionIds)
+                foreach (string id in RegionIds)
                 {
                     map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
                     screen.PreviewMap(map);
                     screen.PreviewField();
                     PrimeText(canvas);
                     RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-exploration.png"));
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, id + "-exploration-tall.png"));
+                    RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, id + "-exploration-tablet.png"));
+                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, id + "-exploration-wide.png"));
+                    AdventureFieldView field = canvas.GetComponentInChildren<AdventureFieldView>();
+                    // Settle the portrait viewport before browsing after the wide capture.
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-exploration.png"));
+                    foreach (Vector2 point in new[] { new Vector2(0.15f, 0.5f), new Vector2(0.8f, 0.9f) })
+                    {
+                        RenderPreview(canvas, canvas.worldCamera, 1080, 1920,
+                            Path.Combine(output, id + "-exploration-" + (point.y < 0.8f ? "middle" : "upper") + ".png"),
+                            () =>
+                            {
+                                Vector2 size = Vector2.Scale(field.Scroll.content.rect.size, field.Scroll.content.localScale);
+                                Vector2 range = Vector2.Max(Vector2.zero, size - field.Scroll.viewport.rect.size);
+                                field.Scroll.content.anchoredPosition = -Vector2.Scale(point, range);
+                            });
+                    }
                 }
             }
             finally { RestoreScenes(previous); }
         }
+
+        public static void RenderWorldSelectionPreviews() => RenderWorldSelectionTo(PreviewDirectory());
 
         private static MapDefinition[] CreateRegions(MonsterDefinition[] monsters) => new[]
         {
@@ -267,10 +285,10 @@ namespace Aevareth.Editor
 
         private static MapDefinition[] RequireExistingMaps()
         {
-            var maps = new MapDefinition[ActiveRegionIds.Length];
-            for (int i = 0; i < ActiveRegionIds.Length; i++)
+            var maps = new MapDefinition[RegionIds.Length];
+            for (int i = 0; i < RegionIds.Length; i++)
             {
-                string id = ActiveRegionIds[i];
+                string id = RegionIds[i];
                 MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
                 if (map == null || map.BattleArt == null || map.EncounterPool == null ||
                     map.EncounterPool.Length == 0 || map.EncounterPool.Any(monster => monster == null))
@@ -532,11 +550,10 @@ namespace Aevareth.Editor
             map.RequiredWorldNodeId = string.IsNullOrEmpty(map.RequiredWorldId) ? string.Empty : "guardian";
             map.Element = element;
             map.Accent = accent;
-            map.MapArt = ImportSprite(Root + "/Art/Worlds/Reference/" + art + "-map.png");
-            map.MapSize = new Vector2(1080f, 1080f * map.MapArt.rect.height / map.MapArt.rect.width);
-            Sprite fieldArt = ImportSprite(Root + "/Art/Worlds/Reference/" + art + "-field.png");
-            string explorationPath = Root + "/Art/Worlds/V2/" + id + "-exploration.png";
-            if (File.Exists(explorationPath)) fieldArt = ImportSprite(explorationPath);
+            Sprite fieldArt = ImportSprite(Root + "/Art/Worlds/V2/" + id + "-exploration.png");
+            if (fieldArt == null) throw new InvalidOperationException("Missing exploration environment art: " + id);
+            map.MapArt = fieldArt;
+            map.MapSize = new Vector2(1080f, 1080f * fieldArt.rect.height / fieldArt.rect.width);
             if (fieldArt == null) throw new InvalidOperationException("Missing exploration environment art: " + id);
             map.FieldSize = new Vector2(1080f, 1080f * fieldArt.rect.height / fieldArt.rect.width);
             map.ExplorationArt = fieldArt;
@@ -604,7 +621,6 @@ namespace Aevareth.Editor
                 node.EventId = id + "/" + node.Id;
                 node.QuestId = node.IsStory ? id + "-awakening" : string.Empty;
             }
-            ConfigureReferenceRoute(map);
             Sprite keeperPortrait = ImportSprite(Root + "/Art/UI/Adventure/Reference/guide-lira.png");
             map.Nodes[1].Portrait = keeperPortrait;
             map.Nodes[3].Portrait = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Selection/Enhanced/wanderer.png");
@@ -612,124 +628,10 @@ namespace Aevareth.Editor
             map.Nodes.First(node => node.Id == "villager").Portrait = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Selection/Enhanced/wayfarer.png");
             LanternQuestContent.Configure(map);
             LanternFieldGeometry.Configure(map);
+            ExplorationPacing.Configure(map);
             EditorUtility.SetDirty(map);
             return map;
         }
-
-        private static void ConfigureReferenceRoute(MapDefinition map)
-        {
-            // These waypoints were traced on the shared Reference map artwork, bottom to top.
-            // Existing location IDs are retained while new story stops subdivide the same trail.
-            Vector2[] trail =
-            {
-                new Vector2(.417f,.165f), new Vector2(.442f,.193f), new Vector2(.504f,.214f),
-                new Vector2(.498f,.233f), new Vector2(.466f,.251f), new Vector2(.419f,.271f),
-                new Vector2(.391f,.284f), new Vector2(.365f,.294f), new Vector2(.357f,.316f),
-                new Vector2(.454f,.340f), new Vector2(.504f,.350f), new Vector2(.466f,.368f),
-                new Vector2(.379f,.389f), new Vector2(.366f,.415f), new Vector2(.376f,.442f),
-                new Vector2(.425f,.452f), new Vector2(.517f,.463f), new Vector2(.619f,.474f),
-                new Vector2(.728f,.489f), new Vector2(.716f,.513f), new Vector2(.657f,.533f),
-                new Vector2(.594f,.550f), new Vector2(.555f,.563f), new Vector2(.489f,.578f),
-                new Vector2(.425f,.593f), new Vector2(.369f,.612f), new Vector2(.413f,.634f),
-                new Vector2(.382f,.655f), new Vector2(.417f,.676f), new Vector2(.474f,.704f),
-                new Vector2(.600f,.716f), new Vector2(.647f,.733f), new Vector2(.720f,.756f),
-                new Vector2(.640f,.774f), new Vector2(.584f,.788f), new Vector2(.593f,.806f),
-                new Vector2(.552f,.822f), new Vector2(.479f,.833f), new Vector2(.389f,.854f),
-                new Vector2(.448f,.879f), new Vector2(.505f,.894f), new Vector2(.584f,.904f),
-                new Vector2(.641f,.926f)
-            };
-            string[] ids = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy",
-                "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
-            int[] indices = { 0, 8, 12, 18, 20, 22, 24, 25, 29, 32, 38, 42 };
-            var routes = new System.Collections.Generic.List<MapRouteDefinition>();
-            for (int i = 0; i < ids.Length; i++)
-            {
-                map.Nodes.First(node => node.Id == ids[i]).Position = trail[indices[i]];
-                if (i == 0) continue;
-                routes.Add(new MapRouteDefinition
-                {
-                    FromNodeId = ids[i - 1], ToNodeId = ids[i],
-                    Waypoints = trail.Skip(indices[i - 1]).Take(indices[i] - indices[i - 1] + 1).ToArray()
-                });
-            }
-            map.Nodes.First(node => node.Id == "traveler").Position = new Vector2(.688f, .329f);
-            map.Nodes.First(node => node.Id == "sparring").Position = new Vector2(.262f, .461f);
-            map.Nodes.First(node => node.Id == "villager").Position = new Vector2(.702f, .625f);
-            map.Nodes.First(node => node.Id == "rival").Position = new Vector2(.274f, .781f);
-            routes.Add(new MapRouteDefinition
-            {
-                FromNodeId = "keeper", ToNodeId = "traveler",
-                Waypoints = new[] { trail[8], trail[9], trail[10], new Vector2(.594f,.328f), new Vector2(.688f,.329f) }
-            });
-            routes.Add(new MapRouteDefinition
-            {
-                FromNodeId = "wild-meadow", ToNodeId = "sparring",
-                Waypoints = new[] { trail[18], trail[17], trail[16], trail[15], trail[14], new Vector2(.341f,.455f), new Vector2(.262f,.461f) }
-            });
-            routes.Add(new MapRouteDefinition
-            {
-                FromNodeId = "lorekeeper", ToNodeId = "villager",
-                Waypoints = new[] { trail[24], new Vector2(.558f,.611f), new Vector2(.702f,.625f) }
-            });
-            routes.Add(new MapRouteDefinition
-            {
-                FromNodeId = "sentinel", ToNodeId = "rival",
-                Waypoints = new[] { trail[32], trail[33], trail[34], new Vector2(.422f,.784f), new Vector2(.274f,.781f) }
-            });
-            map.Routes = routes.ToArray();
-
-            // The close exploration art uses a separate continuous painted path. Every stop has a
-            // permanent position, so progressing never slides a four-stop window across the terrain.
-            Vector2[] fieldTrail =
-            {
-                new Vector2(.494f,.183f), new Vector2(.481f,.225f), new Vector2(.543f,.272f),
-                new Vector2(.536f,.315f), new Vector2(.514f,.357f), new Vector2(.576f,.397f),
-                new Vector2(.652f,.433f), new Vector2(.727f,.477f), new Vector2(.700f,.507f),
-                new Vector2(.625f,.529f), new Vector2(.587f,.559f), new Vector2(.533f,.582f),
-                new Vector2(.502f,.605f), new Vector2(.473f,.619f), new Vector2(.499f,.641f),
-                new Vector2(.577f,.665f), new Vector2(.638f,.691f), new Vector2(.640f,.714f),
-                new Vector2(.566f,.736f), new Vector2(.496f,.757f), new Vector2(.549f,.772f),
-                new Vector2(.659f,.788f), new Vector2(.746f,.811f), new Vector2(.786f,.838f)
-            };
-            var fieldRoutes = new System.Collections.Generic.List<MapRouteDefinition>();
-            for (int i = 0; i < ids.Length; i++)
-            {
-                float y = Mathf.Lerp(fieldTrail[0].y, fieldTrail[fieldTrail.Length - 1].y, i / (float)(ids.Length - 1));
-                int upper = Array.FindIndex(fieldTrail, bend => bend.y >= y);
-                if (upper < 0) upper = fieldTrail.Length - 1;
-                Vector2 point = upper <= 0 ? fieldTrail[0] : Vector2.Lerp(fieldTrail[upper - 1], fieldTrail[upper],
-                    Mathf.InverseLerp(fieldTrail[upper - 1].y, fieldTrail[upper].y, y));
-                map.Nodes.First(node => node.Id == ids[i]).FieldPosition = point;
-                if (i == 0) continue;
-                Vector2 previous = map.Nodes.First(node => node.Id == ids[i - 1]).FieldPosition;
-                fieldRoutes.Add(new MapRouteDefinition
-                {
-                    FromNodeId = ids[i - 1], ToNodeId = ids[i],
-                    Waypoints = new[] { previous }.Concat(fieldTrail.Where(bend => bend.y > previous.y && bend.y < point.y))
-                        .Concat(new[] { point }).ToArray()
-                });
-            }
-            string[] branchIds = { "traveler", "sparring", "villager", "rival" };
-            string[] branchOrigins = { "keeper", "wild-meadow", "lorekeeper", "sentinel" };
-            float[] clearingX = { .73f, .79f, .45f, .30f };
-            for (int i = 0; i < branchIds.Length; i++)
-            {
-                Vector2 origin = map.Nodes.First(node => node.Id == branchOrigins[i]).FieldPosition;
-                // Side clearings leave full-size touch targets apart from the main trail.
-                Vector2 clearing = new Vector2(clearingX[i], branchIds[i] == "villager" ? .63f : origin.y + .03f);
-                map.Nodes.First(node => node.Id == branchIds[i]).FieldPosition = clearing;
-                fieldRoutes.Add(new MapRouteDefinition
-                {
-                    FromNodeId = branchOrigins[i], ToNodeId = branchIds[i],
-                    Waypoints = new[] { origin, new Vector2(Mathf.Lerp(origin.x, clearing.x, .48f), origin.y + .01f), clearing }
-                });
-            }
-            map.FieldRoutes = fieldRoutes.ToArray();
-        }
-
-        private static MapRouteDefinition Trace(string from, string to, Vector2[] trail, int start, int end) =>
-            new MapRouteDefinition { FromNodeId = from, ToNodeId = to,
-                Waypoints = trail.Skip(start).Take(end - start + 1).ToArray() };
 
         private static MapNodeDefinition Node(string id, string title, float x, float y, NodeTrigger trigger,
             bool story, string prerequisite = null, string speaker = null, string dialogue = null,

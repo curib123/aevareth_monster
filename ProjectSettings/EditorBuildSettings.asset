@@ -21,12 +21,6 @@ EditorBuildSettings:
     path: Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity
     guid: 7e9d225795454cbcaf982b1ccd0d76a5
   - enabled: 1
-    path: Assets/_Aevareth_Monster_Realm/Scenes/Main Menu/Main Menu.unity
-    guid: 3ffaae9ee1cf468db89e5cf07d9d9cfe
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity
     guid: d47d128300e84b8da8390ebfbf1cbe4b
   - enabled: 1

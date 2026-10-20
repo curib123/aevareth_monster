@@ -30,13 +30,12 @@ namespace Aevareth.Editor
             content.anchoredPosition = Vector2.zero;
             var fields = new[]
             {
-                FieldArt("verdant-reach", "grass"), FieldArt("tideglass-coast", "water"),
-                AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/Worlds/Reference/fire-field.png")
+                FieldArt("verdant-reach"), FieldArt("tideglass-coast")
             };
-            float fieldHeight = fields[0] != null ? 1800f * fields[0].rect.height / fields[0].rect.width : 3200f;
-            content.sizeDelta = new Vector2(1800f, fieldHeight);
+            float fieldHeight = 3200f * fields[0].rect.height / fields[0].rect.width;
+            content.sizeDelta = new Vector2(3200f, fieldHeight);
             Image environment = CreateImage("Exploration Field Environment", content, fields[0]);
-            AdventureUiBuilder.Place(environment.rectTransform, 900f, fieldHeight * 0.5f, 1800f, fieldHeight);
+            AdventureUiBuilder.Place(environment.rectTransform, 1600f, fieldHeight * 0.5f, 3200f, fieldHeight);
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.viewport = viewport.rectTransform;
             scroll.content = content;
@@ -84,7 +83,7 @@ namespace Aevareth.Editor
             symbol.color = AdventureUiBuilder.Gold;
             symbol.raycastTarget = false;
 
-            ExplorationAvatarView avatar = ExplorationAvatarBuilder.Build(content, "Field Player", new Vector2(900f, 320f), 180f);
+            ExplorationAvatarView avatar = ExplorationAvatarBuilder.Build(content, "Field Player", new Vector2(1600f, 320f), 128f);
             RectTransform heroRoot = avatar.GetComponent<RectTransform>();
             Sprite backArt = File.Exists(Root + "/Art/UI/Adventure/V2/back-medallion.png")
                 ? ImportSprite(Root + "/Art/UI/Adventure/V2/back-medallion.png") : AdventureUiBuilder.Circle;
@@ -123,6 +122,9 @@ namespace Aevareth.Editor
             exploration.image.color = new Color(0.10f, 0.34f, 0.30f, 0.92f);
             RectTransform feedback = CreateRect("Field Feedback", root);
             AdventureUiBuilder.Place(feedback, 540f, 175f, 940f, 100f);
+            Image feedbackPlate = CreateImage("Field Feedback Backplate", feedback, null);
+            Stretch(feedbackPlate.rectTransform);
+            feedbackPlate.color = new Color(0.015f, 0.045f, 0.065f, 0.84f);
             Text location = AdventureUiBuilder.Label("Field Location Subtitle", feedback, string.Empty, 470f, 70f, 900f, 35f, 25);
             Text status = AdventureUiBuilder.Label("Field Status", feedback, string.Empty, 470f, 29f, 900f, 50f, 21);
 
@@ -140,16 +142,23 @@ namespace Aevareth.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
             Sprite[] sprites = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(monster => monster != null).Select(monster => monster.Front).Where(sprite => sprite != null).Distinct().ToArray();
+                .Where(monster => monster != null).Select(monster => monster.Front)
+                .Concat(new[]
+                {
+                    ImportSprite(Root + "/Art/UI/Adventure/Reference/guide-lira.png"),
+                    ImportSprite(Root + "/Art/UI/Selection/Enhanced/wanderer.png"),
+                    ImportSprite(Root + "/Art/UI/Selection/Enhanced/wayfarer.png")
+                }).Where(sprite => sprite != null).Distinct().ToArray();
             view.ConfigureSpriteBounds(sprites, sprites.Select(VisibleRect).ToArray());
             root.gameObject.SetActive(false);
             return view;
         }
 
-        private static Sprite FieldArt(string id, string fallback)
+        private static Sprite FieldArt(string id)
         {
             string path = Root + "/Art/Worlds/V2/" + id + "-exploration.png";
-            return File.Exists(path) ? ImportSprite(path) : AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/Worlds/Reference/" + fallback + "-field.png");
+            if (!File.Exists(path)) throw new FileNotFoundException("The world needs its own exploration terrain.", path);
+            return ImportSprite(path);
         }
 
         private static Button NavButton(RectTransform parent, string name, string label, float x)

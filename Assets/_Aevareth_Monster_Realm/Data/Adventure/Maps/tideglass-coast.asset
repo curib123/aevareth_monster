@@ -21,10 +21,11 @@ MonoBehaviour:
   RequiredWorldNodeId: guardian
   Element: 1
   Accent: {r: 0.24, g: 0.82, b: 1, a: 1}
-  MapArt: {fileID: 21300000, guid: 150233733bdf66d4bbe34fe151b86e78, type: 3}
+  MapArt: {fileID: 21300000, guid: fe0a56add94e3c540a5e820a6f3bf733, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: fe0a56add94e3c540a5e820a6f3bf733, type: 3}
   BattleArt: {fileID: 21300000, guid: 1c46c122d6596a749ad075366594ceae, type: 3}
-  MapSize: {x: 1080, y: 3240}
-  FieldSize: {x: 1080, y: 2046.191}
+  MapSize: {x: 1080, y: 1918.9799}
+  FieldSize: {x: 3200, y: 5685.866}
   EncounterPool:
   - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
   - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
@@ -34,10 +35,11 @@ MonoBehaviour:
   Nodes:
   - Id: arrival
     Title: Tideglass Harbor
-    Position: {x: 0.417, y: 0.165}
-    FieldPosition: {x: 0.494, y: 0.183}
+    Position: {x: 0.5079703, y: 0.2236842}
+    FieldPosition: {x: 0.5079703, y: 0.2236842}
     Trigger: 0
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
@@ -47,29 +49,51 @@ MonoBehaviour:
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     Level: 5
   - Id: keeper
-    Title: Coral Watch
-    Position: {x: 0.357, y: 0.316}
-    FieldPosition: {x: 0.5041451, y: 0.24254546}
+    Title: Mira's Silent Beacon
+    Position: {x: 0.5079703, y: 0.24820574}
+    FieldPosition: {x: 0.5079703, y: 0.24820574}
     Trigger: 1
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - arrival
     NeighborNodeIds:
     - arrival
+    - trail-keeper-path-brook-1
     - traveler
-    - path-brook
+    - beacon
     AllowReplay: 0
     RewardCoins: 20
     EventId: tideglass-coast/keeper
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: tideglass-coast-welcomed
+    StoryPhases:
+    - Id: silent-beacon
+      RequiredStoryFlags:
+      - lanterns-heart-failing
+      GrantedStoryFlag: lanterns-sea-beacon
+      Dialogue: Lira sent you? Our beacon lost its echo when the pearl slipped beneath
+        the ruined tide stairs. Recover the echo pearl beyond the Sunken Ruins, then
+        carry its memory back to the forest heart.
+    - Id: restore-the-beacon
+      RequiredStoryFlags:
+      - lanterns-root-spark
+      GrantedStoryFlag: lanterns-beacon-restored
+      Dialogue: 'A living root-spark! Set it beside the pearl''s song... Listen:
+        the sea beacon answers, and every forest lantern wakes. The lanterns beneath
+        the tide will guide both our peoples again.'
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Mira, Tide Keeper
     Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
     Dialogue: Welcome to Tideglass Coast. The old shrine is stirring. Follow the
@@ -78,22 +102,26 @@ MonoBehaviour:
     Level: 5
   - Id: wild-meadow
     Title: Pearlwater Shoals
-    Position: {x: 0.728, y: 0.489}
-    FieldPosition: {x: 0.52118635, y: 0.36163637}
+    Position: {x: 0.50478214, y: 0.36124402}
+    FieldPosition: {x: 0.50478214, y: 0.36124402}
     Trigger: 3
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - path-brook
     NeighborNodeIds:
+    - trail-wild-meadow-path-brook-1
+    - trail-wild-meadow-path-bridge-1
     - sparring
-    - path-brook
-    - path-bridge
     AllowReplay: 1
     RewardCoins: 40
     EventId: tideglass-coast/wild-meadow
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -101,20 +129,25 @@ MonoBehaviour:
     Level: 5
   - Id: traveler
     Title: Driftwood Rest
-    Position: {x: 0.688, y: 0.329}
-    FieldPosition: {x: 0.73, y: 0.27254546}
+    Position: {x: 0.34006375, y: 0.2751196}
+    FieldPosition: {x: 0.34006375, y: 0.2751196}
     Trigger: 1
     IsStory: 0
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - keeper
     NeighborNodeIds:
     - keeper
+    - crossroads
     AllowReplay: 1
     RewardCoins: 20
     EventId: tideglass-coast/traveler
     QuestId: 
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Rowan, Traveling Scholar
     Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
     Dialogue: Every creature has a story. Weaken a wild companion before offering
@@ -123,20 +156,25 @@ MonoBehaviour:
     Level: 5
   - Id: sparring
     Title: Moonlit Reef
-    Position: {x: 0.262, y: 0.461}
-    FieldPosition: {x: 0.79, y: 0.39163637}
+    Position: {x: 0.75982994, y: 0.40669855}
+    FieldPosition: {x: 0.75982994, y: 0.40669855}
     Trigger: 2
     IsStory: 0
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - wild-meadow
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    - path-bridge
+    AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/sparring
     QuestId: 
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Ari, Wandering Trainer
     Portrait: {fileID: 0}
     Dialogue: Care for a friendly match? Let's see what your companion can do.
@@ -144,21 +182,27 @@ MonoBehaviour:
     Level: 5
   - Id: wild-ruins
     Title: Sunken Ruins
-    Position: {x: 0.369, y: 0.612}
-    FieldPosition: {x: 0.5089842, y: 0.59981817}
+    Position: {x: 0.79489905, y: 0.68241626}
+    FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - lorekeeper
     NeighborNodeIds:
-    - lorekeeper
-    - path-rise
+    - trail-wild-ruins-lorekeeper-1
+    - trail-wild-ruins-path-rise-1
+    - villager
+    - echo-pearl
     AllowReplay: 1
     RewardCoins: 40
     EventId: tideglass-coast/wild-ruins
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -166,22 +210,26 @@ MonoBehaviour:
     Level: 5
   - Id: sentinel
     Title: Tidal Causeway
-    Position: {x: 0.72, y: 0.756}
-    FieldPosition: {x: 0.6234876, y: 0.7189091}
+    Position: {x: 0.78639746, y: 0.79066986}
+    FieldPosition: {x: 0.78639746, y: 0.79066986}
     Trigger: 2
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - path-rise
     NeighborNodeIds:
-    - shrine
-    - path-rise
+    - trail-sentinel-path-rise-1
+    - trail-sentinel-shrine-1
     - rival
-    AllowReplay: 1
+    AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/sentinel
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-welcomed
     GrantedStoryFlag: tideglass-coast-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: The Shrine Sentinel
     Portrait: {fileID: 0}
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
@@ -190,21 +238,26 @@ MonoBehaviour:
     Level: 5
   - Id: shrine
     Title: Azure Shrine
-    Position: {x: 0.389, y: 0.854}
-    FieldPosition: {x: 0.59337497, y: 0.77845454}
+    Position: {x: 0.879915, y: 0.8570574}
+    FieldPosition: {x: 0.879915, y: 0.8570574}
     Trigger: 0
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - sentinel
     NeighborNodeIds:
-    - sentinel
-    - guardian
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    - rival
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/shrine
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-sentinel
     GrantedStoryFlag: tideglass-coast-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -212,20 +265,24 @@ MonoBehaviour:
     Level: 5
   - Id: guardian
     Title: Tidekeeper's Crown
-    Position: {x: 0.641, y: 0.926}
-    FieldPosition: {x: 0.786, y: 0.838}
+    Position: {x: 0.8831031, y: 0.8995215}
+    FieldPosition: {x: 0.8831031, y: 0.8995215}
     Trigger: 4
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - shrine
     NeighborNodeIds:
-    - shrine
+    - trail-shrine-guardian-1
     AllowReplay: 0
     RewardCoins: 250
     EventId: tideglass-coast/guardian
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-shrine
     GrantedStoryFlag: tideglass-coast-guardian
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: The Crown Guardian
     Portrait: {fileID: 0}
     Dialogue: Beyond the shrine, an ancient guardian awaits. Prove the strength of
@@ -234,21 +291,26 @@ MonoBehaviour:
     Level: 5
   - Id: path-brook
     Title: Seabreeze Path
-    Position: {x: 0.379, y: 0.389}
-    FieldPosition: {x: 0.5381015, y: 0.3020909}
+    Position: {x: 0.50478214, y: 0.3199761}
+    FieldPosition: {x: 0.50478214, y: 0.3199761}
     Trigger: 0
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - keeper
     NeighborNodeIds:
-    - keeper
-    - wild-meadow
+    - trail-keeper-path-brook-2
+    - trail-wild-meadow-path-brook-1
+    - crossroads
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/path-brook
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -256,21 +318,26 @@ MonoBehaviour:
     Level: 5
   - Id: path-bridge
     Title: Pearlwater Bridge
-    Position: {x: 0.657, y: 0.533}
-    FieldPosition: {x: 0.6270505, y: 0.42118183}
+    Position: {x: 0.5079703, y: 0.41267943}
+    FieldPosition: {x: 0.5079703, y: 0.41267943}
     Trigger: 0
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - wild-meadow
     NeighborNodeIds:
-    - wild-meadow
-    - wild-canopy
+    - trail-wild-meadow-path-bridge-2
+    - sparring
+    - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/path-bridge
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -278,21 +345,25 @@ MonoBehaviour:
     Level: 5
   - Id: wild-canopy
     Title: Foamveil Cove
-    Position: {x: 0.555, y: 0.563}
-    FieldPosition: {x: 0.72364545, y: 0.4807273}
+    Position: {x: 0.51009566, y: 0.55921054}
+    FieldPosition: {x: 0.51009566, y: 0.55921054}
     Trigger: 3
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - path-bridge
     NeighborNodeIds:
-    - path-bridge
-    - lorekeeper
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
     AllowReplay: 1
     RewardCoins: 40
     EventId: tideglass-coast/wild-canopy
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -300,15 +371,16 @@ MonoBehaviour:
     Level: 5
   - Id: lorekeeper
     Title: The Tidebound Promise
-    Position: {x: 0.425, y: 0.593}
-    FieldPosition: {x: 0.61072123, y: 0.5402727}
+    Position: {x: 0.5069075, y: 0.6566986}
+    FieldPosition: {x: 0.5069075, y: 0.6566986}
     Trigger: 1
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - wild-canopy
     NeighborNodeIds:
-    - wild-ruins
-    - wild-canopy
+    - trail-wild-ruins-lorekeeper-4
+    - trail-wild-canopy-lorekeeper-4
     - villager
     AllowReplay: 0
     RewardCoins: 20
@@ -316,6 +388,9 @@ MonoBehaviour:
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: tideglass-coast-lorekeeper
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Mira, Tide Keeper
     Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
     Dialogue: Long ago, the shrine's guardian pledged to protect every creature of
@@ -325,21 +400,25 @@ MonoBehaviour:
     Level: 5
   - Id: path-rise
     Title: Coral Rise
-    Position: {x: 0.474, y: 0.704}
-    FieldPosition: {x: 0.5586818, y: 0.6593636}
+    Position: {x: 0.8278427, y: 0.7380383}
+    FieldPosition: {x: 0.8278427, y: 0.7380383}
     Trigger: 0
     IsStory: 1
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - wild-ruins
     NeighborNodeIds:
-    - wild-ruins
-    - sentinel
+    - trail-wild-ruins-path-rise-2
+    - trail-sentinel-path-rise-1
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/path-rise
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
@@ -347,13 +426,15 @@ MonoBehaviour:
     Level: 5
   - Id: villager
     Title: Harbor Neighbor
-    Position: {x: 0.702, y: 0.625}
-    FieldPosition: {x: 0.45, y: 0.63}
+    Position: {x: 0.90648246, y: 0.67882776}
+    FieldPosition: {x: 0.90648246, y: 0.67882776}
     Trigger: 1
     IsStory: 0
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - lorekeeper
     NeighborNodeIds:
+    - wild-ruins
     - lorekeeper
     AllowReplay: 1
     RewardCoins: 20
@@ -361,6 +442,9 @@ MonoBehaviour:
     QuestId: 
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Neri, Local Villager
     Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
     Dialogue: A good day to you and your companion! The view is lovely today. Take
@@ -369,244 +453,1398 @@ MonoBehaviour:
     Level: 5
   - Id: rival
     Title: Surfer's Challenge
-    Position: {x: 0.274, y: 0.781}
-    FieldPosition: {x: 0.3, y: 0.74890906}
+    Position: {x: 0.5717322, y: 0.7805024}
+    FieldPosition: {x: 0.5717322, y: 0.7805024}
     Trigger: 2
     IsStory: 0
+    HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - sentinel
     NeighborNodeIds:
     - sentinel
-    AllowReplay: 1
+    - shrine
+    AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/rival
     QuestId: 
     RequiredStoryFlag: 
     GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
     Speaker: Finn, Trail Trainer
     Portrait: {fileID: 0}
     Dialogue: I train here for the view and the challenge. Shall our companions practice
       together?
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     Level: 5
+  - Id: crossroads
+    Title: Shellwind Junction
+    Position: {x: 0.26354942, y: 0.41507176}
+    FieldPosition: {x: 0.26354942, y: 0.41507176}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - path-brook
+    - treasure-cove
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: tideglass-coast/crossroads
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: treasure-cove
+    Title: Smuggler's Sea Chest
+    Position: {x: 0.11795962, y: 0.46232057}
+    FieldPosition: {x: 0.11795962, y: 0.46232057}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - crossroads
+    AllowReplay: 0
+    RewardCoins: 90
+    EventId: tideglass-coast/treasure-cove
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: beacon
+    Title: The Unlit Sea Beacon
+    Position: {x: 0.7396387, y: 0.25358853}
+    FieldPosition: {x: 0.7396387, y: 0.25358853}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - keeper
+    - echo-pearl
+    - beacon-vault
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: tideglass-coast/beacon
+    QuestId: 
+    RequiredStoryFlag: lanterns-sea-beacon
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: echo-pearl
+    Title: The Pearl Beneath the Tide
+    Position: {x: 0.90860784, y: 0.3839713}
+    FieldPosition: {x: 0.90860784, y: 0.3839713}
+    Trigger: 5
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    - beacon
+    AllowReplay: 0
+    RewardCoins: 150
+    EventId: tideglass-coast/echo-pearl
+    QuestId: lanterns-beneath-the-tide
+    RequiredStoryFlag: lanterns-sea-beacon
+    GrantedStoryFlag: lanterns-echo-pearl
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The echo pearl carries a faint forest song. Return it to Lira at the
+      forest lantern.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: beacon-vault
+    Title: The Keeper's Gratitude
+    Position: {x: 0.84697133, y: 0.22727273}
+    FieldPosition: {x: 0.84697133, y: 0.22727273}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - beacon
+    NeighborNodeIds:
+    - beacon
+    AllowReplay: 0
+    RewardCoins: 220
+    EventId: tideglass-coast/beacon-vault
+    QuestId: 
+    RequiredStoryFlag: lanterns-beacon-restored
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The restored beacon reveals an old tidekeeper's gift, left for the
+      one who would unite root and wave.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: world-passage
+    Title: Passage to Verdant
+    Position: {x: 0.12221041, y: 0.8983254}
+    FieldPosition: {x: 0.12221041, y: 0.8983254}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - crossroads
+    AllowReplay: 1
+    RewardCoins: 10
+    EventId: tideglass-coast/world-passage
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: verdant-reach
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to Verdant Reach.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: trail-keeper-path-brook-1
+    Title: Shell Path
+    Position: {x: 0.5067701, y: 0.27218527}
+    FieldPosition: {x: 0.5067701, y: 0.27218527}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-keeper-path-brook-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Saltwind Walk
+    Position: {x: 0.5019424, y: 0.2960029}
+    FieldPosition: {x: 0.5019424, y: 0.2960029}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-keeper-path-brook-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-meadow-path-brook-1
+    Title: Shell Path
+    Position: {x: 0.50669074, y: 0.34060296}
+    FieldPosition: {x: 0.50669074, y: 0.34060296}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-meadow-path-brook-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Shell Path
+    Position: {x: 0.5012021, y: 0.3788739}
+    FieldPosition: {x: 0.5012021, y: 0.3788739}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-meadow-path-bridge-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Saltwind Walk
+    Position: {x: 0.49690783, y: 0.39645213}
+    FieldPosition: {x: 0.49690783, y: 0.39645213}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-meadow-path-bridge-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-lorekeeper-1
+    Title: Shell Path
+    Position: {x: 0.7351434, y: 0.6812566}
+    FieldPosition: {x: 0.7351434, y: 0.6812566}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-lorekeeper-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-lorekeeper-2
+    Title: Saltwind Walk
+    Position: {x: 0.67543066, y: 0.6795366}
+    FieldPosition: {x: 0.67543066, y: 0.6795366}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-lorekeeper-1
+    - trail-wild-ruins-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-lorekeeper-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-lorekeeper-3
+    Title: Tide Steps
+    Position: {x: 0.61568034, y: 0.6790566}
+    FieldPosition: {x: 0.61568034, y: 0.6790566}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-lorekeeper-2
+    - trail-wild-ruins-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-lorekeeper-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-lorekeeper-4
+    Title: Coral Crossing
+    Position: {x: 0.55624366, y: 0.6753979}
+    FieldPosition: {x: 0.55624366, y: 0.6753979}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-lorekeeper-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Shell Path
+    Position: {x: 0.83971196, y: 0.6952206}
+    FieldPosition: {x: 0.83971196, y: 0.6952206}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-path-rise-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Saltwind Walk
+    Position: {x: 0.85211694, y: 0.7132755}
+    FieldPosition: {x: 0.85211694, y: 0.7132755}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-ruins-path-rise-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-sentinel-path-rise-1
+    Title: Shell Path
+    Position: {x: 0.8025818, y: 0.763225}
+    FieldPosition: {x: 0.8025818, y: 0.763225}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-sentinel-path-rise-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Shell Path
+    Position: {x: 0.8239904, y: 0.8140824}
+    FieldPosition: {x: 0.8239904, y: 0.8140824}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-sentinel-shrine-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Saltwind Walk
+    Position: {x: 0.8671594, y: 0.8343287}
+    FieldPosition: {x: 0.8671594, y: 0.8343287}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-sentinel-shrine-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Shell Path
+    Position: {x: 0.8933337, y: 0.87688017}
+    FieldPosition: {x: 0.8933337, y: 0.87688017}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-shrine-guardian-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Shell Path
+    Position: {x: 0.55068076, y: 0.486358}
+    FieldPosition: {x: 0.55068076, y: 0.486358}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-path-bridge-wild-canopy-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Shell Path
+    Position: {x: 0.5058348, y: 0.57887405}
+    FieldPosition: {x: 0.5058348, y: 0.57887405}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-canopy-lorekeeper-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Saltwind Walk
+    Position: {x: 0.49909997, y: 0.5983004}
+    FieldPosition: {x: 0.49909997, y: 0.5983004}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-canopy-lorekeeper-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Tide Steps
+    Position: {x: 0.49927628, y: 0.6175975}
+    FieldPosition: {x: 0.49927628, y: 0.6175975}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-canopy-lorekeeper-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Coral Crossing
+    Position: {x: 0.5069075, y: 0.6368894}
+    FieldPosition: {x: 0.5069075, y: 0.6368894}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/trail-wild-canopy-lorekeeper-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
     Waypoints:
-    - {x: 0.417, y: 0.165}
-    - {x: 0.442, y: 0.193}
-    - {x: 0.504, y: 0.214}
-    - {x: 0.498, y: 0.233}
-    - {x: 0.466, y: 0.251}
-    - {x: 0.419, y: 0.271}
-    - {x: 0.391, y: 0.284}
-    - {x: 0.365, y: 0.294}
-    - {x: 0.357, y: 0.316}
+    - {x: 0.5079703, y: 0.2236842}
+    - {x: 0.5079703, y: 0.23145932}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.24820574}
   - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+  - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: path-brook
     Waypoints:
-    - {x: 0.357, y: 0.316}
-    - {x: 0.454, y: 0.34}
-    - {x: 0.504, y: 0.35}
-    - {x: 0.466, y: 0.368}
-    - {x: 0.379, y: 0.389}
-  - FromNodeId: path-brook
-    ToNodeId: wild-meadow
-    Waypoints:
-    - {x: 0.379, y: 0.389}
-    - {x: 0.366, y: 0.415}
-    - {x: 0.376, y: 0.442}
-    - {x: 0.425, y: 0.452}
-    - {x: 0.517, y: 0.463}
-    - {x: 0.619, y: 0.474}
-    - {x: 0.728, y: 0.489}
-  - FromNodeId: wild-meadow
-    ToNodeId: path-bridge
-    Waypoints:
-    - {x: 0.728, y: 0.489}
-    - {x: 0.716, y: 0.513}
-    - {x: 0.657, y: 0.533}
-  - FromNodeId: path-bridge
-    ToNodeId: wild-canopy
-    Waypoints:
-    - {x: 0.657, y: 0.533}
-    - {x: 0.594, y: 0.55}
-    - {x: 0.555, y: 0.563}
-  - FromNodeId: wild-canopy
-    ToNodeId: lorekeeper
-    Waypoints:
-    - {x: 0.555, y: 0.563}
-    - {x: 0.489, y: 0.578}
-    - {x: 0.425, y: 0.593}
-  - FromNodeId: lorekeeper
-    ToNodeId: wild-ruins
-    Waypoints:
-    - {x: 0.425, y: 0.593}
-    - {x: 0.369, y: 0.612}
-  - FromNodeId: wild-ruins
-    ToNodeId: path-rise
-    Waypoints:
-    - {x: 0.369, y: 0.612}
-    - {x: 0.413, y: 0.634}
-    - {x: 0.382, y: 0.655}
-    - {x: 0.417, y: 0.676}
-    - {x: 0.474, y: 0.704}
-  - FromNodeId: path-rise
-    ToNodeId: sentinel
-    Waypoints:
-    - {x: 0.474, y: 0.704}
-    - {x: 0.6, y: 0.716}
-    - {x: 0.647, y: 0.733}
-    - {x: 0.72, y: 0.756}
-  - FromNodeId: sentinel
-    ToNodeId: shrine
-    Waypoints:
-    - {x: 0.72, y: 0.756}
-    - {x: 0.64, y: 0.774}
-    - {x: 0.584, y: 0.788}
-    - {x: 0.593, y: 0.806}
-    - {x: 0.552, y: 0.822}
-    - {x: 0.479, y: 0.833}
-    - {x: 0.389, y: 0.854}
-  - FromNodeId: shrine
-    ToNodeId: guardian
-    Waypoints:
-    - {x: 0.389, y: 0.854}
-    - {x: 0.448, y: 0.879}
-    - {x: 0.505, y: 0.894}
-    - {x: 0.584, y: 0.904}
-    - {x: 0.641, y: 0.926}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50478214, y: 0.3199761}
   - FromNodeId: keeper
     ToNodeId: traveler
     Waypoints:
-    - {x: 0.357, y: 0.316}
-    - {x: 0.454, y: 0.34}
-    - {x: 0.504, y: 0.35}
-    - {x: 0.594, y: 0.328}
-    - {x: 0.688, y: 0.329}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.2751196}
+  - FromNodeId: keeper
+    ToNodeId: beacon
+    Waypoints:
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-brook-1
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+  - FromNodeId: trail-wild-meadow-path-brook-1
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.41267943}
   - FromNodeId: wild-meadow
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.728, y: 0.489}
-    - {x: 0.619, y: 0.474}
-    - {x: 0.517, y: 0.463}
-    - {x: 0.425, y: 0.452}
-    - {x: 0.376, y: 0.442}
-    - {x: 0.341, y: 0.455}
-    - {x: 0.262, y: 0.461}
-  - FromNodeId: lorekeeper
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+  - FromNodeId: traveler
+    ToNodeId: crossroads
+    Waypoints:
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.26354942, y: 0.41507176}
+  - FromNodeId: sparring
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5079703, y: 0.41267943}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-lorekeeper-1
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.7351434, y: 0.6812566}
+  - FromNodeId: trail-wild-ruins-lorekeeper-1
+    ToNodeId: trail-wild-ruins-lorekeeper-2
+    Waypoints:
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.67543066, y: 0.6795366}
+  - FromNodeId: trail-wild-ruins-lorekeeper-2
+    ToNodeId: trail-wild-ruins-lorekeeper-3
+    Waypoints:
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.61568034, y: 0.6790566}
+  - FromNodeId: trail-wild-ruins-lorekeeper-3
+    ToNodeId: trail-wild-ruins-lorekeeper-4
+    Waypoints:
+    - {x: 0.61568034, y: 0.6790566}
+    - {x: 0.55624366, y: 0.6753979}
+  - FromNodeId: trail-wild-ruins-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.55624366, y: 0.6753979}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.5069075, y: 0.6566986}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: wild-ruins
     ToNodeId: villager
     Waypoints:
-    - {x: 0.425, y: 0.593}
-    - {x: 0.558, y: 0.611}
-    - {x: 0.702, y: 0.625}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.90648246, y: 0.67882776}
+  - FromNodeId: wild-ruins
+    ToNodeId: echo-pearl
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.90648246, y: 0.67882776}
+    - {x: 0.88310313, y: 0.6327751}
+    - {x: 0.86928797, y: 0.5813397}
+    - {x: 0.9043571, y: 0.541866}
+    - {x: 0.9553666, y: 0.5089713}
+    - {x: 0.97343254, y: 0.47607654}
+    - {x: 0.9723698, y: 0.44377992}
+    - {x: 0.9447396, y: 0.4258373}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-path-rise-1
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.8025818, y: 0.763225}
+  - FromNodeId: trail-sentinel-path-rise-1
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.879915, y: 0.8570574}
   - FromNodeId: sentinel
     ToNodeId: rival
     Waypoints:
-    - {x: 0.72, y: 0.756}
-    - {x: 0.64, y: 0.774}
-    - {x: 0.584, y: 0.788}
-    - {x: 0.422, y: 0.784}
-    - {x: 0.274, y: 0.781}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.8933337, y: 0.87688017}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8831031, y: 0.8995215}
+  - FromNodeId: shrine
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: path-brook
+    ToNodeId: crossroads
+    Waypoints:
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.26354942, y: 0.41507176}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5079703, y: 0.41267943}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.55068076, y: 0.486358}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5058348, y: 0.57887405}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.5058348, y: 0.57887405}
+    - {x: 0.50478214, y: 0.58373207}
+    - {x: 0.49909997, y: 0.5983004}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49927628, y: 0.6175975}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.5069075, y: 0.6368894}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6566986}
+  - FromNodeId: lorekeeper
+    ToNodeId: villager
+    Waypoints:
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.90754515, y: 0.6931818}
+    - {x: 0.90648246, y: 0.67882776}
+  - FromNodeId: crossroads
+    ToNodeId: treasure-cove
+    Waypoints:
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.15727949, y: 0.43660283}
+    - {x: 0.1360255, y: 0.44976076}
+    - {x: 0.11795962, y: 0.46232057}
+  - FromNodeId: crossroads
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.21041445, y: 0.4300239}
+    - {x: 0.15727949, y: 0.43660283}
+    - {x: 0.1285866, y: 0.46770334}
+    - {x: 0.1551541, y: 0.5005981}
+    - {x: 0.18172157, y: 0.5352871}
+    - {x: 0.20722635, y: 0.5604067}
+    - {x: 0.19659936, y: 0.58911484}
+    - {x: 0.12539852, y: 0.6076555}
+    - {x: 0.08501594, y: 0.6369617}
+    - {x: 0.09670563, y: 0.6680622}
+    - {x: 0.1509033, y: 0.69258374}
+    - {x: 0.22316685, y: 0.70873207}
+    - {x: 0.22741765, y: 0.73086125}
+    - {x: 0.17428268, y: 0.75717705}
+    - {x: 0.1285866, y: 0.78349286}
+    - {x: 0.112646125, y: 0.8145933}
+    - {x: 0.112646125, y: 0.84090906}
+    - {x: 0.079702444, y: 0.8576555}
+    - {x: 0.07120085, y: 0.87619615}
+    - {x: 0.093517534, y: 0.88815784}
+    - {x: 0.12221041, y: 0.8983254}
+  - FromNodeId: beacon
+    ToNodeId: echo-pearl
+    Waypoints:
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+  - FromNodeId: beacon
+    ToNodeId: beacon-vault
+    Waypoints:
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.8225292, y: 0.23863634}
+    - {x: 0.84697133, y: 0.22727273}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
     Waypoints:
-    - {x: 0.494, y: 0.183}
-    - {x: 0.481, y: 0.225}
-    - {x: 0.5041451, y: 0.24254546}
+    - {x: 0.5079703, y: 0.2236842}
+    - {x: 0.5079703, y: 0.23145932}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.24820574}
   - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+  - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: path-brook
     Waypoints:
-    - {x: 0.5041451, y: 0.24254546}
-    - {x: 0.543, y: 0.272}
-    - {x: 0.5381015, y: 0.3020909}
-  - FromNodeId: path-brook
-    ToNodeId: wild-meadow
-    Waypoints:
-    - {x: 0.5381015, y: 0.3020909}
-    - {x: 0.536, y: 0.315}
-    - {x: 0.514, y: 0.357}
-    - {x: 0.52118635, y: 0.36163637}
-  - FromNodeId: wild-meadow
-    ToNodeId: path-bridge
-    Waypoints:
-    - {x: 0.52118635, y: 0.36163637}
-    - {x: 0.576, y: 0.397}
-    - {x: 0.6270505, y: 0.42118183}
-  - FromNodeId: path-bridge
-    ToNodeId: wild-canopy
-    Waypoints:
-    - {x: 0.6270505, y: 0.42118183}
-    - {x: 0.652, y: 0.433}
-    - {x: 0.727, y: 0.477}
-    - {x: 0.72364545, y: 0.4807273}
-  - FromNodeId: wild-canopy
-    ToNodeId: lorekeeper
-    Waypoints:
-    - {x: 0.72364545, y: 0.4807273}
-    - {x: 0.7, y: 0.507}
-    - {x: 0.625, y: 0.529}
-    - {x: 0.61072123, y: 0.5402727}
-  - FromNodeId: lorekeeper
-    ToNodeId: wild-ruins
-    Waypoints:
-    - {x: 0.61072123, y: 0.5402727}
-    - {x: 0.587, y: 0.559}
-    - {x: 0.533, y: 0.582}
-    - {x: 0.5089842, y: 0.59981817}
-  - FromNodeId: wild-ruins
-    ToNodeId: path-rise
-    Waypoints:
-    - {x: 0.5089842, y: 0.59981817}
-    - {x: 0.502, y: 0.605}
-    - {x: 0.473, y: 0.619}
-    - {x: 0.499, y: 0.641}
-    - {x: 0.5586818, y: 0.6593636}
-  - FromNodeId: path-rise
-    ToNodeId: sentinel
-    Waypoints:
-    - {x: 0.5586818, y: 0.6593636}
-    - {x: 0.577, y: 0.665}
-    - {x: 0.638, y: 0.691}
-    - {x: 0.64, y: 0.714}
-    - {x: 0.6234876, y: 0.7189091}
-  - FromNodeId: sentinel
-    ToNodeId: shrine
-    Waypoints:
-    - {x: 0.6234876, y: 0.7189091}
-    - {x: 0.566, y: 0.736}
-    - {x: 0.496, y: 0.757}
-    - {x: 0.549, y: 0.772}
-    - {x: 0.59337497, y: 0.77845454}
-  - FromNodeId: shrine
-    ToNodeId: guardian
-    Waypoints:
-    - {x: 0.59337497, y: 0.77845454}
-    - {x: 0.659, y: 0.788}
-    - {x: 0.746, y: 0.811}
-    - {x: 0.786, y: 0.838}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50478214, y: 0.3199761}
   - FromNodeId: keeper
     ToNodeId: traveler
     Waypoints:
-    - {x: 0.5041451, y: 0.24254546}
-    - {x: 0.61255544, y: 0.25254545}
-    - {x: 0.73, y: 0.27254546}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.2751196}
+  - FromNodeId: keeper
+    ToNodeId: beacon
+    Waypoints:
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-brook-1
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+  - FromNodeId: trail-wild-meadow-path-brook-1
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.41267943}
   - FromNodeId: wild-meadow
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.52118635, y: 0.36163637}
-    - {x: 0.65021694, y: 0.37163636}
-    - {x: 0.79, y: 0.39163637}
-  - FromNodeId: lorekeeper
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+  - FromNodeId: traveler
+    ToNodeId: crossroads
+    Waypoints:
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.26354942, y: 0.41507176}
+  - FromNodeId: sparring
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5079703, y: 0.41267943}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-lorekeeper-1
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.7351434, y: 0.6812566}
+  - FromNodeId: trail-wild-ruins-lorekeeper-1
+    ToNodeId: trail-wild-ruins-lorekeeper-2
+    Waypoints:
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.67543066, y: 0.6795366}
+  - FromNodeId: trail-wild-ruins-lorekeeper-2
+    ToNodeId: trail-wild-ruins-lorekeeper-3
+    Waypoints:
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.61568034, y: 0.6790566}
+  - FromNodeId: trail-wild-ruins-lorekeeper-3
+    ToNodeId: trail-wild-ruins-lorekeeper-4
+    Waypoints:
+    - {x: 0.61568034, y: 0.6790566}
+    - {x: 0.55624366, y: 0.6753979}
+  - FromNodeId: trail-wild-ruins-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.55624366, y: 0.6753979}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.5069075, y: 0.6566986}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: wild-ruins
     ToNodeId: villager
     Waypoints:
-    - {x: 0.61072123, y: 0.5402727}
-    - {x: 0.53357506, y: 0.5502727}
-    - {x: 0.45, y: 0.63}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.90648246, y: 0.67882776}
+  - FromNodeId: wild-ruins
+    ToNodeId: echo-pearl
+    Waypoints:
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.90648246, y: 0.67882776}
+    - {x: 0.88310313, y: 0.6327751}
+    - {x: 0.86928797, y: 0.5813397}
+    - {x: 0.9043571, y: 0.541866}
+    - {x: 0.9553666, y: 0.5089713}
+    - {x: 0.97343254, y: 0.47607654}
+    - {x: 0.9723698, y: 0.44377992}
+    - {x: 0.9447396, y: 0.4258373}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-path-rise-1
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.8025818, y: 0.763225}
+  - FromNodeId: trail-sentinel-path-rise-1
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.879915, y: 0.8570574}
   - FromNodeId: sentinel
     ToNodeId: rival
     Waypoints:
-    - {x: 0.6234876, y: 0.7189091}
-    - {x: 0.46821356, y: 0.7289091}
-    - {x: 0.3, y: 0.74890906}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.8933337, y: 0.87688017}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8831031, y: 0.8995215}
+  - FromNodeId: shrine
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: path-brook
+    ToNodeId: crossroads
+    Waypoints:
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.26354942, y: 0.41507176}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5079703, y: 0.41267943}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.55068076, y: 0.486358}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5058348, y: 0.57887405}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.5058348, y: 0.57887405}
+    - {x: 0.50478214, y: 0.58373207}
+    - {x: 0.49909997, y: 0.5983004}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49927628, y: 0.6175975}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.5069075, y: 0.6368894}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6566986}
+  - FromNodeId: lorekeeper
+    ToNodeId: villager
+    Waypoints:
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.90754515, y: 0.6931818}
+    - {x: 0.90648246, y: 0.67882776}
+  - FromNodeId: crossroads
+    ToNodeId: treasure-cove
+    Waypoints:
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.15727949, y: 0.43660283}
+    - {x: 0.1360255, y: 0.44976076}
+    - {x: 0.11795962, y: 0.46232057}
+  - FromNodeId: crossroads
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.21041445, y: 0.4300239}
+    - {x: 0.15727949, y: 0.43660283}
+    - {x: 0.1285866, y: 0.46770334}
+    - {x: 0.1551541, y: 0.5005981}
+    - {x: 0.18172157, y: 0.5352871}
+    - {x: 0.20722635, y: 0.5604067}
+    - {x: 0.19659936, y: 0.58911484}
+    - {x: 0.12539852, y: 0.6076555}
+    - {x: 0.08501594, y: 0.6369617}
+    - {x: 0.09670563, y: 0.6680622}
+    - {x: 0.1509033, y: 0.69258374}
+    - {x: 0.22316685, y: 0.70873207}
+    - {x: 0.22741765, y: 0.73086125}
+    - {x: 0.17428268, y: 0.75717705}
+    - {x: 0.1285866, y: 0.78349286}
+    - {x: 0.112646125, y: 0.8145933}
+    - {x: 0.112646125, y: 0.84090906}
+    - {x: 0.079702444, y: 0.8576555}
+    - {x: 0.07120085, y: 0.87619615}
+    - {x: 0.093517534, y: 0.88815784}
+    - {x: 0.12221041, y: 0.8983254}
+  - FromNodeId: beacon
+    ToNodeId: echo-pearl
+    Waypoints:
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+  - FromNodeId: beacon
+    ToNodeId: beacon-vault
+    Waypoints:
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.8225292, y: 0.23863634}
+    - {x: 0.84697133, y: 0.22727273}

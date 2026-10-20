@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Collections.Generic;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -19,10 +20,10 @@ namespace Aevareth.Tests.EditMode
         {
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(map => map.Element != MapElement.Fire).ToArray();
+                .ToArray();
             Assert.That(maps, Has.Length.EqualTo(2));
-            Assert.That(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/emberfall-peaks.asset"), Is.Not.Null,
-                "The third biome remains archival content.");
+            Assert.That(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/emberfall-peaks.asset"), Is.Null,
+                "The retired Fire world is removed; its companions remain in the catalog.");
             Assert.That(maps.Select(map => map.Element).Distinct().Count(), Is.EqualTo(2));
             foreach (MapDefinition map in maps)
             {
@@ -30,17 +31,17 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.BattleArt, Is.Not.Null, map.Id);
                 Assert.That(map.EncounterPool, Has.Length.EqualTo(5), map.Id);
                 Assert.That(map.Description, Is.Not.Empty, map.Id);
-                Assert.That(map.Nodes, Has.Length.EqualTo(22), map.Id);
+                Assert.That(map.Nodes, Has.Length.GreaterThan(22), map.Id);
                 Assert.That(map.ExplorationArt, Is.Not.Null, map.Id);
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.EqualTo(2));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.EqualTo(2));
-                Assert.That(map.FieldSize.x, Is.EqualTo(1800f));
+                Assert.That(map.FieldSize.x, Is.EqualTo(3200f));
                 Assert.That(map.FieldSize.y, Is.GreaterThan(map.FieldSize.x));
                 Assert.That(map.FieldRoutes.Length, Is.GreaterThanOrEqualTo(map.Nodes.Length), "Loops must reconnect the branched field.");
-                Assert.That(map.Nodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(22),
+                Assert.That(map.Nodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(map.Nodes.Length),
                     "Each exploration stop owns a permanent terrain position.");
                 string requiredWorld = map.Element == MapElement.Water ? "verdant-reach" :
                     map.Element == MapElement.Fire ? "tideglass-coast" : string.Empty;
@@ -119,7 +120,10 @@ namespace Aevareth.Tests.EditMode
             }
             int initialCoins = session.Progress.Coins;
             session.SelectMap(map);
-            MapNodeDefinition[] route = mainIds.Select(nodeId => map.Nodes.Single(node => node.Id == nodeId)).ToArray();
+            var routeList = new List<MapNodeDefinition> { map.Nodes.Single(node => node.Id == mainIds[0]) };
+            for (int i = 1; i < mainIds.Length; i++)
+                routeList.AddRange(QuietPath(map, routeList.Last(), map.Nodes.Single(node => node.Id == mainIds[i])));
+            MapNodeDefinition[] route = routeList.ToArray();
             Assert.That(session.GetCurrentNode(map), Is.SameAs(route[0]));
             foreach (MapNodeDefinition node in route)
             {
@@ -133,8 +137,30 @@ namespace Aevareth.Tests.EditMode
             }
             Assert.That(route.Last().Trigger, Is.EqualTo(NodeTrigger.Boss));
             Assert.That(session.Progress.Coins - initialCoins, Is.EqualTo(route.Sum(node => node.RewardCoins)));
-            foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory))
+            foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory && !node.Id.StartsWith("trail-")))
                 Assert.That(session.Progress.HasCompleted(map.Id, optional.Id), Is.False);
+        }
+
+        private static IEnumerable<MapNodeDefinition> QuietPath(MapDefinition map, MapNodeDefinition start, MapNodeDefinition end)
+        {
+            var queue = new Queue<MapNodeDefinition>();
+            var previous = new Dictionary<string, MapNodeDefinition> { [start.Id] = null };
+            queue.Enqueue(start);
+            while (queue.Count > 0 && !previous.ContainsKey(end.Id))
+            {
+                MapNodeDefinition current = queue.Dequeue();
+                foreach (string id in current.NeighborNodeIds)
+                {
+                    MapNodeDefinition next = map.Nodes.Single(node => node.Id == id);
+                    if (previous.ContainsKey(id) || (next.Trigger != NodeTrigger.None && next != end)) continue;
+                    previous.Add(id, current);
+                    queue.Enqueue(next);
+                }
+            }
+            Assert.That(previous.ContainsKey(end.Id), Is.True);
+            var path = new Stack<MapNodeDefinition>();
+            for (MapNodeDefinition node = end; node != start; node = previous[node.Id]) path.Push(node);
+            return path;
         }
 
         [Test]

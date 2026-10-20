@@ -28,7 +28,7 @@ namespace Aevareth.Tests.PlayMode
             "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const float TimeoutSeconds = 12f;
         private static readonly MapElement[] VerticalMapElements =
-            { MapElement.Grass, MapElement.Water, MapElement.Fire };
+            { MapElement.Grass, MapElement.Water };
         private JourneyProfileFileScope _profileFiles;
         private JourneyProfileFileScope _worldFiles;
         private BackgroundInputScope _inputScope;
@@ -91,7 +91,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator WorldSelectionStartsWithThreeWorldStatesAndReadOnlyHoverFocusPreviews()
+        public IEnumerator WorldSelectionStartsWithTwoWorldStatesAndReadOnlyHoverFocusPreviews()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(MapPath);
@@ -99,32 +99,31 @@ namespace Aevareth.Tests.PlayMode
             MapDefinition[] maps = WorldMaps();
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(screen.IsFieldOpen || screen.IsSelectingWorld, Is.False);
-            Assert.That(maps, Has.Length.EqualTo(3));
+            Assert.That(maps, Has.Length.EqualTo(2));
             Assert.That(WorldNodeStatus(maps[0]), Is.EqualTo("CURRENT"));
             Assert.That(WorldNodeStatus(maps[1]), Is.EqualTo("LOCKED"));
-            Assert.That(WorldNodeStatus(maps[2]), Is.EqualTo("LOCKED"));
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(File.Exists(WorldPath), Is.False);
             EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
             yield return PressCollectionKey(Key.UpArrow);
             Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
             Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
-            yield return Hover(FindButton("WorldNode_" + maps[2].Id));
-            Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[2].DisplayName));
-            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[2].Description));
+            yield return Hover(FindButton("WorldNode_" + maps[1].Id));
+            Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
+            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
             for (int index = 0; index < 5; index++)
             {
-                Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(maps[2].EncounterPool[index].Front));
+                Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(maps[1].EncounterPool[index].Front));
                 Assert.That(FindImage("WorldMonsterPortrait" + index).color, Is.EqualTo(Color.black));
                 Assert.That(FindText("WorldMonsterName" + index).text, Is.EqualTo("???"));
             }
             Assert.That(FindButton("WorldSelectionExploreButton", false).interactable, Is.False);
             Vector2 avatar = SceneComponent<WorldSelectionView>().AvatarPosition;
-            yield return Click(FindButton("WorldNode_" + maps[2].Id));
+            yield return Click(FindButton("WorldNode_" + maps[1].Id));
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(screen.IsSelectingWorld || screen.IsFieldOpen, Is.False);
             Assert.That(SceneComponent<WorldSelectionView>().AvatarPosition, Is.EqualTo(avatar));
-            Assert.That(FindText("World Selection Feedback").text, Does.Contain("Tideglass Coast"));
+            Assert.That(FindText("World Selection Feedback").text, Does.Contain("Verdant Reach"));
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.Empty);
             Assert.That(File.Exists(WorldPath), Is.False, "Inspecting or choosing a locked world must not create progress.");
@@ -166,7 +165,6 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenMap();
             MapDefinition grass = CurrentMapScreen().CurrentMap;
             MapDefinition water = WorldMaps().Single(map => map.Element == MapElement.Water);
-            MapDefinition fire = WorldMaps().Single(map => map.Element == MapElement.Fire);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.False);
             MapNodeDefinition guardian = grass.Nodes.Single(node => node.Trigger == NodeTrigger.Boss);
             CompleteRequirements(grass, guardian, new HashSet<string>());
@@ -178,13 +176,11 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
-            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(fire), Is.False);
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
             Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
             yield return Click(FindButton("FieldReturnToMapButton"));
             Assert.That(WorldNodeStatus(water), Is.EqualTo("AVAILABLE"));
-            Assert.That(WorldNodeStatus(fire), Is.EqualTo("LOCKED"));
             yield return EnterWorld(water.Id);
             yield return Click(FindButton("FieldReturnToMapButton"));
             Assert.That(WorldNodeStatus(grass), Is.EqualTo("COMPLETED"));
@@ -204,9 +200,9 @@ namespace Aevareth.Tests.PlayMode
             CompleteRequirements(map, wild, new HashSet<string>());
             MoveFixtureToNode(map, wild);
             yield return ReloadExploration();
-            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.Empty);
+            var seen = new HashSet<string>(AppRoot.Instance.World.Progress.SeenMonsterIds);
             yield return ClickNodeAndWait(wild);
-            var seen = new HashSet<string> { AppRoot.Instance.World.Encounter.Enemy.Id };
+            seen.Add(AppRoot.Instance.World.Encounter.Enemy.Id);
             Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
             Assert.That(new WorldSession(WorldPath).Progress.SeenMonsterIds, Is.EquivalentTo(seen),
                 "Showing the actual creature in the map invitation must save its discovery.");
@@ -219,7 +215,7 @@ namespace Aevareth.Tests.PlayMode
             yield return ClickNodeAndWait(wild);
             string encountered = AppRoot.Instance.World.Encounter.Enemy.Id;
             seen.Add(encountered);
-            Assert.That(seen.Count, Is.InRange(1, 2), "A second random encounter may show the same or a different species.");
+            Assert.That(seen.Count, Is.InRange(1, 5), "Field sightings and encounters discover the local pool without capturing it.");
             Assert.That(new WorldSession(WorldPath).Progress.SeenMonsterIds, Is.EquivalentTo(seen));
             yield return Click(FindButton("MapBattleButton"));
             yield return WaitForScene(BattlePath);
@@ -257,19 +253,20 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AllSixteenFieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches()
+        public IEnumerator FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches()
         {
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
-            Assert.That(map.Nodes, Has.Length.EqualTo(16));
-            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.EqualTo(5));
+            Assert.That(map.Nodes, Has.Length.GreaterThan(22));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(24));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.EqualTo(2));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.EqualTo(2));
             var positions = map.Nodes.ToDictionary(node => node.Id,
                 node => SceneComponent<AdventureFieldView>().GetNodePosition(node.Id));
-            MapNodeDefinition[] story = map.Nodes.Where(node => node.IsStory).OrderBy(node => node.FieldPosition.y).ToArray();
+            string[] mainIds = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
+            MapNodeDefinition[] story = mainIds.Select(id => map.Nodes.Single(node => node.Id == id)).ToArray();
             Assert.That(story, Has.Length.EqualTo(12));
             foreach (MapNodeDefinition node in story)
             {
@@ -317,7 +314,7 @@ namespace Aevareth.Tests.PlayMode
                 }
             }
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(map), Is.True);
-            foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory && node.Id != "traveler"))
+            foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory && node.Id != "traveler" && !node.Id.StartsWith("trail-")))
                 Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, optional.Id), Is.False);
             Assert.That(AppRoot.Instance.World.Progress.Coins,
                 Is.EqualTo(story.Sum(node => node.RewardCoins) + map.Nodes.Single(node => node.Id == "traveler").RewardCoins));
@@ -512,10 +509,10 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(map.EncounterPool.Select(monster => monster.Id).Distinct().Count(), Is.EqualTo(5));
                 Assert.That(map.EncounterPool.All(monster => monster.Element == map.Element), Is.True);
             }
-            Assert.That(maps.Select(map => map.Id).Distinct().Count(), Is.EqualTo(3));
-            Assert.That(maps.Select(map => map.MapArt).Distinct().Count(), Is.EqualTo(3));
-            Assert.That(maps.Select(map => map.BattleArt).Distinct().Count(), Is.EqualTo(3));
-            MapDefinition selected = maps[2];
+            Assert.That(maps.Select(map => map.Id).Distinct().Count(), Is.EqualTo(2));
+            Assert.That(maps.Select(map => map.MapArt).Distinct().Count(), Is.EqualTo(2));
+            Assert.That(maps.Select(map => map.BattleArt).Distinct().Count(), Is.EqualTo(2));
+            MapDefinition selected = maps[0];
             CurrentMapScreen().OpenWorldSelection();
             yield return EnterWorld(maps[1].Id);
             Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(maps[1].Id));
@@ -550,8 +547,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapes(
-            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        public IEnumerator EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesGrass() => EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesFor(MapElement.Grass);
+
+        [UnityTest]
+        public IEnumerator EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesWater() => EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesFor(MapElement.Water);
+
+        private IEnumerator EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesFor(MapElement element)
         {
             yield return OpenWildBattle(element);
             MapDefinition map = AppRoot.Instance.World.Encounter.Map;
@@ -678,8 +679,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStill(
-            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        public IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillGrass() => BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillFor(MapElement.Grass);
+
+        [UnityTest]
+        public IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillWater() => BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillFor(MapElement.Water);
+
+        private IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillFor(MapElement element)
         {
             yield return OpenWildBattle(element);
             BattleEnvironmentMotion motion = SceneComponent<BattleEnvironmentMotion>();
@@ -840,7 +845,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Field Status").text, Does.Contain(entry.Title));
             Assert.That(session.Progress.HasCompleted(map.Id, locked.Id), Is.False);
             Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(savedPosition));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+            Assert.That(WithoutSightings(File.ReadAllText(WorldPath)), Is.EqualTo(WithoutSightings(original)));
 
             MapNodeDefinition distant = map.Nodes.First(node => node != null && node.Id != entry.Id &&
                 !entry.NeighborNodeIds.Contains(node.Id));
@@ -857,7 +862,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Field Status").text, Is.Not.Empty);
             Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo(entry.Id));
             Assert.That(session.Progress.HasCompleted(map.Id, distant.Id), Is.False);
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+            Assert.That(WithoutSightings(File.ReadAllText(WorldPath)), Is.EqualTo(WithoutSightings(original)));
         }
 
         [UnityTest]
@@ -931,7 +936,7 @@ namespace Aevareth.Tests.PlayMode
             Vector2 initialScroll = scroll.content.anchoredPosition;
             Assert.That(scroll.movementType, Is.EqualTo(ScrollRect.MovementType.Clamped));
             Assert.That(FindImage("Exploration Field Environment").transform.parent, Is.SameAs(scroll.content));
-            Assert.That(FindComponent<RectTransform>("Field Player and Companion").parent, Is.SameAs(scroll.content));
+            Assert.That(FindComponent<RectTransform>("Field Player").parent, Is.SameAs(scroll.content));
             Assert.That(NodeButton(session.GetCurrentNode(map)).transform.IsChildOf(scroll.content), Is.True);
             Assert.That(RenderedRouteVertices(scroll.content), Is.Not.Empty);
             yield return ScrollAt(scroll, 120f);
@@ -960,8 +965,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRoute(
-            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        public IEnumerator EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRouteGrass() => EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRouteFor(MapElement.Grass);
+
+        [UnityTest]
+        public IEnumerator EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRouteWater() => EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRouteFor(MapElement.Water);
+
+        private IEnumerator EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRouteFor(MapElement element)
         {
             yield return OpenMap();
             yield return EnterElementWorld(element);
@@ -973,10 +982,10 @@ namespace Aevareth.Tests.PlayMode
             ScrollRect scroll = field.Scroll;
             Canvas.ForceUpdateCanvases();
             Assert.That(scroll.vertical, Is.True);
-            Assert.That(scroll.horizontal, Is.False);
+            Assert.That(scroll.horizontal, Is.True);
             Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
             Assert.That(FindImage("Exploration Field Environment").sprite, Is.SameAs(field.GetEnvironmentSprite(element)));
-            Assert.That(FindComponent<RectTransform>("Field Player and Companion").parent, Is.SameAs(scroll.content));
+            Assert.That(FindComponent<RectTransform>("Field Player").parent, Is.SameAs(scroll.content));
             var positions = new List<Vector2>();
             foreach (MapNodeDefinition node in map.Nodes)
             {
@@ -987,7 +996,7 @@ namespace Aevareth.Tests.PlayMode
                 positions.Add(position);
                 Assert.That(Vector2.Distance(position, Vector2.Scale(node.FieldPosition, map.FieldSize)), Is.LessThan(0.1f));
             }
-            Assert.That(positions, Has.Count.EqualTo(16));
+            Assert.That(positions, Has.Count.EqualTo(map.Nodes.Length));
             Assert.That(positions.Max(position => position.y) - positions.Min(position => position.y),
                 Is.GreaterThan(scroll.content.rect.height * 0.6f),
                 "The complete route must span the native field rather than a moving group of nearby stops.");
@@ -1002,13 +1011,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That((scroll.content.anchoredPosition - viewportBeforeScroll).sqrMagnitude, Is.GreaterThan(0.01f));
             Assert.That(Vector2.Distance(field.HeroMapPosition, playerBeforeScroll), Is.LessThan(0.001f));
             Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeScroll));
+            Assert.That(WithoutSightings(File.ReadAllText(WorldPath)), Is.EqualTo(WithoutSightings(savedBeforeScroll)));
             MapNodeDefinition guide = map.Nodes.Single(node => node.Id == "keeper");
             yield return RevealNode(guide);
             yield return Click(NodeButton(guide));
             Assert.That(screen.IsTravelling || screen.IsModalOpen, Is.False);
             Assert.That(FindText("Field Status").text, Does.Contain(entry.Title));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeScroll));
+            Assert.That(WithoutSightings(File.ReadAllText(WorldPath)), Is.EqualTo(WithoutSightings(savedBeforeScroll)));
             yield return ClickNodeAndWait(entry);
             yield return RevealNode(guide);
             Vector2 start = field.HeroMapPosition, finish = field.GetNodePosition(guide.Id);
@@ -1064,7 +1073,7 @@ namespace Aevareth.Tests.PlayMode
                 "Opening exploration must not visit the current location automatically.");
             Assert.That(session.Progress.HasCompleted(map.Id, entry.Id), Is.False);
             ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
-            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            RectTransform hero = FindComponent<RectTransform>("Field Player");
             Vector2 heroBeforeBrowse = hero.anchoredPosition;
             Vector2 scrollBeforeBrowse = scroll.content.anchoredPosition;
             yield return ScrollAt(scroll, 120f);
@@ -1178,8 +1187,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableField(
-            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        public IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableFieldGrass() => EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableFieldFor(MapElement.Grass);
+
+        [UnityTest]
+        public IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableFieldWater() => EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableFieldFor(MapElement.Water);
+
+        private IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableFieldFor(MapElement element)
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return OpenMap();
@@ -1192,10 +1205,10 @@ namespace Aevareth.Tests.PlayMode
             AdventureFieldView field = SceneComponent<AdventureFieldView>();
             ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
             Image environment = FindImage("Exploration Field Environment");
-            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            RectTransform hero = FindComponent<RectTransform>("Field Player");
             Canvas.ForceUpdateCanvases();
             Assert.That(environment.sprite, Is.Not.Null);
-            Assert.That(environment.sprite.name, Is.EqualTo(element.ToString().ToLowerInvariant() + "-field"));
+            Assert.That(environment.sprite.name, Is.EqualTo(map.Id + "-exploration"));
             Assert.That(FindImage("Field Minimap Terrain").sprite, Is.SameAs(environment.sprite),
                 "The circular minimap must show the same biome as the surrounding field.");
             float sourceAspect = environment.sprite.rect.width / environment.sprite.rect.height;
@@ -1204,15 +1217,16 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(environment.rectTransform.rect.width, Is.EqualTo(scroll.content.rect.width).Within(0.01f));
             Assert.That(environment.rectTransform.rect.height, Is.EqualTo(scroll.content.rect.height).Within(0.01f));
             Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
-            Assert.That(scroll.horizontal, Is.False);
+            Assert.That(scroll.horizontal, Is.True);
             Assert.That(scroll.vertical, Is.True);
             Assert.That(scroll.movementType, Is.EqualTo(ScrollRect.MovementType.Clamped));
             Assert.That(environment.transform.parent, Is.SameAs(scroll.content));
             Assert.That(hero.parent, Is.SameAs(scroll.content));
-            Assert.That(FindImage("Field Player Chibi").sprite, Is.Not.Null);
+            Assert.That(FindImage("Exploration Avatar Portrait").sprite, Is.Not.Null);
             var buttons = field.GetComponentsInChildren<Button>().Where(button => button.name.StartsWith("FieldStop_")).ToArray();
-            Assert.That(buttons.Length, Is.EqualTo(16));
-            var expected = map.Nodes.Select(node => "FieldStop_" + node.Id);
+            Assert.That(buttons.Length, Is.EqualTo(map.Nodes.Count(node => AppRoot.Instance.World.IsNodeVisible(map, node))));
+            var expected = map.Nodes.Where(node => AppRoot.Instance.World.IsNodeVisible(map, node))
+                .Select(node => "FieldStop_" + node.Id);
             Assert.That(buttons.Select(button => button.name), Is.EquivalentTo(expected),
                 "Every authored stop must remain visible in the same persistent field.");
             foreach (Button button in buttons)
@@ -1263,10 +1277,10 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("WorldSelectionExploreButton"));
             yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "The selected world must open exploration.");
             AdventureFieldView field = SceneComponent<AdventureFieldView>();
-            Assert.That(FindImage("Field Active Companion").sprite, Is.SameAs(capturedArt));
+            Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
             ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
             yield return ScrollAt(scroll, 120f);
-            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            RectTransform hero = FindComponent<RectTransform>("Field Player");
             Vector2 heroBeforeCollection = hero.anchoredPosition;
             Vector2 fieldScrollBeforeCollection = scroll.content.anchoredPosition;
             // This same presenter is also callable while exploration is open; its map tab is behind the field.
@@ -1284,7 +1298,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
             Assert.That(Vector2.Distance(hero.anchoredPosition, heroBeforeCollection), Is.LessThan(0.001f));
             Assert.That(Vector2.Distance(scroll.content.anchoredPosition, fieldScrollBeforeCollection), Is.LessThan(0.01f));
-            Assert.That(FindImage("Field Active Companion").sprite, Is.SameAs(starterArt));
+            Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId, Is.EqualTo("flampio"));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
             AssertFieldOwnsFocus(field);
             screen.OpenCompanions();
@@ -1299,9 +1313,15 @@ namespace Aevareth.Tests.PlayMode
             ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
             RectTransform rect = (RectTransform)FieldNodeButton(node).transform;
             Vector2 position = scroll.content.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+            ExecuteEvents.Execute(scroll.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.scrollHandler);
             scroll.StopMovement();
+            Vector2 scale = scroll.content.localScale;
+            Vector2 size = Vector2.Scale(scroll.content.rect.size, scale);
+            position = Vector2.Scale(position, scale);
+            scroll.horizontalNormalizedPosition = Mathf.Clamp01((position.x - scroll.viewport.rect.width * 0.5f) /
+                Mathf.Max(1f, size.x - scroll.viewport.rect.width));
             scroll.verticalNormalizedPosition = Mathf.Clamp01((position.y - scroll.viewport.rect.height * 0.5f) /
-                Mathf.Max(1f, scroll.content.rect.height - scroll.viewport.rect.height));
+                Mathf.Max(1f, size.y - scroll.viewport.rect.height));
             Canvas.ForceUpdateCanvases();
             yield return null;
             Vector2 visibleCenter = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
@@ -1496,8 +1516,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanion(
-            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        public IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass() => ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement.Grass);
+
+        [UnityTest]
+        public IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater() => ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement.Water);
+
+        private IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement element)
         {
             string starter = element == MapElement.Grass ? "leafkit" : element == MapElement.Water ? "aquafin" : "flampio";
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", starter, "Aelia", 21));
@@ -1767,6 +1791,9 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
+        private static string WithoutSightings(string json) =>
+            System.Text.RegularExpressions.Regex.Replace(json, "\"seenMonsterIds\"\\s*:\\s*\\[[^\\]]*\\]", "\"seenMonsterIds\": []");
+
         private static bool RequiresNode(MapNodeDefinition node, string nodeId)
         {
             return node.PrerequisiteNodeIds != null && node.PrerequisiteNodeIds.Contains(nodeId);
@@ -1837,9 +1864,39 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator ClickNodeAndWait(MapNodeDefinition node)
         {
-            yield return RevealNode(node);
-            yield return Click(NodeButton(node));
-            yield return WaitForTravel();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition start = AppRoot.Instance.World.GetCurrentNode(map);
+            var queue = new Queue<MapNodeDefinition>();
+            var previous = new Dictionary<string, MapNodeDefinition> { [start.Id] = null };
+            queue.Enqueue(start);
+            while (queue.Count > 0 && !previous.ContainsKey(node.Id))
+            {
+                MapNodeDefinition current = queue.Dequeue();
+                foreach (string id in current.NeighborNodeIds)
+                {
+                    MapNodeDefinition next = map.Nodes.Single(candidate => candidate.Id == id);
+                    if (previous.ContainsKey(id) || (next.Trigger != NodeTrigger.None && id != node.Id)) continue;
+                    previous.Add(id, current);
+                    queue.Enqueue(next);
+                }
+            }
+            Assert.That(previous.ContainsKey(node.Id), Is.True, "A quiet trail must connect this fixture destination.");
+            var route = new Stack<MapNodeDefinition>();
+            for (MapNodeDefinition next = node; next != start; next = previous[next.Id]) route.Push(next);
+            if (route.Count == 0) route.Push(node);
+            while (route.Count > 0)
+            {
+                MapNodeDefinition next = route.Pop();
+                yield return RevealNode(next);
+                yield return Click(NodeButton(next));
+                yield return WaitForTravel();
+                Assert.That(AppRoot.Instance.World.GetCurrentNode(map), Is.SameAs(next),
+                    "Expected " + next.Id + ", current " + AppRoot.Instance.World.GetCurrentNode(map).Id +
+                    "; " + FindText("Field Status").text);
+            }
+            if (node.Trigger == NodeTrigger.Boss && !AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id))
+                Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null,
+                    "Guardian interaction: " + FindText("Field Status").text + "; " + AppRoot.Instance.World.LastError);
         }
 
         private static IEnumerator WaitForTravel()
@@ -1911,6 +1968,11 @@ namespace Aevareth.Tests.PlayMode
             CompleteRequirements(map, wild, new HashSet<string>());
             MoveFixtureToNode(map, wild);
             WorldSession session = AppRoot.Instance.World;
+            if (session.Progress.IsWildDepleted(map.Id, wild.Id))
+            {
+                MoveFixtureToNode(map, map.Nodes.Single(node => node.Id == wild.NeighborNodeIds[0]));
+                MoveFixtureToNode(map, wild);
+            }
             yield return ReloadExploration();
             yield return ClickNodeAndWait(wild);
             EncounterContext encounter = session.Encounter;

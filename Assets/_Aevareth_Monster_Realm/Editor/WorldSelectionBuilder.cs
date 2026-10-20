@@ -36,7 +36,7 @@ namespace Aevareth.Editor
             shade.color = new Color(0.012f, 0.035f, 0.075f, 0.78f);
             Label("World Selection Eyebrow", root, "AEVARETH  /  THE MONSTER REALM", 540, 1860, 930, 38, 25, Gold);
             Label("World Selection Heading", root, "CHOOSE YOUR WORLD", 540, 1797, 1000, 70, 48, Color.white, true);
-            Label("World Selection Invitation", root, "Three realms. One unfolding journey.", 540, 1740, 940, 36, 25, new Color(0.78f, 0.86f, 0.91f));
+            Label("World Selection Invitation", root, "Two realms. One unfolding journey.", 540, 1740, 940, 36, 25, new Color(0.78f, 0.86f, 0.91f));
 
             RectTransform controls = CreateRect("World Selection Controls", root);
             Stretch(controls);
