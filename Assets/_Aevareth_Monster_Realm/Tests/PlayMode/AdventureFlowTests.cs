@@ -1,0 +1,2321 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed class AdventureFlowTests
+    {
+        private const string MapPath =
+            "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const string BattlePath =
+            "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+        private const string HomePath =
+            "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
+        private const float TimeoutSeconds = 12f;
+        private static readonly MapElement[] VerticalMapElements =
+            { MapElement.Grass, MapElement.Water, MapElement.Fire };
+        private JourneyProfileFileScope _profileFiles;
+        private JourneyProfileFileScope _worldFiles;
+        private BackgroundInputScope _inputScope;
+        private Mouse _mouse;
+        private Keyboard _keyboard;
+        private Action<InputEventPtr, InputDevice> _ignoreHostState;
+
+        private static string ProfilePath => Path.Combine(Application.persistentDataPath, "journey-profile.json");
+        private static string WorldPath => Path.Combine(Application.persistentDataPath, "world-progress.json");
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            yield return DestroyAppRoots();
+            try
+            {
+                // Each scope preserves the original document and existing store backups independently.
+                _profileFiles = new JourneyProfileFileScope(ProfilePath);
+                _worldFiles = new JourneyProfileFileScope(WorldPath);
+                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21));
+                _inputScope = new BackgroundInputScope();
+                _mouse = InputSystem.AddDevice<Mouse>();
+                _ignoreHostState = (eventPtr, device) =>
+                {
+                    if (device != _mouse && device != _keyboard &&
+                        (eventPtr.IsA<StateEvent>() || eventPtr.IsA<DeltaStateEvent>()))
+                        eventPtr.handled = true;
+                };
+                InputSystem.onEvent += _ignoreHostState;
+            }
+            catch
+            {
+                DisposeFixture();
+                throw;
+            }
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            try
+            {
+                // Unload views before restoring saves so no view coroutine can write into restored data.
+                Scene previous = SceneManager.GetActiveScene();
+                Scene cleanup = SceneManager.CreateScene("AdventureFlowCleanup-" + Guid.NewGuid().ToString("N"));
+                SceneManager.SetActiveScene(cleanup);
+                if (previous.IsValid() && previous.isLoaded)
+                {
+                    AsyncOperation unloading = SceneManager.UnloadSceneAsync(previous);
+                    if (unloading != null)
+                        yield return unloading;
+                }
+                yield return DestroyAppRoots();
+            }
+            finally
+            {
+                DisposeFixture();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator WorldSelectionStartsWithThreeWorldStatesAndReadOnlyHoverFocusPreviews()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadScene(MapPath);
+            WorldMapScreen screen = CurrentMapScreen();
+            MapDefinition[] maps = WorldMaps();
+            Assert.That(screen.IsWorldSelectionOpen, Is.True);
+            Assert.That(screen.IsFieldOpen || screen.IsSelectingWorld, Is.False);
+            Assert.That(maps, Has.Length.EqualTo(3));
+            Assert.That(WorldNodeStatus(maps[0]), Is.EqualTo("CURRENT"));
+            Assert.That(WorldNodeStatus(maps[1]), Is.EqualTo("LOCKED"));
+            Assert.That(WorldNodeStatus(maps[2]), Is.EqualTo("LOCKED"));
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
+            Assert.That(File.Exists(WorldPath), Is.False);
+            EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
+            yield return PressCollectionKey(Key.UpArrow);
+            Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
+            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
+            yield return Hover(FindButton("WorldNode_" + maps[2].Id));
+            Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[2].DisplayName));
+            Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[2].Description));
+            for (int index = 0; index < 5; index++)
+            {
+                Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(maps[2].EncounterPool[index].Front));
+                Assert.That(FindImage("WorldMonsterPortrait" + index).color, Is.EqualTo(Color.black));
+                Assert.That(FindText("WorldMonsterName" + index).text, Is.EqualTo("???"));
+            }
+            Assert.That(FindButton("WorldSelectionExploreButton", false).interactable, Is.False);
+            Vector2 avatar = SceneComponent<WorldSelectionView>().AvatarPosition;
+            yield return Click(FindButton("WorldNode_" + maps[2].Id));
+            Assert.That(screen.IsWorldSelectionOpen, Is.True);
+            Assert.That(screen.IsSelectingWorld || screen.IsFieldOpen, Is.False);
+            Assert.That(SceneComponent<WorldSelectionView>().AvatarPosition, Is.EqualTo(avatar));
+            Assert.That(FindText("World Selection Feedback").text, Does.Contain("Tideglass Coast"));
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
+            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.Empty);
+            Assert.That(File.Exists(WorldPath), Is.False, "Inspecting or choosing a locked world must not create progress.");
+        }
+
+        [UnityTest]
+        public IEnumerator WorldSelectionAnimatesBeforeCommitAndDisableRollsTheAvatarBack()
+        {
+            yield return LoadScene(MapPath);
+            WorldMapScreen screen = CurrentMapScreen();
+            WorldSelectionView selection = SceneComponent<WorldSelectionView>();
+            MapDefinition first = WorldMaps()[0];
+            Vector2 origin = selection.AvatarPosition;
+            yield return Click(FindButton("WorldNode_" + first.Id));
+            yield return WaitFor(() => screen.IsSelectingWorld && Vector2.Distance(selection.AvatarPosition, origin) > 0.1f,
+                "Selecting a world must visibly move the character before committing the destination.");
+            Assert.That(screen.IsFieldOpen, Is.False);
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
+            Assert.That(File.Exists(WorldPath), Is.False);
+            Assert.That(FindButton("WorldSelectionHomeButton", false).interactable, Is.False);
+            Assert.That(FindButton("WorldSelectionCompanionsButton", false).interactable, Is.False);
+            screen.enabled = false;
+            yield return null;
+            Assert.That(screen.IsSelectingWorld, Is.False);
+            Assert.That(Vector2.Distance(selection.AvatarPosition, origin), Is.LessThan(0.01f));
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
+            Assert.That(File.Exists(WorldPath), Is.False);
+            screen.enabled = true;
+            yield return null;
+            yield return EnterWorld(first.Id);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(first.Id));
+            Assert.That(AppRoot.Instance.World.Progress.CompletedNodes, Is.Empty,
+                "Entering a world must wait for the player to visit its arrival stop.");
+        }
+
+        [UnityTest]
+        public IEnumerator GuardianVictoryUnlocksTheNextWorldAndCompletedWorldsCanBeRevisited()
+        {
+            yield return OpenMap();
+            MapDefinition grass = CurrentMapScreen().CurrentMap;
+            MapDefinition water = WorldMaps().Single(map => map.Element == MapElement.Water);
+            MapDefinition fire = WorldMaps().Single(map => map.Element == MapElement.Fire);
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.False);
+            MapNodeDefinition guardian = grass.Nodes.Single(node => node.Trigger == NodeTrigger.Boss);
+            CompleteRequirements(grass, guardian, new HashSet<string>());
+            MoveFixtureToNode(grass, guardian);
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(guardian);
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            yield return WinCurrentBattle();
+            Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(fire), Is.False);
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+            Assert.That(WorldNodeStatus(water), Is.EqualTo("AVAILABLE"));
+            Assert.That(WorldNodeStatus(fire), Is.EqualTo("LOCKED"));
+            yield return EnterWorld(water.Id);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+            Assert.That(WorldNodeStatus(grass), Is.EqualTo("COMPLETED"));
+            Assert.That(WorldNodeStatus(water), Is.EqualTo("CURRENT"));
+            yield return EnterWorld(grass.Id);
+            Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(guardian.Id));
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(grass.Id, guardian.Id), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator ActualBattleDiscoversItsSpeciesAfterRetreatAndSelectorReload()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
+            CompleteRequirements(map, wild, new HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            yield return ReloadExploration();
+            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.Empty);
+            yield return ClickNodeAndWait(wild);
+            var seen = new HashSet<string> { AppRoot.Instance.World.Encounter.Enemy.Id };
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
+            Assert.That(new WorldSession(WorldPath).Progress.SeenMonsterIds, Is.EquivalentTo(seen),
+                "Showing the actual creature in the map invitation must save its discovery.");
+            string afterPresentation = File.ReadAllText(WorldPath);
+            yield return Click(FindButton("MapMaybeLaterButton"));
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(afterPresentation));
+            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.EquivalentTo(seen),
+                "Choosing Later keeps knowledge of the creature the player has already seen.");
+            yield return ClickNodeAndWait(wild);
+            string encountered = AppRoot.Instance.World.Encounter.Enemy.Id;
+            seen.Add(encountered);
+            Assert.That(seen.Count, Is.InRange(1, 2), "A second random encounter may show the same or a different species.");
+            Assert.That(new WorldSession(WorldPath).Progress.SeenMonsterIds, Is.EquivalentTo(seen));
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            Assert.That(new WorldSession(WorldPath).Progress.HasSeenMonster(encountered), Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+            for (int index = 0; index < map.EncounterPool.Length; index++)
+            {
+                MonsterDefinition monster = map.EncounterPool[index];
+                Assert.That(FindImage("WorldMonsterPortrait" + index).color,
+                    Is.EqualTo(seen.Contains(monster.Id) ? Color.white : Color.black));
+                Assert.That(FindText("WorldMonsterName" + index).text,
+                    Is.EqualTo(seen.Contains(monster.Id) ? monster.DisplayName : "???"));
+            }
+            Assert.That(FindText("World Discovery Count").text, Does.Contain(seen.Count + " OF 5"));
+            Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
+            yield return DestroyAppRoots();
+            yield return LoadScene(MapPath);
+            Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.EquivalentTo(seen));
+            for (int index = 0; index < map.EncounterPool.Length; index++)
+            {
+                MonsterDefinition monster = map.EncounterPool[index];
+                Assert.That(FindImage("WorldMonsterPortrait" + index).color,
+                    Is.EqualTo(seen.Contains(monster.Id) ? Color.white : Color.black));
+                Assert.That(FindText("WorldMonsterName" + index).text,
+                    Is.EqualTo(seen.Contains(monster.Id) ? monster.DisplayName : "???"));
+            }
+            Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator AllSixteenFieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            Assert.That(map.Nodes, Has.Length.EqualTo(16));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.EqualTo(5));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.EqualTo(2));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.EqualTo(2));
+            var positions = map.Nodes.ToDictionary(node => node.Id,
+                node => SceneComponent<AdventureFieldView>().GetNodePosition(node.Id));
+            MapNodeDefinition[] story = map.Nodes.Where(node => node.IsStory).OrderBy(node => node.FieldPosition.y).ToArray();
+            Assert.That(story, Has.Length.EqualTo(12));
+            foreach (MapNodeDefinition node in story)
+            {
+                yield return ClickNodeAndWait(node);
+                if (node.Trigger == NodeTrigger.Npc)
+                    yield return Click(FindButton("MapDialogueContinueButton"));
+                else if (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
+                {
+                    yield return Click(FindButton("MapBattleButton"));
+                    yield return WaitForScene(BattlePath);
+                    yield return WinCurrentBattle();
+                    yield return Click(FindButton("BattleReturnButton"));
+                    yield return WaitForScene(MapPath);
+                    Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
+                }
+                Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id), Is.True, node.Id);
+                AdventureFieldView field = SceneComponent<AdventureFieldView>();
+                foreach (MapNodeDefinition stop in map.Nodes)
+                {
+                    Assert.That(field.GetStopButton(stop.Id), Is.Not.Null);
+                    Assert.That(Vector2.Distance(field.GetNodePosition(stop.Id), positions[stop.Id]), Is.LessThan(0.01f),
+                        "Advancing the story must not move persistent locations across the terrain.");
+                }
+                if (node.Id == "keeper")
+                {
+                    MapNodeDefinition ambient = map.Nodes.Single(stop => stop.Id == "traveler");
+                    yield return ClickNodeAndWait(ambient);
+                    yield return Click(FindButton("MapDialogueContinueButton"));
+                    int coins = AppRoot.Instance.World.Progress.Coins;
+                    yield return ClickNodeAndWait(ambient);
+                    Assert.That(CurrentMapScreen().IsModalOpen, Is.True, "Ambient greetings repeat after completion.");
+                    yield return Click(FindButton("MapMaybeLaterButton"));
+                    Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(coins));
+                    yield return ClickNodeAndWait(node);
+                }
+                if (node.Id == "wild-meadow")
+                {
+                    MapNodeDefinition optional = map.Nodes.Single(stop => stop.Id == "sparring");
+                    yield return ClickNodeAndWait(optional);
+                    Assert.That(AppRoot.Instance.World.Encounter.IsTrainer, Is.True);
+                    yield return Click(FindButton("MapMaybeLaterButton"));
+                    Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, optional.Id), Is.False);
+                    yield return ClickNodeAndWait(node);
+                    yield return Click(FindButton("MapMaybeLaterButton"));
+                }
+            }
+            Assert.That(AppRoot.Instance.World.IsWorldCompleted(map), Is.True);
+            foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory && node.Id != "traveler"))
+                Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, optional.Id), Is.False);
+            Assert.That(AppRoot.Instance.World.Progress.Coins,
+                Is.EqualTo(story.Sum(node => node.RewardCoins) + map.Nodes.Single(node => node.Id == "traveler").RewardCoins));
+        }
+
+        [UnityTest]
+        public IEnumerator PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap()
+        {
+            yield return OpenMap();
+            AppRoot root = AppRoot.Instance;
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition entry = EntryNode(map);
+            MapNodeDefinition guide = map.Nodes.First(node => node.Trigger == NodeTrigger.Npc && node.IsStory &&
+                RequiresNode(node, entry.Id));
+            MapNodeDefinition brook = map.Nodes.Single(node => node.Id == "path-brook");
+            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
+
+            Assert.That(root.World.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(root.World.IsUnlocked(map, guide), Is.False);
+            Assert.That(root.World.IsUnlocked(map, wild), Is.False);
+            yield return ClickNodeAndWait(entry);
+            yield return WaitFor(() => root.World.Progress.HasCompleted(map.Id, entry.Id),
+                "Visiting the initial rest node should immediately save its completion.");
+            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
+            Assert.That(root.World.IsUnlocked(map, guide), Is.True);
+            Assert.That(root.World.IsUnlocked(map, wild), Is.False);
+
+            yield return ClickNodeAndWait(guide);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
+            Assert.That(CurrentMapScreen().PendingNode, Is.SameAs(guide));
+            Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.False);
+            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return WaitFor(() => !CurrentMapScreen().IsModalOpen,
+                "Confirming the dialogue should close it after saving the story node.");
+            Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.True);
+            if (!string.IsNullOrEmpty(guide.GrantedStoryFlag))
+                Assert.That(new WorldSession(WorldPath).Progress.HasStoryFlag(guide.GrantedStoryFlag), Is.True);
+
+            yield return ClickNodeAndWait(brook);
+            Assert.That(root.World.Progress.HasCompleted(map.Id, brook.Id), Is.True);
+            yield return ClickNodeAndWait(wild);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
+            Assert.That(root.World.Encounter.Map, Is.SameAs(map));
+            Assert.That(map.EncounterPool, Does.Contain(root.World.Encounter.Enemy));
+            yield return Click(FindButton("MapMaybeLaterButton"));
+            Assert.That(root.World.Encounter, Is.Null);
+            Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
+
+            yield return ClickNodeAndWait(wild);
+            EncounterContext encounter = root.World.Encounter;
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State, Is.Not.Null);
+            Assert.That(root.World.Encounter, Is.SameAs(encounter),
+                "The battle scene must consume the map's pending encounter.");
+            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.Front));
+            Assert.That(FindImage("Player Back Art").sprite, Is.Not.Null);
+            Assert.That(FindImage("Battle Environment").sprite, Is.SameAs(map.BattleArt));
+
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            Assert.That(CurrentBattleScreen().State.IsOver, Is.True);
+            Assert.That(CurrentBattleScreen().State.Victory, Is.False);
+            Assert.That(root.World.Encounter, Is.Null);
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
+            Assert.That(AppRoot.Instance, Is.SameAs(root));
+            Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            Assert.That(root.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(wild.Id));
+        }
+
+        [UnityTest]
+        public IEnumerator PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition trainer = map.Nodes.First(node => node.Trigger == NodeTrigger.Trainer);
+            CompleteRequirements(map, trainer, new HashSet<string>());
+            MoveFixtureToNode(map, trainer);
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(trainer);
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            BattleState state = CurrentBattleScreen().State;
+            Assert.That(state, Is.Not.Null);
+            Assert.That(FindButton("BattleCaptureButton", false).interactable, Is.False);
+            int initialPlayerHp = state.PlayerHp;
+            int initialEnemyHp = state.EnemyHp;
+            yield return Click(FindButton("BattleCaptureButton", false), false);
+            Assert.That(state.PlayerHp, Is.EqualTo(initialPlayerHp));
+            Assert.That(state.EnemyHp, Is.EqualTo(initialEnemyHp));
+            Assert.That(state.Captured, Is.False);
+
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitForBattleAction();
+            Assert.That(state.EnemyHp, Is.LessThan(initialEnemyHp));
+            Assert.That(FindText("EnemyHp").text, Is.EqualTo($"{state.EnemyHp} / {state.EnemyMaxHp}"));
+            Assert.That(FindText("PlayerHp").text, Is.EqualTo($"{state.PlayerHp} / {state.PlayerMaxHp}"));
+            Assert.That(state.IsOver, Is.False, "The sample trainer should survive one basic strike.");
+            int afterBasic = state.EnemyHp;
+            yield return Click(FindButton("BattleSkillButton"));
+            Assert.That(state.EnemyHp, Is.EqualTo(afterBasic), "Browsing skills must not consume a turn.");
+            yield return Click(FindButton("BattleMoveButton1"));
+            yield return WaitForBattleAction();
+            Assert.That(state.EnemyHp, Is.LessThan(afterBasic));
+
+            for (int turn = 0; turn < 12 && !state.IsOver; turn++)
+            {
+                if (state.CanUseSkill(1))
+                {
+                    yield return Click(FindButton("BattleSkillButton"));
+                    yield return Click(FindButton("BattleMoveButton1"));
+                }
+                else yield return Click(FindButton("BattleFightButton"));
+                yield return WaitForBattleAction();
+            }
+            Assert.That(state.IsOver, Is.True);
+            Assert.That(state.Victory, Is.True, "The sample trainer must be beatable by the saved starter.");
+            Assert.That(state.Captured, Is.False);
+            WorldProgress saved = new WorldSession(WorldPath).Progress;
+            Assert.That(saved.HasCompleted(map.Id, trainer.Id), Is.True);
+            Assert.That(saved.CapturedMonsterIds, Is.Empty);
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
+        }
+
+        [UnityTest]
+        public IEnumerator PointerWildCaptureEitherSavesTheSpeciesOrRetaliatesBeforeRetreat()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
+            CompleteRequirements(map, wild, new HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(wild);
+            EncounterContext encounter = AppRoot.Instance.World.Encounter;
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            BattleState state = CurrentBattleScreen().State;
+            int playerHp = state.PlayerHp;
+            int enemyHp = state.EnemyHp;
+            yield return Click(FindButton("BattleCaptureButton"));
+            yield return WaitForBattleAction();
+
+            // Capture has a random outcome in the live view. Both outcomes must preserve their rules;
+            // deterministic successful and failed captures are covered separately in EditMode.
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            if (state.Captured)
+            {
+                Assert.That(state.Victory && state.IsOver, Is.True);
+                WorldProgress saved = new WorldSession(WorldPath).Progress;
+                Assert.That(saved.CapturedMonsterIds, Does.Contain(encounter.Enemy.Id));
+                Assert.That(saved.HasCompleted(map.Id, wild.Id), Is.True);
+            }
+            else
+            {
+                Assert.That(state.PlayerHp, Is.EqualTo(Math.Max(0, playerHp - state.EnemyAttack)));
+                Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
+                if (!state.IsOver)
+                {
+                    Assert.That(AppRoot.Instance.World.Encounter, Is.SameAs(encounter));
+                    yield return Click(FindButton("BattleRetreatButton"));
+                    yield return WaitForBattleAction();
+                }
+            }
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator PointerRegionSwitchChangesArtAndFiveSpeciesPoolsAndRestoresTheSavedRegion()
+        {
+            yield return OpenMap();
+            var maps = new List<MapDefinition>();
+            foreach (MapElement element in VerticalMapElements)
+            {
+                yield return EnterElementWorld(element);
+                MapDefinition map = CurrentMapScreen().CurrentMap;
+                maps.Add(map);
+                Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
+                Assert.That(FindImage("Exploration Field Environment").sprite,
+                    Is.SameAs(SceneComponent<AdventureFieldView>().GetEnvironmentSprite(element)));
+                Assert.That(map.BattleArt, Is.Not.Null);
+                Assert.That(map.EncounterPool, Has.Length.EqualTo(5));
+                Assert.That(map.EncounterPool.Select(monster => monster.Id).Distinct().Count(), Is.EqualTo(5));
+                Assert.That(map.EncounterPool.All(monster => monster.Element == map.Element), Is.True);
+            }
+            Assert.That(maps.Select(map => map.Id).Distinct().Count(), Is.EqualTo(3));
+            Assert.That(maps.Select(map => map.MapArt).Distinct().Count(), Is.EqualTo(3));
+            Assert.That(maps.Select(map => map.BattleArt).Distinct().Count(), Is.EqualTo(3));
+            MapDefinition selected = maps[2];
+            CurrentMapScreen().OpenWorldSelection();
+            yield return EnterWorld(maps[1].Id);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(maps[1].Id));
+            CurrentMapScreen().OpenWorldSelection();
+            yield return EnterWorld(selected.Id);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(selected.Id));
+            yield return DestroyAppRoots();
+            yield return LoadScene(MapPath);
+            Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(selected.Id));
+            yield return EnterWorld(selected.Id);
+            Assert.That(FindImage("Exploration Field Environment").sprite,
+                Is.SameAs(SceneComponent<AdventureFieldView>().GetEnvironmentSprite(selected.Element)));
+            Assert.That(AppRoot.Instance.Profile.CharacterName, Is.EqualTo("Aelia"));
+            Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("flampio"));
+        }
+
+        [UnityTest]
+        public IEnumerator DirectBattleWithoutAnEncounterOffersPointerReturnToTheMap()
+        {
+            yield return LoadScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State, Is.Null);
+            Assert.That(FindObject("Battle Result Overlay").activeInHierarchy, Is.True);
+            Assert.That(FindText("BattleMessage").text, Does.Contain("No encounter"));
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().CurrentMap, Is.Not.Null);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapes(
+            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        {
+            yield return OpenWildBattle(element);
+            MapDefinition map = AppRoot.Instance.World.Encounter.Map;
+            Image environment = FindImage("Battle Stage Environment");
+            RectTransform content = FindComponent<RectTransform>("Portrait Content");
+            Image enemy = FindImage("Enemy Front Art");
+            Image player = FindImage("Player Back Art");
+            RectTransform enemyShadow = FindComponent<RectTransform>("Enemy Contact Shadow");
+            RectTransform playerShadow = FindComponent<RectTransform>("Player Contact Shadow");
+            Assert.That(environment.sprite, Is.SameAs(map.BattleArt));
+            foreach (RectTransform rect in new[]
+                     { environment.rectTransform, enemy.rectTransform, player.rectTransform, enemyShadow, playerShadow })
+                Assert.That(rect.parent, Is.SameAs(content),
+                    "The painted arena, companions and their contact shadows must share the portrait composition.");
+            Assert.That(enemyShadow.GetSiblingIndex(), Is.LessThan(enemy.transform.GetSiblingIndex()));
+            Assert.That(playerShadow.GetSiblingIndex(), Is.LessThan(player.transform.GetSiblingIndex()));
+            AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+            Vector2 enemyGround = GroundPointInStage(environment, enemy.rectTransform);
+            Vector2 playerGround = GroundPointInStage(environment, player.rectTransform);
+            Assert.That(enemyGround.y, Is.GreaterThan(playerGround.y),
+                "The opponent must stand farther into the arena than the player's companion.");
+            Assert.That(environment.rectTransform.rect.Contains(
+                environment.rectTransform.InverseTransformPoint(enemy.transform.position)), Is.True);
+            Assert.That(environment.rectTransform.rect.Contains(
+                environment.rectTransform.InverseTransformPoint(player.transform.position)), Is.True);
+
+            float idleDeadline = Time.realtimeSinceStartup + 0.65f;
+            while (Time.realtimeSinceStartup < idleDeadline)
+            {
+                yield return null;
+                AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+                AssertGroundPoint(environment, enemy.rectTransform, enemyGround);
+                AssertGroundPoint(environment, player.rectTransform, playerGround);
+            }
+
+            Canvas canvas = environment.GetComponentInParent<Canvas>();
+            Camera camera = canvas.worldCamera;
+            Assert.That(camera, Is.Not.Null, "The authored battle must use its portrait camera.");
+            RenderTexture previousTarget = camera.targetTexture;
+            float previousAspect = camera.aspect;
+            var targets = new List<RenderTexture>();
+            try
+            {
+                foreach (Vector2Int size in new[]
+                         { new Vector2Int(360, 640), new Vector2Int(360, 800),
+                             new Vector2Int(768, 1024), new Vector2Int(960, 540) })
+                {
+                    var target = new RenderTexture(size.x, size.y, 24);
+                    targets.Add(target);
+                    target.Create();
+                    camera.targetTexture = target;
+                    camera.aspect = (float)size.x / size.y;
+                    yield return null;
+                    canvas.GetComponent<PortraitFrame>().ApplyLayout();
+                    Canvas.ForceUpdateCanvases();
+                    yield return null;
+                    AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+                    AssertGroundPoint(environment, enemy.rectTransform, enemyGround);
+                    AssertGroundPoint(environment, player.rectTransform, playerGround);
+                    AssertArenaMeshCoverage(CaptureRenderedGraphic(environment), environment);
+                }
+            }
+            finally
+            {
+                camera.targetTexture = previousTarget;
+                camera.aspect = previousAspect;
+                canvas.GetComponent<PortraitFrame>().ApplyLayout();
+                Canvas.ForceUpdateCanvases();
+                foreach (RenderTexture target in targets)
+                {
+                    target.Release();
+                    Object.Destroy(target);
+                }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator BattleStrikesMoveContactShadowsAndDisablingRestoresTheGroundedPose()
+        {
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleScreen screen = CurrentBattleScreen();
+            BattleState state = screen.State;
+            Image enemy = FindImage("Enemy Front Art");
+            Image player = FindImage("Player Back Art");
+            RectTransform enemyShadow = FindComponent<RectTransform>("Enemy Contact Shadow");
+            RectTransform playerShadow = FindComponent<RectTransform>("Player Contact Shadow");
+            Vector2 enemyOrigin = enemy.rectTransform.anchoredPosition;
+            Vector2 playerOrigin = player.rectTransform.anchoredPosition;
+            int initialEnemyHp = state.EnemyHp;
+            bool sawPlayerStrike = false;
+            bool sawEnemyStrike = false;
+
+            yield return Click(FindButton("BattleFightButton"));
+            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            while (!FindButton("BattleFightButton", false).interactable &&
+                   Time.realtimeSinceStartup < deadline)
+            {
+                AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+                sawPlayerStrike |= Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin) > 1f;
+                sawEnemyStrike |= Vector2.Distance(enemy.rectTransform.anchoredPosition, enemyOrigin) > 1f;
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(state.EnemyHp, Is.LessThan(initialEnemyHp), "The pointer action must execute the live strike.");
+            Assert.That(state.IsOver, Is.False, "The fixture encounter must permit an interrupted second action.");
+            Assert.That(sawPlayerStrike, Is.True, "The player's contact point must move during its strike.");
+            Assert.That(sawEnemyStrike, Is.True, "The opponent's contact point must move during retaliation.");
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitFor(() => Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin) > 1f,
+                "The second strike must be in motion before the battle view is disabled.");
+            AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+            screen.enabled = false;
+            yield return null;
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin, true);
+            yield return null;
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin, true);
+            screen.enabled = true;
+            yield return null;
+            Assert.That(FindButton("BattleFightButton", false).interactable, Is.True,
+                "Reenabling the battle must release the cancelled animation and restore the action controls.");
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+        }
+
+        [UnityTest]
+        public IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStill(
+            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        {
+            yield return OpenWildBattle(element);
+            BattleEnvironmentMotion motion = SceneComponent<BattleEnvironmentMotion>();
+            Image environment = FindImage("Battle Stage Environment");
+            BattleBackdropMesh backdrop = environment.GetComponent<BattleBackdropMesh>();
+            Image enemy = FindImage("Enemy Front Art");
+            Image player = FindImage("Player Back Art");
+            RectTransform enemyShadow = FindComponent<RectTransform>("Enemy Contact Shadow");
+            RectTransform playerShadow = FindComponent<RectTransform>("Player Contact Shadow");
+            BattleAtmosphereGraphic[] layers = SceneAtmosphereLayers();
+            Assert.That(backdrop, Is.Not.Null, "The authored arena must render through its native depth mesh.");
+            Assert.That(motion.Element, Is.EqualTo(element));
+            Assert.That(layers, Has.Length.EqualTo(2));
+            Assert.That(layers.Select(layer => layer.Foreground), Is.EquivalentTo(new[] { false, true }));
+            foreach (BattleAtmosphereGraphic layer in layers)
+            {
+                Assert.That(layer.Element, Is.EqualTo(element));
+                Assert.That(layer.raycastTarget, Is.False);
+                Assert.That(layer.transform.parent, Is.SameAs(environment.transform.parent));
+                if (layer.Foreground)
+                    Assert.That(layer.transform.GetSiblingIndex(), Is.GreaterThan(player.transform.GetSiblingIndex()));
+                else
+                    Assert.That(layer.transform.GetSiblingIndex(), Is.LessThan(enemy.transform.GetSiblingIndex()));
+                Assert.That(layer.transform.GetSiblingIndex(),
+                    Is.LessThan(FindButton("BattleFightButton").transform.GetSiblingIndex()),
+                    "Ambient geometry must stay beneath the battle controls.");
+            }
+            Assert.That(environment.raycastTarget, Is.False);
+            Vector2 enemyOrigin = enemy.rectTransform.anchoredPosition;
+            Vector2 playerOrigin = player.rectTransform.anchoredPosition;
+            Vector2 enemyPoint = environment.rectTransform.InverseTransformPoint(enemy.transform.position);
+            Vector2 playerPoint = environment.rectTransform.InverseTransformPoint(player.transform.position);
+
+            yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.05f,
+                "A live encounter should start its own ambient clock.");
+            RenderedGraphicSnapshot liveBefore = CaptureRenderedGraphic(environment);
+            float phaseBefore = motion.Phase;
+            yield return WaitFor(() => motion.Phase > phaseBefore + 0.16f,
+                "The live ambient clock must advance without a preview call.");
+            RenderedGraphicSnapshot liveAfter = CaptureRenderedGraphic(environment);
+            Assert.That(MaximumUvChange(liveBefore, liveAfter), Is.GreaterThan(0.00001f),
+                "Live animation must change the mesh used by CanvasRenderer, rather than only a reported phase.");
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+
+            // Stop the automatic clock so two authored samples compare exactly the same rendered surface.
+            motion.enabled = false;
+            RenderedGraphicSnapshot still = CaptureRenderedGraphic(environment);
+            AssertArenaMeshCoverage(still, environment);
+            Vector2 stillEnemyUv = RenderedUvAt(still, enemyPoint);
+            Vector2 stillPlayerUv = RenderedUvAt(still, playerPoint);
+            motion.PreviewAt(1.25f);
+            RenderedGraphicSnapshot early = CaptureRenderedGraphic(environment);
+            RenderedGraphicSnapshot[] earlyLayers = layers.Select(CaptureRenderedGraphic).ToArray();
+            motion.PreviewAt(8.5f);
+            RenderedGraphicSnapshot late = CaptureRenderedGraphic(environment);
+            RenderedGraphicSnapshot[] lateLayers = layers.Select(CaptureRenderedGraphic).ToArray();
+            Assert.That(MaximumUvChange(early, late), Is.GreaterThan(0.0001f),
+                "Two ambient times should create visible parallax in the rendered background UVs.");
+            CollectionAssert.AreEqual(still.Vertices, late.Vertices,
+                "Parallax must retain the arena's covered geometry.");
+            foreach (RenderedGraphicSnapshot sampled in new[] { early, late })
+            {
+                AssertArenaMeshCoverage(sampled, environment);
+                Assert.That(Vector2.Distance(RenderedUvAt(sampled, enemyPoint), stillEnemyUv), Is.LessThan(0.000001f),
+                    "Interpolated native UVs under the distant fighter must stay pinned to the painted ground.");
+                Assert.That(Vector2.Distance(RenderedUvAt(sampled, playerPoint), stillPlayerUv), Is.LessThan(0.000001f),
+                    "Interpolated native UVs under the player's feet must stay pinned to the painted ground.");
+            }
+            for (int index = 0; index < layers.Length; index++)
+            {
+                AssertVisibleElementAtmosphere(earlyLayers[index], element);
+                AssertVisibleElementAtmosphere(lateLayers[index], element);
+                Assert.That(GeometryChanged(earlyLayers[index], lateLayers[index]), Is.True,
+                    "Each depth layer must move visible native geometry over time.");
+            }
+            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+        }
+
+        [UnityTest]
+        public IEnumerator BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking()
+        {
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleScreen screen = CurrentBattleScreen();
+            BattleState state = screen.State;
+            BattleEnvironmentMotion motion = SceneComponent<BattleEnvironmentMotion>();
+            Image environment = FindImage("Battle Stage Environment");
+            BattleAtmosphereGraphic[] layers = SceneAtmosphereLayers();
+            yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.08f,
+                "The encounter must animate before testing its lifecycle.");
+
+            screen.enabled = false;
+            yield return null;
+            AssertAtmosphereStopped(motion, layers);
+            RenderedGraphicSnapshot disabled = CaptureRenderedGraphic(environment);
+            yield return new WaitForSecondsRealtime(0.12f);
+            AssertAtmosphereStopped(motion, layers);
+            Assert.That(MaximumUvChange(disabled, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
+            screen.enabled = true;
+            yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.05f,
+                "Reenabling the battle owner must restart the atmosphere.");
+
+            motion.enabled = false;
+            AssertAtmosphereStopped(motion, layers);
+            motion.enabled = true;
+            Assert.That(motion.Phase, Is.EqualTo(0f), "Enabling the ambient component must begin from its rest sample.");
+            yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.05f,
+                "Reenabling the ambient component must resume a live encounter.");
+            int enemyHp = state.EnemyHp;
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitForBattleAction();
+            Assert.That(state.EnemyHp, Is.LessThan(enemyHp),
+                "The animated layers must permit the live pointer attack to reach the combat controls.");
+            Assert.That(state.IsOver, Is.False, "The fixture should allow retreat after the pointer attack.");
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            AssertAtmosphereStopped(motion, layers);
+            RenderedGraphicSnapshot finished = CaptureRenderedGraphic(environment);
+            yield return new WaitForSecondsRealtime(0.12f);
+            AssertAtmosphereStopped(motion, layers);
+            Assert.That(MaximumUvChange(finished, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
+
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(SceneAtmosphereLayers(), Is.Empty, "Battle effects must not appear in the world map.");
+            Assert.That(Resources.FindObjectsOfTypeAll<BattleEnvironmentMotion>().Count(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene()), Is.EqualTo(0));
+            yield return LoadScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State, Is.Null);
+            motion = SceneComponent<BattleEnvironmentMotion>();
+            layers = SceneAtmosphereLayers();
+            environment = FindImage("Battle Stage Environment");
+            AssertAtmosphereStopped(motion, layers);
+            RenderedGraphicSnapshot missing = CaptureRenderedGraphic(environment);
+            yield return new WaitForSecondsRealtime(0.12f);
+            AssertAtmosphereStopped(motion, layers);
+            Assert.That(MaximumUvChange(missing, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
+        }
+
+        [UnityTest]
+        public IEnumerator LockedAndNonAdjacentPointerTargetsShowAReasonWithoutMovingOrOpeningAnEvent()
+        {
+            yield return OpenMap();
+            WorldSession session = AppRoot.Instance.World;
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition entry = session.GetCurrentNode(map);
+            MapNodeDefinition locked = map.Nodes.First(node => node != null &&
+                !session.IsUnlocked(map, node) && entry.NeighborNodeIds.Contains(node.Id));
+            string savedPosition = session.Progress.GetCurrentNodeId(map.Id);
+            string original = File.ReadAllText(WorldPath);
+
+            yield return RevealNode(locked);
+            yield return Click(NodeButton(locked));
+
+            Assert.That(CurrentMapScreen().IsTravelling, Is.False);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            Assert.That(CurrentMapScreen().PendingNode, Is.Null);
+            Assert.That(FindText("Field Status").text, Is.Not.Empty);
+            Assert.That(FindText("Field Status").text, Does.Contain(entry.Title));
+            Assert.That(session.Progress.HasCompleted(map.Id, locked.Id), Is.False);
+            Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(savedPosition));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+
+            MapNodeDefinition distant = map.Nodes.First(node => node != null && node.Id != entry.Id &&
+                !entry.NeighborNodeIds.Contains(node.Id));
+            CompleteRequirements(map, distant, new HashSet<string>());
+            yield return ReloadExploration();
+            Assert.That(session.IsUnlocked(map, distant), Is.True);
+            original = File.ReadAllText(WorldPath);
+            yield return RevealNode(distant);
+            yield return Click(NodeButton(distant));
+
+            Assert.That(CurrentMapScreen().IsTravelling, Is.False);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            Assert.That(session.Encounter, Is.Null);
+            Assert.That(FindText("Field Status").text, Is.Not.Empty);
+            Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo(entry.Id));
+            Assert.That(session.Progress.HasCompleted(map.Id, distant.Id), Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+        }
+
+        [UnityTest]
+        public IEnumerator AdjacentPointerTravelAnimatesBeforeSavingArrivalAndOpeningDialogue()
+        {
+            yield return OpenMap();
+            AppRoot root = AppRoot.Instance;
+            WorldMapScreen screen = CurrentMapScreen();
+            MapDefinition map = screen.CurrentMap;
+            MapNodeDefinition entry = root.World.GetCurrentNode(map);
+            MapNodeDefinition guide = map.Nodes.First(node => node != null && node.Trigger == NodeTrigger.Npc &&
+                entry.NeighborNodeIds.Contains(node.Id) && node.NeighborNodeIds.Contains(entry.Id));
+            yield return ClickNodeAndWait(entry);
+            Assert.That(root.World.IsUnlocked(map, guide), Is.True);
+            Vector2 startPosition = SceneComponent<AdventureFieldView>().HeroMapPosition;
+            string savedBeforeTravel = File.ReadAllText(WorldPath);
+            yield return RevealNode(guide);
+            RectTransform target = (RectTransform)NodeButton(guide).transform;
+            ScrollRect routeScroll = FindComponent<ScrollRect>("Exploration Field Viewport");
+            Vector2 targetPosition = routeScroll.content.InverseTransformPoint(target.TransformPoint(target.rect.center));
+            yield return Click(NodeButton(guide));
+            yield return WaitFor(() => screen.IsTravelling, "Tapping an adjacent node should start visible travel.");
+            yield return WaitFor(() => (SceneComponent<AdventureFieldView>().HeroMapPosition - startPosition).sqrMagnitude > 0.0001f,
+                "The companion should move through an intermediate route position.");
+
+            Assert.That(screen.IsTravelling, Is.True);
+            Assert.That(root.World.IsTravelling, Is.True);
+            Assert.That(root.World.TravelTarget, Is.SameAs(guide));
+            Assert.That(Vector2.Distance(SceneComponent<AdventureFieldView>().HeroMapPosition, targetPosition), Is.GreaterThan(0.01f),
+                "A travelling frame must precede the final arrival position.");
+            Assert.That(screen.IsModalOpen, Is.False, "Dialogue must wait until the companion arrives.");
+            Assert.That(root.World.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel));
+            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            yield return Click(FindButton("FieldReturnToMapButton", false), false);
+            Assert.That(screen.CurrentMap, Is.SameAs(map));
+            Assert.That(root.World.TravelTarget, Is.SameAs(guide));
+
+            yield return WaitForTravel();
+            Assert.That(screen.IsModalOpen, Is.True);
+            Assert.That(screen.PendingNode, Is.SameAs(guide));
+            Assert.That(root.World.GetCurrentNode(map), Is.SameAs(guide));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
+            Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.False);
+            Vector2 arrivedPosition = SceneComponent<AdventureFieldView>().HeroMapPosition;
+            Assert.That((arrivedPosition - startPosition).sqrMagnitude, Is.GreaterThan(0.0001f));
+            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return WaitFor(() => !screen.IsModalOpen, "Dialogue confirmation should release the map.");
+
+            yield return DestroyAppRoots();
+            yield return ReloadExploration();
+            Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(guide.Id));
+            Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, guide.Id), Is.True);
+            Assert.That(Vector2.Distance(SceneComponent<AdventureFieldView>().HeroMapPosition, arrivedPosition), Is.LessThan(0.05f));
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator NativePointerScrollMovesTheClampedViewportWithoutMovingTheSavedPlayer()
+        {
+            yield return OpenMap();
+            WorldMapScreen screen = CurrentMapScreen();
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            MapDefinition map = screen.CurrentMap;
+            WorldSession session = AppRoot.Instance.World;
+            ScrollRect scroll = field.Scroll;
+            yield return RevealFieldNode(session.GetCurrentNode(map));
+            string savedNode = session.Progress.GetCurrentNodeId(map.Id);
+            Vector2 playerPosition = field.HeroMapPosition;
+            string original = File.ReadAllText(WorldPath);
+            Vector2 initialScroll = scroll.content.anchoredPosition;
+            Assert.That(scroll.movementType, Is.EqualTo(ScrollRect.MovementType.Clamped));
+            Assert.That(FindImage("Exploration Field Environment").transform.parent, Is.SameAs(scroll.content));
+            Assert.That(FindComponent<RectTransform>("Field Player and Companion").parent, Is.SameAs(scroll.content));
+            Assert.That(NodeButton(session.GetCurrentNode(map)).transform.IsChildOf(scroll.content), Is.True);
+            Assert.That(RenderedRouteVertices(scroll.content), Is.Not.Empty);
+            yield return ScrollAt(scroll, 120f);
+            if ((scroll.content.anchoredPosition - initialScroll).sqrMagnitude < 0.01f)
+                yield return ScrollAt(scroll, -120f);
+            Assert.That((scroll.content.anchoredPosition - initialScroll).sqrMagnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(field.HeroMapPosition, playerPosition), Is.LessThan(0.001f));
+            Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(savedNode));
+            Assert.That(screen.IsTravelling || screen.IsModalOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+            foreach (float amount in new[] { 100000f, -100000f })
+            {
+                yield return ScrollAt(scroll, amount);
+                Assert.That(scroll.verticalNormalizedPosition, Is.InRange(-0.001f, 1.001f));
+                Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, scroll.content);
+                Assert.That(bounds.min.y, Is.LessThanOrEqualTo(scroll.viewport.rect.yMin + 1f));
+                Assert.That(bounds.max.y, Is.GreaterThanOrEqualTo(scroll.viewport.rect.yMax - 1f));
+            }
+            Vector2 beforeDrag = scroll.content.anchoredPosition;
+            yield return DragMap(scroll, scroll.verticalNormalizedPosition > 0.5f ? 0.3f : -0.3f);
+            Assert.That((scroll.content.anchoredPosition - beforeDrag).sqrMagnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(field.HeroMapPosition, playerPosition), Is.LessThan(0.001f));
+            Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(savedNode));
+            Assert.That(screen.IsTravelling || screen.IsModalOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(original));
+        }
+
+        [UnityTest]
+        public IEnumerator EveryWorldSupportsVerticalBrowsingAndTravelOnItsVisibleRoute(
+            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        {
+            yield return OpenMap();
+            yield return EnterElementWorld(element);
+            WorldMapScreen screen = CurrentMapScreen();
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            MapDefinition map = screen.CurrentMap;
+            WorldSession session = AppRoot.Instance.World;
+            Assert.That(map.Element, Is.EqualTo(element));
+            ScrollRect scroll = field.Scroll;
+            Canvas.ForceUpdateCanvases();
+            Assert.That(scroll.vertical, Is.True);
+            Assert.That(scroll.horizontal, Is.False);
+            Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
+            Assert.That(FindImage("Exploration Field Environment").sprite, Is.SameAs(field.GetEnvironmentSprite(element)));
+            Assert.That(FindComponent<RectTransform>("Field Player and Companion").parent, Is.SameAs(scroll.content));
+            var positions = new List<Vector2>();
+            foreach (MapNodeDefinition node in map.Nodes)
+            {
+                Button stop = field.GetStopButton(node.Id);
+                Assert.That(stop, Is.Not.Null);
+                Assert.That(stop.transform.IsChildOf(scroll.content), Is.True);
+                Vector2 position = field.GetNodePosition(node.Id);
+                positions.Add(position);
+                Assert.That(Vector2.Distance(position, Vector2.Scale(node.FieldPosition, map.FieldSize)), Is.LessThan(0.1f));
+            }
+            Assert.That(positions, Has.Count.EqualTo(16));
+            Assert.That(positions.Max(position => position.y) - positions.Min(position => position.y),
+                Is.GreaterThan(scroll.content.rect.height * 0.6f),
+                "The complete route must span the native field rather than a moving group of nearby stops.");
+            MapNodeDefinition entry = session.GetCurrentNode(map);
+            yield return RevealFieldNode(entry);
+            Vector2 playerBeforeScroll = field.HeroMapPosition;
+            Vector2 viewportBeforeScroll = scroll.content.anchoredPosition;
+            string savedBeforeScroll = File.ReadAllText(WorldPath);
+            yield return ScrollAt(scroll, 120f);
+            if ((scroll.content.anchoredPosition - viewportBeforeScroll).sqrMagnitude < 0.01f)
+                yield return ScrollAt(scroll, -120f);
+            Assert.That((scroll.content.anchoredPosition - viewportBeforeScroll).sqrMagnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(field.HeroMapPosition, playerBeforeScroll), Is.LessThan(0.001f));
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeScroll));
+            MapNodeDefinition guide = map.Nodes.Single(node => node.Id == "keeper");
+            yield return RevealNode(guide);
+            yield return Click(NodeButton(guide));
+            Assert.That(screen.IsTravelling || screen.IsModalOpen, Is.False);
+            Assert.That(FindText("Field Status").text, Does.Contain(entry.Title));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeScroll));
+            yield return ClickNodeAndWait(entry);
+            yield return RevealNode(guide);
+            Vector2 start = field.HeroMapPosition, finish = field.GetNodePosition(guide.Id);
+            List<Vector2> visibleRoute = RenderedRouteVertices(scroll.content);
+            string savedBeforeTravel = File.ReadAllText(WorldPath);
+            yield return Click(NodeButton(guide));
+            yield return WaitFor(() => screen.IsTravelling, "Selecting an unlocked field stop must animate travel.");
+            int intermediateFrames = 0;
+            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            while (screen.IsTravelling && Time.realtimeSinceStartup < deadline)
+            {
+                Vector2 position = field.HeroMapPosition;
+                if (Vector2.Distance(position, start) > 40f && Vector2.Distance(position, finish) > 40f)
+                {
+                    intermediateFrames++;
+                    Assert.That(visibleRoute.Min(vertex => Vector2.Distance(vertex, position)), Is.LessThan(45f));
+                }
+                Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+                Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel));
+                Assert.That(screen.IsModalOpen, Is.False);
+                yield return null;
+            }
+            yield return WaitForTravel();
+            Assert.That(intermediateFrames, Is.GreaterThan(1));
+            Assert.That(Vector2.Distance(field.HeroMapPosition, finish), Is.LessThan(0.05f));
+            Assert.That(screen.IsModalOpen, Is.True);
+            Assert.That(screen.PendingNode, Is.SameAs(guide));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
+            yield return Click(FindButton("MapDialogueContinueButton"));
+            Assert.That(session.Progress.HasCompleted(map.Id, guide.Id), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator ExploreTabScrollsWithoutSavingAndTravelsOnTheFieldTrailBeforeCompletingDialogue()
+        {
+            yield return OpenMap();
+            yield return Click(FindButton("FieldReturnToMapButton"));
+            WorldMapScreen screen = CurrentMapScreen();
+            WorldSession session = AppRoot.Instance.World;
+            MapDefinition map = screen.CurrentMap;
+            MapNodeDefinition entry = session.GetCurrentNode(map);
+            MapNodeDefinition guide = map.Nodes.First(node => node != null && node.Trigger == NodeTrigger.Npc &&
+                node.IsStory && entry.NeighborNodeIds.Contains(node.Id) && node.NeighborNodeIds.Contains(entry.Id));
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            Assert.That(field.IsOpen, Is.False, "The authored map must begin in its world overview.");
+            string savedBeforeBrowse = File.ReadAllText(WorldPath);
+
+            yield return Click(FindButton("WorldSelectionExploreButton"));
+            yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "Selecting the current world must reopen its field.");
+            Assert.That(screen.IsFieldOpen && field.IsOpen, Is.True,
+                "The Explore tab must open the native exploration view.");
+            Assert.That(screen.IsModalOpen || screen.IsTravelling, Is.False,
+                "Opening exploration must not visit the current location automatically.");
+            Assert.That(session.Progress.HasCompleted(map.Id, entry.Id), Is.False);
+            ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
+            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            Vector2 heroBeforeBrowse = hero.anchoredPosition;
+            Vector2 scrollBeforeBrowse = scroll.content.anchoredPosition;
+            yield return ScrollAt(scroll, 120f);
+            if ((scroll.content.anchoredPosition - scrollBeforeBrowse).sqrMagnitude < 0.01f)
+                yield return ScrollAt(scroll, -120f);
+            Assert.That((scroll.content.anchoredPosition - scrollBeforeBrowse).sqrMagnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(hero.anchoredPosition, heroBeforeBrowse), Is.LessThan(0.001f));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeBrowse));
+
+            yield return RevealFieldNode(guide);
+            yield return Click(FieldNodeButton(guide));
+            Assert.That(screen.IsTravelling || screen.IsModalOpen, Is.False);
+            Assert.That(FindText("Field Status").text, Does.Contain(entry.Title),
+                "The visible field must explain a locked location through the shared controller.");
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeBrowse));
+
+            yield return RevealFieldNode(entry);
+            yield return Click(FieldNodeButton(entry));
+            yield return WaitFor(() => session.Progress.HasCompleted(map.Id, entry.Id),
+                "The current field stop must dispatch and save its rest event.");
+            Assert.That(session.IsUnlocked(map, guide), Is.True);
+            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
+            yield return RevealFieldNode(guide);
+            Vector2 start = hero.anchoredPosition;
+            RectTransform destination = (RectTransform)FieldNodeButton(guide).transform;
+            Vector2 finish = scroll.content.InverseTransformPoint(destination.TransformPoint(destination.rect.center));
+            List<Vector2> visibleTrail = RenderedRouteVertices(scroll.content);
+            string savedBeforeTravel = File.ReadAllText(WorldPath);
+            yield return Click(FieldNodeButton(guide));
+            yield return WaitFor(() => screen.IsTravelling, "The connected field stop must begin real map travel.");
+            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            int intermediateFrames = 0;
+            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            while (screen.IsTravelling && Time.realtimeSinceStartup < deadline)
+            {
+                Vector2 position = hero.anchoredPosition;
+                if (Vector2.Distance(position, start) > 40f && Vector2.Distance(position, finish) > 40f)
+                {
+                    intermediateFrames++;
+                    Assert.That(visibleTrail.Min(vertex => Vector2.Distance(vertex, position)), Is.LessThan(45f),
+                        "The field avatar must walk along the trail that is actually rendered.");
+                }
+                Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+                Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel),
+                    "Travel must not save an arrival or trigger dialogue during an intermediate frame.");
+                Assert.That(screen.IsModalOpen, Is.False);
+                yield return null;
+            }
+            yield return WaitForTravel();
+            Assert.That(intermediateFrames, Is.GreaterThan(1));
+            Assert.That(screen.IsFieldOpen && screen.IsModalOpen, Is.True);
+            Assert.That(screen.PendingNode, Is.SameAs(guide));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
+            Assert.That(session.Progress.HasCompleted(map.Id, guide.Id), Is.False);
+
+            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return WaitFor(() => !screen.IsModalOpen, "Confirming the keeper must close dialogue over the field.");
+            WorldProgress saved = new WorldSession(WorldPath).Progress;
+            Assert.That(saved.HasCompleted(map.Id, guide.Id), Is.True);
+            if (!string.IsNullOrEmpty(guide.GrantedStoryFlag))
+                Assert.That(saved.HasStoryFlag(guide.GrantedStoryFlag), Is.True);
+            Assert.That(screen.IsFieldOpen, Is.True);
+            AssertFieldOwnsFocus(field);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+            Assert.That(screen.IsFieldOpen, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldNode_" + map.Id).gameObject),
+                "Returning must focus the current world in the selector.");
+
+            string savedBeforeReopen = File.ReadAllText(WorldPath);
+            yield return Click(FindButton("WorldSelectionExploreButton"));
+            yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "Selecting the current world must reopen its field.");
+            Assert.That(screen.IsFieldOpen, Is.True);
+            Assert.That(screen.IsModalOpen || screen.IsTravelling, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeReopen),
+                "Reopening the field must not replay or save its current event.");
+            yield return Click(FindButton("FieldReturnToMapButton"));
+        }
+
+        [UnityTest]
+        public IEnumerator DisabledMapControllerBlocksFieldVisitsUntilItIsReenabled()
+        {
+            yield return OpenMap();
+            WorldMapScreen screen = CurrentMapScreen();
+            WorldSession session = AppRoot.Instance.World;
+            MapDefinition map = screen.CurrentMap;
+            MapNodeDefinition entry = session.GetCurrentNode(map);
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            string savedBeforeDisable = File.ReadAllText(WorldPath);
+            screen.enabled = false;
+            yield return null;
+            Assert.That(field.IsOpen, Is.True);
+            Assert.That(FieldNodeButton(entry).interactable, Is.False,
+                "An exploration view must suspend its actions when its map controller is disabled.");
+            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            yield return RevealFieldNode(entry);
+            yield return Click(FieldNodeButton(entry), false);
+            Assert.That(session.Progress.HasCompleted(map.Id, entry.Id), Is.False);
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(screen.IsModalOpen || screen.IsTravelling, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeDisable));
+
+            screen.enabled = true;
+            yield return null;
+            Assert.That(FieldNodeButton(entry).interactable, Is.True);
+            AssertFieldOwnsFocus(field);
+            yield return Click(FieldNodeButton(entry));
+            yield return WaitFor(() => session.Progress.HasCompleted(map.Id, entry.Id),
+                "Reenabling the controller must restore the field's existing pointer actions.");
+            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+        }
+
+        [UnityTest]
+        public IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedScrollableField(
+            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenMap();
+            yield return EnterElementWorld(element);
+            WorldMapScreen screen = CurrentMapScreen();
+            MapDefinition map = screen.CurrentMap;
+            Assert.That(map.Element, Is.EqualTo(element));
+            MapNodeDefinition entry = AppRoot.Instance.World.GetCurrentNode(map);
+            string savedBeforeOpen = File.ReadAllText(WorldPath);
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
+            Image environment = FindImage("Exploration Field Environment");
+            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            Canvas.ForceUpdateCanvases();
+            Assert.That(environment.sprite, Is.Not.Null);
+            Assert.That(environment.sprite.name, Is.EqualTo(element.ToString().ToLowerInvariant() + "-field"));
+            Assert.That(FindImage("Field Minimap Terrain").sprite, Is.SameAs(environment.sprite),
+                "The circular minimap must show the same biome as the surrounding field.");
+            float sourceAspect = environment.sprite.rect.width / environment.sprite.rect.height;
+            Assert.That(environment.rectTransform.rect.width / environment.rectTransform.rect.height,
+                Is.EqualTo(sourceAspect).Within(0.0001f), "The field art must keep its original aspect ratio.");
+            Assert.That(environment.rectTransform.rect.width, Is.EqualTo(scroll.content.rect.width).Within(0.01f));
+            Assert.That(environment.rectTransform.rect.height, Is.EqualTo(scroll.content.rect.height).Within(0.01f));
+            Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
+            Assert.That(scroll.horizontal, Is.False);
+            Assert.That(scroll.vertical, Is.True);
+            Assert.That(scroll.movementType, Is.EqualTo(ScrollRect.MovementType.Clamped));
+            Assert.That(environment.transform.parent, Is.SameAs(scroll.content));
+            Assert.That(hero.parent, Is.SameAs(scroll.content));
+            Assert.That(FindImage("Field Player Chibi").sprite, Is.Not.Null);
+            var buttons = field.GetComponentsInChildren<Button>().Where(button => button.name.StartsWith("FieldStop_")).ToArray();
+            Assert.That(buttons.Length, Is.EqualTo(16));
+            var expected = map.Nodes.Select(node => "FieldStop_" + node.Id);
+            Assert.That(buttons.Select(button => button.name), Is.EquivalentTo(expected),
+                "Every authored stop must remain visible in the same persistent field.");
+            foreach (Button button in buttons)
+                Assert.That(button.transform.IsChildOf(scroll.content), Is.True);
+            Assert.That(RenderedRouteVertices(scroll.content), Is.Not.Empty);
+            Vector2 heroBefore = hero.anchoredPosition;
+            Vector2 scrollBefore = scroll.content.anchoredPosition;
+            yield return ScrollAt(scroll, 120f);
+            if ((scroll.content.anchoredPosition - scrollBefore).sqrMagnitude < 0.01f)
+                yield return ScrollAt(scroll, -120f);
+            Assert.That((scroll.content.anchoredPosition - scrollBefore).sqrMagnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(hero.anchoredPosition, heroBefore), Is.LessThan(0.001f));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeOpen));
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(screen.IsFieldOpen, Is.False, "Escape must return from an idle field to its world map.");
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldNode_" + map.Id).gameObject));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeOpen));
+        }
+
+        [UnityTest]
+        public IEnumerator MapMonstersSelectionPersistsAndCollectionCancelPreservesTheOpenField()
+        {
+            File.WriteAllText(WorldPath, "{\"version\":2,\"capturedMonsterIds\":[\"aquafin\"]}");
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenMap();
+            WorldMapScreen screen = CurrentMapScreen();
+            MapDefinition map = screen.CurrentMap;
+            WorldSession session = AppRoot.Instance.World;
+            MapNodeDefinition entry = session.GetCurrentNode(map);
+            string profileBefore = File.ReadAllText(ProfilePath);
+            int coinsBefore = session.Progress.Coins;
+            yield return OpenWorldCompanions();
+            Assert.That(screen.IsModalOpen, Is.True);
+            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
+            Assert.That(FindButton("WorldSelectionExploreButton", false).interactable, Is.False);
+            Sprite starterArt = FindButton("Companion_flampio").transform.Find("Portrait").GetComponent<Image>().sprite;
+            Sprite capturedArt = FindButton("Companion_aquafin").transform.Find("Portrait").GetComponent<Image>().sprite;
+            Assert.That(capturedArt, Is.Not.Null, "The map collection must include an owned companion from another biome.");
+            yield return Click(FindButton("Companion_aquafin"));
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(session.Progress.Coins, Is.EqualTo(coinsBefore));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+            yield return Click(FindButton("CloseCompanionsButton"));
+            Assert.That(screen.IsModalOpen || screen.IsFieldOpen, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldNode_" + map.Id).gameObject));
+
+            yield return Click(FindButton("WorldSelectionExploreButton"));
+            yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "The selected world must open exploration.");
+            AdventureFieldView field = SceneComponent<AdventureFieldView>();
+            Assert.That(FindImage("Field Active Companion").sprite, Is.SameAs(capturedArt));
+            ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
+            yield return ScrollAt(scroll, 120f);
+            RectTransform hero = FindComponent<RectTransform>("Field Player and Companion");
+            Vector2 heroBeforeCollection = hero.anchoredPosition;
+            Vector2 fieldScrollBeforeCollection = scroll.content.anchoredPosition;
+            // This same presenter is also callable while exploration is open; its map tab is behind the field.
+            screen.OpenCompanions();
+            yield return null;
+            Assert.That(screen.IsFieldOpen && screen.IsModalOpen, Is.True);
+            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            yield return Click(FindButton("Companion_flampio"));
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("flampio"));
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(screen.IsModalOpen, Is.False);
+            Assert.That(screen.IsFieldOpen, Is.True,
+                "The collection's cancel input must close its own modal and preserve exploration.");
+            Assert.That(screen.CurrentMap, Is.SameAs(map));
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
+            Assert.That(Vector2.Distance(hero.anchoredPosition, heroBeforeCollection), Is.LessThan(0.001f));
+            Assert.That(Vector2.Distance(scroll.content.anchoredPosition, fieldScrollBeforeCollection), Is.LessThan(0.01f));
+            Assert.That(FindImage("Field Active Companion").sprite, Is.SameAs(starterArt));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+            AssertFieldOwnsFocus(field);
+            screen.OpenCompanions();
+            yield return null;
+            SceneComponent<CompanionCollectionView>().Close();
+            AssertFieldOwnsFocus(field);
+            yield return Click(FindButton("FieldReturnToMapButton"));
+        }
+
+        private static IEnumerator RevealFieldNode(MapNodeDefinition node)
+        {
+            ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
+            RectTransform rect = (RectTransform)FieldNodeButton(node).transform;
+            Vector2 position = scroll.content.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = Mathf.Clamp01((position.y - scroll.viewport.rect.height * 0.5f) /
+                Mathf.Max(1f, scroll.content.rect.height - scroll.viewport.rect.height));
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            Vector2 visibleCenter = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+            Assert.That(scroll.viewport.rect.Contains(visibleCenter), Is.True,
+                "A native field click must target a visible stop.");
+        }
+
+        private static Button FieldNodeButton(MapNodeDefinition node)
+        {
+            Button button = SceneComponent<AdventureFieldView>().GetComponentsInChildren<Button>()
+                .SingleOrDefault(candidate => candidate.name == "FieldStop_" + node.Id);
+            Assert.That(button, Is.Not.Null, "Exploration must expose the visible stop " + node.Id + ".");
+            return button;
+        }
+
+        private static void AssertFieldOwnsFocus(AdventureFieldView field)
+        {
+            GameObject selected = EventSystem.current.currentSelectedGameObject;
+            Assert.That(selected, Is.Not.Null);
+            Assert.That(selected.activeInHierarchy && selected.transform.IsChildOf(field.transform), Is.True,
+                "Keyboard focus must stay inside the active field after a map refresh.");
+        }
+
+        private static List<Vector2> RenderedRouteVertices(RectTransform content)
+        {
+            Canvas.ForceUpdateCanvases();
+            var vertices = new List<Vector2>();
+            foreach (MapRouteGraphic route in content.GetComponentsInChildren<MapRouteGraphic>())
+            {
+                Mesh mesh = route.canvasRenderer.GetMesh();
+                if (mesh == null) continue;
+                foreach (Vector3 vertex in mesh.vertices)
+                    vertices.Add(content.InverseTransformPoint(route.transform.TransformPoint(vertex)));
+            }
+            Assert.That(vertices, Is.Not.Empty, "The scrolling world must draw a visible route between its locations.");
+            return vertices;
+        }
+
+        [UnityTest]
+        public IEnumerator PointerBossEncounterDisablesCaptureAndRetreatPreservesItsSavedLocation()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition boss = map.Nodes.First(node => node.Trigger == NodeTrigger.Boss);
+            CompleteRequirements(map, boss, new HashSet<string>());
+            MoveFixtureToNode(map, boss);
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(boss);
+            Assert.That(AppRoot.Instance.World.Encounter.IsTrainer, Is.True);
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            BattleState state = CurrentBattleScreen().State;
+            Assert.That(state, Is.Not.Null);
+            int playerHp = state.PlayerHp;
+            int enemyHp = state.EnemyHp;
+            Assert.That(FindButton("BattleCaptureButton", false).interactable, Is.False);
+
+            yield return Click(FindButton("BattleCaptureButton", false), false);
+
+            Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(state.Captured, Is.False);
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            WorldSession session = AppRoot.Instance.World;
+            Assert.That(session.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(boss.Id));
+            Assert.That(session.Progress.HasCompleted(map.Id, boss.Id), Is.False);
+            Assert.That(session.Progress.CapturedMonsterIds, Is.Empty);
+            Assert.That(session.Encounter, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator HomeCollectionOpensForStarterAndRestoresNavigationWhenClosed()
+        {
+            yield return LoadScene(HomePath);
+            string profileBefore = File.ReadAllText(ProfilePath);
+            yield return Click(FindButton("CompanionsButton"));
+
+            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
+            Assert.That(FindButton("Companion_flampio", false).isActiveAndEnabled, Is.True);
+            Assert.That(FindButton("ExploreButton", false).interactable, Is.False,
+                "Opening the collection must block navigation behind the modal.");
+            yield return Click(FindButton("CloseCompanionsButton"));
+
+            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.False);
+            Assert.That(FindButton("ExploreButton").interactable, Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore),
+                "Browsing companions must leave the original starter and identity unchanged.");
+        }
+
+        [UnityTest]
+        public IEnumerator CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
+            CompleteRequirements(map, wild, new HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            WorldSession world = AppRoot.Instance.World;
+            Assert.That(world.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle));
+            MonsterDefinition captured = world.Encounter.Enemy;
+            Assert.That(captured.Id, Is.Not.EqualTo("flampio"));
+            // Seed a successful capture through the production result path; the random capture roll
+            // itself is covered in BattleState tests and must not make this UI journey flaky.
+            Assert.That(world.ResolveEncounter(true, true), Is.True, world.LastError);
+            string profileBefore = File.ReadAllText(ProfilePath);
+
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("CompanionsButton"));
+            yield return Click(FindButton("Companion_" + captured.Id));
+            Assert.That(FindText("StarterName").text, Is.EqualTo(captured.DisplayName));
+            Assert.That(FindImage("Starter Portrait").sprite, Is.SameAs(captured.Front));
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(captured.Id));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+            yield return Click(FindButton("CloseCompanionsButton"));
+
+            yield return DestroyAppRoots();
+            yield return LoadScene(HomePath);
+            Assert.That(FindText("StarterName").text, Is.EqualTo(captured.DisplayName));
+            Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("flampio"));
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitForScene(MapPath);
+            yield return EnterWorld(CurrentMapScreen().CurrentMap.Id);
+            map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition trainer = map.Nodes.First(node => node.Trigger == NodeTrigger.Trainer);
+            CompleteRequirements(map, trainer, new HashSet<string>());
+            MoveFixtureToNode(map, trainer);
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(trainer);
+            Assert.That(AppRoot.Instance.World.Encounter.Node.Id, Is.EqualTo(trainer.Id));
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+
+            int capturedLevel = MonsterGrowth.ClampLevel(wild.Level);
+            Assert.That(FindText("PlayerName").text, Is.EqualTo(captured.DisplayName + "  Lv. " + capturedLevel));
+            Assert.That(FindImage("Player Back Art").sprite,
+                Is.SameAs(captured.Back != null ? captured.Back : captured.Front));
+            Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(capturedLevel));
+            Assert.That(CurrentBattleScreen().State.PlayerMaxHp,
+                Is.EqualTo(MonsterGrowth.ScaleMaxHp(captured.MaxHp, capturedLevel)));
+            int enemyHp = CurrentBattleScreen().State.EnemyHp;
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitForBattleAction();
+            Assert.That(CurrentBattleScreen().State.EnemyHp,
+                Is.EqualTo(Math.Max(0, enemyHp - MonsterGrowth.ScaleAttack(captured.Attack, capturedLevel))));
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(captured.Id),
+                "Resolving an encounter must preserve the selected companion.");
+        }
+
+        [UnityTest]
+        public IEnumerator CollectionScrollAndKeyboardSelectionStayInsideTheModalAndCancelRestoresFocus()
+        {
+            File.WriteAllText(WorldPath, "{\"version\":2,\"capturedMonsterIds\":[" +
+                "\"aquafin\",\"barkskip\",\"bramblekin\",\"broncalf\",\"emberlyn\",\"glovik\"," +
+                "\"leafkit\",\"mantarill\",\"mosshellet\",\"pyrekit\",\"rillkit\",\"ringcoil\"," +
+                "\"tideclaw\",\"tuskroot\"]}");
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("CompanionsButton"));
+            ScrollRect scroll = FindComponent<ScrollRect>("CompanionCollectionScroll");
+            Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
+            Vector2 before = scroll.content.anchoredPosition;
+            yield return ScrollAt(scroll, -1200f);
+            Assert.That((scroll.content.anchoredPosition - before).sqrMagnitude, Is.GreaterThan(1f),
+                "Wheel input must scroll the collection even over its interactive rows.");
+
+            // Walk every row through the actual UI navigation bindings; the last row starts offscreen.
+            EventSystem.current.SetSelectedGameObject(FindButton("Companion_flampio").gameObject);
+            yield return null;
+            for (int index = 0; index < 14; index++)
+                yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion_tuskroot").gameObject));
+            var row = (RectTransform)FindButton("Companion_tuskroot").transform;
+            Vector3 centerInViewport = scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
+            Assert.That(scroll.viewport.rect.Contains(centerInViewport), Is.True,
+                "Keyboard focus must reveal an offscreen companion.");
+            yield return PressCollectionKey(Key.Enter);
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("tuskroot"));
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
+
+            yield return Click(FindButton("CompanionsButton"));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion_tuskroot").gameObject));
+            yield return Click(FindButton("CloseCompanionsButton"));
+            Assert.That(FindButton("ExploreButton").interactable, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanion(
+            [ValueSource(nameof(VerticalMapElements))] MapElement element)
+        {
+            string starter = element == MapElement.Grass ? "leafkit" : element == MapElement.Water ? "aquafin" : "flampio";
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", starter, "Aelia", 21));
+            yield return OpenWildBattle(element);
+            BattleState state = CurrentBattleScreen().State;
+            BattleSkillPanel panel = SceneComponent<BattleSkillPanel>();
+            BattleSkillGraphic effect = SceneComponent<BattleSkillGraphic>();
+            Assert.That(state.PlayerElement, Is.EqualTo(element));
+            int enemyHp = state.EnemyHp;
+            int playerHp = state.PlayerHp;
+            yield return Click(FindButton("BattleSkillButton"));
+            Assert.That(panel.IsOpen, Is.True);
+            Assert.That(state.PlayerEnergy, Is.EqualTo(60));
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
+            Assert.That(FindButton("BattleFightButton", false).interactable, Is.False);
+            for (int index = 0; index < 4; index++)
+            {
+                string label = string.Join(" ", FindButton("BattleMoveButton" + index)
+                    .GetComponentsInChildren<Text>().Select(text => text.text));
+                Assert.That(label, Does.Contain(state.Skills[index].DisplayName));
+                Assert.That(label, Does.Contain(state.Skills[index].EnergyCost.ToString()));
+                Assert.That(label, Does.Contain(state.PreviewSkillDamage(index).ToString()));
+            }
+            yield return Click(FindButton("BattleSkillCloseButton"));
+            Assert.That(panel.IsOpen, Is.False);
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("BattleSkillButton").gameObject));
+
+            yield return Click(FindButton("BattleSkillButton"));
+            int damage = state.PreviewSkillDamage(1);
+            yield return Click(FindButton("BattleMoveButton1"));
+            Assert.That(panel.IsOpen, Is.False);
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp - damage));
+            Assert.That(state.PlayerEnergy, Is.EqualTo(40));
+            bool sawEffect = false;
+            bool sawVisibleColor = false;
+            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            while (!FindButton("BattleFightButton", false).interactable && Time.realtimeSinceStartup < deadline)
+            {
+                RenderedGraphicSnapshot mesh = CaptureRenderedGraphic(effect);
+                if (mesh.Vertices.Length > 0)
+                {
+                    sawEffect = true;
+                    Assert.That(mesh.Vertices.Length, Is.LessThan(12000));
+                    sawVisibleColor |= mesh.Colors.Any(color => color.a > 40);
+                    Assert.That(effect.raycastTarget, Is.False);
+                }
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(sawEffect, Is.True, "A real skill action must render its elemental effect.");
+            Assert.That(sawVisibleColor, Is.True, "The effect must be visible before it fades out.");
+            Assert.That(CaptureRenderedGraphic(effect).Vertices, Is.Empty, "Completed effects must clear.");
+            Assert.That(state.PlayerEnergy, Is.EqualTo(40), "One click must spend energy exactly once.");
+        }
+
+        [UnityTest]
+        public IEnumerator DepletedEnergyDisablesMovesAndBasicStrikeRestoresAnAffordableChoice()
+        {
+            // The saved Fire starter is resisted by Water, leaving enough turns to exercise exhaustion.
+            yield return OpenWildBattle(MapElement.Water);
+            BattleState state = CurrentBattleScreen().State;
+            foreach (int index in new[] { 3, 1 })
+            {
+                yield return Click(FindButton("BattleSkillButton"));
+                yield return Click(FindButton("BattleMoveButton" + index));
+                yield return WaitForBattleAction();
+            }
+            Assert.That(state.IsOver, Is.False);
+            Assert.That(state.PlayerEnergy, Is.Zero);
+            int enemyHp = state.EnemyHp;
+            int playerHp = state.PlayerHp;
+            yield return Click(FindButton("BattleSkillButton"));
+            for (int index = 0; index < 4; index++)
+                Assert.That(FindButton("BattleMoveButton" + index, false).interactable, Is.False);
+            yield return Click(FindButton("BattleMoveButton0", false), false);
+            Assert.That(SceneComponent<BattleSkillPanel>().TryChoose(0), Is.False);
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
+            Assert.That(state.PlayerEnergy, Is.Zero);
+            yield return Click(FindButton("BattleSkillCloseButton"));
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitForBattleAction();
+            Assert.That(state.PlayerEnergy, Is.EqualTo(15));
+            yield return Click(FindButton("BattleSkillButton"));
+            Assert.That(FindButton("BattleMoveButton0").interactable, Is.True);
+            Assert.That(FindButton("BattleMoveButton1", false).interactable, Is.False);
+            yield return Click(FindButton("BattleMoveButton0"));
+            yield return WaitForBattleAction();
+            Assert.That(state.PlayerEnergy, Is.EqualTo(5));
+            Assert.That(state.IsOver, Is.False, "The level-five enemy survives the recovered low-cost skill.");
+            yield return Click(FindButton("BattleFightButton"));
+            yield return WaitForBattleAction();
+            Assert.That(state.IsOver && state.Victory, Is.True);
+            Assert.That(SceneComponent<BattleSkillPanel>().IsOpen, Is.False);
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleScreen screen = CurrentBattleScreen();
+            BattleState state = screen.State;
+            BattleSkillPanel panel = SceneComponent<BattleSkillPanel>();
+            BattleSkillGraphic effect = SceneComponent<BattleSkillGraphic>();
+            yield return Click(FindButton("BattleSkillButton"));
+            for (int index = 0; index < 6; index++)
+            {
+                yield return PressCollectionKey(Key.DownArrow);
+                Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(panel.transform), Is.True);
+            }
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(panel.IsOpen, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("BattleSkillButton").gameObject));
+            Assert.That(state.PlayerEnergy, Is.EqualTo(60));
+            yield return PressCollectionKey(Key.Enter);
+            Assert.That(panel.IsOpen, Is.True);
+            screen.enabled = false;
+            yield return null;
+            Assert.That(panel.IsOpen, Is.False);
+            screen.Skill();
+            Assert.That(panel.IsOpen, Is.False, "A disabled presenter cannot reopen its modal.");
+            screen.enabled = true;
+            yield return null;
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("BattleFightButton").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("BattleSkillButton").gameObject));
+            yield return PressCollectionKey(Key.Enter);
+            Assert.That(panel.IsOpen, Is.True);
+            EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
+            yield return PressCollectionKey(Key.Enter);
+            Assert.That(state.PlayerEnergy, Is.EqualTo(50));
+            int enemyHp = state.EnemyHp;
+            screen.enabled = false;
+            yield return null;
+            Assert.That(CaptureRenderedGraphic(effect).Vertices, Is.Empty);
+            screen.enabled = true;
+            yield return null;
+            Assert.That(state.PlayerEnergy, Is.EqualTo(50));
+            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(FindButton("BattleFightButton").interactable, Is.True);
+            yield return Click(FindButton("BattleSkillButton"));
+            yield return Click(FindButton("BattleMoveButton0"));
+            yield return WaitForBattleAction();
+            Assert.That(state.PlayerEnergy, Is.EqualTo(40), "Reenable must not duplicate move listeners.");
+        }
+
+        [UnityTest]
+        public IEnumerator VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle()
+        {
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleScreen screen = CurrentBattleScreen();
+            BattleState firstBattle = screen.State;
+            EncounterContext encounter = AppRoot.Instance.World.Encounter;
+            Assert.That(encounter.CompanionId, Is.EqualTo("flampio"));
+            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1));
+            Assert.That(firstBattle.EnemyLevel, Is.EqualTo(MonsterGrowth.ClampLevel(encounter.Level)));
+            Assert.That(firstBattle.EnemyMaxHp,
+                Is.EqualTo(MonsterGrowth.ScaleMaxHp(encounter.Enemy.MaxHp, encounter.Level)));
+            int reward = MonsterGrowth.RewardExperience(encounter.Level, false, false);
+            int coinsBefore = AppRoot.Instance.World.Progress.Coins;
+            string profileBefore = File.ReadAllText(ProfilePath);
+            yield return WinCurrentBattle();
+            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1), "A battle keeps its starting stat snapshot.");
+            WorldProgress saved = new WorldSession(WorldPath).Progress;
+            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(reward));
+            int newLevel = MonsterGrowth.LevelFromExperience(reward);
+            Assert.That(newLevel, Is.GreaterThan(1));
+            Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("+" + reward + " XP"));
+            Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("LEVEL UP!"));
+            Assert.That(FindText("BattleGrowthProgress").text,
+                Is.EqualTo("XP " + MonsterGrowth.ExperienceIntoLevel(reward) + " / " + MonsterGrowth.ExperienceToNextLevel(reward)));
+            RectTransform fill = FindComponent<RectTransform>("Battle XP Fill");
+            Assert.That(fill.anchorMax.x, Is.EqualTo((float)MonsterGrowth.ExperienceIntoLevel(reward) /
+                MonsterGrowth.ExperienceToNextLevel(reward)).Within(0.001f));
+            screen.enabled = false;
+            yield return null;
+            screen.enabled = true;
+            yield return null;
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(reward));
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            yield return OpenWorldCompanions();
+            Button row = FindButton("Companion_flampio");
+            Assert.That(row.transform.Find("Name").GetComponent<Text>().text, Does.Contain("Lv. " + newLevel));
+            Assert.That(row.transform.Find("Stats").GetComponent<Text>().text, Does.Contain("XP "));
+            yield return Click(FindButton("CloseCompanionsButton"));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+
+            yield return DestroyAppRoots();
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("CompanionsButton"));
+            Assert.That(FindButton("Companion_flampio").transform.Find("Name").GetComponent<Text>().text,
+                Does.Contain("Lv. " + newLevel));
+            yield return Click(FindButton("CloseCompanionsButton"));
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleState replay = CurrentBattleScreen().State;
+            Assert.That(replay.PlayerLevel, Is.EqualTo(newLevel));
+            Assert.That(replay.PlayerMaxHp, Is.GreaterThan(firstBattle.PlayerMaxHp));
+            yield return WinCurrentBattle();
+            saved = new WorldSession(WorldPath).Progress;
+            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(reward * 2));
+            Assert.That(saved.Coins, Is.EqualTo(coinsBefore + encounter.Node.RewardCoins),
+                "Training replays award XP while one-time location coins stay one-time.");
+        }
+
+        [UnityTest]
+        public IEnumerator FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce()
+        {
+            yield return OpenWildBattle(MapElement.Grass);
+            string original = File.ReadAllText(WorldPath);
+            int reward = MonsterGrowth.RewardExperience(AppRoot.Instance.World.Encounter.Level, false, false);
+            File.Delete(WorldPath);
+            Directory.CreateDirectory(WorldPath);
+            try
+            {
+                yield return WinCurrentBattle();
+                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.Zero);
+                Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
+                Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
+                Assert.That(FindText("ResultDescription").text, Does.Contain("could not be saved"));
+                yield return Click(FindButton("BattleReturnButton"));
+                Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(BattlePath));
+                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.Zero);
+                Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
+            }
+            finally
+            {
+                if (Directory.Exists(WorldPath)) Directory.Delete(WorldPath);
+                File.WriteAllText(WorldPath, original);
+            }
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(reward));
+        }
+
+        private IEnumerator WinCurrentBattle()
+        {
+            BattleState state = CurrentBattleScreen().State;
+            for (int turn = 0; turn < 12 && !state.IsOver; turn++)
+            {
+                int choice = -1;
+                for (int index = state.Skills.Count - 1; index >= 0; index--)
+                    if (state.CanUseSkill(index)) { choice = index; break; }
+                if (choice >= 0)
+                {
+                    yield return Click(FindButton("BattleSkillButton"));
+                    yield return Click(FindButton("BattleMoveButton" + choice));
+                }
+                else yield return Click(FindButton("BattleFightButton"));
+                yield return WaitForBattleAction();
+            }
+            Assert.That(state.IsOver && state.Victory, Is.True, "The sample encounter must be winnable with its authored stats.");
+        }
+
+        private IEnumerator PressCollectionKey(Key key)
+        {
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
+            yield return null;
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+        }
+
+        private static bool RequiresNode(MapNodeDefinition node, string nodeId)
+        {
+            return node.PrerequisiteNodeIds != null && node.PrerequisiteNodeIds.Contains(nodeId);
+        }
+
+        private static MapNodeDefinition EntryNode(MapDefinition map)
+        {
+            return map.Nodes.First(node => node.Trigger == NodeTrigger.None &&
+                (node.PrerequisiteNodeIds == null || node.PrerequisiteNodeIds.Length == 0) &&
+                string.IsNullOrEmpty(node.RequiredStoryFlag));
+        }
+
+        private static void CompleteRequirements(MapDefinition map, MapNodeDefinition node, HashSet<string> visiting)
+        {
+            Assert.That(visiting.Add(node.Id), Is.True, "The sample route must not contain a prerequisite cycle.");
+            if (node.PrerequisiteNodeIds != null)
+                foreach (string id in node.PrerequisiteNodeIds)
+                    CompleteFixtureNode(map, map.Nodes.Single(candidate => candidate.Id == id), visiting);
+            if (!string.IsNullOrEmpty(node.RequiredStoryFlag) &&
+                !AppRoot.Instance.World.Progress.HasStoryFlag(node.RequiredStoryFlag))
+            {
+                MapNodeDefinition grant = map.Nodes.Single(candidate => candidate.GrantedStoryFlag == node.RequiredStoryFlag);
+                CompleteFixtureNode(map, grant, visiting);
+            }
+            visiting.Remove(node.Id);
+        }
+
+        private static void CompleteFixtureNode(MapDefinition map, MapNodeDefinition node, HashSet<string> visiting)
+        {
+            if (AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id)) return;
+            CompleteRequirements(map, node, visiting);
+            Assert.That(AppRoot.Instance.World.CompleteNode(map, node), Is.True,
+                "The test route fixture must save each prerequisite successfully.");
+        }
+
+        private static void MoveFixtureToNode(MapDefinition map, MapNodeDefinition destination)
+        {
+            WorldSession session = AppRoot.Instance.World;
+            MapNodeDefinition start = session.GetCurrentNode(map);
+            var previous = new Dictionary<string, MapNodeDefinition> { { start.Id, null } };
+            var queue = new Queue<MapNodeDefinition>();
+            queue.Enqueue(start);
+            while (queue.Count > 0 && !previous.ContainsKey(destination.Id))
+            {
+                MapNodeDefinition current = queue.Dequeue();
+                foreach (string id in current.NeighborNodeIds)
+                {
+                    MapNodeDefinition next = map.Nodes.Single(candidate => candidate.Id == id);
+                    if (!next.NeighborNodeIds.Contains(current.Id) || previous.ContainsKey(next.Id)) continue;
+                    previous.Add(next.Id, current);
+                    queue.Enqueue(next);
+                }
+            }
+            Assert.That(previous.ContainsKey(destination.Id), Is.True,
+                "The sample route must connect the fixture destination with reciprocal edges.");
+            var route = new Stack<MapNodeDefinition>();
+            for (MapNodeDefinition node = destination; node != start; node = previous[node.Id])
+                route.Push(node);
+            while (route.Count > 0)
+            {
+                MapNodeDefinition next = route.Pop();
+                CompleteRequirements(map, next, new HashSet<string>());
+                Assert.That(session.TryBeginTravel(map, next.Id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+            }
+            Assert.That(session.GetCurrentNode(map), Is.SameAs(destination));
+        }
+
+        private IEnumerator ClickNodeAndWait(MapNodeDefinition node)
+        {
+            yield return RevealNode(node);
+            yield return Click(NodeButton(node));
+            yield return WaitForTravel();
+        }
+
+        private static IEnumerator WaitForTravel()
+        {
+            yield return WaitFor(() => !CurrentMapScreen().IsTravelling && !AppRoot.Instance.World.IsTravelling,
+                "The companion should arrive before the map event can be inspected.");
+            yield return null;
+        }
+
+        private IEnumerator RevealNode(MapNodeDefinition node)
+        {
+            if (CurrentMapScreen().IsWorldSelectionOpen)
+                yield return EnterWorld(CurrentMapScreen().CurrentMap.Id);
+            yield return RevealFieldNode(node);
+        }
+
+        private IEnumerator DragMap(ScrollRect scroll, float heightFraction)
+        {
+            Canvas.ForceUpdateCanvases();
+            Canvas canvas = scroll.GetComponentInParent<Canvas>();
+            Rect bounds = scroll.viewport.rect;
+            Vector2 localStart = new Vector2(bounds.xMin + bounds.width * 0.1f, bounds.center.y);
+            Vector2 start = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(localStart));
+            Vector2 end = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(localStart + Vector2.up * (bounds.height * heightFraction)));
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = start });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = start }.WithButton(MouseButton.Left));
+            yield return null;
+            Vector2 previous = start;
+            for (int step = 1; step <= 4; step++)
+            {
+                Vector2 position = Vector2.Lerp(start, end, step / 4f);
+                InputSystem.QueueStateEvent(_mouse,
+                    new MouseState { position = position, delta = position - previous }.WithButton(MouseButton.Left));
+                previous = position;
+                yield return null;
+            }
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = end });
+            yield return null;
+            scroll.StopMovement();
+            yield return null;
+        }
+
+        private IEnumerator ScrollAt(ScrollRect scroll, float amount)
+        {
+            Canvas.ForceUpdateCanvases();
+            Canvas canvas = scroll.GetComponentInParent<Canvas>();
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                scroll.viewport.TransformPoint(scroll.viewport.rect.center));
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point, scroll = new Vector2(0f, amount) });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            scroll.StopMovement();
+            yield return null;
+        }
+
+        private IEnumerator OpenWildBattle(MapElement element)
+        {
+            yield return OpenMap();
+            yield return EnterElementWorld(element);
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            Assert.That(map.Element, Is.EqualTo(element));
+            MapNodeDefinition wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
+            CompleteRequirements(map, wild, new HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            WorldSession session = AppRoot.Instance.World;
+            yield return ReloadExploration();
+            yield return ClickNodeAndWait(wild);
+            EncounterContext encounter = session.Encounter;
+            Assert.That(encounter, Is.Not.Null);
+            Assert.That(encounter.Node.Id, Is.EqualTo(wild.Id));
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State, Is.Not.Null);
+            Assert.That(session.Encounter, Is.SameAs(encounter));
+            Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.Front));
+        }
+
+        private static void AssertBattleContacts(Image enemy, Image player,
+            RectTransform enemyShadow, RectTransform playerShadow)
+        {
+            foreach (var pair in new[]
+                     { (art: enemy, shadow: enemyShadow), (art: player, shadow: playerShadow) })
+            {
+                Assert.That(Vector2.Distance(pair.art.rectTransform.anchoredPosition, pair.shadow.anchoredPosition),
+                    Is.LessThan(0.05f), "Each companion's visible foot pivot must stay on its contact shadow.");
+                Assert.That(Vector3.Distance(pair.art.transform.position, pair.shadow.position), Is.LessThan(0.05f),
+                    "Scaling or refitting the portrait must preserve the shared world contact point.");
+            }
+        }
+
+        private static void AssertBattleOrigins(Image enemy, Image player, RectTransform enemyShadow,
+            RectTransform playerShadow, Vector2 enemyOrigin, Vector2 playerOrigin, bool requireUnitScale = false)
+        {
+            AssertBattleContacts(enemy, player, enemyShadow, playerShadow);
+            Assert.That(Vector2.Distance(enemy.rectTransform.anchoredPosition, enemyOrigin), Is.LessThan(0.05f));
+            Assert.That(Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin), Is.LessThan(0.05f));
+            if (requireUnitScale)
+            {
+                Assert.That(Vector3.Distance(enemy.transform.localScale, Vector3.one), Is.LessThan(0.001f));
+                Assert.That(Vector3.Distance(player.transform.localScale, Vector3.one), Is.LessThan(0.001f));
+            }
+        }
+
+        private static Vector2 GroundPointInStage(Image stage, RectTransform art)
+        {
+            Vector2 local = stage.rectTransform.InverseTransformPoint(art.position);
+            Rect rect = stage.rectTransform.rect;
+            return new Vector2((local.x - rect.xMin) / rect.width, (local.y - rect.yMin) / rect.height);
+        }
+
+        private static void AssertGroundPoint(Image stage, RectTransform art, Vector2 expected)
+        {
+            Assert.That(Vector2.Distance(GroundPointInStage(stage, art), expected), Is.LessThan(0.0001f),
+                "Idle animation and display changes must keep the feet on the same painted arena ground.");
+        }
+
+        private static BattleAtmosphereGraphic[] SceneAtmosphereLayers() =>
+            Resources.FindObjectsOfTypeAll<BattleAtmosphereGraphic>().Where(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene()).OrderBy(candidate => candidate.Foreground).ToArray();
+
+        private static RenderedGraphicSnapshot CaptureRenderedGraphic(Graphic graphic)
+        {
+            Canvas.ForceUpdateCanvases();
+            Mesh mesh = graphic.canvasRenderer.GetMesh();
+            return new RenderedGraphicSnapshot(mesh);
+        }
+
+        private static void AssertAtmosphereStopped(BattleEnvironmentMotion motion, BattleAtmosphereGraphic[] layers)
+        {
+            Assert.That(motion.IsAnimating, Is.False);
+            Assert.That(motion.Phase, Is.EqualTo(0f));
+            foreach (BattleAtmosphereGraphic layer in layers)
+            {
+                Assert.That(layer.MotionStrength, Is.EqualTo(0f));
+                Assert.That(CaptureRenderedGraphic(layer).Vertices, Is.Empty,
+                    "Inactive encounters must clear the native atmosphere mesh.");
+            }
+        }
+
+        private static float MaximumUvChange(RenderedGraphicSnapshot first, RenderedGraphicSnapshot second)
+        {
+            Assert.That(second.Uvs.Length, Is.EqualTo(first.Uvs.Length));
+            float maximum = 0f;
+            for (int index = 0; index < first.Uvs.Length; index++)
+                maximum = Mathf.Max(maximum, Vector2.Distance(first.Uvs[index], second.Uvs[index]));
+            return maximum;
+        }
+
+        private static bool GeometryChanged(RenderedGraphicSnapshot first, RenderedGraphicSnapshot second)
+        {
+            if (first.Vertices.Length != second.Vertices.Length) return true;
+            for (int index = 0; index < first.Vertices.Length; index++)
+                if (Vector3.Distance(first.Vertices[index], second.Vertices[index]) > 0.01f) return true;
+            return false;
+        }
+
+        private static void AssertArenaMeshCoverage(RenderedGraphicSnapshot mesh, Image image)
+        {
+            Assert.That(mesh.Vertices.Length, Is.GreaterThan(4), "Depth motion needs a subdivided native surface.");
+            Assert.That(mesh.Triangles.Length, Is.GreaterThan(6));
+            Rect bounds = image.GetPixelAdjustedRect();
+            Assert.That(mesh.Vertices.Min(point => point.x), Is.EqualTo(bounds.xMin).Within(0.001f));
+            Assert.That(mesh.Vertices.Max(point => point.x), Is.EqualTo(bounds.xMax).Within(0.001f));
+            Assert.That(mesh.Vertices.Min(point => point.y), Is.EqualTo(bounds.yMin).Within(0.001f));
+            Assert.That(mesh.Vertices.Max(point => point.y), Is.EqualTo(bounds.yMax).Within(0.001f));
+            foreach (Vector2 uv in mesh.Uvs)
+            {
+                Assert.That(uv.x, Is.InRange(0f, 1f));
+                Assert.That(uv.y, Is.InRange(0f, 1f));
+            }
+            Vector2 left = RenderedUvAt(mesh, new Vector2(bounds.xMin, bounds.center.y));
+            Vector2 right = RenderedUvAt(mesh, new Vector2(bounds.xMax, bounds.center.y));
+            Vector2 bottom = RenderedUvAt(mesh, new Vector2(bounds.center.x, bounds.yMin));
+            Vector2 top = RenderedUvAt(mesh, new Vector2(bounds.center.x, bounds.yMax));
+            float horizontalTexelsPerUnit = (right.x - left.x) * image.sprite.texture.width / bounds.width;
+            float verticalTexelsPerUnit = (top.y - bottom.y) * image.sprite.texture.height / bounds.height;
+            Assert.That(horizontalTexelsPerUnit, Is.EqualTo(verticalTexelsPerUnit).Within(0.001f),
+                "The arena must cover its rectangle without stretching the painted image.");
+        }
+
+        private static Vector2 RenderedUvAt(RenderedGraphicSnapshot mesh, Vector2 point)
+        {
+            for (int index = 0; index < mesh.Triangles.Length; index += 3)
+            {
+                int ia = mesh.Triangles[index];
+                int ib = mesh.Triangles[index + 1];
+                int ic = mesh.Triangles[index + 2];
+                Vector2 a = mesh.Vertices[ia];
+                Vector2 b = mesh.Vertices[ib];
+                Vector2 c = mesh.Vertices[ic];
+                Vector2 ab = b - a;
+                Vector2 ac = c - a;
+                Vector2 ap = point - a;
+                float determinant = ab.x * ac.y - ab.y * ac.x;
+                if (Mathf.Abs(determinant) < 0.00001f) continue;
+                float u = (ap.x * ac.y - ap.y * ac.x) / determinant;
+                float v = (ab.x * ap.y - ab.y * ap.x) / determinant;
+                if (u < -0.0001f || v < -0.0001f || u + v > 1.0001f) continue;
+                return mesh.Uvs[ia] * (1f - u - v) + mesh.Uvs[ib] * u + mesh.Uvs[ic] * v;
+            }
+            Assert.Fail("The rendered arena must cover the sampled ground or boundary point " + point + ".");
+            return Vector2.zero;
+        }
+
+        private static void AssertVisibleElementAtmosphere(RenderedGraphicSnapshot mesh, MapElement element)
+        {
+            Assert.That(mesh.Vertices.Length, Is.InRange(12, 12000), "Ambient geometry must be visible and bounded.");
+            Assert.That(mesh.Triangles.Length, Is.GreaterThan(6));
+            Vector3 total = Vector3.zero;
+            float weight = 0f;
+            int visible = 0;
+            foreach (Color32 color in mesh.Colors)
+            {
+                if (color.a <= 4) continue;
+                visible++;
+                float alpha = color.a / 255f;
+                total += new Vector3(color.r, color.g, color.b) / 255f * alpha;
+                weight += alpha;
+            }
+            Assert.That(visible, Is.GreaterThan(8), "Atmosphere needs visible colored vertices in each depth layer.");
+            Vector3 tint = total / weight;
+            if (element == MapElement.Water)
+            {
+                Assert.That(tint.z, Is.GreaterThan(tint.x + 0.08f), "Water mist and spray must carry a cool blue tint.");
+                Assert.That(tint.y, Is.GreaterThan(tint.x));
+            }
+            else if (element == MapElement.Fire)
+            {
+                Assert.That(tint.x, Is.GreaterThan(tint.y + 0.2f), "Fire embers and glow must carry a warm tint.");
+                Assert.That(tint.y, Is.GreaterThan(tint.z + 0.1f));
+            }
+            else
+            {
+                Assert.That(tint.y, Is.GreaterThan(tint.z + 0.08f), "Grass leaves and haze must carry a green and gold tint.");
+                Assert.That(tint.x, Is.GreaterThan(tint.z));
+            }
+        }
+
+        private sealed class RenderedGraphicSnapshot
+        {
+            public readonly Vector3[] Vertices;
+            public readonly Vector2[] Uvs;
+            public readonly Color32[] Colors;
+            public readonly int[] Triangles;
+
+            public RenderedGraphicSnapshot(Mesh mesh)
+            {
+                Vertices = mesh != null ? mesh.vertices : Array.Empty<Vector3>();
+                Uvs = mesh != null ? mesh.uv : Array.Empty<Vector2>();
+                Colors = mesh != null ? mesh.colors32 : Array.Empty<Color32>();
+                Triangles = mesh != null ? mesh.triangles : Array.Empty<int>();
+            }
+        }
+
+        private IEnumerator OpenMap()
+        {
+            yield return LoadScene(MapPath);
+            Assert.That(AppRoot.Instance, Is.Not.Null);
+            Assert.That(CurrentMapScreen().CurrentMap, Is.Not.Null);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
+            yield return EnterWorld(CurrentMapScreen().CurrentMap.Id);
+        }
+
+        private IEnumerator ReloadExploration()
+        {
+            yield return LoadScene(MapPath);
+            if (CurrentMapScreen().IsWorldSelectionOpen)
+                yield return EnterWorld(CurrentMapScreen().CurrentMap.Id);
+            Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
+        }
+
+        private IEnumerator EnterWorld(string worldId)
+        {
+            WorldMapScreen screen = CurrentMapScreen();
+            Assert.That(screen.IsWorldSelectionOpen, Is.True, "A world is entered from its selection node.");
+            yield return Click(FindButton("WorldNode_" + worldId));
+            yield return WaitFor(() => !screen.IsSelectingWorld && screen.IsFieldOpen && screen.CurrentMap.Id == worldId,
+                "The avatar must arrive at the selected world before its exploration field opens.");
+            Assert.That(screen.IsWorldSelectionOpen, Is.False);
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo(worldId));
+            yield return null;
+        }
+
+        private IEnumerator EnterElementWorld(MapElement element)
+        {
+            if (CurrentMapScreen().CurrentMap.Element == element && CurrentMapScreen().IsFieldOpen) yield break;
+            MapDefinition destination = WorldMaps().Single(map => map.Element == element);
+            // Battle presentation fixtures need a particular biome. Unlock its predecessors through
+            // the production completion rules; dedicated selector tests exercise the locked entrance.
+            foreach (MapDefinition earlier in WorldMaps().OrderBy(map => map.Element).TakeWhile(map => map != destination))
+                CompleteFixtureNode(earlier, earlier.Nodes.Single(node => node.Trigger == NodeTrigger.Boss), new HashSet<string>());
+            CurrentMapScreen().OpenWorldSelection();
+            yield return null;
+            yield return EnterWorld(destination.Id);
+        }
+
+        private IEnumerator OpenWorldCompanions()
+        {
+            if (CurrentMapScreen().IsFieldOpen)
+                yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("WorldSelectionCompanionsButton"));
+        }
+
+        private static MapDefinition[] WorldMaps() => SceneComponent<WorldSelectionView>()
+            .GetComponentsInChildren<WorldSelectionNodeView>(true).Select(node => node.Map)
+            .Where(map => map != null).OrderBy(map => map.Element).ToArray();
+
+        private static IEnumerator LoadScene(string path)
+        {
+            Assert.That(Application.CanStreamedLevelBeLoaded(path), Is.True, "The adventure scene must be enabled: " + path);
+            AsyncOperation loading = SceneManager.LoadSceneAsync(path, LoadSceneMode.Single);
+            Assert.That(loading, Is.Not.Null);
+            yield return loading;
+            yield return WaitForScene(path);
+        }
+
+        private static IEnumerator WaitForScene(string path)
+        {
+            yield return WaitFor(() => SceneManager.GetActiveScene().path == path,
+                "The requested adventure scene should become active: " + path);
+            yield return null;
+            yield return WaitFor(() => EventSystem.current != null &&
+                EventSystem.current.currentInputModule != null && EventSystem.current.currentInputModule.isActiveAndEnabled,
+                "The authored scene should enable its native UI input module.");
+            yield return WaitFor(() => Resources.FindObjectsOfTypeAll<CanvasGroup>()
+                    .Where(group => group.gameObject.scene == SceneManager.GetActiveScene() &&
+                        group.isActiveAndEnabled && group.GetComponent<Canvas>() != null)
+                    .All(group => group.alpha >= 0.99f),
+                "The visible scene entrance should finish before pointer interaction.");
+            yield return null;
+        }
+
+        private static IEnumerator WaitForBattleAction()
+        {
+            yield return WaitFor(() => CurrentBattleScreen().State.IsOver
+                    ? FindObject("Battle Result Overlay").activeInHierarchy
+                    : FindButton("BattleFightButton", false).interactable,
+                "The battle action should finish its feedback and enable the next action or result.");
+            yield return null;
+        }
+
+        private IEnumerator Click(Button button, bool requireInteractable = true)
+        {
+            Assert.That(button.isActiveAndEnabled, Is.True, button.name + " must be visible.");
+            if (requireInteractable)
+                Assert.That(button.interactable, Is.True, button.name + " must be ready for a pointer click.");
+            Canvas.ForceUpdateCanvases();
+            var rect = (RectTransform)button.transform;
+            Canvas canvas = button.GetComponentInParent<Canvas>();
+            Vector2 position = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                rect.TransformPoint(rect.rect.center));
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = position });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse,
+                new MouseState { position = position }.WithButton(MouseButton.Left));
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = position });
+            yield return null;
+        }
+
+        private IEnumerator Hover(Button button)
+        {
+            Canvas.ForceUpdateCanvases();
+            var rect = (RectTransform)button.transform;
+            Canvas canvas = button.GetComponentInParent<Canvas>();
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
+                rect.TransformPoint(rect.rect.center));
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            yield return null;
+        }
+
+        private static string WorldNodeStatus(MapDefinition map) => FindButton("WorldNode_" + map.Id)
+            .GetComponentsInChildren<Text>(true).Single(text => text.name == "World Node Status").text;
+
+        private static Button NodeButton(MapNodeDefinition node) => FieldNodeButton(node);
+
+        private static Button FindButton(string name, bool requireInteractable = true)
+        {
+            Button button = FindComponent<Button>(name);
+            if (requireInteractable)
+                Assert.That(button.isActiveAndEnabled && button.interactable, Is.True, name + " must be ready.");
+            return button;
+        }
+
+        private static Image FindImage(string name) => FindComponent<Image>(name);
+        private static Text FindText(string name) => FindComponent<Text>(name);
+
+        private static T FindComponent<T>(string name) where T : Component
+        {
+            T component = Resources.FindObjectsOfTypeAll<T>().SingleOrDefault(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene() && candidate.name == name);
+            Assert.That(component, Is.Not.Null, "The active scene should expose " + name + ".");
+            return component;
+        }
+
+        private static GameObject FindObject(string name)
+        {
+            GameObject found = Resources.FindObjectsOfTypeAll<GameObject>().SingleOrDefault(candidate =>
+                candidate.scene == SceneManager.GetActiveScene() && candidate.name == name);
+            Assert.That(found, Is.Not.Null, "The active scene should expose " + name + ".");
+            return found;
+        }
+
+        private static WorldMapScreen CurrentMapScreen() => SceneComponent<WorldMapScreen>();
+        private static BattleScreen CurrentBattleScreen() => SceneComponent<BattleScreen>();
+
+        private static T SceneComponent<T>() where T : Component
+        {
+            T component = Resources.FindObjectsOfTypeAll<T>().SingleOrDefault(candidate =>
+                candidate.gameObject.scene == SceneManager.GetActiveScene());
+            Assert.That(component, Is.Not.Null, "The active scene must own " + typeof(T).Name + ".");
+            return component;
+        }
+
+        private static IEnumerator WaitFor(Func<bool> condition, string message)
+        {
+            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            while (!condition() && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(condition(), Is.True, message);
+        }
+
+        private static IEnumerator DestroyAppRoots()
+        {
+            foreach (AppRoot root in Resources.FindObjectsOfTypeAll<AppRoot>().Where(root =>
+                         root.gameObject.scene.IsValid() && root.gameObject.scene.isLoaded))
+                Object.Destroy(root.gameObject);
+            yield return null;
+        }
+
+        private void DisposeFixture()
+        {
+            if (_ignoreHostState != null) InputSystem.onEvent -= _ignoreHostState;
+            _ignoreHostState = null;
+            if (_mouse != null && _mouse.added) InputSystem.RemoveDevice(_mouse);
+            _mouse = null;
+            if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
+            _keyboard = null;
+            _inputScope?.Dispose();
+            _inputScope = null;
+            try { _worldFiles?.Dispose(); }
+            finally
+            {
+                _worldFiles = null;
+                _profileFiles?.Dispose();
+                _profileFiles = null;
+            }
+        }
+
+        private sealed class BackgroundInputScope : IDisposable
+        {
+            private readonly InputSettings _settings = InputSystem.settings;
+            private readonly InputSettings.BackgroundBehavior _background;
+            private readonly InputSettings.EditorInputBehaviorInPlayMode _editorInput;
+
+            public BackgroundInputScope()
+            {
+                _background = _settings.backgroundBehavior;
+                _editorInput = _settings.editorInputBehaviorInPlayMode;
+                _settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                _settings.editorInputBehaviorInPlayMode =
+                    InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            }
+
+            public void Dispose()
+            {
+                _settings.backgroundBehavior = _background;
+                _settings.editorInputBehaviorInPlayMode = _editorInput;
+            }
+        }
+    }
+}

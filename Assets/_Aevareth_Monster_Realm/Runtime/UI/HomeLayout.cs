@@ -19,8 +19,11 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _starterName;
         [SerializeField] private RectTransform _bondLabel;
         [SerializeField] private RectTransform _editPartyButton;
+        [SerializeField] private RectTransform _companionsButton;
+        [SerializeField] private RectTransform _exploreButton;
         [SerializeField] private RectTransform _returnToTitleButton;
         [SerializeField] private RectTransform _errorLabel;
+        [SerializeField] private RectTransform _collectionPanel;
 
         private Canvas _canvas;
         private RectTransform _canvasRect;
@@ -90,7 +93,7 @@ namespace Aevareth.UI
             Place(_subtitle, originX, originY, width * 0.5f,
                 height - 330f * unit, contentWidth - 48f * unit, 80f * unit);
 
-            float panelBottom = 530f * unit;
+            float panelBottom = 700f * unit;
             float panelTop = height - 430f * unit;
             float panelHeight = panelTop - panelBottom;
             float characterX = inset + contentWidth * 0.26f;
@@ -110,13 +113,22 @@ namespace Aevareth.UI
                 contentWidth * 0.42f, 70f * unit);
 
             Place(_bondLabel, originX, originY, width * 0.5f,
-                450f * unit, contentWidth, 54f * unit);
+                620f * unit, contentWidth, 54f * unit);
+
+            Place(_exploreButton, originX, originY, width * 0.5f,
+                505f * unit, contentWidth, 105f * unit);
+            Place(_companionsButton, originX, originY, width * 0.5f,
+                382f * unit, contentWidth, 96f * unit);
             Place(_editPartyButton, originX, originY, width * 0.5f,
-                300f * unit, contentWidth, 110f * unit);
+                267f * unit, contentWidth, 92f * unit);
             Place(_returnToTitleButton, originX, originY, width * 0.5f,
-                158f * unit, contentWidth, 92f * unit);
+                135f * unit, contentWidth, 92f * unit);
             Place(_errorLabel, originX, originY, width * 0.5f,
                 60f * unit, contentWidth, 44f * unit);
+
+            Vector2 safeOrigin = Vector2.Scale(canvasSize, _safeArea.anchorMin);
+            Place(_collectionPanel, originX + safeOrigin.x, originY + safeOrigin.y,
+                width * 0.5f, height * 0.5f, contentWidth, height - inset * 2f);
 
             _lastSize = canvasSize;
             _lastDisplay = display;

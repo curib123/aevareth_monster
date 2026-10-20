@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>Persistent region progress, independent of character creation.</summary>
+    public sealed class WorldProgress
+    {
+        private readonly List<string> _completedNodes;
+        private readonly List<string> _storyFlags;
+        private readonly List<string> _capturedMonsterIds;
+        private readonly List<string> _seenMonsterIds;
+        private readonly Dictionary<string, string> _currentNodes;
+        private readonly Dictionary<string, int> _monsterExperience;
+        private readonly Dictionary<string, NodeFacing> _facings;
+        private readonly List<string> _depletedWildNodes;
+
+        public string CurrentMapId { get; internal set; }
+        public IReadOnlyCollection<string> CompletedNodes { get; }
+        public IReadOnlyCollection<string> StoryFlags { get; }
+        public IReadOnlyCollection<string> CapturedMonsterIds { get; }
+        public IReadOnlyCollection<string> SeenMonsterIds { get; }
+        public IReadOnlyCollection<string> DepletedWildNodes { get; }
+        public string ActiveMonsterId { get; internal set; }
+        public int Coins { get; private set; }
+        public IReadOnlyDictionary<string, int> MonsterExperience { get; }
+
+        public WorldProgress() : this(string.Empty, Array.Empty<string>(), Array.Empty<string>(),
+            Array.Empty<string>()) { }
+
+        internal WorldProgress(string currentMapId, IEnumerable<string> completedNodes,
+            IEnumerable<string> storyFlags, IEnumerable<string> capturedMonsterIds, int coins = 0,
+            IEnumerable<KeyValuePair<string, string>> currentNodes = null, string activeMonsterId = null,
+            IEnumerable<KeyValuePair<string, int>> monsterExperience = null,
+            IEnumerable<string> seenMonsterIds = null,
+            IEnumerable<KeyValuePair<string, NodeFacing>> facings = null,
+            IEnumerable<string> depletedWildNodes = null)
+        {
+            CurrentMapId = currentMapId ?? string.Empty;
+            ActiveMonsterId = activeMonsterId ?? string.Empty;
+            _completedNodes = new List<string>(completedNodes);
+            _storyFlags = new List<string>(storyFlags);
+            _capturedMonsterIds = new List<string>(capturedMonsterIds);
+            _seenMonsterIds = new List<string>();
+            if (seenMonsterIds != null)
+                foreach (string id in seenMonsterIds)
+                    AddUnique(_seenMonsterIds, id);
+            // Earlier saves recorded captures before discovery existed. Keep that knowledge on load.
+            foreach (string id in _capturedMonsterIds)
+                if (IsValidMonsterId(id)) AddUnique(_seenMonsterIds, id);
+            Coins = coins;
+            _currentNodes = new Dictionary<string, string>(StringComparer.Ordinal);
+            _facings = new Dictionary<string, NodeFacing>(StringComparer.Ordinal);
+            if (facings != null)
+                foreach (KeyValuePair<string, NodeFacing> facing in facings) _facings.Add(facing.Key, facing.Value);
+            _depletedWildNodes = new List<string>(depletedWildNodes ?? Array.Empty<string>());
+            DepletedWildNodes = _depletedWildNodes.AsReadOnly();
+            if (currentNodes != null)
+                foreach (KeyValuePair<string, string> position in currentNodes)
+                    _currentNodes.Add(position.Key, position.Value);
+            _monsterExperience = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (monsterExperience != null)
+                foreach (KeyValuePair<string, int> experience in monsterExperience)
+                    _monsterExperience.Add(experience.Key, experience.Value);
+            MonsterExperience = new ReadOnlyDictionary<string, int>(_monsterExperience);
+            CompletedNodes = _completedNodes.AsReadOnly();
+            StoryFlags = _storyFlags.AsReadOnly();
+            CapturedMonsterIds = _capturedMonsterIds.AsReadOnly();
+            SeenMonsterIds = _seenMonsterIds.AsReadOnly();
+        }
+
+        public bool HasCompleted(string mapId, string nodeId)
+        {
+            return !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) &&
+                _completedNodes.Contains(NodeKey(mapId, nodeId));
+        }
+
+        public bool HasStoryFlag(string flag)
+        {
+            return !string.IsNullOrEmpty(flag) && _storyFlags.Contains(flag);
+        }
+
+        public bool HasSeenMonster(string monsterId)
+        {
+            return !string.IsNullOrEmpty(monsterId) && _seenMonsterIds.Contains(monsterId);
+        }
+
+        public string GetCurrentNodeId(string mapId)
+        {
+            return !string.IsNullOrEmpty(mapId) && _currentNodes.TryGetValue(mapId, out string nodeId)
+                ? nodeId : string.Empty;
+        }
+
+        public int GetMonsterExperience(string monsterId)
+        {
+            return !string.IsNullOrEmpty(monsterId) && _monsterExperience.TryGetValue(monsterId, out int experience)
+                ? experience : 0;
+        }
+
+        public NodeFacing GetFacing(string mapId) => !string.IsNullOrEmpty(mapId) &&
+            _facings.TryGetValue(mapId, out NodeFacing facing) ? facing : NodeFacing.Forward;
+
+        public bool IsWildDepleted(string mapId, string nodeId) =>
+            !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) && _depletedWildNodes.Contains(NodeKey(mapId, nodeId));
+
+        internal void SetFacing(string mapId, NodeFacing facing) => _facings[mapId] = facing;
+        internal void DepleteWild(string mapId, string nodeId) => AddUnique(_depletedWildNodes, NodeKey(mapId, nodeId));
+        internal void ClearWildDepletion(string mapId)
+        {
+            string prefix = NodeKey(mapId, string.Empty);
+            _depletedWildNodes.RemoveAll(key => key.StartsWith(prefix, StringComparison.Ordinal));
+        }
+        internal void GrantStoryFlag(string flag)
+        {
+            if (!string.IsNullOrWhiteSpace(flag)) AddUnique(_storyFlags, flag);
+        }
+
+        public int GetMonsterLevel(string monsterId)
+        {
+            return MonsterGrowth.LevelFromExperience(GetMonsterExperience(monsterId));
+        }
+
+        internal IEnumerable<KeyValuePair<string, string>> CurrentNodes => _currentNodes;
+
+        internal void SetCurrentNode(string mapId, string nodeId)
+        {
+            _currentNodes[mapId] = nodeId;
+        }
+
+        internal WorldProgress Copy()
+        {
+            return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
+                _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes);
+        }
+
+        internal void AddMonsterExperience(string monsterId, int experience)
+        {
+            _monsterExperience[monsterId] = (int)Math.Min(MonsterGrowth.MaxExperience,
+                (long)GetMonsterExperience(monsterId) + Math.Max(0, experience));
+        }
+
+        internal void InitializeMonsterExperience(string monsterId, int level)
+        {
+            if (!_monsterExperience.ContainsKey(monsterId))
+                _monsterExperience.Add(monsterId, MonsterGrowth.ExperienceForLevel(level));
+        }
+
+        internal void Complete(MapDefinition map, MapNodeDefinition node)
+        {
+            string key = NodeKey(map.Id, node.Id);
+            if (!_completedNodes.Contains(key))
+            {
+                _completedNodes.Add(key);
+                Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, node.RewardCoins));
+            }
+            if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
+                AddUnique(_storyFlags, node.GrantedStoryFlag);
+        }
+
+        internal bool Capture(string monsterId)
+        {
+            SeeMonster(monsterId);
+            if (_capturedMonsterIds.Contains(monsterId))
+                return false;
+            _capturedMonsterIds.Add(monsterId);
+            return true;
+        }
+
+        internal void SeeMonster(string monsterId)
+        {
+            AddUnique(_seenMonsterIds, monsterId);
+        }
+
+        private static bool IsValidMonsterId(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return false;
+            foreach (char character in id)
+                if (char.IsControl(character)) return false;
+            return true;
+        }
+
+        private static void AddUnique(List<string> values, string value)
+        {
+            if (!values.Contains(value))
+                values.Add(value);
+        }
+
+        internal static string NodeKey(string mapId, string nodeId)
+        {
+            // Escape each ID so custom region/node IDs cannot collide across the separator.
+            return Uri.EscapeDataString(mapId) + "/" + Uri.EscapeDataString(nodeId);
+        }
+    }
+}

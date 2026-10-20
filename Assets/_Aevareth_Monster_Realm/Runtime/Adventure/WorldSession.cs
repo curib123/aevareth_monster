@@ -1,0 +1,960 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using UnityEngine;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>Owns progress and the pending encounter across the reusable adventure scenes.</summary>
+    public sealed class WorldSession
+    {
+        [Serializable]
+        private sealed class ProgressData
+        {
+            public int version;
+            public string currentMapId;
+            public string[] completedNodes;
+            public string[] storyFlags;
+            public string[] capturedMonsterIds;
+            public string[] seenMonsterIds;
+            public string[] depletedWildNodes;
+            public int coins;
+            public PositionData[] currentNodes;
+            public string activeMonsterId;
+            public ExperienceData[] monsterExperience;
+        }
+
+        [Serializable]
+        private sealed class PositionData
+        {
+            public string mapId;
+            public string nodeId;
+            public int facing;
+        }
+
+        [Serializable]
+        private sealed class ExperienceData
+        {
+            public string monsterId;
+            public int experience;
+        }
+
+        private readonly string _savePath;
+        private readonly string _loadError;
+        private MapDefinition _travelMap;
+        private NodeFacing _travelFacing;
+        private bool _explorationReturnRequested;
+
+        public WorldProgress Progress { get; private set; } = new WorldProgress();
+        public EncounterContext Encounter { get; private set; }
+        public string LastError { get; private set; } = string.Empty;
+        public bool IsTravelling => _travelMap != null && TravelTarget != null;
+        public MapNodeDefinition TravelTarget { get; private set; }
+
+        public WorldSession() { }
+
+        public void RequestExplorationReturn()
+        {
+            _explorationReturnRequested = true;
+        }
+
+        public bool ConsumeExplorationReturnIntent()
+        {
+            bool requested = _explorationReturnRequested;
+            _explorationReturnRequested = false;
+            return requested;
+        }
+
+        public WorldSession(string savePath)
+        {
+            if (string.IsNullOrWhiteSpace(savePath))
+                throw new ArgumentException("A world progress file path is required.", nameof(savePath));
+
+            _savePath = Path.GetFullPath(savePath);
+            if (!File.Exists(_savePath))
+                return;
+
+            try
+            {
+                ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
+                if (data == null || data.version < 1 || data.version > 6 ||
+                    !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
+                    !ValidValues(data.capturedMonsterIds, false) ||
+                    (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
+                    (data.version >= 3 && !string.IsNullOrEmpty(data.activeMonsterId) &&
+                     !ValidMonsterId(data.activeMonsterId)) ||
+                    (data.version >= 4 && !ValidExperience(data.monsterExperience)) ||
+                    (data.version >= 5 && !ValidSeenMonsters(data.seenMonsterIds)) ||
+                    (data.version >= 6 && (!ValidFacings(data.currentNodes) || !ValidDepleted(data.depletedWildNodes))))
+                    throw new InvalidDataException("The world progress format is invalid or unsupported.");
+
+                var positions = new List<KeyValuePair<string, string>>();
+                var facings = new List<KeyValuePair<string, NodeFacing>>();
+                if (data.version >= 2 && data.currentNodes != null)
+                    foreach (PositionData position in data.currentNodes)
+                    {
+                        positions.Add(new KeyValuePair<string, string>(position.mapId, position.nodeId));
+                        if (data.version >= 6) facings.Add(new KeyValuePair<string, NodeFacing>(position.mapId, (NodeFacing)position.facing));
+                    }
+                var experience = new List<KeyValuePair<string, int>>();
+                if (data.version >= 4 && data.monsterExperience != null)
+                    foreach (ExperienceData record in data.monsterExperience)
+                        experience.Add(new KeyValuePair<string, int>(record.monsterId, record.experience));
+                Progress = new WorldProgress(data.currentMapId,
+                    data.completedNodes ?? Array.Empty<string>(), data.storyFlags ?? Array.Empty<string>(),
+                    data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
+                    data.version >= 3 ? data.activeMonsterId : null, experience,
+                    data.version >= 5 ? data.seenMonsterIds : null, facings,
+                    data.version >= 6 ? data.depletedWildNodes : null);
+            }
+            catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
+                                              exception is UnauthorizedAccessException)
+            {
+                // Keep the original document intact. Recovery must be intentional, then reopen the session.
+                _loadError = "World progress could not be read. Preserve or repair the existing save before " +
+                    "saving again: " + exception.Message;
+                LastError = _loadError;
+            }
+        }
+
+        /// <summary>Known healthy companions owned through the current starter or a saved species capture.</summary>
+        public IReadOnlyList<MonsterDefinition> GetOwnedMonsters(string starterId, MonsterDefinition[] catalog)
+        {
+            var owned = new List<MonsterDefinition>();
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            AddOwnedMonster(owned, ids, starterId, catalog);
+            foreach (string capturedId in Progress.CapturedMonsterIds)
+                AddOwnedMonster(owned, ids, capturedId, catalog);
+            return owned.AsReadOnly();
+        }
+
+        /// <summary>Resolves stale selections without rewriting progress or granting new ownership.</summary>
+        public MonsterDefinition GetActiveMonster(string starterId, MonsterDefinition[] catalog)
+        {
+            IReadOnlyList<MonsterDefinition> owned = GetOwnedMonsters(starterId, catalog);
+            foreach (MonsterDefinition monster in owned)
+                if (monster.Id == Progress.ActiveMonsterId)
+                    return monster;
+            foreach (MonsterDefinition monster in owned)
+                if (monster.Id == starterId)
+                    return monster;
+            return null;
+        }
+
+        public bool TrySetActiveMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
+        {
+            if (IsTravelling || Encounter != null)
+            {
+                LastError = "Finish or cancel the current journey before changing companions.";
+                return false;
+            }
+
+            bool isOwned = false;
+            foreach (MonsterDefinition monster in GetOwnedMonsters(starterId, catalog))
+                if (monster.Id == monsterId)
+                {
+                    isOwned = true;
+                    break;
+                }
+            if (!isOwned)
+            {
+                LastError = "Choose a healthy companion from your collection.";
+                return false;
+            }
+
+            WorldProgress updated = Progress.Copy();
+            updated.ActiveMonsterId = monsterId;
+            if (!TrySave(updated))
+                return false;
+            Progress = updated;
+            return true;
+        }
+
+        /// <summary>Locks the owned participant for this encounter without changing saved progress.</summary>
+        public bool TryBindEncounterCompanion(string monsterId, string starterId, MonsterDefinition[] catalog)
+        {
+            if (Encounter == null)
+            {
+                LastError = "There is no pending encounter to join.";
+                return false;
+            }
+            if (!string.IsNullOrEmpty(Encounter.CompanionId))
+            {
+                if (Encounter.CompanionId == monsterId)
+                {
+                    LastError = _loadError ?? string.Empty;
+                    return true;
+                }
+                LastError = "The encounter companion has already been chosen.";
+                return false;
+            }
+            foreach (MonsterDefinition monster in GetOwnedMonsters(starterId, catalog))
+                if (monster.Id == monsterId)
+                {
+                    Encounter.BindCompanion(monsterId, starterId);
+                    LastError = _loadError ?? string.Empty;
+                    return true;
+                }
+            LastError = "Choose a healthy companion from your collection.";
+            return false;
+        }
+
+        public void SelectMap(MapDefinition map)
+        {
+            ValidateMap(map);
+            if (!IsWorldUnlocked(map))
+            {
+                LastError = GetWorldLockedReason(map);
+                return;
+            }
+            if (IsTravelling || Encounter != null)
+            {
+                LastError = "Finish or cancel the current journey before changing regions.";
+                return;
+            }
+            WorldProgress updated = Progress.Copy();
+            if (updated.CurrentMapId != map.Id && !string.IsNullOrEmpty(updated.CurrentMapId))
+                updated.ClearWildDepletion(updated.CurrentMapId);
+            updated.CurrentMapId = map.Id;
+            MapNodeDefinition current = GetCurrentNode(map);
+            if (current != null)
+                updated.SetCurrentNode(map.Id, current.Id);
+            if (TrySave(updated))
+                Progress = updated;
+        }
+
+        public bool IsUnlocked(MapDefinition map, MapNodeDefinition node)
+        {
+            return string.IsNullOrEmpty(GetLockedReason(map, node));
+        }
+
+        /// <summary>Safely redirects an archived active world without removing its saved records.</summary>
+        public bool EnsurePlayableWorld(MapDefinition[] activeMaps)
+        {
+            if (activeMaps == null || activeMaps.Length == 0 || activeMaps[0] == null)
+            { LastError = "No playable worlds are configured."; return false; }
+            foreach (MapDefinition map in activeMaps)
+                if (map != null && map.Id == Progress.CurrentMapId) return true;
+            if (string.IsNullOrEmpty(Progress.CurrentMapId)) return true;
+            if (IsTravelling || Encounter != null)
+            { LastError = "Finish the current encounter before changing worlds."; return false; }
+            WorldProgress updated = Progress.Copy();
+            updated.ClearWildDepletion(updated.CurrentMapId);
+            updated.CurrentMapId = activeMaps[0].Id;
+            MapNodeDefinition current = GetCurrentNode(activeMaps[0]);
+            if (current != null) updated.SetCurrentNode(activeMaps[0].Id, current.Id);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        public bool TrySetFacing(MapDefinition map, NodeFacing facing)
+        {
+            ValidateMap(map);
+            if (!Enum.IsDefined(typeof(NodeFacing), facing) || IsTravelling || Encounter != null || !IsWorldUnlocked(map))
+            { LastError = "You cannot turn here yet."; return false; }
+            if (Progress.GetFacing(map.Id) == facing && !string.IsNullOrEmpty(Progress.GetCurrentNodeId(map.Id)))
+            { LastError = _loadError ?? string.Empty; return true; }
+            WorldProgress updated = Progress.Copy();
+            MapNodeDefinition current = GetCurrentNode(map);
+            if (current == null) { LastError = "This world needs an arrival location."; return false; }
+            updated.SetCurrentNode(map.Id, current.Id);
+            updated.SetFacing(map.Id, facing);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        public bool CanTravelInDirection(MapDefinition map, NodeFacing facing, out MapNodeDefinition target, out string reason)
+        {
+            ValidateMap(map);
+            target = null;
+            MapNodeDefinition current = GetCurrentNode(map);
+            if (current != null && current.NeighborNodeIds != null)
+                foreach (string id in current.NeighborNodeIds)
+                {
+                    MapNodeDefinition candidate = FindNode(map, id);
+                    if (candidate == null || FacingBetween(map, current, candidate) != facing) continue;
+                    if (target == null || (candidate.FieldPosition - current.FieldPosition).sqrMagnitude <
+                        (target.FieldPosition - current.FieldPosition).sqrMagnitude) target = candidate;
+                }
+            if (target == null) { reason = "There is no connected path in that direction."; return false; }
+            return CanTravelTo(map, target, out reason);
+        }
+
+        private static NodeFacing FacingBetween(MapDefinition map, MapNodeDefinition from, MapNodeDefinition to)
+        {
+            Vector2 delta = to.FieldPosition - from.FieldPosition;
+            if (delta == Vector2.zero) delta = to.Position - from.Position;
+            if (map.FieldSize.x > 0f && map.FieldSize.y > 0f) delta = Vector2.Scale(delta, map.FieldSize);
+            return Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x < 0f ? NodeFacing.Left : NodeFacing.Right) :
+                (delta.y < 0f ? NodeFacing.Backward : NodeFacing.Forward);
+        }
+
+        public NodeStoryPhase GetActiveStoryPhase(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateNode(map, node);
+            if (node.StoryPhases == null) return null;
+            foreach (NodeStoryPhase phase in node.StoryPhases)
+            {
+                if (phase == null || string.IsNullOrWhiteSpace(phase.GrantedStoryFlag) || Progress.HasStoryFlag(phase.GrantedStoryFlag)) continue;
+                bool ready = true;
+                if (phase.RequiredStoryFlags != null)
+                    foreach (string flag in phase.RequiredStoryFlags) ready &= Progress.HasStoryFlag(flag);
+                if (ready) return phase;
+            }
+            return null;
+        }
+
+        public string GetNodeDialogue(MapDefinition map, MapNodeDefinition node) =>
+            GetActiveStoryPhase(map, node)?.Dialogue ?? node.Dialogue;
+
+        public string GetQuestObjective()
+        {
+            if (!Progress.HasStoryFlag("lanterns-heart-failing")) return "Speak to Lira in Verdant Reach about the fading forest heart.";
+            if (!Progress.HasStoryFlag("lanterns-sea-beacon")) return "Open the lantern road with the forest guardian, then find Mira in Tideglass Coast.";
+            if (!Progress.HasStoryFlag("lanterns-echo-pearl")) return "Recover the echo pearl beyond the Sunken Ruins in Tideglass Coast.";
+            if (!Progress.HasStoryFlag("lanterns-hidden-root-open")) return "Return to Lira with the echo pearl to open the hidden root.";
+            if (!Progress.HasStoryFlag("lanterns-root-spark")) return "Enter the hidden root beneath the Hollow Heart and earn its living spark.";
+            if (!Progress.HasStoryFlag("lanterns-beacon-restored")) return "Return to Mira in Tideglass Coast and restore the sea beacon.";
+            return "The lanterns beneath the tide shine again. Both worlds are yours to explore.";
+        }
+
+        public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateNode(map, node);
+            if (node.Trigger == NodeTrigger.Wild) return !Progress.IsWildDepleted(map.Id, node.Id) &&
+                (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay);
+            if (node.StoryPhases != null && node.StoryPhases.Length > 0) return GetActiveStoryPhase(map, node) != null;
+            return !Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay;
+        }
+
+        public bool IsNodeVisible(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateNode(map, node);
+            return !node.HideUntilUnlocked || Progress.HasCompleted(map.Id, node.Id) || IsUnlocked(map, node);
+        }
+
+        public MonsterDefinition GetWildPreview(MapDefinition map, MapNodeDefinition node, int seed)
+        {
+            ValidateNode(map, node);
+            if (node.Trigger != NodeTrigger.Wild || !HasNodeEvent(map, node)) return null;
+            MonsterDefinition[] pool = map.EncounterPool;
+            if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
+            foreach (MonsterDefinition monster in pool)
+                if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
+            return pool[new System.Random(seed).Next(pool.Length)];
+        }
+
+        public bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination)
+        {
+            ValidateNode(source, node);
+            ValidateMap(destination);
+            if (node.Trigger != NodeTrigger.Portal || node.TargetWorldId != destination.Id || IsTravelling || Encounter != null ||
+                GetCurrentNode(source) != node || !IsWorldUnlocked(source) ||
+                (!Progress.HasCompleted(source.Id, node.Id) && !IsUnlocked(source, node)) || !IsWorldUnlocked(destination))
+            { LastError = "This passage is not available yet."; return false; }
+            MapNodeDefinition arrival = string.IsNullOrEmpty(node.TargetNodeId) ? GetCurrentNode(destination) : FindNode(destination, node.TargetNodeId);
+            if (arrival == null) { LastError = "The passage has no safe destination."; return false; }
+            WorldProgress updated = Progress.Copy();
+            updated.Complete(source, node);
+            updated.ClearWildDepletion(source.Id);
+            updated.CurrentMapId = destination.Id;
+            updated.SetCurrentNode(destination.Id, arrival.Id);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        public bool IsWorldUnlocked(MapDefinition map)
+        {
+            return string.IsNullOrEmpty(GetWorldLockedReason(map));
+        }
+
+        public string GetWorldLockedReason(MapDefinition map)
+        {
+            ValidateMap(map);
+            if (string.IsNullOrWhiteSpace(map.RequiredWorldId) || Progress.CurrentMapId == map.Id ||
+                !string.IsNullOrEmpty(Progress.GetCurrentNodeId(map.Id)))
+                return string.Empty;
+            string prefix = WorldProgress.NodeKey(map.Id, string.Empty);
+            foreach (string completed in Progress.CompletedNodes)
+                if (completed.StartsWith(prefix, StringComparison.Ordinal))
+                    return string.Empty;
+            string requiredNode = string.IsNullOrWhiteSpace(map.RequiredWorldNodeId)
+                ? "guardian" : map.RequiredWorldNodeId;
+            if (Progress.HasCompleted(map.RequiredWorldId, requiredNode))
+                return string.Empty;
+            string name = map.RequiredWorldId == "verdant-reach" ? "Verdant Reach" :
+                map.RequiredWorldId == "tideglass-coast" ? "Tideglass Coast" :
+                map.RequiredWorldId == "emberfall-peaks" ? "Emberfall Peaks" : map.RequiredWorldId;
+            return "Defeat the guardian of " + name + " to unlock this world.";
+        }
+
+        public bool IsWorldCompleted(MapDefinition map)
+        {
+            ValidateMap(map);
+            if (map.Nodes != null)
+                foreach (MapNodeDefinition node in map.Nodes)
+                    if (node != null && node.Trigger == NodeTrigger.Boss && Progress.HasCompleted(map.Id, node.Id))
+                        return true;
+            return false;
+        }
+
+        public string GetLockedReason(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateNode(map, node);
+            string worldReason = GetWorldLockedReason(map);
+            if (!string.IsNullOrEmpty(worldReason)) return worldReason;
+            var requirements = new List<string>();
+            if (node.PrerequisiteNodeIds != null)
+                foreach (string prerequisite in node.PrerequisiteNodeIds)
+                    if (string.IsNullOrWhiteSpace(prerequisite) || !Progress.HasCompleted(map.Id, prerequisite))
+                    {
+                        MapNodeDefinition required = FindNode(map, prerequisite);
+                        requirements.Add("Complete " + (required != null && !string.IsNullOrWhiteSpace(required.Title)
+                            ? required.Title : string.IsNullOrWhiteSpace(prerequisite) ? "the required location" : prerequisite) + ".");
+                    }
+            if (!string.IsNullOrWhiteSpace(node.RequiredStoryFlag) &&
+                !Progress.HasStoryFlag(node.RequiredStoryFlag))
+            {
+                string storyTitle = null;
+                if (map.Nodes != null)
+                    foreach (MapNodeDefinition source in map.Nodes)
+                        if (source != null && GrantsFlag(source, node.RequiredStoryFlag) &&
+                            !string.IsNullOrWhiteSpace(source.Title))
+                        {
+                            storyTitle = source.Title;
+                            break;
+                        }
+                requirements.Add(storyTitle != null ? "Finish " + storyTitle + "." : "Continue the region story.");
+            }
+
+            return string.Join(" ", requirements);
+        }
+
+        public MapNodeDefinition GetCurrentNode(MapDefinition map)
+        {
+            ValidateMap(map);
+            MapNodeDefinition saved = FindNode(map, Progress.GetCurrentNodeId(map.Id));
+            if (saved != null && !string.IsNullOrWhiteSpace(saved.Id))
+                return saved;
+            if (map.Nodes != null)
+                foreach (MapNodeDefinition node in map.Nodes)
+                    if (node != null && !string.IsNullOrWhiteSpace(node.Id))
+                        return node;
+            return null;
+        }
+
+        public bool CanTravelTo(MapDefinition map, MapNodeDefinition node, out string reason)
+        {
+            ValidateNode(map, node);
+            if (!IsWorldUnlocked(map))
+                reason = GetWorldLockedReason(map);
+            else if (IsTravelling)
+                reason = "Wait until your companion reaches the current destination.";
+            else if (Encounter != null)
+                reason = "Finish or cancel the current encounter before travelling.";
+            else if (!Progress.HasCompleted(map.Id, node.Id) && !IsUnlocked(map, node))
+                reason = GetLockedReason(map, node);
+            else
+            {
+                MapNodeDefinition current = GetCurrentNode(map);
+                if (current == null)
+                    reason = "This region needs an entry location.";
+                else if (ReferenceEquals(current, node) ||
+                    (HasNeighbor(current, node.Id) && HasNeighbor(node, current.Id)))
+                {
+                    reason = string.Empty;
+                    return true;
+                }
+                else
+                    reason = "Follow a directly connected path from " + current.Title + ".";
+            }
+            return false;
+        }
+
+        public bool TryBeginTravel(MapDefinition map, string nodeId)
+        {
+            ValidateMap(map);
+            MapNodeDefinition node = FindNode(map, nodeId);
+            if (node == null)
+            {
+                LastError = "The selected location does not belong to this region.";
+                return false;
+            }
+            if (!CanTravelTo(map, node, out string reason))
+            {
+                LastError = reason;
+                return false;
+            }
+            _travelMap = map;
+            MapNodeDefinition current = GetCurrentNode(map);
+            _travelFacing = current == node ? Progress.GetFacing(map.Id) : FacingBetween(map, current, node);
+            TravelTarget = node;
+            LastError = _loadError ?? string.Empty;
+            return true;
+        }
+
+        public bool ArriveAtNode()
+        {
+            if (!IsTravelling)
+            {
+                CancelTravel();
+                LastError = "There is no destination to arrive at.";
+                return false;
+            }
+            WorldProgress updated = Progress.Copy();
+            if (GetCurrentNode(_travelMap) != TravelTarget) updated.ClearWildDepletion(_travelMap.Id);
+            updated.CurrentMapId = _travelMap.Id;
+            updated.SetCurrentNode(_travelMap.Id, TravelTarget.Id);
+            updated.SetFacing(_travelMap.Id, _travelFacing);
+            // A failed arrival must release the reservation so the view can restore the saved position.
+            CancelTravel();
+            if (!TrySave(updated))
+                return false;
+            Progress = updated;
+            return true;
+        }
+
+        public void CancelTravel()
+        {
+            _travelMap = null;
+            TravelTarget = null;
+        }
+
+        public NodeVisitResult VisitNode(MapDefinition map, string nodeId, int seed)
+        {
+            ValidateMap(map);
+            MapNodeDefinition node = FindNode(map, nodeId);
+            if (node == null)
+                throw new ArgumentException("The selected location does not belong to this region.", nameof(nodeId));
+            if (!IsWorldUnlocked(map))
+            {
+                LastError = GetWorldLockedReason(map);
+                return NodeVisitResult.Locked;
+            }
+            if (IsTravelling)
+            {
+                LastError = "Reach your destination before entering its event.";
+                return NodeVisitResult.Locked;
+            }
+            if (Encounter != null)
+            {
+                LastError = "Finish or cancel the current encounter before visiting another location.";
+                return NodeVisitResult.Locked;
+            }
+            if (!ReferenceEquals(GetCurrentNode(map), node))
+            {
+                LastError = "Travel to this location before entering its event.";
+                return NodeVisitResult.Locked;
+            }
+            if (!HasNodeEvent(map, node))
+            {
+                LastError = _loadError ?? string.Empty;
+                return NodeVisitResult.Empty;
+            }
+            // Earlier completed locations can replay after new stops are inserted into their route.
+            if (!Progress.HasCompleted(map.Id, node.Id) && !IsUnlocked(map, node))
+            {
+                LastError = GetLockedReason(map, node);
+                return NodeVisitResult.Locked;
+            }
+
+            LastError = _loadError ?? string.Empty;
+            switch (node.Trigger)
+            {
+                case NodeTrigger.None:
+                case NodeTrigger.Treasure:
+                    CompleteNode(map, node);
+                    return NodeVisitResult.Empty;
+                case NodeTrigger.Portal:
+                    return NodeVisitResult.Portal;
+                case NodeTrigger.Npc:
+                    return NodeVisitResult.Dialogue;
+                case NodeTrigger.Trainer:
+                case NodeTrigger.Boss:
+                    if (node.TrainerMonster == null)
+                        throw new InvalidOperationException("The trainer needs a configured monster.");
+                    Encounter = new EncounterContext(map, node, node.TrainerMonster);
+                    return NodeVisitResult.Battle;
+                case NodeTrigger.Wild:
+                    Encounter = new EncounterContext(map, node, GetWildPreview(map, node, seed));
+                    return NodeVisitResult.Battle;
+                default:
+                    throw new InvalidOperationException("The location trigger is unsupported.");
+            }
+        }
+
+        public bool CompleteNode(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateNode(map, node);
+            if (!IsWorldUnlocked(map) ||
+                (!Progress.HasCompleted(map.Id, node.Id) && !IsUnlocked(map, node)))
+            {
+                LastError = GetLockedReason(map, node);
+                return false;
+            }
+
+            WorldProgress updated = Progress.Copy();
+            updated.CurrentMapId = map.Id;
+            NodeStoryPhase phase = GetActiveStoryPhase(map, node);
+            updated.Complete(map, node);
+            if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
+            if (!TrySave(updated))
+                return false;
+            Progress = updated;
+            return true;
+        }
+
+        public bool ResolveEncounter(bool victory, bool captured)
+        {
+            if (Encounter == null)
+            {
+                LastError = "There is no pending encounter to resolve.";
+                return false;
+            }
+            if (!IsValidPendingEncounter())
+            {
+                LastError = "The pending encounter needs a valid world, location and monster.";
+                return false;
+            }
+            if (captured && (!victory || Encounter.IsTrainer))
+            {
+                LastError = "Only a victorious wild capture can join the collection.";
+                return false;
+            }
+
+            WorldProgress updated = Progress.Copy();
+            updated.CurrentMapId = Encounter.Map.Id;
+            updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
+            updated.SeeMonster(Encounter.Enemy.Id);
+            if (victory)
+            {
+                if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
+                NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
+                updated.Complete(Encounter.Map, Encounter.Node);
+                if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
+                if (!string.IsNullOrEmpty(Encounter.CompanionId))
+                    updated.AddMonsterExperience(Encounter.CompanionId,
+                        MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
+                            Encounter.Node.Trigger == NodeTrigger.Boss));
+            }
+            if (captured)
+            {
+                // A starter or previously trained species retains its own progression when captured.
+                bool newlyCaptured = updated.Capture(Encounter.Enemy.Id);
+                if (newlyCaptured &&
+                    Encounter.Enemy.Id != Encounter.CompanionId && Encounter.Enemy.Id != Encounter.StarterId)
+                    updated.InitializeMonsterExperience(Encounter.Enemy.Id, Encounter.Level);
+            }
+            if (!TrySave(updated))
+                return false;
+
+            Progress = updated;
+            Encounter = null;
+            return true;
+        }
+
+        /// <summary>Commits discovery only once an actual pending battle is shown.</summary>
+        public bool RecordEncounterSeen()
+        {
+            if (!IsValidPendingEncounter())
+            {
+                LastError = "There is no valid pending encounter to discover.";
+                return false;
+            }
+            if (Progress.HasSeenMonster(Encounter.Enemy.Id))
+            {
+                LastError = _loadError ?? string.Empty;
+                return true;
+            }
+            WorldProgress updated = Progress.Copy();
+            updated.SeeMonster(Encounter.Enemy.Id);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        /// <summary>Commits only valid species actually presented from this world's encounter pool.</summary>
+        public bool RecordVisibleMonsters(MapDefinition map, IEnumerable<string> monsterIds)
+        {
+            ValidateMap(map);
+            if (monsterIds == null)
+            { LastError = "Visible companions must be supplied."; return false; }
+            var visible = new HashSet<string>(StringComparer.Ordinal);
+            foreach (string id in monsterIds)
+            {
+                bool belongs = false;
+                if (ValidMonsterId(id) && map.EncounterPool != null)
+                    foreach (MonsterDefinition monster in map.EncounterPool)
+                        if (monster != null && monster.Id == id && monster.MaxHp > 0 && monster.Attack > 0)
+                        { belongs = true; break; }
+                if (!belongs)
+                { LastError = "A visible companion must belong to this world's encounter pool."; return false; }
+                visible.Add(id);
+            }
+            bool changed = false;
+            foreach (string id in visible) changed |= !Progress.HasSeenMonster(id);
+            if (!changed) { LastError = _loadError ?? string.Empty; return true; }
+            WorldProgress updated = Progress.Copy();
+            foreach (string id in visible) updated.SeeMonster(id);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        private bool IsValidPendingEncounter()
+        {
+            return Encounter != null && Encounter.Map != null && !string.IsNullOrWhiteSpace(Encounter.Map.Id) &&
+                Encounter.Node != null && !string.IsNullOrWhiteSpace(Encounter.Node.Id) && Encounter.Enemy != null &&
+                ValidMonsterId(Encounter.Enemy.Id) && Encounter.Enemy.MaxHp > 0 && Encounter.Enemy.Attack > 0 &&
+                ReferenceEquals(FindNode(Encounter.Map, Encounter.Node.Id), Encounter.Node) &&
+                (Encounter.Node.Trigger == NodeTrigger.Wild || Encounter.Node.Trigger == NodeTrigger.Trainer ||
+                 Encounter.Node.Trigger == NodeTrigger.Boss);
+        }
+
+        public void CancelEncounter()
+        {
+            Encounter = null;
+            LastError = _loadError ?? string.Empty;
+        }
+
+        public bool Save()
+        {
+            return TrySave(Progress);
+        }
+
+        private bool TrySave(WorldProgress progress)
+        {
+            if (!string.IsNullOrEmpty(_loadError))
+            {
+                LastError = _loadError;
+                return false;
+            }
+            if (_savePath == null)
+            {
+                LastError = string.Empty;
+                return true;
+            }
+
+            string temporaryPath = _savePath + ".tmp-" + Guid.NewGuid().ToString("N");
+            try
+            {
+                string directory = Path.GetDirectoryName(_savePath);
+                if (!string.IsNullOrEmpty(directory))
+                    Directory.CreateDirectory(directory);
+                var data = new ProgressData
+                {
+                    version = 6,
+                    currentMapId = progress.CurrentMapId,
+                    completedNodes = ToArray(progress.CompletedNodes),
+                    storyFlags = ToArray(progress.StoryFlags),
+                    capturedMonsterIds = ToArray(progress.CapturedMonsterIds),
+                    seenMonsterIds = ToArray(progress.SeenMonsterIds),
+                    depletedWildNodes = ToArray(progress.DepletedWildNodes),
+                    coins = progress.Coins,
+                    currentNodes = ToPositions(progress),
+                    activeMonsterId = progress.ActiveMonsterId,
+                    monsterExperience = ToExperience(progress.MonsterExperience)
+                };
+                using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
+                           FileShare.None))
+                {
+                    using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 1024, true))
+                    {
+                        writer.Write(JsonUtility.ToJson(data, true));
+                        writer.Flush();
+                    }
+                    stream.Flush(true);
+                }
+
+                if (File.Exists(_savePath))
+                {
+                    File.Copy(_savePath, _savePath + ".backup-" + Guid.NewGuid().ToString("N"));
+                    try { File.Replace(temporaryPath, _savePath, null); }
+                    catch (PlatformNotSupportedException) { File.Copy(temporaryPath, _savePath, true); }
+                }
+                else
+                    File.Move(temporaryPath, _savePath);
+
+                LastError = string.Empty;
+                return true;
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
+                                              exception is ArgumentException)
+            {
+                LastError = "World progress could not be saved: " + exception.Message;
+                return false;
+            }
+            finally
+            {
+                try
+                {
+                    if (File.Exists(temporaryPath))
+                        File.Delete(temporaryPath);
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+
+        private static void AddOwnedMonster(List<MonsterDefinition> owned, HashSet<string> ids,
+            string monsterId, MonsterDefinition[] catalog)
+        {
+            if (!ValidMonsterId(monsterId) || catalog == null || ids.Contains(monsterId))
+                return;
+            foreach (MonsterDefinition monster in catalog)
+                if (monster != null && monster.Id == monsterId && monster.MaxHp > 0 && monster.Attack > 0)
+                {
+                    ids.Add(monsterId);
+                    owned.Add(monster);
+                    return;
+                }
+        }
+
+        private static bool ValidMonsterId(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return false;
+            foreach (char character in id)
+                if (char.IsControl(character)) return false;
+            return true;
+        }
+
+        private static bool ValidValues(string[] values, bool nodeKeys)
+        {
+            if (values == null)
+                return true;
+            foreach (string value in values)
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    return false;
+                if (nodeKeys)
+                {
+                    int separator = value.IndexOf('/');
+                    if (separator <= 0 || separator == value.Length - 1 || value.LastIndexOf('/') != separator)
+                        return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool ValidPositions(PositionData[] positions)
+        {
+            if (positions == null) return true;
+            var maps = new HashSet<string>(StringComparer.Ordinal);
+            foreach (PositionData position in positions)
+                if (position == null || string.IsNullOrWhiteSpace(position.mapId) ||
+                    string.IsNullOrWhiteSpace(position.nodeId) || !maps.Add(position.mapId))
+                    return false;
+            return true;
+        }
+
+        private static bool ValidExperience(ExperienceData[] records)
+        {
+            if (records == null) return true;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (ExperienceData record in records)
+                if (record == null || !ValidMonsterId(record.monsterId) ||
+                    record.experience < 0 || record.experience > MonsterGrowth.MaxExperience ||
+                    !ids.Add(record.monsterId))
+                    return false;
+            return true;
+        }
+
+        private static bool ValidSeenMonsters(string[] ids)
+        {
+            if (ids == null) return true;
+            var unique = new HashSet<string>(StringComparer.Ordinal);
+            foreach (string id in ids)
+                if (!ValidMonsterId(id) || !unique.Add(id)) return false;
+            return true;
+        }
+
+        private static ExperienceData[] ToExperience(IEnumerable<KeyValuePair<string, int>> experience)
+        {
+            var data = new List<ExperienceData>();
+            foreach (KeyValuePair<string, int> record in experience)
+                data.Add(new ExperienceData { monsterId = record.Key, experience = record.Value });
+            return data.ToArray();
+        }
+
+        private static PositionData[] ToPositions(WorldProgress progress)
+        {
+            var data = new List<PositionData>();
+            foreach (KeyValuePair<string, string> position in progress.CurrentNodes)
+                data.Add(new PositionData { mapId = position.Key, nodeId = position.Value, facing = (int)progress.GetFacing(position.Key) });
+            return data.ToArray();
+        }
+
+        private static bool ValidFacings(PositionData[] positions)
+        {
+            if (positions == null) return true;
+            foreach (PositionData position in positions)
+                if (position == null || position.facing < 0 || position.facing > 3) return false;
+            return true;
+        }
+
+        private static bool ValidDepleted(string[] keys)
+        {
+            if (!ValidValues(keys, true)) return false;
+            if (keys == null) return true;
+            var unique = new HashSet<string>(StringComparer.Ordinal);
+            foreach (string key in keys) if (!ValidMonsterId(key) || !unique.Add(key)) return false;
+            return true;
+        }
+
+        private static bool HasNeighbor(MapNodeDefinition node, string nodeId)
+        {
+            if (node.NeighborNodeIds != null)
+                foreach (string neighbor in node.NeighborNodeIds)
+                    if (neighbor == nodeId) return true;
+            return false;
+        }
+
+        private static bool GrantsFlag(MapNodeDefinition node, string flag)
+        {
+            if (node.GrantedStoryFlag == flag) return true;
+            if (node.StoryPhases != null)
+                foreach (NodeStoryPhase phase in node.StoryPhases)
+                    if (phase != null && phase.GrantedStoryFlag == flag) return true;
+            return false;
+        }
+
+        private static string[] ToArray(IReadOnlyCollection<string> values)
+        {
+            var array = new string[values.Count];
+            int index = 0;
+            foreach (string value in values)
+                array[index++] = value;
+            return array;
+        }
+
+        private static void ValidateMap(MapDefinition map)
+        {
+            if (map == null)
+                throw new ArgumentNullException(nameof(map));
+            if (string.IsNullOrWhiteSpace(map.Id))
+                throw new ArgumentException("The region needs an ID.", nameof(map));
+        }
+
+        private static void ValidateNode(MapDefinition map, MapNodeDefinition node)
+        {
+            ValidateMap(map);
+            if (node == null)
+                throw new ArgumentNullException(nameof(node));
+            if (string.IsNullOrWhiteSpace(node.Id) || !ReferenceEquals(FindNode(map, node.Id), node))
+                throw new ArgumentException("The location must belong to this region.", nameof(node));
+        }
+
+        private static MapNodeDefinition FindNode(MapDefinition map, string nodeId)
+        {
+            if (map.Nodes != null)
+                foreach (MapNodeDefinition node in map.Nodes)
+                    if (node != null && node.Id == nodeId)
+                        return node;
+            return null;
+        }
+    }
+}

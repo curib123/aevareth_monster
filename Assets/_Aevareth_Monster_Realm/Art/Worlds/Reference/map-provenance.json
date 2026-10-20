@@ -1,0 +1,312 @@
+{
+  "generatedOn": "2026-10-17",
+  "generationMode": "built-in image_gen.imagegen; no CLI or API runner",
+  "reference": {
+    "path": "C:/Users/studi/Downloads/Aethermon Battle UI Showcase.png",
+    "usage": "Viewed before generation. Only the first world-map column used as visual style/composition reference; all UI excluded."
+  },
+  "requirements": "Three complete portrait world-map backgrounds. First grass generation; water/fire edits of exact grass composition. No raster postprocessing. All files copied byte-for-byte from built-in generated artifacts.",
+  "validation": {
+    "width": 724,
+    "height": 2172,
+    "aspectRatio": "1:3",
+    "visualInspection": "All outputs viewed. Seven main stop clearings connected by continuous traversable golden/sandy ground and bridges. Water/fire preserve shared island/path/clearing geometry visually. No baked UI, text, node markers or characters."
+  },
+  "assets": [
+    {
+      "name": "grass-map.png",
+      "path": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/Worlds/Reference/grass-map.png",
+      "source": "C:/Users/studi/.codex/generated_images/01a14a56-7bfa-7773-a1ca-fb5a53c14b01/exec-d5df9f2d-a4e7-4fea-af32-c09d3f10c3e0.png",
+      "sha256": "3C1D39D0F0001268C8B704E86B5F0709B107DD950669917A19F969120C6838DB",
+      "prompt": "Use case: stylized-concept\nAsset type: finished vertical fantasy RPG world-map background for a portrait Unity game, with no interface.\nInput image: the supplied showcase is a visual REFERENCE ONLY. Closely match the FIRST, LEFTMOST WORLD MAP COLUMN's painted art style, very distant isometric bird's-eye viewpoint, tiny medieval buildings, dense green vegetation, floating cliffs, turquoise waterfalls, clouds and winding gold dirt trail. Ignore every other showcase column and all interface.\nPrimary request: Create ONE beautiful production background as a tall narrow 1024x3072 portrait (1:3). Full bleed art, filled vertically with a rising chain of small lush floating landforms above a bright blue misty cloud abyss. Capture the reference's intricate saturated anime fantasy game illustration, crisp warm sunlit grass rims, dark blue vertical cliff faces, tiny warm-roofed village at the bottom and tiny shrine/castle at the top. The entire world must be visible as a distant map overview, no big foreground arena or close view. The map playable route occupies the ENTIRE tall image from bottom to top; do not leave half the image for sky.\nComposition: physically connect all seven successively rising islands with clear continuous walkable narrow golden dirt path on solid ground, and short stone/wood bridges where needed. Make the route an unmistakable natural S-shaped route ascending the whole portrait. Exactly seven modest empty walkable land clearings for later game overlays, integrated into the natural dirt trail, no painted tokens or circles. In normalized coordinates measured from bottom-left aim for clearing centers: 1 village arrival (0.46,0.12), 2 forest keeper (0.38,0.25), 3 meadow (0.68,0.39), 4 old ruins (0.39,0.53), 5 forest sentinel (0.64,0.67), 6 shrine approach (0.42,0.81), 7 small final castle forecourt (0.57,0.92). Keep all seven clearings free of tall trees, objects, buildings or deep water. A small unmarked ground spur near (0.72,0.25) connects with keeper and a small spur near (0.22,0.39) connects with meadow. These are not extra main islands; modest optional side clearings.\nRoute order is mandatory and physical: village to keeper to meadow to ruins to sentinel to shrine to final castle; every intervening path section must be actual traversable dirt/bridge, never dots hanging in air, and never a broken route. Route cannot disappear behind trees. Natural varied island silhouettes, dense tiny trees and flowers around the route, multiple waterfalls cascading down dramatic blue cliffs, scattered distant floating islands. Small architecture scale and map scale like the reference. Beautiful highly polished consistent painted textures.\nConstraints: ZERO text, letters, labels, logos, UI, borders, icons, node markers, dots, rings, locks, pins, characters, people or monsters. Nothing resembling an interactive overlay baked into the art. Do not include the reference showcase or any collage. Output only the single tall map illustration."
+    },
+    {
+      "name": "water-map.png",
+      "path": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/Worlds/Reference/water-map.png",
+      "source": "C:/Users/studi/.codex/generated_images/01a14a56-7bfa-7773-a1ca-fb5a53c14b01/exec-835216ab-8c21-4778-a051-b4db11e764f7.png",
+      "editTarget": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/Worlds/Reference/grass-map.png",
+      "sha256": "42AF3A43FF65EE693C3D3D8486E05BF9ACA189B3342A34445FB35D58D0AB2A09",
+      "prompt": "Use case: style-transfer\nAsset type: production portrait Unity RPG world-map background, biome variant.\nInput image: the grass-map is the EDIT TARGET. Preserve its exact aspect ratio, crop, perspective, zoom, all island silhouettes and positions, every walkway curve, landing, clearing, arch, bridge and building footprint. Geometry must be identical so the same gameplay coordinates align perfectly. DO NOT redraw a different route or rearrange islands. The seven main clearings are already arranged bottom village, left keeper, right meadow, left ruins, right sentinel, left shrine, top castle. Keep every one clear and traversable.\nPrimary request: change ONLY biome surface materials, vegetation colors and lighting into a beautiful blue coastal coral fantasy world. Keep the EXACT composition and geometry of the edit target. Make forests turquoise sea-grape and lush aqua coastal vegetation, blue and teal coral forms around island edges, small luminous shell-like flowers, blue-grey cliff stone, deep aqua streams and brilliant blue waterfalls. Keep existing village/shrine/castle architecture in place and same shapes, with cool blue roofs and pale coastal stone. Keep paths pale sandy gold with clearly readable continuous dry walkable ground, bridges unchanged and no route submerged. Keep bright anime painted detail and tiny distant map scale. Clouds soft luminous white with cyan sky. Biome color changes only, no new islands or foreground objects.\nConstraints: EXACT same 1:3 portrait composition and all layout/geometry as input, no cropping. ZERO people, monsters, text, letters, logos, interface, nodes, circles, rings, dots, icons, locks, pins, borders or labels. Output only the single tall clean coastal map background."
+    },
+    {
+      "name": "fire-map.png",
+      "path": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/Worlds/Reference/fire-map.png",
+      "source": "C:/Users/studi/.codex/generated_images/01a14a56-7bfa-7773-a1ca-fb5a53c14b01/exec-c8d6fbe3-ece7-4156-a6ed-2dcee97cb5dd.png",
+      "editTarget": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/Worlds/Reference/grass-map.png",
+      "sha256": "0EC76E71BD22AAD7FE10125E2F579D0D4A51536BFDA9EDD0B95DD244BE6D5A8D",
+      "prompt": "Use case: style-transfer\nAsset type: production portrait Unity RPG world-map background, biome variant.\nInput image: the grass-map is the EDIT TARGET. Preserve its exact aspect ratio, crop, perspective, zoom, all island silhouettes and positions, every walkway curve, landing, clearing, arch, bridge and building footprint. Geometry must be identical so the same gameplay coordinates align perfectly. DO NOT redraw a different route or rearrange islands. The seven main clearings are already arranged bottom village, left keeper, right meadow, left ruins, right sentinel, left shrine, top castle. Keep every one clear and traversable.\nPrimary request: change ONLY biome surface materials, vegetation colors and lighting into a beautiful warm volcanic fantasy world under sunset. Keep the EXACT composition and geometry of the edit target. Replace blue cliff stone with warm dark basalt, trees with richly painted red-orange amber hardy woodland at exactly same locations and similar silhouettes, tiny glowing mineral/crystal details along edges, bright flowing molten lava falls in place of waterfalls and lava streams only where existing water was. Preserve every original route and landing as safe continuous dry ochre-gold volcanic-stone paths, no lava over any walkable path or bridge. Keep original buildings footprint and geometry, use dark warm stone and copper-red roofs. Sky and clouds warm peach sunset with violet shadows. Tiny distant bright anime map scale, luminous rich detail, welcoming adventurous volcanic world. Surface/biome change only; do not alter islands, path or architecture layout.\nConstraints: EXACT same 1:3 portrait composition and all layout/geometry as input, no cropping. ZERO people, monsters, text, letters, logos, interface, nodes, circles, rings, dots, icons, locks, pins, borders or labels. Output only the single tall clean volcanic map background."
+    }
+  ],
+  "route": {
+    "coordinateSystem": "Normalized image coordinates measured from bottom-left; shared across grass/water/fire. Keypoints manually inspected, approximate centers, not programmatic navigation mesh.",
+    "stopCenters": [
+      {
+        "id": "arrival",
+        "position": [
+          0.417,
+          0.165
+        ]
+      },
+      {
+        "id": "keeper",
+        "position": [
+          0.357,
+          0.316
+        ]
+      },
+      {
+        "id": "wildmeadow",
+        "position": [
+          0.728,
+          0.489
+        ]
+      },
+      {
+        "id": "wildruins",
+        "position": [
+          0.369,
+          0.612
+        ]
+      },
+      {
+        "id": "sentinel",
+        "position": [
+          0.72,
+          0.756
+        ]
+      },
+      {
+        "id": "shrine",
+        "position": [
+          0.389,
+          0.854
+        ]
+      },
+      {
+        "id": "guardian",
+        "position": [
+          0.641,
+          0.926
+        ]
+      }
+    ],
+    "walkwayFromBottomToTop": [
+      [
+        0.417,
+        0.165
+      ],
+      [
+        0.442,
+        0.193
+      ],
+      [
+        0.504,
+        0.214
+      ],
+      [
+        0.498,
+        0.233
+      ],
+      [
+        0.466,
+        0.251
+      ],
+      [
+        0.419,
+        0.271
+      ],
+      [
+        0.391,
+        0.284
+      ],
+      [
+        0.365,
+        0.294
+      ],
+      [
+        0.357,
+        0.316
+      ],
+      [
+        0.454,
+        0.34
+      ],
+      [
+        0.504,
+        0.35
+      ],
+      [
+        0.466,
+        0.368
+      ],
+      [
+        0.379,
+        0.389
+      ],
+      [
+        0.366,
+        0.415
+      ],
+      [
+        0.376,
+        0.442
+      ],
+      [
+        0.425,
+        0.452
+      ],
+      [
+        0.517,
+        0.463
+      ],
+      [
+        0.619,
+        0.474
+      ],
+      [
+        0.728,
+        0.489
+      ],
+      [
+        0.716,
+        0.513
+      ],
+      [
+        0.657,
+        0.533
+      ],
+      [
+        0.594,
+        0.55
+      ],
+      [
+        0.555,
+        0.563
+      ],
+      [
+        0.489,
+        0.578
+      ],
+      [
+        0.425,
+        0.593
+      ],
+      [
+        0.369,
+        0.612
+      ],
+      [
+        0.413,
+        0.634
+      ],
+      [
+        0.382,
+        0.655
+      ],
+      [
+        0.417,
+        0.676
+      ],
+      [
+        0.474,
+        0.704
+      ],
+      [
+        0.6,
+        0.716
+      ],
+      [
+        0.647,
+        0.733
+      ],
+      [
+        0.72,
+        0.756
+      ],
+      [
+        0.64,
+        0.774
+      ],
+      [
+        0.584,
+        0.788
+      ],
+      [
+        0.593,
+        0.806
+      ],
+      [
+        0.552,
+        0.822
+      ],
+      [
+        0.479,
+        0.833
+      ],
+      [
+        0.389,
+        0.854
+      ],
+      [
+        0.448,
+        0.879
+      ],
+      [
+        0.505,
+        0.894
+      ],
+      [
+        0.584,
+        0.904
+      ],
+      [
+        0.641,
+        0.926
+      ]
+    ],
+    "spurs": [
+      {
+        "id": "keeperSideClearing",
+        "position": [
+          0.688,
+          0.329
+        ],
+        "connection": [
+          [
+            0.504,
+            0.35
+          ],
+          [
+            0.594,
+            0.328
+          ],
+          [
+            0.688,
+            0.329
+          ]
+        ]
+      },
+      {
+        "id": "meadowSideClearing",
+        "position": [
+          0.262,
+          0.461
+        ],
+        "connection": [
+          [
+            0.376,
+            0.442
+          ],
+          [
+            0.341,
+            0.455
+          ],
+          [
+            0.262,
+            0.461
+          ]
+        ]
+      }
+    ]
+  }
+}

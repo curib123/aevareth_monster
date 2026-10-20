@@ -1,0 +1,50 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-10-16",
+  "referenceImage": "User reference: ChatGPT Image Oct 12, 2026, 04_09_44 AM-1.png (core adventure and battle sheet)",
+  "use": "Style and composition reference only. Original Aevareth environment art, without baked UI.",
+  "assets": [
+    {
+      "id": "grass-map",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-f8f09c68-723e-4248-9b5e-83fb1231deb5.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Worlds/grass-map.png",
+      "prompt": "Use case: stylized-concept. Production game environment background ONLY, 9:16 portrait 1024x1792 or similar. Reference image is a mood/design reference: follow the colorful polished anime fantasy floating-island world-map environment in panel 3, not the reference sheet itself. Create ONE continuous detailed painted map environment, no panels, borders, words, logos, UI, icons, characters, monsters, nodes, route dots or labels. Bird's-eye angled/isometric depth, a winding chain of floating terraced islands from lower foreground to distant upper castle, visually clear broad platforms at lower center, mid left, mid right, upper center for runtime tappable map nodes. Keep center playable path space uncluttered, intricate scenery on edges. Bright premium anime RPG art, rich luminous color, crisp painterly detail, inviting adventure. Verdant Reach, a lush emerald medieval sky realm. Sunlit grassy floating islands with large leafy trees, ivy ruins, turquoise waterfalls plunging into clouds, stone bridges, cozy rooftops and a distant white castle with blue roofs at top. Cerulean sky, white clouds, jade green foliage, warm golden sunlight. Smooth readable composition.",
+      "sha256": "0c774358e3e92fa6b548f35cc22c586b970143882427d9bf8a0a2d039b35c086"
+    },
+    {
+      "id": "water-map",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-0c57f574-60ad-4d9c-ad77-0c2ef3a62a5d.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Worlds/water-map.png",
+      "prompt": "Use case: stylized-concept. Production game environment background ONLY, 9:16 portrait 1024x1792 or similar. Reference image is a mood/design reference: follow the colorful polished anime fantasy floating-island world-map environment in panel 3, not the reference sheet itself. Create ONE continuous detailed painted map environment, no panels, borders, words, logos, UI, icons, characters, monsters, nodes, route dots or labels. Bird's-eye angled/isometric depth, a winding chain of floating terraced islands from lower foreground to distant upper castle, visually clear broad platforms at lower center, mid left, mid right, upper center for runtime tappable map nodes. Keep center playable path space uncluttered, intricate scenery on edges. Bright premium anime RPG art, rich luminous color, crisp painterly detail, inviting adventure. Tideglass Coast, a magical water sky realm. Floating limestone islands with turquoise lagoons, coral gardens, cascading waterfalls, white medieval bridges, blue crystal outcrops, pearl-white coastal towers and a graceful distant blue-roofed castle. Bright cyan seas visible between clouds, white-blue mist, sparkling clear water, rich teal and azure, sunlit warm white stone.",
+      "sha256": "9730d24b8c6518f5fd561be0e4cc4a9339032172b578deda6c7f3b6358099aad"
+    },
+    {
+      "id": "fire-map",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-3466663e-a735-452e-bcec-ff93610006f2.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Worlds/fire-map.png",
+      "prompt": "Use case: stylized-concept. Production game environment background ONLY, 9:16 portrait 1024x1792 or similar. Reference image is a mood/design reference: follow the colorful polished anime fantasy floating-island world-map environment in panel 3, not the reference sheet itself. Create ONE continuous detailed painted map environment, no panels, borders, words, logos, UI, icons, characters, monsters, nodes, route dots or labels. Bird's-eye angled/isometric depth, a winding chain of floating terraced islands from lower foreground to distant upper castle, visually clear broad platforms at lower center, mid left, mid right, upper center for runtime tappable map nodes. Keep center playable path space uncluttered, intricate scenery on edges. Bright premium anime RPG art, rich luminous color, crisp painterly detail, inviting adventure. Emberfall Peaks, a wondrous fire sky realm. Floating volcanic basalt islands with safe broad terracotta stone paths and gold-red autumn trees, glowing orange crystal formations, distant flowing lava waterfalls, ember-lit medieval fortress at top, radiant sunset with violet blue clouds. Magical adventurous beauty, warm gold and vermilion with cool navy depth, fine medieval architecture.",
+      "sha256": "481454ffcb1d4ce78c66651be62eeb8271cd55961a794e61a2a4a90ca561b776"
+    },
+    {
+      "id": "grass-battle",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-3b94e4f5-5ec7-4e97-8a9f-a7ecfb5c47c0.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Battle/grass-battle.png",
+      "prompt": "Use case: stylized-concept. Production 9:16 portrait monster RPG BATTLE ENVIRONMENT artwork only. User reference sheet is mood/layout reference for panels 8 through 12: reproduce that colorful premium anime fantasy level of environment detail in ONE continuous image. Absolutely no UI, no text, borders, characters, monsters, logos or watermarks. Low eye level view of a broad playable arena clearing, empty near foreground lower left for back-facing player creature, empty mid-distance upper right platform for enemy creature, both ground platforms visible with deep perspective. Detailed scenery at sides, clear separation of foreground and distance. Polished hand-painted anime game background, saturated luminous color, soft atmospheric depth, crisp stone/foliage textures and beautiful lighting. Verdant Reach forest battlefield. Ancient sunlit forest ruins, lush fern and flower edges, a wide grassy sand-and-stone clearing, majestic turquoise waterfalls in the center distance, a small ivy-covered medieval arch bridge and distant white towers beneath blue sky. Bright hopeful emerald green, cyan water, golden sunlight. Foreground near ground visibly close, distant foe platform near right-middle.",
+      "sha256": "4ca4a4cab7d96eb30830418ef7cef458ab3dcd44321a052a99baf9c79b2e5109"
+    },
+    {
+      "id": "water-battle",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-f08f8095-fd4d-446b-ab65-7bce7218742d.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Battle/water-battle.png",
+      "prompt": "Use case: stylized-concept. Production 9:16 portrait monster RPG BATTLE ENVIRONMENT artwork only. User reference sheet is mood/layout reference for panels 8 through 12: reproduce that colorful premium anime fantasy level of environment detail in ONE continuous image. Absolutely no UI, no text, borders, characters, monsters, logos or watermarks. Low eye level view of a broad playable arena clearing, empty near foreground lower left for back-facing player creature, empty mid-distance upper right platform for enemy creature, both ground platforms visible with deep perspective. Detailed scenery at sides, clear separation of foreground and distance. Polished hand-painted anime game background, saturated luminous color, soft atmospheric depth, crisp stone/foliage textures and beautiful lighting. Tideglass Coast water battlefield. Broad warm ivory stone terrace in a magical coastal ruin, shallow clear turquoise water around two dry battleground spaces, luminous coral flowers at edges, graceful white medieval arches and cascading lagoon waterfalls in the middle distance, blue crystal grotto and sunlit azure skies. Premium fantasy painterly teal and azure, sparkling light, welcoming adventure.",
+      "sha256": "fe762f61a6de0b6cb2db06427b9269ebb1b36db9528b9dd1df389b949e7d1ae4"
+    },
+    {
+      "id": "fire-battle",
+      "source": "C:\\Users\\studi\\.codex\\generated_images\\01a13a60-1d83-7bf2-915f-92f0400ee6f3\\exec-2a8ed9aa-7e82-45f4-98ee-2d2b34b022ff.png",
+      "destination": "Assets/_Aevareth_Monster_Realm/Art/Battle/fire-battle.png",
+      "prompt": "Use case: stylized-concept. Production 9:16 portrait monster RPG BATTLE ENVIRONMENT artwork only. User reference sheet is mood/layout reference for panels 8 through 12: reproduce that colorful premium anime fantasy level of environment detail in ONE continuous image. Absolutely no UI, no text, borders, characters, monsters, logos or watermarks. Low eye level view of a broad playable arena clearing, empty near foreground lower left for back-facing player creature, empty mid-distance upper right platform for enemy creature, both ground platforms visible with deep perspective. Detailed scenery at sides, clear separation of foreground and distance. Polished hand-painted anime game background, saturated luminous color, soft atmospheric depth, crisp stone/foliage textures and beautiful lighting. Emberfall Peaks fire battlefield. Broad safe basalt and terracotta stone clearing with warm gold grass and red maple trees at the sides, glowing ember crystals, flowing lava channels far beyond combat area, medieval fortress ruins and tall volcanic peaks in the distance. Gold sunset and blue-violet atmospheric shadows, exciting magical vermilion and amber, beautiful rather than frightening.",
+      "sha256": "495eb8b0b742b065487e7bd451aa819824bb3e6d5364fd8d7a30ebb9b1d496c2"
+    }
+  ]
+}

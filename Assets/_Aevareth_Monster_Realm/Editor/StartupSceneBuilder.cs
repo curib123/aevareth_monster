@@ -459,6 +459,14 @@ namespace Aevareth.Editor
                 canvas.GetComponent<OnboardingLayout>()?.ApplyLayout();
                 canvas.GetComponent<ChoiceSelectionLayout>()?.ApplyLayout();
                 canvas.GetComponent<HomeLayout>()?.ApplyLayout();
+                canvas.GetComponent<PortraitFrame>()?.ApplyLayout();
+                // PreviewMap can populate text at the Editor viewport's smaller scale.
+                // Invalidate those meshes after applying the capture scale for crisp export.
+                foreach (Text text in canvas.GetComponentsInChildren<Text>())
+                {
+                    text.cachedTextGenerator.Invalidate();
+                    text.SetAllDirty();
+                }
                 Canvas.ForceUpdateCanvases();
                 if (GraphicsSettings.currentRenderPipeline == null)
                     camera.Render();

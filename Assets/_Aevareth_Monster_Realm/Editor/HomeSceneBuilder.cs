@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -67,6 +68,11 @@ namespace Aevareth.Editor
                 .StartsWith(assets, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Preview output must be outside Assets.");
             Directory.CreateDirectory(output);
+            RenderPreviewsTo(output);
+        }
+
+        internal static void RenderPreviewsTo(string output)
+        {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -77,11 +83,48 @@ namespace Aevareth.Editor
                 RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "home-tall.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "home-tablet.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "home-editor-wide.png"));
+                RenderCollectionPreviews(canvas, output);
                 Debug.Log("Aevareth Home previews exported to " + output);
             }
             finally
             {
                 RestoreScenes(previous);
+            }
+        }
+
+        internal static void RenderCollectionPreviews(Canvas canvas, string output, string prefix = "companions")
+        {
+            CompanionCollectionView collection = canvas.GetComponentInChildren<CompanionCollectionView>(true);
+            if (collection == null) return;
+            MonsterDefinition[] catalog = LoadMonsterCatalog();
+            var session = new WorldSession();
+            MapDefinition previewMap = ScriptableObject.CreateInstance<MapDefinition>();
+            previewMap.hideFlags = HideFlags.HideAndDontSave;
+            previewMap.Id = "collection-preview";
+            previewMap.Nodes = new[] { new MapNodeDefinition { Id = "camp", Trigger = NodeTrigger.Wild, Level = 5 } };
+            try
+            {
+                // Capture at level five without a bound trainee so Leafkit remains at level one.
+                // This in-memory fixture never opens a player save or creates AppRoot.
+                session.SelectMap(previewMap);
+                foreach (MonsterDefinition monster in catalog)
+                {
+                    if (monster == null || monster.Id == "leafkit") continue;
+                    previewMap.EncounterPool = new[] { monster };
+                    if (session.VisitNode(previewMap, "camp", 0) != NodeVisitResult.Battle ||
+                        !session.ResolveEncounter(true, true))
+                        throw new InvalidOperationException("Could not prepare the in-memory collection preview.");
+                }
+                collection.Open(session, "leafkit", catalog, null, null);
+                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-portrait.png"));
+                RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, prefix + "-tall.png"));
+                RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, prefix + "-tablet.png"));
+                RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-editor-wide.png"));
+            }
+            finally
+            {
+                collection.Close();
+                UnityEngine.Object.DestroyImmediate(previewMap);
             }
         }
 
@@ -167,10 +210,14 @@ namespace Aevareth.Editor
             Text bondLabel = Label("Bond", safe, "A new adventure. A lasting bond.", 29);
             bondLabel.color = new Color(0.85f, 0.80f, 0.69f);
 
-            Image editImage = NativeButton("EditPartyButton", safe, "EDIT PARTY", true, out Button edit);
+            Image editImage = NativeButton("EditPartyButton", safe, "EDIT ADVENTURER", false, out Button edit);
+            Image companionsImage = NativeButton("CompanionsButton", safe, "COMPANIONS", false, out Button companions);
+            Image exploreImage = NativeButton("ExploreButton", safe, "EXPLORE THE REALM", true, out Button explore);
             Image titleImage = NativeButton("ReturnToTitleButton", safe, "RETURN TO TITLE", false, out Button returnToTitle);
             Text error = Label("Error", safe, string.Empty, 23);
             error.color = new Color(1f, 0.77f, 0.67f);
+            CompanionCollectionView collection = BuildCollection(canvasRect, headingFont, ornament,
+                out RectTransform collectionPanel);
 
             var layout = new SerializedObject(canvasObject.GetComponent<HomeLayout>());
             Set(layout, "_background", backdrop.rectTransform);
@@ -185,8 +232,11 @@ namespace Aevareth.Editor
             Set(layout, "_starterName", starterName.rectTransform);
             Set(layout, "_bondLabel", bondLabel.rectTransform);
             Set(layout, "_editPartyButton", editImage.rectTransform);
+            Set(layout, "_companionsButton", companionsImage.rectTransform);
+            Set(layout, "_exploreButton", exploreImage.rectTransform);
             Set(layout, "_returnToTitleButton", titleImage.rectTransform);
             Set(layout, "_errorLabel", error.rectTransform);
+            Set(layout, "_collectionPanel", collectionPanel);
             layout.ApplyModifiedPropertiesWithoutUndo();
 
             var screen = new SerializedObject(canvasObject.GetComponent<HomeScreen>());
@@ -201,8 +251,16 @@ namespace Aevareth.Editor
             Set(screen, "_aquafinSprite", aquafin);
             Set(screen, "_flampioSprite", flampio);
             Set(screen, "_editPartyButton", edit);
+            Set(screen, "_companionsButton", companions);
+            Set(screen, "_exploreButton", explore);
             Set(screen, "_returnToTitleButton", returnToTitle);
             Set(screen, "_errorLabel", error);
+            Set(screen, "_collectionView", collection);
+            MonsterDefinition[] catalog = LoadMonsterCatalog();
+            SerializedProperty catalogProperty = screen.FindProperty("_monsterCatalog");
+            catalogProperty.arraySize = catalog.Length;
+            for (int i = 0; i < catalog.Length; i++)
+                catalogProperty.GetArrayElementAtIndex(i).objectReferenceValue = catalog[i];
             screen.FindProperty("_characterScenePath").stringValue = CharacterPath;
             screen.FindProperty("_titleScenePath").stringValue = TitlePath;
             screen.ApplyModifiedPropertiesWithoutUndo();
@@ -217,6 +275,150 @@ namespace Aevareth.Editor
             Canvas.ForceUpdateCanvases();
             EnsureFolder(Root + "/Scenes/Home");
             EditorSceneManager.SaveScene(scene, HomePath);
+        }
+
+        internal static CompanionCollectionView BuildCollection(RectTransform canvas, Font headingFont,
+            Sprite ornament, out RectTransform panel)
+        {
+            Image blocker = CreateImage("CompanionCollectionModal", canvas, null);
+            Stretch(blocker.rectTransform);
+            blocker.color = new Color(0.005f, 0.015f, 0.035f, 0.90f);
+            blocker.raycastTarget = true;
+            CompanionCollectionView view = blocker.gameObject.AddComponent<CompanionCollectionView>();
+            Image panelBorder = CreateImage("CompanionCollectionPanel", blocker.rectTransform, null);
+            panelBorder.color = Gold;
+            panelBorder.raycastTarget = true;
+            panel = panelBorder.rectTransform;
+            Image face = CreateImage("Panel Interior", panel, null);
+            Inset(face.rectTransform, 2f);
+            face.color = new Color(0.025f, 0.055f, 0.105f, 1f);
+            Image frame = CreateImage("Engraved Frame", panel, ornament);
+            Inset(frame.rectTransform, 4f);
+            frame.type = Image.Type.Sliced;
+            frame.fillCenter = false;
+            frame.pixelsPerUnitMultiplier = 5f;
+            frame.color = new Color(1f, 1f, 1f, 0.65f);
+            Text title = Label("CompanionCollectionTitle", panel, "Your companions", 54, headingFont);
+            Region(title.rectTransform, 0.06f, 0.87f, 0.94f, 0.94f);
+            Text summary = Label("CompanionCollectionSummary", panel, "YOUR COLLECTION", 22);
+            summary.color = Gold;
+            Region(summary.rectTransform, 0.06f, 0.82f, 0.94f, 0.86f);
+            Text subtitle = Label("Collection Introduction", panel, "A familiar face for every new journey.", 26);
+            subtitle.color = new Color(0.79f, 0.83f, 0.89f);
+            Region(subtitle.rectTransform, 0.06f, 0.77f, 0.94f, 0.81f);
+
+            Image scrollFace = CreateImage("CompanionCollectionScroll", panel, null);
+            Region(scrollFace.rectTransform, 0.05f, 0.21f, 0.95f, 0.75f);
+            scrollFace.color = new Color(0.015f, 0.035f, 0.07f, 0.7f);
+            scrollFace.raycastTarget = true;
+            ScrollRect scroll = scrollFace.gameObject.AddComponent<ScrollRect>();
+            Image viewport = CreateImage("Viewport", scrollFace.rectTransform, null);
+            Region(viewport.rectTransform, 0f, 0f, 0.965f, 1f);
+            viewport.color = new Color(0f, 0f, 0f, 0f);
+            viewport.raycastTarget = true;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = CreateRect("CompanionCollectionContent", viewport.rectTransform);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(0.5f, 1f);
+            content.offsetMin = content.offsetMax = Vector2.zero;
+            VerticalLayoutGroup stack = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            stack.padding = new RectOffset(4, 4, 4, 4);
+            stack.spacing = 14f;
+            stack.childControlWidth = stack.childControlHeight = true;
+            stack.childForceExpandWidth = true;
+            stack.childForceExpandHeight = false;
+            ContentSizeFitter fitter = content.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewport.rectTransform;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 45f;
+            scroll.decelerationRate = 0.12f;
+
+            Image scrollbarTrack = CreateImage("Collection Scrollbar", scrollFace.rectTransform, null);
+            Region(scrollbarTrack.rectTransform, 0.98f, 0f, 1f, 1f);
+            scrollbarTrack.color = new Color(Gold.r, Gold.g, Gold.b, 0.15f);
+            scrollbarTrack.raycastTarget = true;
+            Scrollbar scrollbar = scrollbarTrack.gameObject.AddComponent<Scrollbar>();
+            Image handle = CreateImage("Handle", scrollbarTrack.rectTransform, null);
+            Stretch(handle.rectTransform);
+            handle.color = Gold;
+            handle.raycastTarget = true;
+            scrollbar.handleRect = handle.rectTransform;
+            scrollbar.targetGraphic = handle;
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            scrollbar.navigation = new Navigation { mode = Navigation.Mode.None };
+            scroll.verticalScrollbar = scrollbar;
+
+            Image rowImage = CreateImage("Companion Row Template", content, null);
+            rowImage.color = Gold;
+            rowImage.raycastTarget = true;
+            LayoutElement rowSize = rowImage.gameObject.AddComponent<LayoutElement>();
+            rowSize.preferredHeight = 240f;
+            rowSize.minHeight = 240f;
+            Button row = rowImage.gameObject.AddComponent<Button>();
+            Image rowFace = CreateImage("Row Interior", rowImage.rectTransform, null);
+            Inset(rowFace.rectTransform, 2f);
+            rowFace.color = new Color(0.055f, 0.095f, 0.16f, 1f);
+            row.targetGraphic = rowFace;
+            ColorBlock rowColors = row.colors;
+            rowColors.highlightedColor = rowColors.selectedColor = new Color(1.5f, 1.4f, 1.2f);
+            rowColors.pressedColor = new Color(1.8f, 1.65f, 1.3f);
+            row.colors = rowColors;
+            Image portrait = CreateImage("Portrait", rowImage.rectTransform, null);
+            portrait.preserveAspect = true;
+            Region(portrait.rectTransform, 0.025f, 0.06f, 0.275f, 0.94f);
+            Text name = Label("Name", rowImage.rectTransform, "Companion", 35, headingFont);
+            Region(name.rectTransform, 0.30f, 0.71f, 0.96f, 0.95f);
+            name.alignment = TextAnchor.MiddleLeft;
+            Text element = Label("Element", rowImage.rectTransform, "GRASS", 21, null, true);
+            Region(element.rectTransform, 0.30f, 0.56f, 0.96f, 0.71f);
+            element.alignment = TextAnchor.MiddleLeft;
+            Text stats = Label("Stats", rowImage.rectTransform, "HP 60    ATK 12\nXP 0 / 40", 27);
+            Region(stats.rectTransform, 0.30f, 0.22f, 0.96f, 0.54f);
+            stats.alignment = TextAnchor.MiddleLeft;
+            Text active = Label("ActiveIndicator", rowImage.rectTransform, "SELECT COMPANION", 20, null, true);
+            Region(active.rectTransform, 0.30f, 0.04f, 0.96f, 0.20f);
+            active.alignment = TextAnchor.MiddleLeft;
+            row.gameObject.SetActive(false);
+
+            Text empty = Label("CompanionCollectionEmpty", panel, string.Empty, 28);
+            Region(empty.rectTransform, 0.12f, 0.35f, 0.88f, 0.61f);
+            empty.gameObject.SetActive(false);
+            Text status = Label("CompanionCollectionStatus", panel, "Choose who travels at your side.", 26);
+            Region(status.rectTransform, 0.06f, 0.125f, 0.94f, 0.19f);
+            Image closeImage = NativeButton("CloseCompanionsButton", panel, "RETURN TO YOUR PARTY", true, out Button close);
+            Region(closeImage.rectTransform, 0.06f, 0.045f, 0.94f, 0.105f);
+
+            var serialized = new SerializedObject(view);
+            Set(serialized, "_closeButton", close);
+            Set(serialized, "_rowTemplate", row);
+            Set(serialized, "_scroll", scroll);
+            Set(serialized, "_content", content);
+            Set(serialized, "_summary", summary);
+            Set(serialized, "_status", status);
+            Set(serialized, "_emptyLabel", empty);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            blocker.gameObject.SetActive(false);
+            return view;
+        }
+
+        private static void Region(RectTransform rect, float left, float bottom, float right, float top)
+        {
+            rect.anchorMin = new Vector2(left, bottom);
+            rect.anchorMax = new Vector2(right, top);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
+        private static MonsterDefinition[] LoadMonsterCatalog()
+        {
+            return AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
+                .Where(monster => monster != null).OrderBy(monster => monster.Id, StringComparer.Ordinal).ToArray();
         }
 
         private static T RequireAsset<T>(string path) where T : UnityEngine.Object

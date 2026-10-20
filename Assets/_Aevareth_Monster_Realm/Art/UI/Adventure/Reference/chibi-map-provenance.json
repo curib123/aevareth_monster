@@ -1,0 +1,128 @@
+{
+  "created_date": "2026-10-17",
+  "generation_mode": "built-in image_gen.imagegen",
+  "purpose": "Transparent chibi avatars for the reference-matched world-map adventure screen",
+  "image_processing": "None. Exact generated PNG bytes copied into the project; generated alpha preserved. PIL used for read-only inspection.",
+  "references": [
+    {
+      "path": "C:/Users/studi/Downloads/Aethermon Battle UI Showcase.png",
+      "sha256": "2DF13D027FD529E02ADC33250C5EDE8771B908DB4CE3E0CE12FEA26E35FA8A0F",
+      "role": "Style and proportions, first world-map column only"
+    },
+    {
+      "path": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Selection/Enhanced/wanderer.png",
+      "sha256": "9085350474F8C4B0904F1F68CE1A45DAFA79E85E1EA0FB42E8834C2D595F1D0C",
+      "role": "Existing selected-character identity and costume"
+    },
+    {
+      "path": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Selection/Enhanced/wayfarer.png",
+      "sha256": "7FD16ABAACB7EB1CC6BC8420D3470835B3E84F3A694BEEDCFB95A5421AC966C4",
+      "role": "Existing selected-character identity and costume"
+    }
+  ],
+  "assets": [
+    {
+      "filename": "chibi-map-wanderer.png",
+      "source": "C:/Users/studi/.codex/generated_images/01a14a59-60fb-7501-988c-66368828ea2e/exec-508d1f6a-79e9-4869-904d-f3a2ab6465fd.png",
+      "destination": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Adventure/Reference/chibi-map-wanderer.png",
+      "sha256": "7CB53C1AB4240BAA48D030ACD028D5D2AF5DE01B86D8214E45781CB98654ACA0",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept\nAsset type: one transparent PNG character sprite for a polished anime RPG world-map node.\nPrimary request: Create a NEW full-body CHIBI male map avatar, adapting the identity/outfit of reference image 2 to the adorable compact chibi style of the tiny hero at the bottom of the FIRST (leftmost) world-map column in reference image 1. Reference image 1 is STYLE AND PROPORTION reference only; reference image 2 is IDENTITY AND COSTUME reference only.\nSubject: a friendly young male fantasy traveler with tousled short medium-brown hair, big amber eyes, a small cheerful smile, vivid red scarf/short cape, navy-blue adventurer jacket with simple gold piping over a cream shirt, dark pants, leather fingerless gloves, brown travel backpack, brown belt and sturdy brown boots. Retain the blue pendant. Simplify little costume motifs so it reads at 64-100 pixels tall.\nStyle/medium: premium cute 2D anime mobile RPG chibi sprite, crisp dark line art, luminous but clean cel/painterly shading, saturated jewel colors, VERY LARGE ROUND HEAD and tiny compact limbs, approximately 2.75 to 3 heads total height. Childlike chibi proportions, absolutely not adult anatomy shrunk down. Match the first-column blue-haired map boy's visual weight, sweetness and large-eyed face.\nComposition/framing: single isolated full-body character, standing neutral confident-friendly, three-quarter front view facing slightly to the RIGHT of the image. Feet side by side on the same horizontal baseline, both boots fully visible; one hand holds a backpack strap, other relaxed close to the body. Body centered, whole silhouette occupies about 85 percent of image height with modest transparent padding, compact silhouette, no scarf stretched far to either side. Square 1024x1024 image.\nScene/backdrop: TRUE TRANSPARENT alpha background, only the character.\nConstraints: one character only, clean fully intact silhouette from top hair to boot soles; preserve true generated transparency. No scene, no floor, no ground, no oval base, no platform, no cast shadow, no halo, no surrounding glow, no blue ring, no UI, no icon border, no writing, no weapon, no watermark.",
+      "reference_images": [
+        "C:/Users/studi/Downloads/Aethermon Battle UI Showcase.png",
+        "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Selection/Enhanced/wanderer.png"
+      ],
+      "validation": {
+        "visually_inspected": true,
+        "description": "Friendly compact male chibi, brown hair, amber eyes, red scarf, navy outfit, backpack, fully visible boots, three-quarter front-right pose.",
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_nonzero_bounds": [
+          21,
+          14,
+          1232,
+          1241
+        ],
+        "bounds_alpha_16": [
+          328,
+          16,
+          1005,
+          1239
+        ],
+        "bounds_alpha_128": [
+          330,
+          17,
+          1005,
+          1238
+        ],
+        "transparent_pixels": 1061404,
+        "opaque_pixels": 1051,
+        "partial_alpha_pixels": 510061
+      }
+    },
+    {
+      "filename": "chibi-map-wayfarer.png",
+      "source": "C:/Users/studi/.codex/generated_images/01a14a59-60fb-7501-988c-66368828ea2e/exec-94000282-ed7f-4dba-b906-933d65d11728.png",
+      "destination": "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Adventure/Reference/chibi-map-wayfarer.png",
+      "sha256": "7812A8212BB0F7E9A6BE9903ACCCB55E634C816F24306598BAE0C330C9D29BBA",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept\nAsset type: one transparent PNG character sprite for a polished anime RPG world-map node; matched companion to the generated male chibi avatar in reference image 3.\nPrimary request: Create a NEW full-body CHIBI female map avatar, adapting the identity/outfit of reference image 2 to the adorable compact chibi style of the tiny hero at the bottom of the FIRST (leftmost) world-map column in reference image 1. Reference image 1 is STYLE AND PROPORTION reference only; reference image 2 is IDENTITY AND COSTUME reference only; reference image 3 is the exact companion sprite style and scale to match.\nSubject: a friendly young female fantasy traveler with warm light-brown hair in a high ponytail tied with a deep green ribbon, big amber eyes, a small cheerful smile, emerald-green short cape with simple gold edging over a cream blouse, dark brown fitted waist belt/corset, short cream-and-green overskirt over modest dark shorts, leather fingerless gloves, brown shoulder satchel, and sturdy brown boots. Retain the blue-gem golden leaf cape clasp. Simplify little costume motifs so it reads at 64-100 pixels tall. Keep hair compact around her silhouette rather than streaming far sideways.\nStyle/medium: premium cute 2D anime mobile RPG chibi sprite, crisp dark line art, luminous but clean cel/painterly shading, saturated jewel colors, VERY LARGE ROUND HEAD and tiny compact limbs, approximately 2.75 to 3 heads total height. Childlike chibi proportions, absolutely not adult anatomy shrunk down. Match the first-column blue-haired map boy's visual weight, sweetness and large-eyed face, and match the male companion's exact rendering style.\nComposition/framing: single isolated full-body character, standing neutral confident-friendly, three-quarter front view facing slightly to the RIGHT of the image. Feet side by side on the same horizontal baseline, both boots fully visible; one hand holds a satchel strap, other relaxed close to the body. Center the entire silhouette horizontally, fill about 85 percent of image height with modest transparent padding, compact silhouette. Square 1024x1024 image.\nScene/backdrop: TRUE TRANSPARENT alpha background, only the character.\nConstraints: one character only, clean fully intact silhouette from top hair to boot soles; preserve true generated transparency. No scene, no floor, no ground, no oval base, no platform, no cast shadow, no halo, no surrounding glow, no blue ring, no UI, no icon border, no writing, no weapon, no watermark.",
+      "reference_images": [
+        "C:/Users/studi/Downloads/Aethermon Battle UI Showcase.png",
+        "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Selection/Enhanced/wayfarer.png",
+        "C:/Users/studi/aevareth_monster/Assets/_Aevareth_Monster_Realm/Art/UI/Adventure/Reference/chibi-map-wanderer.png"
+      ],
+      "validation": {
+        "visually_inspected": true,
+        "description": "Friendly compact female chibi matching male rendering, brown ponytail, amber eyes, green ribbon/cape, cream blouse, satchel, fully visible boots, three-quarter front-right pose.",
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_nonzero_bounds": [
+          33,
+          38,
+          1224,
+          1238
+        ],
+        "bounds_alpha_16": [
+          240,
+          41,
+          1028,
+          1233
+        ],
+        "bounds_alpha_128": [
+          241,
+          42,
+          1028,
+          1232
+        ],
+        "transparent_pixels": 979763,
+        "opaque_pixels": 1541,
+        "partial_alpha_pixels": 591212
+      }
+    }
+  ],
+  "transparency_note": "The generator produced predominantly alpha 253 for character interiors and faint alpha 1-2 pixels outside the visible silhouette. Preserve alpha exactly; use bounds_alpha_16 for visible silhouette sizing. No shadow, ground, platform, UI, text, halo, or surrounding glow is present.",
+  "requested_output_size": [
+    1024,
+    1024
+  ],
+  "actual_output_size": [
+    1254,
+    1254
+  ],
+  "art_integration_note": "Both canvases are square. Visible character height is about 1200px; visible width is about 675px for the male and 790px for the female. Keep aspect ratio; do not stretch square canvas into a narrow rectangle."
+}

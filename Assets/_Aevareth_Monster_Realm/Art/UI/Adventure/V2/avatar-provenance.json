@@ -1,0 +1,150 @@
+{
+  "created_date": "2026-10-18",
+  "generation_mode": "built-in image_gen.imagegen",
+  "purpose": "Four-direction illustrated exploration avatars with genuine idle, blink, alternating walking and reach interaction poses",
+  "image_processing": "None. Exact generated PNG bytes copied to project; generated alpha preserved. Python/Pillow used only for read-only alpha/component analysis. Unity editor reads alpha to bake frame rectangles, grounded foot pivots, and convex meshes; runtime creates Sprite geometry without modifying texture pixels.",
+  "layout": {
+    "size": [
+      1536,
+      1024
+    ],
+    "poses_per_character": 24,
+    "columns": [
+      "neutral idle",
+      "idle blink",
+      "left step",
+      "passing step",
+      "right step",
+      "reach interaction"
+    ],
+    "wanderer_rows_top_to_bottom": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "wayfarer_rows_top_to_bottom": [
+      "front",
+      "back",
+      "right",
+      "left"
+    ],
+    "note": "Generated rows do not conform to strict 256px cell bounds. Exact connected silhouette geometry is baked by ExplorationAvatarBuilder, preserving complete characters and excluding neighboring poses."
+  },
+  "runtime": {
+    "component": "ExplorationAvatarView",
+    "forward_facing": "Actual back drawing while looking toward world up",
+    "backward_facing": "Actual front drawing while looking toward world down",
+    "walking_sequence_columns_zero_based": [
+      2,
+      3,
+      4,
+      3
+    ],
+    "walking_frames_per_second": 8,
+    "idle_blink_seconds": 0.14,
+    "idle_blink_period_seconds": 3.6,
+    "interaction_seconds": 0.72,
+    "grounding": "Per-frame boot sole center is the sprite pivot; the field owns the stable root footpoint."
+  },
+  "assets": [
+    {
+      "filename": "wanderer-directions-atlas.png",
+      "character_id": "wanderer",
+      "source": "C:/Users/studi/.codex/generated_images/01a14c29-fc38-7da3-9d67-1c6cebe387b3/exec-bca55390-84dd-4060-bf5f-f607ad37e9c4.png",
+      "sha256": "39B7E0A906F5961D28041FB49480EF10CAB79EFBE2546096A9A375628D615A31",
+      "reference": "../Reference/chibi-map-wanderer.png",
+      "reference_sha256": "7CB53C1AB4240BAA48D030ACD028D5D2AF5DE01B86D8214E45781CB98654ACA0",
+      "initial_prompt": "Use case: stylized-concept. Asset type: production animation sprite atlas for a polished 2D fantasy RPG. Reference image is IDENTITY, COSTUME, CHIBI PROPORTIONS and RENDERING STYLE reference only. Create a NEW 4-direction male character animation atlas matching this brown-haired, amber-eyed young male traveler, red scarf, navy coat with gold trim, cream shirt, leather gloves, trousers, brown backpack and brown boots. Keep his friendly face and premium crisp illustrated anime-chibi finish, 3 heads tall. NOT pixel art.\nComposition: exactly SIX COLUMNS and FOUR ROWS of equally sized square animation cells, a perfectly aligned 6x4 grid on one 1536x1024 transparent PNG. NO drawn grid lines or text. Exactly one full-body complete character per cell, 24 characters total. Each cell 256x256, use same character scale every cell, centered X=128 within its cell, boot soles on local y=232 from cell top. Hair top around y=24. All anatomy, hands, boots, scarf and backpack entirely within its own cell with transparent margin; no touching neighbors.\nDirections, rows from TOP to BOTTOM: ROW1 straight FRONT view facing viewer (both eyes visible); ROW2 straight BACK view facing away (show back of hair and backpack, absolutely no face visible); ROW3 true LEFT side profile walking toward image LEFT (one eye visible); ROW4 true RIGHT side profile walking toward image RIGHT (one eye visible). Do not use diagonal or three-quarter views. Same costume, anatomy and fixed camera height in all cells.\nAnimation poses, columns LEFT to RIGHT in EVERY row: COL1 neutral relaxed standing idle, both feet planted; COL2 subtle idle breathing with soft blink, shoulders gently lowered; COL3 left boot stepping forward, right boot trailing, opposite arms naturally counter-swing, scarf gently following motion; COL4 passing walk pose, body weight transfers, one knee naturally bent, arms passing close to torso; COL5 right boot stepping forward, left boot trailing, opposite arm swing, visibly different leg pose from COL3; COL6 brief friendly interaction, one hand raised/reaching in the character's facing direction, head attentive, knees relaxed, both feet grounded. Side rows must show clear alternating leg silhouettes and swinging forearms/hands; rear row must show actual rear costume/backpack, front row actual front details. Include real pose changes in arms/hands/legs/boots, not copies of an identical standing portrait.\nBackground: genuinely TRANSPARENT alpha everywhere outside characters. No colored background, checkerboard pattern, labels, borders, floor, cast shadows, glow or UI. Flat orthographic sprite camera, consistent light from upper left, equal visual height across all 24 cells, crisp clean cutout edges. Keep expressive large eyes and attractive rich costume detail while readable at 160px tall. No weapons.",
+      "refinement_prompt": "Edit this existing character animation sheet for PRODUCTION SPRITE SLICING. Preserve the exact character identity, attractive detailed illustration style, costume colors, front/back/profile directions and all distinct animation poses. Change framing/layout ONLY. The sheet must be exactly 1536x1024 with SIX equal columns and FOUR equal rows, each logical cell exactly256x256. Scale EVERY individual character DOWN so each is only190px tall including hair and boots, with the TOP at local y=34 and the BOOT SOLES at local y=224 from cell top. Every cell has at least24px COMPLETELY TRANSPARENT padding on every side, especially clear32px horizontal gutter bands between rows. No part of hair, scarf, ponytail, hands or boots may approach or cross its own 256px cell boundary. Center character footpoint at local x=128,y=224. Do not draw grid lines, backgrounds, cell outlines or text. Genuine transparent alpha background. Keep 24 complete separate characters, all full bodies and boots visible. Row1 FRONT facing viewer; Row2 BACK facing away; Row3 true LEFT profile facing imageLEFT; Row4 true RIGHT profile facing imageRIGHT. Columns1neutral standing;2idleblink;3leftstep with natural opposite arm;4passing walk;5rightstep with opposite arm;6reach interaction. Ensure no repeated identical gait silhouette across columns3,4,5. Preserve rich crisp chibi anime rendering.",
+      "validation": {
+        "visually_inspected": true,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "separate_visible_silhouettes_at_alpha_32": 24,
+        "foreign_opaque_pixels_inside_each_frame_mesh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "filename": "wayfarer-directions-atlas.png",
+      "character_id": "wayfarer",
+      "source": "C:/Users/studi/.codex/generated_images/01a14c29-fc38-7da3-9d67-1c6cebe387b3/exec-6f368145-aeda-4b31-89e3-a00ddbd9170b.png",
+      "sha256": "335344EDA753F77E17C36DE24C5321ED1A3CC474C8C99CA85324C8C1C0AB896E",
+      "reference": "../Reference/chibi-map-wayfarer.png",
+      "reference_sha256": "7812A8212BB0F7E9A6BE9903ACCCB55E634C816F24306598BAE0C330C9D29BBA",
+      "initial_prompt": "Use case: stylized-concept. Asset type: production animation sprite atlas for a polished 2D fantasy RPG. Reference image is IDENTITY, COSTUME, CHIBI PROPORTIONS and RENDERING STYLE reference only. Create a NEW 4-direction female character animation atlas matching this young female traveler: warm brown high ponytail tied with deep emerald ribbon, amber eyes, green short cape with gold leaf edging and blue gemstone clasp, cream blouse, brown fitted waist belt, short green-and-cream overskirt over modest dark shorts, brown leather gloves, brown shoulder satchel, brown boots. Keep her friendly face and premium crisp illustrated anime-chibi finish, 3 heads tall. NOT pixel art.\nComposition: exactly SIX COLUMNS and FOUR ROWS of equally sized square animation cells, a perfectly aligned 6x4 grid on one 1536x1024 transparent PNG. NO drawn grid lines or text. Exactly one full-body complete character per cell, 24 characters total. Each cell 256x256, use same character scale every cell, centered X=128 within its cell, boot soles on local y=232 from cell top. Hair top around y=24. All anatomy, hands, boots, ponytail, cape and satchel entirely within its own cell with transparent margin; no touching neighbors.\nDirections, rows from TOP to BOTTOM: ROW1 straight FRONT view facing viewer (both eyes visible); ROW2 straight BACK view facing away (show back of hair and cape, absolutely no face visible); ROW3 true LEFT side profile walking toward image LEFT (one eye visible); ROW4 true RIGHT side profile walking toward image RIGHT (one eye visible). Do not use diagonal or three-quarter views. Same costume, anatomy and fixed camera height in all cells.\nAnimation poses, columns LEFT to RIGHT in EVERY row: COL1 neutral relaxed standing idle, both feet planted; COL2 subtle idle breathing with soft blink, shoulders gently lowered; COL3 left boot stepping forward, right boot trailing, opposite arms naturally counter-swing, ponytail and cape gently follow; COL4 passing walk pose, body weight transfers, one knee naturally bent, arms passing close to torso; COL5 right boot stepping forward, left boot trailing, opposite arm swing, visibly different leg pose from COL3; COL6 brief friendly interaction, one hand raised/reaching in the character's facing direction, head attentive, knees relaxed, both feet grounded. Side rows must show clear alternating leg silhouettes and swinging forearms/hands; rear row must show actual rear hair/cape, front row actual face and clasp. Include real pose changes in arms/hands/legs/boots, not copies of an identical standing portrait.\nBackground: genuinely TRANSPARENT alpha everywhere outside characters. No colored background, checkerboard pattern, labels, borders, floor, cast shadows, glow or UI. Flat orthographic sprite camera, consistent light from upper left, equal visual height across all 24 cells, crisp clean cutout edges. Keep expressive large eyes and attractive rich costume detail while readable at 160px tall. No weapons.",
+      "refinement_prompt": "Edit this existing character animation sheet for PRODUCTION SPRITE SLICING. Preserve the exact character identity, attractive detailed illustration style, costume colors, front/back/profile directions and all distinct animation poses. Change framing/layout ONLY. The sheet must be exactly 1536x1024 with SIX equal columns and FOUR equal rows, each logical cell exactly256x256. Scale EVERY individual character DOWN so each is only190px tall including hair and boots, with the TOP at local y=34 and the BOOT SOLES at local y=224 from cell top. Every cell has at least24px COMPLETELY TRANSPARENT padding on every side, especially clear32px horizontal gutter bands between rows. No part of hair, scarf, ponytail, hands or boots may approach or cross its own 256px cell boundary. Center character footpoint at local x=128,y=224. Do not draw grid lines, backgrounds, cell outlines or text. Genuine transparent alpha background. Keep 24 complete separate characters, all full bodies and boots visible. Row1 FRONT facing viewer; Row2 BACK facing away; Row3 true LEFT profile facing imageLEFT; Row4 true RIGHT profile facing imageRIGHT. Columns1neutral standing;2idleblink;3leftstep with natural opposite arm;4passing walk;5rightstep with opposite arm;6reach interaction. Ensure no repeated identical gait silhouette across columns3,4,5. Preserve rich crisp chibi anime rendering.",
+      "validation": {
+        "visually_inspected": true,
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "separate_visible_silhouettes_at_alpha_32": 24,
+        "foreign_opaque_pixels_inside_each_frame_mesh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

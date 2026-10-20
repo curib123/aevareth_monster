@@ -1,0 +1,612 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: emberfall-peaks
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: emberfall-peaks
+  DisplayName: Emberfall Peaks
+  Subtitle: WORLD III  /  HEART OF THE FLAME
+  Description: Climb the ember trails, discover the mountain's old vows and challenge
+    its flame guardian.
+  RequiredWorldId: tideglass-coast
+  RequiredWorldNodeId: guardian
+  Element: 2
+  Accent: {r: 1, g: 0.55, b: 0.25, a: 1}
+  MapArt: {fileID: 21300000, guid: 8af2c05936e632e4b95d105a180b24a2, type: 3}
+  BattleArt: {fileID: 21300000, guid: 6c0f1192a383e2a4188b18b817ad9ec4, type: 3}
+  MapSize: {x: 1080, y: 3240}
+  FieldSize: {x: 1080, y: 2046.191}
+  EncounterPool:
+  - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+  - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+  - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+  - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+  - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Emberfall Outpost
+    Position: {x: 0.417, y: 0.165}
+    FieldPosition: {x: 0.494, y: 0.183}
+    Trigger: 0
+    IsStory: 1
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: emberfall-peaks/arrival
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: keeper
+    Title: Cinder Lookout
+    Position: {x: 0.357, y: 0.316}
+    FieldPosition: {x: 0.5041451, y: 0.24254546}
+    Trigger: 1
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - traveler
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: emberfall-peaks/keeper
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: emberfall-peaks-welcomed
+    Speaker: Kael, Ember Keeper
+    Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+    Dialogue: Welcome to Emberfall Peaks. The old shrine is stirring. Follow the
+      wild paths and meet the sentinel; a new bond may be the key.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: wild-meadow
+    Title: Sparksong Pass
+    Position: {x: 0.728, y: 0.489}
+    FieldPosition: {x: 0.52118635, y: 0.36163637}
+    Trigger: 3
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - sparring
+    - path-brook
+    - path-bridge
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-meadow
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: traveler
+    Title: Ashen Rest
+    Position: {x: 0.688, y: 0.329}
+    FieldPosition: {x: 0.73, y: 0.27254546}
+    Trigger: 1
+    IsStory: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: emberfall-peaks/traveler
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: Rowan, Traveling Scholar
+    Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
+    Dialogue: Every creature has a story. Weaken a wild companion before offering
+      a capture orb. Trainers' partners already have a home.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: sparring
+    Title: Obsidian Grove
+    Position: {x: 0.262, y: 0.461}
+    FieldPosition: {x: 0.79, y: 0.39163637}
+    Trigger: 2
+    IsStory: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    AllowReplay: 1
+    RewardCoins: 75
+    EventId: emberfall-peaks/sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: Ari, Wandering Trainer
+    Portrait: {fileID: 0}
+    Dialogue: Care for a friendly match? Let's see what your companion can do.
+    TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Level: 5
+  - Id: wild-ruins
+    Title: Molten Ruins
+    Position: {x: 0.369, y: 0.612}
+    FieldPosition: {x: 0.5089842, y: 0.59981817}
+    Trigger: 3
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - lorekeeper
+    - path-rise
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-ruins
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: sentinel
+    Title: Flameward Gate
+    Position: {x: 0.72, y: 0.756}
+    FieldPosition: {x: 0.6234876, y: 0.7189091}
+    Trigger: 2
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - shrine
+    - path-rise
+    - rival
+    AllowReplay: 1
+    RewardCoins: 75
+    EventId: emberfall-peaks/sentinel
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: emberfall-peaks-welcomed
+    GrantedStoryFlag: emberfall-peaks-sentinel
+    Speaker: The Shrine Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Level: 5
+  - Id: shrine
+    Title: Ember Shrine
+    Position: {x: 0.389, y: 0.854}
+    FieldPosition: {x: 0.59337497, y: 0.77845454}
+    Trigger: 0
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - sentinel
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: emberfall-peaks/shrine
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: emberfall-peaks-sentinel
+    GrantedStoryFlag: emberfall-peaks-shrine
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: guardian
+    Title: Inferno Crown
+    Position: {x: 0.641, y: 0.926}
+    FieldPosition: {x: 0.786, y: 0.838}
+    Trigger: 4
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: emberfall-peaks/guardian
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: emberfall-peaks-shrine
+    GrantedStoryFlag: emberfall-peaks-guardian
+    Speaker: The Crown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Beyond the shrine, an ancient guardian awaits. Prove the strength of
+      your bond.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Level: 5
+  - Id: path-brook
+    Title: Cinderbrook Path
+    Position: {x: 0.379, y: 0.389}
+    FieldPosition: {x: 0.5381015, y: 0.3020909}
+    Trigger: 0
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - keeper
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: emberfall-peaks/path-brook
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: path-bridge
+    Title: Basalt Bridge
+    Position: {x: 0.657, y: 0.533}
+    FieldPosition: {x: 0.6270505, y: 0.42118183}
+    Trigger: 0
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: emberfall-peaks/path-bridge
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: wild-canopy
+    Title: Ember Canopy
+    Position: {x: 0.555, y: 0.563}
+    FieldPosition: {x: 0.72364545, y: 0.4807273}
+    Trigger: 3
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - path-bridge
+    - lorekeeper
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-canopy
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: lorekeeper
+    Title: The Flamebound Promise
+    Position: {x: 0.425, y: 0.593}
+    FieldPosition: {x: 0.61072123, y: 0.5402727}
+    Trigger: 1
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - wild-ruins
+    - wild-canopy
+    - villager
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: emberfall-peaks/lorekeeper
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: emberfall-peaks-lorekeeper
+    Speaker: Kael, Ember Keeper
+    Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+    Dialogue: Long ago, the shrine's guardian pledged to protect every creature of
+      Emberfall Peaks. The sentinel still honors that promise. Carry it with you
+      on the path ahead.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: path-rise
+    Title: Obsidian Rise
+    Position: {x: 0.474, y: 0.704}
+    FieldPosition: {x: 0.5586818, y: 0.6593636}
+    Trigger: 0
+    IsStory: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 10
+    EventId: emberfall-peaks/path-rise
+    QuestId: emberfall-peaks-awakening
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: villager
+    Title: Outpost Neighbor
+    Position: {x: 0.702, y: 0.625}
+    FieldPosition: {x: 0.45, y: 0.63}
+    Trigger: 1
+    IsStory: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: emberfall-peaks/villager
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: Neri, Local Villager
+    Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
+    Dialogue: A good day to you and your companion! The view is lovely today. Take
+      your time and enjoy the trail.
+    TrainerMonster: {fileID: 0}
+    Level: 5
+  - Id: rival
+    Title: Climber's Challenge
+    Position: {x: 0.274, y: 0.781}
+    FieldPosition: {x: 0.3, y: 0.74890906}
+    Trigger: 2
+    IsStory: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - sentinel
+    AllowReplay: 1
+    RewardCoins: 75
+    EventId: emberfall-peaks/rival
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    Speaker: Finn, Trail Trainer
+    Portrait: {fileID: 0}
+    Dialogue: I train here for the view and the challenge. Shall our companions practice
+      together?
+    TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Level: 5
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.417, y: 0.165}
+    - {x: 0.442, y: 0.193}
+    - {x: 0.504, y: 0.214}
+    - {x: 0.498, y: 0.233}
+    - {x: 0.466, y: 0.251}
+    - {x: 0.419, y: 0.271}
+    - {x: 0.391, y: 0.284}
+    - {x: 0.365, y: 0.294}
+    - {x: 0.357, y: 0.316}
+  - FromNodeId: keeper
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.357, y: 0.316}
+    - {x: 0.454, y: 0.34}
+    - {x: 0.504, y: 0.35}
+    - {x: 0.466, y: 0.368}
+    - {x: 0.379, y: 0.389}
+  - FromNodeId: path-brook
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.379, y: 0.389}
+    - {x: 0.366, y: 0.415}
+    - {x: 0.376, y: 0.442}
+    - {x: 0.425, y: 0.452}
+    - {x: 0.517, y: 0.463}
+    - {x: 0.619, y: 0.474}
+    - {x: 0.728, y: 0.489}
+  - FromNodeId: wild-meadow
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.728, y: 0.489}
+    - {x: 0.716, y: 0.513}
+    - {x: 0.657, y: 0.533}
+  - FromNodeId: path-bridge
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.657, y: 0.533}
+    - {x: 0.594, y: 0.55}
+    - {x: 0.555, y: 0.563}
+  - FromNodeId: wild-canopy
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.555, y: 0.563}
+    - {x: 0.489, y: 0.578}
+    - {x: 0.425, y: 0.593}
+  - FromNodeId: lorekeeper
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.425, y: 0.593}
+    - {x: 0.369, y: 0.612}
+  - FromNodeId: wild-ruins
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.369, y: 0.612}
+    - {x: 0.413, y: 0.634}
+    - {x: 0.382, y: 0.655}
+    - {x: 0.417, y: 0.676}
+    - {x: 0.474, y: 0.704}
+  - FromNodeId: path-rise
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.474, y: 0.704}
+    - {x: 0.6, y: 0.716}
+    - {x: 0.647, y: 0.733}
+    - {x: 0.72, y: 0.756}
+  - FromNodeId: sentinel
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.72, y: 0.756}
+    - {x: 0.64, y: 0.774}
+    - {x: 0.584, y: 0.788}
+    - {x: 0.593, y: 0.806}
+    - {x: 0.552, y: 0.822}
+    - {x: 0.479, y: 0.833}
+    - {x: 0.389, y: 0.854}
+  - FromNodeId: shrine
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.389, y: 0.854}
+    - {x: 0.448, y: 0.879}
+    - {x: 0.505, y: 0.894}
+    - {x: 0.584, y: 0.904}
+    - {x: 0.641, y: 0.926}
+  - FromNodeId: keeper
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.357, y: 0.316}
+    - {x: 0.454, y: 0.34}
+    - {x: 0.504, y: 0.35}
+    - {x: 0.594, y: 0.328}
+    - {x: 0.688, y: 0.329}
+  - FromNodeId: wild-meadow
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.728, y: 0.489}
+    - {x: 0.619, y: 0.474}
+    - {x: 0.517, y: 0.463}
+    - {x: 0.425, y: 0.452}
+    - {x: 0.376, y: 0.442}
+    - {x: 0.341, y: 0.455}
+    - {x: 0.262, y: 0.461}
+  - FromNodeId: lorekeeper
+    ToNodeId: villager
+    Waypoints:
+    - {x: 0.425, y: 0.593}
+    - {x: 0.558, y: 0.611}
+    - {x: 0.702, y: 0.625}
+  - FromNodeId: sentinel
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.72, y: 0.756}
+    - {x: 0.64, y: 0.774}
+    - {x: 0.584, y: 0.788}
+    - {x: 0.422, y: 0.784}
+    - {x: 0.274, y: 0.781}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.494, y: 0.183}
+    - {x: 0.481, y: 0.225}
+    - {x: 0.5041451, y: 0.24254546}
+  - FromNodeId: keeper
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.5041451, y: 0.24254546}
+    - {x: 0.543, y: 0.272}
+    - {x: 0.5381015, y: 0.3020909}
+  - FromNodeId: path-brook
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.5381015, y: 0.3020909}
+    - {x: 0.536, y: 0.315}
+    - {x: 0.514, y: 0.357}
+    - {x: 0.52118635, y: 0.36163637}
+  - FromNodeId: wild-meadow
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.52118635, y: 0.36163637}
+    - {x: 0.576, y: 0.397}
+    - {x: 0.6270505, y: 0.42118183}
+  - FromNodeId: path-bridge
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.6270505, y: 0.42118183}
+    - {x: 0.652, y: 0.433}
+    - {x: 0.727, y: 0.477}
+    - {x: 0.72364545, y: 0.4807273}
+  - FromNodeId: wild-canopy
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.72364545, y: 0.4807273}
+    - {x: 0.7, y: 0.507}
+    - {x: 0.625, y: 0.529}
+    - {x: 0.61072123, y: 0.5402727}
+  - FromNodeId: lorekeeper
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.61072123, y: 0.5402727}
+    - {x: 0.587, y: 0.559}
+    - {x: 0.533, y: 0.582}
+    - {x: 0.5089842, y: 0.59981817}
+  - FromNodeId: wild-ruins
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5089842, y: 0.59981817}
+    - {x: 0.502, y: 0.605}
+    - {x: 0.473, y: 0.619}
+    - {x: 0.499, y: 0.641}
+    - {x: 0.5586818, y: 0.6593636}
+  - FromNodeId: path-rise
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.5586818, y: 0.6593636}
+    - {x: 0.577, y: 0.665}
+    - {x: 0.638, y: 0.691}
+    - {x: 0.64, y: 0.714}
+    - {x: 0.6234876, y: 0.7189091}
+  - FromNodeId: sentinel
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.6234876, y: 0.7189091}
+    - {x: 0.566, y: 0.736}
+    - {x: 0.496, y: 0.757}
+    - {x: 0.549, y: 0.772}
+    - {x: 0.59337497, y: 0.77845454}
+  - FromNodeId: shrine
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.59337497, y: 0.77845454}
+    - {x: 0.659, y: 0.788}
+    - {x: 0.746, y: 0.811}
+    - {x: 0.786, y: 0.838}
+  - FromNodeId: keeper
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.5041451, y: 0.24254546}
+    - {x: 0.61255544, y: 0.25254545}
+    - {x: 0.73, y: 0.27254546}
+  - FromNodeId: wild-meadow
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.52118635, y: 0.36163637}
+    - {x: 0.65021694, y: 0.37163636}
+    - {x: 0.79, y: 0.39163637}
+  - FromNodeId: lorekeeper
+    ToNodeId: villager
+    Waypoints:
+    - {x: 0.61072123, y: 0.5402727}
+    - {x: 0.53357506, y: 0.5502727}
+    - {x: 0.45, y: 0.63}
+  - FromNodeId: sentinel
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.6234876, y: 0.7189091}
+    - {x: 0.46821356, y: 0.7289091}
+    - {x: 0.3, y: 0.74890906}

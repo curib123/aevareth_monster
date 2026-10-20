@@ -30,12 +30,14 @@ namespace Aevareth.Tests.PlayMode
             "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const float TimeoutSeconds = 10f;
         private JourneyProfileFileScope _profileFiles;
+        private JourneyProfileFileScope _worldFiles;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
             yield return DestroyAppRoots();
             _profileFiles = new JourneyProfileFileScope(ProfilePath);
+            _worldFiles = new JourneyProfileFileScope(Path.Combine(Application.persistentDataPath, "world-progress.json"));
         }
 
         [UnityTearDown]
@@ -47,6 +49,8 @@ namespace Aevareth.Tests.PlayMode
             }
             finally
             {
+                _worldFiles?.Dispose();
+                _worldFiles = null;
                 _profileFiles?.Dispose();
                 _profileFiles = null;
             }
@@ -276,7 +280,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("StarterChoice_leafkit"));
                 Assert.That(CurrentChoiceScreen().SelectedId, Is.EqualTo("leafkit"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
 
                 Assert.That(AppRoot.Instance.Profile.CharacterId, Is.EqualTo("wayfarer"));
                 Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("leafkit"));
@@ -329,7 +333,7 @@ namespace Aevareth.Tests.PlayMode
                 var confirm = FindButton("ConfirmSelectionButton");
                 confirm.onClick.Invoke();
                 confirm.onClick.Invoke();
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
                 yield return null;
 
                 Assert.That(homeLoads, Is.EqualTo(1),
@@ -354,7 +358,7 @@ namespace Aevareth.Tests.PlayMode
                 FindButton("ConfirmSelectionButton").onClick.Invoke();
                 yield return WaitForScene(StarterPath);
                 FindButton("ConfirmSelectionButton").onClick.Invoke();
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Aquafin");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(resumed));
                 Assert.That(homeLoads, Is.EqualTo(2),
@@ -450,7 +454,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Aquafin");
 
                 yield return ClickButton(mouse, FindButton("EditPartyButton"));
@@ -462,7 +466,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ScrollToLastStarter(mouse);
                 yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
 
                 AssertHomeDestination("Aelia", "Flampio");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
@@ -495,7 +499,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Flampio");
 
                 yield return ClickButton(mouse, FindButton("ReturnToTitleButton"));
@@ -508,7 +512,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
 
                 AssertHomeDestination("Aelia", "Flampio");
                 Assert.That(OnlyPersistentAppRoot(), Is.SameAs(original));
@@ -646,7 +650,7 @@ namespace Aevareth.Tests.PlayMode
 
                 yield return ScrollToLastStarter(mouse);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
-                yield return WaitForScene(HomePath);
+                yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Flampio");
                 Assert.That(new JourneyProfileStore(ProfilePath).Load().StarterId, Is.EqualTo("flampio"));
 
@@ -801,6 +805,15 @@ namespace Aevareth.Tests.PlayMode
                 candidate.gameObject.scene == SceneManager.GetActiveScene());
             Assert.That(screen, Is.Not.Null, "The active selection scene should own its choices.");
             return screen;
+        }
+
+        // Setup now lands on the world map; these existing Home checks follow its party link.
+        private static IEnumerator WaitForHomeViaMap()
+        {
+            yield return WaitForScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            Assert.That(Object.FindFirstObjectByType<WorldMapScreen>(), Is.Not.Null);
+            FindButton("MapHomeButton").onClick.Invoke();
+            yield return WaitForScene(HomePath);
         }
 
         private static IEnumerator WaitForScene(string path)

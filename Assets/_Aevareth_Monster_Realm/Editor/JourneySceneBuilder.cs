@@ -432,7 +432,7 @@ namespace Aevareth.Editor
             Set(screen, "_nameInput", nameInput);
             Set(screen, "_ageInput", ageInput);
             Set(screen, "_companionCarousel", companionCarousel);
-            screen.FindProperty("_nextScenePath").stringValue = character ? StarterPath : HomePath;
+            screen.FindProperty("_nextScenePath").stringValue = character ? StarterPath : Root + "/Scenes/World Map/World Map.unity";
             screen.FindProperty("_backScenePath").stringValue = character ? OnboardingPath : CharacterPath;
             screen.FindProperty("_selectedColor").colorValue = Selected;
             screen.FindProperty("_idleColor").colorValue = Idle;
