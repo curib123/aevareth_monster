@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: mistfoal
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: mistfoal
+  DisplayName: Mistfoal
+  Element: 9
+  Front: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
+  Back: {fileID: -4571828015118065507, guid: e7d2329e855d6814ca07516476a27591, type: 3}
+  EvolutionFront:
+  - {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
+  - {fileID: -2690792559708188323, guid: e4883062ce38c3844b0705971bf2c122, type: 3}
+  - {fileID: -2690792559708188323, guid: 9fd02986c8bbee24bab20f8b9229d122, type: 3}
+  - {fileID: -2690792559708188323, guid: ffb15ed20b82f7c43b28e2501d205b6f, type: 3}
+  - {fileID: -2690792559708188323, guid: 30936778ecd7f234181cf2846d701ae4, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: e7d2329e855d6814ca07516476a27591, type: 3}
+  - {fileID: -4571828015118065507, guid: 95459ec5e6ed5ef45ab27bdeb72a8e1c, type: 3}
+  - {fileID: -4571828015118065507, guid: edc7a658cccf8ff468ebdab5ceede4ad, type: 3}
+  - {fileID: -4571828015118065507, guid: adb62ac427ae60c44a3a393975570b4d, type: 3}
+  - {fileID: 3052483126490613976, guid: 2b0b7266a1659fa4481aa30925dc00d7, type: 3}
+  MaxHp: 72
+  Attack: 14
+  Defence: 7
+  CritPercent: 7
+  Passive: 5

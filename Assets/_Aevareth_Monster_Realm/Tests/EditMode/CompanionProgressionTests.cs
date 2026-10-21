@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
 
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(6));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(8));
             var loaded = new WorldSession(_savePath);
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
@@ -115,7 +115,6 @@ namespace Aevareth.Tests.EditMode
         [TestCase("{\"monsterId\":\"   \",\"experience\":0}")]
         [TestCase("{\"monsterId\":\"leaf\\nkit\",\"experience\":0}")]
         [TestCase("{\"monsterId\":\"leafkit\",\"experience\":-1}")]
-        [TestCase("{\"monsterId\":\"leafkit\",\"experience\":4181}")]
         [TestCase("{\"monsterId\":\"leafkit\",\"experience\":0},{\"monsterId\":\"leafkit\",\"experience\":1}")]
         public void InvalidExperienceRecordsBlockWritesAndPreserveTheOriginalDocument(string records)
         {
@@ -123,8 +122,29 @@ namespace Aevareth.Tests.EditMode
             AssertProtectedDocument();
         }
 
+        [Test]
+        public void ExperienceAboveTheLevelOneHundredCapProtectsTheOriginalDocument()
+        {
+            WriteSave("{\"monsterId\":\"leafkit\",\"experience\":" + (MonsterGrowth.MaxExperience + 1) + "}");
+            AssertProtectedDocument();
+        }
+
+        [Test]
+        public void ExperienceAboveTheFormerLevelTwentyCeilingRemainsValidAcrossUpgrade()
+        {
+            int experience = MonsterGrowth.ExperienceForLevel(20) + 1;
+            WriteSave("{\"monsterId\":\"leafkit\",\"experience\":" + experience + "}");
+            string document = File.ReadAllText(_savePath);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.Progress.GetMonsterExperience("leafkit"), Is.EqualTo(experience));
+            Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
+            Assert.That(session.Save(), Is.True);
+            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience("leafkit"), Is.EqualTo(experience));
+        }
+
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
+        [TestCase("{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
         [TestCase("{\"version\":4,\"activeMonsterId\":\"leaf\\nkit\"}")]
         public void CorruptFutureAndInvalidVersionFourSelectionCannotBeOverwritten(string document)
         {
@@ -171,15 +191,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(captured.Id));
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.ResolveEncounter(true, false), Is.True);
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(70));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(session.Progress.GetMonsterExperience(captured.Id), Is.Zero);
         }
 
-        [TestCase(NodeTrigger.Wild, 70)]
-        [TestCase(NodeTrigger.Trainer, 100)]
-        [TestCase(NodeTrigger.Boss, 150)]
-        public void EveryVictoryAwardsTheParticipantButReplayCoinsAreGrantedOnce(NodeTrigger trigger, int reward)
+        [TestCase(NodeTrigger.Wild)]
+        [TestCase(NodeTrigger.Trainer)]
+        [TestCase(NodeTrigger.Boss)]
+        public void EveryVictoryAwardsTheParticipantButReplayCoinsAreGrantedOnce(NodeTrigger trigger)
         {
+            int reward = MonsterGrowth.RewardExperience(5, trigger != NodeTrigger.Wild, trigger == NodeTrigger.Boss);
             MonsterDefinition starter = Monster("leafkit");
             MapDefinition map = Map(Monster("aquafin"), 5, trigger);
             var session = new WorldSession(_savePath);
@@ -254,19 +275,20 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_savePath);
             Assert.That(session.ResolveEncounter(true, true), Is.True);
             Assert.That(session.Encounter, Is.Null);
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(70));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(session.Progress.GetMonsterExperience(enemy.Id), Is.EqualTo(MonsterGrowth.ExperienceForLevel(5)));
             Assert.That(session.Progress.CapturedMonsterIds, Is.EqualTo(new[] { enemy.Id }));
             Assert.That(session.Progress.Coins, Is.EqualTo(11));
             Assert.That(session.Progress.HasCompleted(map.Id, "battle"), Is.True);
             Assert.That(session.ResolveEncounter(true, true), Is.False);
-            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(70));
+            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(Directory.GetFiles(_directory, "*.tmp-*").Length, Is.Zero);
         }
 
         [TestCase(1, 1)]
         [TestCase(5, 5)]
-        [TestCase(99, 20)]
+        [TestCase(99, 99)]
+        [TestCase(150, 100)]
         public void NewCaptureStartsAtTheEncounterLevelClampedToTheCap(int encounterLevel, int expectedLevel)
         {
             MonsterDefinition starter = Monster("leafkit");
@@ -323,7 +345,7 @@ namespace Aevareth.Tests.EditMode
 
             Assert.That(session.ResolveEncounter(true, true), Is.True);
 
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(170));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(15, false, false)));
             Assert.That(session.Progress.CapturedMonsterIds, Does.Contain(starter.Id));
         }
 
@@ -340,7 +362,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.ResolveEncounter(true, true), Is.True);
 
             Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.Zero);
-            Assert.That(session.Progress.GetMonsterExperience(participant.Id), Is.EqualTo(170));
+            Assert.That(session.Progress.GetMonsterExperience(participant.Id), Is.EqualTo(MonsterGrowth.RewardExperience(15, false, false)));
         }
 
         [TestCase(0)]
@@ -364,7 +386,7 @@ namespace Aevareth.Tests.EditMode
         public void RepeatedVictoriesAtTheExperienceCapRemainSuccessfulAndDoNotOverflow()
         {
             MonsterDefinition starter = Monster("leafkit");
-            WriteSave("{\"monsterId\":\"leafkit\",\"experience\":4179}");
+            WriteSave("{\"monsterId\":\"leafkit\",\"experience\":" + (MonsterGrowth.MaxExperience - 1) + "}");
             var session = new WorldSession(_savePath);
             MapDefinition map = Map(Monster("aquafin"), int.MaxValue, NodeTrigger.Boss);
             for (int visit = 0; visit < 2; visit++)
@@ -375,7 +397,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.MaxExperience));
                 Assert.That(session.Progress.GetMonsterLevel(starter.Id), Is.EqualTo(MonsterGrowth.MaxLevel));
             }
-            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(4180));
+            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.MaxExperience));
         }
 
         private void AssertProtectedDocument()

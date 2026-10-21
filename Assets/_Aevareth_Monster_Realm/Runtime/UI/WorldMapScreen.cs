@@ -159,7 +159,7 @@ namespace Aevareth.UI
         /// <summary>Authors an edit-mode preview without creating an AppRoot or touching world saves.</summary>
         public void PreviewMap(MapDefinition map)
         {
-            if (IsTravelling) return;
+            if (Application.isPlaying || IsTravelling) return;
             HideLegacyMap();
             if (_worldSelection != null) _worldSelection.Close();
             CancelFocus();
@@ -168,6 +168,9 @@ namespace Aevareth.UI
             _pendingNode = null;
             if (_modalRoot != null) _modalRoot.SetActive(false);
             RefreshPresentation();
+            // The inset map is retained only as serialized compatibility scaffolding. An editor
+            // preview must activate the same terrain view the player enters after world selection.
+            if (_fieldView != null) OpenExploration();
             MapNodeDefinition current = FindCurrentNode();
             if (current != null) FocusNode(current.Id, true);
         }
@@ -275,9 +278,9 @@ namespace Aevareth.UI
         public void ShowMapDetails()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _currentMap == null) return;
-            SetModal(_currentMap.DisplayName, "Follow the golden trail between connected stops.\n\n" +
-                "Explore opens the field. Meet the keepers, battle wild companions, and reach the guardian.\n\n" +
-                (_regionProgress != null ? _regionProgress.text : string.Empty), null, false);
+            SetModal(CampaignJournal.Title, CampaignJournal.Objective(_session?.Progress) + "\n\n" +
+                CampaignJournal.Story + "\n\nWild companions can be captured; trainers' partners already have a home. " +
+                "Bring injured companions to a farm paddock and rest at the spring for free.", null, false);
             if (_modalContinueButton != null) _modalContinueButton.gameObject.SetActive(false);
             if (EventSystem.current != null && _modalLaterButton != null)
                 EventSystem.current.SetSelectedGameObject(_modalLaterButton.gameObject);
@@ -620,6 +623,13 @@ namespace Aevareth.UI
         public void BeginBattle()
         {
             if (_isLoading || IsTravelling || _session == null || _session.Encounter == null) return;
+            var root = AppRoot.Instance;
+            var active = ActiveCompanion();
+            if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
+            {
+                ShowModalError(_session.LastError + " Choose another companion, or return home to recover for free.");
+                return;
+            }
             Navigate(_battleScenePath);
         }
 
@@ -663,10 +673,10 @@ namespace Aevareth.UI
         {
             if (_currentMap == null) return;
             if (_background != null) _background.sprite = _currentMap.MapArt;
-            if (_eyebrow != null) _eyebrow.text = "World " + (_currentMap.Element == MapElement.Grass ? "I" : _currentMap.Element == MapElement.Water ? "II" : "III");
+            if (_eyebrow != null) _eyebrow.text = "World " + new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" }[(int)_currentMap.Element];
             if (_regionTitle != null) _regionTitle.text = _currentMap.DisplayName;
             if (_regionSubtitle != null) _regionSubtitle.text = _currentMap.Subtitle;
-            if (_poolTitle != null) _poolTitle.text = "WILD COMPANIONS  /  " + _currentMap.Element.ToString().ToUpperInvariant();
+            if (_poolTitle != null) _poolTitle.text = "WILD COMPANIONS  /  " + Elements.DisplayName(_currentMap.Element).ToUpperInvariant();
             int completed = 0;
             if (_currentMap.Nodes != null)
                 foreach (MapNodeDefinition node in _currentMap.Nodes)
@@ -808,7 +818,13 @@ namespace Aevareth.UI
         {
             if (_currentMap == null || IsTravelling) return;
             MapNodeDefinition node = FindNode(nodeId);
-            if (node == null || _routeScroll == null) return;
+            if (node == null) return;
+            if (_fieldView != null && _fieldView.IsOpen)
+            {
+                _fieldView.FocusNode(nodeId, immediate);
+                return;
+            }
+            if (_routeScroll == null) return;
             CancelFocus();
             Vector2 position = NodePosition(node, _routeHeight);
             if (immediate || !Application.isPlaying || !isActiveAndEnabled)

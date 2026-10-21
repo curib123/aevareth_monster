@@ -1,6 +1,11 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Editor;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -12,8 +17,85 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Maps = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
 
+        [TestCase("emberfall-peaks", 600f,1420f, 520f,143f)]
+        [TestCase("zephyr-heights", 510f,1515f, 400f,132f)]
+        [TestCase("stormforge-reach", 646f,1590f, 539f,164f)]
+        [TestCase("frostveil-expanse", 370f,1450f, 398f,145f)]
+        [TestCase("dawnspire-sanctuary", 45f,1475f, 565f,183f)]
+        [TestCase("umbral-hollow", 580f,1650f, 581f,155f)]
+        [TestCase("venomfen-marsh", 345f,1459f, 676f,141f)]
+        [TestCase("astral-reverie", 245f,1446f, 611f,211f)]
+        public void NewRealmArrivalsAndGuardianFeetMatchTheirReviewedPaintedLandings(string id,
+            float arrivalX, float arrivalY, float guardianX, float guardianY)
+        {
+            MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + id + ".asset");
+            Vector2 PaintingPixel(string nodeId)
+            {
+                Vector2 point = map.Nodes.Single(node => node.Id == nodeId).FieldPosition;
+                return new Vector2(point.x * map.ExplorationArt.rect.width, (1f - point.y) * map.ExplorationArt.rect.height);
+            }
+            Assert.That(Vector2.Distance(PaintingPixel("arrival"), new Vector2(arrivalX, arrivalY)), Is.LessThan(1f),
+                "Arrival belongs on its source-painted dock, road or plaza.");
+            Assert.That(Vector2.Distance(PaintingPixel("guardian"), new Vector2(guardianX, guardianY)), Is.LessThan(1f),
+                "The guardian belongs on the source-painted crown plaza.");
+        }
+
+        [TestCase("verdant-reach")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("astral-reverie")]
+        public void EditorMapPreviewRendersTerrainAndCanFrameItsGuardian(string id)
+        {
+            const string scenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            string capturePath = Path.Combine(Path.GetTempPath(), "aevareth-map-preview-" + Guid.NewGuid().ToString("N") + ".png");
+            Texture2D capture = null;
+            try
+            {
+                WorldMapScreen screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                Canvas canvas = screen.GetComponent<Canvas>();
+                MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + id + ".asset");
+                screen.PreviewMap(map);
+                Assert.That(screen.IsFieldOpen, Is.True, "An editor preview must activate the terrain instead of leaving every view hidden.");
+                AdventureFieldView field = canvas.GetComponentsInChildren<AdventureFieldView>(true).Single();
+                var terrain = field.GetComponentsInChildren<UnityEngine.UI.Image>(true).Single(image => image.name == "Exploration Field Environment");
+                Assert.That(terrain.isActiveAndEnabled, Is.True);
+                Assert.That(terrain.sprite, Is.SameAs(map.ExplorationArt));
+                Canvas.ForceUpdateCanvases();
+                canvas.GetComponent<PortraitFrame>().ApplyLayout();
+                field.ApplyLayout();
+                screen.FocusNode("guardian", true);
+                Vector3 guardian = field.Scroll.content.TransformPoint(field.GetNodePosition("guardian"));
+                Vector2 local = field.Scroll.viewport.InverseTransformPoint(guardian);
+                Assert.That(field.Scroll.viewport.rect.Contains(local), Is.True, "Guardian focus must move the visible terrain camera.");
+                typeof(StartupSceneBuilder).GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { canvas, canvas.worldCamera, 360, 640, capturePath,
+                        (Action)(() => screen.FocusNode("guardian", true)) });
+                capture = new Texture2D(2, 2);
+                Assert.That(ImageConversion.LoadImage(capture, File.ReadAllBytes(capturePath)), Is.True);
+                Color32[] pixels = capture.GetPixels32();
+                var colors = new HashSet<int>();
+                for (int i = 0; i < pixels.Length; i += 17)
+                    colors.Add((pixels[i].r >> 4) << 8 | (pixels[i].g >> 4) << 4 | pixels[i].b >> 4);
+                Assert.That(colors.Count, Is.GreaterThan(32), "A map render must contain painted terrain, not a solid navy frame.");
+            }
+            finally
+            {
+                if (capture != null) UnityEngine.Object.DestroyImmediate(capture);
+                if (File.Exists(capturePath)) File.Delete(capturePath);
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         [TestCase("verdant-reach")]
         [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")]
+        [TestCase("stormforge-reach")]
+        [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")]
+        [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
         public void FieldsAreWideAndLongAndUseTheirOwnTerrainInTheOverview(string id)
         {
             MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + id + ".asset");
@@ -32,6 +114,14 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("verdant-reach")]
         [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")]
+        [TestCase("stormforge-reach")]
+        [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")]
+        [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
         public void MainEncountersHaveThreeToFiveQuietStopsBetweenThem(string id)
         {
             MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + id + ".asset");
@@ -52,10 +142,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RetiredFireWorldIsRemovedButItsCompanionsRemainAvailable()
+        public void AllTenElementalWorldsArePresentAndRetainTheOriginalFireCompanions()
         {
-            Assert.That(AssetDatabase.FindAssets("t:MapDefinition", new[] { Maps.TrimEnd('/') }), Has.Length.EqualTo(2));
-            Assert.That(AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + "emberfall-peaks.asset"), Is.Null);
+            MapDefinition[] worlds = AssetDatabase.FindAssets("t:MapDefinition", new[] { Maps.TrimEnd('/') })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            Assert.That(worlds.Select(world => world.Element), Is.EquivalentTo(Elements.All));
+            MapDefinition fire = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + "emberfall-peaks.asset");
+            Assert.That(fire, Is.Not.Null);
+            Assert.That(fire.EncounterPool.Select(monster => monster.Id),
+                Is.EquivalentTo(new[] { "flampio", "broncalf", "emberlyn", "glovik", "pyrekit" }));
             Assert.That(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Maps.Replace("Maps/", "Monsters/") + "flampio.asset"), Is.Not.Null);
         }
 

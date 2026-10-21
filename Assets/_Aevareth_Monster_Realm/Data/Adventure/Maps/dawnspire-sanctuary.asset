@@ -1,0 +1,2313 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: dawnspire-sanctuary
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: dawnspire-sanctuary
+  DisplayName: Dawnspire Sanctuary
+  Subtitle: WORLD VII  /  THE OPEN GARDEN
+  Description: Wander sunlit marble gardens, aqueduct cloisters and mirror pools
+    to open a sanctuary whose doors have stood closed.
+  RequiredWorldId: frostveil-expanse
+  RequiredWorldNodeId: guardian
+  Element: 6
+  Accent: {r: 1, g: 0.91, b: 0.58, a: 1}
+  MapArt: {fileID: 21300000, guid: 7e2006778046f5c4992418fbdcf2dafd, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 7e2006778046f5c4992418fbdcf2dafd, type: 3}
+  BattleArt: {fileID: 21300000, guid: d9507bb7e869c224ba7fa70f10922414, type: 3}
+  MapSize: {x: 3200, y: 5685.866}
+  FieldSize: {x: 3200, y: 5685.866}
+  EncounterPool:
+  - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+  - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+  - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+  - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+  - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Sunpetal Gate
+    Position: {x: 0.047821466, y: 0.11782297}
+    FieldPosition: {x: 0.047821466, y: 0.11782297}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/arrival
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: keeper
+    Title: Avel's Closed Garden
+    Position: {x: 0.19275902, y: 0.17403607}
+    FieldPosition: {x: 0.19275902, y: 0.17403607}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: dawnspire-sanctuary/keeper
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: dawnspire-sanctuary-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Avel, Garden Keeper
+    Portrait: {fileID: 0}
+    Dialogue: The dawn mirrors still shine, but their garden gates no longer open.
+      The Lumen Sigil was meant to welcome every traveler. Walk the aqueduct cloisters,
+      remember the sanctuary's first vow and bring the guardian a reason to open
+      its doors.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: path-brook
+    Title: Marble Aqueduct
+    Position: {x: 0.21484523, y: 0.24563533}
+    FieldPosition: {x: 0.21484523, y: 0.24563533}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/path-brook
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: wild-meadow
+    Title: Golden Orchard
+    Position: {x: 0.43849593, y: 0.26578826}
+    FieldPosition: {x: 0.43849593, y: 0.26578826}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: dawnspire-sanctuary/wild-meadow
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Level: 45
+  - Id: path-bridge
+    Title: Mirrorpool Bridge
+    Position: {x: 0.47134548, y: 0.33202088}
+    FieldPosition: {x: 0.47134548, y: 0.33202088}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/path-bridge
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: wild-canopy
+    Title: Radiant Cloister
+    Position: {x: 0.5471186, y: 0.4334967}
+    FieldPosition: {x: 0.5471186, y: 0.4334967}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: dawnspire-sanctuary/wild-canopy
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Level: 47
+  - Id: lorekeeper
+    Title: The Sanctuary's First Vow
+    Position: {x: 0.6494652, y: 0.49496016}
+    FieldPosition: {x: 0.6494652, y: 0.49496016}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: dawnspire-sanctuary/lorekeeper
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: dawnspire-sanctuary-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Avel, Garden Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Light reaches farther when no wall claims it. These gardens were planted
+      as a refuge, never a prize. Carry that invitation through the marble gate and
+      let your companion answer for its kindness.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: wild-ruins
+    Title: Garden of Open Doors
+    Position: {x: 0.78007066, y: 0.6151849}
+    FieldPosition: {x: 0.78007066, y: 0.6151849}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: dawnspire-sanctuary/wild-ruins
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Level: 49
+  - Id: path-rise
+    Title: Dawnlit Stair
+    Position: {x: 0.6229673, y: 0.68287176}
+    FieldPosition: {x: 0.6229673, y: 0.68287176}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/path-rise
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: sentinel
+    Title: Ivorygate Sentinel
+    Position: {x: 0.56953055, y: 0.75276124}
+    FieldPosition: {x: 0.56953055, y: 0.75276124}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: dawnspire-sanctuary/sentinel
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: dawnspire-sanctuary-oath
+    GrantedStoryFlag: dawnspire-sanctuary-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Ivorygate Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    WildPool: []
+    Level: 51
+  - Id: shrine
+    Title: The Lumen Fountain
+    Position: {x: 0.7755028, y: 0.80816495}
+    FieldPosition: {x: 0.7755028, y: 0.80816495}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/shrine
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: dawnspire-sanctuary-sentinel
+    GrantedStoryFlag: dawnspire-sanctuary-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 45
+  - Id: guardian
+    Title: Dawnspire Guardian
+    Position: {x: 0.60042506, y: 0.89055026}
+    FieldPosition: {x: 0.60042506, y: 0.89055026}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: dawnspire-sanctuary/guardian
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: dawnspire-sanctuary-shrine
+    GrantedStoryFlag: dawnspire-sanctuary-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Dawnspire Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Let the dawn find every creature. Show that your bond can welcome those
+      who arrive in shadow.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool: []
+    Level: 53
+  - Id: trail-keeper-path-brook-1
+    Title: Marble Walk
+    Position: {x: 0.23262855, y: 0.198833}
+    FieldPosition: {x: 0.23262855, y: 0.198833}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-keeper-path-brook-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Sunpetal Steps
+    Position: {x: 0.18104376, y: 0.21803308}
+    FieldPosition: {x: 0.18104376, y: 0.21803308}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-keeper-path-brook-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Marble Walk
+    Position: {x: 0.3171654, y: 0.28145382}
+    FieldPosition: {x: 0.3171654, y: 0.28145382}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-path-brook-wild-meadow-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Marble Walk
+    Position: {x: 0.45334938, y: 0.2884682}
+    FieldPosition: {x: 0.45334938, y: 0.2884682}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-path-bridge-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Sunpetal Steps
+    Position: {x: 0.42446792, y: 0.31202194}
+    FieldPosition: {x: 0.42446792, y: 0.31202194}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-path-bridge-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Marble Walk
+    Position: {x: 0.56051475, y: 0.38062367}
+    FieldPosition: {x: 0.56051475, y: 0.38062367}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-path-bridge-wild-canopy-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Marble Walk
+    Position: {x: 0.51159674, y: 0.4494881}
+    FieldPosition: {x: 0.51159674, y: 0.4494881}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Sunpetal Steps
+    Position: {x: 0.52148056, y: 0.46639282}
+    FieldPosition: {x: 0.52148056, y: 0.46639282}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Cloister Path
+    Position: {x: 0.5636731, y: 0.47663876}
+    FieldPosition: {x: 0.5636731, y: 0.47663876}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.6075927, y: 0.4843664}
+    FieldPosition: {x: 0.6075927, y: 0.4843664}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Marble Walk
+    Position: {x: 0.6886364, y: 0.5171118}
+    FieldPosition: {x: 0.6886364, y: 0.5171118}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Sunpetal Steps
+    Position: {x: 0.7260656, y: 0.5400244}
+    FieldPosition: {x: 0.7260656, y: 0.5400244}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Cloister Path
+    Position: {x: 0.7748405, y: 0.55509865}
+    FieldPosition: {x: 0.7748405, y: 0.55509865}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.7826838, y: 0.5839142}
+    FieldPosition: {x: 0.7826838, y: 0.5839142}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Marble Walk
+    Position: {x: 0.73107266, y: 0.6400697}
+    FieldPosition: {x: 0.73107266, y: 0.6400697}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-ruins-path-rise-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Sunpetal Steps
+    Position: {x: 0.6694046, y: 0.6560804}
+    FieldPosition: {x: 0.6694046, y: 0.6560804}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-ruins-path-rise-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Marble Walk
+    Position: {x: 0.5148391, y: 0.71281046}
+    FieldPosition: {x: 0.5148391, y: 0.71281046}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-path-rise-sentinel-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Marble Walk
+    Position: {x: 0.6402683, y: 0.7756953}
+    FieldPosition: {x: 0.6402683, y: 0.7756953}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sentinel-shrine-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Sunpetal Steps
+    Position: {x: 0.72341883, y: 0.78620857}
+    FieldPosition: {x: 0.72341883, y: 0.78620857}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sentinel-shrine-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Marble Walk
+    Position: {x: 0.6563803, y: 0.83265984}
+    FieldPosition: {x: 0.6563803, y: 0.83265984}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-shrine-guardian-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.3266082, y: 0.28178596}
+    FieldPosition: {x: 0.3266082, y: 0.28178596}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: dawnspire-sanctuary/traveler
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Dawnspire Sanctuary
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 48
+  - Id: trail-wild-meadow-traveler-1
+    Title: Marble Walk
+    Position: {x: 0.4172618, y: 0.26881516}
+    FieldPosition: {x: 0.4172618, y: 0.26881516}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Sunpetal Steps
+    Position: {x: 0.3959293, y: 0.2745859}
+    FieldPosition: {x: 0.3959293, y: 0.2745859}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Cloister Path
+    Position: {x: 0.37295762, y: 0.27781802}
+    FieldPosition: {x: 0.37295762, y: 0.27781802}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.3499859, y: 0.28105015}
+    FieldPosition: {x: 0.3499859, y: 0.28105015}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.53930604, y: 0.47101265}
+    FieldPosition: {x: 0.53930604, y: 0.47101265}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: dawnspire-sanctuary/treasure-cache
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 48
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Marble Walk
+    Position: {x: 0.530078, y: 0.44137242}
+    FieldPosition: {x: 0.530078, y: 0.44137242}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Sunpetal Steps
+    Position: {x: 0.51242065, y: 0.44890076}
+    FieldPosition: {x: 0.51242065, y: 0.44890076}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Cloister Path
+    Position: {x: 0.5006724, y: 0.45858562}
+    FieldPosition: {x: 0.5006724, y: 0.45858562}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.519268, y: 0.46556264}
+    FieldPosition: {x: 0.519268, y: 0.46556264}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.74644315, y: 0.54562813}
+    FieldPosition: {x: 0.74644315, y: 0.54562813}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: dawnspire-sanctuary/sparring
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    WildPool: []
+    Level: 48
+  - Id: trail-lorekeeper-sparring-1
+    Title: Marble Walk
+    Position: {x: 0.6701206, y: 0.50453556}
+    FieldPosition: {x: 0.6701206, y: 0.50453556}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Sunpetal Steps
+    Position: {x: 0.68749803, y: 0.5160867}
+    FieldPosition: {x: 0.68749803, y: 0.5160867}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Cloister Path
+    Position: {x: 0.7018365, y: 0.5289983}
+    FieldPosition: {x: 0.7018365, y: 0.5289983}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.72262895, y: 0.5385738}
+    FieldPosition: {x: 0.72262895, y: 0.5385738}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Marble Walk
+    Position: {x: 0.2991985, y: 0.28082183}
+    FieldPosition: {x: 0.2991985, y: 0.28082183}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-traveler-path-brook-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Sunpetal Steps
+    Position: {x: 0.27323782, y: 0.27643117}
+    FieldPosition: {x: 0.27323782, y: 0.27643117}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-traveler-path-brook-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Cloister Path
+    Position: {x: 0.24994884, y: 0.26902083}
+    FieldPosition: {x: 0.24994884, y: 0.26902083}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-traveler-path-brook-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.234715, y: 0.25616044}
+    FieldPosition: {x: 0.234715, y: 0.25616044}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-traveler-path-brook-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Marble Walk
+    Position: {x: 0.7718029, y: 0.5533891}
+    FieldPosition: {x: 0.7718029, y: 0.5533891}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-1
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Sunpetal Steps
+    Position: {x: 0.786041, y: 0.56641746}
+    FieldPosition: {x: 0.786041, y: 0.56641746}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-2
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Cloister Path
+    Position: {x: 0.7830796, y: 0.58272606}
+    FieldPosition: {x: 0.7830796, y: 0.58272606}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-3
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Mirrorpool Terrace
+    Position: {x: 0.7793852, y: 0.59893787}
+    FieldPosition: {x: 0.7793852, y: 0.59893787}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-4
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.10268229, y: 0.13193063}
+    FieldPosition: {x: 0.10268229, y: 0.13193063}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/return-passage
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: frostveil-expanse
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.60037535, y: 0.8697292}
+    FieldPosition: {x: 0.60037535, y: 0.8697292}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/world-passage
+    QuestId: dawnspire-sanctuary-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: umbral-hollow
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.047821466, y: 0.11782297}
+    - {x: 0.09670563, y: 0.1291866}
+    - {x: 0.13708821, y: 0.14772727}
+    - {x: 0.16578108, y: 0.16626795}
+    - {x: 0.19275902, y: 0.17403607}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.19275902, y: 0.17403607}
+    - {x: 0.21147715, y: 0.17942584}
+    - {x: 0.23804465, y: 0.19437799}
+    - {x: 0.23262855, y: 0.198833}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.23262855, y: 0.198833}
+    - {x: 0.22422954, y: 0.20574163}
+    - {x: 0.18384697, y: 0.2117225}
+    - {x: 0.18104376, y: 0.21803308}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.17640808, y: 0.2284689}
+    - {x: 0.20510095, y: 0.24102871}
+    - {x: 0.21484523, y: 0.24563533}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.21484523, y: 0.24563533}
+    - {x: 0.23166843, y: 0.25358853}
+    - {x: 0.25292242, y: 0.2715311}
+    - {x: 0.2901169, y: 0.28050238}
+    - {x: 0.3171654, y: 0.28145382}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.3171654, y: 0.28145382}
+    - {x: 0.34112647, y: 0.28229666}
+    - {x: 0.39638683, y: 0.27452153}
+    - {x: 0.43358126, y: 0.26435408}
+    - {x: 0.43849593, y: 0.26578826}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.46227416, y: 0.27272728}
+    - {x: 0.46227416, y: 0.28528708}
+    - {x: 0.45334938, y: 0.2884682}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.45334938, y: 0.2884682}
+    - {x: 0.4303932, y: 0.2966507}
+    - {x: 0.4187035, y: 0.30801436}
+    - {x: 0.42446792, y: 0.31202194}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.42446792, y: 0.31202194}
+    - {x: 0.4367694, y: 0.32057416}
+    - {x: 0.47134548, y: 0.33202088}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.47134548, y: 0.33202088}
+    - {x: 0.47290117, y: 0.3325359}
+    - {x: 0.5143464, y: 0.3450957}
+    - {x: 0.54197663, y: 0.36124402}
+    - {x: 0.5600425, y: 0.3803828}
+    - {x: 0.56051475, y: 0.38062367}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.56051475, y: 0.38062367}
+    - {x: 0.59404886, y: 0.39772728}
+    - {x: 0.5897981, y: 0.41028708}
+    - {x: 0.5611052, y: 0.42284688}
+    - {x: 0.5471186, y: 0.4334967}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.5430393, y: 0.43660283}
+    - {x: 0.5154091, y: 0.44677034}
+    - {x: 0.51159674, y: 0.4494881}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.51159674, y: 0.4494881}
+    - {x: 0.49946865, y: 0.45813397}
+    - {x: 0.52148056, y: 0.46639282}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.52148056, y: 0.46639282}
+    - {x: 0.52497345, y: 0.46770334}
+    - {x: 0.5636731, y: 0.47663876}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5636731, y: 0.47663876}
+    - {x: 0.5664187, y: 0.4772727}
+    - {x: 0.6075927, y: 0.4843664}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.6075927, y: 0.4843664}
+    - {x: 0.618491, y: 0.48624402}
+    - {x: 0.6494652, y: 0.49496016}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6567481, y: 0.49700958}
+    - {x: 0.68225294, y: 0.5113636}
+    - {x: 0.6886364, y: 0.5171118}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.6886364, y: 0.5171118}
+    - {x: 0.7035068, y: 0.5305024}
+    - {x: 0.7260656, y: 0.5400244}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.7260656, y: 0.5400244}
+    - {x: 0.7290117, y: 0.54126793}
+    - {x: 0.76726884, y: 0.55083734}
+    - {x: 0.7748405, y: 0.55509865}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.7748405, y: 0.55509865}
+    - {x: 0.78639746, y: 0.5616029}
+    - {x: 0.78533477, y: 0.57595694}
+    - {x: 0.7826838, y: 0.5839142}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.7826838, y: 0.5839142}
+    - {x: 0.77895856, y: 0.5950957}
+    - {x: 0.7810839, y: 0.61423445}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.78007066, y: 0.6151849}
+    - {x: 0.76514345, y: 0.62918663}
+    - {x: 0.73107266, y: 0.6400697}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.73107266, y: 0.6400697}
+    - {x: 0.7258236, y: 0.6417464}
+    - {x: 0.6843784, y: 0.6507177}
+    - {x: 0.6694046, y: 0.6560804}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.6694046, y: 0.6560804}
+    - {x: 0.6493092, y: 0.6632775}
+    - {x: 0.62592983, y: 0.67763156}
+    - {x: 0.6229673, y: 0.68287176}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.6229673, y: 0.68287176}
+    - {x: 0.618491, y: 0.69078946}
+    - {x: 0.5897981, y: 0.7027512}
+    - {x: 0.5515409, y: 0.7099282}
+    - {x: 0.5148391, y: 0.71281046}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.5148391, y: 0.71281046}
+    - {x: 0.50584483, y: 0.7135168}
+    - {x: 0.49096707, y: 0.72248805}
+    - {x: 0.51009566, y: 0.7314593}
+    - {x: 0.54729015, y: 0.7398325}
+    - {x: 0.5674814, y: 0.75119615}
+    - {x: 0.56953055, y: 0.75276124}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.56953055, y: 0.75276124}
+    - {x: 0.5823592, y: 0.7625598}
+    - {x: 0.6057386, y: 0.7715311}
+    - {x: 0.6402683, y: 0.7756953}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.6402683, y: 0.7756953}
+    - {x: 0.6503719, y: 0.7769139}
+    - {x: 0.7003188, y: 0.78289473}
+    - {x: 0.72341883, y: 0.78620857}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.72341883, y: 0.78620857}
+    - {x: 0.7545164, y: 0.79066986}
+    - {x: 0.78639746, y: 0.8020334}
+    - {x: 0.7755028, y: 0.80816495}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.7755028, y: 0.80816495}
+    - {x: 0.7683316, y: 0.81220096}
+    - {x: 0.7343252, y: 0.8187798}
+    - {x: 0.69394267, y: 0.82595694}
+    - {x: 0.6563803, y: 0.83265984}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.6563803, y: 0.83265984}
+    - {x: 0.6503719, y: 0.833732}
+    - {x: 0.6269926, y: 0.8421052}
+    - {x: 0.6131775, y: 0.8534689}
+    - {x: 0.6025505, y: 0.86483246}
+    - {x: 0.597237, y: 0.8767943}
+    - {x: 0.60042506, y: 0.89055026}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.43358126, y: 0.26435408}
+    - {x: 0.4172618, y: 0.26881516}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.4172618, y: 0.26881516}
+    - {x: 0.39638683, y: 0.27452153}
+    - {x: 0.3959293, y: 0.2745859}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.3959293, y: 0.2745859}
+    - {x: 0.37295762, y: 0.27781802}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.37295762, y: 0.27781802}
+    - {x: 0.3499859, y: 0.28105015}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.3499859, y: 0.28105015}
+    - {x: 0.34112647, y: 0.28229666}
+    - {x: 0.3266082, y: 0.28178596}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.5430393, y: 0.43660283}
+    - {x: 0.530078, y: 0.44137242}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.530078, y: 0.44137242}
+    - {x: 0.5154091, y: 0.44677034}
+    - {x: 0.51242065, y: 0.44890076}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.51242065, y: 0.44890076}
+    - {x: 0.49946865, y: 0.45813397}
+    - {x: 0.5006724, y: 0.45858562}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.5006724, y: 0.45858562}
+    - {x: 0.519268, y: 0.46556264}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.519268, y: 0.46556264}
+    - {x: 0.52497345, y: 0.46770334}
+    - {x: 0.53930604, y: 0.47101265}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6567481, y: 0.49700958}
+    - {x: 0.6701206, y: 0.50453556}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.6701206, y: 0.50453556}
+    - {x: 0.68225294, y: 0.5113636}
+    - {x: 0.68749803, y: 0.5160867}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.68749803, y: 0.5160867}
+    - {x: 0.7018365, y: 0.5289983}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.7018365, y: 0.5289983}
+    - {x: 0.7035068, y: 0.5305024}
+    - {x: 0.72262895, y: 0.5385738}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.72262895, y: 0.5385738}
+    - {x: 0.7290117, y: 0.54126793}
+    - {x: 0.74644315, y: 0.54562813}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.3266082, y: 0.28178596}
+    - {x: 0.2991985, y: 0.28082183}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.2991985, y: 0.28082183}
+    - {x: 0.2901169, y: 0.28050238}
+    - {x: 0.27323782, y: 0.27643117}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.27323782, y: 0.27643117}
+    - {x: 0.25292242, y: 0.2715311}
+    - {x: 0.24994884, y: 0.26902083}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.24994884, y: 0.26902083}
+    - {x: 0.234715, y: 0.25616044}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.234715, y: 0.25616044}
+    - {x: 0.23166843, y: 0.25358853}
+    - {x: 0.21484523, y: 0.24563533}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.74644315, y: 0.54562813}
+    - {x: 0.76726884, y: 0.55083734}
+    - {x: 0.7718029, y: 0.5533891}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.7718029, y: 0.5533891}
+    - {x: 0.78639746, y: 0.5616029}
+    - {x: 0.786041, y: 0.56641746}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.786041, y: 0.56641746}
+    - {x: 0.78533477, y: 0.57595694}
+    - {x: 0.7830796, y: 0.58272606}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.7830796, y: 0.58272606}
+    - {x: 0.77895856, y: 0.5950957}
+    - {x: 0.7793852, y: 0.59893787}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.7793852, y: 0.59893787}
+    - {x: 0.7810839, y: 0.61423445}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.19275902, y: 0.17403607}
+    - {x: 0.16578108, y: 0.16626795}
+    - {x: 0.13708821, y: 0.14772727}
+    - {x: 0.10268229, y: 0.13193063}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.597237, y: 0.8767943}
+    - {x: 0.60037535, y: 0.8697292}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.047821466, y: 0.11782297}
+    - {x: 0.09670563, y: 0.1291866}
+    - {x: 0.13708821, y: 0.14772727}
+    - {x: 0.16578108, y: 0.16626795}
+    - {x: 0.19275902, y: 0.17403607}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.19275902, y: 0.17403607}
+    - {x: 0.21147715, y: 0.17942584}
+    - {x: 0.23804465, y: 0.19437799}
+    - {x: 0.23262855, y: 0.198833}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.23262855, y: 0.198833}
+    - {x: 0.22422954, y: 0.20574163}
+    - {x: 0.18384697, y: 0.2117225}
+    - {x: 0.18104376, y: 0.21803308}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.17640808, y: 0.2284689}
+    - {x: 0.20510095, y: 0.24102871}
+    - {x: 0.21484523, y: 0.24563533}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.21484523, y: 0.24563533}
+    - {x: 0.23166843, y: 0.25358853}
+    - {x: 0.25292242, y: 0.2715311}
+    - {x: 0.2901169, y: 0.28050238}
+    - {x: 0.3171654, y: 0.28145382}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.3171654, y: 0.28145382}
+    - {x: 0.34112647, y: 0.28229666}
+    - {x: 0.39638683, y: 0.27452153}
+    - {x: 0.43358126, y: 0.26435408}
+    - {x: 0.43849593, y: 0.26578826}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.46227416, y: 0.27272728}
+    - {x: 0.46227416, y: 0.28528708}
+    - {x: 0.45334938, y: 0.2884682}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.45334938, y: 0.2884682}
+    - {x: 0.4303932, y: 0.2966507}
+    - {x: 0.4187035, y: 0.30801436}
+    - {x: 0.42446792, y: 0.31202194}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.42446792, y: 0.31202194}
+    - {x: 0.4367694, y: 0.32057416}
+    - {x: 0.47134548, y: 0.33202088}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.47134548, y: 0.33202088}
+    - {x: 0.47290117, y: 0.3325359}
+    - {x: 0.5143464, y: 0.3450957}
+    - {x: 0.54197663, y: 0.36124402}
+    - {x: 0.5600425, y: 0.3803828}
+    - {x: 0.56051475, y: 0.38062367}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.56051475, y: 0.38062367}
+    - {x: 0.59404886, y: 0.39772728}
+    - {x: 0.5897981, y: 0.41028708}
+    - {x: 0.5611052, y: 0.42284688}
+    - {x: 0.5471186, y: 0.4334967}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.5430393, y: 0.43660283}
+    - {x: 0.5154091, y: 0.44677034}
+    - {x: 0.51159674, y: 0.4494881}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.51159674, y: 0.4494881}
+    - {x: 0.49946865, y: 0.45813397}
+    - {x: 0.52148056, y: 0.46639282}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.52148056, y: 0.46639282}
+    - {x: 0.52497345, y: 0.46770334}
+    - {x: 0.5636731, y: 0.47663876}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5636731, y: 0.47663876}
+    - {x: 0.5664187, y: 0.4772727}
+    - {x: 0.6075927, y: 0.4843664}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.6075927, y: 0.4843664}
+    - {x: 0.618491, y: 0.48624402}
+    - {x: 0.6494652, y: 0.49496016}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6567481, y: 0.49700958}
+    - {x: 0.68225294, y: 0.5113636}
+    - {x: 0.6886364, y: 0.5171118}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.6886364, y: 0.5171118}
+    - {x: 0.7035068, y: 0.5305024}
+    - {x: 0.7260656, y: 0.5400244}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.7260656, y: 0.5400244}
+    - {x: 0.7290117, y: 0.54126793}
+    - {x: 0.76726884, y: 0.55083734}
+    - {x: 0.7748405, y: 0.55509865}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.7748405, y: 0.55509865}
+    - {x: 0.78639746, y: 0.5616029}
+    - {x: 0.78533477, y: 0.57595694}
+    - {x: 0.7826838, y: 0.5839142}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.7826838, y: 0.5839142}
+    - {x: 0.77895856, y: 0.5950957}
+    - {x: 0.7810839, y: 0.61423445}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.78007066, y: 0.6151849}
+    - {x: 0.76514345, y: 0.62918663}
+    - {x: 0.73107266, y: 0.6400697}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.73107266, y: 0.6400697}
+    - {x: 0.7258236, y: 0.6417464}
+    - {x: 0.6843784, y: 0.6507177}
+    - {x: 0.6694046, y: 0.6560804}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.6694046, y: 0.6560804}
+    - {x: 0.6493092, y: 0.6632775}
+    - {x: 0.62592983, y: 0.67763156}
+    - {x: 0.6229673, y: 0.68287176}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.6229673, y: 0.68287176}
+    - {x: 0.618491, y: 0.69078946}
+    - {x: 0.5897981, y: 0.7027512}
+    - {x: 0.5515409, y: 0.7099282}
+    - {x: 0.5148391, y: 0.71281046}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.5148391, y: 0.71281046}
+    - {x: 0.50584483, y: 0.7135168}
+    - {x: 0.49096707, y: 0.72248805}
+    - {x: 0.51009566, y: 0.7314593}
+    - {x: 0.54729015, y: 0.7398325}
+    - {x: 0.5674814, y: 0.75119615}
+    - {x: 0.56953055, y: 0.75276124}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.56953055, y: 0.75276124}
+    - {x: 0.5823592, y: 0.7625598}
+    - {x: 0.6057386, y: 0.7715311}
+    - {x: 0.6402683, y: 0.7756953}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.6402683, y: 0.7756953}
+    - {x: 0.6503719, y: 0.7769139}
+    - {x: 0.7003188, y: 0.78289473}
+    - {x: 0.72341883, y: 0.78620857}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.72341883, y: 0.78620857}
+    - {x: 0.7545164, y: 0.79066986}
+    - {x: 0.78639746, y: 0.8020334}
+    - {x: 0.7755028, y: 0.80816495}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.7755028, y: 0.80816495}
+    - {x: 0.7683316, y: 0.81220096}
+    - {x: 0.7343252, y: 0.8187798}
+    - {x: 0.69394267, y: 0.82595694}
+    - {x: 0.6563803, y: 0.83265984}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.6563803, y: 0.83265984}
+    - {x: 0.6503719, y: 0.833732}
+    - {x: 0.6269926, y: 0.8421052}
+    - {x: 0.6131775, y: 0.8534689}
+    - {x: 0.6025505, y: 0.86483246}
+    - {x: 0.597237, y: 0.8767943}
+    - {x: 0.60042506, y: 0.89055026}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.43358126, y: 0.26435408}
+    - {x: 0.4172618, y: 0.26881516}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.4172618, y: 0.26881516}
+    - {x: 0.39638683, y: 0.27452153}
+    - {x: 0.3959293, y: 0.2745859}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.3959293, y: 0.2745859}
+    - {x: 0.37295762, y: 0.27781802}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.37295762, y: 0.27781802}
+    - {x: 0.3499859, y: 0.28105015}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.3499859, y: 0.28105015}
+    - {x: 0.34112647, y: 0.28229666}
+    - {x: 0.3266082, y: 0.28178596}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.5430393, y: 0.43660283}
+    - {x: 0.530078, y: 0.44137242}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.530078, y: 0.44137242}
+    - {x: 0.5154091, y: 0.44677034}
+    - {x: 0.51242065, y: 0.44890076}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.51242065, y: 0.44890076}
+    - {x: 0.49946865, y: 0.45813397}
+    - {x: 0.5006724, y: 0.45858562}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.5006724, y: 0.45858562}
+    - {x: 0.519268, y: 0.46556264}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.519268, y: 0.46556264}
+    - {x: 0.52497345, y: 0.46770334}
+    - {x: 0.53930604, y: 0.47101265}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6567481, y: 0.49700958}
+    - {x: 0.6701206, y: 0.50453556}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.6701206, y: 0.50453556}
+    - {x: 0.68225294, y: 0.5113636}
+    - {x: 0.68749803, y: 0.5160867}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.68749803, y: 0.5160867}
+    - {x: 0.7018365, y: 0.5289983}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.7018365, y: 0.5289983}
+    - {x: 0.7035068, y: 0.5305024}
+    - {x: 0.72262895, y: 0.5385738}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.72262895, y: 0.5385738}
+    - {x: 0.7290117, y: 0.54126793}
+    - {x: 0.74644315, y: 0.54562813}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.3266082, y: 0.28178596}
+    - {x: 0.2991985, y: 0.28082183}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.2991985, y: 0.28082183}
+    - {x: 0.2901169, y: 0.28050238}
+    - {x: 0.27323782, y: 0.27643117}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.27323782, y: 0.27643117}
+    - {x: 0.25292242, y: 0.2715311}
+    - {x: 0.24994884, y: 0.26902083}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.24994884, y: 0.26902083}
+    - {x: 0.234715, y: 0.25616044}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.234715, y: 0.25616044}
+    - {x: 0.23166843, y: 0.25358853}
+    - {x: 0.21484523, y: 0.24563533}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.74644315, y: 0.54562813}
+    - {x: 0.76726884, y: 0.55083734}
+    - {x: 0.7718029, y: 0.5533891}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.7718029, y: 0.5533891}
+    - {x: 0.78639746, y: 0.5616029}
+    - {x: 0.786041, y: 0.56641746}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.786041, y: 0.56641746}
+    - {x: 0.78533477, y: 0.57595694}
+    - {x: 0.7830796, y: 0.58272606}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.7830796, y: 0.58272606}
+    - {x: 0.77895856, y: 0.5950957}
+    - {x: 0.7793852, y: 0.59893787}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.7793852, y: 0.59893787}
+    - {x: 0.7810839, y: 0.61423445}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.19275902, y: 0.17403607}
+    - {x: 0.16578108, y: 0.16626795}
+    - {x: 0.13708821, y: 0.14772727}
+    - {x: 0.10268229, y: 0.13193063}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.597237, y: 0.8767943}
+    - {x: 0.60037535, y: 0.8697292}

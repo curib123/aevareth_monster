@@ -40,7 +40,8 @@ namespace Aevareth.UI
         private bool _isLoading;
 
         public CompanionCollectionView CollectionView => _collectionView;
-        public bool IsCollectionOpen => _collectionView != null && _collectionView.IsOpen;
+        public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) ||
+            (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen);
 
         private void OnEnable()
         {
@@ -137,6 +138,7 @@ namespace Aevareth.UI
             if (_starterName != null) _starterName.text = starter;
             SetPortrait(_characterPortrait, characterSprite);
             SetPortrait(_starterPortrait, starterSprite);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshFarm();
         }
 
         private static AppRoot GetRoot()

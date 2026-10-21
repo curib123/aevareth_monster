@@ -1,0 +1,2359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: umbral-hollow
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: umbral-hollow
+  DisplayName: Umbral Hollow
+  Subtitle: WORLD VIII  /  A LANTERN IN THE DEEP
+  Description: Descend moonless cathedral terraces and lantern catacombs to return
+    a name to the patient watch beneath the mountain.
+  RequiredWorldId: dawnspire-sanctuary
+  RequiredWorldNodeId: guardian
+  Element: 7
+  Accent: {r: 0.67, g: 0.52, b: 0.91, a: 1}
+  MapArt: {fileID: 21300000, guid: 30a48b33083a52d4fbf4a14df3dc3b56, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 30a48b33083a52d4fbf4a14df3dc3b56, type: 3}
+  BattleArt: {fileID: 21300000, guid: 93c1b6c5a88f1fb4fa2824448322c4ec, type: 3}
+  MapSize: {x: 3200, y: 5685.866}
+  FieldSize: {x: 3200, y: 5685.866}
+  EncounterPool:
+  - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+  - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+  - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+  - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+  - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Lantern Crypt Gate
+    Position: {x: 0.61636555, y: 0.013157895}
+    FieldPosition: {x: 0.61636555, y: 0.013157895}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/arrival
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: keeper
+    Title: Nyra's Nameless Vigil
+    Position: {x: 0.4100387, y: 0.079620086}
+    FieldPosition: {x: 0.4100387, y: 0.079620086}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: umbral-hollow/keeper
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: umbral-hollow-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Nyra, Vigil Keeper
+    Portrait: {fileID: 0}
+    Dialogue: The hollow has kept watch over forgotten creatures for centuries. Now
+      our lanterns lose their names, and the deep grows fearful. Follow the catacomb
+      causeways, hear the vigil's oldest promise and ask the Dusk Sigil to remember
+      us.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: path-brook
+    Title: Catacomb Causeway
+    Position: {x: 0.3232371, y: 0.19480123}
+    FieldPosition: {x: 0.3232371, y: 0.19480123}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/path-brook
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: wild-meadow
+    Title: Vesper Court
+    Position: {x: 0.33423775, y: 0.2953777}
+    FieldPosition: {x: 0.33423775, y: 0.2953777}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: umbral-hollow/wild-meadow
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Level: 57
+  - Id: path-bridge
+    Title: Obsidian Span
+    Position: {x: 0.4929248, y: 0.37570387}
+    FieldPosition: {x: 0.4929248, y: 0.37570387}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/path-bridge
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: wild-canopy
+    Title: Moonless Cloister
+    Position: {x: 0.7244273, y: 0.4474578}
+    FieldPosition: {x: 0.7244273, y: 0.4474578}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: umbral-hollow/wild-canopy
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Level: 59
+  - Id: lorekeeper
+    Title: The Forgotten Names
+    Position: {x: 0.47581643, y: 0.52045715}
+    FieldPosition: {x: 0.47581643, y: 0.52045715}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: umbral-hollow/lorekeeper
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: umbral-hollow-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Nyra, Vigil Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Darkness need never mean abandonment. The first watch kept a place
+      for those the daylight passed by. Carry their names through the obsidian gate;
+      the guardian remembers every one.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: wild-ruins
+    Title: Cathedral of the Patient Watch
+    Position: {x: 0.38487214, y: 0.6103077}
+    FieldPosition: {x: 0.38487214, y: 0.6103077}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: umbral-hollow/wild-ruins
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Level: 61
+  - Id: path-rise
+    Title: Deepwatch Stair
+    Position: {x: 0.6166131, y: 0.67762786}
+    FieldPosition: {x: 0.6166131, y: 0.67762786}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/path-rise
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: sentinel
+    Title: Nightgate Sentinel
+    Position: {x: 0.54533327, y: 0.7760159}
+    FieldPosition: {x: 0.54533327, y: 0.7760159}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: umbral-hollow/sentinel
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: umbral-hollow-oath
+    GrantedStoryFlag: umbral-hollow-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Nightgate Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    WildPool: []
+    Level: 63
+  - Id: shrine
+    Title: The Dusk Reliquary
+    Position: {x: 0.5181696, y: 0.8461241}
+    FieldPosition: {x: 0.5181696, y: 0.8461241}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/shrine
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: umbral-hollow-sentinel
+    GrantedStoryFlag: umbral-hollow-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 57
+  - Id: guardian
+    Title: Hollowcrown Guardian
+    Position: {x: 0.61742824, y: 0.90729666}
+    FieldPosition: {x: 0.61742824, y: 0.90729666}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: umbral-hollow/guardian
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: umbral-hollow-shrine
+    GrantedStoryFlag: umbral-hollow-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Hollowcrown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Stand beside what others fear. A faithful bond can keep a lantern burning
+      in the deepest hollow.
+    TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    WildPool: []
+    Level: 65
+  - Id: trail-keeper-path-brook-1
+    Title: Lantern Walk
+    Position: {x: 0.33556616, y: 0.10831515}
+    FieldPosition: {x: 0.33556616, y: 0.10831515}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-keeper-path-brook-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Cryptstone Steps
+    Position: {x: 0.28944537, y: 0.15000576}
+    FieldPosition: {x: 0.28944537, y: 0.15000576}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-keeper-path-brook-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Lantern Walk
+    Position: {x: 0.37142825, y: 0.2571525}
+    FieldPosition: {x: 0.37142825, y: 0.2571525}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-path-brook-wild-meadow-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Lantern Walk
+    Position: {x: 0.38993782, y: 0.32404917}
+    FieldPosition: {x: 0.38993782, y: 0.32404917}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-path-bridge-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Cryptstone Steps
+    Position: {x: 0.41800407, y: 0.36116818}
+    FieldPosition: {x: 0.41800407, y: 0.36116818}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-path-bridge-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Lantern Walk
+    Position: {x: 0.65504783, y: 0.40416047}
+    FieldPosition: {x: 0.65504783, y: 0.40416047}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-path-bridge-wild-canopy-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Lantern Walk
+    Position: {x: 0.6657284, y: 0.45711043}
+    FieldPosition: {x: 0.6657284, y: 0.45711043}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-lorekeeper-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Cryptstone Steps
+    Position: {x: 0.6073195, y: 0.46740675}
+    FieldPosition: {x: 0.6073195, y: 0.46740675}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-lorekeeper-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Vigil Causeway
+    Position: {x: 0.5543133, y: 0.48241684}
+    FieldPosition: {x: 0.5543133, y: 0.48241684}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-lorekeeper-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Deepwatch Path
+    Position: {x: 0.5321199, y: 0.50787634}
+    FieldPosition: {x: 0.5321199, y: 0.50787634}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-lorekeeper-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Lantern Walk
+    Position: {x: 0.4244521, y: 0.55056363}
+    FieldPosition: {x: 0.4244521, y: 0.55056363}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-wild-ruins-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Cryptstone Steps
+    Position: {x: 0.3563926, y: 0.56767654}
+    FieldPosition: {x: 0.3563926, y: 0.56767654}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-wild-ruins-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Vigil Causeway
+    Position: {x: 0.2860392, y: 0.5820043}
+    FieldPosition: {x: 0.2860392, y: 0.5820043}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-wild-ruins-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Deepwatch Path
+    Position: {x: 0.3116922, y: 0.6019779}
+    FieldPosition: {x: 0.3116922, y: 0.6019779}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-wild-ruins-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Lantern Walk
+    Position: {x: 0.44439375, y: 0.6464076}
+    FieldPosition: {x: 0.44439375, y: 0.6464076}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-ruins-path-rise-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Cryptstone Steps
+    Position: {x: 0.53091395, y: 0.6609615}
+    FieldPosition: {x: 0.53091395, y: 0.6609615}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-ruins-path-rise-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Lantern Walk
+    Position: {x: 0.6866968, y: 0.73158175}
+    FieldPosition: {x: 0.6866968, y: 0.73158175}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-path-rise-sentinel-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Lantern Walk
+    Position: {x: 0.44103682, y: 0.8003377}
+    FieldPosition: {x: 0.44103682, y: 0.8003377}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sentinel-shrine-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Cryptstone Steps
+    Position: {x: 0.40783265, y: 0.83159584}
+    FieldPosition: {x: 0.40783265, y: 0.83159584}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sentinel-shrine-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Lantern Walk
+    Position: {x: 0.48350635, y: 0.88145477}
+    FieldPosition: {x: 0.48350635, y: 0.88145477}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-shrine-guardian-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.35943374, y: 0.2592929}
+    FieldPosition: {x: 0.35943374, y: 0.2592929}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: umbral-hollow/traveler
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Umbral Hollow
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 60
+  - Id: trail-wild-meadow-traveler-1
+    Title: Lantern Walk
+    Position: {x: 0.30305922, y: 0.2931679}
+    FieldPosition: {x: 0.30305922, y: 0.2931679}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-traveler-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Cryptstone Steps
+    Position: {x: 0.27787915, y: 0.28440282}
+    FieldPosition: {x: 0.27787915, y: 0.28440282}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-traveler-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Vigil Causeway
+    Position: {x: 0.30244538, y: 0.27409244}
+    FieldPosition: {x: 0.30244538, y: 0.27409244}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-traveler-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Deepwatch Path
+    Position: {x: 0.3302607, y: 0.2657873}
+    FieldPosition: {x: 0.3302607, y: 0.2657873}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-meadow-traveler-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.5824769, y: 0.4720672}
+    FieldPosition: {x: 0.5824769, y: 0.4720672}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: umbral-hollow/treasure-cache
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 60
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Lantern Walk
+    Position: {x: 0.6961672, y: 0.45256552}
+    FieldPosition: {x: 0.6961672, y: 0.45256552}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-treasure-cache-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Cryptstone Steps
+    Position: {x: 0.66743773, y: 0.45685524}
+    FieldPosition: {x: 0.66743773, y: 0.45685524}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-treasure-cache-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Vigil Causeway
+    Position: {x: 0.6389984, y: 0.4617039}
+    FieldPosition: {x: 0.6389984, y: 0.4617039}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-treasure-cache-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Deepwatch Path
+    Position: {x: 0.61068225, y: 0.4667899}
+    FieldPosition: {x: 0.61068225, y: 0.4667899}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-wild-canopy-treasure-cache-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.3278883, y: 0.5734059}
+    FieldPosition: {x: 0.3278883, y: 0.5734059}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: umbral-hollow/sparring
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    WildPool: []
+    Level: 60
+  - Id: trail-lorekeeper-sparring-1
+    Title: Lantern Walk
+    Position: {x: 0.4497229, y: 0.5339795}
+    FieldPosition: {x: 0.4497229, y: 0.5339795}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-sparring-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Cryptstone Steps
+    Position: {x: 0.42635688, y: 0.5493655}
+    FieldPosition: {x: 0.42635688, y: 0.5493655}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-sparring-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Vigil Causeway
+    Position: {x: 0.39546508, y: 0.55948985}
+    FieldPosition: {x: 0.39546508, y: 0.55948985}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-sparring-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Deepwatch Path
+    Position: {x: 0.36177298, y: 0.5665951}
+    FieldPosition: {x: 0.36177298, y: 0.5665951}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-lorekeeper-sparring-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Lantern Walk
+    Position: {x: 0.39239633, y: 0.2511738}
+    FieldPosition: {x: 0.39239633, y: 0.2511738}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-traveler-path-brook-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Cryptstone Steps
+    Position: {x: 0.40226844, y: 0.23678213}
+    FieldPosition: {x: 0.40226844, y: 0.23678213}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-traveler-path-brook-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Vigil Causeway
+    Position: {x: 0.37608513, y: 0.22285649}
+    FieldPosition: {x: 0.37608513, y: 0.22285649}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-traveler-path-brook-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Deepwatch Path
+    Position: {x: 0.34790123, y: 0.20993935}
+    FieldPosition: {x: 0.34790123, y: 0.20993935}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-traveler-path-brook-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Lantern Walk
+    Position: {x: 0.29140463, y: 0.58089954}
+    FieldPosition: {x: 0.29140463, y: 0.58089954}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sparring-wild-ruins-1
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Cryptstone Steps
+    Position: {x: 0.27254283, y: 0.59445804}
+    FieldPosition: {x: 0.27254283, y: 0.59445804}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sparring-wild-ruins-2
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Vigil Causeway
+    Position: {x: 0.30886066, y: 0.6017654}
+    FieldPosition: {x: 0.30886066, y: 0.6017654}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sparring-wild-ruins-3
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Deepwatch Path
+    Position: {x: 0.34735748, y: 0.6046542}
+    FieldPosition: {x: 0.34735748, y: 0.6046542}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: umbral-hollow/trail-sparring-wild-ruins-4
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.54874563, y: 0.037794862}
+    FieldPosition: {x: 0.54874563, y: 0.037794862}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: umbral-hollow/return-passage
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: dawnspire-sanctuary
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.5707037, y: 0.8978006}
+    FieldPosition: {x: 0.5707037, y: 0.8978006}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: umbral-hollow/world-passage
+    QuestId: umbral-hollow-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: venomfen-marsh
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.61636555, y: 0.013157895}
+    - {x: 0.5642933, y: 0.032894738}
+    - {x: 0.51115835, y: 0.049641147}
+    - {x: 0.45802337, y: 0.06399521}
+    - {x: 0.4102019, y: 0.07954545}
+    - {x: 0.4100387, y: 0.079620086}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.4100387, y: 0.079620086}
+    - {x: 0.37619555, y: 0.0950957}
+    - {x: 0.33900106, y: 0.10645933}
+    - {x: 0.33556616, y: 0.10831515}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.33556616, y: 0.10831515}
+    - {x: 0.31243357, y: 0.1208134}
+    - {x: 0.2922423, y: 0.13636364}
+    - {x: 0.28944537, y: 0.15000576}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.28944537, y: 0.15000576}
+    - {x: 0.2890542, y: 0.15191388}
+    - {x: 0.2890542, y: 0.1680622}
+    - {x: 0.30818278, y: 0.18421052}
+    - {x: 0.3232371, y: 0.19480123}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.3232371, y: 0.19480123}
+    - {x: 0.3294368, y: 0.19916268}
+    - {x: 0.35812965, y: 0.2159091}
+    - {x: 0.39213604, y: 0.22906698}
+    - {x: 0.4102019, y: 0.24282295}
+    - {x: 0.38469714, y: 0.2547847}
+    - {x: 0.37142825, y: 0.2571525}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.37142825, y: 0.2571525}
+    - {x: 0.34112647, y: 0.2625598}
+    - {x: 0.3028693, y: 0.27392346}
+    - {x: 0.2773645, y: 0.2840909}
+    - {x: 0.2911796, y: 0.2924641}
+    - {x: 0.33156216, y: 0.29485646}
+    - {x: 0.33423775, y: 0.2953777}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.33423775, y: 0.2953777}
+    - {x: 0.35919234, y: 0.30023924}
+    - {x: 0.39001065, y: 0.3223684}
+    - {x: 0.38993782, y: 0.32404917}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.38993782, y: 0.32404917}
+    - {x: 0.38894793, y: 0.34688994}
+    - {x: 0.41551545, y: 0.36064592}
+    - {x: 0.41800407, y: 0.36116818}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.41800407, y: 0.36116818}
+    - {x: 0.47821465, y: 0.3738038}
+    - {x: 0.4929248, y: 0.37570387}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.4929248, y: 0.37570387}
+    - {x: 0.5430393, y: 0.382177}
+    - {x: 0.60042506, y: 0.39354068}
+    - {x: 0.65504783, y: 0.40416047}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.65504783, y: 0.40416047}
+    - {x: 0.6588736, y: 0.4049043}
+    - {x: 0.7183847, y: 0.41447368}
+    - {x: 0.75026566, y: 0.42404303}
+    - {x: 0.763018, y: 0.43301436}
+    - {x: 0.7470776, y: 0.44258374}
+    - {x: 0.7244273, y: 0.4474578}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.7244273, y: 0.4474578}
+    - {x: 0.71094584, y: 0.45035884}
+    - {x: 0.6657284, y: 0.45711043}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.6657284, y: 0.45711043}
+    - {x: 0.6588736, y: 0.45813397}
+    - {x: 0.60892665, y: 0.46710524}
+    - {x: 0.6073195, y: 0.46740675}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.6073195, y: 0.46740675}
+    - {x: 0.5642933, y: 0.4754785}
+    - {x: 0.5543133, y: 0.48241684}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5543133, y: 0.48241684}
+    - {x: 0.5462274, y: 0.4880383}
+    - {x: 0.554729, y: 0.49820575}
+    - {x: 0.5321199, y: 0.50787634}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5321199, y: 0.50787634}
+    - {x: 0.5281615, y: 0.5095694}
+    - {x: 0.48777896, y: 0.5161483}
+    - {x: 0.47581643, y: 0.52045715}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.47581643, y: 0.52045715}
+    - {x: 0.46121147, y: 0.5257177}
+    - {x: 0.4420829, y: 0.5394737}
+    - {x: 0.4244521, y: 0.55056363}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.4244521, y: 0.55056363}
+    - {x: 0.42401704, y: 0.55083734}
+    - {x: 0.39957488, y: 0.55861247}
+    - {x: 0.36875665, y: 0.5651914}
+    - {x: 0.3563926, y: 0.56767654}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.3563926, y: 0.56767654}
+    - {x: 0.32412326, y: 0.57416266}
+    - {x: 0.2860392, y: 0.5820043}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.2860392, y: 0.5820043}
+    - {x: 0.2805526, y: 0.583134}
+    - {x: 0.2678002, y: 0.5933014}
+    - {x: 0.2996812, y: 0.60107654}
+    - {x: 0.3116922, y: 0.6019779}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.3116922, y: 0.6019779}
+    - {x: 0.34750262, y: 0.6046651}
+    - {x: 0.38487214, y: 0.6103077}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.38487214, y: 0.6103077}
+    - {x: 0.39107332, y: 0.611244}
+    - {x: 0.4218916, y: 0.62380385}
+    - {x: 0.4314559, y: 0.63576555}
+    - {x: 0.44439375, y: 0.6464076}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.44439375, y: 0.6464076}
+    - {x: 0.445271, y: 0.6471292}
+    - {x: 0.48884165, y: 0.6549043}
+    - {x: 0.53091395, y: 0.6609615}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.53091395, y: 0.6609615}
+    - {x: 0.53453773, y: 0.6614832}
+    - {x: 0.5844846, y: 0.67105263}
+    - {x: 0.6166131, y: 0.67762786}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.6166131, y: 0.67762786}
+    - {x: 0.63124335, y: 0.680622}
+    - {x: 0.6716259, y: 0.69078946}
+    - {x: 0.7003188, y: 0.7021531}
+    - {x: 0.7151966, y: 0.71291864}
+    - {x: 0.7151966, y: 0.7236842}
+    - {x: 0.6875664, y: 0.7314593}
+    - {x: 0.6866968, y: 0.73158175}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.6866968, y: 0.73158175}
+    - {x: 0.6493092, y: 0.7368421}
+    - {x: 0.6036132, y: 0.74282295}
+    - {x: 0.5781084, y: 0.75119615}
+    - {x: 0.5621679, y: 0.7625598}
+    - {x: 0.5462274, y: 0.7757177}
+    - {x: 0.54533327, y: 0.7760159}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.54533327, y: 0.7760159}
+    - {x: 0.51753455, y: 0.785287}
+    - {x: 0.48565352, y: 0.79186606}
+    - {x: 0.4442083, y: 0.79964113}
+    - {x: 0.44103682, y: 0.8003377}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.44103682, y: 0.8003377}
+    - {x: 0.40063763, y: 0.80921054}
+    - {x: 0.37832093, y: 0.8187798}
+    - {x: 0.38257173, y: 0.827153}
+    - {x: 0.40783265, y: 0.83159584}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.40783265, y: 0.83159584}
+    - {x: 0.4165781, y: 0.833134}
+    - {x: 0.45908606, y: 0.83911484}
+    - {x: 0.50903296, y: 0.8450957}
+    - {x: 0.5181696, y: 0.8461241}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.5181696, y: 0.8461241}
+    - {x: 0.5568544, y: 0.85047853}
+    - {x: 0.5727949, y: 0.85885173}
+    - {x: 0.5717322, y: 0.8684211}
+    - {x: 0.54091394, y: 0.8744019}
+    - {x: 0.49415517, y: 0.8785885}
+    - {x: 0.48350635, y: 0.88145477}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.48350635, y: 0.88145477}
+    - {x: 0.46971306, y: 0.8851675}
+    - {x: 0.4845909, y: 0.8905503}
+    - {x: 0.5292242, y: 0.8941387}
+    - {x: 0.5834219, y: 0.8989235}
+    - {x: 0.61742824, y: 0.90729666}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.33423775, y: 0.2953777}
+    - {x: 0.33156216, y: 0.29485646}
+    - {x: 0.30305922, y: 0.2931679}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.30305922, y: 0.2931679}
+    - {x: 0.2911796, y: 0.2924641}
+    - {x: 0.27787915, y: 0.28440282}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.27787915, y: 0.28440282}
+    - {x: 0.2773645, y: 0.2840909}
+    - {x: 0.30244538, y: 0.27409244}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.30244538, y: 0.27409244}
+    - {x: 0.3028693, y: 0.27392346}
+    - {x: 0.3302607, y: 0.2657873}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.3302607, y: 0.2657873}
+    - {x: 0.34112647, y: 0.2625598}
+    - {x: 0.35943374, y: 0.2592929}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.7244273, y: 0.4474578}
+    - {x: 0.71094584, y: 0.45035884}
+    - {x: 0.6961672, y: 0.45256552}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.6961672, y: 0.45256552}
+    - {x: 0.66743773, y: 0.45685524}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.66743773, y: 0.45685524}
+    - {x: 0.6588736, y: 0.45813397}
+    - {x: 0.6389984, y: 0.4617039}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.6389984, y: 0.4617039}
+    - {x: 0.61068225, y: 0.4667899}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.61068225, y: 0.4667899}
+    - {x: 0.60892665, y: 0.46710524}
+    - {x: 0.5824769, y: 0.4720672}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.47581643, y: 0.52045715}
+    - {x: 0.46121147, y: 0.5257177}
+    - {x: 0.4497229, y: 0.5339795}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.4497229, y: 0.5339795}
+    - {x: 0.4420829, y: 0.5394737}
+    - {x: 0.42635688, y: 0.5493655}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.42635688, y: 0.5493655}
+    - {x: 0.42401704, y: 0.55083734}
+    - {x: 0.39957488, y: 0.55861247}
+    - {x: 0.39546508, y: 0.55948985}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.39546508, y: 0.55948985}
+    - {x: 0.36875665, y: 0.5651914}
+    - {x: 0.36177298, y: 0.5665951}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.36177298, y: 0.5665951}
+    - {x: 0.3278883, y: 0.5734059}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.35943374, y: 0.2592929}
+    - {x: 0.38469714, y: 0.2547847}
+    - {x: 0.39239633, y: 0.2511738}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.39239633, y: 0.2511738}
+    - {x: 0.4102019, y: 0.24282295}
+    - {x: 0.40226844, y: 0.23678213}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.40226844, y: 0.23678213}
+    - {x: 0.39213604, y: 0.22906698}
+    - {x: 0.37608513, y: 0.22285649}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.37608513, y: 0.22285649}
+    - {x: 0.35812965, y: 0.2159091}
+    - {x: 0.34790123, y: 0.20993935}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.34790123, y: 0.20993935}
+    - {x: 0.3294368, y: 0.19916268}
+    - {x: 0.3232371, y: 0.19480123}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.3278883, y: 0.5734059}
+    - {x: 0.32412326, y: 0.57416266}
+    - {x: 0.29140463, y: 0.58089954}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.29140463, y: 0.58089954}
+    - {x: 0.2805526, y: 0.583134}
+    - {x: 0.2678002, y: 0.5933014}
+    - {x: 0.27254283, y: 0.59445804}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.27254283, y: 0.59445804}
+    - {x: 0.2996812, y: 0.60107654}
+    - {x: 0.30886066, y: 0.6017654}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.30886066, y: 0.6017654}
+    - {x: 0.34735748, y: 0.6046542}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.34735748, y: 0.6046542}
+    - {x: 0.34750262, y: 0.6046651}
+    - {x: 0.38487214, y: 0.6103077}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.4100387, y: 0.079620086}
+    - {x: 0.4102019, y: 0.07954545}
+    - {x: 0.45802337, y: 0.06399521}
+    - {x: 0.51115835, y: 0.049641147}
+    - {x: 0.54874563, y: 0.037794862}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.61742824, y: 0.90729666}
+    - {x: 0.5834219, y: 0.8989235}
+    - {x: 0.5707037, y: 0.8978006}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.61636555, y: 0.013157895}
+    - {x: 0.5642933, y: 0.032894738}
+    - {x: 0.51115835, y: 0.049641147}
+    - {x: 0.45802337, y: 0.06399521}
+    - {x: 0.4102019, y: 0.07954545}
+    - {x: 0.4100387, y: 0.079620086}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.4100387, y: 0.079620086}
+    - {x: 0.37619555, y: 0.0950957}
+    - {x: 0.33900106, y: 0.10645933}
+    - {x: 0.33556616, y: 0.10831515}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.33556616, y: 0.10831515}
+    - {x: 0.31243357, y: 0.1208134}
+    - {x: 0.2922423, y: 0.13636364}
+    - {x: 0.28944537, y: 0.15000576}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.28944537, y: 0.15000576}
+    - {x: 0.2890542, y: 0.15191388}
+    - {x: 0.2890542, y: 0.1680622}
+    - {x: 0.30818278, y: 0.18421052}
+    - {x: 0.3232371, y: 0.19480123}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.3232371, y: 0.19480123}
+    - {x: 0.3294368, y: 0.19916268}
+    - {x: 0.35812965, y: 0.2159091}
+    - {x: 0.39213604, y: 0.22906698}
+    - {x: 0.4102019, y: 0.24282295}
+    - {x: 0.38469714, y: 0.2547847}
+    - {x: 0.37142825, y: 0.2571525}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.37142825, y: 0.2571525}
+    - {x: 0.34112647, y: 0.2625598}
+    - {x: 0.3028693, y: 0.27392346}
+    - {x: 0.2773645, y: 0.2840909}
+    - {x: 0.2911796, y: 0.2924641}
+    - {x: 0.33156216, y: 0.29485646}
+    - {x: 0.33423775, y: 0.2953777}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.33423775, y: 0.2953777}
+    - {x: 0.35919234, y: 0.30023924}
+    - {x: 0.39001065, y: 0.3223684}
+    - {x: 0.38993782, y: 0.32404917}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.38993782, y: 0.32404917}
+    - {x: 0.38894793, y: 0.34688994}
+    - {x: 0.41551545, y: 0.36064592}
+    - {x: 0.41800407, y: 0.36116818}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.41800407, y: 0.36116818}
+    - {x: 0.47821465, y: 0.3738038}
+    - {x: 0.4929248, y: 0.37570387}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.4929248, y: 0.37570387}
+    - {x: 0.5430393, y: 0.382177}
+    - {x: 0.60042506, y: 0.39354068}
+    - {x: 0.65504783, y: 0.40416047}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.65504783, y: 0.40416047}
+    - {x: 0.6588736, y: 0.4049043}
+    - {x: 0.7183847, y: 0.41447368}
+    - {x: 0.75026566, y: 0.42404303}
+    - {x: 0.763018, y: 0.43301436}
+    - {x: 0.7470776, y: 0.44258374}
+    - {x: 0.7244273, y: 0.4474578}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.7244273, y: 0.4474578}
+    - {x: 0.71094584, y: 0.45035884}
+    - {x: 0.6657284, y: 0.45711043}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.6657284, y: 0.45711043}
+    - {x: 0.6588736, y: 0.45813397}
+    - {x: 0.60892665, y: 0.46710524}
+    - {x: 0.6073195, y: 0.46740675}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.6073195, y: 0.46740675}
+    - {x: 0.5642933, y: 0.4754785}
+    - {x: 0.5543133, y: 0.48241684}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5543133, y: 0.48241684}
+    - {x: 0.5462274, y: 0.4880383}
+    - {x: 0.554729, y: 0.49820575}
+    - {x: 0.5321199, y: 0.50787634}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5321199, y: 0.50787634}
+    - {x: 0.5281615, y: 0.5095694}
+    - {x: 0.48777896, y: 0.5161483}
+    - {x: 0.47581643, y: 0.52045715}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.47581643, y: 0.52045715}
+    - {x: 0.46121147, y: 0.5257177}
+    - {x: 0.4420829, y: 0.5394737}
+    - {x: 0.4244521, y: 0.55056363}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.4244521, y: 0.55056363}
+    - {x: 0.42401704, y: 0.55083734}
+    - {x: 0.39957488, y: 0.55861247}
+    - {x: 0.36875665, y: 0.5651914}
+    - {x: 0.3563926, y: 0.56767654}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.3563926, y: 0.56767654}
+    - {x: 0.32412326, y: 0.57416266}
+    - {x: 0.2860392, y: 0.5820043}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.2860392, y: 0.5820043}
+    - {x: 0.2805526, y: 0.583134}
+    - {x: 0.2678002, y: 0.5933014}
+    - {x: 0.2996812, y: 0.60107654}
+    - {x: 0.3116922, y: 0.6019779}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.3116922, y: 0.6019779}
+    - {x: 0.34750262, y: 0.6046651}
+    - {x: 0.38487214, y: 0.6103077}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.38487214, y: 0.6103077}
+    - {x: 0.39107332, y: 0.611244}
+    - {x: 0.4218916, y: 0.62380385}
+    - {x: 0.4314559, y: 0.63576555}
+    - {x: 0.44439375, y: 0.6464076}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.44439375, y: 0.6464076}
+    - {x: 0.445271, y: 0.6471292}
+    - {x: 0.48884165, y: 0.6549043}
+    - {x: 0.53091395, y: 0.6609615}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.53091395, y: 0.6609615}
+    - {x: 0.53453773, y: 0.6614832}
+    - {x: 0.5844846, y: 0.67105263}
+    - {x: 0.6166131, y: 0.67762786}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.6166131, y: 0.67762786}
+    - {x: 0.63124335, y: 0.680622}
+    - {x: 0.6716259, y: 0.69078946}
+    - {x: 0.7003188, y: 0.7021531}
+    - {x: 0.7151966, y: 0.71291864}
+    - {x: 0.7151966, y: 0.7236842}
+    - {x: 0.6875664, y: 0.7314593}
+    - {x: 0.6866968, y: 0.73158175}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.6866968, y: 0.73158175}
+    - {x: 0.6493092, y: 0.7368421}
+    - {x: 0.6036132, y: 0.74282295}
+    - {x: 0.5781084, y: 0.75119615}
+    - {x: 0.5621679, y: 0.7625598}
+    - {x: 0.5462274, y: 0.7757177}
+    - {x: 0.54533327, y: 0.7760159}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.54533327, y: 0.7760159}
+    - {x: 0.51753455, y: 0.785287}
+    - {x: 0.48565352, y: 0.79186606}
+    - {x: 0.4442083, y: 0.79964113}
+    - {x: 0.44103682, y: 0.8003377}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.44103682, y: 0.8003377}
+    - {x: 0.40063763, y: 0.80921054}
+    - {x: 0.37832093, y: 0.8187798}
+    - {x: 0.38257173, y: 0.827153}
+    - {x: 0.40783265, y: 0.83159584}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.40783265, y: 0.83159584}
+    - {x: 0.4165781, y: 0.833134}
+    - {x: 0.45908606, y: 0.83911484}
+    - {x: 0.50903296, y: 0.8450957}
+    - {x: 0.5181696, y: 0.8461241}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.5181696, y: 0.8461241}
+    - {x: 0.5568544, y: 0.85047853}
+    - {x: 0.5727949, y: 0.85885173}
+    - {x: 0.5717322, y: 0.8684211}
+    - {x: 0.54091394, y: 0.8744019}
+    - {x: 0.49415517, y: 0.8785885}
+    - {x: 0.48350635, y: 0.88145477}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.48350635, y: 0.88145477}
+    - {x: 0.46971306, y: 0.8851675}
+    - {x: 0.4845909, y: 0.8905503}
+    - {x: 0.5292242, y: 0.8941387}
+    - {x: 0.5834219, y: 0.8989235}
+    - {x: 0.61742824, y: 0.90729666}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.33423775, y: 0.2953777}
+    - {x: 0.33156216, y: 0.29485646}
+    - {x: 0.30305922, y: 0.2931679}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.30305922, y: 0.2931679}
+    - {x: 0.2911796, y: 0.2924641}
+    - {x: 0.27787915, y: 0.28440282}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.27787915, y: 0.28440282}
+    - {x: 0.2773645, y: 0.2840909}
+    - {x: 0.30244538, y: 0.27409244}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.30244538, y: 0.27409244}
+    - {x: 0.3028693, y: 0.27392346}
+    - {x: 0.3302607, y: 0.2657873}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.3302607, y: 0.2657873}
+    - {x: 0.34112647, y: 0.2625598}
+    - {x: 0.35943374, y: 0.2592929}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.7244273, y: 0.4474578}
+    - {x: 0.71094584, y: 0.45035884}
+    - {x: 0.6961672, y: 0.45256552}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.6961672, y: 0.45256552}
+    - {x: 0.66743773, y: 0.45685524}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.66743773, y: 0.45685524}
+    - {x: 0.6588736, y: 0.45813397}
+    - {x: 0.6389984, y: 0.4617039}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.6389984, y: 0.4617039}
+    - {x: 0.61068225, y: 0.4667899}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.61068225, y: 0.4667899}
+    - {x: 0.60892665, y: 0.46710524}
+    - {x: 0.5824769, y: 0.4720672}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.47581643, y: 0.52045715}
+    - {x: 0.46121147, y: 0.5257177}
+    - {x: 0.4497229, y: 0.5339795}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.4497229, y: 0.5339795}
+    - {x: 0.4420829, y: 0.5394737}
+    - {x: 0.42635688, y: 0.5493655}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.42635688, y: 0.5493655}
+    - {x: 0.42401704, y: 0.55083734}
+    - {x: 0.39957488, y: 0.55861247}
+    - {x: 0.39546508, y: 0.55948985}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.39546508, y: 0.55948985}
+    - {x: 0.36875665, y: 0.5651914}
+    - {x: 0.36177298, y: 0.5665951}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.36177298, y: 0.5665951}
+    - {x: 0.3278883, y: 0.5734059}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.35943374, y: 0.2592929}
+    - {x: 0.38469714, y: 0.2547847}
+    - {x: 0.39239633, y: 0.2511738}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.39239633, y: 0.2511738}
+    - {x: 0.4102019, y: 0.24282295}
+    - {x: 0.40226844, y: 0.23678213}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.40226844, y: 0.23678213}
+    - {x: 0.39213604, y: 0.22906698}
+    - {x: 0.37608513, y: 0.22285649}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.37608513, y: 0.22285649}
+    - {x: 0.35812965, y: 0.2159091}
+    - {x: 0.34790123, y: 0.20993935}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.34790123, y: 0.20993935}
+    - {x: 0.3294368, y: 0.19916268}
+    - {x: 0.3232371, y: 0.19480123}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.3278883, y: 0.5734059}
+    - {x: 0.32412326, y: 0.57416266}
+    - {x: 0.29140463, y: 0.58089954}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.29140463, y: 0.58089954}
+    - {x: 0.2805526, y: 0.583134}
+    - {x: 0.2678002, y: 0.5933014}
+    - {x: 0.27254283, y: 0.59445804}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.27254283, y: 0.59445804}
+    - {x: 0.2996812, y: 0.60107654}
+    - {x: 0.30886066, y: 0.6017654}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.30886066, y: 0.6017654}
+    - {x: 0.34735748, y: 0.6046542}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.34735748, y: 0.6046542}
+    - {x: 0.34750262, y: 0.6046651}
+    - {x: 0.38487214, y: 0.6103077}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.4100387, y: 0.079620086}
+    - {x: 0.4102019, y: 0.07954545}
+    - {x: 0.45802337, y: 0.06399521}
+    - {x: 0.51115835, y: 0.049641147}
+    - {x: 0.54874563, y: 0.037794862}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.61742824, y: 0.90729666}
+    - {x: 0.5834219, y: 0.8989235}
+    - {x: 0.5707037, y: 0.8978006}

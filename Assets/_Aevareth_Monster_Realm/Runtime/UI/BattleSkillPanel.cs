@@ -13,6 +13,8 @@ namespace Aevareth.UI
     {
         [SerializeField] private Button[] _moveButtons = new Button[4];
         [SerializeField] private Text[] _moveLabels = new Text[4];
+        [SerializeField] private BattleSkillCardView[] _moveCards = new BattleSkillCardView[4];
+        [SerializeField] private BattleSkillPresentationCatalog _catalog;
         [SerializeField] private Text _title;
         [SerializeField] private Text _energy;
         [SerializeField] private Text _hint;
@@ -88,7 +90,7 @@ namespace Aevareth.UI
         public void Refresh()
         {
             if (_battle == null) return;
-            SetText(_title, _battle.PlayerElement.ToString().ToUpperInvariant() + " SKILLS");
+            SetText(_title, "EQUIPPED SKILLS");
             SetText(_energy, "ENERGY  " + _battle.PlayerEnergy + " / " + _battle.PlayerMaxEnergy + " EP");
             bool affordable = false;
             for (int i = 0; i < 4; i++)
@@ -98,6 +100,11 @@ namespace Aevareth.UI
                 affordable |= available;
                 if (_moveButtons != null && i < _moveButtons.Length && _moveButtons[i] != null)
                     _moveButtons[i].interactable = available && !_selecting;
+                if (_moveCards != null && i < _moveCards.Length && _moveCards[i] != null)
+                {
+                    _moveCards[i].Refresh(_battle, i, _catalog, _selecting);
+                    continue;
+                }
                 if (_moveLabels == null || i >= _moveLabels.Length || _moveLabels[i] == null) continue;
                 if (!exists)
                 {
@@ -105,14 +112,14 @@ namespace Aevareth.UI
                     continue;
                 }
                 BattleSkill skill = _battle.Skills[i];
-                _moveLabels[i].text = skill.DisplayName + "\n" + skill.EnergyCost + " EP  |  " +
-                    skill.PowerPercent + "% power\n" + _battle.PreviewSkillDamage(i) + " damage" +
-                    (!available ? "  |  Low energy" : "");
+                _moveLabels[i].text = skill.DisplayName + "\n" + Elements.DisplayName(skill.Element) + " · " +
+                    skill.EnergyCost + " EP · " + skill.Kind + "\n" +
+                    BattleSkillCardView.EffectHint(skill, _battle.PreviewSkillDamage(i), _battle.PlayerMaxHp) + "\n" +
+                    BattleSkillCardView.AffinityHint(skill, _battle.EnemyElement) + " · " +
+                    BattleSkillCardView.AvailabilityHint(_battle, i, _selecting);
             }
-            string matchup = _battle.SkillEffectiveness > 1f ? "Element advantage: +25% damage."
-                : _battle.SkillEffectiveness < 1f ? "Element resistance: -25% damage." : "Neutral element matchup.";
-            SetText(_hint, affordable ? matchup + " Choose one move. Cancel returns without using a turn."
-                : "Not enough energy. Cancel and Fight to restore 15 EP. " + matchup);
+            SetText(_hint, affordable ? "Normal-hit damage shown. Fight restores 15 EP."
+                : "Fight restores 15 EP; cooldowns recover as turns pass.");
             ConfigureNavigation();
         }
 
@@ -151,7 +158,8 @@ namespace Aevareth.UI
                 return;
             }
             GameObject selected = EventSystem.current.currentSelectedGameObject;
-            if (selected == null || !selected.transform.IsChildOf(transform)) FocusFirst();
+            if (selected == null || !selected.transform.IsChildOf(transform) ||
+                selected.TryGetComponent<Selectable>(out var selectable) && !selectable.IsInteractable()) FocusFirst();
         }
 
         private void FocusFirst()
@@ -169,31 +177,32 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
-            // Find neighbors without allocating a list each time the state is refreshed.
             for (int i = 0; i < 5; i++)
             {
                 Button current = NavigationButton(i);
                 if (current == null) continue;
-                Button previous = current;
-                Button next = current;
-                for (int step = 1; step < 5; step++)
-                {
-                    Button candidate = NavigationButton((i + step) % 5);
-                    if (candidate != null && candidate.interactable) { next = candidate; break; }
-                }
-                for (int step = 1; step < 5; step++)
-                {
-                    Button candidate = NavigationButton((i + 5 - step) % 5);
-                    if (candidate != null && candidate.interactable) { previous = candidate; break; }
-                }
+                Button horizontal = i < 4 ? AvailableButton(i ^ 1, current) : current;
+                Button up = i == 4 ? FirstAvailable(2, 3, 0, 1) : i < 2 ? _closeButton : AvailableButton(i - 2, _closeButton);
+                Button down = i == 4 ? FirstAvailable(0, 1, 2, 3) : i < 2 ? AvailableButton(i + 2, _closeButton) : _closeButton;
                 current.navigation = new Navigation
                 {
                     mode = Navigation.Mode.Explicit,
-                    selectOnUp = previous, selectOnLeft = previous,
-                    selectOnDown = next, selectOnRight = next
+                    selectOnUp = up != null ? up : current,
+                    selectOnDown = down != null ? down : current,
+                    selectOnLeft = horizontal,
+                    selectOnRight = horizontal
                 };
             }
         }
+
+        private Button AvailableButton(int index, Button fallback)
+        {
+            Button candidate = NavigationButton(index);
+            return candidate != null && candidate.interactable ? candidate : fallback;
+        }
+
+        private Button FirstAvailable(int first, int second, int third, int fourth) =>
+            AvailableButton(first, AvailableButton(second, AvailableButton(third, AvailableButton(fourth, _closeButton))));
 
         private Button NavigationButton(int index) => index == 4 ? _closeButton
             : _moveButtons != null && index < _moveButtons.Length ? _moveButtons[index] : null;

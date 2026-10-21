@@ -417,7 +417,7 @@ namespace Aevareth.Editor
             Outline navOutline = nav.gameObject.AddComponent<Outline>();
             navOutline.effectColor = new Color(0.44f, 0.70f, 0.71f, 0.75f);
             navOutline.effectDistance = new Vector2(2f, -2f);
-            string[] labels = { "Home", "Map", "Explore", "Monsters", "More" };
+            string[] labels = { "Home", "Map", "Explore", "Monsters", "Journal" };
             string[] names = { "MapHomeButton", "MapTabButton", "MapExploreButton", "MapMonstersButton", "MapMoreButton" };
             var buttons = new Button[5];
             var tabLabels = new Text[5];

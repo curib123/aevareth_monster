@@ -141,7 +141,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TrySetActiveMonster(capture.Id, starter.Id, new[] { starter, capture }), Is.True);
 
             var loaded = new WorldSession(_savePath);
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(6));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(8));
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
             Assert.That(loaded.Progress.HasStoryFlag("guide-met"), Is.True);
@@ -266,7 +266,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":7,\"activeMonsterId\":\"aquafin\"}")]
+        [TestCase("{\"version\":9,\"activeMonsterId\":\"aquafin\"}")]
         [TestCase("{\"version\":3,\"coins\":-1}")]
         [TestCase("{\"version\":3,\"currentNodes\":[{\"mapId\":\"meadow\",\"nodeId\":\"\"}]}")]
         [TestCase("{\"version\":3,\"activeMonsterId\":\"   \"}")]

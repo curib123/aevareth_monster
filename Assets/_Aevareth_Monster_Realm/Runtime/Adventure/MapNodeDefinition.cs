@@ -41,6 +41,7 @@ namespace Aevareth.Adventure
         public Sprite Portrait;
         [TextArea] public string Dialogue;
         public MonsterDefinition TrainerMonster;
+        public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
         public int Level = 5;
     }
 }

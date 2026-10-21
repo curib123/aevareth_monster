@@ -29,6 +29,10 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _energyFill;
         [SerializeField] private BattleSkillPanel _skillPanel;
         [SerializeField] private BattleSkillGraphic _skillEffect;
+        [SerializeField] private BattleCinematicPlayer _cinematicPlayer;
+        [SerializeField] private Text _enemyIntent;
+        [SerializeField] private Text _enemyStatus;
+        [SerializeField] private Text _playerStatus;
         [SerializeField] private Text _message;
         [SerializeField] private Text _feedback;
         [SerializeField] private RectTransform _captureOrb;
@@ -44,6 +48,10 @@ namespace Aevareth.UI
         [SerializeField] private Text _growthProgress;
         [SerializeField] private RectTransform _growthFill;
         [SerializeField] private Button _returnButton;
+        [SerializeField] private GameObject _evolutionCelebration;
+        [SerializeField] private Image _evolutionBeforeArt;
+        [SerializeField] private Image _evolutionAfterArt;
+        [SerializeField] private Text _evolutionCaption;
         [SerializeField] private string _mapScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
 
@@ -59,11 +67,13 @@ namespace Aevareth.UI
         private bool _loading;
         private int _coinsBeforeBattle;
         private int _experienceBeforeBattle;
+        private bool _growthPresented;
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
         private Button[] _boundButtons;
 
         public BattleState State => _battle;
+        public bool ReducedMotion => _cinematicPlayer != null && _cinematicPlayer.ReducedMotion;
 
         private void OnEnable()
         {
@@ -89,8 +99,15 @@ namespace Aevareth.UI
             UnbindButtons();
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
-            if (!_initialized) return;
+            if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
+            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
+            if (_evolutionAfterArt != null)
+            {
+                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
+                _evolutionAfterArt.color = Color.white;
+            }
             StopAllCoroutines();
+            if (!_initialized) return;
             _busy = false;
             ResetArt();
         }
@@ -98,6 +115,13 @@ namespace Aevareth.UI
         private void Update()
         {
             if (!_initialized || _busy || _battle == null || _battle.IsOver) return;
+            if (ReducedMotion)
+            {
+                if (_enemyArt != null) _enemyArt.rectTransform.localScale = Vector3.one;
+                if (_playerArt != null) _playerArt.rectTransform.localScale = Vector3.one;
+                if (_stageLayout != null) _stageLayout.SyncGrounding();
+                return;
+            }
             float time = Time.unscaledTime;
             if (_enemyArt != null)
                 _enemyArt.rectTransform.localScale = BreathScale(time * 1.7f);
@@ -146,10 +170,9 @@ namespace Aevareth.UI
 
             try
             {
-                _battle = new BattleState(player, _encounter.Enemy, _encounter.IsTrainer, Environment.TickCount,
-                    _world.Progress.GetMonsterLevel(player.Id), _encounter.Level);
+                _battle = _world.CreateBattle(root.Profile.StarterId, _monsters, Environment.TickCount);
             }
-            catch (ArgumentException)
+            catch (Exception exception) when (exception is ArgumentException || exception is InvalidOperationException)
             {
                 SetText(_resultTitle, "Encounter unavailable");
                 SetText(_resultDescription, "This encounter needs a healthy companion. Return to the map and choose another location.");
@@ -162,9 +185,9 @@ namespace Aevareth.UI
             if (_background != null && _encounter.Map != null && _encounter.Map.BattleArt != null)
                 _background.sprite = _encounter.Map.BattleArt;
             if (TryGetComponent<PortraitFrame>(out var frame)) frame.ApplyLayout();
-            SetArt(_enemyArt, _encounter.Enemy.Front);
-            SetArt(_playerArt, player.Back != null ? player.Back : player.Front);
-            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, _encounter.Enemy, player);
+            SetArt(_enemyArt, _encounter.Enemy.GetFrontForLevel(_battle.EnemyLevel));
+            SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
+            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, _encounter.Enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             // Configure fits each visible silhouette and moves its pivot to the feet.
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -230,8 +253,6 @@ namespace Aevareth.UI
         private IEnumerator PerformAction(BattleAction action, int skillIndex = -1)
         {
             _busy = true;
-            int previousEnemyHp = _battle.EnemyHp;
-            int previousPlayerHp = _battle.PlayerHp;
             switch (action)
             {
                 case BattleAction.Attack: _battle.Attack(false); break;
@@ -248,7 +269,7 @@ namespace Aevareth.UI
             }
             // Resolve before yielding so disabling or unloading the view cannot skip saved battle results.
             if (_battle.IsOver) ResolveResult();
-            Refresh();
+            Refresh(false);
             SetControls(false);
             SetText(_message, _battle.LastMessage);
             if (action == BattleAction.Capture)
@@ -257,64 +278,84 @@ namespace Aevareth.UI
             }
             else if (action == BattleAction.Skill)
             {
-                yield return AnimateSkill(skillIndex, previousEnemyHp - _battle.EnemyHp);
+                SetText(_message, _battle.Skills[skillIndex].DisplayName);
+                yield return AnimateResolvedSkill(_battle.Skills[skillIndex], _playerArt, _enemyArt,
+                    false, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
+                    _battle.PlayerHpAfterPlayerAction, _battle.EnemyHpAfterPlayerAction);
             }
             else if (action != BattleAction.Retreat)
             {
                 yield return AnimateStrike(_playerArt, _playerOrigin, new Vector2(65f, 65f),
-                    _enemyArt, previousEnemyHp - _battle.EnemyHp, action == BattleAction.Skill);
+                    _enemyArt, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
             }
-            if (previousPlayerHp > _battle.PlayerHp && !_battle.Captured)
-                yield return AnimateStrike(_enemyArt, _enemyOrigin, new Vector2(-45f, -45f),
-                    _playerArt, previousPlayerHp - _battle.PlayerHp, false);
+            SetDisplayedHp(_battle.PlayerHpAfterPlayerAction, _battle.EnemyHpAfterPlayerAction);
+            if (_battle.LastEnemyActed && !_battle.Captured)
+            {
+                if (_battle.LastEnemySkill != null)
+                {
+                    SetText(_message, _battle.LastEnemySkill.DisplayName);
+                    yield return AnimateResolvedSkill(_battle.LastEnemySkill, _enemyArt, _playerArt,
+                        true, _battle.LastEnemyDamage, _battle.LastEnemyCritical, _battle.PlayerHp, _battle.EnemyHp);
+                }
+                else
+                    yield return AnimateStrike(_enemyArt, _enemyOrigin, new Vector2(-45f, -45f),
+                        _playerArt, _battle.LastEnemyDamage, _battle.LastEnemyCritical);
+            }
             _busy = false;
             ResetArt();
             Refresh();
+            SetText(_message, _battle.LastMessage);
             if (_battle.IsOver) ShowResult();
             else if (EventSystem.current != null && _fightButton != null)
                 EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
         }
 
-        private IEnumerator AnimateSkill(int index, int damage)
+        private IEnumerator AnimateResolvedSkill(BattleSkill skill, Image caster, Image target,
+            bool enemyCaster, int damage, bool critical, int playerHp, int enemyHp)
         {
-            const float duration = 0.8f;
-            BattleSkill skill = _battle.Skills[index];
-            float elapsed = 0f;
-            while (elapsed < duration)
+            bool updated = false;
+            if (_cinematicPlayer != null)
             {
-                elapsed += Time.unscaledDeltaTime;
-                float progress = Mathf.Clamp01(elapsed / duration);
-                float cast = Mathf.Sin(Mathf.Clamp01(progress / 0.62f) * Mathf.PI);
-                float impact = progress < 0.62f ? 0f : Mathf.Sin((progress - 0.62f) / 0.38f * Mathf.PI);
-                if (_playerArt != null)
+                IEnumerator cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout,
+                    enemyCaster, damage, critical);
+                try
                 {
-                    _playerArt.rectTransform.anchoredPosition = _playerOrigin + new Vector2(18f, 12f) * cast;
-                    _playerArt.rectTransform.localScale = Vector3.one * (1f + cast * 0.055f);
+                    while (cast.MoveNext())
+                    {
+                        if (!updated && _cinematicPlayer.NormalizedTime >= 0.53f)
+                        {
+                            updated = true;
+                            SetDisplayedHp(playerHp, enemyHp);
+                        }
+                        yield return cast.Current;
+                    }
                 }
-                if (_enemyArt != null)
-                    _enemyArt.color = Color.Lerp(Color.white, BattleSkillGraphic.ElementColor(skill.Element), impact * 0.7f);
-                if (_skillEffect != null)
-                    _skillEffect.Preview(skill.Element, VisualCenter(_playerArt, _playerOrigin),
-                        VisualCenter(_enemyArt, _enemyOrigin), progress, skill.PowerPercent);
-                if (_hitFlash != null)
-                {
-                    Color tint = BattleSkillGraphic.ElementColor(skill.Element);
-                    tint.a = impact * 0.1f;
-                    _hitFlash.color = tint;
-                }
-                if (_feedback != null)
-                {
-                    _feedback.gameObject.SetActive(progress >= 0.62f);
-                    _feedback.text = damage > 0 ? "-" + damage : string.Empty;
-                    _feedback.color = BattleSkillGraphic.ElementColor(skill.Element);
-                    Vector2 top = _stageLayout != null ? _stageLayout.VisualTop(_enemyArt) : _enemyOrigin + Vector2.up * 190f;
-                    _feedback.rectTransform.anchoredPosition = new Vector2(top.x,
-                        Mathf.Min(1595f, top.y + 30f + impact * 20f));
-                }
-                if (_stageLayout != null) _stageLayout.SyncGrounding();
-                yield return null;
+                finally { (cast as IDisposable)?.Dispose(); }
             }
-            ResetArt();
+            else
+            {
+                // Legacy scenes retain a complete presentation until explicitly rebuilt.
+                float elapsed = 0f;
+                const float duration = 1.1f;
+                bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                Vector2 from = VisualCenter(caster, enemyCaster ? _enemyOrigin : _playerOrigin);
+                Vector2 to = self ? from : VisualCenter(target, enemyCaster ? _playerOrigin : _enemyOrigin);
+                while (elapsed < duration)
+                {
+                    float time = Mathf.Clamp01(elapsed / duration);
+                    if (_skillEffect != null) _skillEffect.Present(skill.Element, skill.Kind, from, to, time,
+                        skill.PowerPercent, ReducedMotion, damage == 0 && !self);
+                    if (!updated && time >= 0.53f)
+                    {
+                        updated = true;
+                        SetDisplayedHp(playerHp, enemyHp);
+                    }
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                if (_skillEffect != null) _skillEffect.ResetEffect();
+            }
+            if (!updated) SetDisplayedHp(playerHp, enemyHp);
         }
 
         private Vector2 VisualCenter(Image art, Vector2 fallback) => _stageLayout != null
@@ -327,7 +368,7 @@ namespace Aevareth.UI
             if (_feedback != null)
             {
                 _feedback.gameObject.SetActive(true);
-                _feedback.text = damage > 0 ? "-" + damage : "";
+                _feedback.text = damage > 0 ? (special ? "CRITICAL\n" : string.Empty) + "-" + damage : "BLOCK";
                 _feedback.color = special ? new Color(1f, 0.84f, 0.35f) : Color.white;
                 Vector2 targetTop = _stageLayout != null ? _stageLayout.VisualTop(target)
                     : target == _enemyArt ? _enemyOrigin + Vector2.up * 190f : _playerOrigin + Vector2.up * 150f;
@@ -338,14 +379,14 @@ namespace Aevareth.UI
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float pulse = Mathf.Sin(t * Mathf.PI);
+                float pulse = ReducedMotion ? 0f : Mathf.Sin(t * Mathf.PI);
                 if (attacker != null)
                 {
                     attacker.rectTransform.anchoredPosition = origin + direction * pulse;
                     attacker.rectTransform.localScale = Vector3.one * (1f + pulse * (special ? 0.09f : 0.035f));
                 }
-                if (target != null) target.color = Color.Lerp(Color.white, new Color(1f, 0.4f, 0.35f), pulse * 0.75f);
-                if (_hitFlash != null) _hitFlash.color = new Color(0.2f, 0.85f, 1f, special ? pulse * 0.15f : 0f);
+                if (target != null) target.color = Color.Lerp(Color.white, new Color(1f, 0.4f, 0.35f), pulse * 0.4f);
+                if (_hitFlash != null) _hitFlash.color = Color.clear;
                 if (_stageLayout != null) _stageLayout.SyncGrounding();
                 yield return null;
             }
@@ -366,14 +407,14 @@ namespace Aevareth.UI
                 if (_enemyArt != null)
                 {
                     _enemyArt.color = Color.Lerp(Color.white, new Color(0.3f, 0.9f, 1f, _battle.Captured ? 0.2f : 1f), t);
-                    if (_battle.Captured) _enemyArt.rectTransform.localScale = Vector3.one * (1f - t * 0.8f);
+                    if (_battle.Captured && !ReducedMotion) _enemyArt.rectTransform.localScale = Vector3.one * (1f - t * 0.8f);
                 }
                 if (_captureOrb != null)
                 {
                     Vector2 to = _stageLayout != null ? _stageLayout.VisualCenter(_enemyArt) : _enemyOrigin;
-                    _captureOrb.anchoredPosition = Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
-                    _captureOrb.localScale = Vector3.one * (0.35f + Mathf.Sin(t * Mathf.PI) * 0.9f);
-                    _captureOrb.localRotation = Quaternion.Euler(0f, 0f, t * 240f);
+                    _captureOrb.anchoredPosition = ReducedMotion ? to : Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+                    _captureOrb.localScale = ReducedMotion ? Vector3.one : Vector3.one * (0.35f + Mathf.Sin(t * Mathf.PI) * 0.9f);
+                    _captureOrb.localRotation = ReducedMotion ? Quaternion.identity : Quaternion.Euler(0f, 0f, t * 240f);
                 }
                 if (_stageLayout != null) _stageLayout.SyncGrounding();
                 yield return null;
@@ -385,7 +426,7 @@ namespace Aevareth.UI
         {
             if (_resolutionAttempted || _battle == null || !_battle.IsOver || _world == null) return;
             _resolutionAttempted = true;
-            _resolved = _world.ResolveEncounter(_battle.Victory, _battle.Captured);
+            _resolved = _world.ResolveBattle(_battle);
             _saveFailed = !_resolved;
         }
 
@@ -393,6 +434,7 @@ namespace Aevareth.UI
         {
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
+            if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
             SetControls(false);
             SetGrowthVisible(false);
             if (_battle != null)
@@ -403,7 +445,7 @@ namespace Aevareth.UI
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
-                    _battle.PlayerHp <= 0 ? "Your companion needs a rest. You can challenge this node again." :
+                    _battle.PlayerHp <= 0 ? "Your companion needs recovery. Return to Lanternroot Farm, place it in a paddock, and rest for free." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
@@ -416,10 +458,21 @@ namespace Aevareth.UI
                     int experience = _world.Progress.GetMonsterExperience(_playerMonster.Id);
                     ShowGrowth(_playerMonster, _experienceBeforeBattle, experience,
                         Math.Max(0, experience - _experienceBeforeBattle));
+                    if (!_growthPresented && Application.isPlaying && isActiveAndEnabled)
+                    {
+                        // The result is already committed. Re-enabling this view cannot replay a reward.
+                        _growthPresented = true;
+                        StartCoroutine(AnimateCommittedGrowth(_playerMonster, _experienceBeforeBattle, experience));
+                    }
                 }
             }
             if (_resultPanel != null) _resultPanel.SetActive(true);
             if (_returnButton != null) _returnButton.interactable = !_loading;
+            if (_returnButton != null)
+            {
+                Text label = _returnButton.GetComponentInChildren<Text>();
+                if (label != null) label.text = _battle != null && _battle.PlayerHp <= 0 ? "RETURN TO FARM" : "RETURN TO MAP";
+            }
             if (EventSystem.current != null && _returnButton != null)
                 EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
         }
@@ -429,7 +482,7 @@ namespace Aevareth.UI
             if (!isActiveAndEnabled || _loading || _busy || (_battle != null && !_battle.IsOver)) return;
             if (_saveFailed)
             {
-                _resolved = _world.ResolveEncounter(_battle.Victory, _battle.Captured);
+                _resolved = _world.ResolveBattle(_battle);
                 _saveFailed = !_resolved;
                 if (_saveFailed)
                 {
@@ -439,7 +492,9 @@ namespace Aevareth.UI
                 ShowResult();
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
-            if (string.IsNullOrWhiteSpace(_mapScenePath) || !Application.CanStreamedLevelBeLoaded(_mapScenePath))
+            string destination = _battle != null && _battle.PlayerHp <= 0
+                ? "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity" : _mapScenePath;
+            if (string.IsNullOrWhiteSpace(destination) || !Application.CanStreamedLevelBeLoaded(destination))
             {
                 SetText(_resultDescription, "The world map is unavailable. Please try again.");
                 Debug.LogError("Adventure world map scene is not enabled: " + _mapScenePath, this);
@@ -449,8 +504,8 @@ namespace Aevareth.UI
             if (_returnButton != null) _returnButton.interactable = false;
             try
             {
-                if (_battle != null) _world.RequestExplorationReturn();
-                if (SceneManager.LoadSceneAsync(_mapScenePath, LoadSceneMode.Single) == null)
+                if (_battle != null && _battle.PlayerHp > 0) _world.RequestExplorationReturn();
+                if (SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the world map.");
             }
             catch (Exception exception)
@@ -463,17 +518,38 @@ namespace Aevareth.UI
             }
         }
 
-        private void Refresh()
+        private void Refresh() => Refresh(true);
+
+        private void Refresh(bool updateHealth)
         {
             if (_battle == null) return;
-            SetText(_enemyHp, $"{_battle.EnemyHp} / {_battle.EnemyMaxHp}");
-            SetText(_playerHp, $"{_battle.PlayerHp} / {_battle.PlayerMaxHp}");
-            SetFill(_enemyHpFill, _battle.EnemyHp, _battle.EnemyMaxHp);
-            SetFill(_playerHpFill, _battle.PlayerHp, _battle.PlayerMaxHp);
+            if (updateHealth) SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
+            if (updateHealth)
+            {
+                SetText(_enemyIntent, "INTENT: " + _battle.EnemyIntent);
+                SetText(_enemyStatus, "EP " + _battle.EnemyEnergy + " / " + _battle.EnemyMaxEnergy +
+                    (string.IsNullOrEmpty(_battle.EnemyStatusSummary) ? string.Empty : "  ·  " + _battle.EnemyStatusSummary));
+                SetText(_playerStatus, _battle.PlayerStatusSummary);
+            }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
             SetFill(_energyFill, _battle.PlayerEnergy, _battle.PlayerMaxEnergy);
             if (_skillPanel != null && _skillPanel.IsOpen) _skillPanel.Refresh();
+            if (_captureButton != null)
+            {
+                Text label = _captureButton.GetComponentInChildren<Text>();
+                if (label != null) label.text = _encounter != null && _encounter.IsTrainer ? "BONDED COMPANION" :
+                    "CAPTURE  " + Mathf.RoundToInt((float)_battle.CaptureChance * 100f) + "%";
+            }
             SetControls(isActiveAndEnabled && !_busy && !_loading && !_battle.IsOver);
+        }
+
+        private void SetDisplayedHp(int playerHp, int enemyHp)
+        {
+            if (_battle == null) return;
+            SetText(_enemyHp, $"{enemyHp} / {_battle.EnemyMaxHp}");
+            SetText(_playerHp, $"{playerHp} / {_battle.PlayerMaxHp}");
+            SetFill(_enemyHpFill, enemyHp, _battle.EnemyMaxHp);
+            SetFill(_playerHpFill, playerHp, _battle.PlayerMaxHp);
         }
 
         private void SetControls(bool enabled)
@@ -501,7 +577,13 @@ namespace Aevareth.UI
             }
             if (_hitFlash != null) _hitFlash.color = Color.clear;
             if (_skillEffect != null) _skillEffect.ResetEffect();
-            if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
+            if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
+            if (_captureOrb != null)
+            {
+                _captureOrb.gameObject.SetActive(false);
+                _captureOrb.localScale = Vector3.one;
+                _captureOrb.localRotation = Quaternion.identity;
+            }
             if (_feedback != null) _feedback.gameObject.SetActive(false);
             if (_stageLayout != null) _stageLayout.SyncGrounding();
         }
@@ -538,9 +620,9 @@ namespace Aevareth.UI
                 MonsterGrowth.LevelFromExperience(playerExperience), enemyLevel);
             if (TryGetComponent<PortraitFrame>(out var frame)) frame.ApplyLayout();
             if (_background != null && map != null) _background.sprite = map.BattleArt;
-            SetArt(_enemyArt, enemy.Front);
-            SetArt(_playerArt, player.Back != null ? player.Back : player.Front);
-            if (_stageLayout != null) _stageLayout.Configure(map, enemy, player);
+            SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
+            SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
+            if (_stageLayout != null) _stageLayout.Configure(map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
             SetText(_encounterType, "WILD ENCOUNTER");
@@ -569,6 +651,7 @@ namespace Aevareth.UI
             SetText(_resultTitle, "Victory");
             SetText(_resultDescription, "The path ahead is now open.\n+20 coins earned.");
             ShowGrowth(player, previousExperience, newExperience, awarded);
+            ShowEvolution(player, previousExperience, newExperience);
             if (_resultPanel != null) _resultPanel.SetActive(true);
             if (_returnButton != null) _returnButton.interactable = true;
         }
@@ -577,18 +660,26 @@ namespace Aevareth.UI
         {
             int previousLevel = MonsterGrowth.LevelFromExperience(previousExperience);
             int level = MonsterGrowth.LevelFromExperience(newExperience);
-            int hp = MonsterGrowth.ScaleMaxHp(player.MaxHp, level);
-            int attack = MonsterGrowth.ScaleAttack(player.Attack, level);
+            StatAllocation allocation = _world != null ? _world.Progress.GetAllocation(player.Id) : default;
+            MonsterStats current = MonsterStats.For(player, level, allocation);
+            MonsterStats previous = MonsterStats.For(player, previousLevel, allocation);
+            int hp = current.MaxHp;
+            int attack = current.Offence;
             string name = string.IsNullOrWhiteSpace(player.DisplayName) ? player.Id : player.DisplayName;
             string levelChange = level > previousLevel ? $"Lv. {previousLevel} → {level}" : "Lv. " + level;
-            string stats = $"HP {hp}    ATK {attack}";
+            string stats = $"HP {hp}    OFF {attack}    DEF {current.Defence}";
             if (level > previousLevel)
             {
-                int hpGain = hp - MonsterGrowth.ScaleMaxHp(player.MaxHp, previousLevel);
-                int attackGain = attack - MonsterGrowth.ScaleAttack(player.Attack, previousLevel);
-                stats = $"LEVEL UP!  HP {hp} (+{hpGain})    ATK {attack} (+{attackGain})";
+                int hpGain = hp - previous.MaxHp;
+                int attackGain = attack - previous.Offence;
+                stats = $"LEVEL UP!  HP {hp} (+{hpGain})    OFF {attack} (+{attackGain})";
             }
-            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}");
+            if (player.GetEvolutionStage(level) > player.GetEvolutionStage(previousLevel))
+                stats = $"EVOLVED TO STAGE {player.GetEvolutionStage(level)}!  HP {hp}    OFF {attack}";
+            int stageCount = Math.Max(1, player.EvolutionFront?.Length ?? 0);
+            int points = Math.Max(0, MonsterGrowth.PointBudget(level, stageCount) - MonsterGrowth.PointBudget(previousLevel, stageCount));
+            string pointsText = points == 1 ? "stat point earned" : "stat points earned";
+            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}\n+{points} {pointsText} · Train from Companions");
             bool atCap = level >= MonsterGrowth.MaxLevel;
             int progress = MonsterGrowth.ExperienceIntoLevel(newExperience);
             int span = MonsterGrowth.ExperienceToNextLevel(newExperience);
@@ -597,8 +688,91 @@ namespace Aevareth.UI
             SetGrowthVisible(true);
         }
 
+        private IEnumerator AnimateCommittedGrowth(MonsterDefinition player, int previousExperience, int newExperience)
+        {
+            int cursor = Math.Max(0, previousExperience);
+            int target = Math.Min(MonsterGrowth.MaxExperience, Math.Max(cursor, newExperience));
+            int levels = MonsterGrowth.LevelFromExperience(target) - MonsterGrowth.LevelFromExperience(cursor);
+            float segmentDuration = Mathf.Min(2.2f, 0.65f + levels * 0.25f) / (levels + 1f);
+            while (cursor < target)
+            {
+                int level = MonsterGrowth.LevelFromExperience(cursor);
+                if (level >= MonsterGrowth.MaxLevel) break;
+                int nextLevel = MonsterGrowth.ExperienceForLevel(level + 1);
+                int end = Math.Min(target, nextLevel);
+                int start = cursor;
+                float elapsed = 0f;
+                while (elapsed < segmentDuration)
+                {
+                    float time = Mathf.Clamp01(elapsed / segmentDuration);
+                    int displayed = Mathf.RoundToInt(Mathf.Lerp(start, end, Mathf.SmoothStep(0f, 1f, time)));
+                    int baseXp = MonsterGrowth.ExperienceForLevel(level);
+                    int span = nextLevel - baseXp;
+                    SetText(_growthProgress, $"Lv. {level}   XP {displayed - baseXp} / {span}");
+                    SetFill(_growthFill, displayed - baseXp, span);
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                cursor = end;
+            }
+            ShowGrowth(player, previousExperience, newExperience, Math.Max(0, newExperience - previousExperience));
+            int oldLevel = MonsterGrowth.LevelFromExperience(previousExperience);
+            int newLevel = MonsterGrowth.LevelFromExperience(newExperience);
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                int milestone = stage == 1 ? 10 : stage == 2 ? 20 : stage == 3 ? 40 : 80;
+                if (oldLevel >= milestone || newLevel < milestone) continue;
+                if (!ShowEvolution(player, MonsterGrowth.ExperienceForLevel(milestone - 1),
+                    MonsterGrowth.ExperienceForLevel(milestone))) continue;
+                yield return AnimateEvolution();
+            }
+        }
+
+        private IEnumerator AnimateEvolution()
+        {
+            float age = 0f;
+            float duration = ReducedMotion ? 1f : 1.8f;
+            while (age < duration)
+            {
+                if (_evolutionAfterArt != null)
+                {
+                    float blend = Mathf.SmoothStep(0f, 1f, age / 0.55f);
+                    _evolutionAfterArt.color = new Color(1f, 1f, 1f, blend);
+                    _evolutionAfterArt.rectTransform.localScale = Vector3.one * (ReducedMotion ? 1f : 0.93f + blend * 0.07f);
+                }
+                age += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            if (_evolutionAfterArt != null)
+            {
+                _evolutionAfterArt.color = Color.white;
+                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
+            }
+            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
+        }
+
+        private bool ShowEvolution(MonsterDefinition player, int previousExperience, int newExperience)
+        {
+            int oldLevel = MonsterGrowth.LevelFromExperience(previousExperience);
+            int newLevel = MonsterGrowth.LevelFromExperience(newExperience);
+            bool evolved = player.GetEvolutionStage(newLevel) > player.GetEvolutionStage(oldLevel);
+            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(evolved);
+            if (!evolved) return false;
+            SetArt(_evolutionBeforeArt, player.GetFrontForLevel(oldLevel));
+            SetArt(_evolutionAfterArt, player.GetFrontForLevel(newLevel));
+            if (_evolutionAfterArt != null)
+            {
+                _evolutionAfterArt.color = Color.white;
+                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
+            }
+            SetText(_evolutionCaption, $"Stage {player.GetEvolutionStage(oldLevel)} → {player.GetEvolutionStage(newLevel)}\n" +
+                player.DisplayName + " has evolved! +5 points for each new form.");
+            return true;
+        }
+
         private void SetGrowthVisible(bool visible)
         {
+            if (!visible && _evolutionCelebration != null) _evolutionCelebration.SetActive(false);
             if (_growthSummary != null) _growthSummary.gameObject.SetActive(visible);
             if (_growthProgress != null) _growthProgress.gameObject.SetActive(visible);
             if (_growthFill != null)

@@ -19,6 +19,7 @@ namespace Aevareth.UI
         [SerializeField] private Text _summary;
         [SerializeField] private Text _status;
         [SerializeField] private Text _emptyLabel;
+        [SerializeField] private CompanionTrainingView _trainingView;
 
         private sealed class Row
         {
@@ -27,6 +28,8 @@ namespace Aevareth.UI
             public Image Border;
             public Text Indicator;
             public UnityAction Listener;
+            public Button TrainingButton;
+            public UnityAction TrainingListener;
         }
 
         private static readonly Color Gold = new Color(0.91f, 0.79f, 0.53f);
@@ -40,12 +43,17 @@ namespace Aevareth.UI
         private Action _closed;
         private Button _listeningCloseButton;
         private GameObject _lastFocus;
+        private string _trainingMonsterId;
+        private int _trainingClosedFrame = -1;
 
         public bool IsOpen { get; private set; }
+        public CompanionTrainingView TrainingView => _trainingView;
 
         public void Open(WorldSession session, string starterId, MonsterDefinition[] catalog,
             Action selectionChanged, Action closed)
         {
+            if (_trainingView != null) _trainingView.Close();
+            _trainingClosedFrame = -1;
             _session = session;
             _starterId = starterId;
             _catalog = catalog ?? Array.Empty<MonsterDefinition>();
@@ -63,7 +71,7 @@ namespace Aevareth.UI
 
         public bool TrySelectCompanion(string monsterId)
         {
-            if (!IsOpen || _session == null) return false;
+            if (!IsOpen || _session == null || (_trainingView != null && _trainingView.IsOpen)) return false;
             if (!_session.TrySetActiveMonster(monsterId, _starterId, _catalog))
             {
                 SetStatus("Your companion could not be changed. " + _session.LastError, true);
@@ -76,10 +84,49 @@ namespace Aevareth.UI
             return true;
         }
 
+        public bool TryOpenTraining(string monsterId)
+        {
+            if (!IsOpen || _session == null || _trainingView == null || _trainingView.IsOpen) return false;
+            foreach (Row row in _rows)
+            {
+                if (row.Monster.Id != monsterId) continue;
+                _trainingMonsterId = monsterId;
+                if (_scroll != null) { _scroll.StopMovement(); _scroll.enabled = false; }
+                _trainingView.Open(_session, _starterId, _catalog, monsterId, OnTrainingChanged, OnTrainingClosed);
+                return true;
+            }
+            return false;
+        }
+
+        private void OnTrainingChanged()
+        {
+            foreach (Row row in _rows) RefreshRow(row);
+            RefreshActive();
+            _selectionChanged?.Invoke();
+        }
+
+        private void OnTrainingClosed()
+        {
+            // Both overlays observe the same Cancel action; only the top one closes this frame.
+            _trainingClosedFrame = Time.frameCount;
+            if (_scroll != null) _scroll.enabled = true;
+            if (!IsOpen || EventSystem.current == null) return;
+            foreach (Row row in _rows)
+                if (row.Monster.Id == _trainingMonsterId && row.TrainingButton != null)
+                {
+                    EventSystem.current.SetSelectedGameObject(row.TrainingButton.gameObject);
+                    _lastFocus = row.TrainingButton.gameObject;
+                    RevealRow((RectTransform)row.Button.transform);
+                    return;
+                }
+            FocusActive();
+        }
+
         public void Close()
         {
             if (!IsOpen) return;
             IsOpen = false;
+            if (_trainingView != null) _trainingView.Close();
             Action closed = _closed;
             _closed = null;
             _selectionChanged = null;
@@ -89,18 +136,23 @@ namespace Aevareth.UI
 
         public void OnCancel(BaseEventData eventData)
         {
+            if (_trainingView != null && _trainingView.IsOpen)
+            { _trainingView.Close(); eventData.Use(); return; }
+            if (_trainingClosedFrame == Time.frameCount) { eventData.Use(); return; }
             Close();
             eventData.Use();
         }
 
         private void OnDisable()
         {
+            bool wasOpen = IsOpen;
+            IsOpen = false;
+            if (_trainingView != null) _trainingView.Close();
             UnbindCloseButton();
             ClearRows();
             _lastFocus = null;
             // Also release Home if the overlay is disabled by its parent or another component.
-            if (!IsOpen) return;
-            IsOpen = false;
+            if (!wasOpen) return;
             Action closed = _closed;
             _closed = null;
             _selectionChanged = null;
@@ -110,6 +162,7 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!IsOpen || EventSystem.current == null) return;
+            if ((_trainingView != null && _trainingView.IsOpen) || _trainingClosedFrame == Time.frameCount) return;
             // The UI module sends Cancel to the focused Button rather than bubbling it to this view.
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel != null && input.cancel.action != null &&
@@ -127,7 +180,8 @@ namespace Aevareth.UI
             if (_lastFocus == focused) return;
             _lastFocus = focused;
             foreach (Row row in _rows)
-                if (row.Button != null && row.Button.gameObject == focused)
+                if (row.Button != null && (row.Button.gameObject == focused ||
+                    (row.TrainingButton != null && row.TrainingButton.gameObject == focused)))
                 {
                     RevealRow((RectTransform)row.Button.transform);
                     break;
@@ -153,23 +207,17 @@ namespace Aevareth.UI
                         Border = button.GetComponent<Image>(),
                         Indicator = button.transform.Find("ActiveIndicator").GetComponent<Text>()
                     };
-                    Image portrait = button.transform.Find("Portrait").GetComponent<Image>();
-                    portrait.sprite = monster.Front;
-                    portrait.enabled = monster.Front != null;
-                    int experience = _session.Progress.GetMonsterExperience(monster.Id);
-                    int level = _session.Progress.GetMonsterLevel(monster.Id);
-                    button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
-                    Text element = button.transform.Find("Element").GetComponent<Text>();
-                    element.text = monster.Element.ToString().ToUpperInvariant();
-                    element.color = ElementColor(monster.Element);
-                    button.transform.Find("Stats").GetComponent<Text>().text =
-                        "HP " + MonsterGrowth.ScaleMaxHp(monster.MaxHp, level) + "    ATK " +
-                        MonsterGrowth.ScaleAttack(monster.Attack, level) + "\n" +
-                        (level >= MonsterGrowth.MaxLevel ? "MAX LEVEL" :
-                            $"XP {MonsterGrowth.ExperienceIntoLevel(experience)} / {MonsterGrowth.ExperienceToNextLevel(experience)}");
+                    RefreshRow(row);
                     string id = monster.Id;
                     row.Listener = () => TrySelectCompanion(id);
                     button.onClick.AddListener(row.Listener);
+                    Transform training = button.transform.Find("TrainButton");
+                    if (training != null && _trainingView != null)
+                    {
+                        row.TrainingButton = training.GetComponent<Button>();
+                        row.TrainingListener = () => TryOpenTraining(id);
+                        row.TrainingButton.onClick.AddListener(row.TrainingListener);
+                    }
                     _rows.Add(row);
                     button.gameObject.SetActive(true);
                 }
@@ -186,6 +234,25 @@ namespace Aevareth.UI
             ConfigureNavigation();
         }
 
+        private void RefreshRow(Row row)
+        {
+            MonsterDefinition monster = row.Monster;
+            int level = _session.Progress.GetMonsterLevel(monster.Id);
+            int experience = _session.Progress.GetMonsterExperience(monster.Id);
+            MonsterStats stats = _session.Progress.GetMonsterStats(monster);
+            Image portrait = row.Button.transform.Find("Portrait").GetComponent<Image>();
+            portrait.sprite = monster.GetFrontForLevel(level); portrait.enabled = portrait.sprite != null;
+            row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
+            Text element = row.Button.transform.Find("Element").GetComponent<Text>();
+            element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + monster.GetEvolutionStage(level);
+            element.color = ElementColor(monster.Element);
+            row.Button.transform.Find("Stats").GetComponent<Text>().text =
+                "HP " + _session.Progress.GetMonsterHp(monster) + "/" + stats.MaxHp + "  OFF " + stats.Offence + "  DEF " + stats.Defence + "\n" +
+                (level >= MonsterGrowth.MaxLevel ? "MAX LEVEL" :
+                    $"XP {MonsterGrowth.ExperienceIntoLevel(experience)} / {MonsterGrowth.ExperienceToNextLevel(experience)}") +
+                "  ·  " + _session.Progress.GetFreeStatPoints(monster) + " free points";
+        }
+
         private void RefreshActive()
         {
             MonsterDefinition active = _session?.GetActiveMonster(_starterId, _catalog);
@@ -195,7 +262,9 @@ namespace Aevareth.UI
                 if (row.Border != null) row.Border.color = selected ? Gold : MutedGold;
                 if (row.Indicator != null)
                 {
-                    row.Indicator.text = selected ? "ACTIVE COMPANION" : "SELECT COMPANION";
+                    row.Indicator.text = _session.Progress.IsResting(row.Monster.Id) ? "AT THE FARM" :
+                        _session.Progress.GetMonsterHp(row.Monster) <= 0 ? "NEEDS RECOVERY" :
+                        selected ? "ACTIVE COMPANION" : "SELECT COMPANION";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
             }
@@ -203,20 +272,38 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
-            var buttons = new List<Button>();
-            if (_closeButton != null) buttons.Add(_closeButton);
-            foreach (Row row in _rows) buttons.Add(row.Button);
-            for (int i = 0; i < buttons.Count; i++)
+            Button first = _rows.Count > 0 ? _rows[0].Button : _closeButton;
+            Button last = _rows.Count > 0 ? _rows[_rows.Count - 1].Button : _closeButton;
+            if (_closeButton != null)
             {
-                Button previous = buttons[(i + buttons.Count - 1) % buttons.Count];
-                Button next = buttons[(i + 1) % buttons.Count];
-                buttons[i].navigation = new Navigation
+                _closeButton.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = last,
+                    selectOnDown = first,
+                    selectOnLeft = _rows.Count > 0 ? _rows[_rows.Count - 1].TrainingButton ?? last : _closeButton,
+                    selectOnRight = first
+                };
+            }
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                Row row = _rows[i];
+                Button previous = i > 0 ? _rows[i - 1].Button : _closeButton ?? last;
+                Button next = i + 1 < _rows.Count ? _rows[i + 1].Button : _closeButton ?? first;
+                row.Button.navigation = new Navigation
                 {
                     mode = Navigation.Mode.Explicit,
                     selectOnUp = previous,
                     selectOnDown = next,
-                    selectOnLeft = previous,
-                    selectOnRight = next
+                    selectOnRight = row.TrainingButton
+                };
+                if (row.TrainingButton == null) continue;
+                row.TrainingButton.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = i > 0 ? _rows[i - 1].TrainingButton ?? previous : _closeButton ?? last,
+                    selectOnDown = i + 1 < _rows.Count ? _rows[i + 1].TrainingButton ?? next : _closeButton ?? first,
+                    selectOnLeft = row.Button
                 };
             }
         }
@@ -267,6 +354,7 @@ namespace Aevareth.UI
             {
                 if (row.Button == null) continue;
                 row.Button.onClick.RemoveListener(row.Listener);
+                if (row.TrainingButton != null) row.TrainingButton.onClick.RemoveListener(row.TrainingListener);
                 row.Button.gameObject.SetActive(false);
                 if (Application.isPlaying) Destroy(row.Button.gameObject);
                 else DestroyImmediate(row.Button.gameObject);
@@ -296,6 +384,13 @@ namespace Aevareth.UI
             {
                 case MapElement.Water: return new Color(0.50f, 0.83f, 0.98f);
                 case MapElement.Fire: return new Color(1f, 0.64f, 0.43f);
+                case MapElement.Air: return new Color(.73f, .90f, .95f);
+                case MapElement.Electric: return new Color(1f, .87f, .36f);
+                case MapElement.Ice: return new Color(.64f, .90f, 1f);
+                case MapElement.Light: return new Color(1f, .94f, .68f);
+                case MapElement.Dark: return new Color(.80f, .70f, .94f);
+                case MapElement.Poison: return new Color(.80f, .66f, .91f);
+                case MapElement.Psychic: return new Color(1f, .66f, .85f);
                 default: return new Color(0.64f, 0.86f, 0.57f);
             }
         }

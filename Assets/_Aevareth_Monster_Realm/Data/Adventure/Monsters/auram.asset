@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: auram
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: auram
+  DisplayName: Auram
+  Element: 6
+  Front: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
+  Back: {fileID: -4571828015118065507, guid: ec3f42da690b70848b44eefe7ffe6064, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
+  - {fileID: -2690792559708188323, guid: db1c24919540705438f59555b49a9377, type: 3}
+  - {fileID: -2690792559708188323, guid: 1ede5c7de649678428a3938970e5d852, type: 3}
+  - {fileID: -2690792559708188323, guid: a9bd9e455a5eb87419693bc94eb5dbcd, type: 3}
+  - {fileID: -2690792559708188323, guid: abe921248f1139148870926a63eded6d, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: ec3f42da690b70848b44eefe7ffe6064, type: 3}
+  - {fileID: -4571828015118065507, guid: 5828738e91c8dcb4d903a36225ad8c68, type: 3}
+  - {fileID: -4571828015118065507, guid: 916b60789e426de42955c8d649a2c338, type: 3}
+  - {fileID: -8132373749333552003, guid: c6018b8f340e5554f9b29ded126eda07, type: 3}
+  - {fileID: -2796314236206107100, guid: 40ad56927b1062942bc933eeea7ef4e6, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1

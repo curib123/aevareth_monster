@@ -3,7 +3,10 @@ using System.Collections.Generic;
 
 namespace Aevareth.Adventure
 {
-    /// <summary>A shared skill definition. Per-battle energy belongs to BattleState.</summary>
+    public enum SkillKind { Ranged, Direct, Buff, Shield, Debuff }
+    public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison }
+
+    /// <summary>Immutable shared rules. Each definition has a reusable presentation prefab.</summary>
     public sealed class BattleSkill
     {
         public string Id { get; }
@@ -11,35 +14,82 @@ namespace Aevareth.Adventure
         public MapElement Element { get; }
         public int EnergyCost { get; }
         public int PowerPercent { get; }
+        public SkillKind Kind { get; }
+        public StatusKind Status { get; }
+        public int DurationTurns { get; }
+        public int CooldownTurns { get; }
+        public int UnlockLevel { get; }
+        public string Description { get; }
 
-        internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent)
+        internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
+            SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
+            int cooldownTurns = 0, int unlockLevel = 1)
         {
             Id = id;
             DisplayName = displayName;
             Element = element;
             EnergyCost = energyCost;
             PowerPercent = powerPercent;
+            Kind = kind;
+            Status = status;
+            DurationTurns = durationTurns;
+            CooldownTurns = cooldownTurns;
+            UnlockLevel = unlockLevel;
+            Description = Describe(kind, status, powerPercent, durationTurns);
+        }
+
+        private static string Describe(SkillKind kind, StatusKind status, int power, int duration)
+        {
+            if (kind == SkillKind.Shield) return "Block damage with a shield equal to 30% maximum HP for " + duration + " turns.";
+            string effect = status == StatusKind.Empower ? "Gain 30% offence" : status == StatusKind.Guard ? "Gain 50% defence" :
+                status == StatusKind.Focus ? "Gain 15 percentage points of critical chance" : status == StatusKind.Weaken ?
+                "Lower enemy offence by 25%" : status == StatusKind.Poison ? "Poison the enemy for 5% maximum HP each turn" : string.Empty;
+            if (kind == SkillKind.Buff) return effect + " for " + duration + " turns.";
+            string damage = power + "% offence as " + (kind == SkillKind.Direct ? "a direct strike" : "an elemental attack") + ".";
+            return string.IsNullOrEmpty(effect) ? damage : damage + " " + effect + " for " + duration + " turns.";
         }
     }
 
     public static class BattleSkills
     {
-        private static readonly IReadOnlyList<BattleSkill> Grass = Create(MapElement.Grass,
-            "Leaf Dart", "Vine Lash", "Thorn Volley", "Verdant Surge");
-        private static readonly IReadOnlyList<BattleSkill> Water = Create(MapElement.Water,
-            "Bubble Shot", "Aqua Burst", "Aqua Slash", "Tidal Wave");
-        private static readonly IReadOnlyList<BattleSkill> Fire = Create(MapElement.Fire,
-            "Ember Shot", "Flame Burst", "Blazing Claw", "Inferno Wave");
+        private static readonly Dictionary<MapElement, IReadOnlyList<BattleSkill>> Native = new Dictionary<MapElement, IReadOnlyList<BattleSkill>>();
+        private static readonly Dictionary<MapElement, IReadOnlyList<BattleSkill>> Initial = new Dictionary<MapElement, IReadOnlyList<BattleSkill>>();
+        private static readonly Dictionary<string, BattleSkill> ById = new Dictionary<string, BattleSkill>(StringComparer.Ordinal);
+        public static IReadOnlyList<BattleSkill> All { get; }
+
+        static BattleSkills()
+        {
+            string[][] names =
+            {
+                new[] { "Leaf Dart", "Vine Lash", "Grove Focus", "Root Aegis", "Thornbind", "Verdant Surge" },
+                new[] { "Bubble Shot", "Aqua Slash", "Tide Focus", "Aqua Wall", "Undertow", "Tidal Wave" },
+                new[] { "Ember Shot", "Blazing Claw", "Kindle", "Flame Ward", "Scorch", "Inferno Wave" },
+                new[] { "Gale Dart", "Sky Talon", "Tailwind", "Wind Veil", "Vacuum Bind", "Tempest Spiral" },
+                new[] { "Spark Bolt", "Thunder Claw", "Overcharge", "Static Barrier", "Voltage Drain", "Storm Lance" },
+                new[] { "Frost Shard", "Glacier Fang", "Rime Guard", "Ice Shield", "Cold Snap", "Frost Destruction" },
+                new[] { "Radiant Ray", "Dawn Strike", "Beacon Focus", "Halo Shield", "Dazzle", "Solar Chorus" },
+                new[] { "Dark Sphere", "Night Slash", "Umbral Focus", "Night Mantle", "Dread Mark", "Eclipse Collapse" },
+                new[] { "Venom Dart", "Toxic Fang", "Fungal Guard", "Spore Shield", "Virulent Bloom", "Miasma Burst" },
+                new[] { "Mind Bolt", "Astral Palm", "Clairvoyance", "Psycho Shield", "Mind Fracture", "Astral Singularity" }
+            };
+            var all = new List<BattleSkill>();
+            foreach (MapElement element in Elements.All)
+            {
+                IReadOnlyList<BattleSkill> skills = Create(element, names[(int)element]);
+                Native.Add(element, skills);
+                Initial.Add(element, Array.AsReadOnly(new[] { skills[0], skills[1], skills[2], skills[3] }));
+                foreach (BattleSkill skill in skills) { all.Add(skill); ById.Add(skill.Id, skill); }
+            }
+            All = all.AsReadOnly();
+        }
+
+        public static BattleSkill Find(string id) => id != null && ById.TryGetValue(id, out BattleSkill skill) ? skill : null;
+        public static IReadOnlyList<BattleSkill> NativeLearnset(MapElement element) => Native.TryGetValue(element, out var skills)
+            ? skills : throw new ArgumentOutOfRangeException(nameof(element));
 
         public static IReadOnlyList<BattleSkill> ForElement(MapElement element)
         {
-            switch (element)
-            {
-                case MapElement.Grass: return Grass;
-                case MapElement.Water: return Water;
-                case MapElement.Fire: return Fire;
-                default: throw new ArgumentOutOfRangeException(nameof(element), element, "Unknown battle element.");
-            }
+            return Initial.TryGetValue(element, out var skills) ? skills : throw new ArgumentOutOfRangeException(nameof(element));
         }
 
         private static IReadOnlyList<BattleSkill> Create(MapElement element, params string[] names)
@@ -48,7 +98,14 @@ namespace Aevareth.Adventure
             for (int i = 0; i < skills.Length; i++)
             {
                 string id = element.ToString().ToLowerInvariant() + "-" + names[i].ToLowerInvariant().Replace(' ', '-');
-                skills[i] = new BattleSkill(id, names[i], element, (i + 1) * 10, 125 + i * 75);
+                SkillKind kind = i == 1 ? SkillKind.Direct : i == 2 ? SkillKind.Buff : i == 3 ? SkillKind.Shield : i == 4 ? SkillKind.Debuff : SkillKind.Ranged;
+                StatusKind status = i == 2 ? (int)element % 3 == 0 ? StatusKind.Empower : (int)element % 3 == 1 ? StatusKind.Focus : StatusKind.Guard :
+                    i == 4 ? element == MapElement.Poison ? StatusKind.Poison : StatusKind.Weaken : StatusKind.None;
+                int[] costs = { 10, 15, 20, 20, 20, 40 };
+                int[] powers = { 125, 200, 0, 0, 75, 350 };
+                skills[i] = new BattleSkill(id, names[i], element, costs[i], powers[i], kind, status,
+                    i >= 2 && i <= 4 ? 3 : 0, i >= 2 && i <= 4 ? 3 : i == 5 ? 2 : 0,
+                    i == 4 ? 10 : i == 5 ? 40 : 1);
             }
             return Array.AsReadOnly(skills);
         }

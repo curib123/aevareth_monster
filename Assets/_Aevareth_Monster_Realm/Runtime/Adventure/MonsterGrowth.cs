@@ -5,13 +5,23 @@ namespace Aevareth.Adventure
     /// <summary>Shared experience thresholds and battle stat growth for every monster species.</summary>
     public static class MonsterGrowth
     {
-        public const int MaxLevel = 20;
+        public const int MaxLevel = 100;
         public static int MaxExperience => ExperienceForLevel(MaxLevel);
 
         public static int ClampLevel(int level)
         {
             return Math.Max(1, Math.Min(MaxLevel, level));
         }
+
+        public static int EvolutionStageForLevel(int level, int stageCount = 5)
+        {
+            int value = ClampLevel(level);
+            int stage = value >= 80 ? 5 : value >= 40 ? 4 : value >= 20 ? 3 : value >= 10 ? 2 : 1;
+            return Math.Min(Math.Max(1, stageCount), stage);
+        }
+
+        public static int PointBudget(int level, int stageCount = 5) => ClampLevel(level) - 1 +
+            5 * (EvolutionStageForLevel(level, stageCount) - 1);
 
         public static int ExperienceForLevel(int level)
         {
@@ -53,8 +63,10 @@ namespace Aevareth.Adventure
 
         public static int RewardExperience(int encounterLevel, bool isTrainer, bool isBoss)
         {
-            int bonus = isBoss ? 80 : isTrainer ? 30 : 0;
-            return 20 + 10 * ClampLevel(encounterLevel) + bonus;
+            // One peer wild encounter fills roughly one level. Story opponents grant a larger step,
+            // allowing the complete realm circuit to reach the final evolution without a grind wall.
+            int span = 20 * (ClampLevel(encounterLevel) + 1);
+            return isBoss ? span * 5 / 2 : isTrainer ? span * 3 / 2 : span;
         }
 
         private static int ClampExperience(int experience)

@@ -1,0 +1,2288 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: zephyr-heights
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: zephyr-heights
+  DisplayName: Zephyr Heights
+  Subtitle: WORLD IV  /  A PROMISE ON THE WIND
+  Description: Follow windborne terraces and rope bridges between soaring monasteries
+    to return a lost song to the sky bells.
+  RequiredWorldId: emberfall-peaks
+  RequiredWorldNodeId: guardian
+  Element: 3
+  Accent: {r: 0.54, g: 0.93, b: 0.86, a: 1}
+  MapArt: {fileID: 21300000, guid: 5ea0d0fed87477c4c8a4392b2e5d43fc, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 5ea0d0fed87477c4c8a4392b2e5d43fc, type: 3}
+  BattleArt: {fileID: 21300000, guid: c25c0ace11f80af448ae38bb3cf6d7f7, type: 3}
+  MapSize: {x: 3733.3333, y: 5600}
+  FieldSize: {x: 3733.3333, y: 5600}
+  EncounterPool:
+  - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+  - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+  - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+  - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+  - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Cloudstep Dock
+    Position: {x: 0.49804688, y: 0.013671875}
+    FieldPosition: {x: 0.49804688, y: 0.013671875}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/arrival
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: keeper
+    Title: Sora's Silent Bells
+    Position: {x: 0.5983117, y: 0.11436043}
+    FieldPosition: {x: 0.5983117, y: 0.11436043}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: zephyr-heights/keeper
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: zephyr-heights-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Sora, Bell Keeper
+    Portrait: {fileID: 0}
+    Dialogue: The sky bells have fallen silent. Without their call, the floating
+      terraces drift apart. Follow the pilgrim bridges, listen at the wind organ
+      and ask the guardian to lend the Gale Sigil's voice to our concord.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: path-brook
+    Title: Ribbonwind Bridge
+    Position: {x: 0.6153067, y: 0.23911905}
+    FieldPosition: {x: 0.6153067, y: 0.23911905}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/path-brook
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: wild-meadow
+    Title: Kitegrass Terrace
+    Position: {x: 0.37732154, y: 0.3278794}
+    FieldPosition: {x: 0.37732154, y: 0.3278794}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: zephyr-heights/wild-meadow
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Level: 17
+  - Id: path-bridge
+    Title: Pilgrim Span
+    Position: {x: 0.5174535, y: 0.36898947}
+    FieldPosition: {x: 0.5174535, y: 0.36898947}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/path-bridge
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: wild-canopy
+    Title: Swallowwind Orchard
+    Position: {x: 0.46932036, y: 0.43286666}
+    FieldPosition: {x: 0.46932036, y: 0.43286666}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: zephyr-heights/wild-canopy
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Level: 19
+  - Id: lorekeeper
+    Title: The Wind Organ
+    Position: {x: 0.45386526, y: 0.5106687}
+    FieldPosition: {x: 0.45386526, y: 0.5106687}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: zephyr-heights/lorekeeper
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: zephyr-heights-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Sora, Bell Keeper
+    Portrait: {fileID: 0}
+    Dialogue: A bridge holds because each rope carries another. So it is with our
+      companions. The wind organ remembers that vow; take its song to the guardian
+      above the cloud sea.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: wild-ruins
+    Title: Monastery of Open Skies
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: zephyr-heights/wild-ruins
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Level: 21
+  - Id: path-rise
+    Title: Soaring Stair
+    Position: {x: 0.44849166, y: 0.6769879}
+    FieldPosition: {x: 0.44849166, y: 0.6769879}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/path-rise
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: sentinel
+    Title: Aerie Sentinel
+    Position: {x: 0.4477953, y: 0.7520525}
+    FieldPosition: {x: 0.4477953, y: 0.7520525}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: zephyr-heights/sentinel
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: zephyr-heights-oath
+    GrantedStoryFlag: zephyr-heights-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Aerie Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    WildPool: []
+    Level: 23
+  - Id: shrine
+    Title: The Gale Belfry
+    Position: {x: 0.3868725, y: 0.83577055}
+    FieldPosition: {x: 0.3868725, y: 0.83577055}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/shrine
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: zephyr-heights-sentinel
+    GrantedStoryFlag: zephyr-heights-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 17
+  - Id: guardian
+    Title: Cloudcrown Guardian
+    Position: {x: 0.390625, y: 0.9140625}
+    FieldPosition: {x: 0.390625, y: 0.9140625}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: zephyr-heights/guardian
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: zephyr-heights-shrine
+    GrantedStoryFlag: zephyr-heights-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Cloudcrown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: A free wind may still keep a promise. Let your companion's courage
+      ring across the heights.
+    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    WildPool: []
+    Level: 25
+  - Id: trail-keeper-path-brook-1
+    Title: Ribbon Bridge
+    Position: {x: 0.6048672, y: 0.16045626}
+    FieldPosition: {x: 0.6048672, y: 0.16045626}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-keeper-path-brook-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Cloudstone Walk
+    Position: {x: 0.64598155, y: 0.20114465}
+    FieldPosition: {x: 0.64598155, y: 0.20114465}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-keeper-path-brook-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Ribbon Bridge
+    Position: {x: 0.50714725, y: 0.29685125}
+    FieldPosition: {x: 0.50714725, y: 0.29685125}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-path-brook-wild-meadow-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Ribbon Bridge
+    Position: {x: 0.39100522, y: 0.34775546}
+    FieldPosition: {x: 0.39100522, y: 0.34775546}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-path-bridge-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Cloudstone Walk
+    Position: {x: 0.45403013, y: 0.35893983}
+    FieldPosition: {x: 0.45403013, y: 0.35893983}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-path-bridge-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Ribbon Bridge
+    Position: {x: 0.6061871, y: 0.41404498}
+    FieldPosition: {x: 0.6061871, y: 0.41404498}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-path-bridge-wild-canopy-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Ribbon Bridge
+    Position: {x: 0.4623862, y: 0.45514566}
+    FieldPosition: {x: 0.4623862, y: 0.45514566}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-lorekeeper-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Cloudstone Walk
+    Position: {x: 0.5085574, y: 0.46846226}
+    FieldPosition: {x: 0.5085574, y: 0.46846226}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-lorekeeper-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Bellrope Steps
+    Position: {x: 0.5410217, y: 0.48436773}
+    FieldPosition: {x: 0.5410217, y: 0.48436773}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-lorekeeper-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Windward Terrace
+    Position: {x: 0.50254583, y: 0.5023338}
+    FieldPosition: {x: 0.50254583, y: 0.5023338}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-lorekeeper-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Ribbon Bridge
+    Position: {x: 0.39497563, y: 0.522174}
+    FieldPosition: {x: 0.39497563, y: 0.522174}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-wild-ruins-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Cloudstone Walk
+    Position: {x: 0.34178114, y: 0.5418373}
+    FieldPosition: {x: 0.34178114, y: 0.5418373}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-wild-ruins-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Bellrope Steps
+    Position: {x: 0.358482, y: 0.5679917}
+    FieldPosition: {x: 0.358482, y: 0.5679917}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-wild-ruins-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Windward Terrace
+    Position: {x: 0.41752234, y: 0.5792691}
+    FieldPosition: {x: 0.41752234, y: 0.5792691}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-wild-ruins-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Ribbon Bridge
+    Position: {x: 0.5216903, y: 0.6286872}
+    FieldPosition: {x: 0.5216903, y: 0.6286872}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-ruins-path-rise-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Cloudstone Walk
+    Position: {x: 0.5199619, y: 0.66353357}
+    FieldPosition: {x: 0.5199619, y: 0.66353357}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-ruins-path-rise-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Ribbon Bridge
+    Position: {x: 0.5026228, y: 0.7126054}
+    FieldPosition: {x: 0.5026228, y: 0.7126054}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-path-rise-sentinel-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Ribbon Bridge
+    Position: {x: 0.4540631, y: 0.7848164}
+    FieldPosition: {x: 0.4540631, y: 0.7848164}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sentinel-shrine-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Cloudstone Walk
+    Position: {x: 0.4769721, y: 0.81995237}
+    FieldPosition: {x: 0.4769721, y: 0.81995237}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sentinel-shrine-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Ribbon Bridge
+    Position: {x: 0.42668012, y: 0.88307846}
+    FieldPosition: {x: 0.42668012, y: 0.88307846}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-shrine-guardian-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.49773556, y: 0.2996205}
+    FieldPosition: {x: 0.49773556, y: 0.2996205}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: zephyr-heights/traveler
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Zephyr Heights
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 20
+  - Id: trail-wild-meadow-traveler-1
+    Title: Ribbon Bridge
+    Position: {x: 0.39859337, y: 0.3192058}
+    FieldPosition: {x: 0.39859337, y: 0.3192058}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-traveler-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Cloudstone Walk
+    Position: {x: 0.4237508, y: 0.31514812}
+    FieldPosition: {x: 0.4237508, y: 0.31514812}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-traveler-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Bellrope Steps
+    Position: {x: 0.44888878, y: 0.31104666}
+    FieldPosition: {x: 0.44888878, y: 0.31104666}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-traveler-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Windward Terrace
+    Position: {x: 0.47331217, y: 0.30533358}
+    FieldPosition: {x: 0.47331217, y: 0.30533358}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-meadow-traveler-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.5285143, y: 0.47383526}
+    FieldPosition: {x: 0.5285143, y: 0.47383526}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: zephyr-heights/treasure-cache
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 20
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Ribbon Bridge
+    Position: {x: 0.45503864, y: 0.44312266}
+    FieldPosition: {x: 0.45503864, y: 0.44312266}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-treasure-cache-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Cloudstone Walk
+    Position: {x: 0.46105805, y: 0.45475215}
+    FieldPosition: {x: 0.46105805, y: 0.45475215}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-treasure-cache-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Bellrope Steps
+    Position: {x: 0.48338223, y: 0.4613667}
+    FieldPosition: {x: 0.48338223, y: 0.4613667}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-treasure-cache-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Windward Terrace
+    Position: {x: 0.505862, y: 0.4677366}
+    FieldPosition: {x: 0.505862, y: 0.4677366}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-wild-canopy-treasure-cache-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.3330078, y: 0.5554975}
+    FieldPosition: {x: 0.3330078, y: 0.5554975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: zephyr-heights/sparring
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    WildPool: []
+    Level: 20
+  - Id: trail-lorekeeper-sparring-1
+    Title: Ribbon Bridge
+    Position: {x: 0.42499667, y: 0.5149455}
+    FieldPosition: {x: 0.42499667, y: 0.5149455}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-sparring-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Cloudstone Walk
+    Position: {x: 0.39718327, y: 0.52164114}
+    FieldPosition: {x: 0.39718327, y: 0.52164114}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-sparring-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Bellrope Steps
+    Position: {x: 0.36937693, y: 0.52835304}
+    FieldPosition: {x: 0.36937693, y: 0.52835304}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-sparring-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Windward Terrace
+    Position: {x: 0.34553775, y: 0.53995895}
+    FieldPosition: {x: 0.34553775, y: 0.53995895}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-lorekeeper-sparring-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Ribbon Bridge
+    Position: {x: 0.5239192, y: 0.28998998}
+    FieldPosition: {x: 0.5239192, y: 0.28998998}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-traveler-path-brook-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Cloudstone Walk
+    Position: {x: 0.5488782, y: 0.27903324}
+    FieldPosition: {x: 0.5488782, y: 0.27903324}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-traveler-path-brook-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Bellrope Steps
+    Position: {x: 0.56835955, y: 0.2638064}
+    FieldPosition: {x: 0.56835955, y: 0.2638064}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-traveler-path-brook-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Windward Terrace
+    Position: {x: 0.5909837, y: 0.25084925}
+    FieldPosition: {x: 0.5909837, y: 0.25084925}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-traveler-path-brook-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Ribbon Bridge
+    Position: {x: 0.35406622, y: 0.5669269}
+    FieldPosition: {x: 0.35406622, y: 0.5669269}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sparring-wild-ruins-1
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Cloudstone Walk
+    Position: {x: 0.3842516, y: 0.57379603}
+    FieldPosition: {x: 0.3842516, y: 0.57379603}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sparring-wild-ruins-2
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Bellrope Steps
+    Position: {x: 0.4152428, y: 0.5788941}
+    FieldPosition: {x: 0.4152428, y: 0.5788941}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sparring-wild-ruins-3
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Windward Terrace
+    Position: {x: 0.44623396, y: 0.5839922}
+    FieldPosition: {x: 0.44623396, y: 0.5839922}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/trail-sparring-wild-ruins-4
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.54861766, y: 0.042198982}
+    FieldPosition: {x: 0.54861766, y: 0.042198982}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/return-passage
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: emberfall-peaks
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.35017973, y: 0.9094686}
+    FieldPosition: {x: 0.35017973, y: 0.9094686}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/world-passage
+    QuestId: zephyr-heights-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: stormforge-reach
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.49804688, y: 0.013671875}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911905}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.6153067, y: 0.23911905}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732154, y: 0.3278794}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.37732154, y: 0.3278794}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.39100522, y: 0.34775546}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.45403013, y: 0.35893983}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.46932036, y: 0.43286666}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.46932036, y: 0.43286666}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39497563, y: 0.522174}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34178114, y: 0.5418373}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.34178114, y: 0.5418373}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.358482, y: 0.5679917}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.358482, y: 0.5679917}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.41752234, y: 0.5792691}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.41752234, y: 0.5792691}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.4751167, y: 0.5927585}
+    - {x: 0.49804688, y: 0.60091144}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.44849166, y: 0.6769879}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.44849166, y: 0.6769879}
+    - {x: 0.44335938, y: 0.6777344}
+    - {x: 0.41210938, y: 0.6875}
+    - {x: 0.4375, y: 0.7011719}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.4477953, y: 0.7520525}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.4477953, y: 0.7520525}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.4540631, y: 0.7848164}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.3868725, y: 0.83577055}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42668012, y: 0.88307846}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.390625, y: 0.9140625}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.37732154, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.39859337, y: 0.3192058}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.4237508, y: 0.31514812}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.47331217, y: 0.30533358}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.49773556, y: 0.2996205}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.46932036, y: 0.43286666}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45503864, y: 0.44312266}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.45503864, y: 0.44312266}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.46105805, y: 0.45475215}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.46105805, y: 0.45475215}
+    - {x: 0.48338223, y: 0.4613667}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.48338223, y: 0.4613667}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.505862, y: 0.4677366}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.505862, y: 0.4677366}
+    - {x: 0.5285143, y: 0.47383526}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.36937693, y: 0.52835304}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.5554975}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5239192, y: 0.28998998}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5909837, y: 0.25084925}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.6153067, y: 0.23911905}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.3330078, y: 0.5554975}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.35406622, y: 0.5669269}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.35406622, y: 0.5669269}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.3842516, y: 0.57379603}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.3842516, y: 0.57379603}
+    - {x: 0.4152428, y: 0.5788941}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.4152428, y: 0.5788941}
+    - {x: 0.44623396, y: 0.5839922}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.44623396, y: 0.5839922}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.54861766, y: 0.042198982}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.35017973, y: 0.9094686}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.49804688, y: 0.013671875}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911905}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.6153067, y: 0.23911905}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732154, y: 0.3278794}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.37732154, y: 0.3278794}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.39100522, y: 0.34775546}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.45403013, y: 0.35893983}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.46932036, y: 0.43286666}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.46932036, y: 0.43286666}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39497563, y: 0.522174}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34178114, y: 0.5418373}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.34178114, y: 0.5418373}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.358482, y: 0.5679917}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.358482, y: 0.5679917}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.41752234, y: 0.5792691}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.41752234, y: 0.5792691}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.4751167, y: 0.5927585}
+    - {x: 0.49804688, y: 0.60091144}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.44849166, y: 0.6769879}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.44849166, y: 0.6769879}
+    - {x: 0.44335938, y: 0.6777344}
+    - {x: 0.41210938, y: 0.6875}
+    - {x: 0.4375, y: 0.7011719}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.4477953, y: 0.7520525}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.4477953, y: 0.7520525}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.4540631, y: 0.7848164}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.3868725, y: 0.83577055}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42668012, y: 0.88307846}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.390625, y: 0.9140625}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.37732154, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.39859337, y: 0.3192058}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.4237508, y: 0.31514812}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.47331217, y: 0.30533358}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.49773556, y: 0.2996205}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.46932036, y: 0.43286666}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45503864, y: 0.44312266}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.45503864, y: 0.44312266}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.46105805, y: 0.45475215}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.46105805, y: 0.45475215}
+    - {x: 0.48338223, y: 0.4613667}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.48338223, y: 0.4613667}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.505862, y: 0.4677366}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.505862, y: 0.4677366}
+    - {x: 0.5285143, y: 0.47383526}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.36937693, y: 0.52835304}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.5554975}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5239192, y: 0.28998998}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5909837, y: 0.25084925}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.6153067, y: 0.23911905}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.3330078, y: 0.5554975}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.35406622, y: 0.5669269}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.35406622, y: 0.5669269}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.3842516, y: 0.57379603}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.3842516, y: 0.57379603}
+    - {x: 0.4152428, y: 0.5788941}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.4152428, y: 0.5788941}
+    - {x: 0.44623396, y: 0.5839922}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.44623396, y: 0.5839922}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.54861766, y: 0.042198982}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.35017973, y: 0.9094686}

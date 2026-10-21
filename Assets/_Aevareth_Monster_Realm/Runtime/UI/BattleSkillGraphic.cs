@@ -28,6 +28,43 @@ namespace Aevareth.UI
             new Vector2(0.8f, -0.1f), new Vector2(0.5f, -0.75f), new Vector2(0f, -1f),
             new Vector2(-0.6f, -0.65f), new Vector2(-0.7f, 0.15f), new Vector2(-0.28f, 0.65f)
         };
+        private static readonly Vector2[] Air =
+        {
+            new Vector2(-1.2f, -0.3f), new Vector2(-0.6f, 0.5f), new Vector2(0.2f, 0.85f),
+            new Vector2(1.15f, 0.65f), new Vector2(0.3f, 0.25f), new Vector2(0.05f, -0.45f)
+        };
+        private static readonly Vector2[] Electric =
+        {
+            new Vector2(0.4f, 1.4f), new Vector2(-0.65f, -0.05f), new Vector2(-0.05f, -0.05f),
+            new Vector2(-0.35f, -1.4f), new Vector2(0.7f, 0.2f), new Vector2(0.12f, 0.2f)
+        };
+        private static readonly Vector2[] Ice =
+        {
+            new Vector2(0f, 1.4f), new Vector2(0.6f, 0.35f), new Vector2(0.5f, -0.6f),
+            new Vector2(0f, -1.1f), new Vector2(-0.5f, -0.6f), new Vector2(-0.6f, 0.35f)
+        };
+        private static readonly Vector2[] Light =
+        {
+            new Vector2(0f, 1.3f), new Vector2(0.23f, 0.24f), new Vector2(1.15f, 0f),
+            new Vector2(0.23f, -0.24f), new Vector2(0f, -1.3f), new Vector2(-0.23f, -0.24f),
+            new Vector2(-1.15f, 0f), new Vector2(-0.23f, 0.24f)
+        };
+        private static readonly Vector2[] Dark =
+        {
+            new Vector2(0f, 1.25f), new Vector2(0.9f, 0.4f), new Vector2(0.5f, -0.8f),
+            new Vector2(0f, -1.25f), new Vector2(-0.9f, -0.4f), new Vector2(-0.5f, 0.8f)
+        };
+        private static readonly Vector2[] Poison =
+        {
+            new Vector2(-0.7f, 0.8f), new Vector2(0f, 1.1f), new Vector2(0.7f, 0.8f),
+            new Vector2(0.85f, 0f), new Vector2(0f, -1f), new Vector2(-0.85f, 0f)
+        };
+        private static readonly Vector2[] Psychic =
+        {
+            new Vector2(0f, 1.25f), new Vector2(0.3f, 0.35f), new Vector2(1f, 0f),
+            new Vector2(0.3f, -0.35f), new Vector2(0f, -1.25f), new Vector2(-0.3f, -0.35f),
+            new Vector2(-1f, 0f), new Vector2(-0.3f, 0.35f)
+        };
 
         private MapElement _element;
         private Vector2 _from;
@@ -36,6 +73,10 @@ namespace Aevareth.UI
         private int _powerPercent;
         private bool _visible;
         private Rect _bounds;
+        private bool _cinematic;
+        private SkillKind _kind;
+        private bool _reducedMotion;
+        private bool _blocked;
 
         public MapElement Element => _element;
         public float NormalizedTime => _progress;
@@ -45,6 +86,7 @@ namespace Aevareth.UI
 
         public void Preview(MapElement element, Vector2 from, Vector2 to, float normalizedTime, int powerPercent = 200)
         {
+            _cinematic = false;
             _element = element;
             _from = Finite(from) ? from : Vector2.zero;
             _to = Finite(to) ? to : _from;
@@ -52,6 +94,17 @@ namespace Aevareth.UI
             _visible = true;
             raycastTarget = false;
             Sample(normalizedTime);
+        }
+
+        /// <summary>The shared charge, release, contact and recovery timeline used by all authored prefabs.</summary>
+        public void Present(MapElement element, SkillKind kind, Vector2 from, Vector2 to,
+            float normalizedTime, int powerPercent, bool reducedMotion, bool blocked)
+        {
+            Preview(element, from, to, normalizedTime, powerPercent);
+            _cinematic = true;
+            _kind = kind;
+            _reducedMotion = reducedMotion;
+            _blocked = blocked;
         }
 
         public void Sample(float normalizedTime)
@@ -87,11 +140,146 @@ namespace Aevareth.UI
             _bounds = GetPixelAdjustedRect();
             Color tint = ElementColor(_element);
             float power = Mathf.Lerp(0.85f, 1.3f, (_powerPercent - 100f) / 250f);
+            if (_cinematic)
+            {
+                AddCinematic(vertices, tint, power);
+                return;
+            }
             const float contact = 0.62f;
             if (_progress <= contact + 0.12f)
                 AddProjectile(vertices, tint, power, contact);
             if (_progress >= contact)
                 AddImpact(vertices, tint, power, (_progress - contact) / (1f - contact));
+        }
+
+        private void AddCinematic(VertexHelper vertices, Color tint, float power)
+        {
+            const float release = 0.27f;
+            const float contact = 0.53f;
+            if (_progress < release)
+            {
+                float age = _progress / release;
+                float fade = Mathf.Sin(age * Mathf.PI);
+                Color aura = tint;
+                aura.a = fade * 0.75f;
+                float radius = _reducedMotion ? 75f : Mathf.Lerp(105f, 54f, age);
+                AddRing(vertices, _from, radius, 3f, aura, 0.65f);
+                AddGlow(vertices, _from, new Vector2(100f, 140f), aura, 0.25f);
+                for (int i = 0; i < 8; i++)
+                {
+                    float angle = i * Mathf.PI * 0.25f + (_reducedMotion ? 0f : age * 1.4f);
+                    AddElement(vertices, _from + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius,
+                        12f * power, angle, aura);
+                }
+                return;
+            }
+
+            float releaseAge = Mathf.Clamp01((_progress - release) / (contact - release));
+            float impactAge = Mathf.Clamp01((_progress - contact) / (1f - contact));
+            if (_kind == SkillKind.Ranged)
+            {
+                // Reuse the projectile geometry while preserving the legacy Preview timeline.
+                float saved = _progress;
+                _progress = _progress < contact ? releaseAge * 0.62f : 0.62f + impactAge * 0.38f;
+                AddProjectile(vertices, tint, power, 0.62f);
+                if (saved >= contact) AddCinematicImpact(vertices, tint, power, impactAge);
+                _progress = saved;
+            }
+            else if (_kind == SkillKind.Direct)
+            {
+                if (_progress < contact)
+                {
+                    tint.a = Mathf.Sin(releaseAge * Mathf.PI) * 0.85f;
+                    Vector2 direction = (_to - _from).normalized;
+                    Vector2 normal = new Vector2(-direction.y, direction.x);
+                    Vector2 center = Vector2.Lerp(_from, _to, releaseAge);
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Vector2 offset = normal * ((i - 1) * 27f);
+                        AddStroke(vertices, center + offset - direction * 70f,
+                            center + offset + direction * 55f, 8f * power, tint);
+                    }
+                }
+                if (_progress >= contact) AddCinematicImpact(vertices, tint, power, impactAge);
+            }
+            else if (_kind == SkillKind.Shield)
+            {
+                float age = Mathf.Clamp01((_progress - release) / (1f - release));
+                tint.a = Mathf.Sin(age * Mathf.PI) * 0.9f;
+                float radius = _reducedMotion ? 105f : 65f + Mathf.Sin(age * Mathf.PI * 0.5f) * 55f;
+                AddRing(vertices, _to, radius, 7f, tint, 1.2f);
+                AddRing(vertices, _to, radius * 0.8f, 3f, tint, 1.2f);
+                for (int i = 0; i < 6; i++)
+                {
+                    float angle = i * Mathf.PI / 3f;
+                    Vector2 point = _to + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 1.2f) * radius;
+                    Vector2 next = _to + new Vector2(Mathf.Cos(angle + Mathf.PI / 3f),
+                        Mathf.Sin(angle + Mathf.PI / 3f) * 1.2f) * radius;
+                    AddStroke(vertices, point, next, 4f, tint);
+                }
+            }
+            else if (_kind == SkillKind.Buff)
+            {
+                float age = Mathf.Clamp01((_progress - release) / (1f - release));
+                tint.a = Mathf.Sin(age * Mathf.PI) * 0.85f;
+                AddRing(vertices, _from - Vector2.up * 85f, 90f + age * 40f, 5f, tint, 0.38f);
+                for (int i = 0; i < 12; i++)
+                {
+                    float angle = i * Mathf.PI / 6f + (_reducedMotion ? 0f : age * 1.4f);
+                    float height = _reducedMotion ? (i % 3 - 1) * 50f : (age * 200f + i * 39f) % 240f - 100f;
+                    AddElement(vertices, _from + new Vector2(Mathf.Cos(angle) * 70f, height),
+                        14f * power, 0f, tint);
+                }
+            }
+            else
+            {
+                float age = Mathf.Clamp01((_progress - release) / (1f - release));
+                tint.a = Mathf.Sin(age * Mathf.PI) * 0.8f;
+                AddRing(vertices, _to, 85f + age * 32f, 5f, tint, 0.6f);
+                for (int i = 0; i < 10; i++)
+                {
+                    float angle = i * Mathf.PI / 5f - (_reducedMotion ? 0f : age);
+                    Vector2 offset = new Vector2(Mathf.Cos(angle) * 95f, Mathf.Sin(angle) * 95f);
+                    if (!_reducedMotion) offset.y += 45f - age * 90f;
+                    AddElement(vertices, _to + offset, 19f, -angle, tint);
+                }
+            }
+        }
+
+        private void AddCinematicImpact(VertexHelper vertices, Color tint, float power, float age)
+        {
+            if (_blocked)
+            {
+                Color block = Color.Lerp(tint, new Color(0.8f, 0.97f, 1f), 0.65f);
+                block.a = 1f - age;
+                AddRing(vertices, _to, 80f + age * 30f, 9f * (1f - age), block, 1.15f);
+                for (int i = 0; i < 6; i++)
+                {
+                    float angle = i * Mathf.PI / 3f;
+                    AddElement(vertices, _to + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (50f + age * 50f),
+                        10f * (1f - age), angle, block);
+                }
+            }
+            else if (_reducedMotion)
+            {
+                tint.a = (1f - age) * 0.75f;
+                AddRing(vertices, _to, 90f, 4f, tint, 1f);
+                AddElement(vertices, _to, 36f, 0f, tint);
+            }
+            else AddImpact(vertices, tint, power, age);
+        }
+
+        private void AddStroke(VertexHelper vertices, Vector2 from, Vector2 to, float width, Color tint)
+        {
+            Vector2 direction = (to - from).normalized;
+            Vector2 side = new Vector2(-direction.y, direction.x) * width;
+            int first = vertices.currentVertCount;
+            vertices.AddVert(Position(from - side), tint * color, Vector2.zero);
+            vertices.AddVert(Position(from + side), tint * color, Vector2.zero);
+            vertices.AddVert(Position(to + side), tint * color, Vector2.zero);
+            vertices.AddVert(Position(to - side), tint * color, Vector2.zero);
+            vertices.AddTriangle(first, first + 1, first + 2);
+            vertices.AddTriangle(first, first + 2, first + 3);
         }
 
         private void AddProjectile(VertexHelper vertices, Color tint, float power, float contact)
@@ -158,7 +346,20 @@ namespace Aevareth.UI
         private void AddElement(VertexHelper vertices, Vector2 point, float size, float angle, Color tint)
         {
             if (size < 0.1f || tint.a <= 0.001f) return;
-            Vector2[] shape = _element == MapElement.Water ? Water : _element == MapElement.Fire ? Fire : Leaf;
+            Vector2[] shape;
+            switch (_element)
+            {
+                case MapElement.Water: shape = Water; break;
+                case MapElement.Fire: shape = Fire; break;
+                case MapElement.Air: shape = Air; break;
+                case MapElement.Electric: shape = Electric; break;
+                case MapElement.Ice: shape = Ice; break;
+                case MapElement.Light: shape = Light; break;
+                case MapElement.Dark: shape = Dark; break;
+                case MapElement.Poison: shape = Poison; break;
+                case MapElement.Psychic: shape = Psychic; break;
+                default: shape = Leaf; break;
+            }
             int first = vertices.currentVertCount;
             Color center = Color.Lerp(tint, new Color(1f, 1f, 0.85f, tint.a), 0.48f);
             vertices.AddVert(Position(point), center * color, Vector2.zero);
@@ -214,8 +415,21 @@ namespace Aevareth.UI
         private static bool Finite(Vector2 point) => !float.IsNaN(point.x) && !float.IsInfinity(point.x) &&
             !float.IsNaN(point.y) && !float.IsInfinity(point.y);
 
-        public static Color ElementColor(MapElement element) => element == MapElement.Water
-            ? new Color(0.24f, 0.78f, 1f) : element == MapElement.Fire
-                ? new Color(1f, 0.42f, 0.08f) : new Color(0.61f, 0.94f, 0.23f);
+        public static Color ElementColor(MapElement element)
+        {
+            switch (element)
+            {
+                case MapElement.Water: return new Color(0.24f, 0.78f, 1f);
+                case MapElement.Fire: return new Color(1f, 0.42f, 0.08f);
+                case MapElement.Air: return new Color(0.64f, 1f, 0.86f);
+                case MapElement.Electric: return new Color(1f, 0.87f, 0.18f);
+                case MapElement.Ice: return new Color(0.61f, 0.92f, 1f);
+                case MapElement.Light: return new Color(1f, 0.91f, 0.62f);
+                case MapElement.Dark: return new Color(0.64f, 0.43f, 0.95f);
+                case MapElement.Poison: return new Color(0.79f, 0.46f, 1f);
+                case MapElement.Psychic: return new Color(1f, 0.46f, 0.79f);
+                default: return new Color(0.61f, 0.94f, 0.23f);
+            }
+        }
     }
 }

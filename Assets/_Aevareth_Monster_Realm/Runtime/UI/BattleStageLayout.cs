@@ -24,6 +24,8 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _waterEnemyGround = new Vector2(835f, 1350f);
         [SerializeField] private Vector2 _fireEnemyGround = new Vector2(805f, 1245f);
         [SerializeField] private Vector2 _playerGround = new Vector2(315f, 835f);
+        [SerializeField] private Vector2 _elementalEnemyGround = new Vector2(832f, 1210f);
+        [SerializeField] private Vector2 _elementalPlayerGround = new Vector2(313f, 768f);
         [SerializeField] private Vector2 _nearCompanionSize = new Vector2(480f, 455f);
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
@@ -37,7 +39,7 @@ namespace Aevareth.UI
             _visibleRects = (Rect[])visibleRects.Clone();
         }
 
-        public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player)
+        public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1)
         {
             MapElement element = map != null ? map.Element : MapElement.Grass;
             if (_stageBackground != null)
@@ -47,15 +49,17 @@ namespace Aevareth.UI
                 _stageBackground.preserveAspect = false;
                 _stageBackground.raycastTarget = false;
             }
+            bool originalArena = element == MapElement.Grass || element == MapElement.Water;
             Vector2 enemyGround = element == MapElement.Water ? _waterEnemyGround
-                : element == MapElement.Fire ? _fireEnemyGround : _grassEnemyGround;
+                : originalArena ? _grassEnemyGround : _elementalEnemyGround;
             // The elevated Water arena is closer to the header, so its distant fighter is shorter.
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
-            Fit(_enemyArt, enemy != null ? enemy.Front : null, enemyGround, enemySize,
+            Fit(_enemyArt, enemy != null ? enemy.GetFrontForLevel(enemyLevel) : null, enemyGround, enemySize,
                 _enemyShadow, _enemyHalo);
-            Fit(_playerArt, player != null ? (player.Back != null ? player.Back : player.Front) : null,
-                _playerGround, _nearCompanionSize, _playerShadow, _playerHalo);
-            if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, _playerGround);
+            Fit(_playerArt, player != null ? player.GetBackForLevel(playerLevel) : null,
+                originalArena ? _playerGround : _elementalPlayerGround, _nearCompanionSize, _playerShadow, _playerHalo);
+            if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround,
+                originalArena ? _playerGround : _elementalPlayerGround);
         }
 
         private void Fit(Image art, Sprite sprite, Vector2 ground, Vector2 maximum,

@@ -28,10 +28,7 @@ namespace Aevareth.Editor
             content.anchorMin = content.anchorMax = Vector2.zero;
             content.pivot = Vector2.zero;
             content.anchoredPosition = Vector2.zero;
-            var fields = new[]
-            {
-                FieldArt("verdant-reach"), FieldArt("tideglass-coast")
-            };
+            Sprite[] fields = ElementalWorldContent.WorldIds.Select(FieldArt).ToArray();
             float fieldHeight = 3200f * fields[0].rect.height / fields[0].rect.width;
             content.sizeDelta = new Vector2(3200f, fieldHeight);
             Image environment = CreateImage("Exploration Field Environment", content, fields[0]);
@@ -96,6 +93,31 @@ namespace Aevareth.Editor
             if (backArt == AdventureUiBuilder.Circle)
                 AdventureUiBuilder.Label("Return Arrow", backFace.transform, "<", 56f, 56f, 80f, 80f, 50);
 
+            Image objectiveFrame = CreateImage("FieldJournalButton", root, null);
+            AdventureUiBuilder.Place(objectiveFrame.rectTransform, 512f, 1840f, 650f, 104f);
+            objectiveFrame.color = new Color(.69f, .58f, .34f, .96f);
+            objectiveFrame.raycastTarget = true;
+            Button journal = objectiveFrame.gameObject.AddComponent<Button>();
+            journal.targetGraphic = objectiveFrame;
+            Image objectiveGlass = CreateImage("Journal Glass", objectiveFrame.transform, null);
+            Stretch(objectiveGlass.rectTransform);
+            objectiveGlass.rectTransform.offsetMin = new Vector2(2f, 2f);
+            objectiveGlass.rectTransform.offsetMax = new Vector2(-2f, -2f);
+            objectiveGlass.color = new Color(.025f, .045f, .075f, .96f);
+            Text questCaption = AdventureUiBuilder.Label("Field Objective Caption", objectiveFrame.transform,
+                "CURRENT OBJECTIVE  /  JOURNAL", 325f, 79f, 610f, 26f, 21);
+            questCaption.color = AdventureUiBuilder.Gold;
+            Text objective = AdventureUiBuilder.Label("Field Objective", objectiveFrame.transform,
+                "A fading light", 325f, 38f, 610f, 48f, 30, true);
+            Button guide = NavButton(root, "FieldGuideButton", "NEXT STOP", 512f);
+            AdventureUiBuilder.Place(guide.transform as RectTransform, 512f, 1742f, 256f, 62f);
+            guide.image.color = new Color(.035f, .085f, .10f, .96f);
+            Text guideLabel = guide.GetComponentInChildren<Text>();
+            AdventureUiBuilder.Place(guideLabel.rectTransform, 128f, 31f, 236f, 52f);
+            guideLabel.fontSize = guideLabel.resizeTextMaxSize = 25;
+            guideLabel.resizeTextMinSize = 25;
+            guideLabel.color = AdventureUiBuilder.Gold;
+
             Image compass = CreateImage("Field Compass Rim", root, AdventureUiBuilder.Circle);
             AdventureUiBuilder.Place(compass.rectTransform, 974f, 1815f, 154f, 154f);
             compass.color = new Color(0.88f, 0.86f, 0.66f, 0.92f);
@@ -133,6 +155,8 @@ namespace Aevareth.Editor
             Set(serialized, "_avatar", avatar); Set(serialized, "_content", content); Set(serialized, "_environment", environment);
             Set(serialized, "_locationTitle", location); Set(serialized, "_status", status); Set(serialized, "_returnButton", back);
             Set(serialized, "_worldButton", worlds); Set(serialized, "_exploreButton", exploration); Set(serialized, "_companionsButton", companions);
+            Set(serialized, "_objectiveButton", journal); Set(serialized, "_objectiveLabel", objective);
+            Set(serialized, "_guideButton", guide); Set(serialized, "_guideLabel", guideLabel);
             Set(serialized, "_minimapTerrain", minimap); Set(serialized, "_minimapHeading", heading); Set(serialized, "_heroRoot", heroRoot);
             Set(serialized, "_minimapFrame", compass.rectTransform); Set(serialized, "_navigation", navigation); Set(serialized, "_feedbackRoot", feedback);
             SetArray(serialized, "_fieldSprites", fields); SetArray(serialized, "_stopRoots", new[] { stop });
@@ -142,7 +166,7 @@ namespace Aevareth.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
             Sprite[] sprites = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(monster => monster != null).Select(monster => monster.Front)
+                .Where(monster => monster != null).SelectMany(monster => new[] { monster.Front }.Concat(monster.EvolutionFront))
                 .Concat(new[]
                 {
                     ImportSprite(Root + "/Art/UI/Adventure/Reference/guide-lira.png"),
@@ -156,7 +180,7 @@ namespace Aevareth.Editor
 
         private static Sprite FieldArt(string id)
         {
-            string path = Root + "/Art/Worlds/V2/" + id + "-exploration.png";
+            string path = ElementalWorldContent.ExplorationArtPath(id);
             if (!File.Exists(path)) throw new FileNotFoundException("The world needs its own exploration terrain.", path);
             return ImportSprite(path);
         }

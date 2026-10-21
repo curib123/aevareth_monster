@@ -24,7 +24,8 @@ namespace Aevareth.Tests.EditMode
         [TestCase(3, 3, 100)]
         [TestCase(10, 10, 1080)]
         [TestCase(20, 20, 4180)]
-        [TestCase(int.MaxValue, 20, 4180)]
+        [TestCase(100, 100, 100980)]
+        [TestCase(int.MaxValue, 100, 100980)]
         public void LevelThresholdsClampToTheSupportedRange(int level, int expectedLevel, int expectedExperience)
         {
             Assert.That(MonsterGrowth.ClampLevel(level), Is.EqualTo(expectedLevel));
@@ -39,8 +40,9 @@ namespace Aevareth.Tests.EditMode
         [TestCase(100, 3, 0, 80)]
         [TestCase(3780, 19, 0, 400)]
         [TestCase(4179, 19, 399, 400)]
-        [TestCase(4180, 20, 0, 0)]
-        [TestCase(int.MaxValue, 20, 0, 0)]
+        [TestCase(4180, 20, 0, 420)]
+        [TestCase(100980, 100, 0, 0)]
+        [TestCase(int.MaxValue, 100, 0, 0)]
         public void ExperienceTracksProgressWithinEachLevelAndStopsAtTheCap(int experience, int expectedLevel,
             int expectedIntoLevel, int expectedSpan)
         {
@@ -54,7 +56,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(60, 12, 20, 106, 19)]
         [TestCase(13, 50, 2, 14, 52)]
         [TestCase(60, 12, int.MinValue, 60, 12)]
-        [TestCase(60, 12, int.MaxValue, 106, 19)]
+        [TestCase(60, 12, int.MaxValue, 298, 48)]
         [TestCase(int.MaxValue, int.MaxValue, 20, int.MaxValue, int.MaxValue)]
         public void StatsScaleWithHalfUpRoundingAndCannotOverflow(int baseHp, int baseAttack, int level,
             int expectedHp, int expectedAttack)
@@ -63,12 +65,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.ScaleAttack(baseAttack, level), Is.EqualTo(expectedAttack));
         }
 
-        [TestCase(5, false, false, 70)]
-        [TestCase(5, true, false, 100)]
-        [TestCase(5, true, true, 150)]
-        [TestCase(5, false, true, 150)]
-        [TestCase(int.MinValue, false, false, 30)]
-        [TestCase(int.MaxValue, true, true, 300)]
+        [TestCase(5, false, false, 120)]
+        [TestCase(5, true, false, 180)]
+        [TestCase(5, true, true, 300)]
+        [TestCase(5, false, true, 300)]
+        [TestCase(int.MinValue, false, false, 40)]
+        [TestCase(int.MaxValue, true, true, 5050)]
         public void ExperienceRewardsIncludeOnlyTheApplicableEncounterBonus(int level, bool trainer,
             bool boss, int expectedReward)
         {
@@ -104,7 +106,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerAttack, Is.EqualTo(13));
             Assert.That(battle.EnemyAttack, Is.EqualTo(13));
             Assert.That(battle.EnemyHp, Is.EqualTo(96));
-            Assert.That(battle.PlayerHp, Is.EqualTo(57));
+            Assert.That(battle.PlayerHp, Is.EqualTo(44));
             Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
         }
 
@@ -117,7 +119,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(0), Is.True);
 
             Assert.That(battle.EnemyHp, Is.EqualTo(108));
-            Assert.That(battle.PlayerHp, Is.EqualTo(57));
+            Assert.That(battle.PlayerHp, Is.EqualTo(50));
             Assert.That(battle.PlayerEnergy, Is.EqualTo(50));
         }
 
@@ -161,12 +163,12 @@ namespace Aevareth.Tests.EditMode
             var battle = new BattleState(Monster(int.MaxValue, int.MaxValue), Monster(int.MaxValue, 1), false,
                 0, int.MaxValue, int.MinValue);
 
-            Assert.That(battle.PlayerLevel, Is.EqualTo(20));
+            Assert.That(battle.PlayerLevel, Is.EqualTo(100));
             Assert.That(battle.EnemyLevel, Is.EqualTo(1));
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(int.MaxValue));
             Assert.That(battle.PlayerAttack, Is.EqualTo(int.MaxValue));
-            Assert.That(battle.PreviewSkillDamage(3), Is.EqualTo(int.MaxValue));
-            Assert.That(battle.TryUseSkill(3), Is.True);
+            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(int.MaxValue));
+            Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(battle.EnemyHp, Is.Zero);
             Assert.That(battle.PlayerHp, Is.EqualTo(int.MaxValue));
             Assert.That(battle.Victory, Is.True);
@@ -184,7 +186,7 @@ namespace Aevareth.Tests.EditMode
             battle.Attack(false);
 
             Assert.That(battle.EnemyHp, Is.EqualTo(988));
-            Assert.That(battle.PlayerHp, Is.EqualTo(993));
+            Assert.That(battle.PlayerHp, Is.EqualTo(986));
             Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(24));
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(1000));
             Assert.That(battle.EnemyMaxHp, Is.EqualTo(1000));
@@ -198,6 +200,8 @@ namespace Aevareth.Tests.EditMode
             monster.Element = element;
             monster.MaxHp = hp;
             monster.Attack = attack;
+            monster.Defence = 0;
+            monster.CritPercent = 0;
             return monster;
         }
     }

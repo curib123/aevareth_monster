@@ -1,0 +1,2238 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: emberfall-peaks
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: emberfall-peaks
+  DisplayName: Emberfall Peaks
+  Subtitle: WORLD III  /  THE HEARTH THAT ENDURES
+  Description: Wind through basalt switchbacks, cross the caldera's stone bridges
+    and rekindle the mountain's shared hearth.
+  RequiredWorldId: tideglass-coast
+  RequiredWorldNodeId: guardian
+  Element: 2
+  Accent: {r: 1, g: 0.43, b: 0.2, a: 1}
+  MapArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
+  BattleArt: {fileID: 21300000, guid: adf9936dac48c1748a7222a249c4a999, type: 3}
+  MapSize: {x: 3733.3333, y: 5600}
+  FieldSize: {x: 3733.3333, y: 5600}
+  EncounterPool:
+  - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+  - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+  - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+  - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+  - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Basalt Landing
+    Position: {x: 0.5859375, y: 0.075520836}
+    FieldPosition: {x: 0.5859375, y: 0.075520836}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/arrival
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: keeper
+    Title: Kael's Cold Hearth
+    Position: {x: 0.51660156, y: 0.14767249}
+    FieldPosition: {x: 0.51660156, y: 0.14767249}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: emberfall-peaks/keeper
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: emberfall-peaks-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Kael, Hearth Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Root and tide are singing again, but our caldera hearth has gone cold.
+      The Ember Sigil warms every refuge on this mountain. Carry a coal from the
+      old kiln, hear the firekeepers' vow and earn the crown guardian's trust.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: path-brook
+    Title: Cinder Switchback
+    Position: {x: 0.426496, y: 0.22503139}
+    FieldPosition: {x: 0.426496, y: 0.22503139}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/path-brook
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: wild-meadow
+    Title: Sparksong Caldera
+    Position: {x: 0.32152456, y: 0.322866}
+    FieldPosition: {x: 0.32152456, y: 0.322866}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-meadow
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Level: 10
+  - Id: path-bridge
+    Title: Obsidian Bridge
+    Position: {x: 0.40103492, y: 0.38764498}
+    FieldPosition: {x: 0.40103492, y: 0.38764498}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/path-bridge
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: wild-canopy
+    Title: Ashflower Terrace
+    Position: {x: 0.28140852, y: 0.459633}
+    FieldPosition: {x: 0.28140852, y: 0.459633}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-canopy
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Level: 12
+  - Id: lorekeeper
+    Title: The Hearthkeepers' Vow
+    Position: {x: 0.16632165, y: 0.53274155}
+    FieldPosition: {x: 0.16632165, y: 0.53274155}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: emberfall-peaks/lorekeeper
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: emberfall-peaks-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Kael, Hearth Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Fire is a shelter before it is a weapon. Our hearthkeepers once shared
+      its warmth freely. Carry that promise through the basalt gate; the Ember Sigil
+      must belong to every creature who needs a home.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: wild-ruins
+    Title: Kiln of First Flame
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: emberfall-peaks/wild-ruins
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Level: 14
+  - Id: path-rise
+    Title: Lavafall Stair
+    Position: {x: 0.4546095, y: 0.671583}
+    FieldPosition: {x: 0.4546095, y: 0.671583}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/path-rise
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: sentinel
+    Title: Flameward Sentinel
+    Position: {x: 0.3581953, y: 0.7462167}
+    FieldPosition: {x: 0.3581953, y: 0.7462167}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: emberfall-peaks/sentinel
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: emberfall-peaks-oath
+    GrantedStoryFlag: emberfall-peaks-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Flameward Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildPool: []
+    Level: 16
+  - Id: shrine
+    Title: The Ember Altar
+    Position: {x: 0.40494135, y: 0.8245689}
+    FieldPosition: {x: 0.40494135, y: 0.8245689}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/shrine
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: emberfall-peaks-sentinel
+    GrantedStoryFlag: emberfall-peaks-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 10
+  - Id: guardian
+    Title: Caldera Crown Guardian
+    Position: {x: 0.5078125, y: 0.90690106}
+    FieldPosition: {x: 0.5078125, y: 0.90690106}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: emberfall-peaks/guardian
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: emberfall-peaks-shrine
+    GrantedStoryFlag: emberfall-peaks-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Caldera Crown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Let your strength shelter the small. Show the caldera that its living
+      flame can travel with a patient heart.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildPool: []
+    Level: 18
+  - Id: trail-keeper-path-brook-1
+    Title: Basalt Steps
+    Position: {x: 0.49587402, y: 0.17756993}
+    FieldPosition: {x: 0.49587402, y: 0.17756993}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-keeper-path-brook-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Warmstone Trail
+    Position: {x: 0.4657817, y: 0.20405927}
+    FieldPosition: {x: 0.4657817, y: 0.20405927}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-keeper-path-brook-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Basalt Steps
+    Position: {x: 0.35566714, y: 0.26515743}
+    FieldPosition: {x: 0.35566714, y: 0.26515743}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-path-brook-wild-meadow-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Basalt Steps
+    Position: {x: 0.33400932, y: 0.34942013}
+    FieldPosition: {x: 0.33400932, y: 0.34942013}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-path-bridge-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Warmstone Trail
+    Position: {x: 0.36754343, y: 0.36851594}
+    FieldPosition: {x: 0.36754343, y: 0.36851594}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-path-bridge-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Basalt Steps
+    Position: {x: 0.36805323, y: 0.43447873}
+    FieldPosition: {x: 0.36805323, y: 0.43447873}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-path-bridge-wild-canopy-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Basalt Steps
+    Position: {x: 0.25052705, y: 0.46913946}
+    FieldPosition: {x: 0.25052705, y: 0.46913946}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Warmstone Trail
+    Position: {x: 0.2199783, y: 0.47912267}
+    FieldPosition: {x: 0.2199783, y: 0.47912267}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Cinder Walk
+    Position: {x: 0.19355617, y: 0.49319664}
+    FieldPosition: {x: 0.19355617, y: 0.49319664}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Kilnside Turn
+    Position: {x: 0.174498, y: 0.51087487}
+    FieldPosition: {x: 0.174498, y: 0.51087487}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Basalt Steps
+    Position: {x: 0.1967927, y: 0.5516045}
+    FieldPosition: {x: 0.1967927, y: 0.5516045}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Warmstone Trail
+    Position: {x: 0.23108386, y: 0.56698066}
+    FieldPosition: {x: 0.23108386, y: 0.56698066}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Cinder Walk
+    Position: {x: 0.26574954, y: 0.5818805}
+    FieldPosition: {x: 0.26574954, y: 0.5818805}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Kilnside Turn
+    Position: {x: 0.29337513, y: 0.6025997}
+    FieldPosition: {x: 0.29337513, y: 0.6025997}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Basalt Steps
+    Position: {x: 0.36907345, y: 0.6366829}
+    FieldPosition: {x: 0.36907345, y: 0.6366829}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-ruins-path-rise-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Warmstone Trail
+    Position: {x: 0.41201478, y: 0.65393984}
+    FieldPosition: {x: 0.41201478, y: 0.65393984}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-ruins-path-rise-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Basalt Steps
+    Position: {x: 0.4264187, y: 0.710661}
+    FieldPosition: {x: 0.4264187, y: 0.710661}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-path-rise-sentinel-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Basalt Steps
+    Position: {x: 0.317558, y: 0.77368855}
+    FieldPosition: {x: 0.317558, y: 0.77368855}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sentinel-shrine-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Warmstone Trail
+    Position: {x: 0.36218834, y: 0.79782933}
+    FieldPosition: {x: 0.36218834, y: 0.79782933}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sentinel-shrine-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Basalt Steps
+    Position: {x: 0.49151996, y: 0.8483951}
+    FieldPosition: {x: 0.49151996, y: 0.8483951}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-shrine-guardian-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.35248888, y: 0.26931036}
+    FieldPosition: {x: 0.35248888, y: 0.26931036}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: emberfall-peaks/traveler
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Emberfall Peaks
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 13
+  - Id: trail-wild-meadow-traveler-1
+    Title: Basalt Steps
+    Position: {x: 0.32299533, y: 0.31161326}
+    FieldPosition: {x: 0.32299533, y: 0.31161326}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-traveler-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Warmstone Trail
+    Position: {x: 0.32993385, y: 0.30090117}
+    FieldPosition: {x: 0.32993385, y: 0.30090117}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-traveler-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Cinder Walk
+    Position: {x: 0.3368724, y: 0.29018903}
+    FieldPosition: {x: 0.3368724, y: 0.29018903}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-traveler-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Kilnside Turn
+    Position: {x: 0.34453464, y: 0.27970392}
+    FieldPosition: {x: 0.34453464, y: 0.27970392}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-meadow-traveler-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.20808499, y: 0.48455787}
+    FieldPosition: {x: 0.20808499, y: 0.48455787}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: emberfall-peaks/treasure-cache
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 13
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Basalt Steps
+    Position: {x: 0.26629183, y: 0.46407405}
+    FieldPosition: {x: 0.26629183, y: 0.46407405}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Warmstone Trail
+    Position: {x: 0.25140956, y: 0.46885106}
+    FieldPosition: {x: 0.25140956, y: 0.46885106}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Cinder Walk
+    Position: {x: 0.23657642, y: 0.47369847}
+    FieldPosition: {x: 0.23657642, y: 0.47369847}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Kilnside Turn
+    Position: {x: 0.2217433, y: 0.47854587}
+    FieldPosition: {x: 0.2217433, y: 0.47854587}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.24573818, y: 0.5724871}
+    FieldPosition: {x: 0.24573818, y: 0.5724871}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: emberfall-peaks/sparring
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    WildPool: []
+    Level: 13
+  - Id: trail-lorekeeper-sparring-1
+    Title: Basalt Steps
+    Position: {x: 0.18097545, y: 0.5418129}
+    FieldPosition: {x: 0.18097545, y: 0.5418129}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-sparring-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Warmstone Trail
+    Position: {x: 0.19562925, y: 0.5508843}
+    FieldPosition: {x: 0.19562925, y: 0.5508843}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-sparring-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Cinder Walk
+    Position: {x: 0.21089703, y: 0.55939525}
+    FieldPosition: {x: 0.21089703, y: 0.55939525}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-sparring-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Kilnside Turn
+    Position: {x: 0.2283176, y: 0.5659412}
+    FieldPosition: {x: 0.2283176, y: 0.5659412}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-lorekeeper-sparring-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Basalt Steps
+    Position: {x: 0.36171445, y: 0.2572556}
+    FieldPosition: {x: 0.36171445, y: 0.2572556}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-traveler-path-brook-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Warmstone Trail
+    Position: {x: 0.3769429, y: 0.24863052}
+    FieldPosition: {x: 0.3769429, y: 0.24863052}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-traveler-path-brook-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Cinder Walk
+    Position: {x: 0.39339933, y: 0.24070705}
+    FieldPosition: {x: 0.39339933, y: 0.24070705}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-traveler-path-brook-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Kilnside Turn
+    Position: {x: 0.40993103, y: 0.23285374}
+    FieldPosition: {x: 0.40993103, y: 0.23285374}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-traveler-path-brook-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Basalt Steps
+    Position: {x: 0.26363993, y: 0.5802983}
+    FieldPosition: {x: 0.26363993, y: 0.5802983}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sparring-wild-ruins-1
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Warmstone Trail
+    Position: {x: 0.2779801, y: 0.5910535}
+    FieldPosition: {x: 0.2779801, y: 0.5910535}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sparring-wild-ruins-2
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Cinder Walk
+    Position: {x: 0.2923203, y: 0.6018086}
+    FieldPosition: {x: 0.2923203, y: 0.6018086}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sparring-wild-ruins-3
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Kilnside Turn
+    Position: {x: 0.30887157, y: 0.610707}
+    FieldPosition: {x: 0.30887157, y: 0.610707}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/trail-sparring-wild-ruins-4
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.5588327, y: 0.09929699}
+    FieldPosition: {x: 0.5588327, y: 0.09929699}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/return-passage
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: tideglass-coast
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.506697, y: 0.8884566}
+    FieldPosition: {x: 0.506697, y: 0.8884566}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/world-passage
+    QuestId: emberfall-peaks-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: zephyr-heights
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.5859375, y: 0.075520836}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.426496, y: 0.22503139}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152456, y: 0.322866}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.32152456, y: 0.322866}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.36754343, y: 0.36851594}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.40103492, y: 0.38764498}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.40103492, y: 0.38764498}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.28140852, y: 0.459633}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.2199783, y: 0.47912267}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.19355617, y: 0.49319664}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.174498, y: 0.51087487}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.1967927, y: 0.5516045}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.1967927, y: 0.5516045}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.23108386, y: 0.56698066}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.23108386, y: 0.56698066}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26574954, y: 0.5818805}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.26574954, y: 0.5818805}
+    - {x: 0.29337513, y: 0.6025997}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.29337513, y: 0.6025997}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.32783654, y: 0.6175783}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.34472656, y: 0.62369794}
+    - {x: 0.36907345, y: 0.6366829}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.4546095, y: 0.671583}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.3581953, y: 0.7462167}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.317558, y: 0.77368855}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5078125, y: 0.90690106}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.32152456, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32299533, y: 0.31161326}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.32993385, y: 0.30090117}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.3368724, y: 0.29018903}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34453464, y: 0.27970392}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.35248888, y: 0.26931036}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26629183, y: 0.46407405}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.26629183, y: 0.46407405}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25140956, y: 0.46885106}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.25140956, y: 0.46885106}
+    - {x: 0.23657642, y: 0.47369847}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.23657642, y: 0.47369847}
+    - {x: 0.2217433, y: 0.47854587}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.2217433, y: 0.47854587}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20808499, y: 0.48455787}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18097545, y: 0.5418129}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.35248888, y: 0.26931036}
+    - {x: 0.36171445, y: 0.2572556}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.3769429, y: 0.24863052}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.39339933, y: 0.24070705}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40993103, y: 0.23285374}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.426496, y: 0.22503139}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.2779801, y: 0.5910535}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.2923203, y: 0.6018086}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.30887157, y: 0.610707}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.32783654, y: 0.6175783}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5588327, y: 0.09929699}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.506697, y: 0.8884566}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.5859375, y: 0.075520836}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.426496, y: 0.22503139}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152456, y: 0.322866}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.32152456, y: 0.322866}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.36754343, y: 0.36851594}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.40103492, y: 0.38764498}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.40103492, y: 0.38764498}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.28140852, y: 0.459633}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.2199783, y: 0.47912267}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.19355617, y: 0.49319664}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.174498, y: 0.51087487}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.1967927, y: 0.5516045}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.1967927, y: 0.5516045}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.23108386, y: 0.56698066}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.23108386, y: 0.56698066}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26574954, y: 0.5818805}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.26574954, y: 0.5818805}
+    - {x: 0.29337513, y: 0.6025997}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.29337513, y: 0.6025997}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.32783654, y: 0.6175783}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.34472656, y: 0.62369794}
+    - {x: 0.36907345, y: 0.6366829}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.4546095, y: 0.671583}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.3581953, y: 0.7462167}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.317558, y: 0.77368855}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5078125, y: 0.90690106}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.32152456, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32299533, y: 0.31161326}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.32993385, y: 0.30090117}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.3368724, y: 0.29018903}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34453464, y: 0.27970392}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.35248888, y: 0.26931036}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26629183, y: 0.46407405}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.26629183, y: 0.46407405}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25140956, y: 0.46885106}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.25140956, y: 0.46885106}
+    - {x: 0.23657642, y: 0.47369847}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.23657642, y: 0.47369847}
+    - {x: 0.2217433, y: 0.47854587}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.2217433, y: 0.47854587}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20808499, y: 0.48455787}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18097545, y: 0.5418129}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.35248888, y: 0.26931036}
+    - {x: 0.36171445, y: 0.2572556}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.3769429, y: 0.24863052}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.39339933, y: 0.24070705}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40993103, y: 0.23285374}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.426496, y: 0.22503139}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.2779801, y: 0.5910535}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.2923203, y: 0.6018086}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.30887157, y: 0.610707}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.32783654, y: 0.6175783}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5588327, y: 0.09929699}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.506697, y: 0.8884566}

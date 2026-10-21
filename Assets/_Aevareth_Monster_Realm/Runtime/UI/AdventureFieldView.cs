@@ -28,6 +28,10 @@ namespace Aevareth.UI
         [SerializeField] private Button _worldButton;
         [SerializeField] private Button _exploreButton;
         [SerializeField] private Button _companionsButton;
+        [SerializeField] private Button _objectiveButton;
+        [SerializeField] private Text _objectiveLabel;
+        [SerializeField] private Button _guideButton;
+        [SerializeField] private Text _guideLabel;
         [SerializeField] private Image _minimapTerrain;
         [SerializeField] private RectTransform _minimapHeading;
         [SerializeField] private RectTransform _minimapFrame;
@@ -103,6 +107,12 @@ namespace Aevareth.UI
 
         public Vector2 GetNodePosition(string id) => MapRoutePath.FieldNodePosition(_map, FindNode(id), ContentSize);
 
+        public void FocusNode(string id, bool immediate = false)
+        {
+            if (!IsOpen || FindNode(id) == null) return;
+            if (_camera != null) _camera.Focus(GetNodePosition(id), immediate || !Application.isPlaying);
+        }
+
         public Button GetStopButton(string id)
         {
             for (int i = 0; i < _displayedNodes.Length && i < _stopButtons.Length; i++)
@@ -122,6 +132,8 @@ namespace Aevareth.UI
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
             if (_exploreButton != null) _exploreButton.onClick.RemoveListener(ResumeExploration);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(OpenCompanions);
+            if (_objectiveButton != null) _objectiveButton.onClick.RemoveListener(OpenJournal);
+            if (_guideButton != null) _guideButton.onClick.RemoveListener(ShowNextStop);
             for (int i = 0; i < _stopButtons.Length && i < _stopActions.Length; i++)
                 if (_stopButtons[i] != null && _stopActions[i] != null)
                     _stopButtons[i].onClick.RemoveListener(_stopActions[i]);
@@ -161,7 +173,11 @@ namespace Aevareth.UI
             SetEnvironment();
             if (_travelling) return;
             BuildStops();
-            ShowFeedback("Drag to look around. Follow the trail; tap your current stop to explore.");
+            RefreshGuidance();
+            string health = companion != null && _session != null
+                ? companion.DisplayName + " · " + _session.Progress.GetMonsterHp(companion) + "/" +
+                    _session.Progress.GetMonsterStats(companion).MaxHp + " HP. " : string.Empty;
+            ShowFeedback(health + "Drag to look around; tap your current stop to explore.");
             SetInteraction(CanInteract());
             if (changedLocation && IsOpen)
             {
@@ -259,6 +275,8 @@ namespace Aevareth.UI
             if (_worldButton != null) _worldButton.interactable = available;
             if (_exploreButton != null) _exploreButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
+            if (_objectiveButton != null) _objectiveButton.interactable = available;
+            if (_guideButton != null) _guideButton.interactable = available && ExplorationGuidance.NextStep(_session, _map) != null;
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
                     _stopButtons[i].interactable = available && i < _displayedNodes.Length && _displayedNodes[i] != null;
@@ -277,6 +295,8 @@ namespace Aevareth.UI
             Bind(_worldButton, OpenWorlds);
             Bind(_exploreButton, ResumeExploration);
             Bind(_companionsButton, OpenCompanions);
+            Bind(_objectiveButton, OpenJournal);
+            Bind(_guideButton, ShowNextStop);
             Array.Resize(ref _stopActions, _stopButtons.Length);
             for (int i = 0; i < _stopButtons.Length; i++)
             {
@@ -297,8 +317,42 @@ namespace Aevareth.UI
         }
 
         private void OpenWorlds() { if (CanInteract()) _owner.OpenWorldSelection(); }
-        private void ResumeExploration() { if (CanInteract()) _owner.ResumeExploration(); }
+        private void ResumeExploration()
+        {
+            if (!CanInteract()) return;
+            if (_session != null && _current != null && _session.HasNodeEvent(_map, _current)) _owner.VisitNode(_current.Id);
+            else _owner.ResumeExploration();
+        }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
+        private void OpenJournal() { if (CanInteract()) _owner.ShowMapDetails(); }
+
+        public void ShowNextStop()
+        {
+            if (!CanInteract()) return;
+            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
+            if (next == null) { ShowFeedback("Every open story stop here is explored. Check the Journal or choose another world."); return; }
+            FocusNode(next.Id);
+            Button stop = GetStopButton(next.Id);
+            if (stop != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(stop.gameObject);
+            ShowFeedback(next == _current ? "You are here: " + next.Title + ". Choose " + ExplorationGuidance.ActionLabel(_session, _map, next).ToLowerInvariant() + "."
+                : "Next stop: " + next.Title + ". Tap its landing to travel along the connected trail.");
+        }
+
+        private void RefreshGuidance()
+        {
+            if (_objectiveLabel != null)
+            {
+                string objective = CampaignJournal.Objective(_session?.Progress);
+                int split = objective.IndexOf('—');
+                _objectiveLabel.text = split > 0 ? objective.Substring(0, split).Trim() : _map != null ? _map.DisplayName : "Your journey";
+            }
+            if (_guideLabel != null) _guideLabel.text = "NEXT STOP";
+            if (_exploreButton != null)
+            {
+                Text label = _exploreButton.GetComponentInChildren<Text>();
+                if (label != null) label.text = ExplorationGuidance.ActionLabel(_session, _map, _current);
+            }
+        }
 
         private static void Bind(Button button, UnityAction action)
         {
@@ -571,8 +625,9 @@ namespace Aevareth.UI
                 Navigation navigation = button.navigation;
                 navigation.mode = Navigation.Mode.Explicit;
                 navigation.selectOnUp = i + 1 < ordered.Count ? _stopButtons[ordered[i + 1]] : _returnButton;
-                navigation.selectOnDown = i > 0 ? _stopButtons[ordered[i - 1]] : _returnButton;
-                navigation.selectOnLeft = navigation.selectOnRight = _returnButton;
+                navigation.selectOnDown = i > 0 ? _stopButtons[ordered[i - 1]] : _worldButton != null ? _worldButton : _returnButton;
+                navigation.selectOnLeft = _returnButton;
+                navigation.selectOnRight = _guideButton != null ? _guideButton : _returnButton;
                 button.navigation = navigation;
             }
             if (_returnButton == null) return;
@@ -580,7 +635,18 @@ namespace Aevareth.UI
             back.mode = Navigation.Mode.Explicit;
             back.selectOnDown = back.selectOnUp = _current != null ? GetStopButton(_current.Id)
                 : ordered.Count > 0 ? _stopButtons[ordered[0]] : null;
+            back.selectOnRight = _objectiveButton != null ? _objectiveButton : _guideButton;
             _returnButton.navigation = back;
+            Button current = _current != null ? GetStopButton(_current.Id) : _returnButton;
+            if (_objectiveButton != null) _objectiveButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = _returnButton, selectOnRight = _guideButton, selectOnDown = current, selectOnUp = _guideButton };
+            if (_guideButton != null) _guideButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = _objectiveButton, selectOnRight = _returnButton, selectOnDown = current, selectOnUp = _objectiveButton };
+            Button[] footer = { _worldButton, _exploreButton, _companionsButton };
+            for (int i = 0; i < footer.Length; i++)
+                if (footer[i] != null) footer[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                    selectOnLeft = footer[(i + 2) % 3], selectOnRight = footer[(i + 1) % 3],
+                    selectOnUp = current, selectOnDown = _objectiveButton != null ? _objectiveButton : _returnButton };
         }
 
         private void EnsureFieldFocus()
@@ -649,7 +715,7 @@ namespace Aevareth.UI
             if (node.Trigger == NodeTrigger.Wild)
             {
                 MonsterDefinition wild = WildModel(node);
-                return wild != null ? wild.Front : null;
+                return wild != null ? wild.GetFrontForLevel(node.Level) : null;
             }
             if (node.Portrait != null) return node.Portrait;
             if (node.Trigger == NodeTrigger.Trainer)
@@ -659,7 +725,7 @@ namespace Aevareth.UI
                 foreach (MapNodeDefinition local in _displayedNodes)
                     if (local != null && local.Trigger == NodeTrigger.Npc && local.Portrait != null) return local.Portrait;
             }
-            return node.Trigger == NodeTrigger.Boss && node.TrainerMonster != null ? node.TrainerMonster.Front : null;
+            return node.Trigger == NodeTrigger.Boss && node.TrainerMonster != null ? node.TrainerMonster.GetFrontForLevel(node.Level) : null;
         }
 
         private float ResolveCaptionX(MapNodeDefinition node, Vector2 position, float side)
@@ -732,10 +798,7 @@ namespace Aevareth.UI
             switch (node.Trigger)
             {
                 case NodeTrigger.Wild:
-                    int species = 0;
-                    if (_map != null && _map.EncounterPool != null)
-                        foreach (MonsterDefinition monster in _map.EncounterPool) if (monster != null) species++;
-                    return "WILD · " + species + " SPECIES";
+                    return "WILD · " + ExplorationGuidance.HabitatSpeciesCount(_map, node) + " SPECIES";
                 case NodeTrigger.Npc: return node.IsStory ? "STORY · TALK" : "LOCAL · TALK";
                 case NodeTrigger.Trainer: return node.IsStory ? "STORY · TRAINER" : "OPTIONAL · TRAINER";
                 case NodeTrigger.Boss: return "GUARDIAN";
@@ -882,6 +945,8 @@ namespace Aevareth.UI
             float bottom = safe.yMin / Screen.height * size.y;
             if (_returnButton != null) Overlay(_returnButton.transform as RectTransform, new Vector2(0f, 1f), new Vector2(80f + left, -80f - top));
             Overlay(_minimapFrame, Vector2.one, new Vector2(-100f - right, -100f - top));
+            Overlay(_objectiveButton != null ? _objectiveButton.transform as RectTransform : null, new Vector2(0.5f, 1f), new Vector2(-28f, -80f - top));
+            Overlay(_guideButton != null ? _guideButton.transform as RectTransform : null, new Vector2(0.5f, 1f), new Vector2(-28f, -178f - top));
             Overlay(_navigation, new Vector2(0.5f, 0f), new Vector2(0f, 68f + bottom));
             Overlay(_feedbackRoot, new Vector2(0.5f, 0f), new Vector2(0f, 175f + bottom));
             SetEnvironment();

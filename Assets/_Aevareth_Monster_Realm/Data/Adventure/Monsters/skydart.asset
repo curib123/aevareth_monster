@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: skydart
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: skydart
+  DisplayName: Skydart
+  Element: 3
+  Front: {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
+  Back: {fileID: -8741071136333515919, guid: 0626811643caa624aabc8a3ad51fdb72, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
+  - {fileID: 9207541054723020084, guid: cc9e5ed3910787e4692d1155fd3e9177, type: 3}
+  - {fileID: -2690792559708188323, guid: fc36299a487a9314784d54303ec47a42, type: 3}
+  - {fileID: -2690792559708188323, guid: b688317ced7a1b84bbe0796f55f663ad, type: 3}
+  EvolutionBack:
+  - {fileID: -8741071136333515919, guid: 0626811643caa624aabc8a3ad51fdb72, type: 3}
+  - {fileID: -4571828015118065507, guid: 05b7712cd60cb3748bb8259386c9d0b0, type: 3}
+  - {fileID: -4571828015118065507, guid: 37adb883e6efbf149ba466091c20fdfb, type: 3}
+  - {fileID: -4571828015118065507, guid: 671a667efdcb185428af9070e10c76ab, type: 3}
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 1

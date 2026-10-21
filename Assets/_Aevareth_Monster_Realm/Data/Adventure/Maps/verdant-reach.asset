@@ -56,6 +56,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: keeper
     Title: Lira's Fading Lantern
@@ -80,23 +81,30 @@ MonoBehaviour:
     - Id: failing-heart
       RequiredStoryFlags: []
       GrantedStoryFlag: lanterns-heart-failing
-      Dialogue: The forest heart is losing its light. Its roots once carried a song
-        from Tideglass Coast. Prove your bond to the shrine guardian to open the
-        lantern road, then find Mira at the sea beacon. She may know why the lanterns
-        have fallen silent.
+      Dialogue: 'These lanterns used to answer every wave at Tideglass. Now the forest
+        heart is fading, and frightened companions are leaving their homes. The shrine
+        guardian still guards our oldest promise: strength must shelter life. Follow
+        the forest trail, earn its trust, and open the lantern road. Find Mira at
+        the sea beacon. Keep Lanternroot Farm as a refuge for every companion you
+        befriend.'
     - Id: open-the-root
       RequiredStoryFlags:
       - lanterns-echo-pearl
       GrantedStoryFlag: lanterns-hidden-root-open
-      Dialogue: The echo pearl remembers our lost song! Beneath the Hollow Heart
-        lies a sealed root. I can open the way, but its warden will test your bond.
-        Bring the living root-spark back to Mira.
+      Dialogue: The echo pearl remembers our lost song! It was never a light we could
+        take; it was a promise to carry together. Beneath the Hollow Heart lies a
+        sealed root. I will open the way, but its warden must know that you will
+        protect what it gives. Face the Root Warden, then bring the living root-spark
+        back to Mira.
     - Id: lanterns-home
       RequiredStoryFlags:
       - lanterns-beacon-restored
       GrantedStoryFlag: lanterns-homecoming
-      Dialogue: The lanterns are singing again. From the deepest root to the farthest
-        wave, your kindness has given both worlds a new dawn.
+      Dialogue: 'Listen: the lanterns are singing again. From the deepest root to
+        the farthest wave, every light answers another. You did more than win our
+        guardians'' trust; you gave frightened creatures somewhere to belong. Go
+        home to Lanternroot Farm. Let a companion rest beneath your lantern, and
+        carry this new dawn into all the journeys still ahead.'
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Lira, Grove Keeper
@@ -104,6 +112,7 @@ MonoBehaviour:
     Dialogue: Welcome to Verdant Reach. The old shrine is stirring. Follow the wild
       paths and meet the sentinel; a new bond may be the key.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: wild-meadow
     Title: Emerald Falls
@@ -131,7 +140,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
-    Level: 5
+    WildPool:
+    - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Level: 2
   - Id: traveler
     Title: Wanderer's Rest
     Position: {x: 0.7970244, y: 0.34210527}
@@ -158,6 +170,7 @@ MonoBehaviour:
     Dialogue: Every creature has a story. Weaken a wild companion before offering
       a capture orb. Trainers' partners already have a home.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: sparring
     Title: Forest Clearing
@@ -184,7 +197,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 3
   - Id: wild-ruins
     Title: Ancient Grove
     Position: {x: 0.50478214, y: 0.6883971}
@@ -212,7 +226,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
-    Level: 5
+    WildPool:
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Level: 4
   - Id: sentinel
     Title: Verdant Shrine
     Position: {x: 0.21360256, y: 0.79066986}
@@ -240,6 +257,7 @@ MonoBehaviour:
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildPool: []
     Level: 5
   - Id: shrine
     Title: Skyward Chapel
@@ -267,6 +285,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: guardian
     Title: Crown Sanctuary
@@ -294,7 +313,8 @@ MonoBehaviour:
     Dialogue: Beyond the shrine, an ancient guardian awaits. Prove the strength of
       your bond.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 6
   - Id: path-brook
     Title: Fernbrook Path
     Position: {x: 0.5069075, y: 0.24940191}
@@ -321,6 +341,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: path-bridge
     Title: Willow Bridge
@@ -348,6 +369,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: wild-canopy
     Title: Canopy Hollow
@@ -374,7 +396,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
-    Level: 5
+    WildPool:
+    - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Level: 3
   - Id: lorekeeper
     Title: Grovekeeper's Promise
     Position: {x: 0.522848, y: 0.5771531}
@@ -403,6 +428,7 @@ MonoBehaviour:
       Verdant Reach. The sentinel still honors that promise. Carry it with you on
       the path ahead.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: path-rise
     Title: Mossy Rise
@@ -429,6 +455,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: villager
     Title: Birchside Neighbor
@@ -456,6 +483,7 @@ MonoBehaviour:
     Dialogue: A good day to you and your companion! The view is lovely today. Take
       your time and enjoy the trail.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: rival
     Title: Ranger's Challenge
@@ -483,7 +511,8 @@ MonoBehaviour:
     Dialogue: I train here for the view and the challenge. Shall our companions practice
       together?
     TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 4
   - Id: crossroads
     Title: Foxglove Crossroads
     Position: {x: 0.805526, y: 0.3881579}
@@ -509,6 +538,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: treasure-hollow
     Title: Foxfire Cache
@@ -533,6 +563,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: heart-tree
     Title: The Hollow Heart
@@ -558,6 +589,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: root-warden
     Title: Warden of the Hidden Root
@@ -585,7 +617,8 @@ MonoBehaviour:
     Dialogue: The heart opens only to those who will carry its light beyond the forest.
       Show me that your bond can endure.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 9
   - Id: hidden-root
     Title: Lanternroot Sanctuary
     Position: {x: 0.16790648, y: 0.9222488}
@@ -611,6 +644,7 @@ MonoBehaviour:
     Dialogue: A living root-spark rises from the ancient roots. Mira can use its
       light to rekindle the sea beacon.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: world-passage
     Title: Passage to Tideglass
@@ -636,6 +670,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Follow the lantern road to Tideglass Coast.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: trail-keeper-path-brook-1
     Title: Fern Walk
@@ -661,6 +696,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-keeper-path-brook-2
     Title: Mossy Trail
@@ -686,6 +722,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-brook-1
     Title: Fern Walk
@@ -711,6 +748,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-bridge-1
     Title: Fern Walk
@@ -736,6 +774,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-bridge-2
     Title: Mossy Trail
@@ -761,6 +800,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-1
     Title: Fern Walk
@@ -786,6 +826,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-2
     Title: Mossy Trail
@@ -811,6 +852,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-3
     Title: Rootway
@@ -836,6 +878,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-4
     Title: Woodland Clearing
@@ -861,6 +904,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-path-rise-1
     Title: Fern Walk
@@ -886,6 +930,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-path-rise-2
     Title: Mossy Trail
@@ -911,6 +956,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-path-rise-1
     Title: Fern Walk
@@ -936,6 +982,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-shrine-1
     Title: Fern Walk
@@ -961,6 +1008,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-shrine-2
     Title: Mossy Trail
@@ -986,6 +1034,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-shrine-guardian-1
     Title: Fern Walk
@@ -1011,6 +1060,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-path-bridge-wild-canopy-1
     Title: Fern Walk
@@ -1036,6 +1086,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-1
     Title: Fern Walk
@@ -1061,6 +1112,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Mossy Trail
@@ -1086,6 +1138,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Rootway
@@ -1111,6 +1164,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Woodland Clearing
@@ -1136,6 +1190,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   Routes:
   - FromNodeId: arrival

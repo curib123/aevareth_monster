@@ -17,13 +17,8 @@ namespace Aevareth.Editor
         private const string Root = AdventureUiBuilder.Root;
         private const string MapPath = Root + "/Scenes/World Map/World Map.unity";
         private const string BattlePath = Root + "/Scenes/Battle/Battle.unity";
-        private static readonly string[] RegionIds = { "verdant-reach", "tideglass-coast" };
-        private static readonly string[][] Species =
-        {
-            new[] { "leafkit", "barkskip", "bramblekin", "mosshellet", "tuskroot" },
-            new[] { "aquafin", "mantarill", "rillkit", "ringcoil", "tideclaw" },
-            new[] { "flampio", "broncalf", "emberlyn", "glovik", "pyrekit" }
-        };
+        private static readonly string[] RegionIds = ElementalWorldContent.WorldIds;
+        private static readonly string[][] Species = ElementalWorldContent.SpeciesByElement();
 
         public static void BuildAndRender()
         {
@@ -113,7 +108,7 @@ namespace Aevareth.Editor
             RenderTo(output);
         }
 
-        /// <summary>Refreshes the three worlds and World Map using only the existing monster catalog.</summary>
+        /// <summary>Refreshes all ten worlds and World Map using only the existing monster catalog.</summary>
         public static void BuildWorldSelectionAndRender()
         {
             string output = PreviewDirectory();
@@ -182,26 +177,68 @@ namespace Aevareth.Editor
 
         public static void RenderWorldSelectionPreviews() => RenderWorldSelectionTo(PreviewDirectory());
 
-        private static MapDefinition[] CreateRegions(MonsterDefinition[] monsters) => new[]
+        private static MapDefinition[] CreateRegions(MonsterDefinition[] monsters)
         {
-            Region("verdant-reach", "Verdant Reach", "WORLD I  /  THE AWAKENING GROVE", MapElement.Grass,
-                new Color(0.42f, 0.95f, 0.61f), monsters.Take(5).ToArray(), "grass"),
-            Region("tideglass-coast", "Tideglass Coast", "WORLD II  /  SONG OF THE TIDES", MapElement.Water,
-                new Color(0.24f, 0.82f, 1f), monsters.Skip(5).Take(5).ToArray(), "water")
-        };
+            RequireRealmPaintings();
+            MonsterDefinition[] Pool(MapElement element) => monsters.Where(monster => monster.Element == element).ToArray();
+            var maps = new System.Collections.Generic.List<MapDefinition>
+            {
+                Region("verdant-reach", "Verdant Reach", "WORLD I  /  THE AWAKENING GROVE", MapElement.Grass,
+                    new Color(0.42f, 0.95f, 0.61f), Pool(MapElement.Grass), "grass"),
+                Region("tideglass-coast", "Tideglass Coast", "WORLD II  /  SONG OF THE TIDES", MapElement.Water,
+                    new Color(0.24f, 0.82f, 1f), Pool(MapElement.Water), "water")
+            };
+            ElementalWorldContent.AttachSigilPassage(maps[1]);
+            foreach (ElementalWorldContent.Realm realm in ElementalWorldContent.SigilRealms)
+            {
+                var map = LoadOrCreate<MapDefinition>(Root + "/Data/Adventure/Maps/" + realm.Id + ".asset");
+                string fieldPath = ElementalWorldContent.ExplorationArtPath(realm.Id);
+                string battlePath = ElementalWorldContent.BattleArtPath(realm.Id);
+                if (!File.Exists(fieldPath) || !File.Exists(battlePath))
+                    throw new InvalidOperationException("Author both original environment paintings before building " + realm.Name +
+                        ". Required: " + fieldPath + " and " + battlePath);
+                map.MapArt = map.ExplorationArt = ImportSprite(fieldPath);
+                map.BattleArt = ImportSprite(battlePath);
+                if (map.ExplorationArt == null || map.BattleArt == null)
+                    throw new InvalidOperationException("The realm paintings must import as sprites: " + realm.Id);
+                ElementalWorldContent.ConfigureSigilRealm(map, realm, Pool((MapElement)realm.ElementIndex));
+                EditorUtility.SetDirty(map);
+                maps.Add(map);
+            }
+            return maps.ToArray();
+        }
+
+        /// <summary>Authors definitions only. Scene builders and previews remain separate explicit operations.</summary>
+        public static MapDefinition[] BuildContent()
+        {
+            RequireRealmPaintings();
+            EnsureFolder(Root + "/Data/Adventure/Monsters");
+            EnsureFolder(Root + "/Data/Adventure/Maps");
+            var manifest = ElementalWorldContent.ReadProductionMonsters().ToDictionary(item => item.id, StringComparer.Ordinal);
+            var monsters = Species.SelectMany((ids, element) => ids.Select(id => Monster(id, (MapElement)element, manifest[id]))).ToArray();
+            MapDefinition[] maps = CreateRegions(monsters);
+            AssetDatabase.SaveAssets();
+            return maps;
+        }
+
+        private static void RequireRealmPaintings()
+        {
+            string[] missing = ElementalWorldContent.SigilRealms.SelectMany(realm => new[]
+                { ElementalWorldContent.ExplorationArtPath(realm.Id), ElementalWorldContent.BattleArtPath(realm.Id) })
+                .Where(path => !File.Exists(path)).ToArray();
+            if (missing.Length > 0)
+                throw new InvalidOperationException("Author every realm's original exploration and arena painting before rebuilding content. Missing:\n" +
+                    string.Join("\n", missing));
+        }
 
         public static void Build()
         {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
-                EnsureFolder(Root + "/Data/Adventure/Monsters");
-                EnsureFolder(Root + "/Data/Adventure/Maps");
-                var monsters = Species.SelectMany((ids, element) => ids.Select(id => Monster(id, (MapElement)element))).ToArray();
-                MapDefinition[] maps = CreateRegions(monsters);
-                AssetDatabase.SaveAssets();
+                MapDefinition[] maps = BuildContent();
                 MapSceneBuilder.Build(maps);
-                monsters = Species.SelectMany(ids => ids.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                MonsterDefinition[] monsters = Species.SelectMany(ids => ids.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                     Root + "/Data/Adventure/Monsters/" + id + ".asset"))).ToArray();
                 BattleSceneBuilder.Build(monsters);
                 ConnectJourney();
@@ -232,7 +269,8 @@ namespace Aevareth.Editor
                     EditorSceneManager.OpenScene(MapPath, OpenSceneMode.Single);
                     MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
                     Canvas canvas = CanvasInScene();
-                    canvas.GetComponent<WorldMapScreen>().PreviewMap(map);
+                    WorldMapScreen screen = canvas.GetComponent<WorldMapScreen>();
+                    screen.PreviewWorldSelection(map);
                     PrimeText(canvas);
                     RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-map.png"));
                     if (id == "verdant-reach")
@@ -240,12 +278,14 @@ namespace Aevareth.Editor
                         RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "map-tall.png"));
                         RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "map-tablet.png"));
                         RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "map-editor.png"));
-                        canvas.GetComponent<WorldMapScreen>().FocusNode("wild-ruins", true);
-                        RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "map-middle.png"));
+                        screen.PreviewMap(map);
+                        RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "map-middle.png"),
+                            () => screen.FocusNode("wild-ruins", true));
                     }
-                    canvas.GetComponent<WorldMapScreen>().FocusNode("guardian", true);
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-guardian.png"));
-                    canvas.GetComponent<WorldMapScreen>().PreviewField();
+                    screen.PreviewMap(map);
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-guardian.png"),
+                        () => screen.FocusNode("guardian", true));
+                    screen.PreviewField();
                     RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-field.png"));
                     if (id == "verdant-reach")
                     {
@@ -454,10 +494,13 @@ namespace Aevareth.Editor
             if (layout == null)
                 throw new InvalidOperationException("Rebuild the shared battle scene before rendering its stage previews.");
             FindInCanvas<Image>(canvas, "Battle Environment").sprite = map.BattleArt;
-            layout.Configure(map, enemy, player);
+            int enemyLevel = map.Nodes.First(node=>node.Trigger == NodeTrigger.Wild).Level;
+            layout.Configure(map, enemy, player, enemyLevel, 1);
             canvas.GetComponent<BattleEnvironmentMotion>()?.PreviewAt(0f);
-            FindInCanvas<Text>(canvas, "EnemyName").text = enemy.DisplayName + "  Lv. 5";
-            FindInCanvas<Text>(canvas, "EnemyHp").text = enemy.MaxHp + " / " + enemy.MaxHp;
+            FindInCanvas<Text>(canvas, "EnemyName").text = enemy.DisplayName + "  Lv. " + enemyLevel;
+            int enemyHp = MonsterGrowth.ScaleMaxHp(enemy.MaxHp,enemyLevel);
+            FindInCanvas<Text>(canvas, "EnemyHp").text = enemyHp + " / " + enemyHp;
+            FindInCanvas<Button>(canvas,"BattleCaptureButton").GetComponentInChildren<Text>().text = "CAPTURE 20%";
             FindInCanvas<Text>(canvas, "PlayerName").text = player.DisplayName;
             FindInCanvas<Text>(canvas, "PlayerHp").text = player.MaxHp + " / " + player.MaxHp;
             FindInCanvas<Text>(canvas, "BattleLocation").text = map.DisplayName.ToUpperInvariant();
@@ -518,17 +561,43 @@ namespace Aevareth.Editor
         private static MonsterDefinition LoadExistingMonster(string id) =>
             AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/" + id + ".asset");
 
-        private static MonsterDefinition Monster(string id, MapElement element)
+        private static MonsterDefinition Monster(string id, MapElement element, ElementalWorldContent.ProductionMonster production)
         {
+            bool existing = LoadExistingMonster(id) != null;
             var monster = LoadOrCreate<MonsterDefinition>(Root + "/Data/Adventure/Monsters/" + id + ".asset");
             monster.Id = id;
-            monster.DisplayName = char.ToUpperInvariant(id[0]) + id.Substring(1);
+            monster.DisplayName = production.name;
             monster.Element = element;
             // The existing canonical catalog already contains properly imported front/back battle sprites.
             monster.Front = RequireSprite(Root + "/Art/Monsters/" + id + "/stage_1/front.png");
             monster.Back = RequireSprite(Root + "/Art/Monsters/" + id + "/stage_1/back.png");
-            monster.MaxHp = 72;
-            monster.Attack = 12;
+            var fronts = new System.Collections.Generic.List<Sprite>();
+            var backs = new System.Collections.Generic.List<Sprite>();
+            for (int stage = 1; stage <= production.finalStage; stage++)
+            {
+                string folder = Root + "/Art/Monsters/" + id + "/stage_" + stage;
+                fronts.Add(RequireSprite(folder + "/front.png"));
+                backs.Add(RequireSprite(folder + "/back.png"));
+            }
+            monster.EvolutionFront = fronts.ToArray(); monster.EvolutionBack = backs.ToArray();
+            int variant = Array.IndexOf(Species[(int)element], id);
+            if (!existing)
+            {
+                monster.MaxHp = 66 + variant * 6;
+                monster.Attack = 11 + (4 - variant);
+                monster.Defence = 5 + variant * 2;
+                monster.CritPercent = 4 + (4 - variant);
+            }
+            else
+            {
+                if (monster.MaxHp < 1) monster.MaxHp = 72;
+                if (monster.Attack < 1) monster.Attack = 12;
+                if (monster.Defence < 1) monster.Defence = 5 + variant * 2;
+                if (monster.CritPercent < 1) monster.CritPercent = 5;
+            }
+            PassiveKind[] passives = { PassiveKind.Renewal, PassiveKind.Siphon, PassiveKind.Momentum,
+                PassiveKind.Stonehide, PassiveKind.Precision, PassiveKind.LastStand };
+            if (monster.Passive == PassiveKind.None) monster.Passive = passives[((int)element + variant) % passives.Length];
             EditorUtility.SetDirty(monster);
             return monster;
         }
@@ -536,6 +605,8 @@ namespace Aevareth.Editor
         private static MapDefinition Region(string id, string name, string subtitle, MapElement element,
             Color accent, MonsterDefinition[] pool, string art)
         {
+            if (element != MapElement.Grass && element != MapElement.Water)
+                throw new ArgumentException("Only the two preserved lantern realms use the original authoring path.", nameof(element));
             var map = LoadOrCreate<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
             map.Id = id;
             map.DisplayName = name;
@@ -627,6 +698,19 @@ namespace Aevareth.Editor
             map.Nodes.First(node => node.Id == "lorekeeper").Portrait = keeperPortrait;
             map.Nodes.First(node => node.Id == "villager").Portrait = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Selection/Enhanced/wayfarer.png");
             LanternQuestContent.Configure(map);
+            map.Nodes.First(node => node.Id == "wild-meadow").WildPool = new[] { pool[0], pool[1] };
+            map.Nodes.First(node => node.Id == "wild-canopy").WildPool = new[] { pool[2], pool[3] };
+            map.Nodes.First(node => node.Id == "wild-ruins").WildPool = new[] { pool[4], pool[3] };
+            int startLevel = element == MapElement.Water ? 5 : 2;
+            foreach (MapNodeDefinition node in map.Nodes)
+            {
+                if (node.Id == "wild-meadow") node.Level = startLevel;
+                else if (node.Id == "wild-canopy" || node.Id == "sparring") node.Level = startLevel + 1;
+                else if (node.Id == "wild-ruins" || node.Id == "rival") node.Level = startLevel + 2;
+                else if (node.Id == "sentinel") node.Level = startLevel + 3;
+                else if (node.Id == "guardian") node.Level = startLevel + 4;
+                else if (node.Id == "root-warden") node.Level = 9;
+            }
             LanternFieldGeometry.Configure(map);
             ExplorationPacing.Configure(map);
             EditorUtility.SetDirty(map);

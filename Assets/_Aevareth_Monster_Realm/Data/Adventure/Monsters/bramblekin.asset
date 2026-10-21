@@ -17,5 +17,20 @@ MonoBehaviour:
   Element: 0
   Front: {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   Back: {fileID: -4571828015118065507, guid: b40caa67128c52a4882bdcb8d5257686, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
+  - {fileID: 9207541054723020084, guid: e037317bb48e6574a91755a2d81ee6ad, type: 3}
+  - {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
+  - {fileID: -2690792559708188323, guid: d07e9381d4bf28a4dbff0085e2050a96, type: 3}
+  - {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: b40caa67128c52a4882bdcb8d5257686, type: 3}
+  - {fileID: -2243084826061683963, guid: 25fbb621bf2749443a5240e5ca78d7b4, type: 3}
+  - {fileID: -4571828015118065507, guid: e27b3efb465d9ef438ebd621e8a6de75, type: 3}
+  - {fileID: -4571828015118065507, guid: ac9d7b6cefa4dec42a62edcef63d1b7e, type: 3}
+  - {fileID: -4010712506205823437, guid: 37942bd90f6958a4ebd642501e4f30a6, type: 3}
   MaxHp: 72
   Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 3

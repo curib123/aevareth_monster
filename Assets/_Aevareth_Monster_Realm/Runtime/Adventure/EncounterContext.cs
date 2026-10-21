@@ -9,6 +9,7 @@ namespace Aevareth.Adventure
         public int Level { get; }
         public string CompanionId { get; private set; } = string.Empty;
         internal string StarterId { get; private set; } = string.Empty;
+        internal MonsterDefinition CompanionDefinition { get; set; }
         public bool IsTrainer => Node.Trigger == NodeTrigger.Trainer || Node.Trigger == NodeTrigger.Boss;
 
         internal EncounterContext(MapDefinition map, MapNodeDefinition node, MonsterDefinition enemy)

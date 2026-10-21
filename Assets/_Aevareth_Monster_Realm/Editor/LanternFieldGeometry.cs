@@ -33,7 +33,7 @@ namespace Aevareth.Editor
                     string key = Key(from.Id, to.Id);
                     if (!included.Add(key)) continue;
                     bool forward = traces.TryGetValue(from.Id + "/" + to.Id, out Vector2[] via);
-                    if (!forward && traces.TryGetValue(to.Id + "/" + from.Id, out via)) via = via.Reverse().ToArray();
+                    if (!forward && traces.TryGetValue(to.Id + "/" + from.Id, out via)) via = Enumerable.Reverse(via).ToArray();
                     if (via == null) throw new InvalidOperationException("Missing painted exploration path: " + key);
                     routes.Add(new MapRouteDefinition { FromNodeId = from.Id, ToNodeId = to.Id,
                         Waypoints = new[] { from.FieldPosition }.Concat(via).Concat(new[] { to.FieldPosition }).ToArray() });

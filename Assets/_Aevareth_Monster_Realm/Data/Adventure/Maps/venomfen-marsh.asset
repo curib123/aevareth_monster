@@ -1,0 +1,2336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: venomfen-marsh
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: venomfen-marsh
+  DisplayName: Venomfen Marsh
+  Subtitle: WORLD IX  /  THE LIVING BALANCE
+  Description: Thread fungal wetlands, stilt villages and reed boardwalks to heal
+    a marsh where medicine and venom have fallen out of balance.
+  RequiredWorldId: umbral-hollow
+  RequiredWorldNodeId: guardian
+  Element: 8
+  Accent: {r: 0.71, g: 0.86, b: 0.3, a: 1}
+  MapArt: {fileID: 21300000, guid: 7e58e274672561243a317d3009f315ab, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 7e58e274672561243a317d3009f315ab, type: 3}
+  BattleArt: {fileID: 21300000, guid: 5d8d6f8118f1f2d47b59c51a743a42d7, type: 3}
+  MapSize: {x: 3200, y: 5685.866}
+  FieldSize: {x: 3200, y: 5685.866}
+  EncounterPool:
+  - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+  - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+  - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+  - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+  - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Reedhaven Dock
+    Position: {x: 0.36663124, y: 0.12739235}
+    FieldPosition: {x: 0.36663124, y: 0.12739235}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/arrival
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: keeper
+    Title: Tavi's Quiet Apothecary
+    Position: {x: 0.48860526, y: 0.19067334}
+    FieldPosition: {x: 0.48860526, y: 0.19067334}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: venomfen-marsh/keeper
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: venomfen-marsh-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Tavi, Fen Apothecary
+    Portrait: {fileID: 0}
+    Dialogue: Our marsh gives both medicine and venom, but its healing pools have
+      fallen silent. Follow the stilt paths, learn the sporekeepers' balance and
+      seek the Mire Sigil. The fen needs care, not conquest.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: path-brook
+    Title: Stiltwood Boardwalk
+    Position: {x: 0.43717635, y: 0.27178556}
+    FieldPosition: {x: 0.43717635, y: 0.27178556}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/path-brook
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: wild-meadow
+    Title: Glowcap Wetlands
+    Position: {x: 0.67585313, y: 0.349195}
+    FieldPosition: {x: 0.67585313, y: 0.349195}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: venomfen-marsh/wild-meadow
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Level: 70
+  - Id: path-bridge
+    Title: Reedlace Bridge
+    Position: {x: 0.5886292, y: 0.39855078}
+    FieldPosition: {x: 0.5886292, y: 0.39855078}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/path-bridge
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: wild-canopy
+    Title: Sporekeeper Pools
+    Position: {x: 0.72393, y: 0.47377095}
+    FieldPosition: {x: 0.72393, y: 0.47377095}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: venomfen-marsh/wild-canopy
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Level: 72
+  - Id: lorekeeper
+    Title: The Apothecaries' Balance
+    Position: {x: 0.52265954, y: 0.5464426}
+    FieldPosition: {x: 0.52265954, y: 0.5464426}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: venomfen-marsh/lorekeeper
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: venomfen-marsh-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Tavi, Fen Apothecary
+    Portrait: {fileID: 0}
+    Dialogue: Every bitter leaf can shelter another life when it is understood. The
+      sporekeepers tended this balance together. Carry their remedy past the reed
+      gate and show the guardian a bond built on care.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: wild-ruins
+    Title: Mushroomheart Village
+    Position: {x: 0.46263927, y: 0.6342758}
+    FieldPosition: {x: 0.46263927, y: 0.6342758}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: venomfen-marsh/wild-ruins
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Level: 74
+  - Id: path-rise
+    Title: Mangrove Rise
+    Position: {x: 0.642753, y: 0.6962081}
+    FieldPosition: {x: 0.642753, y: 0.6962081}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/path-rise
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: sentinel
+    Title: Fenward Sentinel
+    Position: {x: 0.6233153, y: 0.7840037}
+    FieldPosition: {x: 0.6233153, y: 0.7840037}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: venomfen-marsh/sentinel
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: venomfen-marsh-oath
+    GrantedStoryFlag: venomfen-marsh-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Fenward Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    WildPool: []
+    Level: 76
+  - Id: shrine
+    Title: The Mire Spring
+    Position: {x: 0.6071434, y: 0.84374183}
+    FieldPosition: {x: 0.6071434, y: 0.84374183}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/shrine
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: venomfen-marsh-sentinel
+    GrantedStoryFlag: venomfen-marsh-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 70
+  - Id: guardian
+    Title: Sporecrown Guardian
+    Position: {x: 0.7183847, y: 0.91566986}
+    FieldPosition: {x: 0.7183847, y: 0.91566986}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: venomfen-marsh/guardian
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: venomfen-marsh-shrine
+    GrantedStoryFlag: venomfen-marsh-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Sporecrown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Know the life you protect. Let your companion show that patience can
+      turn venom toward healing.
+    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    WildPool: []
+    Level: 78
+  - Id: trail-keeper-path-brook-1
+    Title: Reed Boardwalk
+    Position: {x: 0.419872, y: 0.21004257}
+    FieldPosition: {x: 0.419872, y: 0.21004257}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-keeper-path-brook-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Glowcap Steps
+    Position: {x: 0.38044634, y: 0.24294852}
+    FieldPosition: {x: 0.38044634, y: 0.24294852}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-keeper-path-brook-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Reed Boardwalk
+    Position: {x: 0.5396352, y: 0.3215522}
+    FieldPosition: {x: 0.5396352, y: 0.3215522}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-path-brook-wild-meadow-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Reed Boardwalk
+    Position: {x: 0.712553, y: 0.3711805}
+    FieldPosition: {x: 0.712553, y: 0.3711805}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-path-bridge-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Glowcap Steps
+    Position: {x: 0.65153944, y: 0.38470787}
+    FieldPosition: {x: 0.65153944, y: 0.38470787}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-path-bridge-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Reed Boardwalk
+    Position: {x: 0.5929332, y: 0.44353023}
+    FieldPosition: {x: 0.5929332, y: 0.44353023}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-path-bridge-wild-canopy-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Reed Boardwalk
+    Position: {x: 0.69240457, y: 0.49161348}
+    FieldPosition: {x: 0.69240457, y: 0.49161348}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Glowcap Steps
+    Position: {x: 0.6431028, y: 0.49982306}
+    FieldPosition: {x: 0.6431028, y: 0.49982306}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Mangrove Path
+    Position: {x: 0.6040997, y: 0.5188376}
+    FieldPosition: {x: 0.6040997, y: 0.5188376}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Stiltwood Turn
+    Position: {x: 0.57312846, y: 0.5391215}
+    FieldPosition: {x: 0.57312846, y: 0.5391215}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Reed Boardwalk
+    Position: {x: 0.48419243, y: 0.5631859}
+    FieldPosition: {x: 0.48419243, y: 0.5631859}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Glowcap Steps
+    Position: {x: 0.54389834, y: 0.57554245}
+    FieldPosition: {x: 0.54389834, y: 0.57554245}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Mangrove Path
+    Position: {x: 0.57061744, y: 0.60009927}
+    FieldPosition: {x: 0.57061744, y: 0.60009927}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Stiltwood Turn
+    Position: {x: 0.51261544, y: 0.6142915}
+    FieldPosition: {x: 0.51261544, y: 0.6142915}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Reed Boardwalk
+    Position: {x: 0.52376753, y: 0.655052}
+    FieldPosition: {x: 0.52376753, y: 0.655052}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-ruins-path-rise-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Glowcap Steps
+    Position: {x: 0.5972405, y: 0.66846156}
+    FieldPosition: {x: 0.5972405, y: 0.66846156}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-ruins-path-rise-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Reed Boardwalk
+    Position: {x: 0.7362304, y: 0.74015516}
+    FieldPosition: {x: 0.7362304, y: 0.74015516}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-path-rise-sentinel-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Reed Boardwalk
+    Position: {x: 0.52998304, y: 0.79750794}
+    FieldPosition: {x: 0.52998304, y: 0.79750794}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sentinel-shrine-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Glowcap Steps
+    Position: {x: 0.5155083, y: 0.82696426}
+    FieldPosition: {x: 0.5155083, y: 0.82696426}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sentinel-shrine-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Reed Boardwalk
+    Position: {x: 0.58488834, y: 0.88743335}
+    FieldPosition: {x: 0.58488834, y: 0.88743335}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-shrine-guardian-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.5497795, y: 0.3234985}
+    FieldPosition: {x: 0.5497795, y: 0.3234985}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: venomfen-marsh/traveler
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Venomfen Marsh
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 73
+  - Id: trail-wild-meadow-traveler-1
+    Title: Reed Boardwalk
+    Position: {x: 0.6508819, y: 0.3436837}
+    FieldPosition: {x: 0.6508819, y: 0.3436837}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-traveler-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Glowcap Steps
+    Position: {x: 0.62584853, y: 0.33826682}
+    FieldPosition: {x: 0.62584853, y: 0.33826682}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-traveler-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Mangrove Path
+    Position: {x: 0.60051453, y: 0.33330753}
+    FieldPosition: {x: 0.60051453, y: 0.33330753}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-traveler-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Stiltwood Turn
+    Position: {x: 0.5751675, y: 0.32836953}
+    FieldPosition: {x: 0.5751675, y: 0.32836953}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-meadow-traveler-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.624169, y: 0.50641304}
+    FieldPosition: {x: 0.624169, y: 0.50641304}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: venomfen-marsh/treasure-cache
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 73
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Reed Boardwalk
+    Position: {x: 0.7164648, y: 0.4852701}
+    FieldPosition: {x: 0.7164648, y: 0.4852701}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Glowcap Steps
+    Position: {x: 0.6938871, y: 0.49146372}
+    FieldPosition: {x: 0.6938871, y: 0.49146372}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Mangrove Path
+    Position: {x: 0.66896874, y: 0.49398085}
+    FieldPosition: {x: 0.66896874, y: 0.49398085}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Stiltwood Turn
+    Position: {x: 0.645686, y: 0.49895075}
+    FieldPosition: {x: 0.645686, y: 0.49895075}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.5657174, y: 0.58305377}
+    FieldPosition: {x: 0.5657174, y: 0.58305377}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: venomfen-marsh/sparring
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    WildPool: []
+    Level: 73
+  - Id: trail-lorekeeper-sparring-1
+    Title: Reed Boardwalk
+    Position: {x: 0.49350798, y: 0.55176365}
+    FieldPosition: {x: 0.49350798, y: 0.55176365}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-sparring-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Glowcap Steps
+    Position: {x: 0.4819975, y: 0.56259507}
+    FieldPosition: {x: 0.4819975, y: 0.56259507}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-sparring-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Mangrove Path
+    Position: {x: 0.5101356, y: 0.5693463}
+    FieldPosition: {x: 0.5101356, y: 0.5693463}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-sparring-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Stiltwood Turn
+    Position: {x: 0.539272, y: 0.57469344}
+    FieldPosition: {x: 0.539272, y: 0.57469344}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-lorekeeper-sparring-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Reed Boardwalk
+    Position: {x: 0.5205821, y: 0.317469}
+    FieldPosition: {x: 0.5205821, y: 0.317469}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-traveler-path-brook-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Glowcap Steps
+    Position: {x: 0.49165124, y: 0.31103182}
+    FieldPosition: {x: 0.49165124, y: 0.31103182}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-traveler-path-brook-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Mangrove Path
+    Position: {x: 0.46583053, y: 0.30134127}
+    FieldPosition: {x: 0.46583053, y: 0.30134127}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-traveler-path-brook-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Stiltwood Turn
+    Position: {x: 0.45282394, y: 0.28667173}
+    FieldPosition: {x: 0.45282394, y: 0.28667173}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-traveler-path-brook-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Reed Boardwalk
+    Position: {x: 0.57466626, y: 0.5985802}
+    FieldPosition: {x: 0.57466626, y: 0.5985802}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sparring-wild-ruins-1
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Glowcap Steps
+    Position: {x: 0.54622805, y: 0.6078547}
+    FieldPosition: {x: 0.54622805, y: 0.6078547}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sparring-wild-ruins-2
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Mangrove Path
+    Position: {x: 0.51486135, y: 0.6137649}
+    FieldPosition: {x: 0.51486135, y: 0.6137649}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sparring-wild-ruins-3
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Stiltwood Turn
+    Position: {x: 0.48432645, y: 0.62092525}
+    FieldPosition: {x: 0.48432645, y: 0.62092525}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/trail-sparring-wild-ruins-4
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.4289375, y: 0.14361139}
+    FieldPosition: {x: 0.4289375, y: 0.14361139}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/return-passage
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: umbral-hollow
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.6833377, y: 0.90296793}
+    FieldPosition: {x: 0.6833377, y: 0.90296793}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/world-passage
+    QuestId: venomfen-marsh-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: astral-reverie
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.36663124, y: 0.12739235}
+    - {x: 0.4176408, y: 0.14055024}
+    - {x: 0.47502658, y: 0.15610048}
+    - {x: 0.50159407, y: 0.16626795}
+    - {x: 0.5069075, y: 0.17882775}
+    - {x: 0.48860526, y: 0.19067334}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.48860526, y: 0.19067334}
+    - {x: 0.48565352, y: 0.19258371}
+    - {x: 0.4367694, y: 0.20514354}
+    - {x: 0.419872, y: 0.21004257}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.419872, y: 0.21004257}
+    - {x: 0.40170032, y: 0.215311}
+    - {x: 0.38044634, y: 0.22966507}
+    - {x: 0.38044634, y: 0.24294852}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.38044634, y: 0.24401915}
+    - {x: 0.4070138, y: 0.25717703}
+    - {x: 0.43464398, y: 0.26973686}
+    - {x: 0.43717635, y: 0.27178556}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.43717635, y: 0.27178556}
+    - {x: 0.4516472, y: 0.28349283}
+    - {x: 0.45696068, y: 0.29784688}
+    - {x: 0.48884165, y: 0.31040668}
+    - {x: 0.53453773, y: 0.32057416}
+    - {x: 0.5396352, y: 0.3215522}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.5396352, y: 0.3215522}
+    - {x: 0.5812965, y: 0.32954547}
+    - {x: 0.63018066, y: 0.33911484}
+    - {x: 0.67585313, y: 0.349195}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.6843784, y: 0.35107654}
+    - {x: 0.7205101, y: 0.36303827}
+    - {x: 0.712553, y: 0.3711805}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.712553, y: 0.3711805}
+    - {x: 0.7088204, y: 0.37499997}
+    - {x: 0.664187, y: 0.382177}
+    - {x: 0.65153944, y: 0.38470787}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.65153944, y: 0.38470787}
+    - {x: 0.61636555, y: 0.39174643}
+    - {x: 0.5886292, y: 0.39855078}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5886292, y: 0.39855078}
+    - {x: 0.5749203, y: 0.40191388}
+    - {x: 0.54835284, y: 0.4126794}
+    - {x: 0.53241235, y: 0.42464116}
+    - {x: 0.554729, y: 0.4360048}
+    - {x: 0.5929332, y: 0.44353023}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.5929332, y: 0.44353023}
+    - {x: 0.597237, y: 0.444378}
+    - {x: 0.6429331, y: 0.451555}
+    - {x: 0.68969184, y: 0.46052632}
+    - {x: 0.7236982, y: 0.4712919}
+    - {x: 0.72393, y: 0.47377095}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.7247609, y: 0.48265547}
+    - {x: 0.69819343, y: 0.49102873}
+    - {x: 0.69240457, y: 0.49161348}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.69240457, y: 0.49161348}
+    - {x: 0.6567481, y: 0.49521533}
+    - {x: 0.6431028, y: 0.49982306}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.6431028, y: 0.49982306}
+    - {x: 0.62486714, y: 0.50598085}
+    - {x: 0.6040997, y: 0.5188376}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.6040997, y: 0.5188376}
+    - {x: 0.6036132, y: 0.51913875}
+    - {x: 0.5982997, y: 0.5316986}
+    - {x: 0.5749203, y: 0.5388756}
+    - {x: 0.57312846, y: 0.5391215}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.57312846, y: 0.5391215}
+    - {x: 0.5313496, y: 0.5448565}
+    - {x: 0.52265954, y: 0.5464426}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49202976, y: 0.5520335}
+    - {x: 0.4760893, y: 0.56100476}
+    - {x: 0.48419243, y: 0.5631859}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.48419243, y: 0.5631859}
+    - {x: 0.5005314, y: 0.56758374}
+    - {x: 0.54389834, y: 0.57554245}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.54389834, y: 0.57554245}
+    - {x: 0.5494155, y: 0.576555}
+    - {x: 0.5749203, y: 0.5867225}
+    - {x: 0.575983, y: 0.5980861}
+    - {x: 0.57061744, y: 0.60009927}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.57061744, y: 0.60009927}
+    - {x: 0.5536663, y: 0.6064593}
+    - {x: 0.5154091, y: 0.6136364}
+    - {x: 0.51261544, y: 0.6142915}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.51261544, y: 0.6142915}
+    - {x: 0.47715196, y: 0.62260765}
+    - {x: 0.46263927, y: 0.6342758}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.46263927, y: 0.6342758}
+    - {x: 0.46227416, y: 0.6345694}
+    - {x: 0.46865037, y: 0.64413875}
+    - {x: 0.50584483, y: 0.6519139}
+    - {x: 0.52376753, y: 0.655052}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.52376753, y: 0.655052}
+    - {x: 0.5536663, y: 0.6602871}
+    - {x: 0.5972405, y: 0.66846156}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5972405, y: 0.66846156}
+    - {x: 0.5982997, y: 0.6686603}
+    - {x: 0.61636555, y: 0.67882776}
+    - {x: 0.6131775, y: 0.68899524}
+    - {x: 0.642753, y: 0.6962081}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.642753, y: 0.6962081}
+    - {x: 0.64505845, y: 0.6967703}
+    - {x: 0.6875664, y: 0.7069378}
+    - {x: 0.7268863, y: 0.71710527}
+    - {x: 0.7470776, y: 0.7284689}
+    - {x: 0.7396387, y: 0.7392344}
+    - {x: 0.7362304, y: 0.74015516}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.7362304, y: 0.74015516}
+    - {x: 0.7130712, y: 0.7464115}
+    - {x: 0.6928799, y: 0.7541866}
+    - {x: 0.6875664, y: 0.7649521}
+    - {x: 0.6695005, y: 0.7757177}
+    - {x: 0.6280553, y: 0.78349286}
+    - {x: 0.6233153, y: 0.7840037}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.6233153, y: 0.7840037}
+    - {x: 0.5781084, y: 0.7888756}
+    - {x: 0.5366631, y: 0.7960526}
+    - {x: 0.52998304, y: 0.79750794}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.52998304, y: 0.79750794}
+    - {x: 0.50371945, y: 0.8032297}
+    - {x: 0.4845909, y: 0.8127991}
+    - {x: 0.49096707, y: 0.8211723}
+    - {x: 0.5155083, y: 0.82696426}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.5155083, y: 0.82696426}
+    - {x: 0.52391076, y: 0.82894737}
+    - {x: 0.5696068, y: 0.83552635}
+    - {x: 0.6071434, y: 0.84374183}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.6071434, y: 0.84374183}
+    - {x: 0.60786396, y: 0.84389955}
+    - {x: 0.6269926, y: 0.8534689}
+    - {x: 0.61424017, y: 0.86303824}
+    - {x: 0.5770457, y: 0.8696172}
+    - {x: 0.5568544, y: 0.8779904}
+    - {x: 0.5749203, y: 0.8857655}
+    - {x: 0.58488834, y: 0.88743335}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.58488834, y: 0.88743335}
+    - {x: 0.61424017, y: 0.8923445}
+    - {x: 0.6567481, y: 0.8989235}
+    - {x: 0.696068, y: 0.90490437}
+    - {x: 0.7183847, y: 0.91566986}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.6508819, y: 0.3436837}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.6508819, y: 0.3436837}
+    - {x: 0.63018066, y: 0.33911484}
+    - {x: 0.62584853, y: 0.33826682}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.62584853, y: 0.33826682}
+    - {x: 0.60051453, y: 0.33330753}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.60051453, y: 0.33330753}
+    - {x: 0.5812965, y: 0.32954547}
+    - {x: 0.5751675, y: 0.32836953}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.5751675, y: 0.32836953}
+    - {x: 0.5497795, y: 0.3234985}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.7247609, y: 0.48265547}
+    - {x: 0.7164648, y: 0.4852701}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.7164648, y: 0.4852701}
+    - {x: 0.69819343, y: 0.49102873}
+    - {x: 0.6938871, y: 0.49146372}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.6938871, y: 0.49146372}
+    - {x: 0.66896874, y: 0.49398085}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.66896874, y: 0.49398085}
+    - {x: 0.6567481, y: 0.49521533}
+    - {x: 0.645686, y: 0.49895075}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.645686, y: 0.49895075}
+    - {x: 0.62486714, y: 0.50598085}
+    - {x: 0.624169, y: 0.50641304}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49350798, y: 0.55176365}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.49350798, y: 0.55176365}
+    - {x: 0.49202976, y: 0.5520335}
+    - {x: 0.4760893, y: 0.56100476}
+    - {x: 0.4819975, y: 0.56259507}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.4819975, y: 0.56259507}
+    - {x: 0.5005314, y: 0.56758374}
+    - {x: 0.5101356, y: 0.5693463}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.5101356, y: 0.5693463}
+    - {x: 0.539272, y: 0.57469344}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.539272, y: 0.57469344}
+    - {x: 0.5494155, y: 0.576555}
+    - {x: 0.5657174, y: 0.58305377}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.5497795, y: 0.3234985}
+    - {x: 0.53453773, y: 0.32057416}
+    - {x: 0.5205821, y: 0.317469}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.5205821, y: 0.317469}
+    - {x: 0.49165124, y: 0.31103182}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.49165124, y: 0.31103182}
+    - {x: 0.48884165, y: 0.31040668}
+    - {x: 0.46583053, y: 0.30134127}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.46583053, y: 0.30134127}
+    - {x: 0.45696068, y: 0.29784688}
+    - {x: 0.45282394, y: 0.28667173}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.45282394, y: 0.28667173}
+    - {x: 0.4516472, y: 0.28349283}
+    - {x: 0.43717635, y: 0.27178556}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.5657174, y: 0.58305377}
+    - {x: 0.5749203, y: 0.5867225}
+    - {x: 0.575983, y: 0.5980861}
+    - {x: 0.57466626, y: 0.5985802}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.57466626, y: 0.5985802}
+    - {x: 0.5536663, y: 0.6064593}
+    - {x: 0.54622805, y: 0.6078547}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.54622805, y: 0.6078547}
+    - {x: 0.5154091, y: 0.6136364}
+    - {x: 0.51486135, y: 0.6137649}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.51486135, y: 0.6137649}
+    - {x: 0.48432645, y: 0.62092525}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.48432645, y: 0.62092525}
+    - {x: 0.47715196, y: 0.62260765}
+    - {x: 0.46263927, y: 0.6342758}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.48860526, y: 0.19067334}
+    - {x: 0.5069075, y: 0.17882775}
+    - {x: 0.50159407, y: 0.16626795}
+    - {x: 0.47502658, y: 0.15610048}
+    - {x: 0.4289375, y: 0.14361139}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.696068, y: 0.90490437}
+    - {x: 0.6833377, y: 0.90296793}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.36663124, y: 0.12739235}
+    - {x: 0.4176408, y: 0.14055024}
+    - {x: 0.47502658, y: 0.15610048}
+    - {x: 0.50159407, y: 0.16626795}
+    - {x: 0.5069075, y: 0.17882775}
+    - {x: 0.48860526, y: 0.19067334}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.48860526, y: 0.19067334}
+    - {x: 0.48565352, y: 0.19258371}
+    - {x: 0.4367694, y: 0.20514354}
+    - {x: 0.419872, y: 0.21004257}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.419872, y: 0.21004257}
+    - {x: 0.40170032, y: 0.215311}
+    - {x: 0.38044634, y: 0.22966507}
+    - {x: 0.38044634, y: 0.24294852}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.38044634, y: 0.24401915}
+    - {x: 0.4070138, y: 0.25717703}
+    - {x: 0.43464398, y: 0.26973686}
+    - {x: 0.43717635, y: 0.27178556}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.43717635, y: 0.27178556}
+    - {x: 0.4516472, y: 0.28349283}
+    - {x: 0.45696068, y: 0.29784688}
+    - {x: 0.48884165, y: 0.31040668}
+    - {x: 0.53453773, y: 0.32057416}
+    - {x: 0.5396352, y: 0.3215522}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.5396352, y: 0.3215522}
+    - {x: 0.5812965, y: 0.32954547}
+    - {x: 0.63018066, y: 0.33911484}
+    - {x: 0.67585313, y: 0.349195}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.6843784, y: 0.35107654}
+    - {x: 0.7205101, y: 0.36303827}
+    - {x: 0.712553, y: 0.3711805}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.712553, y: 0.3711805}
+    - {x: 0.7088204, y: 0.37499997}
+    - {x: 0.664187, y: 0.382177}
+    - {x: 0.65153944, y: 0.38470787}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.65153944, y: 0.38470787}
+    - {x: 0.61636555, y: 0.39174643}
+    - {x: 0.5886292, y: 0.39855078}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.5886292, y: 0.39855078}
+    - {x: 0.5749203, y: 0.40191388}
+    - {x: 0.54835284, y: 0.4126794}
+    - {x: 0.53241235, y: 0.42464116}
+    - {x: 0.554729, y: 0.4360048}
+    - {x: 0.5929332, y: 0.44353023}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.5929332, y: 0.44353023}
+    - {x: 0.597237, y: 0.444378}
+    - {x: 0.6429331, y: 0.451555}
+    - {x: 0.68969184, y: 0.46052632}
+    - {x: 0.7236982, y: 0.4712919}
+    - {x: 0.72393, y: 0.47377095}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.7247609, y: 0.48265547}
+    - {x: 0.69819343, y: 0.49102873}
+    - {x: 0.69240457, y: 0.49161348}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.69240457, y: 0.49161348}
+    - {x: 0.6567481, y: 0.49521533}
+    - {x: 0.6431028, y: 0.49982306}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.6431028, y: 0.49982306}
+    - {x: 0.62486714, y: 0.50598085}
+    - {x: 0.6040997, y: 0.5188376}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.6040997, y: 0.5188376}
+    - {x: 0.6036132, y: 0.51913875}
+    - {x: 0.5982997, y: 0.5316986}
+    - {x: 0.5749203, y: 0.5388756}
+    - {x: 0.57312846, y: 0.5391215}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.57312846, y: 0.5391215}
+    - {x: 0.5313496, y: 0.5448565}
+    - {x: 0.52265954, y: 0.5464426}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49202976, y: 0.5520335}
+    - {x: 0.4760893, y: 0.56100476}
+    - {x: 0.48419243, y: 0.5631859}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.48419243, y: 0.5631859}
+    - {x: 0.5005314, y: 0.56758374}
+    - {x: 0.54389834, y: 0.57554245}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.54389834, y: 0.57554245}
+    - {x: 0.5494155, y: 0.576555}
+    - {x: 0.5749203, y: 0.5867225}
+    - {x: 0.575983, y: 0.5980861}
+    - {x: 0.57061744, y: 0.60009927}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.57061744, y: 0.60009927}
+    - {x: 0.5536663, y: 0.6064593}
+    - {x: 0.5154091, y: 0.6136364}
+    - {x: 0.51261544, y: 0.6142915}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.51261544, y: 0.6142915}
+    - {x: 0.47715196, y: 0.62260765}
+    - {x: 0.46263927, y: 0.6342758}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.46263927, y: 0.6342758}
+    - {x: 0.46227416, y: 0.6345694}
+    - {x: 0.46865037, y: 0.64413875}
+    - {x: 0.50584483, y: 0.6519139}
+    - {x: 0.52376753, y: 0.655052}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.52376753, y: 0.655052}
+    - {x: 0.5536663, y: 0.6602871}
+    - {x: 0.5972405, y: 0.66846156}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5972405, y: 0.66846156}
+    - {x: 0.5982997, y: 0.6686603}
+    - {x: 0.61636555, y: 0.67882776}
+    - {x: 0.6131775, y: 0.68899524}
+    - {x: 0.642753, y: 0.6962081}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.642753, y: 0.6962081}
+    - {x: 0.64505845, y: 0.6967703}
+    - {x: 0.6875664, y: 0.7069378}
+    - {x: 0.7268863, y: 0.71710527}
+    - {x: 0.7470776, y: 0.7284689}
+    - {x: 0.7396387, y: 0.7392344}
+    - {x: 0.7362304, y: 0.74015516}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.7362304, y: 0.74015516}
+    - {x: 0.7130712, y: 0.7464115}
+    - {x: 0.6928799, y: 0.7541866}
+    - {x: 0.6875664, y: 0.7649521}
+    - {x: 0.6695005, y: 0.7757177}
+    - {x: 0.6280553, y: 0.78349286}
+    - {x: 0.6233153, y: 0.7840037}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.6233153, y: 0.7840037}
+    - {x: 0.5781084, y: 0.7888756}
+    - {x: 0.5366631, y: 0.7960526}
+    - {x: 0.52998304, y: 0.79750794}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.52998304, y: 0.79750794}
+    - {x: 0.50371945, y: 0.8032297}
+    - {x: 0.4845909, y: 0.8127991}
+    - {x: 0.49096707, y: 0.8211723}
+    - {x: 0.5155083, y: 0.82696426}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.5155083, y: 0.82696426}
+    - {x: 0.52391076, y: 0.82894737}
+    - {x: 0.5696068, y: 0.83552635}
+    - {x: 0.6071434, y: 0.84374183}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.6071434, y: 0.84374183}
+    - {x: 0.60786396, y: 0.84389955}
+    - {x: 0.6269926, y: 0.8534689}
+    - {x: 0.61424017, y: 0.86303824}
+    - {x: 0.5770457, y: 0.8696172}
+    - {x: 0.5568544, y: 0.8779904}
+    - {x: 0.5749203, y: 0.8857655}
+    - {x: 0.58488834, y: 0.88743335}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.58488834, y: 0.88743335}
+    - {x: 0.61424017, y: 0.8923445}
+    - {x: 0.6567481, y: 0.8989235}
+    - {x: 0.696068, y: 0.90490437}
+    - {x: 0.7183847, y: 0.91566986}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.6508819, y: 0.3436837}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.6508819, y: 0.3436837}
+    - {x: 0.63018066, y: 0.33911484}
+    - {x: 0.62584853, y: 0.33826682}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.62584853, y: 0.33826682}
+    - {x: 0.60051453, y: 0.33330753}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.60051453, y: 0.33330753}
+    - {x: 0.5812965, y: 0.32954547}
+    - {x: 0.5751675, y: 0.32836953}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.5751675, y: 0.32836953}
+    - {x: 0.5497795, y: 0.3234985}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.7247609, y: 0.48265547}
+    - {x: 0.7164648, y: 0.4852701}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.7164648, y: 0.4852701}
+    - {x: 0.69819343, y: 0.49102873}
+    - {x: 0.6938871, y: 0.49146372}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.6938871, y: 0.49146372}
+    - {x: 0.66896874, y: 0.49398085}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.66896874, y: 0.49398085}
+    - {x: 0.6567481, y: 0.49521533}
+    - {x: 0.645686, y: 0.49895075}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.645686, y: 0.49895075}
+    - {x: 0.62486714, y: 0.50598085}
+    - {x: 0.624169, y: 0.50641304}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49350798, y: 0.55176365}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.49350798, y: 0.55176365}
+    - {x: 0.49202976, y: 0.5520335}
+    - {x: 0.4760893, y: 0.56100476}
+    - {x: 0.4819975, y: 0.56259507}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.4819975, y: 0.56259507}
+    - {x: 0.5005314, y: 0.56758374}
+    - {x: 0.5101356, y: 0.5693463}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.5101356, y: 0.5693463}
+    - {x: 0.539272, y: 0.57469344}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.539272, y: 0.57469344}
+    - {x: 0.5494155, y: 0.576555}
+    - {x: 0.5657174, y: 0.58305377}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.5497795, y: 0.3234985}
+    - {x: 0.53453773, y: 0.32057416}
+    - {x: 0.5205821, y: 0.317469}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.5205821, y: 0.317469}
+    - {x: 0.49165124, y: 0.31103182}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.49165124, y: 0.31103182}
+    - {x: 0.48884165, y: 0.31040668}
+    - {x: 0.46583053, y: 0.30134127}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.46583053, y: 0.30134127}
+    - {x: 0.45696068, y: 0.29784688}
+    - {x: 0.45282394, y: 0.28667173}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.45282394, y: 0.28667173}
+    - {x: 0.4516472, y: 0.28349283}
+    - {x: 0.43717635, y: 0.27178556}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.5657174, y: 0.58305377}
+    - {x: 0.5749203, y: 0.5867225}
+    - {x: 0.575983, y: 0.5980861}
+    - {x: 0.57466626, y: 0.5985802}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.57466626, y: 0.5985802}
+    - {x: 0.5536663, y: 0.6064593}
+    - {x: 0.54622805, y: 0.6078547}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.54622805, y: 0.6078547}
+    - {x: 0.5154091, y: 0.6136364}
+    - {x: 0.51486135, y: 0.6137649}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.51486135, y: 0.6137649}
+    - {x: 0.48432645, y: 0.62092525}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.48432645, y: 0.62092525}
+    - {x: 0.47715196, y: 0.62260765}
+    - {x: 0.46263927, y: 0.6342758}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.48860526, y: 0.19067334}
+    - {x: 0.5069075, y: 0.17882775}
+    - {x: 0.50159407, y: 0.16626795}
+    - {x: 0.47502658, y: 0.15610048}
+    - {x: 0.4289375, y: 0.14361139}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.696068, y: 0.90490437}
+    - {x: 0.6833377, y: 0.90296793}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: vesperbat
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: vesperbat
+  DisplayName: Vesperbat
+  Element: 7
+  Front: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
+  Back: {fileID: -4571828015118065507, guid: ec18b4f9015547548ab2381c5c064d79, type: 3}
+  EvolutionFront:
+  - {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
+  - {fileID: -2690792559708188323, guid: 96a192c4946a1fe4da4cf8b5be744b10, type: 3}
+  - {fileID: -2690792559708188323, guid: 93607331f03488440bfefdf939e6a3fc, type: 3}
+  - {fileID: -2690792559708188323, guid: c3da040d319e7b246a98dc9bf4868635, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: ec18b4f9015547548ab2381c5c064d79, type: 3}
+  - {fileID: -4571828015118065507, guid: e6ace33639e7db6449f06fbeff1bdc83, type: 3}
+  - {fileID: -4571828015118065507, guid: 75590cb0579b5a94bb647cbd6cca3486, type: 3}
+  - {fileID: -4571828015118065507, guid: ac8643fe81f58844c99d2ea4f503992c, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 6

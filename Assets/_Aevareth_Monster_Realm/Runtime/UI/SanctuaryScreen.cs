@@ -1,0 +1,248 @@
+using System;
+using System.Collections.Generic;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Native farm interactions; WorldSession owns every persistent mutation.</summary>
+    public sealed class SanctuaryScreen : MonoBehaviour
+    {
+        [SerializeField] private RectTransform _safeRoot, _header, _footer, _collectionPanel, _assignmentPanel;
+        [SerializeField] private ScrollRect _scroll;
+        [SerializeField] private ScrollRect _assignmentScroll;
+        [SerializeField] private RectTransform _terrain;
+        [SerializeField] private HomeScreen _home;
+        [SerializeField] private MonsterDefinition[] _catalog = Array.Empty<MonsterDefinition>();
+        [SerializeField] private Button[] _paddocks = Array.Empty<Button>();
+        [SerializeField] private Text[] _paddockLabels = Array.Empty<Text>();
+        [SerializeField] private Image[] _residents = Array.Empty<Image>();
+        [SerializeField] private Button _rest, _close, _withdraw, _modalRest;
+        [SerializeField] private Image _residentPreview;
+        [SerializeField] private Text _residentInfo;
+        [SerializeField] private GameObject _assignmentModal;
+        [SerializeField] private RectTransform _rows;
+        [SerializeField] private Button _rowTemplate;
+        [SerializeField] private Text _objective, _status, _assignmentTitle, _assignmentStatus;
+        private readonly List<Button> _createdRows = new List<Button>();
+        private readonly List<UnityEngine.Events.UnityAction> _paddockActions = new List<UnityEngine.Events.UnityAction>();
+        private int _selectedSlot;
+        private Vector2 _lastSize;
+        private Rect _lastSafe;
+        private GameObject _lastFocus;
+        public bool IsAssignmentOpen => _assignmentModal != null && _assignmentModal.activeSelf;
+        public ScrollRect Scroll => _scroll;
+        private AppRoot Root => AppRoot.Instance;
+
+        private void OnEnable()
+        {
+            for (int i = 0; i < _paddocks.Length; i++)
+            {
+                int slot = i; UnityEngine.Events.UnityAction action = () => OpenPaddock(slot);
+                _paddockActions.Add(action); _paddocks[i].onClick.AddListener(action);
+            }
+            if (_rest != null) _rest.onClick.AddListener(Rest);
+            if (_modalRest != null) _modalRest.onClick.AddListener(Rest);
+            if (_close != null) _close.onClick.AddListener(ClosePaddock);
+            if (_withdraw != null) _withdraw.onClick.AddListener(Withdraw);
+            ApplyLayout(); RefreshFarm();
+        }
+        private void Start() { ApplyLayout(); RefreshFarm(); if (_scroll != null) _scroll.normalizedPosition = new Vector2(0.5f, 0.75f); }
+        private void OnDisable()
+        {
+            for (int i = 0; i < _paddockActions.Count && i < _paddocks.Length; i++)
+                _paddocks[i].onClick.RemoveListener(_paddockActions[i]);
+            _paddockActions.Clear();
+            if (_rest != null) _rest.onClick.RemoveListener(Rest);
+            if (_modalRest != null) _modalRest.onClick.RemoveListener(Rest);
+            if (_close != null) _close.onClick.RemoveListener(ClosePaddock);
+            if (_withdraw != null) _withdraw.onClick.RemoveListener(Withdraw);
+            if (_assignmentModal != null) _assignmentModal.SetActive(false);
+            ClearRows();
+        }
+        private void LateUpdate()
+        {
+            if (((RectTransform)transform).rect.size != _lastSize || Screen.safeArea != _lastSafe) ApplyLayout();
+            bool browse = _home == null || !_home.IsCollectionOpen;
+            if (_scroll != null && _scroll.enabled != browse) { _scroll.StopMovement(); _scroll.enabled = browse; }
+            for (int i = 0; i < _residents.Length; i++)
+                if (_residents[i] != null && _residents[i].enabled)
+                {
+                    float breath = Mathf.Sin(Time.unscaledTime * 1.8f + i) * .012f;
+                    _residents[i].rectTransform.localScale = new Vector3(1f - breath * .25f, 1f + breath, 1f);
+                }
+            GameObject currentFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            if (currentFocus != null && currentFocus != _lastFocus && IsAssignmentOpen && currentFocus.transform.IsChildOf(_rows))
+            {
+                var row = currentFocus.transform as RectTransform;
+                float top = -row.anchoredPosition.y - row.rect.height * (1f - row.pivot.y);
+                float bottom = top + row.rect.height;
+                float offset = _rows.anchoredPosition.y;
+                if (top < offset) offset = top;
+                else if (bottom > offset + _assignmentScroll.viewport.rect.height) offset = bottom - _assignmentScroll.viewport.rect.height;
+                _assignmentScroll.StopMovement();
+                _rows.anchoredPosition = new Vector2(_rows.anchoredPosition.x,
+                    Mathf.Clamp(offset,0,Mathf.Max(0,_rows.rect.height - _assignmentScroll.viewport.rect.height)));
+            }
+            if (currentFocus != null && currentFocus != _lastFocus && currentFocus.transform.IsChildOf(_terrain))
+            {
+                _scroll.StopMovement();
+                var point = (Vector2)_scroll.viewport.InverseTransformPoint(currentFocus.transform.position);
+                if (!_scroll.viewport.rect.Contains(point)) _terrain.anchoredPosition -= point - _scroll.viewport.rect.center;
+            }
+            _lastFocus = currentFocus;
+            if (!IsAssignmentOpen || EventSystem.current == null) return;
+            var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
+            if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())
+            { ClosePaddock(); return; }
+            var focused = EventSystem.current.currentSelectedGameObject;
+            if (focused == null || !focused.transform.IsChildOf(_assignmentModal.transform))
+                EventSystem.current.SetSelectedGameObject(_close.gameObject);
+        }
+        public void ApplyLayout()
+        {
+            if (_safeRoot == null || _scroll == null || _terrain == null) return;
+            Canvas canvas = GetComponent<Canvas>();
+            Vector2 size = ((RectTransform)transform).rect.size;
+            RenderTexture target = canvas.worldCamera != null ? canvas.worldCamera.targetTexture : null;
+            Vector2 display = target != null ? new Vector2(target.width, target.height) : new Vector2(Screen.width, Screen.height);
+            Rect safe = target != null ? new Rect(Vector2.zero, display) : Screen.safeArea;
+            if (display.x <= 0 || display.y <= 0) return;
+            if (safe.width <= 0 || safe.height <= 0) safe = new Rect(Vector2.zero, display);
+            _safeRoot.anchorMin = safe.min / display; _safeRoot.anchorMax = safe.max / display;
+            _safeRoot.offsetMin = _safeRoot.offsetMax = Vector2.zero;
+            Vector2 safeSize = Vector2.Scale(size, _safeRoot.anchorMax - _safeRoot.anchorMin);
+            float unit = Mathf.Clamp(Mathf.Min(safeSize.x / 1080f, safeSize.y / 1200f), 0.6f, 1.4f);
+            Edge(_header, true, 240f * unit); Edge(_footer, false, 150f * unit);
+            var viewport = (RectTransform)_scroll.transform;
+            viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
+            viewport.offsetMin = new Vector2(0, 150f * unit); viewport.offsetMax = new Vector2(0, -240f * unit);
+            // A true landscape with native two-axis scrolling, independent from screen orientation.
+            float width = Mathf.Max(1240f, safeSize.x * 1.06f);
+            _terrain.sizeDelta = new Vector2(width, width * 1.5f);
+            if (_collectionPanel != null) CenterPanel(_collectionPanel, size, unit, 1600f);
+            if (_assignmentPanel != null) CenterPanel(_assignmentPanel, size, unit, 1250f);
+            Canvas.ForceUpdateCanvases();
+            Vector2 limit = Vector2.Max(Vector2.zero, (_terrain.rect.size - _scroll.viewport.rect.size) * .5f);
+            Vector2 position = _terrain.anchoredPosition;
+            _terrain.anchoredPosition = new Vector2(Mathf.Clamp(position.x, -limit.x, limit.x), Mathf.Clamp(position.y, -limit.y, limit.y));
+            _lastSize = size; _lastSafe = Screen.safeArea;
+        }
+        private static void Edge(RectTransform rect, bool top, float height)
+        {
+            rect.anchorMin = new Vector2(0, top ? 1 : 0); rect.anchorMax = new Vector2(1, top ? 1 : 0);
+            rect.pivot = new Vector2(0.5f, top ? 1 : 0); rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(0, height);
+        }
+        private static void CenterPanel(RectTransform panel, Vector2 size, float unit, float height)
+        {
+            panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f); panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.anchoredPosition = Vector2.zero;
+            panel.sizeDelta = new Vector2(Mathf.Min(size.x - 60f, 960f * unit), Mathf.Min(size.y - 60f, height * unit));
+        }
+        public void RefreshFarm()
+        {
+            if (Root == null) return;
+            WorldProgress progress = Root.World.Progress;
+            if (_objective != null) _objective.text = CampaignJournal.Objective(progress);
+            string[] names = { "WILDFLOWER MEADOW", "PEARLWATER POND", "SUNWARM STABLE" };
+            for (int i = 0; i < _paddockLabels.Length; i++)
+            {
+                string id = progress.GetFarmMonster(i); MonsterDefinition monster = Find(id);
+                if (_residents[i] != null) { _residents[i].sprite = monster != null ? monster.GetFrontForLevel(progress.GetMonsterLevel(id)) : null; _residents[i].enabled = monster != null; }
+                _paddockLabels[i].text = names[i] + "\n" + (monster == null ? string.IsNullOrEmpty(id) ? "Place a companion" : id + " · resident" :
+                    monster.DisplayName + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP");
+            }
+        }
+        public void OpenPaddock(int slot)
+        {
+            if (Root == null || IsAssignmentOpen || (_home != null && _home.IsCollectionOpen)) return;
+            _selectedSlot = slot; ClearRows(); _assignmentModal.SetActive(true);
+            bool occupied = !string.IsNullOrEmpty(Root.World.Progress.GetFarmMonster(slot));
+            _withdraw.gameObject.SetActive(occupied);
+            _modalRest.gameObject.SetActive(occupied);
+            _assignmentScroll.gameObject.SetActive(!occupied);
+            _residentPreview.gameObject.SetActive(occupied); _residentInfo.gameObject.SetActive(occupied);
+            RefreshResident();
+            _assignmentTitle.text = occupied ? "A companion at home" : "Choose a companion";
+            _assignmentStatus.text = occupied ? "Rest at the spring to restore HP, then withdraw when ready to travel." : "Choose any owned companion. Recovery at the spring is always free.";
+            if (!occupied)
+            {
+                foreach (var monster in Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog))
+                {
+                    Button row = Instantiate(_rowTemplate, _rows, false); _createdRows.Add(row);
+                    row.name = "FarmAssign_" + monster.Id;
+                    string id = monster.Id;
+                    row.GetComponentInChildren<Text>(true).text = monster.DisplayName + "  ·  HP " + Root.World.Progress.GetMonsterHp(monster) +
+                        "/" + Root.World.Progress.GetMonsterStats(monster).MaxHp;
+                    row.interactable = !Root.World.Progress.IsResting(id);
+                    row.onClick.AddListener(() => Assign(id)); row.gameObject.SetActive(true);
+                }
+            }
+            Canvas.ForceUpdateCanvases();
+            var navigation = new List<Button> { _close };
+            if (occupied) navigation.Add(_withdraw);
+            if (occupied) navigation.Add(_modalRest);
+            foreach (var row in _createdRows) if (row.interactable) navigation.Add(row);
+            for (int i = 0; i < navigation.Count; i++)
+                navigation[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                    selectOnUp = navigation[(i + navigation.Count - 1) % navigation.Count],
+                    selectOnDown = navigation[(i + 1) % navigation.Count],
+                    selectOnLeft = navigation[(i + navigation.Count - 1) % navigation.Count],
+                    selectOnRight = navigation[(i + 1) % navigation.Count] };
+            if (_assignmentScroll != null) _assignmentScroll.verticalNormalizedPosition = 1;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_close.gameObject);
+        }
+        public void Assign(string id)
+        {
+            if (Root == null || !IsAssignmentOpen) return;
+            if (!Root.World.TryAssignFarm(_selectedSlot, id, Root.Profile.StarterId, _catalog))
+            { _assignmentStatus.text = Root.World.LastError; return; }
+            ClosePaddock(); RefreshFarm(); SetStatus("Your companion is settled in. Rest at the spring to recover HP.");
+        }
+        public void Withdraw()
+        {
+            if (Root == null || !IsAssignmentOpen) return;
+            if (!Root.World.TryWithdrawFarm(_selectedSlot)) { _assignmentStatus.text = Root.World.LastError; return; }
+            ClosePaddock(); RefreshFarm(); SetStatus("Your companion is ready to travel. Select it in Companions.");
+        }
+        public void Rest()
+        {
+            if (Root == null || (_home != null && _home.IsCollectionOpen && !IsAssignmentOpen)) return;
+            bool success = Root.World.TryRestFarm(Root.Profile.StarterId, _catalog);
+            SetStatus(success ? Root.World.Progress.HasStoryFlag("concord-homecoming")
+                ? "A place to belong. The lantern song reaches your farm; your companions rest at full HP. Story complete."
+                : "The spring's light restores every farm resident to full HP. Your progress is saved." : Root.World.LastError);
+            if (IsAssignmentOpen) _assignmentStatus.text = success ? "Fully recovered. Withdraw your companion when you are ready." : Root.World.LastError;
+            RefreshFarm(); RefreshResident();
+        }
+        private void RefreshResident()
+        {
+            if (Root == null || _residentPreview == null) return;
+            var progress = Root.World.Progress;
+            string id = progress.GetFarmMonster(_selectedSlot); var resident = Find(id);
+            _residentPreview.sprite = resident != null ? resident.GetFrontForLevel(progress.GetMonsterLevel(id)) : null;
+            _residentPreview.enabled = resident != null;
+            if (_residentInfo != null) _residentInfo.text = resident != null ? resident.DisplayName + "  ·  Lv. " +
+                progress.GetMonsterLevel(id) + "  ·  HP " + progress.GetMonsterHp(resident) + "/" +
+                progress.GetMonsterStats(resident).MaxHp : id;
+        }
+        public void ClosePaddock()
+        {
+            if (_assignmentModal != null) _assignmentModal.SetActive(false); ClearRows();
+            if (isActiveAndEnabled && EventSystem.current != null && _selectedSlot < _paddocks.Length)
+                EventSystem.current.SetSelectedGameObject(_paddocks[_selectedSlot].gameObject);
+        }
+        private MonsterDefinition Find(string id) { foreach (var m in _catalog) if (m != null && m.Id == id) return m; return null; }
+        private void SetStatus(string value) { if (_status != null) _status.text = value; }
+        private void ClearRows()
+        {
+            foreach (var row in _createdRows) if (row != null)
+            { row.onClick.RemoveAllListeners(); row.gameObject.SetActive(false); if (Application.isPlaying) Destroy(row.gameObject); else DestroyImmediate(row.gameObject); }
+            _createdRows.Clear();
+        }
+    }
+}

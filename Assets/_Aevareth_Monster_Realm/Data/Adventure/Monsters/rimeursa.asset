@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: rimeursa
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: rimeursa
+  DisplayName: Rimeursa
+  Element: 5
+  Front: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
+  Back: {fileID: -4010712506205823437, guid: d3d976924e904594b86c96864fee94fe, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
+  - {fileID: -2690792559708188323, guid: 0d01c5208361a694c83a1c13ca5673ae, type: 3}
+  - {fileID: 9207541054723020084, guid: 31f4015e2ca07524f9da510d556ad043, type: 3}
+  - {fileID: -2690792559708188323, guid: 8e2508cf23a2ab74da5d67e09458b3d9, type: 3}
+  - {fileID: -2690792559708188323, guid: 48feccc65fcf02f48a41953a4573e04f, type: 3}
+  EvolutionBack:
+  - {fileID: -4010712506205823437, guid: d3d976924e904594b86c96864fee94fe, type: 3}
+  - {fileID: -8645936483857930778, guid: 0c70ca34cb90bf748abd5aa3cb1673f9, type: 3}
+  - {fileID: -2796314236206107100, guid: 9ac4ac7109bbe1a4da16f5d34509dc3a, type: 3}
+  - {fileID: -4571828015118065507, guid: 1eb092e27a25baa43865b55d62a26825, type: 3}
+  - {fileID: -4571828015118065507, guid: bd385343f44a1544986e36407ce106c6, type: 3}
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 3

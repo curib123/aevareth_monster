@@ -61,9 +61,19 @@ namespace Aevareth.UI
             vertices.Clear();
             if (_motion <= 0f) return;
             _bounds = GetPixelAdjustedRect();
-            if (_element == MapElement.Water) AddWater(vertices);
-            else if (_element == MapElement.Fire) AddFire(vertices);
-            else AddGrass(vertices);
+            switch (_element)
+            {
+                case MapElement.Water: AddWater(vertices); break;
+                case MapElement.Fire: AddFire(vertices); break;
+                case MapElement.Air: AddAir(vertices); break;
+                case MapElement.Electric: AddElectric(vertices); break;
+                case MapElement.Ice: AddIce(vertices); break;
+                case MapElement.Light: AddLight(vertices); break;
+                case MapElement.Dark: AddDark(vertices); break;
+                case MapElement.Poison: AddPoison(vertices); break;
+                case MapElement.Psychic: AddPsychic(vertices); break;
+                default: AddGrass(vertices); break;
+            }
         }
 
         private void AddGrass(VertexHelper vertices)
@@ -178,6 +188,197 @@ namespace Aevareth.UI
                         new Color(1f, 0.37f, 0.05f, alpha * 0.13f), 8, 2);
                 AddSoftEllipse(vertices, point, new Vector2(size, size * (1.2f + Seed(seed, 7))), angle, tint, 8, 2);
             }
+        }
+
+        private void AddAir(VertexHelper vertices)
+        {
+            int mistCount = _foreground ? 1 : 2;
+            for (int i = 0; i < mistCount; i++)
+            {
+                Vector2 point = new Vector2(220f + i * 560f + Mathf.Sin(_time * 0.14f + i) * 40f, 1000f + i * 420f);
+                AddSoftEllipse(vertices, point, new Vector2(150f, 24f), 0.05f,
+                    new Color(0.77f, 0.96f, 0.93f, 0.045f));
+            }
+            int count = _foreground ? 5 : 8;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 141 : 131);
+                float age = Mathf.Repeat(Seed(seed, 1) + _time * 0.025f, 1f);
+                Vector2 point = new Vector2(100f + age * 880f, 900f + Seed(seed, 2) * 650f);
+                float length = 40f + Seed(seed, 3) * 42f;
+                Color tint = new Color(0.70f, 0.96f, 0.91f, Mathf.Sin(age * Mathf.PI) * 0.30f);
+                AddStroke(vertices, point - Vector2.right * length * 0.5f,
+                    point + new Vector2(length * 0.5f, 3f), _foreground ? 1.2f : 0.8f, tint);
+                tint.a *= 0.6f;
+                AddStroke(vertices, point + new Vector2(-length * 0.3f, 7f),
+                    point + new Vector2(length * 0.4f, 8f), 0.6f, tint);
+            }
+        }
+
+        private void AddElectric(VertexHelper vertices)
+        {
+            int count = _foreground ? 6 : 12;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 173 : 157);
+                float age = Mathf.Repeat(Seed(seed, 1) + _time * 0.035f, 1f);
+                Vector2 point = new Vector2(80f + Seed(seed, 2) * 920f, 850f + age * 760f);
+                float size = (_foreground ? 9f : 6f) * (0.7f + Seed(seed, 3) * 0.5f);
+                // Slow, local shimmer keeps the sparks readable without rapid flashes.
+                float alpha = (0.26f + Mathf.Sin(_time * 1.1f + seed) * 0.11f) * Mathf.Sin(age * Mathf.PI);
+                Color tint = new Color(1f, 0.86f, 0.26f, alpha);
+                AddSoftEllipse(vertices, point, Vector2.one * (size * 2.3f), 0f,
+                    new Color(1f, 0.78f, 0.16f, alpha * 0.13f), 8, 2);
+                AddStroke(vertices, point + new Vector2(size * 0.35f, size), point + new Vector2(-size * 0.35f, 0f), 0.9f, tint);
+                AddStroke(vertices, point + new Vector2(-size * 0.35f, 0f), point + new Vector2(size * 0.4f, size * 0.1f), 0.9f, tint);
+                AddStroke(vertices, point + new Vector2(size * 0.4f, size * 0.1f), point - Vector2.up * size, 0.9f, tint);
+            }
+        }
+
+        private void AddIce(VertexHelper vertices)
+        {
+            if (!_foreground)
+                for (int i = 0; i < 2; i++)
+                    AddSoftEllipse(vertices, new Vector2(180f + i * 720f, 1000f + i * 470f), new Vector2(140f, 18f), 0f,
+                        new Color(0.66f, 0.88f, 1f, 0.04f));
+            int count = _foreground ? 7 : 14;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 211 : 193);
+                float age = Mathf.Repeat(Seed(seed, 1) + _time * 0.021f, 1f);
+                Vector2 point = new Vector2(70f + Seed(seed, 2) * 940f + Mathf.Sin(_time * 0.3f + seed) * 18f,
+                    1620f - age * 790f);
+                float size = (_foreground ? 8f : 4.8f) * (0.7f + Seed(seed, 3) * 0.5f);
+                Color tint = new Color(0.78f, 0.94f, 1f, Mathf.Sin(age * Mathf.PI) * (_foreground ? 0.36f : 0.28f));
+                for (int spoke = 0; spoke < 6; spoke++)
+                {
+                    float angle = spoke * Mathf.PI / 3f + _time * 0.035f + seed;
+                    Vector2 tip = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    AddStroke(vertices, point, point + tip * size, 0.65f, tint);
+                    if (!_foreground) continue;
+                    Vector2 branch = new Vector2(Mathf.Cos(angle + 0.7f), Mathf.Sin(angle + 0.7f));
+                    AddStroke(vertices, point + tip * size * 0.5f,
+                        point + tip * size * 0.5f + branch * size * 0.3f, 0.5f, tint);
+                }
+            }
+        }
+
+        private void AddLight(VertexHelper vertices)
+        {
+            if (!_foreground)
+                for (int i = 0; i < 3; i++)
+                    AddShaft(vertices, new Vector2(190f + i * 310f, 1640f), new Vector2(245f + i * 310f, 1020f),
+                        27f, new Color(1f, 0.89f, 0.54f, 0.045f));
+            int count = _foreground ? 6 : 11;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 251 : 233);
+                float age = Mathf.Repeat(Seed(seed, 1) + _time * 0.014f, 1f);
+                Vector2 point = new Vector2(90f + Seed(seed, 2) * 900f, 850f + age * 740f);
+                float size = _foreground ? 5.5f : 3.7f;
+                float alpha = Mathf.Sin(age * Mathf.PI) * (0.24f + Mathf.Sin(_time * 0.45f + seed) * 0.06f);
+                Color tint = new Color(1f, 0.89f, 0.54f, alpha);
+                AddSoftEllipse(vertices, point, Vector2.one * size, 0f, tint, 8, 2);
+                if (i % 2 == 0) AddStar(vertices, point, size * 1.6f, tint);
+            }
+        }
+
+        private void AddDark(VertexHelper vertices)
+        {
+            int count = _foreground ? 4 : 8;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 283 : 269);
+                float phase = _time * 0.18f + seed;
+                Vector2 point = new Vector2(150f + Seed(seed, 1) * 780f + Mathf.Sin(phase) * 35f,
+                    900f + Seed(seed, 2) * 610f + Mathf.Sin(phase * 0.8f) * 24f);
+                float alpha = 0.13f + Mathf.Sin(phase * 0.7f) * 0.035f;
+                AddSoftEllipse(vertices, point, new Vector2(38f, 10f), -0.3f,
+                    new Color(0.45f, 0.32f, 0.79f, alpha), 12, 3);
+                AddSoftEllipse(vertices, point + new Vector2(-28f, -9f), new Vector2(25f, 6f), 0.15f,
+                    new Color(0.36f, 0.27f, 0.65f, alpha * 0.55f), 8, 2);
+                if (i % 2 != 0) continue;
+                Color star = new Color(0.69f, 0.57f, 0.91f, 0.25f);
+                float size = _foreground ? 7f : 5f;
+                AddStroke(vertices, point + Vector2.up * size, point + Vector2.right * size * 0.5f, 0.65f, star);
+                AddStroke(vertices, point + Vector2.right * size * 0.5f, point - Vector2.up * size, 0.65f, star);
+                AddStroke(vertices, point - Vector2.up * size, point - Vector2.right * size * 0.5f, 0.65f, star);
+                AddStroke(vertices, point - Vector2.right * size * 0.5f, point + Vector2.up * size, 0.65f, star);
+            }
+        }
+
+        private void AddPoison(VertexHelper vertices)
+        {
+            if (!_foreground)
+                for (int i = 0; i < 2; i++)
+                    AddSoftEllipse(vertices, new Vector2(180f + i * 700f, 970f + i * 490f), new Vector2(90f, 25f), 0f,
+                        new Color(0.66f, 0.82f, 0.36f, 0.045f));
+            int count = _foreground ? 6 : 12;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 317 : 307);
+                float age = Mathf.Repeat(Seed(seed, 1) + _time * 0.018f, 1f);
+                Vector2 point = new Vector2(100f + Seed(seed, 2) * 880f + Mathf.Sin(_time * 0.25f + seed) * 22f,
+                    850f + age * 760f);
+                float size = (_foreground ? 7.5f : 5f) * (0.7f + Seed(seed, 3) * 0.6f);
+                float alpha = Mathf.Sin(age * Mathf.PI) * 0.34f;
+                Color tint = Color.Lerp(new Color(0.75f, 0.45f, 0.91f, alpha),
+                    new Color(0.72f, 0.89f, 0.34f, alpha), Seed(seed, 4));
+                AddSoftEllipse(vertices, point, new Vector2(size, size * 0.7f), 0f, tint, 8, 2);
+                tint.a *= 0.7f;
+                AddStroke(vertices, point - Vector2.up * size * 0.2f, point - Vector2.up * size * 1.6f, 0.65f, tint);
+                AddStroke(vertices, point + new Vector2(-size * 0.4f, -size * 0.3f),
+                    point + new Vector2(-size * 0.6f, -size), 0.5f, tint);
+                AddStroke(vertices, point + new Vector2(size * 0.4f, -size * 0.3f),
+                    point + new Vector2(size * 0.6f, -size), 0.5f, tint);
+            }
+        }
+
+        private void AddPsychic(VertexHelper vertices)
+        {
+            int count = _foreground ? 3 : 5;
+            for (int i = 0; i < count; i++)
+            {
+                int seed = i + (_foreground ? 353 : 337);
+                Vector2 center = new Vector2((_foreground ? 170f + i * 360f : 130f + i * 205f),
+                    960f + Seed(seed, 1) * 500f);
+                float radius = 26f + Seed(seed, 2) * 15f;
+                float phase = _time * 0.14f + seed;
+                Color tint = new Color(0.92f, 0.58f, 0.95f, 0.18f);
+                AddSoftEllipse(vertices, center, new Vector2(radius * 1.2f, radius * 0.7f), 0f,
+                    new Color(0.66f, 0.47f, 0.95f, 0.035f), 12, 2);
+                for (int star = 0; star < 3; star++)
+                {
+                    float angle = phase + star * Mathf.PI * 2f / 3f;
+                    float next = angle + Mathf.PI * 2f / 3f;
+                    Vector2 point = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.65f) * radius;
+                    Vector2 nextPoint = center + new Vector2(Mathf.Cos(next), Mathf.Sin(next) * 0.65f) * radius;
+                    AddStroke(vertices, point, nextPoint, 0.55f, tint);
+                    AddStar(vertices, point, _foreground ? 4f : 3f, new Color(1f, 0.7f, 0.95f, 0.27f));
+                }
+            }
+        }
+
+        private void AddStar(VertexHelper vertices, Vector2 point, float size, Color tint)
+        {
+            AddStroke(vertices, point - Vector2.up * size, point + Vector2.up * size, 0.6f, tint);
+            AddStroke(vertices, point - Vector2.right * size * 0.65f, point + Vector2.right * size * 0.65f, 0.6f, tint);
+        }
+
+        private void AddStroke(VertexHelper vertices, Vector2 from, Vector2 to, float width, Color tint)
+        {
+            Color start = VisibleTint(from, tint);
+            Color end = VisibleTint(to, tint);
+            if (Mathf.Max(start.a, end.a) < 0.001f) return;
+            Vector2 direction = (to - from).normalized;
+            Vector2 side = new Vector2(-direction.y, direction.x) * width;
+            int first = vertices.currentVertCount;
+            vertices.AddVert(Position(from - side), start, Vector2.zero);
+            vertices.AddVert(Position(from + side), start, Vector2.zero);
+            vertices.AddVert(Position(to + side), end, Vector2.zero);
+            vertices.AddVert(Position(to - side), end, Vector2.zero);
+            vertices.AddTriangle(first, first + 1, first + 2);
+            vertices.AddTriangle(first, first + 2, first + 3);
         }
 
         private void AddSoftEllipse(VertexHelper vertices, Vector2 point, Vector2 radius, float angle,

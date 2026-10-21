@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Aevareth.Adventure
 {
     /// <summary>Owns progress and the pending encounter across the reusable adventure scenes.</summary>
-    public sealed class WorldSession
+    public sealed partial class WorldSession
     {
         [Serializable]
         private sealed class ProgressData
@@ -23,6 +23,11 @@ namespace Aevareth.Adventure
             public PositionData[] currentNodes;
             public string activeMonsterId;
             public ExperienceData[] monsterExperience;
+            public HealthData[] monsterHealth;
+            public string[] farmSlots;
+            public AllocationData[] statAllocations;
+            public SkillData[] learnedSkills;
+            public SkillData[] equippedSkills;
         }
 
         [Serializable]
@@ -78,7 +83,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 6 ||
+                if (data == null || data.version < 1 || data.version > 8 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -86,7 +91,10 @@ namespace Aevareth.Adventure
                      !ValidMonsterId(data.activeMonsterId)) ||
                     (data.version >= 4 && !ValidExperience(data.monsterExperience)) ||
                     (data.version >= 5 && !ValidSeenMonsters(data.seenMonsterIds)) ||
-                    (data.version >= 6 && (!ValidFacings(data.currentNodes) || !ValidDepleted(data.depletedWildNodes))))
+                    (data.version >= 6 && (!ValidFacings(data.currentNodes) || !ValidDepleted(data.depletedWildNodes))) ||
+                    (data.version >= 7 && (!ValidHealth(data.monsterHealth) || !ValidFarm(data.farmSlots))) ||
+                    (data.version >= 8 && (!ValidAllocations(data.statAllocations) ||
+                        !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -106,7 +114,12 @@ namespace Aevareth.Adventure
                     data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
                     data.version >= 3 ? data.activeMonsterId : null, experience,
                     data.version >= 5 ? data.seenMonsterIds : null, facings,
-                    data.version >= 6 ? data.depletedWildNodes : null);
+                    data.version >= 6 ? data.depletedWildNodes : null,
+                    data.version >= 7 ? ReadHealth(data.monsterHealth) : null,
+                    data.version >= 7 ? data.farmSlots : null,
+                    data.version >= 8 ? ReadAllocations(data.statAllocations) : null,
+                    data.version >= 8 ? ReadLearnedSkills(data.learnedSkills) : null,
+                    data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -192,7 +205,9 @@ namespace Aevareth.Adventure
             foreach (MonsterDefinition monster in GetOwnedMonsters(starterId, catalog))
                 if (monster.Id == monsterId)
                 {
+                    if (!CanBattleWith(monsterId, starterId, catalog)) return false;
                     Encounter.BindCompanion(monsterId, starterId);
+                    Encounter.CompanionDefinition = monster;
                     LastError = _loadError ?? string.Empty;
                     return true;
                 }
@@ -310,16 +325,7 @@ namespace Aevareth.Adventure
         public string GetNodeDialogue(MapDefinition map, MapNodeDefinition node) =>
             GetActiveStoryPhase(map, node)?.Dialogue ?? node.Dialogue;
 
-        public string GetQuestObjective()
-        {
-            if (!Progress.HasStoryFlag("lanterns-heart-failing")) return "Speak to Lira in Verdant Reach about the fading forest heart.";
-            if (!Progress.HasStoryFlag("lanterns-sea-beacon")) return "Open the lantern road with the forest guardian, then find Mira in Tideglass Coast.";
-            if (!Progress.HasStoryFlag("lanterns-echo-pearl")) return "Recover the echo pearl beyond the Sunken Ruins in Tideglass Coast.";
-            if (!Progress.HasStoryFlag("lanterns-hidden-root-open")) return "Return to Lira with the echo pearl to open the hidden root.";
-            if (!Progress.HasStoryFlag("lanterns-root-spark")) return "Enter the hidden root beneath the Hollow Heart and earn its living spark.";
-            if (!Progress.HasStoryFlag("lanterns-beacon-restored")) return "Return to Mira in Tideglass Coast and restore the sea beacon.";
-            return "The lanterns beneath the tide shine again. Both worlds are yours to explore.";
-        }
+        public string GetQuestObjective() => CampaignJournal.Objective(Progress);
 
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
@@ -340,7 +346,7 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (node.Trigger != NodeTrigger.Wild || !HasNodeEvent(map, node)) return null;
-            MonsterDefinition[] pool = map.EncounterPool;
+            MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
@@ -609,6 +615,9 @@ namespace Aevareth.Adventure
         }
 
         public bool ResolveEncounter(bool victory, bool captured)
+            => ResolveEncounterCore(victory, captured, null);
+
+        private bool ResolveEncounterCore(bool victory, bool captured, BattleState battle)
         {
             if (Encounter == null)
             {
@@ -648,6 +657,13 @@ namespace Aevareth.Adventure
                 if (newlyCaptured &&
                     Encounter.Enemy.Id != Encounter.CompanionId && Encounter.Enemy.Id != Encounter.StarterId)
                     updated.InitializeMonsterExperience(Encounter.Enemy.Id, Encounter.Level);
+            }
+            if (battle != null && Encounter.CompanionDefinition != null)
+            {
+                MonsterDefinition participant = Encounter.CompanionDefinition;
+                int maximum = updated.GetMonsterStats(participant).MaxHp;
+                updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
+                    (long)battle.PlayerHp + Math.Max(0, maximum - battle.PlayerMaxHp)));
             }
             if (!TrySave(updated))
                 return false;
@@ -747,7 +763,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 6,
+                    version = 8,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -757,7 +773,12 @@ namespace Aevareth.Adventure
                     coins = progress.Coins,
                     currentNodes = ToPositions(progress),
                     activeMonsterId = progress.ActiveMonsterId,
-                    monsterExperience = ToExperience(progress.MonsterExperience)
+                    monsterExperience = ToExperience(progress.MonsterExperience),
+                    monsterHealth = ToHealth(progress),
+                    farmSlots = progress.CopyFarmSlots(),
+                    statAllocations = ToAllocations(progress),
+                    learnedSkills = ToLearnedSkills(progress),
+                    equippedSkills = ToEquippedSkills(progress)
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))

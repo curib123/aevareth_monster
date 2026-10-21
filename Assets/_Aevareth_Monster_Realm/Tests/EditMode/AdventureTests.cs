@@ -333,8 +333,8 @@ namespace Aevareth.Tests.EditMode
             normal.Attack(false);
             special.Attack(true);
 
-            Assert.That(normal.EnemyHp, Is.EqualTo(10));
-            Assert.That(normal.PlayerHp, Is.EqualTo(53));
+            Assert.That(normal.EnemyHp, Is.EqualTo(13));
+            Assert.That(normal.PlayerHp, Is.EqualTo(49));
             Assert.That(special.EnemyHp, Is.Zero);
             Assert.That(special.PlayerHp, Is.EqualTo(60));
             Assert.That(special.IsOver, Is.True);
@@ -356,7 +356,7 @@ namespace Aevareth.Tests.EditMode
             var trainer = new BattleState(player, enemy, true, 0);
 
             Assert.That(wild.TryCapture(), Is.False);
-            Assert.That(wild.PlayerHp, Is.EqualTo(53));
+            Assert.That(wild.PlayerHp, Is.EqualTo(49));
             Assert.That(wild.IsOver, Is.False);
             Assert.That(trainer.TryCapture(), Is.False);
             Assert.That(trainer.PlayerHp, Is.EqualTo(60));

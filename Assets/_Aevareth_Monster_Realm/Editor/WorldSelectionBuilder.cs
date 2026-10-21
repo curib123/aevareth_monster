@@ -36,36 +36,75 @@ namespace Aevareth.Editor
             shade.color = new Color(0.012f, 0.035f, 0.075f, 0.78f);
             Label("World Selection Eyebrow", root, "AEVARETH  /  THE MONSTER REALM", 540, 1860, 930, 38, 25, Gold);
             Label("World Selection Heading", root, "CHOOSE YOUR WORLD", 540, 1797, 1000, 70, 48, Color.white, true);
-            Label("World Selection Invitation", root, "Two realms. One unfolding journey.", 540, 1740, 940, 36, 25, new Color(0.78f, 0.86f, 0.91f));
+            Label("World Selection Invitation", root, "Ten realms. Scroll or use the arrow keys to follow the lantern road.", 540, 1740, 1000, 45, 24, new Color(0.78f, 0.86f, 0.91f));
 
             RectTransform controls = CreateRect("World Selection Controls", root);
             Stretch(controls);
             CanvasGroup controlGroup = controls.gameObject.AddComponent<CanvasGroup>();
-            Vector2[] positions = { new Vector2(340f, 980f), new Vector2(740f, 1250f), new Vector2(340f, 1530f) };
+            Image viewport = CreateImage("World Selection Viewport", controls, null);
+            AdventureUiBuilder.Place(viewport.rectTransform, 540f, 1240f, 1080f, 900f);
+            viewport.color = Color.clear;
+            viewport.raycastTarget = true;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = CreateRect("World Selection Islands", viewport.transform);
+            content.anchorMin = content.anchorMax = content.pivot = Vector2.zero;
+            int rows = Mathf.CeilToInt(maps.Length / 2f);
+            float contentHeight = Mathf.Max(900f, rows * 450f + 60f);
+            content.sizeDelta = new Vector2(1080f, contentHeight);
+            content.anchoredPosition = new Vector2(0f, 900f - contentHeight);
+            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport.rectTransform;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = true;
+            scroll.decelerationRate = .1f;
+            scroll.scrollSensitivity = 85f;
+            var positions = new Vector2[maps.Length];
+            for (int i = 0; i < maps.Length; i++)
+                positions[i] = new Vector2(i % 2 == 0 ? 300f : 780f, contentHeight - 235f - (i / 2) * 450f);
             var nodes = new WorldSelectionNodeView[maps.Length];
             for (int i = 0; i + 1 < maps.Length; i++)
             {
-                Vector2 from = positions[i % positions.Length], to = positions[(i + 1) % positions.Length];
+                Vector2 from = positions[i], to = positions[i + 1];
                 from += new Vector2(96f, -88f);
                 to += new Vector2(96f, -88f);
                 var path = new Vector2[25];
                 for (int j = 0; j < path.Length; j++) path[j] = MapRoutePath.Evaluate(from, to, (float)j / (path.Length - 1));
-                RectTransform routeRoot = CreateRect("Golden World Trail " + (i + 1), controls);
-                AdventureUiBuilder.Place(routeRoot, 540, 960, 1080, 1920);
+                RectTransform routeRoot = CreateRect("Golden World Trail " + (i + 1), content);
+                routeRoot.sizeDelta = content.sizeDelta;
                 var route = routeRoot.gameObject.AddComponent<MapRouteGraphic>();
                 route.Configure(path, new Color(1f, 0.79f, 0.36f, 0.88f));
             }
             for (int i = 0; i < maps.Length; i++)
-                nodes[i] = BuildWorldNode(controls, maps[i], positions[i % positions.Length], i);
+                nodes[i] = BuildWorldNode(content, maps[i], positions[i], i);
 
-            RectTransform avatar = CreateRect("World Travel Avatar", root);
-            AdventureUiBuilder.Place(avatar, 436, 832, 1, 1);
+            RectTransform avatar = CreateRect("World Travel Avatar", content);
+            AdventureUiBuilder.Place(avatar, positions[0].x + 96f, positions[0].y - 88f, 1, 1);
             Image shadow = CreateImage("World Avatar Ground Shadow", avatar, AdventureUiBuilder.Circle);
             AdventureUiBuilder.Place(shadow.rectTransform, 0, 0, 105, 30);
             shadow.color = new Color(0.005f, 0.02f, 0.05f, 0.65f);
             Image avatarPortrait = CreateImage("World Avatar Portrait", avatar, wanderer);
             AdventureUiBuilder.Place(avatarPortrait.rectTransform, 0, 65, 165, 165);
             avatarPortrait.preserveAspect = true;
+
+            Image track = CreateImage("World Selection Scroll Track", controls, null);
+            AdventureUiBuilder.Place(track.rectTransform, 1048f, 1240f, 12f, 852f);
+            track.color = new Color(.15f, .27f, .33f, .7f);
+            Scrollbar scrollbar = track.gameObject.AddComponent<Scrollbar>();
+            RectTransform slide = CreateRect("World Selection Scroll Slide", track.transform);
+            Stretch(slide);
+            Image handle = CreateImage("World Selection Scroll Handle", slide, null);
+            Stretch(handle.rectTransform);
+            handle.color = Gold;
+            scrollbar.handleRect = handle.rectTransform;
+            scrollbar.targetGraphic = handle;
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            Navigation scrollbarNavigation = scrollbar.navigation;
+            scrollbarNavigation.mode = Navigation.Mode.None;
+            scrollbar.navigation = scrollbarNavigation;
+            scroll.verticalScrollbar = scrollbar;
 
             Image panel = Panel("World Discovery Panel", controls, 540, 395, 1000, 600, Ink);
             Label("World Details Eyebrow", panel.transform, "DISCOVER THE REALM", 500, 558, 900, 28, 20, Gold);
@@ -88,7 +127,7 @@ namespace Aevareth.Editor
                 names[i] = Label("WorldMonsterName" + i, panel.transform, "???", x, 76, 175, 45, 22, new Color(0.87f, 0.92f, 0.97f));
                 names[i].horizontalOverflow = HorizontalWrapMode.Wrap;
             }
-            Text feedback = Label("World Selection Feedback", root, string.Empty, 540, 720, 950, 32, 22, new Color(0.86f, 0.94f, 1f));
+            Text feedback = Label("World Selection Feedback", root, string.Empty, 540, 741, 1000, 50, 22, new Color(0.86f, 0.94f, 1f));
             Button home = Button("WorldSelectionHomeButton", controls, "HOME", 190, 49, 280, 75, false);
             Button enter = Button("WorldSelectionExploreButton", controls, "EXPLORE WORLD", 540, 49, 390, 75, true);
             Button companions = Button("WorldSelectionCompanionsButton", controls, "COMPANIONS", 900, 49, 280, 75, false);
@@ -106,6 +145,7 @@ namespace Aevareth.Editor
             SetArray(fields, "_portraits", portraits);
             SetArray(fields, "_names", names);
             Set(fields, "_controls", controlGroup);
+            Set(fields, "_worldScroll", scroll);
             Set(fields, "_fade", fade);
             Set(fields, "_title", title);
             Set(fields, "_description", description);
@@ -149,6 +189,15 @@ namespace Aevareth.Editor
             RawImage terrain = terrainRect.gameObject.AddComponent<RawImage>();
             terrain.raycastTarget = false;
             terrain.texture = map.MapArt != null ? map.MapArt.texture : null;
+            Image elementPlate = Panel("World Element Plate", visual, 0f, 153f, 224f, 38f, new Color(.015f,.05f,.095f,.98f));
+            RectTransform elementRect = CreateRect("World Element Symbol", elementPlate.transform);
+            AdventureUiBuilder.Place(elementRect, 23f, 19f, 24f, 24f);
+            MapElementGraphic elementSymbol = elementRect.gameObject.AddComponent<MapElementGraphic>();
+            elementSymbol.Element = map.Element;
+            elementSymbol.color = MapElementGraphic.ElementColor(map.Element);
+            elementSymbol.raycastTarget = false;
+            Label("World Element Name", elementPlate.transform, Elements.DisplayName(map.Element).ToUpperInvariant(),
+                131f, 19f, 172f, 30f, 19, elementSymbol.color);
             Image label = Panel("World Island Nameplate", visual, 0, -169, 315, 96, new Color(0.015f, 0.05f, 0.095f, 0.97f));
             Text title = Label("World Name", label.transform, map.DisplayName, 157.5f, 62, 297, 42, 27, Color.white, true);
             Text status = Label("World Node Status", label.transform, index == 0 ? "CURRENT" : "LOCKED", 157.5f, 23, 290, 29, 20, Gold);

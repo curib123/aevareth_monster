@@ -56,6 +56,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: keeper
     Title: Mira's Silent Beacon
@@ -82,16 +83,20 @@ MonoBehaviour:
       RequiredStoryFlags:
       - lanterns-heart-failing
       GrantedStoryFlag: lanterns-sea-beacon
-      Dialogue: Lira sent you? Our beacon lost its echo when the pearl slipped beneath
-        the ruined tide stairs. Recover the echo pearl beyond the Sunken Ruins, then
-        carry its memory back to the forest heart.
+      Dialogue: Lira sent you? When the last storm broke the old tide stairs, the
+        echo pearl slipped into the wreck beyond the Sunken Ruins. Without its song,
+        our beacon cannot answer the forest. Follow the shore through the wild coves,
+        recover the pearl from the shipwreck, and carry its memory back to Lira.
+        The roots may still remember how to kindle it.
     - Id: restore-the-beacon
       RequiredStoryFlags:
       - lanterns-root-spark
       GrantedStoryFlag: lanterns-beacon-restored
-      Dialogue: 'A living root-spark! Set it beside the pearl''s song... Listen:
-        the sea beacon answers, and every forest lantern wakes. The lanterns beneath
-        the tide will guide both our peoples again.'
+      Dialogue: A living root-spark! Set it beside the pearl's song... The waves
+        fall quiet. Then one blue lantern opens, another answers beneath the water,
+        and a thousand forest lights wake across the horizon. Root and tide remember
+        their promise. You have restored our beacon. Tell Lira that the sea is singing,
+        and know that every road home will carry our gratitude.
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Mira, Tide Keeper
@@ -99,6 +104,7 @@ MonoBehaviour:
     Dialogue: Welcome to Tideglass Coast. The old shrine is stirring. Follow the
       wild paths and meet the sentinel; a new bond may be the key.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: wild-meadow
     Title: Pearlwater Shoals
@@ -126,6 +132,9 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     Level: 5
   - Id: traveler
     Title: Driftwood Rest
@@ -153,6 +162,7 @@ MonoBehaviour:
     Dialogue: Every creature has a story. Weaken a wild companion before offering
       a capture orb. Trainers' partners already have a home.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: sparring
     Title: Moonlit Reef
@@ -179,7 +189,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 6
   - Id: wild-ruins
     Title: Sunken Ruins
     Position: {x: 0.79489905, y: 0.68241626}
@@ -207,7 +218,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
-    Level: 5
+    WildPool:
+    - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Level: 7
   - Id: sentinel
     Title: Tidal Causeway
     Position: {x: 0.78639746, y: 0.79066986}
@@ -235,7 +249,8 @@ MonoBehaviour:
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 8
   - Id: shrine
     Title: Azure Shrine
     Position: {x: 0.879915, y: 0.8570574}
@@ -262,6 +277,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: guardian
     Title: Tidekeeper's Crown
@@ -274,6 +290,7 @@ MonoBehaviour:
     - shrine
     NeighborNodeIds:
     - trail-shrine-guardian-1
+    - sigil-passage
     AllowReplay: 0
     RewardCoins: 250
     EventId: tideglass-coast/guardian
@@ -288,7 +305,8 @@ MonoBehaviour:
     Dialogue: Beyond the shrine, an ancient guardian awaits. Prove the strength of
       your bond.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 9
   - Id: path-brook
     Title: Seabreeze Path
     Position: {x: 0.50478214, y: 0.3199761}
@@ -315,6 +333,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: path-bridge
     Title: Pearlwater Bridge
@@ -342,6 +361,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: wild-canopy
     Title: Foamveil Cove
@@ -368,7 +388,10 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
-    Level: 5
+    WildPool:
+    - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Level: 6
   - Id: lorekeeper
     Title: The Tidebound Promise
     Position: {x: 0.5069075, y: 0.6566986}
@@ -397,6 +420,7 @@ MonoBehaviour:
       Tideglass Coast. The sentinel still honors that promise. Carry it with you
       on the path ahead.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: path-rise
     Title: Coral Rise
@@ -423,6 +447,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: villager
     Title: Harbor Neighbor
@@ -450,6 +475,7 @@ MonoBehaviour:
     Dialogue: A good day to you and your companion! The view is lovely today. Take
       your time and enjoy the trail.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: rival
     Title: Surfer's Challenge
@@ -477,7 +503,8 @@ MonoBehaviour:
     Dialogue: I train here for the view and the challenge. Shall our companions practice
       together?
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-    Level: 5
+    WildPool: []
+    Level: 7
   - Id: crossroads
     Title: Shellwind Junction
     Position: {x: 0.26354942, y: 0.41507176}
@@ -504,6 +531,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: treasure-cove
     Title: Smuggler's Sea Chest
@@ -528,6 +556,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: beacon
     Title: The Unlit Sea Beacon
@@ -555,6 +584,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: echo-pearl
     Title: The Pearl Beneath the Tide
@@ -582,6 +612,7 @@ MonoBehaviour:
     Dialogue: The echo pearl carries a faint forest song. Return it to Lira at the
       forest lantern.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: beacon-vault
     Title: The Keeper's Gratitude
@@ -608,6 +639,7 @@ MonoBehaviour:
     Dialogue: The restored beacon reveals an old tidekeeper's gift, left for the
       one who would unite root and wave.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: world-passage
     Title: Passage to Verdant
@@ -633,6 +665,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to Verdant Reach.
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 5
   - Id: trail-keeper-path-brook-1
     Title: Shell Path
@@ -658,6 +691,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-keeper-path-brook-2
     Title: Saltwind Walk
@@ -683,6 +717,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-brook-1
     Title: Shell Path
@@ -708,6 +743,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-bridge-1
     Title: Shell Path
@@ -733,6 +769,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-meadow-path-bridge-2
     Title: Saltwind Walk
@@ -758,6 +795,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-1
     Title: Shell Path
@@ -783,6 +821,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-2
     Title: Saltwind Walk
@@ -808,6 +847,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-3
     Title: Tide Steps
@@ -833,6 +873,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-lorekeeper-4
     Title: Coral Crossing
@@ -858,6 +899,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-path-rise-1
     Title: Shell Path
@@ -883,6 +925,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-ruins-path-rise-2
     Title: Saltwind Walk
@@ -908,6 +951,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-path-rise-1
     Title: Shell Path
@@ -933,6 +977,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-shrine-1
     Title: Shell Path
@@ -958,6 +1003,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-sentinel-shrine-2
     Title: Saltwind Walk
@@ -983,6 +1029,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-shrine-guardian-1
     Title: Shell Path
@@ -1008,6 +1055,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-path-bridge-wild-canopy-1
     Title: Shell Path
@@ -1033,6 +1081,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-1
     Title: Shell Path
@@ -1058,6 +1107,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Saltwind Walk
@@ -1083,6 +1133,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Tide Steps
@@ -1108,6 +1159,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Coral Crossing
@@ -1133,6 +1185,35 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sigil-passage
+    Title: The Road to Emberfall
+    Position: {x: 0.76310307, y: 0.87452155}
+    FieldPosition: {x: 0.76310307, y: 0.87452155}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/sigil-passage
+    QuestId: concord-of-ten
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: emberfall-peaks
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Beyond the tidekeeper's crown, a distant hearth answers the lantern
+      road. Emberfall Peaks awaits. Lira and Mira's lanterns will always guide you
+      home.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
     Level: 1
   Routes:
   - FromNodeId: arrival
@@ -1491,6 +1572,11 @@ MonoBehaviour:
     - {x: 0.78214663, y: 0.25059807}
     - {x: 0.8225292, y: 0.23863634}
     - {x: 0.84697133, y: 0.22727273}
+  - FromNodeId: guardian
+    ToNodeId: sigil-passage
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.76310307, y: 0.87452155}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1848,3 +1934,8 @@ MonoBehaviour:
     - {x: 0.78214663, y: 0.25059807}
     - {x: 0.8225292, y: 0.23863634}
     - {x: 0.84697133, y: 0.22727273}
+  - FromNodeId: guardian
+    ToNodeId: sigil-passage
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.76310307, y: 0.87452155}

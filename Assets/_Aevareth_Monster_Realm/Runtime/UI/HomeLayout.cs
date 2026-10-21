@@ -49,6 +49,7 @@ namespace Aevareth.UI
 
         public void ApplyLayout()
         {
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) { farm.ApplyLayout(); return; }
             CacheCanvas();
             if (_canvasRect == null || _background == null || _safeArea == null)
                 return;

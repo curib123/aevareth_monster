@@ -1,0 +1,2338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: astral-reverie
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: astral-reverie
+  DisplayName: Astral Reverie
+  Subtitle: WORLD X  /  THE DREAM OF CONCORD
+  Description: Cross dreamlike observatories, impossible star bridges and floating
+    libraries to bring the ten realms' promises home.
+  RequiredWorldId: venomfen-marsh
+  RequiredWorldNodeId: guardian
+  Element: 9
+  Accent: {r: 0.88, g: 0.61, b: 1, a: 1}
+  MapArt: {fileID: 21300000, guid: 839fef15d9f1cb34ea64d252d8af2554, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 839fef15d9f1cb34ea64d252d8af2554, type: 3}
+  BattleArt: {fileID: 21300000, guid: a116c57e74462a8419467fc90dbe96de, type: 3}
+  MapSize: {x: 3200, y: 5685.866}
+  FieldSize: {x: 3200, y: 5685.866}
+  EncounterPool:
+  - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+  - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+  - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+  - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+  - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Starlit Arrival
+    Position: {x: 0.2603613, y: 0.13516746}
+    FieldPosition: {x: 0.2603613, y: 0.13516746}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/arrival
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: keeper
+    Title: Selene's Dream Observatory
+    Position: {x: 0.36005926, y: 0.19951306}
+    FieldPosition: {x: 0.36005926, y: 0.19951306}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: astral-reverie/keeper
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: astral-reverie-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Selene, Dream Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Nine roads have carried you here. Our observatories once dreamed of
+      a concord where every realm could answer another. Follow the star bridges,
+      gather the dream's missing memory and ask the Astral Sigil to complete that
+      promise.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: path-brook
+    Title: Cometglass Bridge
+    Position: {x: 0.44261366, y: 0.22721069}
+    FieldPosition: {x: 0.44261366, y: 0.22721069}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/path-brook
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: wild-meadow
+    Title: Lunar Library
+    Position: {x: 0.5017848, y: 0.3143343}
+    FieldPosition: {x: 0.5017848, y: 0.3143343}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: astral-reverie/wild-meadow
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Level: 84
+  - Id: path-bridge
+    Title: Astral Span
+    Position: {x: 0.68620956, y: 0.34950453}
+    FieldPosition: {x: 0.68620956, y: 0.34950453}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/path-bridge
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: wild-canopy
+    Title: Garden of Lost Constellations
+    Position: {x: 0.6863365, y: 0.46062043}
+    FieldPosition: {x: 0.6863365, y: 0.46062043}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: astral-reverie/wild-canopy
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Level: 86
+  - Id: lorekeeper
+    Title: The Concord's Missing Memory
+    Position: {x: 0.5356294, y: 0.53721356}
+    FieldPosition: {x: 0.5356294, y: 0.53721356}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: astral-reverie/lorekeeper
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: astral-reverie-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Selene, Dream Keeper
+    Portrait: {fileID: 0}
+    Dialogue: A dream becomes real through the lives it changes. Root, tide, hearth,
+      wind, storm, frost, dawn, dusk and mire now answer one another. Carry their
+      promises to the final guardian, then bring your companions home.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: wild-ruins
+    Title: Observatory of Many Dawns
+    Position: {x: 0.2824218, y: 0.60669965}
+    FieldPosition: {x: 0.2824218, y: 0.60669965}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: astral-reverie/wild-ruins
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Level: 88
+  - Id: path-rise
+    Title: Dreamspiral Stair
+    Position: {x: 0.26620635, y: 0.67863065}
+    FieldPosition: {x: 0.26620635, y: 0.67863065}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/path-rise
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: sentinel
+    Title: Starward Sentinel
+    Position: {x: 0.5303097, y: 0.7186002}
+    FieldPosition: {x: 0.5303097, y: 0.7186002}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: astral-reverie/sentinel
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: astral-reverie-oath
+    GrantedStoryFlag: astral-reverie-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Starward Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    WildPool: []
+    Level: 90
+  - Id: shrine
+    Title: The Astral Orrery
+    Position: {x: 0.7199363, y: 0.78979295}
+    FieldPosition: {x: 0.7199363, y: 0.78979295}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/shrine
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: astral-reverie-sentinel
+    GrantedStoryFlag: astral-reverie-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 84
+  - Id: guardian
+    Title: Reveriecrown Guardian
+    Position: {x: 0.6493092, y: 0.87380385}
+    FieldPosition: {x: 0.6493092, y: 0.87380385}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: astral-reverie/guardian
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: astral-reverie-shrine
+    GrantedStoryFlag: astral-reverie-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Reveriecrown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: You have carried every realm's hope. Let this last bond complete the
+      concord, and let every road lead home.
+    TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    WildPool: []
+    Level: 92
+  - Id: trail-keeper-path-brook-1
+    Title: Starbridge Walk
+    Position: {x: 0.43304947, y: 0.19768621}
+    FieldPosition: {x: 0.43304947, y: 0.19768621}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-keeper-path-brook-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Cometglass Steps
+    Position: {x: 0.5012262, y: 0.20194784}
+    FieldPosition: {x: 0.5012262, y: 0.20194784}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-keeper-path-brook-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Starbridge Walk
+    Position: {x: 0.38835594, y: 0.28840625}
+    FieldPosition: {x: 0.38835594, y: 0.28840625}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-path-brook-wild-meadow-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Starbridge Walk
+    Position: {x: 0.5642156, y: 0.325157}
+    FieldPosition: {x: 0.5642156, y: 0.325157}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-path-bridge-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Cometglass Steps
+    Position: {x: 0.6274582, y: 0.33434936}
+    FieldPosition: {x: 0.6274582, y: 0.33434936}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-path-bridge-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Starbridge Walk
+    Position: {x: 0.7778636, y: 0.40831274}
+    FieldPosition: {x: 0.7778636, y: 0.40831274}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-path-bridge-wild-canopy-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Starbridge Walk
+    Position: {x: 0.6418264, y: 0.4730071}
+    FieldPosition: {x: 0.6418264, y: 0.4730071}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-lorekeeper-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Cometglass Steps
+    Position: {x: 0.60561967, y: 0.49257246}
+    FieldPosition: {x: 0.60561967, y: 0.49257246}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-lorekeeper-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Orrery Path
+    Position: {x: 0.60995555, y: 0.5178213}
+    FieldPosition: {x: 0.60995555, y: 0.5178213}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-lorekeeper-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.58581454, y: 0.53464514}
+    FieldPosition: {x: 0.58581454, y: 0.53464514}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-lorekeeper-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Starbridge Walk
+    Position: {x: 0.4771496, y: 0.5471952}
+    FieldPosition: {x: 0.4771496, y: 0.5471952}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-wild-ruins-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Cometglass Steps
+    Position: {x: 0.43328187, y: 0.5692715}
+    FieldPosition: {x: 0.43328187, y: 0.5692715}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-wild-ruins-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Orrery Path
+    Position: {x: 0.37465167, y: 0.57953274}
+    FieldPosition: {x: 0.37465167, y: 0.57953274}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-wild-ruins-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.31494665, y: 0.58806825}
+    FieldPosition: {x: 0.31494665, y: 0.58806825}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-wild-ruins-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Starbridge Walk
+    Position: {x: 0.29741684, y: 0.6350896}
+    FieldPosition: {x: 0.29741684, y: 0.6350896}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-ruins-path-rise-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Cometglass Steps
+    Position: {x: 0.23207994, y: 0.65510106}
+    FieldPosition: {x: 0.23207994, y: 0.65510106}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-ruins-path-rise-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Starbridge Walk
+    Position: {x: 0.4042431, y: 0.6870972}
+    FieldPosition: {x: 0.4042431, y: 0.6870972}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-path-rise-sentinel-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Starbridge Walk
+    Position: {x: 0.6107016, y: 0.74176174}
+    FieldPosition: {x: 0.6107016, y: 0.74176174}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sentinel-shrine-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Cometglass Steps
+    Position: {x: 0.7010607, y: 0.75472915}
+    FieldPosition: {x: 0.7010607, y: 0.75472915}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sentinel-shrine-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Starbridge Walk
+    Position: {x: 0.59523, y: 0.8245806}
+    FieldPosition: {x: 0.59523, y: 0.8245806}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-shrine-guardian-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.37984675, y: 0.29081365}
+    FieldPosition: {x: 0.37984675, y: 0.29081365}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: astral-reverie/traveler
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Astral Reverie
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 87
+  - Id: trail-wild-meadow-traveler-1
+    Title: Starbridge Walk
+    Position: {x: 0.47702378, y: 0.3099988}
+    FieldPosition: {x: 0.47702378, y: 0.3099988}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-traveler-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Cometglass Steps
+    Position: {x: 0.45209038, y: 0.30601266}
+    FieldPosition: {x: 0.45209038, y: 0.30601266}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-traveler-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Orrery Path
+    Position: {x: 0.426903, y: 0.30254114}
+    FieldPosition: {x: 0.426903, y: 0.30254114}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-traveler-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.40255195, y: 0.29786384}
+    FieldPosition: {x: 0.40255195, y: 0.29786384}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-meadow-traveler-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.5992951, y: 0.50320965}
+    FieldPosition: {x: 0.5992951, y: 0.50320965}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: astral-reverie/treasure-cache
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 87
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Starbridge Walk
+    Position: {x: 0.6658089, y: 0.46756542}
+    FieldPosition: {x: 0.6658089, y: 0.46756542}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-treasure-cache-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Cometglass Steps
+    Position: {x: 0.6429476, y: 0.47248492}
+    FieldPosition: {x: 0.6429476, y: 0.47248492}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-treasure-cache-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Orrery Path
+    Position: {x: 0.6241424, y: 0.48130083}
+    FieldPosition: {x: 0.6241424, y: 0.48130083}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-treasure-cache-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.6074639, y: 0.49130392}
+    FieldPosition: {x: 0.6074639, y: 0.49130392}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-wild-canopy-treasure-cache-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.41023546, y: 0.57461226}
+    FieldPosition: {x: 0.41023546, y: 0.57461226}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: astral-reverie/sparring
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    WildPool: []
+    Level: 87
+  - Id: trail-lorekeeper-sparring-1
+    Title: Starbridge Walk
+    Position: {x: 0.5067379, y: 0.54090905}
+    FieldPosition: {x: 0.5067379, y: 0.54090905}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-sparring-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Cometglass Steps
+    Position: {x: 0.4791882, y: 0.5465346}
+    FieldPosition: {x: 0.4791882, y: 0.5465346}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-sparring-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Orrery Path
+    Position: {x: 0.4541266, y: 0.5551873}
+    FieldPosition: {x: 0.4541266, y: 0.5551873}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-sparring-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.4376321, y: 0.5682634}
+    FieldPosition: {x: 0.4376321, y: 0.5682634}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-lorekeeper-sparring-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Starbridge Walk
+    Position: {x: 0.4063458, y: 0.28386757}
+    FieldPosition: {x: 0.4063458, y: 0.28386757}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-traveler-path-brook-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Cometglass Steps
+    Position: {x: 0.4273614, y: 0.27231368}
+    FieldPosition: {x: 0.4273614, y: 0.27231368}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-traveler-path-brook-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Orrery Path
+    Position: {x: 0.42654896, y: 0.25574273}
+    FieldPosition: {x: 0.42654896, y: 0.25574273}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-traveler-path-brook-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.42461574, y: 0.24013408}
+    FieldPosition: {x: 0.42461574, y: 0.24013408}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-traveler-path-brook-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Starbridge Walk
+    Position: {x: 0.3792374, y: 0.5789413}
+    FieldPosition: {x: 0.3792374, y: 0.5789413}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sparring-wild-ruins-1
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Cometglass Steps
+    Position: {x: 0.34813145, y: 0.5831133}
+    FieldPosition: {x: 0.34813145, y: 0.5831133}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sparring-wild-ruins-2
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Orrery Path
+    Position: {x: 0.3172203, y: 0.5877288}
+    FieldPosition: {x: 0.3172203, y: 0.5877288}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sparring-wild-ruins-3
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Dreamstone Terrace
+    Position: {x: 0.28786036, y: 0.5945585}
+    FieldPosition: {x: 0.28786036, y: 0.5945585}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: astral-reverie/trail-sparring-wild-ruins-4
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.32339224, y: 0.14557296}
+    FieldPosition: {x: 0.32339224, y: 0.14557296}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: astral-reverie/return-passage
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: venomfen-marsh
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Concord Homecoming
+    Position: {x: 0.6318147, y: 0.8545343}
+    FieldPosition: {x: 0.6318147, y: 0.8545343}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: astral-reverie/world-passage
+    QuestId: astral-reverie-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: concord-homecoming
+    StoryPhases: []
+    TargetWorldId: verdant-reach
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Every realm answers the concord. Return to Verdant Reach, then bring
+      your companions home to Lanternroot Farm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.2603613, y: 0.13516746}
+    - {x: 0.30499467, y: 0.13995215}
+    - {x: 0.3421892, y: 0.1513158}
+    - {x: 0.36450586, y: 0.1632775}
+    - {x: 0.35919234, y: 0.17523924}
+    - {x: 0.3421892, y: 0.18839712}
+    - {x: 0.36005926, y: 0.19951306}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.36005926, y: 0.19951306}
+    - {x: 0.36238045, y: 0.20095694}
+    - {x: 0.41232732, y: 0.20035885}
+    - {x: 0.43304947, y: 0.19768621}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.43304947, y: 0.19768621}
+    - {x: 0.46333686, y: 0.19377992}
+    - {x: 0.50265676, y: 0.20095694}
+    - {x: 0.5012262, y: 0.20194784}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.5012262, y: 0.20194784}
+    - {x: 0.48884165, y: 0.2105263}
+    - {x: 0.455898, y: 0.22129187}
+    - {x: 0.44261366, y: 0.22721069}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.44261366, y: 0.22721069}
+    - {x: 0.4303932, y: 0.2326555}
+    - {x: 0.41976625, y: 0.24641149}
+    - {x: 0.42933047, y: 0.25956938}
+    - {x: 0.42720512, y: 0.27332535}
+    - {x: 0.4102019, y: 0.28289473}
+    - {x: 0.38835594, y: 0.28840625}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.38835594, y: 0.28840625}
+    - {x: 0.37938362, y: 0.29066986}
+    - {x: 0.4102019, y: 0.30023924}
+    - {x: 0.46227416, y: 0.30741626}
+    - {x: 0.5017848, y: 0.3143343}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.5017848, y: 0.3143343}
+    - {x: 0.51009566, y: 0.31578946}
+    - {x: 0.5568544, y: 0.3241627}
+    - {x: 0.5642156, y: 0.325157}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.5642156, y: 0.325157}
+    - {x: 0.60998935, y: 0.33133972}
+    - {x: 0.6274582, y: 0.33434936}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.6274582, y: 0.33434936}
+    - {x: 0.66206163, y: 0.340311}
+    - {x: 0.68620956, y: 0.34950453}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.68620956, y: 0.34950453}
+    - {x: 0.69819343, y: 0.354067}
+    - {x: 0.7205101, y: 0.36842105}
+    - {x: 0.7396387, y: 0.38157895}
+    - {x: 0.7608927, y: 0.39354068}
+    - {x: 0.77789587, y: 0.40789473}
+    - {x: 0.7778636, y: 0.40831274}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.7778636, y: 0.40831274}
+    - {x: 0.7768332, y: 0.4216507}
+    - {x: 0.75132835, y: 0.4318182}
+    - {x: 0.7183847, y: 0.43959332}
+    - {x: 0.7003188, y: 0.4527512}
+    - {x: 0.6863365, y: 0.46062043}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.6863365, y: 0.46062043}
+    - {x: 0.6790648, y: 0.46471292}
+    - {x: 0.6429331, y: 0.47248808}
+    - {x: 0.6418264, y: 0.4730071}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.6418264, y: 0.4730071}
+    - {x: 0.61742824, y: 0.48444977}
+    - {x: 0.60561967, y: 0.49257246}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.60561967, y: 0.49257246}
+    - {x: 0.5982997, y: 0.49760765}
+    - {x: 0.60042506, y: 0.5095694}
+    - {x: 0.60995555, y: 0.5178213}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.60995555, y: 0.5178213}
+    - {x: 0.61424017, y: 0.5215311}
+    - {x: 0.6110521, y: 0.5305024}
+    - {x: 0.58581454, y: 0.53464514}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.58581454, y: 0.53464514}
+    - {x: 0.58554727, y: 0.534689}
+    - {x: 0.5366631, y: 0.53708136}
+    - {x: 0.5356294, y: 0.53721356}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.5356294, y: 0.53721356}
+    - {x: 0.4899043, y: 0.5430622}
+    - {x: 0.4771496, y: 0.5471952}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.4771496, y: 0.5471952}
+    - {x: 0.4548353, y: 0.55442584}
+    - {x: 0.4431456, y: 0.56698567}
+    - {x: 0.43328187, y: 0.5692715}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.43328187, y: 0.5692715}
+    - {x: 0.4070138, y: 0.57535887}
+    - {x: 0.37465167, y: 0.57953274}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.37465167, y: 0.57953274}
+    - {x: 0.35600427, y: 0.5819378}
+    - {x: 0.31494665, y: 0.58806825}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.31494665, y: 0.58806825}
+    - {x: 0.30393198, y: 0.5897129}
+    - {x: 0.27417642, y: 0.5986842}
+    - {x: 0.2824218, y: 0.60669965}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.2824218, y: 0.60669965}
+    - {x: 0.2858661, y: 0.6100478}
+    - {x: 0.31243357, y: 0.6202153}
+    - {x: 0.3134963, y: 0.6297847}
+    - {x: 0.29741684, y: 0.6350896}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.29741684, y: 0.6350896}
+    - {x: 0.282678, y: 0.6399522}
+    - {x: 0.25079703, y: 0.64772725}
+    - {x: 0.23207994, y: 0.65510106}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.23207994, y: 0.65510106}
+    - {x: 0.22954303, y: 0.65610045}
+    - {x: 0.22422954, y: 0.6686603}
+    - {x: 0.24017005, y: 0.67763156}
+    - {x: 0.26620635, y: 0.67863065}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.26620635, y: 0.67863065}
+    - {x: 0.2869288, y: 0.67942584}
+    - {x: 0.33900106, y: 0.6782297}
+    - {x: 0.39001065, y: 0.6848086}
+    - {x: 0.4042431, y: 0.6870972}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.4042431, y: 0.6870972}
+    - {x: 0.4420829, y: 0.6931818}
+    - {x: 0.48884165, y: 0.7021531}
+    - {x: 0.522848, y: 0.7135168}
+    - {x: 0.5303097, y: 0.7186002}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.5303097, y: 0.7186002}
+    - {x: 0.5430393, y: 0.7272728}
+    - {x: 0.5685441, y: 0.736244}
+    - {x: 0.6107016, y: 0.74176174}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.6107016, y: 0.74176174}
+    - {x: 0.61424017, y: 0.7422249}
+    - {x: 0.6599362, y: 0.7476076}
+    - {x: 0.7010607, y: 0.75472915}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7010607, y: 0.75472915}
+    - {x: 0.7013815, y: 0.7547847}
+    - {x: 0.7290117, y: 0.7649521}
+    - {x: 0.74388945, y: 0.7769139}
+    - {x: 0.7290117, y: 0.7876794}
+    - {x: 0.7199363, y: 0.78979295}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.7199363, y: 0.78979295}
+    - {x: 0.69819343, y: 0.7948565}
+    - {x: 0.6726886, y: 0.8050239}
+    - {x: 0.6482465, y: 0.8133971}
+    - {x: 0.61636555, y: 0.8199761}
+    - {x: 0.59523, y: 0.8245806}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.59523, y: 0.8245806}
+    - {x: 0.5834219, y: 0.827153}
+    - {x: 0.5738576, y: 0.8367225}
+    - {x: 0.59404886, y: 0.8450957}
+    - {x: 0.6269926, y: 0.85227275}
+    - {x: 0.64612114, y: 0.861244}
+    - {x: 0.6493092, y: 0.87380385}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.5017848, y: 0.3143343}
+    - {x: 0.47702378, y: 0.3099988}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.47702378, y: 0.3099988}
+    - {x: 0.46227416, y: 0.30741626}
+    - {x: 0.45209038, y: 0.30601266}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.45209038, y: 0.30601266}
+    - {x: 0.426903, y: 0.30254114}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.426903, y: 0.30254114}
+    - {x: 0.4102019, y: 0.30023924}
+    - {x: 0.40255195, y: 0.29786384}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.40255195, y: 0.29786384}
+    - {x: 0.37984675, y: 0.29081365}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.6863365, y: 0.46062043}
+    - {x: 0.6790648, y: 0.46471292}
+    - {x: 0.6658089, y: 0.46756542}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.6658089, y: 0.46756542}
+    - {x: 0.6429476, y: 0.47248492}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.6429476, y: 0.47248492}
+    - {x: 0.6429331, y: 0.47248808}
+    - {x: 0.6241424, y: 0.48130083}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.6241424, y: 0.48130083}
+    - {x: 0.61742824, y: 0.48444977}
+    - {x: 0.6074639, y: 0.49130392}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.6074639, y: 0.49130392}
+    - {x: 0.5982997, y: 0.49760765}
+    - {x: 0.5992951, y: 0.50320965}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.5356294, y: 0.53721356}
+    - {x: 0.5067379, y: 0.54090905}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.5067379, y: 0.54090905}
+    - {x: 0.4899043, y: 0.5430622}
+    - {x: 0.4791882, y: 0.5465346}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.4791882, y: 0.5465346}
+    - {x: 0.4548353, y: 0.55442584}
+    - {x: 0.4541266, y: 0.5551873}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.4541266, y: 0.5551873}
+    - {x: 0.4431456, y: 0.56698567}
+    - {x: 0.4376321, y: 0.5682634}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.4376321, y: 0.5682634}
+    - {x: 0.41023546, y: 0.57461226}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.37984675, y: 0.29081365}
+    - {x: 0.37938362, y: 0.29066986}
+    - {x: 0.4063458, y: 0.28386757}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.4063458, y: 0.28386757}
+    - {x: 0.4102019, y: 0.28289473}
+    - {x: 0.42720512, y: 0.27332535}
+    - {x: 0.4273614, y: 0.27231368}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.4273614, y: 0.27231368}
+    - {x: 0.42933047, y: 0.25956938}
+    - {x: 0.42654896, y: 0.25574273}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.42654896, y: 0.25574273}
+    - {x: 0.41976625, y: 0.24641149}
+    - {x: 0.42461574, y: 0.24013408}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.42461574, y: 0.24013408}
+    - {x: 0.4303932, y: 0.2326555}
+    - {x: 0.44261366, y: 0.22721069}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.41023546, y: 0.57461226}
+    - {x: 0.4070138, y: 0.57535887}
+    - {x: 0.3792374, y: 0.5789413}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.3792374, y: 0.5789413}
+    - {x: 0.35600427, y: 0.5819378}
+    - {x: 0.34813145, y: 0.5831133}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.34813145, y: 0.5831133}
+    - {x: 0.3172203, y: 0.5877288}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.3172203, y: 0.5877288}
+    - {x: 0.30393198, y: 0.5897129}
+    - {x: 0.28786036, y: 0.5945585}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.28786036, y: 0.5945585}
+    - {x: 0.27417642, y: 0.5986842}
+    - {x: 0.2824218, y: 0.60669965}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.36005926, y: 0.19951306}
+    - {x: 0.3421892, y: 0.18839712}
+    - {x: 0.35919234, y: 0.17523924}
+    - {x: 0.36450586, y: 0.1632775}
+    - {x: 0.3421892, y: 0.1513158}
+    - {x: 0.32339224, y: 0.14557296}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.6493092, y: 0.87380385}
+    - {x: 0.64612114, y: 0.861244}
+    - {x: 0.6318147, y: 0.8545343}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.2603613, y: 0.13516746}
+    - {x: 0.30499467, y: 0.13995215}
+    - {x: 0.3421892, y: 0.1513158}
+    - {x: 0.36450586, y: 0.1632775}
+    - {x: 0.35919234, y: 0.17523924}
+    - {x: 0.3421892, y: 0.18839712}
+    - {x: 0.36005926, y: 0.19951306}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.36005926, y: 0.19951306}
+    - {x: 0.36238045, y: 0.20095694}
+    - {x: 0.41232732, y: 0.20035885}
+    - {x: 0.43304947, y: 0.19768621}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.43304947, y: 0.19768621}
+    - {x: 0.46333686, y: 0.19377992}
+    - {x: 0.50265676, y: 0.20095694}
+    - {x: 0.5012262, y: 0.20194784}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.5012262, y: 0.20194784}
+    - {x: 0.48884165, y: 0.2105263}
+    - {x: 0.455898, y: 0.22129187}
+    - {x: 0.44261366, y: 0.22721069}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.44261366, y: 0.22721069}
+    - {x: 0.4303932, y: 0.2326555}
+    - {x: 0.41976625, y: 0.24641149}
+    - {x: 0.42933047, y: 0.25956938}
+    - {x: 0.42720512, y: 0.27332535}
+    - {x: 0.4102019, y: 0.28289473}
+    - {x: 0.38835594, y: 0.28840625}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.38835594, y: 0.28840625}
+    - {x: 0.37938362, y: 0.29066986}
+    - {x: 0.4102019, y: 0.30023924}
+    - {x: 0.46227416, y: 0.30741626}
+    - {x: 0.5017848, y: 0.3143343}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.5017848, y: 0.3143343}
+    - {x: 0.51009566, y: 0.31578946}
+    - {x: 0.5568544, y: 0.3241627}
+    - {x: 0.5642156, y: 0.325157}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.5642156, y: 0.325157}
+    - {x: 0.60998935, y: 0.33133972}
+    - {x: 0.6274582, y: 0.33434936}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.6274582, y: 0.33434936}
+    - {x: 0.66206163, y: 0.340311}
+    - {x: 0.68620956, y: 0.34950453}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.68620956, y: 0.34950453}
+    - {x: 0.69819343, y: 0.354067}
+    - {x: 0.7205101, y: 0.36842105}
+    - {x: 0.7396387, y: 0.38157895}
+    - {x: 0.7608927, y: 0.39354068}
+    - {x: 0.77789587, y: 0.40789473}
+    - {x: 0.7778636, y: 0.40831274}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.7778636, y: 0.40831274}
+    - {x: 0.7768332, y: 0.4216507}
+    - {x: 0.75132835, y: 0.4318182}
+    - {x: 0.7183847, y: 0.43959332}
+    - {x: 0.7003188, y: 0.4527512}
+    - {x: 0.6863365, y: 0.46062043}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.6863365, y: 0.46062043}
+    - {x: 0.6790648, y: 0.46471292}
+    - {x: 0.6429331, y: 0.47248808}
+    - {x: 0.6418264, y: 0.4730071}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.6418264, y: 0.4730071}
+    - {x: 0.61742824, y: 0.48444977}
+    - {x: 0.60561967, y: 0.49257246}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.60561967, y: 0.49257246}
+    - {x: 0.5982997, y: 0.49760765}
+    - {x: 0.60042506, y: 0.5095694}
+    - {x: 0.60995555, y: 0.5178213}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.60995555, y: 0.5178213}
+    - {x: 0.61424017, y: 0.5215311}
+    - {x: 0.6110521, y: 0.5305024}
+    - {x: 0.58581454, y: 0.53464514}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.58581454, y: 0.53464514}
+    - {x: 0.58554727, y: 0.534689}
+    - {x: 0.5366631, y: 0.53708136}
+    - {x: 0.5356294, y: 0.53721356}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.5356294, y: 0.53721356}
+    - {x: 0.4899043, y: 0.5430622}
+    - {x: 0.4771496, y: 0.5471952}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.4771496, y: 0.5471952}
+    - {x: 0.4548353, y: 0.55442584}
+    - {x: 0.4431456, y: 0.56698567}
+    - {x: 0.43328187, y: 0.5692715}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.43328187, y: 0.5692715}
+    - {x: 0.4070138, y: 0.57535887}
+    - {x: 0.37465167, y: 0.57953274}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.37465167, y: 0.57953274}
+    - {x: 0.35600427, y: 0.5819378}
+    - {x: 0.31494665, y: 0.58806825}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.31494665, y: 0.58806825}
+    - {x: 0.30393198, y: 0.5897129}
+    - {x: 0.27417642, y: 0.5986842}
+    - {x: 0.2824218, y: 0.60669965}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.2824218, y: 0.60669965}
+    - {x: 0.2858661, y: 0.6100478}
+    - {x: 0.31243357, y: 0.6202153}
+    - {x: 0.3134963, y: 0.6297847}
+    - {x: 0.29741684, y: 0.6350896}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.29741684, y: 0.6350896}
+    - {x: 0.282678, y: 0.6399522}
+    - {x: 0.25079703, y: 0.64772725}
+    - {x: 0.23207994, y: 0.65510106}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.23207994, y: 0.65510106}
+    - {x: 0.22954303, y: 0.65610045}
+    - {x: 0.22422954, y: 0.6686603}
+    - {x: 0.24017005, y: 0.67763156}
+    - {x: 0.26620635, y: 0.67863065}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.26620635, y: 0.67863065}
+    - {x: 0.2869288, y: 0.67942584}
+    - {x: 0.33900106, y: 0.6782297}
+    - {x: 0.39001065, y: 0.6848086}
+    - {x: 0.4042431, y: 0.6870972}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.4042431, y: 0.6870972}
+    - {x: 0.4420829, y: 0.6931818}
+    - {x: 0.48884165, y: 0.7021531}
+    - {x: 0.522848, y: 0.7135168}
+    - {x: 0.5303097, y: 0.7186002}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.5303097, y: 0.7186002}
+    - {x: 0.5430393, y: 0.7272728}
+    - {x: 0.5685441, y: 0.736244}
+    - {x: 0.6107016, y: 0.74176174}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.6107016, y: 0.74176174}
+    - {x: 0.61424017, y: 0.7422249}
+    - {x: 0.6599362, y: 0.7476076}
+    - {x: 0.7010607, y: 0.75472915}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7010607, y: 0.75472915}
+    - {x: 0.7013815, y: 0.7547847}
+    - {x: 0.7290117, y: 0.7649521}
+    - {x: 0.74388945, y: 0.7769139}
+    - {x: 0.7290117, y: 0.7876794}
+    - {x: 0.7199363, y: 0.78979295}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.7199363, y: 0.78979295}
+    - {x: 0.69819343, y: 0.7948565}
+    - {x: 0.6726886, y: 0.8050239}
+    - {x: 0.6482465, y: 0.8133971}
+    - {x: 0.61636555, y: 0.8199761}
+    - {x: 0.59523, y: 0.8245806}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.59523, y: 0.8245806}
+    - {x: 0.5834219, y: 0.827153}
+    - {x: 0.5738576, y: 0.8367225}
+    - {x: 0.59404886, y: 0.8450957}
+    - {x: 0.6269926, y: 0.85227275}
+    - {x: 0.64612114, y: 0.861244}
+    - {x: 0.6493092, y: 0.87380385}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.5017848, y: 0.3143343}
+    - {x: 0.47702378, y: 0.3099988}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.47702378, y: 0.3099988}
+    - {x: 0.46227416, y: 0.30741626}
+    - {x: 0.45209038, y: 0.30601266}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.45209038, y: 0.30601266}
+    - {x: 0.426903, y: 0.30254114}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.426903, y: 0.30254114}
+    - {x: 0.4102019, y: 0.30023924}
+    - {x: 0.40255195, y: 0.29786384}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.40255195, y: 0.29786384}
+    - {x: 0.37984675, y: 0.29081365}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.6863365, y: 0.46062043}
+    - {x: 0.6790648, y: 0.46471292}
+    - {x: 0.6658089, y: 0.46756542}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.6658089, y: 0.46756542}
+    - {x: 0.6429476, y: 0.47248492}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.6429476, y: 0.47248492}
+    - {x: 0.6429331, y: 0.47248808}
+    - {x: 0.6241424, y: 0.48130083}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.6241424, y: 0.48130083}
+    - {x: 0.61742824, y: 0.48444977}
+    - {x: 0.6074639, y: 0.49130392}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.6074639, y: 0.49130392}
+    - {x: 0.5982997, y: 0.49760765}
+    - {x: 0.5992951, y: 0.50320965}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.5356294, y: 0.53721356}
+    - {x: 0.5067379, y: 0.54090905}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.5067379, y: 0.54090905}
+    - {x: 0.4899043, y: 0.5430622}
+    - {x: 0.4791882, y: 0.5465346}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.4791882, y: 0.5465346}
+    - {x: 0.4548353, y: 0.55442584}
+    - {x: 0.4541266, y: 0.5551873}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.4541266, y: 0.5551873}
+    - {x: 0.4431456, y: 0.56698567}
+    - {x: 0.4376321, y: 0.5682634}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.4376321, y: 0.5682634}
+    - {x: 0.41023546, y: 0.57461226}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.37984675, y: 0.29081365}
+    - {x: 0.37938362, y: 0.29066986}
+    - {x: 0.4063458, y: 0.28386757}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.4063458, y: 0.28386757}
+    - {x: 0.4102019, y: 0.28289473}
+    - {x: 0.42720512, y: 0.27332535}
+    - {x: 0.4273614, y: 0.27231368}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.4273614, y: 0.27231368}
+    - {x: 0.42933047, y: 0.25956938}
+    - {x: 0.42654896, y: 0.25574273}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.42654896, y: 0.25574273}
+    - {x: 0.41976625, y: 0.24641149}
+    - {x: 0.42461574, y: 0.24013408}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.42461574, y: 0.24013408}
+    - {x: 0.4303932, y: 0.2326555}
+    - {x: 0.44261366, y: 0.22721069}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.41023546, y: 0.57461226}
+    - {x: 0.4070138, y: 0.57535887}
+    - {x: 0.3792374, y: 0.5789413}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.3792374, y: 0.5789413}
+    - {x: 0.35600427, y: 0.5819378}
+    - {x: 0.34813145, y: 0.5831133}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.34813145, y: 0.5831133}
+    - {x: 0.3172203, y: 0.5877288}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.3172203, y: 0.5877288}
+    - {x: 0.30393198, y: 0.5897129}
+    - {x: 0.28786036, y: 0.5945585}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.28786036, y: 0.5945585}
+    - {x: 0.27417642, y: 0.5986842}
+    - {x: 0.2824218, y: 0.60669965}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.36005926, y: 0.19951306}
+    - {x: 0.3421892, y: 0.18839712}
+    - {x: 0.35919234, y: 0.17523924}
+    - {x: 0.36450586, y: 0.1632775}
+    - {x: 0.3421892, y: 0.1513158}
+    - {x: 0.32339224, y: 0.14557296}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.6493092, y: 0.87380385}
+    - {x: 0.64612114, y: 0.861244}
+    - {x: 0.6318147, y: 0.8545343}

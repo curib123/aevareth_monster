@@ -5,7 +5,7 @@ using System.Collections.ObjectModel;
 namespace Aevareth.Adventure
 {
     /// <summary>Persistent region progress, independent of character creation.</summary>
-    public sealed class WorldProgress
+    public sealed partial class WorldProgress
     {
         private readonly List<string> _completedNodes;
         private readonly List<string> _storyFlags;
@@ -35,9 +35,15 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string, int>> monsterExperience = null,
             IEnumerable<string> seenMonsterIds = null,
             IEnumerable<KeyValuePair<string, NodeFacing>> facings = null,
-            IEnumerable<string> depletedWildNodes = null)
+            IEnumerable<string> depletedWildNodes = null,
+            IEnumerable<KeyValuePair<string, int>> monsterHealth = null, string[] farmSlots = null,
+            IEnumerable<KeyValuePair<string, StatAllocation>> statAllocations = null,
+            IEnumerable<KeyValuePair<string, List<string>>> learnedSkills = null,
+            IEnumerable<KeyValuePair<string, string[]>> equippedSkills = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
+            InitializeSanctuary(monsterHealth, farmSlots);
+            InitializeTraining(statAllocations, learnedSkills, equippedSkills);
             ActiveMonsterId = activeMonsterId ?? string.Empty;
             _completedNodes = new List<string>(completedNodes);
             _storyFlags = new List<string>(storyFlags);
@@ -131,7 +137,8 @@ namespace Aevareth.Adventure
         internal WorldProgress Copy()
         {
             return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
-                _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes);
+                _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
+                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills);
         }
 
         internal void AddMonsterExperience(string monsterId, int experience)

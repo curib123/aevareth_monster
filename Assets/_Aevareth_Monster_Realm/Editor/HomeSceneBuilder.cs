@@ -101,7 +101,10 @@ namespace Aevareth.Editor
             MapDefinition previewMap = ScriptableObject.CreateInstance<MapDefinition>();
             previewMap.hideFlags = HideFlags.HideAndDontSave;
             previewMap.Id = "collection-preview";
-            previewMap.Nodes = new[] { new MapNodeDefinition { Id = "camp", Trigger = NodeTrigger.Wild, Level = 5 } };
+            previewMap.Nodes = new[] {
+                new MapNodeDefinition { Id = "camp", Trigger = NodeTrigger.Wild, Level = 5, NeighborNodeIds = new[] { "rest" } },
+                new MapNodeDefinition { Id = "rest", NeighborNodeIds = new[] { "camp" } }
+            };
             try
             {
                 // Capture at level five without a bound trainee so Leafkit remains at level one.
@@ -114,12 +117,24 @@ namespace Aevareth.Editor
                     if (session.VisitNode(previewMap, "camp", 0) != NodeVisitResult.Battle ||
                         !session.ResolveEncounter(true, true))
                         throw new InvalidOperationException("Could not prepare the in-memory collection preview.");
+                    session.TryBeginTravel(previewMap, "rest"); session.ArriveAtNode();
+                    session.TryBeginTravel(previewMap, "camp"); session.ArriveAtNode();
                 }
                 collection.Open(session, "leafkit", catalog, null, null);
                 RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-portrait.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, prefix + "-tall.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, prefix + "-tablet.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-editor-wide.png"));
+                if (collection.TryOpenTraining("leafkit"))
+                {
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-growth-portrait.png"), collection.TrainingView.ApplyLayout);
+                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-training-growth-wide.png"), collection.TrainingView.ApplyLayout);
+                    collection.TrainingView.GetComponentsInChildren<Button>(true)
+                        .Single(button => button.name == "CompanionTrainingSkillsTab").onClick.Invoke();
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-skills-portrait.png"), collection.TrainingView.ApplyLayout);
+                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-training-skills-wide.png"), collection.TrainingView.ApplyLayout);
+                    collection.TrainingView.Close();
+                }
             }
             finally
             {
@@ -273,6 +288,7 @@ namespace Aevareth.Editor
             Canvas.ForceUpdateCanvases();
             canvasObject.GetComponent<HomeLayout>().ApplyLayout();
             Canvas.ForceUpdateCanvases();
+            SanctuarySceneBuilder.Upgrade(canvas, catalog, collectionPanel);
             EnsureFolder(Root + "/Scenes/Home");
             EditorSceneManager.SaveScene(scene, HomePath);
         }
@@ -303,7 +319,7 @@ namespace Aevareth.Editor
             Text summary = Label("CompanionCollectionSummary", panel, "YOUR COLLECTION", 22);
             summary.color = Gold;
             Region(summary.rectTransform, 0.06f, 0.82f, 0.94f, 0.86f);
-            Text subtitle = Label("Collection Introduction", panel, "A familiar face for every new journey.", 26);
+            Text subtitle = Label("Collection Introduction", panel, "Choose a travelling companion, or train any friend.", 26);
             subtitle.color = new Color(0.79f, 0.83f, 0.89f);
             Region(subtitle.rectTransform, 0.06f, 0.77f, 0.94f, 0.81f);
 
@@ -358,8 +374,8 @@ namespace Aevareth.Editor
             rowImage.color = Gold;
             rowImage.raycastTarget = true;
             LayoutElement rowSize = rowImage.gameObject.AddComponent<LayoutElement>();
-            rowSize.preferredHeight = 240f;
-            rowSize.minHeight = 240f;
+            rowSize.preferredHeight = 292f;
+            rowSize.minHeight = 292f;
             Button row = rowImage.gameObject.AddComponent<Button>();
             Image rowFace = CreateImage("Row Interior", rowImage.rectTransform, null);
             Inset(rowFace.rectTransform, 2f);
@@ -373,17 +389,19 @@ namespace Aevareth.Editor
             portrait.preserveAspect = true;
             Region(portrait.rectTransform, 0.025f, 0.06f, 0.275f, 0.94f);
             Text name = Label("Name", rowImage.rectTransform, "Companion", 35, headingFont);
-            Region(name.rectTransform, 0.30f, 0.71f, 0.96f, 0.95f);
+            Region(name.rectTransform, 0.30f, 0.78f, 0.96f, 0.96f);
             name.alignment = TextAnchor.MiddleLeft;
-            Text element = Label("Element", rowImage.rectTransform, "GRASS", 21, null, true);
-            Region(element.rectTransform, 0.30f, 0.56f, 0.96f, 0.71f);
+            Text element = Label("Element", rowImage.rectTransform, "LAND", 21, null, true);
+            Region(element.rectTransform, 0.30f, 0.64f, 0.96f, 0.78f);
             element.alignment = TextAnchor.MiddleLeft;
             Text stats = Label("Stats", rowImage.rectTransform, "HP 60    ATK 12\nXP 0 / 40", 27);
-            Region(stats.rectTransform, 0.30f, 0.22f, 0.96f, 0.54f);
+            Region(stats.rectTransform, 0.30f, 0.30f, 0.96f, 0.63f);
             stats.alignment = TextAnchor.MiddleLeft;
             Text active = Label("ActiveIndicator", rowImage.rectTransform, "SELECT COMPANION", 20, null, true);
-            Region(active.rectTransform, 0.30f, 0.04f, 0.96f, 0.20f);
+            Region(active.rectTransform, 0.30f, 0.045f, 0.70f, 0.25f);
             active.alignment = TextAnchor.MiddleLeft;
+            Image training = NativeButton("TrainButton", rowImage.rectTransform, "TRAIN", false, out _);
+            Region(training.rectTransform, 0.73f, 0.035f, 0.96f, 0.25f);
             row.gameObject.SetActive(false);
 
             Text empty = Label("CompanionCollectionEmpty", panel, string.Empty, 28);
@@ -402,6 +420,7 @@ namespace Aevareth.Editor
             Set(serialized, "_summary", summary);
             Set(serialized, "_status", status);
             Set(serialized, "_emptyLabel", empty);
+            Set(serialized, "_trainingView", CompanionTrainingBuilder.Build(canvas));
             serialized.ApplyModifiedPropertiesWithoutUndo();
             blocker.gameObject.SetActive(false);
             return view;

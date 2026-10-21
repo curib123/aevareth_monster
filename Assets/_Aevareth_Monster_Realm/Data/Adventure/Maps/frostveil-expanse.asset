@@ -1,0 +1,2306 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: frostveil-expanse
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: frostveil-expanse
+  DisplayName: Frostveil Expanse
+  Subtitle: WORLD VI  /  MEMORY BENEATH THE ICE
+  Description: Travel glacial fjords, timber shelters and blue ice caverns to awaken
+    the memory held by the winter aurora.
+  RequiredWorldId: stormforge-reach
+  RequiredWorldNodeId: guardian
+  Element: 5
+  Accent: {r: 0.61, g: 0.87, b: 1, a: 1}
+  MapArt: {fileID: 21300000, guid: 1e45764563717b24c8ce55b87e46b263, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: 1e45764563717b24c8ce55b87e46b263, type: 3}
+  BattleArt: {fileID: 21300000, guid: 8474099d0b620d743be3ada000b21aa7, type: 3}
+  MapSize: {x: 3200, y: 5685.866}
+  FieldSize: {x: 3200, y: 5685.866}
+  EncounterPool:
+  - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+  - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+  - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+  - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+  - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+  Nodes:
+  - Id: arrival
+    Title: Fjordhaven Landing
+    Position: {x: 0.39319873, y: 0.13277511}
+    FieldPosition: {x: 0.39319873, y: 0.13277511}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/arrival
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: keeper
+    Title: Eira's Aurora Shelter
+    Position: {x: 0.41452065, y: 0.22623876}
+    FieldPosition: {x: 0.41452065, y: 0.22623876}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    - trail-keeper-path-brook-1
+    - return-passage
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: frostveil-expanse/keeper
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: frostveil-expanse-welcomed
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Eira, Aurora Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Our aurora used to guide lost companions through the white nights.
+      Its reflection is fading beneath the fjord. Follow the old shelter route, listen
+      to the glacier's memory and win the Frost Sigil's quiet light.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: path-brook
+    Title: Timber Icewalk
+    Position: {x: 0.5295078, y: 0.27491328}
+    FieldPosition: {x: 0.5295078, y: 0.27491328}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - keeper
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - trail-path-brook-wild-meadow-1
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/path-brook
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: wild-meadow
+    Title: Snowbell Valley
+    Position: {x: 0.782045, y: 0.35329774}
+    FieldPosition: {x: 0.782045, y: 0.35329774}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-brook
+    NeighborNodeIds:
+    - trail-path-brook-wild-meadow-1
+    - trail-wild-meadow-path-bridge-1
+    - trail-wild-meadow-traveler-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: frostveil-expanse/wild-meadow
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Level: 34
+  - Id: path-bridge
+    Title: Blueglass Bridge
+    Position: {x: 0.6213068, y: 0.41915858}
+    FieldPosition: {x: 0.6213068, y: 0.41915858}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-2
+    - trail-path-bridge-wild-canopy-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/path-bridge
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: wild-canopy
+    Title: Rimewood Crossing
+    Position: {x: 0.3904338, y: 0.48871577}
+    FieldPosition: {x: 0.3904338, y: 0.48871577}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-bridge
+    NeighborNodeIds:
+    - trail-path-bridge-wild-canopy-1
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-treasure-cache-1
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: frostveil-expanse/wild-canopy
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Level: 36
+  - Id: lorekeeper
+    Title: The Glacier's Memory
+    Position: {x: 0.6265692, y: 0.5430142}
+    FieldPosition: {x: 0.6265692, y: 0.5430142}
+    Trigger: 1
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-4
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-sparring-1
+    AllowReplay: 0
+    RewardCoins: 20
+    EventId: frostveil-expanse/lorekeeper
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: frostveil-expanse-oath
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Eira, Aurora Keeper
+    Portrait: {fileID: 0}
+    Dialogue: A winter shelter is never full while someone waits outside. Our ancestors
+      carved that promise into the glacier. Take its memory beyond the ice gate and
+      let the guardian see whom you protect.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: wild-ruins
+    Title: Cavern of Returning Light
+    Position: {x: 0.66313154, y: 0.62649274}
+    FieldPosition: {x: 0.66313154, y: 0.62649274}
+    Trigger: 3
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-4
+    - trail-wild-ruins-path-rise-1
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 1
+    RewardCoins: 40
+    EventId: frostveil-expanse/wild-ruins
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool:
+    - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Level: 38
+  - Id: path-rise
+    Title: Frostbound Stair
+    Position: {x: 0.7720897, y: 0.69502103}
+    FieldPosition: {x: 0.7720897, y: 0.69502103}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-2
+    - trail-path-rise-sentinel-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/path-rise
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: sentinel
+    Title: Wintergate Sentinel
+    Position: {x: 0.5138333, y: 0.7597572}
+    FieldPosition: {x: 0.5138333, y: 0.7597572}
+    Trigger: 2
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - path-rise
+    NeighborNodeIds:
+    - trail-path-rise-sentinel-1
+    - trail-sentinel-shrine-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: frostveil-expanse/sentinel
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: frostveil-expanse-oath
+    GrantedStoryFlag: frostveil-expanse-sentinel
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Wintergate Sentinel
+    Portrait: {fileID: 0}
+    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+      will open.
+    TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    WildPool: []
+    Level: 40
+  - Id: shrine
+    Title: The Aurora Shrine
+    Position: {x: 0.4241689, y: 0.84206116}
+    FieldPosition: {x: 0.4241689, y: 0.84206116}
+    Trigger: 0
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - sentinel
+    NeighborNodeIds:
+    - trail-sentinel-shrine-2
+    - trail-shrine-guardian-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/shrine
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: frostveil-expanse-sentinel
+    GrantedStoryFlag: frostveil-expanse-shrine
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 34
+  - Id: guardian
+    Title: Glaciercrown Guardian
+    Position: {x: 0.4229543, y: 0.9132775}
+    FieldPosition: {x: 0.4229543, y: 0.9132775}
+    Trigger: 4
+    IsStory: 1
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - shrine
+    NeighborNodeIds:
+    - trail-shrine-guardian-1
+    - world-passage
+    AllowReplay: 0
+    RewardCoins: 250
+    EventId: frostveil-expanse/guardian
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: frostveil-expanse-shrine
+    GrantedStoryFlag: frostveil-expanse-sigil
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: Glaciercrown Guardian
+    Portrait: {fileID: 0}
+    Dialogue: Endure without closing your heart. The longest night ends when one
+      lantern answers another.
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildPool: []
+    Level: 42
+  - Id: trail-keeper-path-brook-1
+    Title: Shelter Trail
+    Position: {x: 0.38122004, y: 0.24672727}
+    FieldPosition: {x: 0.38122004, y: 0.24672727}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-keeper-path-brook-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-keeper-path-brook-2
+    Title: Blue Icewalk
+    Position: {x: 0.45563087, y: 0.26043987}
+    FieldPosition: {x: 0.45563087, y: 0.26043987}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-keeper-path-brook-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-brook-wild-meadow-1
+    Title: Shelter Trail
+    Position: {x: 0.65329885, y: 0.3188407}
+    FieldPosition: {x: 0.65329885, y: 0.3188407}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-path-brook-wild-meadow-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-1
+    Title: Shelter Trail
+    Position: {x: 0.7404526, y: 0.38177997}
+    FieldPosition: {x: 0.7404526, y: 0.38177997}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-path-bridge-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-path-bridge-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-path-bridge-2
+    Title: Blue Icewalk
+    Position: {x: 0.68347085, y: 0.40291902}
+    FieldPosition: {x: 0.68347085, y: 0.40291902}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-path-bridge-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-bridge-wild-canopy-1
+    Title: Shelter Trail
+    Position: {x: 0.48832828, y: 0.4538803}
+    FieldPosition: {x: 0.48832828, y: 0.4538803}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-path-bridge-wild-canopy-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-1
+    Title: Shelter Trail
+    Position: {x: 0.44172496, y: 0.49545565}
+    FieldPosition: {x: 0.44172496, y: 0.49545565}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-lorekeeper-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-2
+    Title: Blue Icewalk
+    Position: {x: 0.49391803, y: 0.5001923}
+    FieldPosition: {x: 0.49391803, y: 0.5001923}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-1
+    - trail-wild-canopy-lorekeeper-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-3
+    Title: Rime Steps
+    Position: {x: 0.54477197, y: 0.507663}
+    FieldPosition: {x: 0.54477197, y: 0.507663}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-2
+    - trail-wild-canopy-lorekeeper-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-lorekeeper-4
+    Title: Fjordside Path
+    Position: {x: 0.586697, y: 0.5248223}
+    FieldPosition: {x: 0.586697, y: 0.5248223}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-lorekeeper-3
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-1
+    Title: Shelter Trail
+    Position: {x: 0.6876502, y: 0.5545894}
+    FieldPosition: {x: 0.6876502, y: 0.5545894}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-2
+    Title: Blue Icewalk
+    Position: {x: 0.74826604, y: 0.56716037}
+    FieldPosition: {x: 0.74826604, y: 0.56716037}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-1
+    - trail-lorekeeper-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-3
+    Title: Rime Steps
+    Position: {x: 0.7745483, y: 0.59076124}
+    FieldPosition: {x: 0.7745483, y: 0.59076124}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-2
+    - trail-lorekeeper-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-wild-ruins-4
+    Title: Fjordside Path
+    Position: {x: 0.71957374, y: 0.6088161}
+    FieldPosition: {x: 0.71957374, y: 0.6088161}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-1
+    Title: Shelter Trail
+    Position: {x: 0.68381554, y: 0.6560584}
+    FieldPosition: {x: 0.68381554, y: 0.6560584}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - trail-wild-ruins-path-rise-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-ruins-path-rise-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-ruins-path-rise-2
+    Title: Blue Icewalk
+    Position: {x: 0.75902337, y: 0.6683527}
+    FieldPosition: {x: 0.75902337, y: 0.6683527}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-ruins-path-rise-1
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-ruins-path-rise-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-path-rise-sentinel-1
+    Title: Shelter Trail
+    Position: {x: 0.6316532, y: 0.7180312}
+    FieldPosition: {x: 0.6316532, y: 0.7180312}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-path-rise-sentinel-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-1
+    Title: Shelter Trail
+    Position: {x: 0.4219753, y: 0.77810305}
+    FieldPosition: {x: 0.4219753, y: 0.77810305}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - trail-sentinel-shrine-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sentinel-shrine-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sentinel-shrine-2
+    Title: Blue Icewalk
+    Position: {x: 0.46098918, y: 0.80926913}
+    FieldPosition: {x: 0.46098918, y: 0.80926913}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sentinel-shrine-1
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sentinel-shrine-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-shrine-guardian-1
+    Title: Shelter Trail
+    Position: {x: 0.549594, y: 0.8720251}
+    FieldPosition: {x: 0.549594, y: 0.8720251}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - shrine
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-shrine-guardian-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: traveler
+    Title: A Traveler's Lantern
+    Position: {x: 0.66339415, y: 0.32111338}
+    FieldPosition: {x: 0.66339415, y: 0.32111338}
+    Trigger: 1
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-4
+    - trail-traveler-path-brook-1
+    AllowReplay: 1
+    RewardCoins: 20
+    EventId: frostveil-expanse/traveler
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Wayfarer of Frostveil Expanse
+    Portrait: {fileID: 0}
+    Dialogue: The roads are safer when we travel together. Weaken a wild companion
+      before offering an orb; the guardians and trainers already have partners.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 37
+  - Id: trail-wild-meadow-traveler-1
+    Title: Shelter Trail
+    Position: {x: 0.7643989, y: 0.34163934}
+    FieldPosition: {x: 0.7643989, y: 0.34163934}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - trail-wild-meadow-traveler-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-traveler-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-2
+    Title: Blue Icewalk
+    Position: {x: 0.7407929, y: 0.33538967}
+    FieldPosition: {x: 0.7407929, y: 0.33538967}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-1
+    - trail-wild-meadow-traveler-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-traveler-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-3
+    Title: Rime Steps
+    Position: {x: 0.7143933, y: 0.33167526}
+    FieldPosition: {x: 0.7143933, y: 0.33167526}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-2
+    - trail-wild-meadow-traveler-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-traveler-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-meadow-traveler-4
+    Title: Fjordside Path
+    Position: {x: 0.68865997, y: 0.3268012}
+    FieldPosition: {x: 0.68865997, y: 0.3268012}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-traveler-3
+    - traveler
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-meadow-traveler-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: treasure-cache
+    Title: The Keeper's Hidden Cache
+    Position: {x: 0.5160604, y: 0.5028158}
+    FieldPosition: {x: 0.5160604, y: 0.5028158}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-canopy
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 120
+    EventId: frostveil-expanse/treasure-cache
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 37
+  - Id: trail-wild-canopy-treasure-cache-1
+    Title: Shelter Trail
+    Position: {x: 0.41479978, y: 0.4932868}
+    FieldPosition: {x: 0.41479978, y: 0.4932868}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - trail-wild-canopy-treasure-cache-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-2
+    Title: Blue Icewalk
+    Position: {x: 0.44021118, y: 0.4953381}
+    FieldPosition: {x: 0.44021118, y: 0.4953381}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-1
+    - trail-wild-canopy-treasure-cache-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-3
+    Title: Rime Steps
+    Position: {x: 0.46565425, y: 0.4973132}
+    FieldPosition: {x: 0.46565425, y: 0.4973132}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-2
+    - trail-wild-canopy-treasure-cache-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-wild-canopy-treasure-cache-4
+    Title: Fjordside Path
+    Position: {x: 0.4909274, y: 0.4998379}
+    FieldPosition: {x: 0.4909274, y: 0.4998379}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-canopy-treasure-cache-3
+    - treasure-cache
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: sparring
+    Title: The Pilgrim's Challenge
+    Position: {x: 0.7697828, y: 0.5749794}
+    FieldPosition: {x: 0.7697828, y: 0.5749794}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - lorekeeper
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-4
+    - trail-sparring-wild-ruins-1
+    AllowReplay: 0
+    RewardCoins: 75
+    EventId: frostveil-expanse/sparring
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Fellow Sigil Seeker
+    Portrait: {fileID: 0}
+    Dialogue: Our companions grow stronger through patient practice. Shall we test
+      what this road has taught us?
+    TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    WildPool: []
+    Level: 37
+  - Id: trail-lorekeeper-sparring-1
+    Title: Shelter Trail
+    Position: {x: 0.6554784, y: 0.54921407}
+    FieldPosition: {x: 0.6554784, y: 0.54921407}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - trail-lorekeeper-sparring-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-sparring-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-2
+    Title: Blue Icewalk
+    Position: {x: 0.68528384, y: 0.554194}
+    FieldPosition: {x: 0.68528384, y: 0.554194}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-1
+    - trail-lorekeeper-sparring-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-sparring-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-3
+    Title: Rime Steps
+    Position: {x: 0.71477145, y: 0.55969125}
+    FieldPosition: {x: 0.71477145, y: 0.55969125}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-2
+    - trail-lorekeeper-sparring-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-sparring-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-lorekeeper-sparring-4
+    Title: Fjordside Path
+    Position: {x: 0.74367625, y: 0.5661369}
+    FieldPosition: {x: 0.74367625, y: 0.5661369}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-lorekeeper-sparring-3
+    - sparring
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-lorekeeper-sparring-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-1
+    Title: Shelter Trail
+    Position: {x: 0.6364725, y: 0.31216446}
+    FieldPosition: {x: 0.6364725, y: 0.31216446}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - traveler
+    - trail-traveler-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-traveler-path-brook-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-2
+    Title: Blue Icewalk
+    Position: {x: 0.61145633, y: 0.30133438}
+    FieldPosition: {x: 0.61145633, y: 0.30133438}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-1
+    - trail-traveler-path-brook-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-traveler-path-brook-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-3
+    Title: Rime Steps
+    Position: {x: 0.5851402, y: 0.2915377}
+    FieldPosition: {x: 0.5851402, y: 0.2915377}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-2
+    - trail-traveler-path-brook-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-traveler-path-brook-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-traveler-path-brook-4
+    Title: Fjordside Path
+    Position: {x: 0.55806506, y: 0.28247657}
+    FieldPosition: {x: 0.55806506, y: 0.28247657}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-traveler-path-brook-3
+    - path-brook
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-traveler-path-brook-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-1
+    Title: Shelter Trail
+    Position: {x: 0.7777751, y: 0.5886584}
+    FieldPosition: {x: 0.7777751, y: 0.5886584}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sparring
+    - trail-sparring-wild-ruins-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sparring-wild-ruins-1
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-2
+    Title: Blue Icewalk
+    Position: {x: 0.75218534, y: 0.6002049}
+    FieldPosition: {x: 0.75218534, y: 0.6002049}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-1
+    - trail-sparring-wild-ruins-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sparring-wild-ruins-2
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-3
+    Title: Rime Steps
+    Position: {x: 0.7217816, y: 0.6081948}
+    FieldPosition: {x: 0.7217816, y: 0.6081948}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-2
+    - trail-sparring-wild-ruins-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sparring-wild-ruins-3
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: trail-sparring-wild-ruins-4
+    Title: Fjordside Path
+    Position: {x: 0.69176733, y: 0.6166439}
+    FieldPosition: {x: 0.69176733, y: 0.6166439}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-sparring-wild-ruins-3
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/trail-sparring-wild-ruins-4
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: return-passage
+    Title: Lantern Road Back
+    Position: {x: 0.43909746, y: 0.16183327}
+    FieldPosition: {x: 0.43909746, y: 0.16183327}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/return-passage
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: stormforge-reach
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: Return along the lantern road to the previous realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  - Id: world-passage
+    Title: The Next Sigil Road
+    Position: {x: 0.46034724, y: 0.90113896}
+    FieldPosition: {x: 0.46034724, y: 0.90113896}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - guardian
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/world-passage
+    QuestId: frostveil-expanse-sigil
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: dawnspire-sanctuary
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: The sigil answers your bond. Follow its light toward the next realm.
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+  Routes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.39319873, y: 0.13277511}
+    - {x: 0.4176408, y: 0.15191388}
+    - {x: 0.4473964, y: 0.16566986}
+    - {x: 0.45696068, y: 0.18660288}
+    - {x: 0.4505845, y: 0.20394737}
+    - {x: 0.42933047, y: 0.22248805}
+    - {x: 0.41452065, y: 0.22623876}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.41452065, y: 0.22623876}
+    - {x: 0.38682252, y: 0.23325358}
+    - {x: 0.36344314, y: 0.24282295}
+    - {x: 0.38122004, y: 0.24672727}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.38122004, y: 0.24672727}
+    - {x: 0.4070138, y: 0.25239235}
+    - {x: 0.45563087, y: 0.26043987}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.46121147, y: 0.26136363}
+    - {x: 0.51222104, y: 0.27033493}
+    - {x: 0.5295078, y: 0.27491328}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.5295078, y: 0.27491328}
+    - {x: 0.5664187, y: 0.284689}
+    - {x: 0.60892665, y: 0.30023924}
+    - {x: 0.6503719, y: 0.3181818}
+    - {x: 0.65329885, y: 0.3188407}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.65329885, y: 0.3188407}
+    - {x: 0.7035068, y: 0.33014354}
+    - {x: 0.75876725, y: 0.33791867}
+    - {x: 0.782045, y: 0.35329774}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.7832093, y: 0.354067}
+    - {x: 0.770457, y: 0.36842105}
+    - {x: 0.74495226, y: 0.3797847}
+    - {x: 0.7404526, y: 0.38177997}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.7404526, y: 0.38177997}
+    - {x: 0.7098831, y: 0.39533493}
+    - {x: 0.68347085, y: 0.40291902}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.68347085, y: 0.40291902}
+    - {x: 0.6578109, y: 0.41028708}
+    - {x: 0.6213068, y: 0.41915858}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.6213068, y: 0.41915858}
+    - {x: 0.6110521, y: 0.4216507}
+    - {x: 0.5749203, y: 0.43241623}
+    - {x: 0.5377258, y: 0.44377992}
+    - {x: 0.49734324, y: 0.45215312}
+    - {x: 0.48832828, y: 0.4538803}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.48832828, y: 0.4538803}
+    - {x: 0.4473964, y: 0.46172246}
+    - {x: 0.39957488, y: 0.47188994}
+    - {x: 0.37407014, y: 0.4856459}
+    - {x: 0.3904338, y: 0.48871577}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.41551545, y: 0.49342105}
+    - {x: 0.44172496, y: 0.49545565}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.44172496, y: 0.49545565}
+    - {x: 0.47715196, y: 0.49820575}
+    - {x: 0.49391803, y: 0.5001923}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.49391803, y: 0.5001923}
+    - {x: 0.5377258, y: 0.5053828}
+    - {x: 0.54477197, y: 0.507663}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.54477197, y: 0.507663}
+    - {x: 0.5802338, y: 0.51913875}
+    - {x: 0.586697, y: 0.5248223}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.586697, y: 0.5248223}
+    - {x: 0.597237, y: 0.53409094}
+    - {x: 0.6265692, y: 0.5430142}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.63655686, y: 0.54605263}
+    - {x: 0.6876502, y: 0.5545894}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.6876502, y: 0.5545894}
+    - {x: 0.7045696, y: 0.55741626}
+    - {x: 0.74826604, y: 0.56716037}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.74826604, y: 0.56716037}
+    - {x: 0.7608927, y: 0.5699761}
+    - {x: 0.78533477, y: 0.58373207}
+    - {x: 0.7745483, y: 0.59076124}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.7745483, y: 0.59076124}
+    - {x: 0.76514345, y: 0.59689}
+    - {x: 0.7300744, y: 0.60586125}
+    - {x: 0.71957374, y: 0.6088161}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.71957374, y: 0.6088161}
+    - {x: 0.6918172, y: 0.6166268}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.66313154, y: 0.62649274}
+    - {x: 0.65356004, y: 0.6297847}
+    - {x: 0.6482465, y: 0.6435407}
+    - {x: 0.6801275, y: 0.6555024}
+    - {x: 0.68381554, y: 0.6560584}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.68381554, y: 0.6560584}
+    - {x: 0.7396387, y: 0.6644737}
+    - {x: 0.75902337, y: 0.6683527}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.75902337, y: 0.6683527}
+    - {x: 0.78746015, y: 0.67404306}
+    - {x: 0.7906482, y: 0.68899524}
+    - {x: 0.7720897, y: 0.69502103}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.7720897, y: 0.69502103}
+    - {x: 0.763018, y: 0.6979665}
+    - {x: 0.7077577, y: 0.7063397}
+    - {x: 0.6556854, y: 0.71232057}
+    - {x: 0.6316532, y: 0.7180312}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.6316532, y: 0.7180312}
+    - {x: 0.60786396, y: 0.7236842}
+    - {x: 0.5770457, y: 0.7350479}
+    - {x: 0.5696068, y: 0.7482057}
+    - {x: 0.5377258, y: 0.7565789}
+    - {x: 0.5138333, y: 0.7597572}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.5138333, y: 0.7597572}
+    - {x: 0.47927737, y: 0.764354}
+    - {x: 0.43464398, y: 0.77392346}
+    - {x: 0.4219753, y: 0.77810305}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.4219753, y: 0.77810305}
+    - {x: 0.40382573, y: 0.78409094}
+    - {x: 0.4112646, y: 0.7948565}
+    - {x: 0.4473964, y: 0.8032297}
+    - {x: 0.46098918, y: 0.80926913}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.46098918, y: 0.80926913}
+    - {x: 0.46758765, y: 0.81220096}
+    - {x: 0.44952178, y: 0.8211723}
+    - {x: 0.4165781, y: 0.8301435}
+    - {x: 0.41339, y: 0.83971286}
+    - {x: 0.4241689, y: 0.84206116}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.4241689, y: 0.84206116}
+    - {x: 0.4463337, y: 0.84689}
+    - {x: 0.50371945, y: 0.8528709}
+    - {x: 0.544102, y: 0.861244}
+    - {x: 0.5515409, y: 0.87141144}
+    - {x: 0.549594, y: 0.8720251}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.549594, y: 0.8720251}
+    - {x: 0.52497345, y: 0.87978464}
+    - {x: 0.49628055, y: 0.8863636}
+    - {x: 0.47290117, y: 0.89653116}
+    - {x: 0.4484591, y: 0.9055024}
+    - {x: 0.4229543, y: 0.9132775}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.7643989, y: 0.34163934}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.7643989, y: 0.34163934}
+    - {x: 0.75876725, y: 0.33791867}
+    - {x: 0.7407929, y: 0.33538967}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.7407929, y: 0.33538967}
+    - {x: 0.7143933, y: 0.33167526}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.7143933, y: 0.33167526}
+    - {x: 0.7035068, y: 0.33014354}
+    - {x: 0.68865997, y: 0.3268012}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.68865997, y: 0.3268012}
+    - {x: 0.66339415, y: 0.32111338}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.41479978, y: 0.4932868}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.41479978, y: 0.4932868}
+    - {x: 0.41551545, y: 0.49342105}
+    - {x: 0.44021118, y: 0.4953381}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.44021118, y: 0.4953381}
+    - {x: 0.46565425, y: 0.4973132}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.46565425, y: 0.4973132}
+    - {x: 0.47715196, y: 0.49820575}
+    - {x: 0.4909274, y: 0.4998379}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.4909274, y: 0.4998379}
+    - {x: 0.5160604, y: 0.5028158}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.63655686, y: 0.54605263}
+    - {x: 0.6554784, y: 0.54921407}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.6554784, y: 0.54921407}
+    - {x: 0.68528384, y: 0.554194}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.68528384, y: 0.554194}
+    - {x: 0.7045696, y: 0.55741626}
+    - {x: 0.71477145, y: 0.55969125}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.71477145, y: 0.55969125}
+    - {x: 0.74367625, y: 0.5661369}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.74367625, y: 0.5661369}
+    - {x: 0.7608927, y: 0.5699761}
+    - {x: 0.7697828, y: 0.5749794}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.66339415, y: 0.32111338}
+    - {x: 0.6503719, y: 0.3181818}
+    - {x: 0.6364725, y: 0.31216446}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.6364725, y: 0.31216446}
+    - {x: 0.61145633, y: 0.30133438}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.61145633, y: 0.30133438}
+    - {x: 0.60892665, y: 0.30023924}
+    - {x: 0.5851402, y: 0.2915377}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.5851402, y: 0.2915377}
+    - {x: 0.5664187, y: 0.284689}
+    - {x: 0.55806506, y: 0.28247657}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.55806506, y: 0.28247657}
+    - {x: 0.5295078, y: 0.27491328}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.7697828, y: 0.5749794}
+    - {x: 0.78533477, y: 0.58373207}
+    - {x: 0.7777751, y: 0.5886584}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.7777751, y: 0.5886584}
+    - {x: 0.76514345, y: 0.59689}
+    - {x: 0.75218534, y: 0.6002049}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.75218534, y: 0.6002049}
+    - {x: 0.7300744, y: 0.60586125}
+    - {x: 0.7217816, y: 0.6081948}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.7217816, y: 0.6081948}
+    - {x: 0.6918172, y: 0.6166268}
+    - {x: 0.69176733, y: 0.6166439}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.69176733, y: 0.6166439}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.41452065, y: 0.22623876}
+    - {x: 0.42933047, y: 0.22248805}
+    - {x: 0.4505845, y: 0.20394737}
+    - {x: 0.45696068, y: 0.18660288}
+    - {x: 0.4473964, y: 0.16566986}
+    - {x: 0.43909746, y: 0.16183327}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.4484591, y: 0.9055024}
+    - {x: 0.46034724, y: 0.90113896}
+  FieldRoutes:
+  - FromNodeId: arrival
+    ToNodeId: keeper
+    Waypoints:
+    - {x: 0.39319873, y: 0.13277511}
+    - {x: 0.4176408, y: 0.15191388}
+    - {x: 0.4473964, y: 0.16566986}
+    - {x: 0.45696068, y: 0.18660288}
+    - {x: 0.4505845, y: 0.20394737}
+    - {x: 0.42933047, y: 0.22248805}
+    - {x: 0.41452065, y: 0.22623876}
+  - FromNodeId: keeper
+    ToNodeId: trail-keeper-path-brook-1
+    Waypoints:
+    - {x: 0.41452065, y: 0.22623876}
+    - {x: 0.38682252, y: 0.23325358}
+    - {x: 0.36344314, y: 0.24282295}
+    - {x: 0.38122004, y: 0.24672727}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.38122004, y: 0.24672727}
+    - {x: 0.4070138, y: 0.25239235}
+    - {x: 0.45563087, y: 0.26043987}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.46121147, y: 0.26136363}
+    - {x: 0.51222104, y: 0.27033493}
+    - {x: 0.5295078, y: 0.27491328}
+  - FromNodeId: path-brook
+    ToNodeId: trail-path-brook-wild-meadow-1
+    Waypoints:
+    - {x: 0.5295078, y: 0.27491328}
+    - {x: 0.5664187, y: 0.284689}
+    - {x: 0.60892665, y: 0.30023924}
+    - {x: 0.6503719, y: 0.3181818}
+    - {x: 0.65329885, y: 0.3188407}
+  - FromNodeId: trail-path-brook-wild-meadow-1
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.65329885, y: 0.3188407}
+    - {x: 0.7035068, y: 0.33014354}
+    - {x: 0.75876725, y: 0.33791867}
+    - {x: 0.782045, y: 0.35329774}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.7832093, y: 0.354067}
+    - {x: 0.770457, y: 0.36842105}
+    - {x: 0.74495226, y: 0.3797847}
+    - {x: 0.7404526, y: 0.38177997}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: trail-wild-meadow-path-bridge-2
+    Waypoints:
+    - {x: 0.7404526, y: 0.38177997}
+    - {x: 0.7098831, y: 0.39533493}
+    - {x: 0.68347085, y: 0.40291902}
+  - FromNodeId: trail-wild-meadow-path-bridge-2
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.68347085, y: 0.40291902}
+    - {x: 0.6578109, y: 0.41028708}
+    - {x: 0.6213068, y: 0.41915858}
+  - FromNodeId: path-bridge
+    ToNodeId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {x: 0.6213068, y: 0.41915858}
+    - {x: 0.6110521, y: 0.4216507}
+    - {x: 0.5749203, y: 0.43241623}
+    - {x: 0.5377258, y: 0.44377992}
+    - {x: 0.49734324, y: 0.45215312}
+    - {x: 0.48832828, y: 0.4538803}
+  - FromNodeId: trail-path-bridge-wild-canopy-1
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.48832828, y: 0.4538803}
+    - {x: 0.4473964, y: 0.46172246}
+    - {x: 0.39957488, y: 0.47188994}
+    - {x: 0.37407014, y: 0.4856459}
+    - {x: 0.3904338, y: 0.48871577}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.41551545, y: 0.49342105}
+    - {x: 0.44172496, y: 0.49545565}
+  - FromNodeId: trail-wild-canopy-lorekeeper-1
+    ToNodeId: trail-wild-canopy-lorekeeper-2
+    Waypoints:
+    - {x: 0.44172496, y: 0.49545565}
+    - {x: 0.47715196, y: 0.49820575}
+    - {x: 0.49391803, y: 0.5001923}
+  - FromNodeId: trail-wild-canopy-lorekeeper-2
+    ToNodeId: trail-wild-canopy-lorekeeper-3
+    Waypoints:
+    - {x: 0.49391803, y: 0.5001923}
+    - {x: 0.5377258, y: 0.5053828}
+    - {x: 0.54477197, y: 0.507663}
+  - FromNodeId: trail-wild-canopy-lorekeeper-3
+    ToNodeId: trail-wild-canopy-lorekeeper-4
+    Waypoints:
+    - {x: 0.54477197, y: 0.507663}
+    - {x: 0.5802338, y: 0.51913875}
+    - {x: 0.586697, y: 0.5248223}
+  - FromNodeId: trail-wild-canopy-lorekeeper-4
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.586697, y: 0.5248223}
+    - {x: 0.597237, y: 0.53409094}
+    - {x: 0.6265692, y: 0.5430142}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-wild-ruins-1
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.63655686, y: 0.54605263}
+    - {x: 0.6876502, y: 0.5545894}
+  - FromNodeId: trail-lorekeeper-wild-ruins-1
+    ToNodeId: trail-lorekeeper-wild-ruins-2
+    Waypoints:
+    - {x: 0.6876502, y: 0.5545894}
+    - {x: 0.7045696, y: 0.55741626}
+    - {x: 0.74826604, y: 0.56716037}
+  - FromNodeId: trail-lorekeeper-wild-ruins-2
+    ToNodeId: trail-lorekeeper-wild-ruins-3
+    Waypoints:
+    - {x: 0.74826604, y: 0.56716037}
+    - {x: 0.7608927, y: 0.5699761}
+    - {x: 0.78533477, y: 0.58373207}
+    - {x: 0.7745483, y: 0.59076124}
+  - FromNodeId: trail-lorekeeper-wild-ruins-3
+    ToNodeId: trail-lorekeeper-wild-ruins-4
+    Waypoints:
+    - {x: 0.7745483, y: 0.59076124}
+    - {x: 0.76514345, y: 0.59689}
+    - {x: 0.7300744, y: 0.60586125}
+    - {x: 0.71957374, y: 0.6088161}
+  - FromNodeId: trail-lorekeeper-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.71957374, y: 0.6088161}
+    - {x: 0.6918172, y: 0.6166268}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: wild-ruins
+    ToNodeId: trail-wild-ruins-path-rise-1
+    Waypoints:
+    - {x: 0.66313154, y: 0.62649274}
+    - {x: 0.65356004, y: 0.6297847}
+    - {x: 0.6482465, y: 0.6435407}
+    - {x: 0.6801275, y: 0.6555024}
+    - {x: 0.68381554, y: 0.6560584}
+  - FromNodeId: trail-wild-ruins-path-rise-1
+    ToNodeId: trail-wild-ruins-path-rise-2
+    Waypoints:
+    - {x: 0.68381554, y: 0.6560584}
+    - {x: 0.7396387, y: 0.6644737}
+    - {x: 0.75902337, y: 0.6683527}
+  - FromNodeId: trail-wild-ruins-path-rise-2
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.75902337, y: 0.6683527}
+    - {x: 0.78746015, y: 0.67404306}
+    - {x: 0.7906482, y: 0.68899524}
+    - {x: 0.7720897, y: 0.69502103}
+  - FromNodeId: path-rise
+    ToNodeId: trail-path-rise-sentinel-1
+    Waypoints:
+    - {x: 0.7720897, y: 0.69502103}
+    - {x: 0.763018, y: 0.6979665}
+    - {x: 0.7077577, y: 0.7063397}
+    - {x: 0.6556854, y: 0.71232057}
+    - {x: 0.6316532, y: 0.7180312}
+  - FromNodeId: trail-path-rise-sentinel-1
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.6316532, y: 0.7180312}
+    - {x: 0.60786396, y: 0.7236842}
+    - {x: 0.5770457, y: 0.7350479}
+    - {x: 0.5696068, y: 0.7482057}
+    - {x: 0.5377258, y: 0.7565789}
+    - {x: 0.5138333, y: 0.7597572}
+  - FromNodeId: sentinel
+    ToNodeId: trail-sentinel-shrine-1
+    Waypoints:
+    - {x: 0.5138333, y: 0.7597572}
+    - {x: 0.47927737, y: 0.764354}
+    - {x: 0.43464398, y: 0.77392346}
+    - {x: 0.4219753, y: 0.77810305}
+  - FromNodeId: trail-sentinel-shrine-1
+    ToNodeId: trail-sentinel-shrine-2
+    Waypoints:
+    - {x: 0.4219753, y: 0.77810305}
+    - {x: 0.40382573, y: 0.78409094}
+    - {x: 0.4112646, y: 0.7948565}
+    - {x: 0.4473964, y: 0.8032297}
+    - {x: 0.46098918, y: 0.80926913}
+  - FromNodeId: trail-sentinel-shrine-2
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.46098918, y: 0.80926913}
+    - {x: 0.46758765, y: 0.81220096}
+    - {x: 0.44952178, y: 0.8211723}
+    - {x: 0.4165781, y: 0.8301435}
+    - {x: 0.41339, y: 0.83971286}
+    - {x: 0.4241689, y: 0.84206116}
+  - FromNodeId: shrine
+    ToNodeId: trail-shrine-guardian-1
+    Waypoints:
+    - {x: 0.4241689, y: 0.84206116}
+    - {x: 0.4463337, y: 0.84689}
+    - {x: 0.50371945, y: 0.8528709}
+    - {x: 0.544102, y: 0.861244}
+    - {x: 0.5515409, y: 0.87141144}
+    - {x: 0.549594, y: 0.8720251}
+  - FromNodeId: trail-shrine-guardian-1
+    ToNodeId: guardian
+    Waypoints:
+    - {x: 0.549594, y: 0.8720251}
+    - {x: 0.52497345, y: 0.87978464}
+    - {x: 0.49628055, y: 0.8863636}
+    - {x: 0.47290117, y: 0.89653116}
+    - {x: 0.4484591, y: 0.9055024}
+    - {x: 0.4229543, y: 0.9132775}
+  - FromNodeId: wild-meadow
+    ToNodeId: trail-wild-meadow-traveler-1
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.7643989, y: 0.34163934}
+  - FromNodeId: trail-wild-meadow-traveler-1
+    ToNodeId: trail-wild-meadow-traveler-2
+    Waypoints:
+    - {x: 0.7643989, y: 0.34163934}
+    - {x: 0.75876725, y: 0.33791867}
+    - {x: 0.7407929, y: 0.33538967}
+  - FromNodeId: trail-wild-meadow-traveler-2
+    ToNodeId: trail-wild-meadow-traveler-3
+    Waypoints:
+    - {x: 0.7407929, y: 0.33538967}
+    - {x: 0.7143933, y: 0.33167526}
+  - FromNodeId: trail-wild-meadow-traveler-3
+    ToNodeId: trail-wild-meadow-traveler-4
+    Waypoints:
+    - {x: 0.7143933, y: 0.33167526}
+    - {x: 0.7035068, y: 0.33014354}
+    - {x: 0.68865997, y: 0.3268012}
+  - FromNodeId: trail-wild-meadow-traveler-4
+    ToNodeId: traveler
+    Waypoints:
+    - {x: 0.68865997, y: 0.3268012}
+    - {x: 0.66339415, y: 0.32111338}
+  - FromNodeId: wild-canopy
+    ToNodeId: trail-wild-canopy-treasure-cache-1
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.41479978, y: 0.4932868}
+  - FromNodeId: trail-wild-canopy-treasure-cache-1
+    ToNodeId: trail-wild-canopy-treasure-cache-2
+    Waypoints:
+    - {x: 0.41479978, y: 0.4932868}
+    - {x: 0.41551545, y: 0.49342105}
+    - {x: 0.44021118, y: 0.4953381}
+  - FromNodeId: trail-wild-canopy-treasure-cache-2
+    ToNodeId: trail-wild-canopy-treasure-cache-3
+    Waypoints:
+    - {x: 0.44021118, y: 0.4953381}
+    - {x: 0.46565425, y: 0.4973132}
+  - FromNodeId: trail-wild-canopy-treasure-cache-3
+    ToNodeId: trail-wild-canopy-treasure-cache-4
+    Waypoints:
+    - {x: 0.46565425, y: 0.4973132}
+    - {x: 0.47715196, y: 0.49820575}
+    - {x: 0.4909274, y: 0.4998379}
+  - FromNodeId: trail-wild-canopy-treasure-cache-4
+    ToNodeId: treasure-cache
+    Waypoints:
+    - {x: 0.4909274, y: 0.4998379}
+    - {x: 0.5160604, y: 0.5028158}
+  - FromNodeId: lorekeeper
+    ToNodeId: trail-lorekeeper-sparring-1
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.63655686, y: 0.54605263}
+    - {x: 0.6554784, y: 0.54921407}
+  - FromNodeId: trail-lorekeeper-sparring-1
+    ToNodeId: trail-lorekeeper-sparring-2
+    Waypoints:
+    - {x: 0.6554784, y: 0.54921407}
+    - {x: 0.68528384, y: 0.554194}
+  - FromNodeId: trail-lorekeeper-sparring-2
+    ToNodeId: trail-lorekeeper-sparring-3
+    Waypoints:
+    - {x: 0.68528384, y: 0.554194}
+    - {x: 0.7045696, y: 0.55741626}
+    - {x: 0.71477145, y: 0.55969125}
+  - FromNodeId: trail-lorekeeper-sparring-3
+    ToNodeId: trail-lorekeeper-sparring-4
+    Waypoints:
+    - {x: 0.71477145, y: 0.55969125}
+    - {x: 0.74367625, y: 0.5661369}
+  - FromNodeId: trail-lorekeeper-sparring-4
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.74367625, y: 0.5661369}
+    - {x: 0.7608927, y: 0.5699761}
+    - {x: 0.7697828, y: 0.5749794}
+  - FromNodeId: traveler
+    ToNodeId: trail-traveler-path-brook-1
+    Waypoints:
+    - {x: 0.66339415, y: 0.32111338}
+    - {x: 0.6503719, y: 0.3181818}
+    - {x: 0.6364725, y: 0.31216446}
+  - FromNodeId: trail-traveler-path-brook-1
+    ToNodeId: trail-traveler-path-brook-2
+    Waypoints:
+    - {x: 0.6364725, y: 0.31216446}
+    - {x: 0.61145633, y: 0.30133438}
+  - FromNodeId: trail-traveler-path-brook-2
+    ToNodeId: trail-traveler-path-brook-3
+    Waypoints:
+    - {x: 0.61145633, y: 0.30133438}
+    - {x: 0.60892665, y: 0.30023924}
+    - {x: 0.5851402, y: 0.2915377}
+  - FromNodeId: trail-traveler-path-brook-3
+    ToNodeId: trail-traveler-path-brook-4
+    Waypoints:
+    - {x: 0.5851402, y: 0.2915377}
+    - {x: 0.5664187, y: 0.284689}
+    - {x: 0.55806506, y: 0.28247657}
+  - FromNodeId: trail-traveler-path-brook-4
+    ToNodeId: path-brook
+    Waypoints:
+    - {x: 0.55806506, y: 0.28247657}
+    - {x: 0.5295078, y: 0.27491328}
+  - FromNodeId: sparring
+    ToNodeId: trail-sparring-wild-ruins-1
+    Waypoints:
+    - {x: 0.7697828, y: 0.5749794}
+    - {x: 0.78533477, y: 0.58373207}
+    - {x: 0.7777751, y: 0.5886584}
+  - FromNodeId: trail-sparring-wild-ruins-1
+    ToNodeId: trail-sparring-wild-ruins-2
+    Waypoints:
+    - {x: 0.7777751, y: 0.5886584}
+    - {x: 0.76514345, y: 0.59689}
+    - {x: 0.75218534, y: 0.6002049}
+  - FromNodeId: trail-sparring-wild-ruins-2
+    ToNodeId: trail-sparring-wild-ruins-3
+    Waypoints:
+    - {x: 0.75218534, y: 0.6002049}
+    - {x: 0.7300744, y: 0.60586125}
+    - {x: 0.7217816, y: 0.6081948}
+  - FromNodeId: trail-sparring-wild-ruins-3
+    ToNodeId: trail-sparring-wild-ruins-4
+    Waypoints:
+    - {x: 0.7217816, y: 0.6081948}
+    - {x: 0.6918172, y: 0.6166268}
+    - {x: 0.69176733, y: 0.6166439}
+  - FromNodeId: trail-sparring-wild-ruins-4
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.69176733, y: 0.6166439}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: keeper
+    ToNodeId: return-passage
+    Waypoints:
+    - {x: 0.41452065, y: 0.22623876}
+    - {x: 0.42933047, y: 0.22248805}
+    - {x: 0.4505845, y: 0.20394737}
+    - {x: 0.45696068, y: 0.18660288}
+    - {x: 0.4473964, y: 0.16566986}
+    - {x: 0.43909746, y: 0.16183327}
+  - FromNodeId: guardian
+    ToNodeId: world-passage
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.4484591, y: 0.9055024}
+    - {x: 0.46034724, y: 0.90113896}

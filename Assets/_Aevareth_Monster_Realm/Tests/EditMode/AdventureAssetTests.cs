@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -14,6 +15,8 @@ namespace Aevareth.Tests.EditMode
     public sealed class AdventureAssetTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm";
+        private static readonly string[] WorldIds = { "verdant-reach", "tideglass-coast", "emberfall-peaks", "zephyr-heights",
+            "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
 
         [Test]
         public void SampleRegionsHaveFiveDistinctMatchingSpeciesAndBothEnvironments()
@@ -21,10 +24,8 @@ namespace Aevareth.Tests.EditMode
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .ToArray();
-            Assert.That(maps, Has.Length.EqualTo(2));
-            Assert.That(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/emberfall-peaks.asset"), Is.Null,
-                "The retired Fire world is removed; its companions remain in the catalog.");
-            Assert.That(maps.Select(map => map.Element).Distinct().Count(), Is.EqualTo(2));
+            Assert.That(maps.Select(map => map.Id), Is.EquivalentTo(WorldIds));
+            Assert.That(maps.Select(map => map.Element), Is.EquivalentTo(Elements.All));
             foreach (MapDefinition map in maps)
             {
                 Assert.That(map.MapArt, Is.Not.Null, map.Id);
@@ -33,18 +34,22 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Description, Is.Not.Empty, map.Id);
                 Assert.That(map.Nodes, Has.Length.GreaterThan(22), map.Id);
                 Assert.That(map.ExplorationArt, Is.Not.Null, map.Id);
+                Assert.That(AssetDatabase.GetAssetPath(map.ExplorationArt), Is.EqualTo(ElementalWorldContent.ExplorationArtPath(map.Id)),
+                    "Every realm must retain its own exploration painting.");
+                Assert.That(AssetDatabase.GetAssetPath(map.BattleArt), Is.EqualTo(ElementalWorldContent.BattleArtPath(map.Id)),
+                    "Every realm must retain its own arena painting.");
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
-                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.EqualTo(2));
-                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.EqualTo(2));
-                Assert.That(map.FieldSize.x, Is.EqualTo(3200f));
+                bool lanternRealm = map.Element == MapElement.Grass || map.Element == MapElement.Water;
+                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.GreaterThanOrEqualTo(lanternRealm ? 2 : 1));
+                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.GreaterThanOrEqualTo(lanternRealm ? 2 : 1));
+                Assert.That(map.FieldSize.x, Is.GreaterThanOrEqualTo(3200f));
                 Assert.That(map.FieldSize.y, Is.GreaterThan(map.FieldSize.x));
                 Assert.That(map.FieldRoutes.Length, Is.GreaterThanOrEqualTo(map.Nodes.Length), "Loops must reconnect the branched field.");
                 Assert.That(map.Nodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(map.Nodes.Length),
                     "Each exploration stop owns a permanent terrain position.");
-                string requiredWorld = map.Element == MapElement.Water ? "verdant-reach" :
-                    map.Element == MapElement.Fire ? "tideglass-coast" : string.Empty;
+                string requiredWorld = (int)map.Element > 0 ? WorldIds[(int)map.Element - 1] : string.Empty;
                 Assert.That(map.RequiredWorldId, Is.EqualTo(requiredWorld));
                 Assert.That(map.RequiredWorldNodeId, Is.EqualTo(string.IsNullOrEmpty(requiredWorld) ? string.Empty : "guardian"));
                 Assert.That(map.EncounterPool.Select(monster => monster.Id).Distinct().Count(), Is.EqualTo(5));
@@ -104,13 +109,51 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void RuntimeCatalogReferencesAllFiftyProductionFamiliesAndEveryProducedEvolutionView()
+        {
+            MonsterDefinition[] definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
+            Assert.That(definitions.Select(monster => monster.Id), Is.EquivalentTo(production.Select(monster => monster.id)));
+            int forms = 0;
+            foreach (ElementalWorldContent.ProductionMonster family in production)
+            {
+                MonsterDefinition definition = definitions.Single(monster => monster.Id == family.id);
+                Assert.That(definition.EvolutionFront.Length, Is.EqualTo(family.finalStage), family.id);
+                Assert.That(definition.EvolutionBack.Length, Is.EqualTo(family.finalStage), family.id);
+                for (int stage = 1; stage <= family.finalStage; stage++)
+                {
+                    string folder = Root + "/Art/Monsters/" + family.id + "/stage_" + stage;
+                    Assert.That(AssetDatabase.GetAssetPath(definition.EvolutionFront[stage - 1]), Is.EqualTo(folder + "/front.png"));
+                    Assert.That(AssetDatabase.GetAssetPath(definition.EvolutionBack[stage - 1]), Is.EqualTo(folder + "/back.png"));
+                    forms++;
+                }
+                Assert.That(definition.Front, Is.SameAs(definition.EvolutionFront[0]));
+                Assert.That(definition.Back, Is.SameAs(definition.EvolutionBack[0]));
+                Assert.That(definition.Defence, Is.GreaterThanOrEqualTo(0));
+                Assert.That(definition.CritPercent, Is.InRange(0, 50));
+                string expectedElement = family.element == "land" ? "Land" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
+                Assert.That(Elements.DisplayName(definition.Element), Is.EqualTo(expectedElement));
+            }
+            Assert.That(forms, Is.EqualTo(225));
+        }
+
         [TestCase("verdant-reach")]
         [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")]
+        [TestCase("stormforge-reach")]
+        [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")]
+        [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
         public void StoryRouteReachesTheGuardianWithoutRequiringOptionalBranches(string id)
         {
             MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
             var session = new WorldSession();
-            string[] worldIds = { "verdant-reach", "tideglass-coast" };
+            string[] worldIds = WorldIds;
             string[] mainIds = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
             foreach (string previous in worldIds.TakeWhile(worldId => worldId != id))
             {
@@ -197,10 +240,47 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasStoryFlag("lanterns-beacon-restored"), Is.True);
             Assert.That(session.HasNodeEvent(coast, mira), Is.False);
             Assert.That(session.HasNodeEvent(forest, lira), Is.True, "The restored beacon unlocks Lira's optional homecoming phase.");
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Lira"));
+            Assert.That(session.CompleteNode(forest, lira), Is.True);
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Farm"));
+            MonsterDefinition companion = forest.EncounterPool[0];
+            Assert.That(session.TryAssignFarm(0,companion.Id,companion.Id,new[]{companion}), Is.True);
+            Assert.That(session.TryRestFarm(companion.Id,new[]{companion}), Is.True);
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Tideglass Coast"));
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Not.Contain("story complete"),
+                "The original homecoming opens the wider concord campaign.");
         }
 
-        [TestCase("World Map", "World Map", typeof(WorldMapScreen), "_maps", 2)]
-        [TestCase("Battle", "Battle", typeof(BattleScreen), "_monsters", 15)]
+        [TestCase("verdant-reach")]
+        [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")]
+        [TestCase("stormforge-reach")]
+        [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")]
+        [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
+        public void WildHabitatsCoverEveryNativeSpeciesAndRiseInDifficulty(string id)
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
+            var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild).ToArray();
+            Assert.That(habitats.SelectMany(n=>n.WildPool).Distinct(), Is.EquivalentTo(map.EncounterPool));
+            Assert.That(habitats.All(n=>n.WildPool.Length >= 2), Is.True);
+            int first = map.Nodes.Single(n=>n.Id == "wild-meadow").Level;
+            Assert.That(map.Nodes.Single(n=>n.Id == "wild-ruins").Level, Is.GreaterThan(first));
+            Assert.That(map.Nodes.Single(n=>n.Id == "guardian").Level, Is.GreaterThan(first));
+            foreach(var monster in map.EncounterPool)
+            {
+                int stages = System.IO.Directory.GetDirectories(Root + "/Art/Monsters/" + monster.Id,"stage_*").Length;
+                Assert.That(monster.EvolutionFront.Length, Is.EqualTo(stages),monster.Id);
+                Assert.That(monster.EvolutionBack.Length, Is.EqualTo(monster.EvolutionFront.Length),monster.Id);
+                Assert.That(monster.GetFrontForLevel(20), Is.Not.SameAs(monster.Front),monster.Id);
+            }
+        }
+
+        [TestCase("World Map", "World Map", typeof(WorldMapScreen), "_maps", 10)]
+        [TestCase("Battle", "Battle", typeof(BattleScreen), "_monsters", 50)]
         public void SharedScenesRetainPersistentDefinitionsAndOwnedInput(string directory, string file,
             System.Type screenType, string field, int expected)
         {
@@ -216,6 +296,27 @@ namespace Aevareth.Tests.EditMode
                 for (int i = 0; i < definitions.arraySize; i++)
                     Assert.That(definitions.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null,
                         "Scene definitions must survive saving and reopening, including assets unloaded during authoring.");
+                if (screenType == typeof(WorldMapScreen))
+                {
+                    WorldSelectionView selector = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                    Assert.That(selector.Scroll, Is.Not.Null);
+                    Assert.That(selector.Scroll.vertical, Is.True);
+                    Assert.That(selector.Scroll.content.rect.height, Is.GreaterThan(selector.Scroll.viewport.rect.height));
+                    WorldSelectionNodeView[] cards = selector.GetComponentsInChildren<WorldSelectionNodeView>(true);
+                    Assert.That(cards.Select(card => card.Map.Id), Is.EquivalentTo(WorldIds));
+                    foreach (WorldSelectionNodeView card in cards)
+                    {
+                        Assert.That(card.transform.parent, Is.SameAs(selector.Scroll.content));
+                        var rect = (RectTransform)card.transform;
+                        Rect bounds = new Rect(card.Position - rect.rect.size * .5f, rect.rect.size);
+                        foreach (WorldSelectionNodeView other in cards.Where(other => other != card))
+                        {
+                            var otherRect = (RectTransform)other.transform;
+                            Assert.That(bounds.Overlaps(new Rect(other.Position - otherRect.rect.size * .5f, otherRect.rect.size)), Is.False,
+                                "World controls must never overlap: " + card.Map.Id + " / " + other.Map.Id);
+                        }
+                    }
+                }
                 var inputs = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<InputSystemUIInputModule>()).ToArray();
                 Assert.That(inputs, Has.Length.EqualTo(1));
                 Assert.That(inputs[0], Is.TypeOf<JourneyInputModule>());

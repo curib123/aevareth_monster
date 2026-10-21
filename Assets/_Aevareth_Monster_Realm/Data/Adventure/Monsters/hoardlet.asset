@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: hoardlet
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: hoardlet
+  DisplayName: Hoardlet
+  Element: 8
+  Front: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
+  Back: {fileID: -2796314236206107100, guid: da706cc2f309c5645abcec4d514bdfb0, type: 3}
+  EvolutionFront:
+  - {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
+  - {fileID: 9207541054723020084, guid: 24b5657daf5287b47b58c5f2423e7f8f, type: 3}
+  - {fileID: -2690792559708188323, guid: 251475e45866c5b439cb279d97974061, type: 3}
+  - {fileID: -2690792559708188323, guid: c97816e41ec6dcd43b8e9e91de144312, type: 3}
+  - {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
+  EvolutionBack:
+  - {fileID: -2796314236206107100, guid: da706cc2f309c5645abcec4d514bdfb0, type: 3}
+  - {fileID: 3052483126490613976, guid: 20cd1a67b9fab544ca3b2acb7e7ff7de, type: 3}
+  - {fileID: -268665122245818335, guid: 166c9e88965a0274099c8898796d29c1, type: 3}
+  - {fileID: -4571828015118065507, guid: 2f7ba8c312f4bb34cb9e8c3d5895ab1b, type: 3}
+  - {fileID: -4571828015118065507, guid: 76f7fbb8394cb924aa95866a278841e4, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 3

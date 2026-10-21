@@ -12,6 +12,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private WorldSelectionNodeView[] _nodes = Array.Empty<WorldSelectionNodeView>();
         [SerializeField] private CanvasGroup _controls;
+        [SerializeField] private ScrollRect _worldScroll;
         [SerializeField] private CanvasGroup _fade;
         [SerializeField] private Text _title;
         [SerializeField] private Text _description;
@@ -35,6 +36,7 @@ namespace Aevareth.UI
         public MapDefinition InspectedMap => _inspected;
         public RectTransform Avatar => _avatar;
         public Vector2 AvatarPosition => _avatar != null ? _avatar.anchoredPosition : Vector2.zero;
+        public ScrollRect Scroll => _worldScroll;
 
         private void OnEnable()
         {
@@ -76,6 +78,7 @@ namespace Aevareth.UI
             gameObject.SetActive(true);
             Inspect(inspected != null ? inspected : current);
             ConfigureNavigation();
+            RevealMap(inspected != null ? inspected : current);
             ShowFeedback("Hover or focus a world to discover it. Select an open world to travel.");
         }
 
@@ -110,6 +113,13 @@ namespace Aevareth.UI
             }
             if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF 5 DISCOVERED";
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInspected(node.Map == map);
+            // Only keyboard/controller focus reveals an offscreen card. Pointer inspection is read-only
+            // and never pulls the terrain away from a drag or changes the saved journey.
+            if (Application.isPlaying && EventSystem.current != null)
+                foreach (WorldSelectionNodeView node in _nodes)
+                    if (node != null && node.Map == map && node.Button != null &&
+                        EventSystem.current.currentSelectedGameObject == node.Button.gameObject)
+                    { RevealMap(map); break; }
         }
 
         public void Choose(MapDefinition map)
@@ -128,10 +138,19 @@ namespace Aevareth.UI
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected);
+            if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
         }
         public void ShowFeedback(string message) { if (_feedback != null) _feedback.text = message ?? string.Empty; }
-        public void SetAvatarPosition(Vector2 position) { if (_avatar != null) _avatar.anchoredPosition = position; }
-        public void SetWalking(bool value) => _walking = value;
+        public void SetAvatarPosition(Vector2 position)
+        {
+            if (_avatar != null) _avatar.anchoredPosition = position;
+            if (_walking) CenterCamera(position);
+        }
+        public void SetWalking(bool value)
+        {
+            _walking = value;
+            if (_worldScroll != null) _worldScroll.enabled = _available && !value;
+        }
         public void SetFade(float opacity)
         {
             if (_fade == null) return;
@@ -183,7 +202,7 @@ namespace Aevareth.UI
             MapDefinition target = map != null ? map : _inspected != null ? _inspected : _current;
             foreach (WorldSelectionNodeView node in _nodes)
                 if (node != null && node.Map == target && node.Button != null)
-                { EventSystem.current.SetSelectedGameObject(node.Button.gameObject); return; }
+                { EventSystem.current.SetSelectedGameObject(node.Button.gameObject); RevealMap(target); return; }
             if (_homeButton != null) EventSystem.current.SetSelectedGameObject(_homeButton.gameObject);
         }
 
@@ -199,6 +218,39 @@ namespace Aevareth.UI
         private void EnterInspected() => Choose(_inspected);
         private void Home() { if (_available && _owner != null) _owner.GoHome(); }
         private void Companions() { if (_available && _owner != null) _owner.OpenCompanions(); }
+
+        private void RevealMap(MapDefinition map)
+        {
+            if (_worldScroll == null || _worldScroll.content == null || _worldScroll.viewport == null) return;
+            foreach (WorldSelectionNodeView node in _nodes)
+            {
+                if (node == null || node.Map != map) continue;
+                RectTransform rect = (RectTransform)node.transform;
+                float margin = rect.rect.height * .5f + 24f;
+                float y = _worldScroll.content.anchoredPosition.y;
+                float low = node.Position.y - margin + y, high = node.Position.y + margin + y;
+                if (high > _worldScroll.viewport.rect.height) y -= high - _worldScroll.viewport.rect.height;
+                else if (low < 0f) y -= low;
+                SetCameraOffset(y);
+                return;
+            }
+        }
+
+        private void CenterCamera(Vector2 point)
+        {
+            if (_worldScroll == null || _worldScroll.viewport == null) return;
+            SetCameraOffset(_worldScroll.viewport.rect.height * .5f - point.y);
+        }
+
+        private void SetCameraOffset(float y)
+        {
+            if (_worldScroll == null || _worldScroll.content == null || _worldScroll.viewport == null) return;
+            _worldScroll.StopMovement();
+            float range = Mathf.Max(0f, _worldScroll.content.rect.height - _worldScroll.viewport.rect.height);
+            Vector2 position = _worldScroll.content.anchoredPosition;
+            position.y = Mathf.Clamp(y, -range, 0f);
+            _worldScroll.content.anchoredPosition = position;
+        }
 
         private void Update()
         {
@@ -216,20 +268,21 @@ namespace Aevareth.UI
                 if (_nodes[i] == null || _nodes[i].Button == null) continue;
                 Navigation nav = _nodes[i].Button.navigation;
                 nav.mode = Navigation.Mode.Explicit;
-                nav.selectOnUp = i + 1 < _nodes.Length ? _nodes[i + 1].Button : _nodes[0].Button;
-                nav.selectOnDown = i > 0 ? _nodes[i - 1].Button : _enterButton;
-                nav.selectOnLeft = _homeButton;
-                nav.selectOnRight = _companionsButton;
+                nav.selectOnUp = i >= 2 ? _nodes[i - 2].Button : _enterButton;
+                nav.selectOnDown = i + 2 < _nodes.Length ? _nodes[i + 2].Button : _enterButton;
+                nav.selectOnLeft = i % 2 == 1 ? _nodes[i - 1].Button : _homeButton;
+                nav.selectOnRight = i % 2 == 0 && i + 1 < _nodes.Length ? _nodes[i + 1].Button : _companionsButton;
                 _nodes[i].Button.navigation = nav;
             }
             Button first = _nodes.Length > 0 && _nodes[0] != null ? _nodes[0].Button : null;
+            Button last = _nodes.Length > 0 && _nodes[_nodes.Length - 1] != null ? _nodes[_nodes.Length - 1].Button : first;
             Button[] footer = { _homeButton, _enterButton, _companionsButton };
             for (int i = 0; i < footer.Length; i++)
             {
                 if (footer[i] == null) continue;
                 Navigation nav = footer[i].navigation;
                 nav.mode = Navigation.Mode.Explicit;
-                nav.selectOnUp = first;
+                nav.selectOnUp = last;
                 nav.selectOnDown = first;
                 nav.selectOnLeft = footer[(i + footer.Length - 1) % footer.Length];
                 nav.selectOnRight = footer[(i + 1) % footer.Length];
