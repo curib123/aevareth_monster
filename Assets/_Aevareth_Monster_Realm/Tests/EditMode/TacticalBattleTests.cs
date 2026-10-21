@@ -214,16 +214,16 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void MomentumOnlyRecoversEnergyOnRealDamagingHits()
+        public void MomentumNeverRefillsMoveUsesOnDamagingOrSupportTurns()
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, 8);
             player.Passive = PassiveKind.Momentum;
             var damaging = new BattleState(player, Monster(MapElement.Grass, 10000, 1), false, 0);
             damaging.TryUseSkill(0);
-            Assert.That(damaging.PlayerEnergy, Is.EqualTo(60 - damaging.Skills[0].EnergyCost + 4));
+            Assert.That(damaging.GetSkillUses(0), Is.EqualTo(damaging.Skills[0].MaxUses-1));
             var buff = new BattleState(player, Monster(MapElement.Grass, 10000, 1), false, 0);
             buff.TryUseSkill(2);
-            Assert.That(buff.PlayerEnergy, Is.EqualTo(60 - buff.Skills[2].EnergyCost));
+            Assert.That(buff.GetSkillUses(2), Is.EqualTo(buff.Skills[2].MaxUses-1));
         }
 
         [Test]

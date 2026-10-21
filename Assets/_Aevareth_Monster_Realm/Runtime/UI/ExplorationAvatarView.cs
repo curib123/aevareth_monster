@@ -27,6 +27,7 @@ namespace Aevareth.UI
         [SerializeField] private float _wandererSourceHeight = 250f;
         [SerializeField] private float _wayfarerSourceHeight = 250f;
         private readonly Sprite[][] _sprites = new Sprite[2][];
+        private ExplorationAvatarMesh _mesh;
         private string _characterId = "wanderer";
         private NodeFacing _facing = NodeFacing.Backward;
         private bool _walking;
@@ -137,26 +138,6 @@ namespace Aevareth.UI
                 Sprite sprite = Sprite.Create(Atlas, frame.Pixels, frame.Pivot, 100f, 0, SpriteMeshType.FullRect);
                 sprite.name = _characterId + "_" + i;
                 sprite.hideFlags = HideFlags.HideAndDontSave;
-                // Unity permits runtime mesh overrides; editor previews use the tightly cropped pose rectangle.
-                if (Application.isPlaying && frame.Outline != null && frame.Outline.Length >= 3)
-                {
-                    var vertices = new Vector2[frame.Outline.Length];
-                    var triangles = new ushort[(vertices.Length - 2) * 3];
-                    for (int point = 0; point < vertices.Length; point++)
-                    {
-                        // OverrideGeometry takes sprite-local pixels and applies the pivot/PPU conversion itself.
-                        Vector2 pixel = new Vector2(Mathf.Clamp(frame.Outline[point].x, 0.01f, sprite.rect.width - 0.01f),
-                            Mathf.Clamp(frame.Outline[point].y, 0.01f, sprite.rect.height - 0.01f));
-                        vertices[point] = pixel;
-                    }
-                    for (int triangle = 0; triangle < vertices.Length - 2; triangle++)
-                    {
-                        triangles[triangle * 3] = 0;
-                        triangles[triangle * 3 + 1] = (ushort)(triangle + 1);
-                        triangles[triangle * 3 + 2] = (ushort)(triangle + 2);
-                    }
-                    sprite.OverrideGeometry(vertices, triangles);
-                }
                 sprites[i] = sprite;
             }
             _sprites[character] = sprites;
@@ -178,6 +159,7 @@ namespace Aevareth.UI
                 _portrait.enabled = fallback != null;
                 _portrait.preserveAspect = true;
                 _portrait.useSpriteMesh = false;
+                if (_mesh != null) _mesh.Configure(null,Vector2.zero);
                 _portrait.rectTransform.pivot = new Vector2(0.5f, 0f);
                 _portrait.rectTransform.sizeDelta = Vector2.one * _visibleHeight;
                 _portrait.rectTransform.anchoredPosition = Vector2.zero;
@@ -190,7 +172,9 @@ namespace Aevareth.UI
             _portrait.sprite = sprite;
             _portrait.enabled = true;
             _portrait.preserveAspect = false;
-            _portrait.useSpriteMesh = true;
+            _portrait.useSpriteMesh = false;
+            if (_mesh == null) _mesh = _portrait.GetComponent<ExplorationAvatarMesh>() ?? _portrait.gameObject.AddComponent<ExplorationAvatarMesh>();
+            _mesh.Configure(Frames[index].Outline,Frames[index].Pixels.size);
             _portrait.rectTransform.anchorMin = _portrait.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             _portrait.rectTransform.pivot = Frames[index].Pivot;
             _portrait.rectTransform.anchoredPosition = Vector2.zero;

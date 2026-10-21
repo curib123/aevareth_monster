@@ -12,8 +12,8 @@ namespace Aevareth.UI
     {
         private const string MutedPreference = "Aevareth.Presentation.Muted";
         private const string MotionPreference = "Aevareth.Presentation.ReducedMotion";
-        private const float ReleaseTime = 0.27f;
-        private const float ContactTime = 0.53f;
+        public const float ReleaseTime = 0.27f;
+        public const float ContactTime = 0.53f;
 
         [SerializeField] private BattleSkillPresentationCatalog _catalog;
         [SerializeField] private RectTransform _arena;
@@ -34,6 +34,9 @@ namespace Aevareth.UI
         private Pose _casterPose;
         private Pose _targetPose;
         private Pose _arenaPose;
+        private Pose _feedbackPose;
+        private Vector2 _strikeDelta;
+        private Vector2 _feedbackPosition;
         private Color _casterColor;
         private Color _targetColor;
         private int _generation;
@@ -44,6 +47,7 @@ namespace Aevareth.UI
         private Button _boundMotion;
 
         public bool IsPlaying { get; private set; }
+        public bool HasImpacted { get; private set; }
         public float NormalizedTime { get; private set; }
         public BattleSkillGraphic ActiveGraphic => _active != null ? _active.Graphic : null;
         public bool Muted
@@ -109,6 +113,7 @@ namespace Aevareth.UI
             _casterPose = new Pose(caster.rectTransform);
             _targetPose = new Pose(target.rectTransform);
             _arenaPose = new Pose(_arena);
+            if (_feedback != null) _feedbackPose = new Pose(_feedback.rectTransform);
             _casterColor = caster.color;
             _targetColor = target.color;
             bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
@@ -117,6 +122,9 @@ namespace Aevareth.UI
             bool blocked = attacking && damage <= 0;
             Vector2 from = Center(caster, layout);
             Vector2 to = self ? from : Center(target, layout);
+            Vector2 separation = to - from;
+            float distance = separation.magnitude;
+            _strikeDelta = separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
             _active.gameObject.SetActive(true);
             IsPlaying = true;
             int generation = _generation;
@@ -124,7 +132,8 @@ namespace Aevareth.UI
             float duration = _active.Duration;
             bool released = false;
             bool contacted = false;
-            PlayCue(_active.Cue(0), skill.Kind);
+            float impactHold = 0f;
+            PlayCue(_active.Cue(0), skill, 0, false);
             try
             {
                 while (elapsed < duration)
@@ -132,28 +141,40 @@ namespace Aevareth.UI
                     if (generation != _generation || !isActiveAndEnabled || _caster == null || _target == null)
                         yield break;
                     float time = Mathf.Clamp01(elapsed / duration);
-                    NormalizedTime = time;
                     if (!released && time >= ReleaseTime)
                     {
                         released = true;
-                        PlayCue(_active.Cue(1), skill.Kind);
+                        PlayCue(_active.Cue(1), skill, 1, false);
                     }
                     if (!contacted && time >= ContactTime)
                     {
                         contacted = true;
-                        PlayCue(_active.Cue(blocked ? 3 : 2), skill.Kind);
+                        HasImpacted = true;
+                        // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
+                        elapsed = duration * ContactTime;
+                        time = ContactTime;
+                        impactHold = !_reducedMotion && attacking ? critical ? 0.10f : 0.065f : 0f;
+                        PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
                     }
+                    NormalizedTime = time;
                     _active.Sample(from, to, time, _reducedMotion, blocked);
-                    ApplyChoreography(skill, time, enemyCaster, attacking, critical);
+                    ApplyChoreography(skill, time, enemyCaster, attacking, critical, blocked);
                     if (_feedback != null && contacted)
                     {
                         float recovery = Mathf.Clamp01((time - 0.65f) / 0.35f);
                         Color tint = _feedback.color;
                         tint.a = 1f - recovery;
                         _feedback.color = tint;
+                        float rise = Mathf.SmoothStep(0f, 1f, (time - ContactTime) / (1f - ContactTime));
+                        _feedback.rectTransform.anchoredPosition = _feedbackPosition +
+                            Vector2.up * (_reducedMotion ? 0f : rise * 46f);
+                        float pop = _reducedMotion ? 1f : 1f + (1f - Mathf.Clamp01((time - ContactTime) / 0.15f)) * 0.2f;
+                        _feedback.rectTransform.localScale = _feedbackPose.Scale * pop;
                     }
-                    elapsed += Time.unscaledDeltaTime;
+                    if (_reducedMotion) impactHold = 0f;
+                    if (impactHold > 0f) impactHold -= Time.unscaledDeltaTime;
+                    else elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
             }
@@ -168,7 +189,9 @@ namespace Aevareth.UI
         {
             _generation++;
             RestorePoses();
+            if (IsPlaying && _feedback != null) _feedbackPose.Restore(_feedback.rectTransform);
             IsPlaying = false;
+            HasImpacted = false;
             NormalizedTime = 0f;
             _caster = _target = null;
             _layout = null;
@@ -187,7 +210,7 @@ namespace Aevareth.UI
             _active = null;
         }
 
-        private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical)
+        private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)
         {
             RestorePoses();
             if (_reducedMotion) return;
@@ -201,27 +224,23 @@ namespace Aevareth.UI
                 float windup = time < ReleaseTime ? charge : 1f - release;
                 _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
                     new Vector3(1f + windup * 0.025f, 1f - windup * 0.025f, 1f));
-                if (skill.Kind == SkillKind.Direct && time >= ReleaseTime)
-                {
-                    Vector2 direction = (_targetPose.Position - _casterPose.Position).normalized;
-                    _caster.rectTransform.anchoredPosition += direction * Mathf.Sin(release * Mathf.PI * 0.72f) * 105f;
-                }
             }
-            if (time >= ContactTime && time < 0.64f && attacking)
+            if (skill.Kind == SkillKind.Direct && time >= ReleaseTime)
             {
-                float hit = Mathf.Clamp01((time - ContactTime) / 0.11f);
-                float kick = Mathf.Sin(hit * Mathf.PI);
+                float travel = time < ContactTime ? Mathf.SmoothStep(0f, 1f, release) : recovery;
+                _caster.rectTransform.anchoredPosition += _strikeDelta * travel;
+            }
+            if (time >= ContactTime && time < 0.68f && attacking)
+            {
+                float hit = Mathf.Clamp01((time - ContactTime) / 0.15f);
+                float kick = Mathf.Cos(hit * Mathf.PI * 0.5f);
                 float direction = enemyCaster ? -1f : 1f;
-                _arena.anchoredPosition += new Vector2(Mathf.Sin(hit * Mathf.PI * 4f) * 5f,
-                    Mathf.Sin(hit * Mathf.PI * 2f) * 3f) * (critical ? 1.35f : 1f);
-                _target.rectTransform.anchoredPosition += new Vector2(14f * direction, 5f) * kick;
+                _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
+                    Mathf.Sin(hit * Mathf.PI * 3f) * 3f) * kick * (critical ? 1.35f : 1f);
+                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : 28f) * direction,
+                    blocked ? 0f : 10f) * kick;
                 // One brief local tint; no full-screen flash or time-scale change.
                 _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
-            }
-            if (_caster != null && skill.Kind == SkillKind.Direct && time >= ContactTime)
-            {
-                Vector2 direction = (_targetPose.Position - _casterPose.Position).normalized;
-                _caster.rectTransform.anchoredPosition += direction * 85f * recovery;
             }
             if (_layout != null) _layout.SyncGrounding();
         }
@@ -241,17 +260,19 @@ namespace Aevareth.UI
             Vector2 point = layout != null ? layout.VisualTop(receiver) : Center(receiver, null) + Vector2.up * 150f;
             _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, 180f, 900f),
                 Mathf.Clamp(point.y + 32f, 930f, 1560f));
+            _feedbackPosition = _feedback.rectTransform.anchoredPosition;
             _feedback.gameObject.SetActive(true);
         }
 
         private static Vector2 Center(Image image, BattleStageLayout layout) => layout != null ?
             layout.VisualCenter(image) : image.rectTransform.anchoredPosition + Vector2.up * 100f;
 
-        private void PlayCue(AudioClip clip, SkillKind kind)
+        private void PlayCue(AudioClip clip, BattleSkill skill, int phase, bool critical)
         {
             if (_muted || _audio == null || clip == null) return;
-            _audio.pitch = kind == SkillKind.Direct ? 0.93f : kind == SkillKind.Shield ? 1.08f : 1f;
-            _audio.PlayOneShot(clip, 0.6f);
+            Vector2 mix = BattleSoundMix.Sample(skill, phase, critical);
+            _audio.pitch = mix.x;
+            _audio.PlayOneShot(clip, mix.y);
         }
 
         private void RestorePoses()

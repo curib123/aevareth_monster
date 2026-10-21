@@ -83,8 +83,7 @@ namespace Aevareth.UI
             {
                 Refresh();
                 if (_battle == null || _battle.IsOver) ShowResult();
-                else if (EventSystem.current != null && _fightButton != null)
-                    EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
+                else FocusActions();
             }
         }
 
@@ -109,6 +108,7 @@ namespace Aevareth.UI
             StopAllCoroutines();
             if (!_initialized) return;
             _busy = false;
+            SetControls(false);
             ResetArt();
         }
 
@@ -210,14 +210,14 @@ namespace Aevareth.UI
             }
             if (_skillEffect != null) _skillEffect.ResetEffect();
             Refresh();
-            if (EventSystem.current != null && _fightButton != null)
-                EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
+            FocusActions();
         }
 
         public void Fight() => BeginAction(BattleAction.Attack);
         public void Skill()
         {
             if (!CanAct() || _skillPanel == null) return;
+            if(_skillPanel.Inline) { _skillPanel.FocusMoves(); return; }
             if (_skillPanel.IsOpen)
             {
                 _skillPanel.Close();
@@ -244,7 +244,7 @@ namespace Aevareth.UI
 
         private void BeginAction(BattleAction action)
         {
-            if (!CanAct() || (_skillPanel != null && _skillPanel.IsOpen)) return;
+            if (!CanAct() || (_skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline)) return;
             if (action == BattleAction.Capture && _encounter.IsTrainer) return;
             _busy = true;
             StartCoroutine(PerformAction(action));
@@ -257,10 +257,11 @@ namespace Aevareth.UI
             {
                 case BattleAction.Attack: _battle.Attack(false); break;
                 case BattleAction.Skill:
-                    if (!_battle.TryUseSkill(skillIndex))
+                    if (_world == null || !_world.TryUseBattleSkill(_battle, skillIndex))
                     {
                         _busy = false;
                         Refresh();
+                        SetText(_message,_world != null ? _world.LastError : "Return to the farm to recover.");
                         yield break;
                     }
                     break;
@@ -306,8 +307,7 @@ namespace Aevareth.UI
             Refresh();
             SetText(_message, _battle.LastMessage);
             if (_battle.IsOver) ShowResult();
-            else if (EventSystem.current != null && _fightButton != null)
-                EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
+            else FocusActions();
         }
 
         private IEnumerator AnimateResolvedSkill(BattleSkill skill, Image caster, Image target,
@@ -322,7 +322,7 @@ namespace Aevareth.UI
                 {
                     while (cast.MoveNext())
                     {
-                        if (!updated && _cinematicPlayer.NormalizedTime >= 0.53f)
+                        if (!updated && _cinematicPlayer.HasImpacted)
                         {
                             updated = true;
                             SetDisplayedHp(playerHp, enemyHp);
@@ -345,7 +345,7 @@ namespace Aevareth.UI
                     float time = Mathf.Clamp01(elapsed / duration);
                     if (_skillEffect != null) _skillEffect.Present(skill.Element, skill.Kind, from, to, time,
                         skill.PowerPercent, ReducedMotion, damage == 0 && !self);
-                    if (!updated && time >= 0.53f)
+                    if (!updated && time >= BattleCinematicPlayer.ContactTime)
                     {
                         updated = true;
                         SetDisplayedHp(playerHp, enemyHp);
@@ -445,7 +445,8 @@ namespace Aevareth.UI
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
-                    _battle.PlayerHp <= 0 ? "Your companion needs recovery. Return to Lanternroot Farm, place it in a paddock, and rest for free." :
+                    _battle.PlayerHp <= 0 ? "Return to Lanternroot Farm. The spring restores every companion and skill use for free." :
+                    NeedsFarmRecovery() ? "Your moves need replenishing. Return to the farm spring for a free refill." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
@@ -471,10 +472,19 @@ namespace Aevareth.UI
             if (_returnButton != null)
             {
                 Text label = _returnButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = _battle != null && _battle.PlayerHp <= 0 ? "RETURN TO FARM" : "RETURN TO MAP";
+                if (label != null) label.text = NeedsFarmRecovery() ? "RETURN TO FARM" : "RETURN TO MAP";
             }
             if (EventSystem.current != null && _returnButton != null)
                 EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
+        }
+
+        private bool NeedsFarmRecovery()
+        {
+            if (_battle == null) return false;
+            if (_battle.PlayerHp <= 0) return true;
+            for (int i = 0; i < _battle.Skills.Count; i++)
+                if (_battle.GetSkillUses(i) > 0) return false;
+            return true;
         }
 
         public void ReturnToMap()
@@ -492,7 +502,7 @@ namespace Aevareth.UI
                 ShowResult();
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
-            string destination = _battle != null && _battle.PlayerHp <= 0
+            string destination = NeedsFarmRecovery()
                 ? "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity" : _mapScenePath;
             if (string.IsNullOrWhiteSpace(destination) || !Application.CanStreamedLevelBeLoaded(destination))
             {
@@ -504,7 +514,7 @@ namespace Aevareth.UI
             if (_returnButton != null) _returnButton.interactable = false;
             try
             {
-                if (_battle != null && _battle.PlayerHp > 0) _world.RequestExplorationReturn();
+                if (_battle != null && destination == _mapScenePath) _world.RequestExplorationReturn();
                 if (SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the world map.");
             }
@@ -527,8 +537,7 @@ namespace Aevareth.UI
             if (updateHealth)
             {
                 SetText(_enemyIntent, "INTENT: " + _battle.EnemyIntent);
-                SetText(_enemyStatus, "EP " + _battle.EnemyEnergy + " / " + _battle.EnemyMaxEnergy +
-                    (string.IsNullOrEmpty(_battle.EnemyStatusSummary) ? string.Empty : "  ·  " + _battle.EnemyStatusSummary));
+                SetText(_enemyStatus,_battle.EnemyStatusSummary);
                 SetText(_playerStatus, _battle.PlayerStatusSummary);
             }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
@@ -554,11 +563,18 @@ namespace Aevareth.UI
 
         private void SetControls(bool enabled)
         {
-            bool panelOpen = _skillPanel != null && _skillPanel.IsOpen;
+            bool panelOpen = _skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline;
+            if(_skillPanel != null) _skillPanel.SetInteraction(enabled);
             if (_fightButton != null) _fightButton.interactable = enabled && !panelOpen;
             if (_skillButton != null) _skillButton.interactable = enabled;
             if (_captureButton != null) _captureButton.interactable = enabled && !panelOpen && _encounter != null && !_encounter.IsTrainer;
             if (_retreatButton != null) _retreatButton.interactable = enabled && !panelOpen;
+        }
+
+        private void FocusActions()
+        {
+            if(_skillPanel != null && _skillPanel.Inline) _skillPanel.FocusMoves();
+            else if(EventSystem.current!=null && _fightButton!=null) EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
         }
 
         private void ResetArt()
@@ -629,7 +645,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
             SetText(_enemyName, enemy.DisplayName + "  Lv. " + _battle.EnemyLevel);
             SetText(_playerName, player.DisplayName + "  Lv. " + _battle.PlayerLevel);
-            SetText(_message, "Choose a skill or Fight to restore 15 EP.");
+            SetText(_message, "Choose one of your four skills. Uses carry between battles; refill free at the farm.");
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
             ResetArt();

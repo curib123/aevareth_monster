@@ -121,6 +121,14 @@ namespace Aevareth.Editor
             Debug.Log("Aevareth world selection and exploration authored to " + output);
         }
 
+        /// <summary>Restyles the map against existing definitions; preserves all world data and GUIDs.</summary>
+        public static void BuildExistingWorldsAndRender()
+        {
+            string output=PreviewDirectory();
+            MapSceneBuilder.Build(RequireExistingMaps());
+            RenderWorldSelectionTo(output);
+        }
+
         private static void RenderWorldSelectionTo(string output)
         {
             var previous = EditorSceneManager.GetSceneManagerSetup();

@@ -51,7 +51,7 @@ namespace Aevareth.Adventure
             {
                 case PassiveKind.Renewal: return "Renewal · Each damaging hit restores 15% maximum HP, up to 30 HP.";
                 case PassiveKind.Siphon: return "Siphon · Restore 20% of damage dealt as HP.";
-                case PassiveKind.Momentum: return "Momentum · Each damaging hit restores 4 energy.";
+                case PassiveKind.Momentum: return "Momentum / Gain 10% offence while above half HP.";
                 case PassiveKind.Stonehide: return "Stonehide · Take 10% less incoming damage.";
                 case PassiveKind.Precision: return "Precision · Gain 10 percentage points of critical chance.";
                 case PassiveKind.LastStand: return "Last Stand · Gain 20% offence while below 35% HP.";

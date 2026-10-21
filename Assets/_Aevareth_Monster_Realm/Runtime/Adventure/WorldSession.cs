@@ -28,6 +28,7 @@ namespace Aevareth.Adventure
             public AllocationData[] statAllocations;
             public SkillData[] learnedSkills;
             public SkillData[] equippedSkills;
+            public SkillUseData[] skillUses;
         }
 
         [Serializable]
@@ -83,7 +84,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 8 ||
+                if (data == null || data.version < 1 || data.version > 9 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -94,7 +95,8 @@ namespace Aevareth.Adventure
                     (data.version >= 6 && (!ValidFacings(data.currentNodes) || !ValidDepleted(data.depletedWildNodes))) ||
                     (data.version >= 7 && (!ValidHealth(data.monsterHealth) || !ValidFarm(data.farmSlots))) ||
                     (data.version >= 8 && (!ValidAllocations(data.statAllocations) ||
-                        !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))))
+                        !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))) ||
+                    (data.version >= 9 && !ValidSkillUses(data.skillUses)))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -119,7 +121,8 @@ namespace Aevareth.Adventure
                     data.version >= 7 ? data.farmSlots : null,
                     data.version >= 8 ? ReadAllocations(data.statAllocations) : null,
                     data.version >= 8 ? ReadLearnedSkills(data.learnedSkills) : null,
-                    data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null);
+                    data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null,
+                    data.version >= 9 ? ReadSkillUses(data.skillUses) : null);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -661,6 +664,11 @@ namespace Aevareth.Adventure
             if (battle != null && Encounter.CompanionDefinition != null)
             {
                 MonsterDefinition participant = Encounter.CompanionDefinition;
+                for(int slot=0;slot<battle.Skills.Count;slot++)
+                {
+                    BattleSkill skill=battle.Skills[slot];
+                    updated.SetSkillSpent(participant.Id,skill,Math.Max(skill.MaxUses-updated.GetSkillUses(participant.Id,skill),skill.MaxUses-battle.GetSkillUses(slot)));
+                }
                 int maximum = updated.GetMonsterStats(participant).MaxHp;
                 updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
                     (long)battle.PlayerHp + Math.Max(0, maximum - battle.PlayerMaxHp)));
@@ -763,7 +771,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 8,
+                    version = 9,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -778,6 +786,7 @@ namespace Aevareth.Adventure
                     farmSlots = progress.CopyFarmSlots(),
                     statAllocations = ToAllocations(progress),
                     learnedSkills = ToLearnedSkills(progress),
+                    skillUses = ToSkillUses(progress),
                     equippedSkills = ToEquippedSkills(progress)
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,

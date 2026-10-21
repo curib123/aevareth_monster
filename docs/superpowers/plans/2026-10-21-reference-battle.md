@@ -26,8 +26,8 @@
 - [x] Extend cinematic choreography with distance-based contact, a bounded impact hold, floating feedback, and an explicit impact state consumed by HP presentation. Preserve existing APIs and serialized fields.
 - [x] Add target-centered, bounded ultimate geometry for all ten elements plus readable beam/projectile and slash releases. Test representative elemental strikes reach above the defender and every ultimate remains finite and bounded for reverse/short-range casting.
 - [x] Render the updated production prefabs and exercise representative live casts in isolation. Review against the reference rhythm and inspect portrait/wide layouts.
-- [ ] Run relevant focused tests and full EditMode/PlayMode suites; use Unity MCP to inspect the isolated editor and final compilation/console state.
-- [ ] Obtain one independent code review, address material findings, verify preserved assets and dependencies, apply guarded source files, and update delivery/context notes.
+- [x] Run relevant focused tests and full EditMode/PlayMode suites; use Unity MCP to inspect the isolated editor and final compilation/console state. Record baseline failures explicitly.
+- [x] Obtain one independent code review, address material findings, verify preserved assets and dependencies, apply guarded source files, and update delivery/context notes.
 
 ## Execution notes
 
@@ -44,3 +44,5 @@ Final native captures include 90 actual prefab phase frames, twenty element cont
 The complete first batch PlayMode run passed 68/81 tests. It exposed four unfinished experience-polish scene integrations (field guide plus Home/World Map training templates) and nine startup input failures. Rebuilt Battle, Home, and World Map in isolation using the existing explicit progression builder, without recreating any monster or map data. Integration EditMode passed 581/581 with no skips; the integrated full PlayMode run remains the final gate.
 
 Concurrent main-project additions of Unity AI Assistant and Inference changed only package manifests/locks. Preserve these newer package files; battle suites use the package snapshot from the start of this continuation. Their hashes and before/after dependency names are recorded in `concurrent-workspace-edits.json`. Main-editor pre-existing Burst JIT (DLL load error 4551) and exploration-avatar geometry errors are recorded separately and are not evidence of a clean player build.
+
+Integrated final verification passed 581/581 EditMode and 72/81 PlayMode, with all 63 non-startup cases passing and no skips. The original 2,148-file snapshot reproduced the identical nine startup failures. A readiness-wait hypothesis was independently reviewed and tested but did not resolve them; all startup probe/readiness edits were reverted. The validated ten-file candidate was restored byte-for-byte and applied with preflight guards/backups, preserving concurrent package edits and all three scene GUIDs. See the current delivery notes for unresolved baseline limits; do not claim the entire PlayMode suite is green.

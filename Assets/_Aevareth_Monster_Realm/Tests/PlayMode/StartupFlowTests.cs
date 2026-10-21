@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Core;
@@ -29,6 +30,12 @@ namespace Aevareth.Tests.PlayMode
         private const string HomePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const float TimeoutSeconds = 10f;
+        // Cold scene activation can block an Editor frame while large illustrated assets upload.
+        // Keep native input assertions at ten seconds; allow scene I/O its own bounded budget.
+        private const float SceneLoadTimeoutSeconds = 30f;
+        private readonly List<InputDevice> _devices = new List<InputDevice>();
+        private readonly List<Action<InputEventPtr,InputDevice>> _filters = new List<Action<InputEventPtr,InputDevice>>();
+        private readonly List<BackgroundInputScope> _inputScopes = new List<BackgroundInputScope>();
         private JourneyProfileFileScope _profileFiles;
         private JourneyProfileFileScope _worldFiles;
 
@@ -49,6 +56,14 @@ namespace Aevareth.Tests.PlayMode
             }
             finally
             {
+                // A nested Unity coroutine assertion does not dispose the suspended parent iterator.
+                // Release fixture input here even when a test's local finally was never reached.
+                foreach (var filter in _filters) InputSystem.onEvent -= filter;
+                _filters.Clear();
+                foreach (var device in _devices) if(device.added) InputSystem.RemoveDevice(device);
+                _devices.Clear();
+                for(int i=_inputScopes.Count-1;i>=0;i--) _inputScopes[i].Dispose();
+                _inputScopes.Clear();
                 _worldFiles?.Dispose();
                 _worldFiles = null;
                 _profileFiles?.Dispose();
@@ -134,8 +149,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator KeyboardSubmitOpensCharacterSelectionWithSameAppRoot()
         {
-            using var inputScope = new BackgroundInputScope();
-            var keyboard = InputSystem.AddDevice<Keyboard>();
+            using var inputScope = CreateInputScope();
+            var keyboard = TrackDevice(InputSystem.AddDevice<Keyboard>());
             var ignoreHostState = IgnoreOtherDeviceState(keyboard);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -167,8 +182,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator DisablingAndReenablingUiInputRetainsStationaryPointer()
         {
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -205,8 +220,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator KeyboardNavigationSelectsWayfarerAndConfirmsCharacter()
         {
-            using var inputScope = new BackgroundInputScope();
-            var keyboard = InputSystem.AddDevice<Keyboard>();
+            using var inputScope = CreateInputScope();
+            var keyboard = TrackDevice(InputSystem.AddDevice<Keyboard>());
             var ignoreHostState = IgnoreOtherDeviceState(keyboard);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -257,8 +272,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator PointerClicksCompleteSelectionsWithSameAppRoot()
         {
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -438,8 +453,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer", "aquafin", "Aelia", 21));
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -486,8 +501,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HomeReturnToTitleAndContinueUsePointerWithSavedChoices()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21));
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -561,8 +576,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator TypedCharacterDetailsSaveBeforeCompanionAndRestoreOnBack()
         {
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -629,8 +644,8 @@ namespace Aevareth.Tests.PlayMode
         {
             new JourneyProfileStore(ProfilePath).Save(
                 new JourneyProfile("wanderer", characterName: "Aelia", characterAge: 21));
-            using var inputScope = new BackgroundInputScope();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            using var inputScope = CreateInputScope();
+            var mouse = TrackDevice(InputSystem.AddDevice<Mouse>());
             var ignoreHostState = IgnoreOtherDeviceState(mouse);
             InputSystem.onEvent += ignoreHostState;
             try
@@ -819,7 +834,7 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerator WaitForScene(string path)
         {
             yield return WaitFor(() => SceneManager.GetActiveScene().path == path,
-                $"The requested scene should become active: {path}");
+                $"The requested scene should become active: {path}", SceneLoadTimeoutSeconds);
             yield return null;
             yield return WaitFor(() => Resources.FindObjectsOfTypeAll<CanvasGroup>()
                     .Where(group => group.gameObject.scene == SceneManager.GetActiveScene() && group.isActiveAndEnabled)
@@ -860,8 +875,15 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
+        private T TrackDevice<T>(T device) where T : InputDevice { _devices.Add(device); return device; }
+        private BackgroundInputScope CreateInputScope()
+        {
+            var scope = new BackgroundInputScope(); _inputScopes.Add(scope); return scope;
+        }
+
         private sealed class BackgroundInputScope : IDisposable
         {
+            private bool _disposed;
             private readonly InputSettings _settings;
             private readonly InputSettings.BackgroundBehavior _originalBackgroundBehavior;
             private readonly InputSettings.EditorInputBehaviorInPlayMode _originalEditorInputBehavior;
@@ -879,19 +901,23 @@ namespace Aevareth.Tests.PlayMode
 
             public void Dispose()
             {
+                if(_disposed) return;
+                _disposed=true;
                 _settings.backgroundBehavior = _originalBackgroundBehavior;
                 _settings.editorInputBehaviorInPlayMode = _originalEditorInputBehavior;
             }
         }
 
-        private static Action<InputEventPtr, InputDevice> IgnoreOtherDeviceState(params InputDevice[] testDevices)
+        private Action<InputEventPtr, InputDevice> IgnoreOtherDeviceState(params InputDevice[] testDevices)
         {
-            return (eventPtr, device) =>
+            Action<InputEventPtr,InputDevice> filter = (eventPtr, device) =>
             {
                 if (!testDevices.Contains(device) &&
                     (eventPtr.IsA<StateEvent>() || eventPtr.IsA<DeltaStateEvent>()))
                     eventPtr.handled = true;
             };
+            _filters.Add(filter);
+            return filter;
         }
 
         private static IEnumerator OpenBootstrap()
@@ -904,9 +930,9 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
-        private static IEnumerator WaitFor(Func<bool> condition, string failureMessage)
+        private static IEnumerator WaitFor(Func<bool> condition, string failureMessage, float timeout = TimeoutSeconds)
         {
-            var deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            var deadline = Time.realtimeSinceStartup + timeout;
             while (!condition() && Time.realtimeSinceStartup < deadline)
                 yield return null;
 

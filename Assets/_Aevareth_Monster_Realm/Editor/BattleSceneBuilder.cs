@@ -115,34 +115,34 @@ namespace Aevareth.Editor
                 stageLayout.Configure(map, enemy, player);
 
                 Text location = BattleLabel("BattleLocation", content,
-                    "VERDANT REACH", 540, 1898, 960, 32, 28);
+                    "VERDANT REACH", 540, 1903, 960, 26, 19);
                 location.color = Gold;
-                Image enemyPanel = Surface("Enemy Status Panel", content, 540, 1745, 976, 250);
+                Image enemyPanel = Surface("Enemy Status Panel", content, 540, 1803, 1010, 194);
                 Text encounterType = BattleLabel("EncounterType", content,
-                    "WILD ENCOUNTER", 540, 1848, 900, 28, 22);
+                    "WILD ENCOUNTER", 540, 1872, 500, 25, 19);
                 encounterType.color = Gold;
                 Text enemyName = BattleLabel("EnemyName", content,
-                    enemy.DisplayName + "  Lv. 5", 540, 1804, 880, 52, 40, true);
-                RectTransform enemyFill = HpTrack("Enemy", content, 480, 1755, 730, 18);
+                    enemy.DisplayName + "  Lv. 5", 540, 1833, 880, 42, 32, true);
+                RectTransform enemyFill = HpTrack("Enemy", content, 480, 1796, 730, 16);
                 Text enemyHp = BattleLabel("EnemyHp", content,
-                    enemy.MaxHp + " / " + enemy.MaxHp, 921, 1755, 136, 34, 26);
+                    enemy.MaxHp + " / " + enemy.MaxHp, 921, 1796, 136, 30, 23);
                 Text enemyStatus = BattleLabel("EnemyBattleStatus", content,
-                    "EP 60 / 60", 540, 1717, 900, 28, 22);
+                    string.Empty, 540, 1773, 900, 22, 17);
                 enemyStatus.color = Ivory;
 
-                Button muteButton = ActionButton("BattleSoundButton", content, "SOUND: ON", 165, 44, 224, 56);
-                Button motionButton = ActionButton("BattleMotionButton", content, "MOTION: FULL", 850, 44, 320, 56);
+                Button muteButton = ActionButton("BattleSoundButton", content, "SOUND: ON", 166, 1870, 180, 38);
+                Button motionButton = ActionButton("BattleMotionButton", content, "MOTION: FULL", 863, 1870, 270, 38);
                 Text muteLabel = muteButton.GetComponentInChildren<Text>();
                 Text motionLabel = motionButton.GetComponentInChildren<Text>();
-                muteLabel.fontSize = muteLabel.resizeTextMaxSize = 21;
-                muteLabel.resizeTextMinSize = 18;
-                motionLabel.fontSize = motionLabel.resizeTextMaxSize = 21;
-                motionLabel.resizeTextMinSize = 18;
+                muteLabel.fontSize = muteLabel.resizeTextMaxSize = 16;
+                muteLabel.resizeTextMinSize = 16;
+                motionLabel.fontSize = motionLabel.resizeTextMaxSize = 16;
+                motionLabel.resizeTextMinSize = 16;
                 Image intentStrip = Surface("Battle Intent Strip", enemyPanel.rectTransform,
-                    488, 45, 928, 66, new Color(0.012f, 0.029f, 0.045f, 1f));
+                    505, 29, 954, 48, new Color(0.012f, 0.029f, 0.045f, 1f));
                 RectTransform intentFace = intentStrip.transform.Find("Navy Glass").GetComponent<RectTransform>();
                 Text enemyIntent = BattleLabel("EnemyIntent", intentFace,
-                    "INTENT: Preparing a move", 462, 31, 864, 48, 32);
+                    "INTENT: Preparing a move", 475, 23, 900, 42, 32);
                 enemyIntent.color = Ivory;
                 enemyIntent.resizeTextMinSize = enemyIntent.resizeTextMaxSize = enemyIntent.fontSize = 32;
                 AudioSource skillAudio = canvas.gameObject.AddComponent<AudioSource>();
@@ -163,21 +163,21 @@ namespace Aevareth.Editor
                 Set(cinematic, "_motionLabel", motionLabel);
                 cinematic.ApplyModifiedPropertiesWithoutUndo();
 
-                Surface("Player Status Panel", content, 388, 727, 670, 174);
+                Surface("Player Status Panel", content, 388, 706, 670, 120);
                 Text playerName = BattleLabel("PlayerName", content,
-                    player.DisplayName, 388, 784, 590, 45, 34, true);
-                RectTransform playerFill = HpTrack("Player", content, 332, 735, 435, 20);
+                    player.DisplayName, 388, 735, 590, 36, 29, true);
+                RectTransform playerFill = HpTrack("Player", content, 332, 700, 435, 18);
                 Text playerHp = BattleLabel("PlayerHp", content,
-                    player.MaxHp + " / " + player.MaxHp, 623, 735, 132, 36, 25);
+                    player.MaxHp + " / " + player.MaxHp, 623, 700, 132, 30, 23);
                 Text energyCaption = BattleLabel("PlayerEnergyCaption", content,
                     "EP", 126, 686, 54, 34, 22);
                 energyCaption.color = Cyan;
                 RectTransform energyFill = EnergyTrack(content, 355, 686, 386, 16);
                 Text energyText = BattleLabel("PlayerEnergy", content,
                     "60 / 60", 623, 686, 132, 34, 25);
-                energyText.color = Cyan;
+                energyText.color = Cyan; energyCaption.gameObject.SetActive(false); energyFill.parent.gameObject.SetActive(false); energyText.gameObject.SetActive(false);
                 Text playerStatus = BattleLabel("PlayerBattleStatus", content,
-                    string.Empty, 388, 654, 610, 28, 22);
+                    string.Empty, 388, 667, 610, 24, 19);
                 playerStatus.color = Gold;
 
                 Image hitFlash = CreateImage("Battle Hit Flash", content, null);
@@ -196,21 +196,14 @@ namespace Aevareth.Editor
                 feedback.color = Gold;
                 feedback.gameObject.SetActive(false);
 
-                Surface("Battle Message Panel", content, 540, 547, 976, 164);
+                Surface("Battle Message Panel", content, 540, 615, 1010, 62);
                 Text message = BattleLabel("BattleMessage", content,
                     "A wild companion appeared! Weaken it to improve your capture chance.",
-                    540, 547, 896, 132, 29);
-                Text actionHint = BattleLabel("BattleActionHint", content,
-                    "CHOOSE YOUR ACTION", 540, 430, 960, 46, 22);
-                actionHint.color = Ivory;
-                Button fight = ActionButton("BattleFightButton", content, "FIGHT\n+15 EP", 190, 325, 266, 140);
-                Button skill = ActionButton("BattleSkillButton", content, "SKILLS\nChoose a move", 540, 325, 356, 156, true);
-                Button capture = ActionButton("BattleCaptureButton", content, "CAPTURE\nWild only", 890, 325, 266, 140);
-                Button retreat = ActionButton("BattleRetreatButton", content, "RETREAT TO SAFETY", 540, 152, 976, 90);
-                BattleLabel("BattleFooter", content,
-                    "YOUR NEXT CHAPTER", 494, 44, 370, 30, 16).color = Gold;
-
-                BattleSkillPanel skillPanel = SkillPanel(content, skillCatalog);
+                    540, 615, 936, 48, 23);
+                Button fight=null, skill=null;
+                Button capture=ActionButton("BattleCaptureButton",content,"CAPTURE",285,55,460,68);
+                Button retreat=ActionButton("BattleRetreatButton",content,"RETREAT",795,55,460,68);
+                BattleSkillPanel skillPanel=SkillPanel(content,skillCatalog,capture,retreat);
 
                 Image resultOverlay = CreateImage("Battle Result Overlay", content, null);
                 Stretch(resultOverlay.rectTransform);
@@ -299,7 +292,7 @@ namespace Aevareth.Editor
                 Set(serialized, "_evolutionCaption", evolutionCaption);
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EventSystem events = UnityEngine.Object.FindFirstObjectByType<EventSystem>();
-                if (events != null) events.firstSelectedGameObject = fight.gameObject;
+                if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();
                 Canvas.ForceUpdateCanvases();
                 EnsureFolder("Assets/_Aevareth_Monster_Realm/Scenes/Battle");
@@ -344,103 +337,47 @@ namespace Aevareth.Editor
             return fill.rectTransform;
         }
 
-        private static BattleSkillPanel SkillPanel(RectTransform parent, BattleSkillPresentationCatalog catalog)
+        private static BattleSkillPanel SkillPanel(RectTransform parent,BattleSkillPresentationCatalog catalog,Button capture,Button retreat)
         {
-            // Keep the grounded fighters and HP/EP status visible above the chooser.
-            Image glass = Surface("Battle Skill Panel", parent, 540, 325, 976, 620);
-            // The chooser replaces the controls below it; an opaque navy backing
-            // prevents their message and button labels showing through the cards.
-            glass.color = new Color(glass.color.r, glass.color.g, glass.color.b, 1f);
-            Image backing = glass.transform.Find("Navy Glass").GetComponent<Image>();
-            backing.color = new Color(backing.color.r, backing.color.g, backing.color.b, 1f);
-            glass.raycastTarget = true;
-            var panel = glass.gameObject.AddComponent<BattleSkillPanel>();
-            RectTransform root = glass.rectTransform;
-            Text title = BattleLabel("BattleSkillTitle", root,
-                "EQUIPPED SKILLS", 303, 580, 546, 50, 32, true);
-            title.alignment = TextAnchor.MiddleLeft;
-            title.color = Gold;
-            Text energy = BattleLabel("BattleSkillEnergy", root,
-                "60 / 60 EP", 772, 580, 344, 44, 26);
-            energy.color = Ivory;
-            energy.alignment = TextAnchor.MiddleRight;
-            Text hint = BattleLabel("BattleSkillHint", root,
-                "Normal-hit damage shown. Fight restores 15 EP.", 488, 528, 916, 42, 24);
-            hint.color = new Color(0.78f, 0.81f, 0.80f);
-            hint.alignment = TextAnchor.MiddleLeft;
-
-            var buttons = new Button[4];
-            var labels = new Text[4];
-            var cards = new BattleSkillCardView[4];
-            for (int i = 0; i < buttons.Length; i++)
+            Image glass=CreateImage("Battle Skill Panel",parent,null);
+            AdventureUiBuilder.Place(glass.rectTransform,540,340,1010,500); glass.color=Color.clear; glass.raycastTarget=false;
+            var panel=glass.gameObject.AddComponent<BattleSkillPanel>(); var root=glass.rectTransform;
+            Text title=BattleLabel("BattleSkillTitle",root,"EQUIPPED SKILLS",505,480,900,28,22);
+            Text energy=BattleLabel("BattleSkillEnergy",root,"MOVE USES",505,480,900,28,22);
+            Text hint=BattleLabel("BattleSkillHint",root,"Uses carry between battles. Refill free at the farm.",505,8,960,22,17);
+            title.gameObject.SetActive(false); energy.gameObject.SetActive(false);
+            var buttons=new Button[4]; var labels=new Text[4]; var cards=new BattleSkillCardView[4];
+            Sprite[] frames=FantasyUiStyle.ElementCards();
+            for(int i=0;i<4;i++)
             {
-                float x = i % 2 == 0 ? 251 : 725;
-                float y = i < 2 ? 397 : 179;
-                Button button = ActionButton("BattleMoveButton" + i, root,
-                    "Equipped move", x, y, 442, 204);
-                Text label = button.GetComponentInChildren<Text>();
-                label.name = "BattleMoveLabel" + i;
-                AdventureUiBuilder.Place(label.rectTransform, 224, 169, 234, 60);
-                label.alignment = TextAnchor.MiddleLeft;
-                label.fontSize = label.resizeTextMaxSize = 30;
-                label.resizeTextMinSize = 26;
-                label.supportRichText = false;
-                Image rune = CreateImage("Skill Rune", button.transform, null);
-                AdventureUiBuilder.Place(rune.rectTransform, 54, 158, 82, 82);
-                rune.preserveAspect = true;
-                rune.raycastTarget = false;
-                Image marker = CreateImage("Element Accent", button.transform, null);
-                AdventureUiBuilder.Place(marker.rectTransform, 3, 102, 3, 184);
-                marker.color = Gold;
-                marker.raycastTarget = false;
-                Text cost = BattleLabel("SkillCost", button.transform, "10 EP", 390, 172, 80, 36, 26);
-                cost.alignment = TextAnchor.MiddleRight;
-                cost.color = Gold;
-                Text metadata = BattleLabel("SkillMetadata", button.transform, string.Empty, 267, 125, 318, 24, 21);
-                metadata.alignment = TextAnchor.MiddleLeft;
-                Text effect = BattleLabel("SkillEffect", button.transform, string.Empty, 221, 84, 394, 54, 24);
-                effect.alignment = TextAnchor.MiddleLeft;
-                effect.resizeTextMinSize = 22;
-                Text affinity = BattleLabel("SkillAffinity", button.transform, string.Empty, 221, 43, 394, 24, 21);
-                affinity.alignment = TextAnchor.MiddleLeft;
-                Text availability = BattleLabel("SkillAvailability", button.transform, string.Empty, 221, 17, 394, 24, 20);
-                availability.alignment = TextAnchor.MiddleLeft;
-                availability.resizeTextMinSize = 19;
-                var card = button.gameObject.AddComponent<BattleSkillCardView>();
-                var cardSerialized = new SerializedObject(card);
-                Set(cardSerialized, "_rune", rune);
-                Set(cardSerialized, "_elementAccent", marker);
-                Set(cardSerialized, "_name", label);
-                Set(cardSerialized, "_cost", cost);
-                Set(cardSerialized, "_metadata", metadata);
-                Set(cardSerialized, "_effect", effect);
-                Set(cardSerialized, "_affinity", affinity);
-                Set(cardSerialized, "_availability", availability);
-                cardSerialized.ApplyModifiedPropertiesWithoutUndo();
-                buttons[i] = button;
-                labels[i] = label;
-                cards[i] = card;
+                float x=i%2==0 ? 255 : 755, y=i<2 ? 375 : 140;
+                Button button=ActionButton("BattleMoveButton"+i,root,"Equipped move",x,y,480,218);
+                Image face=button.GetComponent<Image>(); face.sprite=frames[0]; face.type=Image.Type.Sliced; face.pixelsPerUnitMultiplier=3f;
+                Text label=button.GetComponentInChildren<Text>(); label.name="BattleMoveLabel"+i;
+                AdventureUiBuilder.Place(label.rectTransform,247,164,226,32); label.alignment=TextAnchor.MiddleLeft;
+                label.fontSize=label.resizeTextMaxSize=27; label.resizeTextMinSize=21; label.supportRichText=false;
+                Image rune=CreateImage("Skill Rune",button.transform,null); AdventureUiBuilder.Place(rune.rectTransform,62,112,80,80); rune.preserveAspect=true;
+                Image marker=CreateImage("Element Accent",button.transform,null); marker.enabled=false;
+                Text cost=BattleLabel("SkillCost",button.transform,"25/25",406,164,76,30,24); cost.alignment=TextAnchor.MiddleRight; cost.color=Gold;
+                Text metadata=BattleLabel("SkillMetadata",button.transform,string.Empty,292,135,330,20,18); metadata.alignment=TextAnchor.MiddleLeft;
+                Text effect=BattleLabel("SkillEffect",button.transform,string.Empty,292,107,330,45,21); effect.alignment=TextAnchor.MiddleLeft; effect.resizeTextMinSize=18;
+                Text affinity=BattleLabel("SkillAffinity",button.transform,string.Empty,292,76,330,20,18); affinity.alignment=TextAnchor.MiddleLeft;
+                Text available=BattleLabel("SkillAvailability",button.transform,string.Empty,292,56,330,20,18); available.alignment=TextAnchor.MiddleLeft;
+                var card=button.gameObject.AddComponent<BattleSkillCardView>(); var c=new SerializedObject(card);
+                Set(c,"_rune",rune); Set(c,"_elementAccent",marker); Set(c,"_name",label); Set(c,"_cost",cost);
+                Set(c,"_metadata",metadata); Set(c,"_effect",effect); Set(c,"_affinity",affinity); Set(c,"_availability",available);
+                var frameArray=c.FindProperty("_elementFrames"); frameArray.arraySize=10;
+                for(int j=0;j<10;j++) frameArray.GetArrayElementAtIndex(j).objectReferenceValue=frames[j];
+                c.ApplyModifiedPropertiesWithoutUndo(); buttons[i]=button; labels[i]=label; cards[i]=card;
             }
-            Button close = ActionButton("BattleSkillCloseButton", root, "BACK TO ACTIONS", 488, 40, 916, 60);
-            var serialized = new SerializedObject(panel);
-            SerializedProperty moveButtons = serialized.FindProperty("_moveButtons");
-            SerializedProperty moveLabels = serialized.FindProperty("_moveLabels");
-            SerializedProperty moveCards = serialized.FindProperty("_moveCards");
-            moveButtons.arraySize = moveLabels.arraySize = moveCards.arraySize = buttons.Length;
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                moveButtons.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i];
-                moveLabels.GetArrayElementAtIndex(i).objectReferenceValue = labels[i];
-                moveCards.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
-            }
-            Set(serialized, "_title", title);
-            Set(serialized, "_energy", energy);
-            Set(serialized, "_hint", hint);
-            Set(serialized, "_closeButton", close);
-            Set(serialized, "_catalog", catalog);
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            glass.gameObject.SetActive(false);
-            return panel;
+            var so=new SerializedObject(panel);
+            var bs=so.FindProperty("_moveButtons"); var ls=so.FindProperty("_moveLabels"); var cs=so.FindProperty("_moveCards"); bs.arraySize=ls.arraySize=cs.arraySize=4;
+            for(int i=0;i<4;i++) { bs.GetArrayElementAtIndex(i).objectReferenceValue=buttons[i]; ls.GetArrayElementAtIndex(i).objectReferenceValue=labels[i]; cs.GetArrayElementAtIndex(i).objectReferenceValue=cards[i]; }
+            Set(so,"_title",title); Set(so,"_energy",energy); Set(so,"_hint",hint); Set(so,"_catalog",catalog);
+            Set(so,"_soundButton",GameObject.Find("BattleSoundButton").GetComponent<Button>());
+            Set(so,"_motionButton",GameObject.Find("BattleMotionButton").GetComponent<Button>());
+            Set(so,"_captureButton",capture); Set(so,"_closeButton",retreat); so.FindProperty("_inline").boolValue=true;
+            so.ApplyModifiedPropertiesWithoutUndo(); glass.gameObject.SetActive(true); return panel;
         }
 
         private static Button ActionButton(string name, RectTransform parent, string label,
@@ -448,15 +385,15 @@ namespace Aevareth.Editor
         {
             Image face = Surface(name, parent, x, y, width, height,
                 primary ? new Color(0.19f, 0.13f, 0.065f, 1f) : Ink);
-            face.color = primary ? Gold : new Color(0.46f, 0.41f, 0.30f, 1f);
+            face.color = Color.white;
             face.raycastTarget = true;
             var button = face.gameObject.AddComponent<Button>();
             button.targetGraphic = face;
             var colors = button.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1.2f, 1.15f, 1.03f);
-            colors.selectedColor = new Color(1.25f, 1.18f, 1.02f);
-            colors.pressedColor = new Color(0.78f, 0.69f, 0.49f);
+            colors.highlightedColor = new Color(1.14f, 1.2f, 1.25f);
+            colors.selectedColor = new Color(1.2f, 1.3f, 1.4f);
+            colors.pressedColor = new Color(0.7f, 0.82f, 0.94f);
             colors.disabledColor = new Color(0.52f, 0.51f, 0.46f, 1f);
             colors.fadeDuration = 0.12f;
             button.colors = colors;
@@ -472,15 +409,15 @@ namespace Aevareth.Editor
         {
             Image border = CreateImage(name, parent, null);
             AdventureUiBuilder.Place(border.rectTransform, x, y, width, height);
-            border.color = new Color(0.46f, 0.41f, 0.30f, 1f);
+            FantasyUiStyle.Panel(border,height<140 ? 12f : 7f);
             Image face = CreateImage("Navy Glass", border.transform, null);
             Stretch(face.rectTransform);
             face.rectTransform.offsetMin = new Vector2(2f, 2f);
             face.rectTransform.offsetMax = new Vector2(-2f, -2f);
-            face.color = fill ?? Ink;
+            face.color = fill ?? Ink; face.enabled=false;
             Image inlay = CreateImage("Gold Inlay", border.transform, null);
             AdventureUiBuilder.Place(inlay.rectTransform, width * 0.5f, height - 3f, width * 0.62f, 1f);
-            inlay.color = new Color(Gold.r, Gold.g, Gold.b, 0.55f);
+            inlay.enabled=false;
             return border;
         }
 

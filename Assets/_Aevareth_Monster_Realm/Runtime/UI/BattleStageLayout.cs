@@ -52,14 +52,37 @@ namespace Aevareth.UI
             bool originalArena = element == MapElement.Grass || element == MapElement.Water;
             Vector2 enemyGround = element == MapElement.Water ? _waterEnemyGround
                 : originalArena ? _grassEnemyGround : _elementalEnemyGround;
+            Vector2 playerGround = originalArena ? _playerGround : PaintedGround(element,false,map != null ? map.BattleArt : null);
+            if(!originalArena) enemyGround=PaintedGround(element,true,map != null ? map.BattleArt : null);
             // The elevated Water arena is closer to the header, so its distant fighter is shorter.
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
+            enemySize.y=Mathf.Min(enemySize.y, Mathf.Max(180f,1710f-enemyGround.y));
             Fit(_enemyArt, enemy != null ? enemy.GetFrontForLevel(enemyLevel) : null, enemyGround, enemySize,
                 _enemyShadow, _enemyHalo);
             Fit(_playerArt, player != null ? player.GetBackForLevel(playerLevel) : null,
-                originalArena ? _playerGround : _elementalPlayerGround, _nearCompanionSize, _playerShadow, _playerHalo);
+                playerGround, _nearCompanionSize, _playerShadow, _playerHalo);
             if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround,
-                originalArena ? _playerGround : _elementalPlayerGround);
+                playerGround);
+        }
+
+        // Coordinates measured on the delivered paintings, in source pixels from their top-left.
+        private static Vector2 PaintedGround(MapElement element,bool enemy,Sprite painting)
+        {
+            Vector2 source;
+            switch(element)
+            {
+                case MapElement.Fire: source=enemy ? new Vector2(764,456) : new Vector2(304,828); break;
+                case MapElement.Air: source=enemy ? new Vector2(806,464) : new Vector2(223,873); break;
+                case MapElement.Electric: source=enemy ? new Vector2(610,479) : new Vector2(440,822); break;
+                case MapElement.Ice: source=enemy ? new Vector2(731,466) : new Vector2(287,769); break;
+                case MapElement.Light: source=enemy ? new Vector2(608,395) : new Vector2(352,872); break;
+                case MapElement.Dark: source=enemy ? new Vector2(637,420) : new Vector2(274,870); break;
+                case MapElement.Poison: source=enemy ? new Vector2(650,384) : new Vector2(323,865); break;
+                default: source=enemy ? new Vector2(666,387) : new Vector2(303,748); break;
+            }
+            Vector2 size=painting != null ? painting.rect.size : new Vector2(941,1672);
+            float scale=Mathf.Max(1080/size.x,1920/size.y);
+            return (new Vector2(1080,1920)-size*scale)*.5f+new Vector2(source.x,size.y-source.y)*scale;
         }
 
         private void Fit(Image art, Sprite sprite, Vector2 ground, Vector2 maximum,

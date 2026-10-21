@@ -28,13 +28,18 @@ namespace Aevareth.Tests.PlayMode
             _caster.rectTransform.anchoredPosition = new Vector2(300, 850);
             _target.rectTransform.anchoredPosition = new Vector2(800, 1300);
             RectTransform effectRoot = Child("Effects", _arena);
-            BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[0];
-            var prototype = Child("Skill prototype").gameObject.AddComponent<BattleSkillPresentation>();
-            var graphic = prototype.gameObject.AddComponent<BattleSkillGraphic>();
-            prototype.Configure(skill, graphic, null, null, null, null, null, 1.2f);
-            prototype.gameObject.SetActive(false);
             _catalog = ScriptableObject.CreateInstance<BattleSkillPresentationCatalog>();
-            _catalog.Configure(new[] { prototype });
+            var prototypes = new BattleSkillPresentation[6];
+            for (int index = 0; index < prototypes.Length; index++)
+            {
+                BattleSkill skill = BattleSkills.NativeLearnset(MapElement.Grass)[index];
+                var prototype = Child("Skill prototype " + index).gameObject.AddComponent<BattleSkillPresentation>();
+                var graphic = prototype.gameObject.AddComponent<BattleSkillGraphic>();
+                prototype.Configure(skill, graphic, null, null, null, null, null, 1.2f);
+                prototype.gameObject.SetActive(false);
+                prototypes[index] = prototype;
+            }
+            _catalog.Configure(prototypes);
             _player = _root.AddComponent<BattleCinematicPlayer>();
             _player.Configure(_catalog, _arena, effectRoot, false);
             _player.Muted = true;
@@ -89,21 +94,100 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DirectStrikeClosesTheDistanceForEitherCasterAndReturnsHome()
+        {
+            for (int direction = 0; direction < 2; direction++)
+            {
+                Image caster = direction == 0 ? _caster : _target;
+                Image target = direction == 0 ? _target : _caster;
+                Vector2 origin = caster.rectTransform.anchoredPosition;
+                Vector2 defender = target.rectTransform.anchoredPosition;
+                float initialDistance = Vector2.Distance(origin, defender);
+                bool contacted = false;
+                IEnumerator cast = _player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[1],
+                    caster, target, null, direction != 0, 12, false);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (!contacted && _player.NormalizedTime >= 0.53f)
+                        {
+                            contacted = true;
+                            Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition, defender),
+                                Is.LessThan(initialDistance * 0.45f), "A contact strike must reach the defender.");
+                        }
+                        yield return cast.Current;
+                    }
+                    Assert.That(contacted, Is.True);
+                    Assert.That(caster.rectTransform.anchoredPosition, Is.EqualTo(origin));
+                    Assert.That(target.rectTransform.anchoredPosition, Is.EqualTo(defender));
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime()
+        {
+            float originalScale = Time.timeScale;
+            IEnumerator cast = _player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[0],
+                _caster, _target, null, false, 20, true);
+            try
+            {
+                while (cast.MoveNext() && _player.NormalizedTime < 0.53f) yield return cast.Current;
+                Assert.That(_player.IsPlaying, Is.True);
+                float contact = _player.NormalizedTime;
+                float started = Time.realtimeSinceStartup;
+                do
+                {
+                    yield return null;
+                    Assert.That(cast.MoveNext(), Is.True);
+                    Assert.That(_player.NormalizedTime, Is.EqualTo(contact).Within(0.002f),
+                        "A heavy impact should remain readable for a brief local hit pause.");
+                    Assert.That(Time.timeScale, Is.EqualTo(originalScale));
+                } while (Time.realtimeSinceStartup - started < 0.025f);
+                _player.ResetPresentation();
+                Assert.That(cast.MoveNext(), Is.False, "Reset during the impact hold must cancel the stale cast.");
+                Assert.That(_target.color, Is.EqualTo(Color.white));
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
+        [UnityTest]
         public IEnumerator ReducedMotionKeepsArenaAndFightersStillDuringTheCast()
         {
             _player.ReducedMotion = true;
             Vector2 casterOrigin = _caster.rectTransform.anchoredPosition;
             Vector2 targetOrigin = _target.rectTransform.anchoredPosition;
-            _player.StartCoroutine(_player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[0],
-                _caster, _target, null, false, 8, true));
-            for (int i = 0; i < 12; i++)
+            foreach (int skillIndex in new[] { 0, 1, 5 })
             {
-                yield return null;
-                Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
-                Assert.That(_arena.anchoredPosition, Is.EqualTo(Vector2.zero));
-                Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(casterOrigin));
-                Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(targetOrigin));
-                Assert.That(_target.color, Is.EqualTo(Color.white));
+                bool contacted = false;
+                float previous = -1f;
+                IEnumerator cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[skillIndex],
+                    _caster, _target, null, false, 8, true);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
+                        Assert.That(_arena.anchoredPosition, Is.EqualTo(Vector2.zero));
+                        Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(casterOrigin));
+                        Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(targetOrigin));
+                        Assert.That(_target.color, Is.EqualTo(Color.white));
+                        if (_player.HasImpacted)
+                        {
+                            contacted = true;
+                            if (previous >= BattleCinematicPlayer.ContactTime)
+                                Assert.That(_player.NormalizedTime, Is.GreaterThan(previous),
+                                    "Reduced motion must not hold the presentation clock at impact.");
+                        }
+                        previous = _player.NormalizedTime;
+                        yield return cast.Current;
+                    }
+                    Assert.That(contacted, Is.True, "Exercise release, contact and recovery for each move kind.");
+                    Assert.That(_player.IsPlaying, Is.False);
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
             }
         }
 

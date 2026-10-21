@@ -19,6 +19,14 @@ namespace Aevareth.UI
         [SerializeField] private Text _energy;
         [SerializeField] private Text _hint;
         [SerializeField] private Button _closeButton;
+        [SerializeField] private Button _captureButton;
+        [SerializeField] private Button _soundButton;
+        [SerializeField] private Button _motionButton;
+        [SerializeField] private bool _inline;
+        private bool _interaction=true;
+        public bool Inline => _inline;
+        public void SetInteraction(bool available) { _interaction=available; Refresh(); }
+        public void FocusMoves() => FocusFirst();
 
         private readonly Button[] _boundButtons = new Button[4];
         private readonly UnityAction[] _moveListeners = new UnityAction[4];
@@ -36,6 +44,7 @@ namespace Aevareth.UI
             _battle = battle;
             _chosen = chosen;
             _closed = closed;
+            if(_inline) { IsOpen=true; gameObject.SetActive(true); }
             if (isActiveAndEnabled) BindButtons();
             Refresh();
         }
@@ -59,6 +68,7 @@ namespace Aevareth.UI
 
         public void Close(bool restoreFocus = true)
         {
+            if(_inline) { _selecting=false; return; }
             if (!IsOpen) return;
             IsOpen = false;
             _selecting = false;
@@ -74,7 +84,7 @@ namespace Aevareth.UI
 
         public bool TryChoose(int index)
         {
-            if (!Application.isPlaying || !IsOpen || !isActiveAndEnabled || _selecting || _battle == null ||
+            if (!Application.isPlaying || !IsOpen || !isActiveAndEnabled || !_interaction || _selecting || _battle == null ||
                 !_battle.CanUseSkill(index) || _chosen == null) return false;
             _selecting = true;
             _chosen(index);
@@ -91,7 +101,7 @@ namespace Aevareth.UI
         {
             if (_battle == null) return;
             SetText(_title, "EQUIPPED SKILLS");
-            SetText(_energy, "ENERGY  " + _battle.PlayerEnergy + " / " + _battle.PlayerMaxEnergy + " EP");
+            SetText(_energy, "MOVE USES / FREE FARM REFILL");
             bool affordable = false;
             for (int i = 0; i < 4; i++)
             {
@@ -99,10 +109,10 @@ namespace Aevareth.UI
                 bool available = exists && _battle.CanUseSkill(i);
                 affordable |= available;
                 if (_moveButtons != null && i < _moveButtons.Length && _moveButtons[i] != null)
-                    _moveButtons[i].interactable = available && !_selecting;
+                    _moveButtons[i].interactable = available && _interaction && !_selecting;
                 if (_moveCards != null && i < _moveCards.Length && _moveCards[i] != null)
                 {
-                    _moveCards[i].Refresh(_battle, i, _catalog, _selecting);
+                    _moveCards[i].Refresh(_battle, i, _catalog, _selecting || !_interaction);
                     continue;
                 }
                 if (_moveLabels == null || i >= _moveLabels.Length || _moveLabels[i] == null) continue;
@@ -113,24 +123,26 @@ namespace Aevareth.UI
                 }
                 BattleSkill skill = _battle.Skills[i];
                 _moveLabels[i].text = skill.DisplayName + "\n" + Elements.DisplayName(skill.Element) + " · " +
-                    skill.EnergyCost + " EP · " + skill.Kind + "\n" +
+                    _battle.GetSkillUses(i) + "/" + skill.MaxUses + " uses · " + skill.Kind + "\n" +
                     BattleSkillCardView.EffectHint(skill, _battle.PreviewSkillDamage(i), _battle.PlayerMaxHp) + "\n" +
                     BattleSkillCardView.AffinityHint(skill, _battle.EnemyElement) + " · " +
                     BattleSkillCardView.AvailabilityHint(_battle, i, _selecting);
             }
-            SetText(_hint, affordable ? "Normal-hit damage shown. Fight restores 15 EP."
-                : "Fight restores 15 EP; cooldowns recover as turns pass.");
+            SetText(_hint, affordable ? "Uses carry between battles. Refill free at the farm."
+                : "No ready moves. Capture or retreat; the farm refills every move for free.");
             ConfigureNavigation();
         }
 
         public void OnCancel(BaseEventData eventData)
         {
-            Close();
+            if(_inline && _closeButton!=null && EventSystem.current!=null) EventSystem.current.SetSelectedGameObject(_closeButton.gameObject);
+            else Close();
             eventData.Use();
         }
 
         private void OnEnable()
         {
+            if(_inline) IsOpen=true;
             BindButtons();
             Refresh();
         }
@@ -142,24 +154,27 @@ namespace Aevareth.UI
             _opener = null;
             if (!IsOpen) return;
             IsOpen = false;
-            if (gameObject.activeSelf) gameObject.SetActive(false);
+            if (!_inline && gameObject.activeSelf) gameObject.SetActive(false);
             _closed?.Invoke();
         }
 
         private void LateUpdate()
         {
-            if (!IsOpen || EventSystem.current == null) return;
+            if (!IsOpen || !_interaction || _battle==null || _battle.IsOver || EventSystem.current == null) return;
             // uGUI sends Cancel to the selected Button, so also observe the active module's action.
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel != null && input.cancel.action != null &&
                 input.cancel.action.WasPerformedThisFrame())
             {
-                Close();
+                if(_inline && _closeButton!=null) EventSystem.current.SetSelectedGameObject(_closeButton.gameObject);
+                else Close();
                 return;
             }
             GameObject selected = EventSystem.current.currentSelectedGameObject;
-            if (selected == null || !selected.transform.IsChildOf(transform) ||
-                selected.TryGetComponent<Selectable>(out var selectable) && !selectable.IsInteractable()) FocusFirst();
+            bool belongs = selected != null && (selected.transform.IsChildOf(transform) ||
+                _inline && (selected == ButtonObject(_captureButton) || selected == ButtonObject(_closeButton) ||
+                    selected == ButtonObject(_soundButton) || selected == ButtonObject(_motionButton)));
+            if (!belongs || selected.TryGetComponent<Selectable>(out var selectable) && !selectable.IsInteractable()) FocusFirst();
         }
 
         private void FocusFirst()
@@ -177,6 +192,25 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
+            if(_inline)
+            {
+                Button[] controls = { NavigationButton(0), NavigationButton(1), NavigationButton(2), NavigationButton(3),
+                    _captureButton, _closeButton, _soundButton, _motionButton };
+                for (int i = 0; i < controls.Length; i++)
+                {
+                    Button current = controls[i];
+                    if (current == null) continue;
+                    Button horizontal = controls[i ^ 1];
+                    Button up = i < 2 ? controls[i + 6] : i < 4 ? AvailableButton(i - 2, _closeButton) :
+                        i < 6 ? AvailableButton(i - 2, _closeButton) : controls[i - 2];
+                    Button down = i < 2 ? AvailableButton(i + 2, _closeButton) : i < 4 ? controls[i + 2] :
+                        i < 6 ? controls[i + 2] : AvailableButton(i - 6, _closeButton);
+                    current.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                        selectOnLeft = Usable(horizontal, current), selectOnRight = Usable(horizontal, current),
+                        selectOnUp = Usable(up, _closeButton), selectOnDown = Usable(down, _closeButton) };
+                }
+                return;
+            }
             for (int i = 0; i < 5; i++)
             {
                 Button current = NavigationButton(i);
@@ -194,6 +228,10 @@ namespace Aevareth.UI
                 };
             }
         }
+
+        private static GameObject ButtonObject(Button button) => button != null ? button.gameObject : null;
+        private static Button Usable(Button button, Button fallback) =>
+            button != null && button.IsActive() && button.IsInteractable() ? button : fallback;
 
         private Button AvailableButton(int index, Button fallback)
         {
@@ -218,7 +256,7 @@ namespace Aevareth.UI
                 if (_boundButtons[i] != null) _boundButtons[i].onClick.AddListener(_moveListeners[i]);
             }
             _boundClose = _closeButton;
-            if (_boundClose != null) _boundClose.onClick.AddListener(Cancel);
+            if (!_inline && _boundClose != null) _boundClose.onClick.AddListener(Cancel);
         }
 
         private void UnbindButtons()

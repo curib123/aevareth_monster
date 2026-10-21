@@ -36,7 +36,7 @@ namespace Aevareth.UI
         {
             _owner = owner;
             _map = map;
-            _accent = locked ? new Color(0.47f, 0.52f, 0.60f) : new Color(1f, 0.82f, 0.43f);
+            _accent = locked ? new Color(0.47f, 0.52f, 0.60f) : MapElementGraphic.ElementColor(map.Element);
             if (_button != null) _button.name = "WorldNode_" + map.Id;
             if (_title != null) _title.text = map.DisplayName;
             if (_status != null) { _status.text = status; _status.color = locked ? new Color(0.69f, 0.75f, 0.83f) : new Color(1f, 0.89f, 0.62f); }

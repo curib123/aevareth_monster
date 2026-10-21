@@ -301,7 +301,7 @@ namespace Aevareth.UI
                 bool selected = pending != null && pending.Id == skill.Id;
                 row.Name.text = skill.DisplayName;
                 row.Name.color = selected ? Gold : Ivory;
-                row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Kind + " · " + skill.EnergyCost + " energy · " +
+                row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Kind + " · " + _session.Progress.GetSkillUses(_monster.Id,skill) + "/" + skill.MaxUses + " uses · " +
                     (skill.CooldownTurns == 0 ? "No cooldown" : skill.CooldownTurns + (skill.CooldownTurns == 1 ? " turn cooldown" : " turns cooldown"));
                 row.Details.text = skill.Description;
                 row.Border.color = selected ? Gold : new Color(.27f, .36f, .44f);

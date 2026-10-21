@@ -14,6 +14,8 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly IReadOnlyList<BattleSkill> _enemySkills;
+        private readonly Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
+        private readonly Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
 
         public int PlayerHp => _player.Hp;
         public int EnemyHp => _enemy.Hp;
@@ -70,7 +72,7 @@ namespace Aevareth.Adventure
 
         public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed,
             int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
-            IReadOnlyList<BattleSkill> equippedSkills = null)
+            IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null)
         {
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
@@ -93,8 +95,14 @@ namespace Aevareth.Adventure
             foreach (BattleSkill skill in BattleSkills.All)
                 if (skill.Element == EnemyElement && skill.UnlockLevel <= EnemyLevel) enemySkills.Add(skill);
             _enemySkills = enemySkills.AsReadOnly();
-            foreach (BattleSkill skill in Skills) _playerCooldowns.Add(skill.Id, 0);
-            foreach (BattleSkill skill in _enemySkills) _enemyCooldowns.Add(skill.Id, 0);
+            foreach (BattleSkill skill in Skills)
+            {
+                _playerCooldowns.Add(skill.Id,0);
+                int uses=remainingUses!=null && remainingUses.TryGetValue(skill.Id,out int saved) ? saved : skill.MaxUses;
+                if(uses<0 || uses>skill.MaxUses) throw new ArgumentOutOfRangeException(nameof(remainingUses));
+                _playerUses.Add(skill.Id,uses);
+            }
+            foreach (BattleSkill skill in _enemySkills) { _enemyCooldowns.Add(skill.Id,0); _enemyUses.Add(skill.Id,skill.MaxUses); }
             SnapshotPlayerPhase();
             LastMessage = _enemy.Name + " is ready!";
             PlanEnemyIntent();
@@ -112,7 +120,9 @@ namespace Aevareth.Adventure
         }
 
         public bool CanUseSkill(int index) => !IsOver && index >= 0 && index < Skills.Count &&
-            PlayerEnergy >= Skills[index].EnergyCost && GetSkillCooldown(index) == 0;
+            GetSkillUses(index) > 0 && GetSkillCooldown(index) == 0;
+
+        public int GetSkillUses(int index) => index>=0 && index<Skills.Count ? _playerUses[Skills[index].Id] : 0;
 
         public int GetSkillCooldown(int index) => index >= 0 && index < Skills.Count &&
             _playerCooldowns.TryGetValue(Skills[index].Id, out int turns) ? turns : 0;
@@ -133,15 +143,15 @@ namespace Aevareth.Adventure
                 LastMessage = skill.DisplayName + " is cooling down for " + GetSkillCooldown(index) + " turn(s).";
                 return false;
             }
-            if (PlayerEnergy < skill.EnergyCost)
+            if(GetSkillUses(index)<=0)
             {
-                LastMessage = "Not enough energy for " + skill.DisplayName + " (" + skill.EnergyCost +
-                    " needed, " + PlayerEnergy + " available). Attack restores 15 energy.";
+                LastMessage=skill.DisplayName+" has no uses left. Recover for free at Lanternroot Farm.";
                 return false;
             }
             BeginTurn();
             LastPlayerSkill = skill;
-            _player.Energy -= skill.EnergyCost;
+            _playerUses[skill.Id]--;
+            _player.Energy = Math.Max(0,_player.Energy-skill.EnergyCost);
             _playerCooldowns[skill.Id] = skill.CooldownTurns + 1;
             LastMessage = _player.Name + " used " + skill.DisplayName + ".";
             ResolveMove(_player, _enemy, skill, true);
@@ -208,7 +218,8 @@ namespace Aevareth.Adventure
             if (move != null && CanEnemyUse(move))
             {
                 LastEnemySkill = move;
-                _enemy.Energy -= move.EnergyCost;
+                _enemyUses[move.Id]--;
+                _enemy.Energy = Math.Max(0,_enemy.Energy-move.EnergyCost);
                 _enemyCooldowns[move.Id] = move.CooldownTurns + 1;
                 LastMessage += " " + _enemy.Name + " used " + move.DisplayName + ".";
             }
@@ -308,8 +319,7 @@ namespace Aevareth.Adventure
         private static int ApplyHitPassive(Fighter caster, int damage)
         {
             if (damage <= 0) return 0;
-            if (caster.Passive == PassiveKind.Momentum)
-                caster.Energy = Math.Min(MaximumEnergy, caster.Energy + 4);
+
             int healing = caster.Passive == PassiveKind.Renewal ?
                 Math.Min(30, Saturate((long)caster.Stats.MaxHp * 15L / 100L)) :
                 caster.Passive == PassiveKind.Siphon ? Saturate(((long)damage + 2L) / 5L) : 0;
@@ -352,22 +362,11 @@ namespace Aevareth.Adventure
             EnemyIntent = "Encounter complete";
         }
 
-        private bool CanEnemyUse(BattleSkill skill) => _enemy.Energy >= skill.EnergyCost &&
+        private bool CanEnemyUse(BattleSkill skill) => _enemyUses[skill.Id] > 0 &&
             _enemyCooldowns.TryGetValue(skill.Id, out int turns) && turns == 0;
 
         private void PlanEnemyIntent()
         {
-            // A wounded opponent saves enough energy for its visible defensive response.
-            // Spending every recovered point on attacks would otherwise starve shields forever.
-            if (_enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45)
-                foreach (BattleSkill shield in _enemySkills)
-                    if (shield.Kind == SkillKind.Shield && _enemyCooldowns[shield.Id] == 0 &&
-                        _enemy.Energy < shield.EnergyCost)
-                    {
-                        EnemyIntentSkill = null;
-                        EnemyIntent = "Fight · recover 15 EP";
-                        return;
-                    }
             BattleSkill best = null;
             int bestScore = 0;
             foreach (BattleSkill skill in _enemySkills)
@@ -387,12 +386,13 @@ namespace Aevareth.Adventure
                 best = skill;
             }
             EnemyIntentSkill = best;
-            EnemyIntent = best != null ? best.DisplayName + " · " + best.EnergyCost + " EP" : "Fight · recover 15 EP";
+            EnemyIntent = best != null ? best.DisplayName + " / " + _enemyUses[best.Id] + "/" + best.MaxUses + " uses" : "Quick strike";
         }
 
         private static int Offence(Fighter fighter)
         {
             long offence = fighter.Stats.Offence;
+            if(fighter.Passive == PassiveKind.Momentum && (long)fighter.Hp*2>fighter.Stats.MaxHp) offence=(offence*110L+50L)/100L;
             if (fighter.StatusTurns[(int)StatusKind.Empower] > 0) offence = (offence * 130L + 50L) / 100L;
             if (fighter.StatusTurns[(int)StatusKind.Weaken] > 0) offence = Math.Max(1L, (offence * 75L + 50L) / 100L);
             if (fighter.Passive == PassiveKind.LastStand && (long)fighter.Hp * 100L < (long)fighter.Stats.MaxHp * 35L)

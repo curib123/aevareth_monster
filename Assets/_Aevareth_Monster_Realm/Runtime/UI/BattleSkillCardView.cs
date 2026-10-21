@@ -16,6 +16,7 @@ namespace Aevareth.UI
         private static readonly Color Resisted = new Color(0.96f, 0.73f, 0.58f);
 
         [SerializeField] private Image _rune;
+        [SerializeField] private Sprite[] _elementFrames = Array.Empty<Sprite>();
         [SerializeField] private Image _elementAccent;
         [SerializeField] private Text _name;
         [SerializeField] private Text _cost;
@@ -39,6 +40,9 @@ namespace Aevareth.UI
                 return;
             }
             BattleSkill skill = battle.Skills[slot];
+            var face=GetComponent<Image>();
+            if(face!=null && (int)skill.Element<_elementFrames.Length)
+            { face.color=Color.white; face.sprite=_elementFrames[(int)skill.Element]; face.type=Image.Type.Sliced; face.pixelsPerUnitMultiplier=3f; }
             bool available = battle.CanUseSkill(slot) && !selecting;
             Color element = BattleSkillGraphic.ElementColor(skill.Element);
             if (_elementAccent != null) _elementAccent.color = new Color(element.r, element.g, element.b, available ? 0.85f : 0.45f);
@@ -50,7 +54,7 @@ namespace Aevareth.UI
                 _rune.color = Color.white;
             }
             Set(_name, skill.DisplayName, Ivory);
-            Set(_cost, skill.EnergyCost + " EP", Gold);
+            Set(_cost, battle.GetSkillUses(slot) + "/" + skill.MaxUses, Gold);
             Set(_metadata, Elements.DisplayName(skill.Element).ToUpperInvariant() + " · " + skill.Kind.ToString().ToUpperInvariant(), Quiet);
             Set(_effect, EffectHint(skill, battle.PreviewSkillDamage(slot), battle.PlayerMaxHp), Ivory);
             string affinity = AffinityHint(skill, battle.EnemyElement);
@@ -98,9 +102,8 @@ namespace Aevareth.UI
             if (battle.IsOver) return "Encounter complete";
             if (selecting) return "Resolving move…";
             int cooldown = battle.GetSkillCooldown(slot);
-            int shortfall = Math.Max(0, battle.Skills[slot].EnergyCost - battle.PlayerEnergy);
+            if(battle.GetSkillUses(slot)<=0) return "Empty / refill free at farm";
             string reason = cooldown > 0 ? "Cooldown " + cooldown + (cooldown == 1 ? " turn" : " turns") : string.Empty;
-            if (shortfall > 0) reason += (reason.Length > 0 ? " · " : string.Empty) + "Need " + shortfall + " more EP";
             return reason.Length == 0 ? "Ready" : reason;
         }
 

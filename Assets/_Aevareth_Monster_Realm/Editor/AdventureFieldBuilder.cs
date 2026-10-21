@@ -66,7 +66,7 @@ namespace Aevareth.Editor
             fill.color = new Color(0.92f, 0.65f, 0.25f);
             stopButton.targetGraphic = ring;
             Image plate = Panel("Field Location Nameplate", stop, 0f, -49f, 270f, 56f);
-            plate.color = new Color(0.015f, 0.065f, 0.11f, 0.72f);
+            plate.color = Color.white;
             Text label = AdventureUiBuilder.Label("Field Location Title", stop, string.Empty, 0f, -37f, 250f, 31f, 22);
             Image portrait = CreateImage("Field Location Character", stop, null);
             portrait.preserveAspect = true;
@@ -95,7 +95,7 @@ namespace Aevareth.Editor
 
             Image objectiveFrame = CreateImage("FieldJournalButton", root, null);
             AdventureUiBuilder.Place(objectiveFrame.rectTransform, 512f, 1840f, 650f, 104f);
-            objectiveFrame.color = new Color(.69f, .58f, .34f, .96f);
+            FantasyUiStyle.Panel(objectiveFrame,9f);
             objectiveFrame.raycastTarget = true;
             Button journal = objectiveFrame.gameObject.AddComponent<Button>();
             journal.targetGraphic = objectiveFrame;
@@ -103,7 +103,7 @@ namespace Aevareth.Editor
             Stretch(objectiveGlass.rectTransform);
             objectiveGlass.rectTransform.offsetMin = new Vector2(2f, 2f);
             objectiveGlass.rectTransform.offsetMax = new Vector2(-2f, -2f);
-            objectiveGlass.color = new Color(.025f, .045f, .075f, .96f);
+            objectiveGlass.enabled = false;
             Text questCaption = AdventureUiBuilder.Label("Field Objective Caption", objectiveFrame.transform,
                 "CURRENT OBJECTIVE  /  JOURNAL", 325f, 79f, 610f, 26f, 21);
             questCaption.color = AdventureUiBuilder.Gold;
@@ -111,7 +111,7 @@ namespace Aevareth.Editor
                 "A fading light", 325f, 38f, 610f, 48f, 30, true);
             Button guide = NavButton(root, "FieldGuideButton", "NEXT STOP", 512f);
             AdventureUiBuilder.Place(guide.transform as RectTransform, 512f, 1742f, 256f, 62f);
-            guide.image.color = new Color(.035f, .085f, .10f, .96f);
+            guide.image.color = Color.white;
             Text guideLabel = guide.GetComponentInChildren<Text>();
             AdventureUiBuilder.Place(guideLabel.rectTransform, 128f, 31f, 236f, 52f);
             guideLabel.fontSize = guideLabel.resizeTextMaxSize = 25;
@@ -141,12 +141,12 @@ namespace Aevareth.Editor
             Button worlds = NavButton(navigation, "FieldWorldsButton", "WORLD", 156f);
             Button exploration = NavButton(navigation, "FieldExplorationButton", "EXPLORE", 468f);
             Button companions = NavButton(navigation, "FieldCompanionsButton", "COMPANIONS", 780f);
-            exploration.image.color = new Color(0.10f, 0.34f, 0.30f, 0.92f);
+            exploration.image.color = Color.white;
             RectTransform feedback = CreateRect("Field Feedback", root);
             AdventureUiBuilder.Place(feedback, 540f, 175f, 940f, 100f);
             Image feedbackPlate = CreateImage("Field Feedback Backplate", feedback, null);
             Stretch(feedbackPlate.rectTransform);
-            feedbackPlate.color = new Color(0.015f, 0.045f, 0.065f, 0.84f);
+            FantasyUiStyle.Panel(feedbackPlate,10f);
             Text location = AdventureUiBuilder.Label("Field Location Subtitle", feedback, string.Empty, 470f, 70f, 900f, 35f, 25);
             Text status = AdventureUiBuilder.Label("Field Status", feedback, string.Empty, 470f, 29f, 900f, 50f, 21);
 
@@ -188,7 +188,7 @@ namespace Aevareth.Editor
         private static Button NavButton(RectTransform parent, string name, string label, float x)
         {
             Image face = Panel(name, parent, x, 50f, 292f, 90f);
-            face.color = new Color(0.025f, 0.10f, 0.13f, 0.82f);
+            face.color = Color.white;
             face.raycastTarget = true;
             Button button = face.gameObject.AddComponent<Button>();
             button.targetGraphic = face;
@@ -224,7 +224,7 @@ namespace Aevareth.Editor
         private static Image Panel(string name, Transform parent, float x, float y, float width, float height)
         {
             Image image = CreateImage(name, parent, AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"));
-            image.type = Image.Type.Sliced;
+            FantasyUiStyle.Panel(image,12f);
             AdventureUiBuilder.Place(image.rectTransform, x, y, width, height);
             return image;
         }

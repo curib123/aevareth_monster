@@ -9,6 +9,41 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class ExplorationAvatarTests
     {
+        [Test]
+        public void UnreadableAtlasUsesBakedUiHullWithoutOverridingSpriteGeometry()
+        {
+            var texture = new Texture2D(512,512);
+            texture.Apply(false,true);
+            var root = new GameObject("Unreadable avatar regression",typeof(RectTransform));
+            try
+            {
+                var image = new GameObject("Portrait",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                image.transform.SetParent(root.transform,false);
+                var avatar = root.AddComponent<ExplorationAvatarView>();
+                var frames = Enumerable.Range(0,24).Select(index=>new ExplorationAvatarFrame {
+                    Pixels=new Rect(200,200,166,256), Pivot=new Vector2(.53f,.03f),
+                    Outline=new[] { new Vector2(83,0), new Vector2(166,256),new Vector2(0,256) }
+                }).ToArray();
+                avatar.ConfigureAssets(image,texture,frames,256,texture,frames,256,null,null,128);
+                avatar.Configure("wanderer");
+                var hull=image.GetComponent<BaseMeshEffect>();
+                Assert.That(hull,Is.Not.Null,"The baked pose hull belongs in uGUI, so runtime textures remain unreadable.");
+                using(var mesh=new VertexHelper())
+                {
+                    hull.ModifyMesh(mesh);
+                    Assert.That(mesh.currentVertCount,Is.EqualTo(3));
+                    Assert.That(mesh.currentIndexCount,Is.EqualTo(3));
+                    var vertex=new UIVertex(); mesh.PopulateUIVertex(ref vertex,0);
+                    Assert.That(vertex.position.y,Is.EqualTo(-128*.03f).Within(.01f));
+                    Assert.That(vertex.uv0.x,Is.InRange(200f/512,366f/512));
+                    Assert.That(vertex.uv0.y,Is.EqualTo(200f/512).Within(.001f));
+                }
+                Assert.That(image.rectTransform.sizeDelta.y,Is.EqualTo(128));
+                Assert.That(texture.isReadable,Is.False);
+            }
+            finally { Object.DestroyImmediate(root); Object.DestroyImmediate(texture); }
+        }
+
         [TestCase("wanderer")]
         [TestCase("wayfarer")]
         public void CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette(string character)

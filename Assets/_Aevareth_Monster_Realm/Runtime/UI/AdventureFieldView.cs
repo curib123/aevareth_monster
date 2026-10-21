@@ -63,6 +63,7 @@ namespace Aevareth.UI
         private WorldSession _session;
         private MapNodeDefinition _current;
         private string _hoveredNode;
+        private string _focusedNode;
         private Vector2[] _travelPath;
         private bool _travelling;
         private bool _controlsAvailable;
@@ -87,6 +88,8 @@ namespace Aevareth.UI
         }
         public void PlayInteraction() { if (_avatar != null) _avatar.PlayInteraction(); }
 
+        public void SetFocusedNode(string id) { _focusedNode=id; RefreshCaptions(); }
+        public void ClearFocusedNode(string id) { if(_focusedNode==id) { _focusedNode=null; RefreshCaptions(); } }
         public void SetHoveredNode(string nodeId) { _hoveredNode = nodeId; RefreshCaptions(); }
         public void ClearHoveredNode(string nodeId) { if (_hoveredNode == nodeId) { _hoveredNode = null; RefreshCaptions(); } }
 
@@ -484,7 +487,7 @@ namespace Aevareth.UI
                 label.color = current ? new Color(0.65f, 0.96f, 1f) : Color.white;
             }
             if (root.Find("Field Location Nameplate") is RectTransform plate)
-                SetRect(plate, new Vector2(captionX, -49f), new Vector2(270f, 56f));
+                SetRect(plate, new Vector2(captionX, -49f), new Vector2(290f, 80f));
             if (index < _stopRings.Length && _stopRings[index] != null)
             {
                 Image ring = _stopRings[index];
@@ -916,7 +919,7 @@ namespace Aevareth.UI
             {
                 MapNodeDefinition node = _displayedNodes[i];
                 if (node == null || _stopRoots[i] == null) continue;
-                bool visible = node.Id == _hoveredNode || (_current != null && (node.Id == _current.Id ||
+                bool visible = node.Id == _hoveredNode || node.Id == _focusedNode || (_current != null && (node.Id == _current.Id ||
                     (!node.Id.StartsWith("trail-", StringComparison.Ordinal) && HasNeighbor(_current, node.Id) &&
                         (_owner == null || _owner.IsNodeUnlocked(node)))));
                 if (i < _stopLabels.Length && _stopLabels[i] != null) _stopLabels[i].gameObject.SetActive(visible);

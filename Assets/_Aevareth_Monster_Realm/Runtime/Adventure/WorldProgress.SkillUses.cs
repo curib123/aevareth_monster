@@ -1,0 +1,39 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    internal readonly struct SkillUseRecord
+    {
+        internal readonly string MonsterId, SkillId;
+        internal readonly int Spent;
+        internal SkillUseRecord(string monsterId,string skillId,int spent)
+        { MonsterId=monsterId; SkillId=skillId; Spent=spent; }
+    }
+    public sealed partial class WorldProgress
+    {
+        private readonly Dictionary<string,SkillUseRecord> _skillUses = new Dictionary<string,SkillUseRecord>(StringComparer.Ordinal);
+        private void InitializeSkillUses(IEnumerable<SkillUseRecord> records)
+        { if(records!=null) foreach(var r in records) _skillUses.Add(NodeKey(r.MonsterId,r.SkillId),r); }
+        public int GetSkillUses(string monsterId,BattleSkill skill)
+        {
+            if(string.IsNullOrEmpty(monsterId) || skill==null) return 0;
+            return _skillUses.TryGetValue(NodeKey(monsterId,skill.Id),out var record) ? Math.Max(0,skill.MaxUses-record.Spent) : skill.MaxUses;
+        }
+        internal IEnumerable<SkillUseRecord> SkillUses => _skillUses.Values;
+        internal void SetSkillSpent(string monsterId,BattleSkill skill,int spent)
+        { _skillUses[NodeKey(monsterId,skill.Id)]=new SkillUseRecord(monsterId,skill.Id,Math.Max(0,spent)); }
+        internal void RestoreSkillUses(string monsterId)
+        {
+            var keys=new List<string>();
+            foreach(var r in _skillUses) if(r.Value.MonsterId==monsterId && BattleSkills.Find(r.Value.SkillId)!=null) keys.Add(r.Key);
+            foreach(string key in keys) _skillUses.Remove(key);
+        }
+        internal IReadOnlyDictionary<string,int> GetBattleSkillUses(MonsterDefinition monster)
+        {
+            var result=new Dictionary<string,int>(StringComparer.Ordinal);
+            foreach(var skill in GetEquippedSkills(monster)) result.Add(skill.Id,GetSkillUses(monster.Id,skill));
+            return result;
+        }
+    }
+}

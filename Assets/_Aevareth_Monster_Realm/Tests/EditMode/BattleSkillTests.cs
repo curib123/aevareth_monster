@@ -128,23 +128,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void InsufficientEnergyDoesNotConsumeATurnAndBasicFightRestoresFifteenEnergy()
+        public void ExhaustedDirectMoveDoesNotConsumeATurnAndBasicStrikesCannotRefillIt()
         {
-            BattleState battle = Battle(MapElement.Grass, MapElement.Water);
-            for (int i = 0; i < 4; i++) Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.PlayerEnergy, Is.Zero);
-            int hp = battle.PlayerHp;
-            int enemyHp = battle.EnemyHp;
-            int turn = battle.TurnNumber;
-            Assert.That(battle.TryUseSkill(0), Is.False);
-            Assert.That(battle.PlayerHp, Is.EqualTo(hp));
-            Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
-            Assert.That(battle.TurnNumber, Is.EqualTo(turn));
-            Assert.That(battle.LastMessage, Does.Contain("Not enough energy"));
-            battle.Attack(false);
-            Assert.That(battle.PlayerEnergy, Is.EqualTo(15));
-            Assert.That(battle.CanUseSkill(0), Is.True);
-            Assert.That(battle.CanUseSkill(2), Is.False);
+            BattleState battle=Battle(MapElement.Grass,MapElement.Water);
+            for(int i=0;i<battle.Skills[1].MaxUses;i++) Assert.That(battle.TryUseSkill(1),Is.True);
+            int hp=battle.PlayerHp, enemyHp=battle.EnemyHp, turn=battle.TurnNumber;
+            Assert.That(battle.GetSkillUses(1),Is.Zero); Assert.That(battle.TryUseSkill(1),Is.False);
+            Assert.That(battle.PlayerHp,Is.EqualTo(hp)); Assert.That(battle.EnemyHp,Is.EqualTo(enemyHp)); Assert.That(battle.TurnNumber,Is.EqualTo(turn));
+            Assert.That(battle.LastMessage,Does.Contain("no uses"));
+            battle.Attack(false); Assert.That(battle.GetSkillUses(1),Is.Zero); Assert.That(battle.CanUseSkill(0),Is.True);
         }
 
         [TestCase(int.MinValue)]
@@ -221,16 +213,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void LegacySpecialUsesTheSecondMoveAndCannotBypassEnergy()
+        public void LegacySpecialUsesTheSecondMoveAndCannotBypassItsUseLimit()
         {
-            BattleState battle = Battle(MapElement.Grass, MapElement.Grass);
-            for (int i = 0; i < 4; i++) battle.Attack(true);
-            Assert.That(battle.PlayerEnergy, Is.Zero);
-            int hp = battle.PlayerHp;
-            int enemyHp = battle.EnemyHp;
+            BattleState battle=Battle(MapElement.Grass,MapElement.Grass);
+            for(int i=0;i<battle.Skills[1].MaxUses;i++) battle.Attack(true);
+            Assert.That(battle.GetSkillUses(1),Is.Zero);
+            int hp=battle.PlayerHp, enemyHp=battle.EnemyHp, turn=battle.TurnNumber;
             battle.Attack(true);
-            Assert.That(battle.PlayerHp, Is.EqualTo(hp));
-            Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(battle.PlayerHp,Is.EqualTo(hp)); Assert.That(battle.EnemyHp,Is.EqualTo(enemyHp)); Assert.That(battle.TurnNumber,Is.EqualTo(turn));
         }
 
         [TestCase(MapElement.Water)]

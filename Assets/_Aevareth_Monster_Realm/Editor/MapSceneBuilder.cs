@@ -519,8 +519,8 @@ namespace Aevareth.Editor
         {
             Image panel = CreateImage(name, parent,
                 AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"));
-            panel.type = Image.Type.Sliced;
-            panel.color = color;
+            FantasyUiStyle.Panel(panel,12f);
+            panel.color = Color.white;
             AdventureUiBuilder.Place(panel.rectTransform, x, y, width, height);
             return panel;
         }

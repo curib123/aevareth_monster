@@ -21,7 +21,9 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _paddocks = Array.Empty<Button>();
         [SerializeField] private Text[] _paddockLabels = Array.Empty<Text>();
         [SerializeField] private Image[] _residents = Array.Empty<Image>();
-        [SerializeField] private Button _rest, _close, _withdraw, _modalRest;
+        [SerializeField] private Button _rest, _close, _withdraw, _modalRest, _spring;
+        [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
+        [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         [SerializeField] private Image _residentPreview;
         [SerializeField] private Text _residentInfo;
         [SerializeField] private GameObject _assignmentModal;
@@ -46,6 +48,7 @@ namespace Aevareth.UI
                 _paddockActions.Add(action); _paddocks[i].onClick.AddListener(action);
             }
             if (_rest != null) _rest.onClick.AddListener(Rest);
+            if (_spring != null) _spring.onClick.AddListener(Rest);
             if (_modalRest != null) _modalRest.onClick.AddListener(Rest);
             if (_close != null) _close.onClick.AddListener(ClosePaddock);
             if (_withdraw != null) _withdraw.onClick.AddListener(Withdraw);
@@ -58,6 +61,7 @@ namespace Aevareth.UI
                 _paddocks[i].onClick.RemoveListener(_paddockActions[i]);
             _paddockActions.Clear();
             if (_rest != null) _rest.onClick.RemoveListener(Rest);
+            if (_spring != null) _spring.onClick.RemoveListener(Rest);
             if (_modalRest != null) _modalRest.onClick.RemoveListener(Rest);
             if (_close != null) _close.onClick.RemoveListener(ClosePaddock);
             if (_withdraw != null) _withdraw.onClick.RemoveListener(Withdraw);
@@ -72,7 +76,7 @@ namespace Aevareth.UI
             for (int i = 0; i < _residents.Length; i++)
                 if (_residents[i] != null && _residents[i].enabled)
                 {
-                    float breath = Mathf.Sin(Time.unscaledTime * 1.8f + i) * .012f;
+                    float breath = PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion",0) != 0 ? 0 : Mathf.Sin(Time.unscaledTime * 1.8f + i) * .012f;
                     _residents[i].rectTransform.localScale = new Vector3(1f - breath * .25f, 1f + breath, 1f);
                 }
             GameObject currentFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
@@ -117,10 +121,10 @@ namespace Aevareth.UI
             _safeRoot.offsetMin = _safeRoot.offsetMax = Vector2.zero;
             Vector2 safeSize = Vector2.Scale(size, _safeRoot.anchorMax - _safeRoot.anchorMin);
             float unit = Mathf.Clamp(Mathf.Min(safeSize.x / 1080f, safeSize.y / 1200f), 0.6f, 1.4f);
-            Edge(_header, true, 240f * unit); Edge(_footer, false, 150f * unit);
+            Edge(_header, true, 280f * unit); Edge(_footer, false, 190f * unit);
             var viewport = (RectTransform)_scroll.transform;
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
-            viewport.offsetMin = new Vector2(0, 150f * unit); viewport.offsetMax = new Vector2(0, -240f * unit);
+            viewport.offsetMin = new Vector2(0, 190f * unit); viewport.offsetMax = new Vector2(0, -280f * unit);
             // A true landscape with native two-axis scrolling, independent from screen orientation.
             float width = Mathf.Max(1240f, safeSize.x * 1.06f);
             _terrain.sizeDelta = new Vector2(width, width * 1.5f);
@@ -143,18 +147,37 @@ namespace Aevareth.UI
             panel.anchoredPosition = Vector2.zero;
             panel.sizeDelta = new Vector2(Mathf.Min(size.x - 60f, 960f * unit), Mathf.Min(size.y - 60f, height * unit));
         }
+        public void ConfigureSpriteBounds(Sprite[] sprites, Rect[] visibleRects)
+        {
+            if(sprites == null || visibleRects == null || sprites.Length != visibleRects.Length) throw new ArgumentException("Every resident sprite needs bounds.");
+            _sprites=(Sprite[])sprites.Clone(); _visibleRects=(Rect[])visibleRects.Clone();
+        }
+        public void PlaceResident(int slot, Sprite sprite)
+        {
+            if(slot<0 || slot>=_residents.Length || _residents[slot]==null) return;
+            Rect bounds = new Rect(0,0,1,1);
+            for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++) if(_sprites[i]==sprite) { bounds=_visibleRects[i]; break; }
+            MonsterSilhouetteLayout.Fit(_residents[slot],sprite,bounds,new Vector2(180,130),new Vector2(190,205));
+        }
         public void RefreshFarm()
         {
             if (Root == null) return;
             WorldProgress progress = Root.World.Progress;
             if (_objective != null) _objective.text = CampaignJournal.Objective(progress);
+            var recovery = FarmRecoverySummary.Capture(progress, Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog));
+            SetStatus(recovery.Hint);
+            string recoverLabel = "RECOVER" + (recovery.NeedingRecovery > 0 ? " " + recovery.NeedingRecovery : string.Empty) + " · FREE";
+            if (_rest != null) _rest.GetComponentInChildren<Text>().text = recoverLabel;
+            if (_spring != null) _spring.GetComponentInChildren<Text>().text = recoverLabel;
+            if (_modalRest != null) _modalRest.GetComponentInChildren<Text>().text = recoverLabel;
             string[] names = { "WILDFLOWER MEADOW", "PEARLWATER POND", "SUNWARM STABLE" };
             for (int i = 0; i < _paddockLabels.Length; i++)
             {
                 string id = progress.GetFarmMonster(i); MonsterDefinition monster = Find(id);
-                if (_residents[i] != null) { _residents[i].sprite = monster != null ? monster.GetFrontForLevel(progress.GetMonsterLevel(id)) : null; _residents[i].enabled = monster != null; }
+                PlaceResident(i,monster != null ? monster.GetFrontForLevel(progress.GetMonsterLevel(id)) : null);
                 _paddockLabels[i].text = names[i] + "\n" + (monster == null ? string.IsNullOrEmpty(id) ? "Place a companion" : id + " · resident" :
-                    monster.DisplayName + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP");
+                    monster.DisplayName + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP · " +
+                    FarmRecoverySummary.UsesLabel(progress, monster));
             }
         }
         public void OpenPaddock(int slot)
@@ -168,7 +191,7 @@ namespace Aevareth.UI
             _residentPreview.gameObject.SetActive(occupied); _residentInfo.gameObject.SetActive(occupied);
             RefreshResident();
             _assignmentTitle.text = occupied ? "A companion at home" : "Choose a companion";
-            _assignmentStatus.text = occupied ? "Rest at the spring to restore HP, then withdraw when ready to travel." : "Choose any owned companion. Recovery at the spring is always free.";
+            _assignmentStatus.text = occupied ? "The free spring restores HP and move uses. Withdraw this companion to travel." : "Choose any owned companion. The spring restores every owned companion for free.";
             if (!occupied)
             {
                 foreach (var monster in Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog))
@@ -177,7 +200,7 @@ namespace Aevareth.UI
                     row.name = "FarmAssign_" + monster.Id;
                     string id = monster.Id;
                     row.GetComponentInChildren<Text>(true).text = monster.DisplayName + "  ·  HP " + Root.World.Progress.GetMonsterHp(monster) +
-                        "/" + Root.World.Progress.GetMonsterStats(monster).MaxHp;
+                        "/" + Root.World.Progress.GetMonsterStats(monster).MaxHp + " · " + FarmRecoverySummary.UsesLabel(Root.World.Progress, monster);
                     row.interactable = !Root.World.Progress.IsResting(id);
                     row.onClick.AddListener(() => Assign(id)); row.gameObject.SetActive(true);
                 }
@@ -201,7 +224,9 @@ namespace Aevareth.UI
             if (Root == null || !IsAssignmentOpen) return;
             if (!Root.World.TryAssignFarm(_selectedSlot, id, Root.Profile.StarterId, _catalog))
             { _assignmentStatus.text = Root.World.LastError; return; }
-            ClosePaddock(); RefreshFarm(); SetStatus("Your companion is settled in. Rest at the spring to recover HP.");
+            ClosePaddock(); RefreshFarm();
+            SetStatus("Your companion is settled in. " + FarmRecoverySummary.Capture(Root.World.Progress,
+                Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog)).Hint);
         }
         public void Withdraw()
         {
@@ -212,12 +237,13 @@ namespace Aevareth.UI
         public void Rest()
         {
             if (Root == null || (_home != null && _home.IsCollectionOpen && !IsAssignmentOpen)) return;
-            bool success = Root.World.TryRestFarm(Root.Profile.StarterId, _catalog);
-            SetStatus(success ? Root.World.Progress.HasStoryFlag("concord-homecoming")
-                ? "A place to belong. The lantern song reaches your farm; your companions rest at full HP. Story complete."
-                : "The spring's light restores every farm resident to full HP. Your progress is saved." : Root.World.LastError);
-            if (IsAssignmentOpen) _assignmentStatus.text = success ? "Fully recovered. Withdraw your companion when you are ready." : Root.World.LastError;
+            var before = FarmRecoverySummary.Capture(Root.World.Progress, Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog));
+            bool success = Root.World.TryRecoverCompanions(Root.Profile.StarterId, _catalog);
+            string message = success ? before.RecoveryMessage : Root.World.LastError;
+            if (success && Root.World.Progress.HasStoryFlag("concord-homecoming")) message = "Story complete. " + message;
             RefreshFarm(); RefreshResident();
+            SetStatus(message);
+            if (IsAssignmentOpen) _assignmentStatus.text = message;
         }
         private void RefreshResident()
         {
@@ -228,7 +254,7 @@ namespace Aevareth.UI
             _residentPreview.enabled = resident != null;
             if (_residentInfo != null) _residentInfo.text = resident != null ? resident.DisplayName + "  ·  Lv. " +
                 progress.GetMonsterLevel(id) + "  ·  HP " + progress.GetMonsterHp(resident) + "/" +
-                progress.GetMonsterStats(resident).MaxHp : id;
+                progress.GetMonsterStats(resident).MaxHp + " · " + FarmRecoverySummary.UsesLabel(progress, resident) : id;
         }
         public void ClosePaddock()
         {

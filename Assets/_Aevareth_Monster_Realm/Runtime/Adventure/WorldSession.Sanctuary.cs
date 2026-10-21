@@ -19,16 +19,19 @@ namespace Aevareth.Adventure
         }
         public BattleState CreateBattle(string starterId, MonsterDefinition[] catalog, int seed)
         {
+            if(Encounter!=null && ReferenceEquals(Encounter,_activeBattleEncounter) && _activeBattle!=null) return _activeBattle;
             var monster = GetActiveMonster(starterId, catalog);
             if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))
                 throw new InvalidOperationException(LastError);
-            return new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
+            _activeBattleEncounter=Encounter;
+            _activeBattle = new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 Progress.GetMonsterLevel(monster.Id), Encounter.Level, Progress.GetMonsterHp(monster),
-                Progress.GetMonsterStats(monster), Progress.GetEquippedSkills(monster));
+                Progress.GetMonsterStats(monster), Progress.GetEquippedSkills(monster), Progress.GetBattleSkillUses(monster));
+            return _activeBattle;
         }
         public bool ResolveBattle(BattleState battle)
         {
-            if (battle == null || !battle.IsOver || Encounter?.CompanionDefinition == null)
+            if (battle == null || !ReferenceEquals(battle,_activeBattle) || !ReferenceEquals(Encounter,_activeBattleEncounter) || !battle.IsOver || Encounter?.CompanionDefinition == null)
             { LastError = "Finish the current battle before saving its result."; return false; }
             return ResolveEncounterCore(battle.Victory, battle.Captured, battle);
         }
@@ -53,7 +56,7 @@ namespace Aevareth.Adventure
             var updated = Progress.Copy(); bool any = false;
             foreach (var m in GetOwnedMonsters(starterId, catalog))
                 if (Progress.IsResting(m.Id))
-                { updated.SetMonsterHp(m.Id, updated.GetMonsterStats(m).MaxHp); any = true; }
+                { updated.SetMonsterHp(m.Id, updated.GetMonsterStats(m).MaxHp); updated.RestoreSkillUses(m.Id); any = true; }
             if (!any) return FarmError("Place a companion in a paddock to help it recover.");
             updated.GrantStoryFlag("sanctuary-first-rest");
             if (updated.HasStoryFlag("lanterns-homecoming")) updated.GrantStoryFlag("sanctuary-epilogue");

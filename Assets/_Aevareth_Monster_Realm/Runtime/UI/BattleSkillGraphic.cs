@@ -7,7 +7,7 @@ namespace Aevareth.UI
     /// <summary>A bounded, deterministic elemental projectile and impact in the arena's portrait coordinates.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasRenderer))]
-    public sealed class BattleSkillGraphic : MaskableGraphic
+    public sealed partial class BattleSkillGraphic : MaskableGraphic
     {
         private static readonly Vector2 StageSize = new Vector2(1080f, 1920f);
         private static readonly Vector2[] Leaf =
@@ -154,17 +154,18 @@ namespace Aevareth.UI
 
         private void AddCinematic(VertexHelper vertices, Color tint, float power)
         {
-            const float release = 0.27f;
-            const float contact = 0.53f;
+            const float release = BattleCinematicPlayer.ReleaseTime;
+            const float contact = BattleCinematicPlayer.ContactTime;
             if (_progress < release)
             {
                 float age = _progress / release;
                 float fade = Mathf.Sin(age * Mathf.PI);
                 Color aura = tint;
                 aura.a = fade * 0.75f;
-                float radius = _reducedMotion ? 75f : Mathf.Lerp(105f, 54f, age);
+                float chargeSize = _powerPercent >= 300 ? 1.45f : 1f;
+                float radius = (_reducedMotion ? 75f : Mathf.Lerp(125f, 60f, age)) * chargeSize;
                 AddRing(vertices, _from, radius, 3f, aura, 0.65f);
-                AddGlow(vertices, _from, new Vector2(100f, 140f), aura, 0.25f);
+                AddGlow(vertices, _from, new Vector2(155f, 195f) * chargeSize, aura, 0.4f);
                 for (int i = 0; i < 8; i++)
                 {
                     float angle = i * Mathf.PI * 0.25f + (_reducedMotion ? 0f : age * 1.4f);
@@ -178,6 +179,17 @@ namespace Aevareth.UI
             float impactAge = Mathf.Clamp01((_progress - contact) / (1f - contact));
             if (_kind == SkillKind.Ranged)
             {
+                if (_powerPercent >= 300 && !_reducedMotion)
+                {
+                    AddUltimate(vertices, tint, releaseAge, impactAge);
+                    return;
+                }
+                if ((_element == MapElement.Electric || _element == MapElement.Light) && !_reducedMotion)
+                {
+                    AddBeam(vertices, tint, releaseAge, impactAge);
+                    if (_progress >= contact) AddCinematicImpact(vertices, tint, power, impactAge);
+                    return;
+                }
                 // Reuse the projectile geometry while preserving the legacy Preview timeline.
                 float saved = _progress;
                 _progress = _progress < contact ? releaseAge * 0.62f : 0.62f + impactAge * 0.38f;
@@ -200,13 +212,26 @@ namespace Aevareth.UI
                             center + offset + direction * 55f, 8f * power, tint);
                     }
                 }
-                if (_progress >= contact) AddCinematicImpact(vertices, tint, power, impactAge);
+                if (_progress >= contact)
+                {
+                    if (!_blocked && !_reducedMotion)
+                    {
+                        Color slash = Color.Lerp(tint, Color.white, 0.5f);
+                        slash.a = 1f - Mathf.SmoothStep(0f, 0.65f, impactAge);
+                        for (int i = 0; i < 3; i++)
+                            AddArc(vertices, _to + new Vector2((i - 1) * 28f, (i - 1) * 12f),
+                                new Vector2(130f, 85f), -0.7f + i * 0.12f, 1.8f + impactAge * 0.4f,
+                                13f - i * 2f, slash);
+                    }
+                    AddCinematicImpact(vertices, tint, power, impactAge);
+                }
             }
             else if (_kind == SkillKind.Shield)
             {
                 float age = Mathf.Clamp01((_progress - release) / (1f - release));
                 tint.a = Mathf.Sin(age * Mathf.PI) * 0.9f;
-                float radius = _reducedMotion ? 105f : 65f + Mathf.Sin(age * Mathf.PI * 0.5f) * 55f;
+                float radius = _reducedMotion ? 165f : 125f + Mathf.Sin(age * Mathf.PI * 0.5f) * 65f;
+                AddGlow(vertices, _to, new Vector2(radius, radius * 1.25f), tint, 0.2f);
                 AddRing(vertices, _to, radius, 7f, tint, 1.2f);
                 AddRing(vertices, _to, radius * 0.8f, 3f, tint, 1.2f);
                 for (int i = 0; i < 6; i++)
@@ -222,7 +247,8 @@ namespace Aevareth.UI
             {
                 float age = Mathf.Clamp01((_progress - release) / (1f - release));
                 tint.a = Mathf.Sin(age * Mathf.PI) * 0.85f;
-                AddRing(vertices, _from - Vector2.up * 85f, 90f + age * 40f, 5f, tint, 0.38f);
+                AddRing(vertices, _from - Vector2.up * 85f, 145f + age * 40f, 5f, tint, 0.38f);
+                AddGlow(vertices, _from, new Vector2(145f, 195f), tint, 0.3f);
                 for (int i = 0; i < 12; i++)
                 {
                     float angle = i * Mathf.PI / 6f + (_reducedMotion ? 0f : age * 1.4f);
@@ -235,11 +261,11 @@ namespace Aevareth.UI
             {
                 float age = Mathf.Clamp01((_progress - release) / (1f - release));
                 tint.a = Mathf.Sin(age * Mathf.PI) * 0.8f;
-                AddRing(vertices, _to, 85f + age * 32f, 5f, tint, 0.6f);
+                AddRing(vertices, _to, 125f + age * 32f, 5f, tint, 0.6f);
                 for (int i = 0; i < 10; i++)
                 {
                     float angle = i * Mathf.PI / 5f - (_reducedMotion ? 0f : age);
-                    Vector2 offset = new Vector2(Mathf.Cos(angle) * 95f, Mathf.Sin(angle) * 95f);
+                    Vector2 offset = new Vector2(Mathf.Cos(angle) * 135f, Mathf.Sin(angle) * 125f);
                     if (!_reducedMotion) offset.y += 45f - age * 90f;
                     AddElement(vertices, _to + offset, 19f, -angle, tint);
                 }
@@ -252,7 +278,7 @@ namespace Aevareth.UI
             {
                 Color block = Color.Lerp(tint, new Color(0.8f, 0.97f, 1f), 0.65f);
                 block.a = 1f - age;
-                AddRing(vertices, _to, 80f + age * 30f, 9f * (1f - age), block, 1.15f);
+                AddRing(vertices, _to, 145f + age * 30f, 11f * (1f - age), block, 1.15f);
                 for (int i = 0; i < 6; i++)
                 {
                     float angle = i * Mathf.PI / 3f;
@@ -410,7 +436,8 @@ namespace Aevareth.UI
         }
 
         private Vector2 Position(Vector2 point) => _bounds.min +
-            new Vector2(point.x / StageSize.x * _bounds.width, point.y / StageSize.y * _bounds.height);
+            new Vector2(Mathf.Clamp01(point.x / StageSize.x) * _bounds.width,
+                Mathf.Clamp01(point.y / StageSize.y) * _bounds.height);
 
         private static bool Finite(Vector2 point) => !float.IsNaN(point.x) && !float.IsInfinity(point.x) &&
             !float.IsNaN(point.y) && !float.IsInfinity(point.y);

@@ -29,14 +29,14 @@ namespace Aevareth.Editor
             // Cover the portrait frame at the artwork's native ratio, cropping the excess at its edges.
             AdventureUiBuilder.Place(background.rectTransform, 540f, 960f, backdropWidth, backdropWidth / backdropAspect);
             background.preserveAspect = false;
-            background.color = new Color(0.20f, 0.32f, 0.46f);
+            background.color = new Color(0.50f, 0.67f, 0.83f);
             background.raycastTarget = true;
             Image shade = CreateImage("World Selection Nightfall", root, null);
             Stretch(shade.rectTransform);
-            shade.color = new Color(0.012f, 0.035f, 0.075f, 0.78f);
+            shade.color = new Color(0.012f, 0.035f, 0.075f, 0.64f);
             Label("World Selection Eyebrow", root, "AEVARETH  /  THE MONSTER REALM", 540, 1860, 930, 38, 25, Gold);
             Label("World Selection Heading", root, "CHOOSE YOUR WORLD", 540, 1797, 1000, 70, 48, Color.white, true);
-            Label("World Selection Invitation", root, "Ten realms. Scroll or use the arrow keys to follow the lantern road.", 540, 1740, 1000, 45, 24, new Color(0.78f, 0.86f, 0.91f));
+            Label("World Selection Invitation", root, "Explore 10 elemental realms and discover 50 companions.", 540, 1740, 1000, 45, 24, new Color(0.78f, 0.86f, 0.91f));
 
             RectTransform controls = CreateRect("World Selection Controls", root);
             Stretch(controls);
@@ -107,9 +107,9 @@ namespace Aevareth.Editor
             scroll.verticalScrollbar = scrollbar;
 
             Image panel = Panel("World Discovery Panel", controls, 540, 395, 1000, 600, Ink);
-            Label("World Details Eyebrow", panel.transform, "DISCOVER THE REALM", 500, 558, 900, 28, 20, Gold);
-            Text title = Label("WorldDescriptionTitle", panel.transform, maps[0].DisplayName, 500, 511, 920, 52, 37, Color.white, true);
-            Text description = Label("WorldDescription", panel.transform, maps[0].Description, 500, 435, 900, 100, 26, new Color(0.86f, 0.92f, 0.96f));
+            Label("World Details Eyebrow", panel.transform, "REALM GUIDE  /  NATIVE COMPANIONS", 500, 547, 900, 28, 20, Gold);
+            Text title = Label("WorldDescriptionTitle", panel.transform, maps[0].DisplayName, 500, 498, 920, 52, 37, Color.white, true);
+            Text description = Label("WorldDescription", panel.transform, maps[0].Description, 500, 425, 900, 100, 26, new Color(0.86f, 0.92f, 0.96f));
             description.alignment = TextAnchor.UpperCenter;
             Text status = Label("WorldStatus", panel.transform, "YOUR CURRENT WORLD", 500, 350, 910, 52, 23, Gold);
             Text discovery = Label("World Discovery Count", panel.transform, "WORLD COMPANIONS  /  0 OF 5 DISCOVERED", 500, 294, 900, 30, 20, new Color(0.66f, 0.84f, 0.92f));
@@ -218,8 +218,7 @@ namespace Aevareth.Editor
         private static Image Panel(string name, Transform parent, float x, float y, float width, float height, Color color)
         {
             Image image = CreateImage(name, parent, AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"));
-            image.type = Image.Type.Sliced;
-            image.color = color;
+            FantasyUiStyle.Panel(image, height < 120 ? 12f : 5f);
             AdventureUiBuilder.Place(image.rectTransform, x, y, width, height);
             var outline = image.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0.38f, 0.68f, 0.79f, 0.7f);

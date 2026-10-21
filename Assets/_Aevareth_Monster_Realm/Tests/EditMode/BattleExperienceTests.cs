@@ -50,7 +50,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void DisabledMoveReportsBothCooldownAndEnergyShortfall()
+        public void DisabledMoveReportsCooldownWhileRemainingUsesStayAvailable()
         {
             BattleSkill buff = BattleSkills.ForElement(MapElement.Grass)[2];
             BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Grass)[5];
@@ -60,7 +60,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerEnergy, Is.Zero);
             string reason = BattleSkillCardView.AvailabilityHint(battle, 0);
             Assert.That(reason, Does.Contain("Cooldown 2 turns"));
-            Assert.That(reason, Does.Contain("Need 20 more EP"));
+            Assert.That(reason, Does.Not.Contain("EP"));
+            Assert.That(battle.GetSkillUses(0),Is.EqualTo(buff.MaxUses-1));
         }
 
         [Test]
@@ -81,9 +82,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(surface.color.a, Is.GreaterThanOrEqualTo(0.95f));
                 Transform arena = screen.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == "Battle Arena");
                 Assert.That(intent.transform.IsChildOf(arena), Is.False);
-                Button skills = serialized.FindProperty("_skillButton").objectReferenceValue as Button;
-                Button fight = serialized.FindProperty("_fightButton").objectReferenceValue as Button;
-                Assert.That(((RectTransform)skills.transform).sizeDelta.x, Is.GreaterThan(((RectTransform)fight.transform).sizeDelta.x));
+                Assert.That(serialized.FindProperty("_fightButton").objectReferenceValue,Is.Null);
+                Assert.That(serialized.FindProperty("_skillButton").objectReferenceValue,Is.Null);
+                Assert.That(InScene<BattleSkillPanel>(scene).Single().Inline,Is.True);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -113,10 +114,10 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(rune.sprite, Is.Not.Null, "Every equipped move needs its existing catalog rune.");
                     string aggregate = string.Join(" ", card.GetComponentsInChildren<Text>(true).Select(text => text.text));
                     Assert.That(aggregate, Does.Contain(battle.Skills[i].DisplayName));
-                    Assert.That(aggregate, Does.Contain(battle.Skills[i].EnergyCost + " EP"));
+                    Assert.That(aggregate, Does.Contain(battle.GetSkillUses(i) + "/" + battle.Skills[i].MaxUses));
                     Text availability = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "SkillAvailability");
                     Assert.That(availability.color.a, Is.GreaterThanOrEqualTo(0.95f));
-                    Assert.That(card.GetComponent<Button>().interactable, Is.False);
+                    Assert.That(card.GetComponent<Button>().interactable, Is.EqualTo(battle.CanUseSkill(i)));
                 }
                 Assert.That(battle.PlayerHp, Is.EqualTo(hp));
                 Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
@@ -127,7 +128,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredChooserNavigatesAcrossRowsAndDownColumnsAndKeepsCancelReachable()
+        public void AuthoredInlineCardsNavigateRowsColumnsUtilitiesAndPreferences()
         {
             Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
             try
@@ -136,14 +137,18 @@ namespace Aevareth.Tests.EditMode
                 panel.Configure(Battle(BattleSkills.ForElement(MapElement.Grass)), null, null);
                 Button[] slots = panel.GetComponentsInChildren<Button>(true)
                     .Where(button => button.name.StartsWith("BattleMoveButton")).OrderBy(button => button.name).ToArray();
-                Button close = panel.GetComponentsInChildren<Button>(true).Single(button => button.name == "BattleSkillCloseButton");
+                Button close = InScene<Button>(scene).Single(button => button.name == "BattleRetreatButton");
+                Button sound = InScene<Button>(scene).Single(button => button.name == "BattleSoundButton");
+                Button motion = InScene<Button>(scene).Single(button => button.name == "BattleMotionButton");
                 Assert.That(slots, Has.Length.EqualTo(4));
                 Assert.That(slots[0].navigation.selectOnRight, Is.SameAs(slots[1]));
                 Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(slots[2]));
                 Assert.That(slots[2].navigation.selectOnUp, Is.SameAs(slots[0]));
                 Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
-                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[2]));
-                Assert.That(close.navigation.selectOnDown, Is.SameAs(slots[0]));
+                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[3]));
+                Assert.That(close.navigation.selectOnDown, Is.SameAs(motion));
+                Assert.That(motion.navigation.selectOnDown, Is.SameAs(slots[1]));
+                Assert.That(slots[0].navigation.selectOnUp, Is.SameAs(sound));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

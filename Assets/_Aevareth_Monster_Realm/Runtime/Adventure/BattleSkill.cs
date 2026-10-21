@@ -13,6 +13,7 @@ namespace Aevareth.Adventure
         public string DisplayName { get; }
         public MapElement Element { get; }
         public int EnergyCost { get; }
+        public int MaxUses => UnlockLevel >= 40 ? 5 : Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
         public StatusKind Status { get; }
