@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>A world can always receive focus, including while its entrance is locked.</summary>
-    public sealed class WorldSelectionNodeView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+    public sealed class WorldSelectionNodeView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler, ISelectHandler, IDeselectHandler
     {
         [SerializeField] private Button _button;
         [SerializeField] private RectTransform _visual;
@@ -45,7 +45,7 @@ namespace Aevareth.UI
             {
                 Sprite art = map.MapArt;
                 _terrain.texture = art != null ? art.texture : null;
-                _terrain.color = locked ? new Color(0.38f, 0.43f, 0.51f) : Color.white;
+                _terrain.color = locked ? Color.black : Color.white;
                 // A square crop preserves the world artwork's proportions inside the island medallion.
                 float fraction = art != null ? Mathf.Min(1f, art.rect.width / art.rect.height) : 1f;
                 _terrain.uvRect = new Rect(0f, 0.46f - fraction * 0.5f, 1f, fraction);
@@ -55,9 +55,17 @@ namespace Aevareth.UI
 
         public void SetInspected(bool value) { _inspected = value; ApplyHighlight(!Application.isPlaying); }
         public void SetInteraction(bool available) { if (_button != null) _button.interactable = available; }
-        public void OnPointerEnter(PointerEventData eventData) { _hovered = true; Preview(); }
+        public void OnPointerEnter(PointerEventData eventData)
+        { _hovered=true; if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
+        public void OnPointerMove(PointerEventData eventData)
+        { if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
         public void OnPointerExit(PointerEventData eventData) { _hovered = false; }
-        public void OnSelect(BaseEventData eventData) { _focused = true; Preview(); }
+        public void OnSelect(BaseEventData eventData)
+        { _focused=true; Preview(); if(!(eventData is PointerEventData) && _owner!=null) _owner.RevealFocusedRealm(_map); }
+        public void SetUnlockProgress(float amount)
+        { if(_terrain!=null) _terrain.color=Color.Lerp(Color.black,Color.white,Mathf.Clamp01(amount)); }
+        public void RestoreAppearance()
+        { if(_terrain!=null) _terrain.color=_lock!=null && _lock.gameObject.activeSelf ? Color.black : Color.white; }
         public void OnDeselect(BaseEventData eventData) { _focused = false; }
 
         private void Preview()

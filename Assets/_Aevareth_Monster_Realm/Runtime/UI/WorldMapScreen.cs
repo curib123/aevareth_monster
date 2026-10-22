@@ -12,7 +12,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Presents editable regions and dispatches their saved location and encounter actions.</summary>
-    public sealed class WorldMapScreen : MonoBehaviour
+    public sealed partial class WorldMapScreen : MonoBehaviour
     {
         [SerializeField] private MapDefinition[] _maps = Array.Empty<MapDefinition>();
         [SerializeField] private Image _background;
@@ -76,7 +76,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -91,6 +91,7 @@ namespace Aevareth.UI
             _isLoading = false;
             SetTravelControls(true);
             BindButtons();
+            TryPresentPendingWorldUnlock();
             if (_session != null && IsWorldSelectionOpen) _worldSelection.RestoreFocus();
         }
 
@@ -105,6 +106,11 @@ namespace Aevareth.UI
                 return;
             }
             HideLegacyMap();
+            if (!_session.InitializeCompanionSkills(root.Profile.StarterId, _monsterCatalog))
+            {
+                ShowFeedback(_session.LastError);
+                return;
+            }
             _session.EnsurePlayableWorld(_maps);
             if (_fieldView != null) _fieldView.ConfigureSession(_session);
             _mapIndex = 0;
@@ -126,10 +132,12 @@ namespace Aevareth.UI
                 else if (_worldSelection != null) OpenWorldSelection();
                 else ChangeRegion(_mapIndex);
             }
+            TryPresentPendingWorldUnlock();
         }
 
         private void OnDisable()
         {
+            if(_worldUnlock!=null) _worldUnlock.Interrupt();
             CancelFocus();
             bool selectingWorld = _worldTravelRoutine != null;
             if (selectingWorld) StopCoroutine(_worldTravelRoutine);
@@ -265,12 +273,21 @@ namespace Aevareth.UI
         public void OpenCompanions()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _collectionView == null || _session == null) return;
+            bool returnAtlas=IsWorldSelectionOpen;
+            MapDefinition inspected=returnAtlas ? _worldSelection.InspectedMap : null;
+            Vector2 atlasCamera=returnAtlas ? _worldSelection.Scroll.content.anchoredPosition : Vector2.zero;
             SetTravelControls(false);
             string starter = AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : string.Empty;
             _collectionView.Open(_session, starter, _monsterCatalog, RefreshPresentation, () =>
             {
                 SetTravelControls(true);
-                if (_fieldView != null && _fieldView.IsOpen) _fieldView.RestoreFocus();
+                if(returnAtlas && _worldSelection!=null)
+                {
+                    _worldSelection.Inspect(inspected);
+                    _worldSelection.RestoreFocus(inspected);
+                    _worldSelection.RestoreCamera(atlasCamera);
+                }
+                else if (_fieldView != null && _fieldView.IsOpen) _fieldView.RestoreFocus();
                 else RestoreMapFocus();
             });
         }
@@ -339,7 +356,6 @@ namespace Aevareth.UI
             if (!_session.IsWorldUnlocked(destination))
             {
                 ShowFeedback(_session.GetWorldLockedReason(destination));
-                _worldSelection.RestoreFocus(destination);
                 return false;
             }
             _mapIndex = Array.IndexOf(_maps, destination);

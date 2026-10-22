@@ -66,6 +66,8 @@ namespace Aevareth.UI
             new Vector2(-1f, 0f), new Vector2(-0.3f, 0.35f)
         };
 
+        private SkillBehavior _behavior;
+        public void ConfigureBehavior(SkillBehavior behavior) => _behavior = behavior;
         private MapElement _element;
         private Vector2 _from;
         private Vector2 _to;
@@ -143,6 +145,7 @@ namespace Aevareth.UI
             if (_cinematic)
             {
                 AddCinematic(vertices, tint, power);
+                AddTacticalMotif(vertices, tint);
                 return;
             }
             const float contact = 0.62f;

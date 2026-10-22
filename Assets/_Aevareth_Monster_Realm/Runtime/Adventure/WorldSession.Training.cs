@@ -27,6 +27,7 @@ namespace Aevareth.Adventure
             }
             WorldProgress updated = Progress.Copy();
             updated.SetAllocation(monsterId, allocation);
+            updated.MaterializeSkills(monster);
             if (stat == MonsterStat.Hp)
             {
                 int oldMaximum = Progress.GetMonsterStats(monster).MaxHp;
@@ -42,11 +43,11 @@ namespace Aevareth.Adventure
             if (!TryTrainingMonster(monsterId, starterId, catalog, out MonsterDefinition monster)) return false;
             BattleSkill skill = BattleSkills.Find(skillId);
             if (skill == null) return TrainingError("Choose a skill from the training library.");
-            if (Progress.GetMonsterLevel(monsterId) < skill.UnlockLevel)
-                return TrainingError(skill.DisplayName + " unlocks at level " + skill.UnlockLevel + ".");
+            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monsterId), Progress.GetMonsterStats(monster)))
+                return TrainingError(skill.DisplayName + " requires " + skill.Requirements + ".");
             foreach (string known in Progress.GetKnownSkillIds(monster))
                 if (known == skill.Id) { LastError = string.Empty; return true; }
-            WorldProgress updated = Progress.Copy(); updated.LearnSkill(monsterId, skill.Id);
+            WorldProgress updated = Progress.Copy(); updated.MaterializeSkills(monster); updated.LearnSkill(monsterId, skill.Id);
             return CommitTraining(updated);
         }
 
@@ -55,7 +56,7 @@ namespace Aevareth.Adventure
             if (!TryTrainingMonster(monsterId, starterId, catalog, out MonsterDefinition monster)) return false;
             if (slot < 0 || slot >= 4) return TrainingError("Choose one of the four skill slots.");
             BattleSkill skill = BattleSkills.Find(skillId);
-            if (skill == null || Progress.GetMonsterLevel(monsterId) < skill.UnlockLevel)
+            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monsterId), Progress.GetMonsterStats(monster)))
                 return TrainingError("This skill is unavailable at the companion's current level.");
             bool learned = false;
             foreach (string known in Progress.GetKnownSkillIds(monster)) if (known == skillId) { learned = true; break; }
@@ -67,7 +68,7 @@ namespace Aevareth.Adventure
                     if (i == slot) { LastError = string.Empty; return true; }
                     return TrainingError("Each equipped move must be distinct. This skill is already in slot " + (i + 1) + ".");
                 }
-            WorldProgress updated = Progress.Copy(); updated.SetEquippedSkill(monster, skillId, slot);
+            WorldProgress updated = Progress.Copy(); updated.MaterializeSkills(monster); updated.SetEquippedSkill(monster, skillId, slot);
             return CommitTraining(updated);
         }
 

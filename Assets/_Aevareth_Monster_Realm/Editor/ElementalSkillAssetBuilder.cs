@@ -22,19 +22,21 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Build Elemental Skill Assets")]
         public static void Build()
         {
+            NativeSkillVfxSceneBuilder.RequireIsolation();
             EnsureFolder(Root + "/Data/Adventure/Skills");
             EnsureFolder(AudioRoot);
             EnsureFolder(PrefabRoot);
             EnsureFolder(ArtworkRoot);
-            var cues = new Dictionary<MapElement, AudioClip[]>();
+            var cues = new Dictionary<int, AudioClip[]>();
             foreach (MapElement element in Elements.All)
+            for (int palette = 0; palette < 2; palette++)
             {
-                var clips = new AudioClip[4];
+                var clips = new AudioClip[5];
                 for (int phase = 0; phase < clips.Length; phase++)
                 {
-                    string phaseName = phase == 0 ? "charge" : phase == 1 ? "release" : phase == 2 ? "impact" : "block";
-                    string path = AudioRoot + "/" + element.ToString().ToLowerInvariant() + "-" + phaseName + ".wav";
-                    WriteIfChanged(path, Synthesize(element, phase));
+                    string phaseName = phase == 0 ? "charge" : phase == 1 ? "release" : phase == 2 ? "impact" : phase == 3 ? "block" : "recovery";
+                    string path = AudioRoot + "/" + element.ToString().ToLowerInvariant() + (palette == 0 ? "-" : "-variant-") + phaseName + ".wav";
+                    WriteIfChanged(path, Synthesize(element, phase, palette));
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                     var importer = (AudioImporter)AssetImporter.GetAtPath(path);
                     AudioImporterSampleSettings settings = importer.defaultSampleSettings;
@@ -46,7 +48,7 @@ namespace Aevareth.Editor
                     importer.SaveAndReimport();
                     clips[phase] = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
                 }
-                cues.Add(element, clips);
+                cues.Add((int)element * 2 + palette, clips);
             }
 
             var prefabs = new List<BattleSkillPresentation>();
@@ -62,6 +64,10 @@ namespace Aevareth.Editor
                 {
                     RectTransform rootRect = root.GetComponent<RectTransform>();
                     rootRect.sizeDelta = new Vector2(1080f, 1920f);
+                    RectTransform screenRect = CreateRect("Arena Anticipation", root.transform);
+                    Stretch(screenRect);
+                    ArenaAnticipationGraphic anticipation = screenRect.gameObject.AddComponent<ArenaAnticipationGraphic>();
+                    anticipation.raycastTarget = false;
                     Image sigil = CreateImage("Original Elemental Sigil", root.transform, artwork);
                     sigil.rectTransform.anchorMin = sigil.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
                     sigil.rectTransform.sizeDelta = new Vector2(160f, 160f);
@@ -72,12 +78,19 @@ namespace Aevareth.Editor
                     BattleSkillGraphic graphic = effectRect.gameObject.AddComponent<BattleSkillGraphic>();
                     graphic.raycastTarget = false;
                     BattleSkillPresentation presentation = root.GetComponent<BattleSkillPresentation>();
-                    AudioClip[] clips = cues[skill.Element];
+                    AudioClip[] clips = cues[(int)skill.Element * 2 + (skill.Behavior == SkillBehavior.Standard ? 0 : 1)];
                     float duration = skill.Kind == SkillKind.Direct ? 1.18f :
                         skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ? 1.22f :
                         skill.UnlockLevel >= 40 ? 1.5f : 1.32f;
                     presentation.Configure(skill, graphic, sigil, artwork,
-                        clips[0], clips[1], clips[2], duration, clips[3]);
+                        clips[0], clips[1], clips[2], duration, clips[3], clips[4]);
+                    bool ultimate = skill.Role == SkillRole.Ultimate;
+                    bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                    float release = ultimate ? .38f : support ? .32f : skill.Kind == SkillKind.Direct ? .23f : .27f;
+                    float contact = ultimate ? .64f : support ? .57f : skill.Kind == SkillKind.Direct ? .50f : .53f;
+                    if (skill.Behavior != SkillBehavior.Standard) { release += .02f; contact += .02f; }
+                    presentation.ConfigureSequence(anticipation, .08f, release, contact, ultimate ? .84f : .76f,
+                        ultimate ? 1f : support ? .35f : .65f, ultimate ? .15f : support ? .06f : .09f);
                     GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabRoot + "/" + skill.Id + ".prefab");
                     if (prefab == null) throw new InvalidOperationException("Cannot author skill prefab: " + skill.Id);
                     prefabs.Add(prefab.GetComponent<BattleSkillPresentation>());
@@ -95,17 +108,61 @@ namespace Aevareth.Editor
             }
             catalog.Configure(prefabs.ToArray());
             EditorUtility.SetDirty(catalog);
+            EnsureFolder(Root + "/Resources/Aevareth");
+            string runePath = Root + "/Resources/Aevareth/SkillRunes.asset";
+            SkillRuneLibrary runes = AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(runePath);
+            if (runes == null)
+            {
+                runes = ScriptableObject.CreateInstance<SkillRuneLibrary>();
+                AssetDatabase.CreateAsset(runes, runePath);
+            }
+            runes.Configure(prefabs.ToArray());
+            EditorUtility.SetDirty(runes);
             AssetDatabase.SaveAssets();
-            Debug.Log("Authored " + prefabs.Count + " elemental skill prefabs, original glyphs and 40 layered sound cues.");
+            Debug.Log("Authored " + prefabs.Count + " elemental skill prefabs, original glyphs and 100 layered sound cues, including recovery tails.");
+            NativeSkillVfxSceneBuilder.Build();
         }
 
-        private static byte[] Synthesize(MapElement element, int phase)
+        [MenuItem("Tools/Aevareth/Refresh Skill Prefab Rule Metadata")]
+        public static void RefreshRuleMetadata()
+        {
+            int changed = 0;
+            foreach (BattleSkill skill in BattleSkills.All)
+            {
+                string path = PrefabRoot + "/" + skill.Id + ".prefab";
+                var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(path);
+                if (presentation == null) throw new InvalidOperationException("Missing skill prefab: " + path);
+                var current = new SerializedObject(presentation);
+                if (current.FindProperty("_powerPercent").intValue == skill.PowerPercent &&
+                    current.FindProperty("_kind").intValue == (int)skill.Kind &&
+                    current.FindProperty("_element").intValue == (int)skill.Element &&
+                    current.FindProperty("_behavior").intValue == (int)skill.Behavior) continue;
+                GameObject root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var serialized = new SerializedObject(root.GetComponent<BattleSkillPresentation>());
+                    serialized.FindProperty("_powerPercent").intValue = skill.PowerPercent;
+                    serialized.FindProperty("_kind").intValue = (int)skill.Kind;
+                    serialized.FindProperty("_element").intValue = (int)skill.Element;
+                    serialized.FindProperty("_behavior").intValue = (int)skill.Behavior;
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                    if (PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                        throw new InvalidOperationException("Cannot refresh " + path);
+                    changed++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("Refreshed rule metadata on " + changed + " skill prefabs without changing presentation tuning.");
+        }
+
+        private static byte[] Synthesize(MapElement element, int phase, int palette)
         {
             const int rate = 22050;
-            float duration = phase == 0 ? 0.38f : phase == 1 ? 0.24f : phase == 2 ? 0.32f : 0.29f;
+            float duration = phase == 4 ? .18f : phase == 0 ? 0.38f : phase == 1 ? 0.24f : phase == 2 ? 0.32f : 0.29f;
             int count = Mathf.RoundToInt(rate * duration);
-            uint noiseState = (uint)(7919 + (int)element * 104729 + phase * 1543);
-            double frequency = 125.0 + (int)element * 31.0;
+            uint noiseState = (uint)(7919 + (int)element * 104729 + phase * 1543 + palette * 65537);
+            double frequency = (125.0 + (int)element * 31.0) * (palette == 0 ? 1.0 : 1.27);
             double oscillator = 0.0;
             double filteredNoise = 0.0;
             var samples = new short[count];
@@ -142,6 +199,12 @@ namespace Aevareth.Editor
                     value = (noise * Math.Exp(-age * 22.0) * 0.42 + filteredNoise * Math.Exp(-age * 9.0) * 0.7 +
                         Math.Sin(oscillator) * Math.Exp(-age * 10.0) * 0.6 +
                         Math.Sin(time * frequency * Math.PI * 5.0) * Math.Exp(-age * 7.0) * 0.2) * envelope;
+                }
+                else if (phase == 4)
+                {
+                    value = (Math.Sin(time * frequency * Math.PI * 2.0) * .24 +
+                        Math.Sin(time * frequency * Math.PI * 2.5) * .16 +
+                        Math.Sin(time * frequency * Math.PI * 3.0) * .10) * Math.Exp(-age * 5.0) * envelope;
                 }
                 else
                 {
@@ -195,6 +258,12 @@ namespace Aevareth.Editor
                     float ornaments = Coverage(Mathf.Abs(radius - 0.89f), 0.02f) *
                         Mathf.Pow(Mathf.Max(0f, Mathf.Cos(angle * (5f + (int)skill.Kind))), 16f);
                     float glyph = ElementGlyph(skill.Element, point / 0.62f);
+                    if (skill.Behavior != SkillBehavior.Standard)
+                    {
+                        float marks = Coverage(Mathf.Abs(radius - .59f), .017f) *
+                            Mathf.Pow(Mathf.Max(0f, Mathf.Cos(angle * (3f + (int)skill.Role))), 8f);
+                        ornaments = Mathf.Max(ornaments, marks);
+                    }
                     float halo = Mathf.Exp(-radius * radius * 7f) * 0.18f;
                     Color color = Color.Lerp(tint, new Color(1f, 0.89f, 0.59f), Mathf.Clamp01(ring + ornaments));
                     color = Color.Lerp(color, Color.white, glyph * 0.3f);

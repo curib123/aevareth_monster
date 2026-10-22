@@ -1,6 +1,6 @@
 # Unity project context
 
-Updated 2026-10-22. Project: `C:/Users/studi/aevareth_monster`.
+Updated 2026-10-23. Project: `C:/Users/studi/aevareth_monster`.
 
 ## Environment and ownership
 
@@ -23,7 +23,7 @@ The Input System is the active backend. `JourneyInputModule` owns an isolated ru
 
 The latest user request supersedes the earlier two-world/retired-Fire scope. Ten playable worlds cover Land (the legacy Grass enum value), Water, Fire, Air, Electric, Ice, Light, Dark, Poison, and Psychic. Existing enum values and world/species IDs remain stable. Verdant Reach and Tideglass Coast retain their original content; Emberfall Peaks, Zephyr Heights, Stormforge Reach, Frostveil Expanse, Dawnspire Sanctuary, Umbral Hollow, Venomfen Marsh, and Astral Reverie extend the guardian-gated circuit.
 
-Each world has a distinct exploration painting and battle arena with its own geography and architecture. The first two use their retained V2/current art. Eight original exploration/arena pairs live under `Art/Worlds/V3` and `Art/Battle/V3`; prompts and provenance are in `docs/art/ten-realms-art-prompts.json`. `ElementalPaintedRoads` traces the actual delivered paintings; routes retain stairs and bridges. New fields preserve native aspect and span at least 3200 wide and 5600 tall. World selection uses a scrolling two-column ten-card layout with pointer, keyboard, and controller focus reveal.
+Each world has a distinct exploration painting and battle arena with its own geography and architecture. The first two use their retained V2/current art. Eight original exploration/arena pairs live under `Art/Worlds/V3` and `Art/Battle/V3`; prompts and provenance are in `docs/art/ten-realms-art-prompts.json`. `ElementalPaintedRoads` traces the actual delivered paintings; routes retain stairs and bridges. New fields preserve native aspect and span at least 3200 wide and 5600 tall. World selection uses one painted wide atlas with ten geographical circle entrances inside a portrait frame, two-axis swipe and spatial keyboard/controller focus reveal.
 
 All fifty canonical families are playable. Each world's three wild habitats cover its five native species. Early habitats begin at level 2 in Verdant, 5 in Tideglass, then 10/17/25/34/45/57/70/84 across the remaining worlds. Deeper habitats, trainers, and guardians rise in difficulty. Wild species are capturable; trainer and guardian companions are protected. Existing starters retain their identities.
 
@@ -31,11 +31,15 @@ All fifty canonical families are playable. Each world's three wild habitats cove
 
 `CampaignJournal` retains the Lanterns Beneath the Tide chapters and farm epilogue, then guides eight local sigil stories to Concord Homecoming. Final completion requires the Astral return portal's `concord-homecoming` flag. Each new realm has keepers, lore, ambient dialogue, optional trainers, a sentinel, guardian, treasure, and return/forward portals. Legacy milestones continue to advance the journal.
 
-The two retained exploration canvases are 3200 units wide and approximately 5686 units tall; new realms use the minimum dimensions described above while preserving aspect. Terrain, paths, stops, and the adventurer share one clamped, two-axis ScrollRect. Quiet stops use smaller markers and contextual captions. Characters are grounded by their feet: the adventurer is 128 units tall, ordinary creatures fit 112 units, and guardians fit 150 units. NPC alpha bounds are baked alongside monster bounds.
+The two retained exploration canvases are 3200 units wide and approximately 5686 units tall; new realms use the minimum dimensions described above while preserving aspect. Terrain, paths, stops, and the adventurer share the same content transform controlled by `AdventureFieldCamera`. The retained ScrollRect has both manual axes, inertia and wheel sensitivity disabled. Exploration is inside `PortraitFrame` and keeps its 1080×1920 composition on every host. Quiet stops use smaller markers and contextual captions. Characters are grounded by their feet: the adventurer is 128 units tall, ordinary creatures fit 112 units, and guardians fit 150 units. NPC alpha bounds are baked alongside monster bounds.
 
-`AdventureFieldCamera` releases automatic focus for drag and wheel gestures, finishes easing instead of continually forcing the viewport, and pauses behind modals. Travel explicitly follows the moving adventurer while manual scrolling is locked. Explore recenters the saved location. Browsing never changes location or awards rewards; genuinely visible wild species can be recorded as discoveries.
+`AdventureFieldCamera` owns exploration pan and uniform zoom. It fits the avatar, recommended stop and every legal adjacent branch between the portrait HUD and footer, with a dead zone, smooth following and limited vertical margins for edge-authored landings. Walking keeps the chosen destination visible. Modals freeze position/scale while retaining unfinished framing for resume. Gold NEXT halos pulse unless reduced motion is enabled; current is cyan, completed green and inaccessible gray. Buttons use `WorldSession.CanTravelTo`; locked/disconnected stops reject taps. Captions stay inside the viewport and leave the avatar clear. NEXT STOP reveals the shared read-only guidance; RECENTER restores the saved location. Camera movement never changes location or awards rewards; genuinely visible wild species can still be recorded as discoveries. The separate world chooser retains manual swiping.
 
 Travel saves the destination only after successful arrival. Cancellation and failed writes preserve the prior location. Wild victory/capture depletes that location through reload; actually departing permits a fresh encounter. Failed saves retain retryable pending results. Optional NPCs and trainers do not block the main route. The collection preserves the character identity and starter choice while allowing another owned companion to be active.
+
+The 2026-10-22 portrait atlas continuation replaces the vertical chooser with one original wide medieval fantasy painting and ten geographical circular realm controls. `WorldSelectionView` and the unlock reveal remain inside the existing `PortraitFrame`; the chooser never switches to a landscape layout. The 3600 by 1800 terrain at .75 scale pans in both axes, with spatial navigation, black silhouettes for locked realms and a read-only companion guide. Closing Companions restores the inspected realm and exact manual pan. MY REALM recenters and is reachable through keyboard/controller navigation. Desktop and Web defaults are 540 by 960; mobile landscape rotations stay disabled. Builders use existing definitions without rewriting Data.
+
+`WorldSession.WorldUnlocks` records additive earned and prior-visit snapshot flags within the first guardian victory transaction, plus a seen flag on reveal finish/Skip. These records remain compatible with skill save schema 10; historical unlocked/visited destinations do not receive retrospective reveals. Visiting a newly unlocked destination after earning its reveal does not erase a pending notice. `WorldUnlockReveal` presents unscaled rune/terrain animation over the existing World Map scene; Skip/Escape/controller Cancel restores the live field and camera. External interruption and failed acknowledgment keep the notice pending without undoing unlocks. A frame gate consumes reveal Cancel before exploration can handle it. Mute/reduced-motion preferences are shared with battle. See `docs/world-atlas.md` and `Logs/WorldAtlasPortrait/2026-10-22/` for current validation and delivery evidence.
 
 ## Combat and animation
 
@@ -45,19 +49,19 @@ Battle consumes `AppRoot.World.Encounter`. Grounded creature art, contact shadow
 
 All fifty definitions reference their 225 available front/back forms. `MonsterDefinition` selects stage 1 initially and later forms at levels 10, 20, 40, and 80, capped by actual produced stages. The level cap is 100. The existing XP curve is extended; peer wild battles award roughly one level, with larger trainer/guardian rewards. Every level after the first grants one manual stat point; each actual evolution grants five. The deterministic budget prevents duplicate rewards. Offence/defence points add 2, HP points add 5, and critical points add 0.5 percentage points (base trained crit cap 50%). Battle, exploration, collection, and farm use trained HP and the correct form.
 
-Sixty immutable skills provide six per element: ranged, direct, buff, shield, debuff, and ultimate. Four initial moves unlock at level 1, debuffs at 10, ultimates at 40. `CompanionTrainingView` supports manual allocation, cross-element learning, and four distinct equipped slots. Select and Train form separate vertical navigation columns. Learning is explicit and free after the required level. Unknown future skill records survive saving and use safe runtime fallbacks.
+120 immutable skills provide twelve per element, two for each ranged, direct, buff, shield, debuff and ultimate role. All sixty original IDs and catalog positions remain stable; `SkillKind` numeric values are unchanged and `SkillRole` exposes the six player-facing categories. New journeys receive four seeded, role-diverse initial moves and up to four automatic milestone additions at levels 10/20/40/80. Added tactics include piercing, draining, alternate stances, cleansing shields, sunder and shield-breaking ultimates. `SkillLearning` checks level, native automatic pools, stats and available forms. Legacy companions retain their original native unlocks. Explicit free cross-element training and four distinct equipped slots remain; manual learning cannot block later automatic progression. Unknown future records survive saving and use safe runtime fallbacks. See `docs/monster-skills.md`.
 
 `BattleState` resolves offence/defence, seeded criticals, finite shields/statuses/cooldowns, finite enemy move uses and committed intent, and bounded Renewal/Siphon/Momentum/Stonehide/Precision/LastStand passives. Momentum grants 10% offence above half HP. Four equipped skill cards are always visible; the authored scene has no Fight button or Skills toggle. Basic/ranged moves have 25 uses, direct moves 15, buff/shield/debuff moves 10 and finishers 5. Energy properties remain for API compatibility but do not gate moves. Phase snapshots keep HP feedback synchronized with impact even though domain turns resolve atomically. Keyboard/controller navigation includes four moves, capture, retreat, sound and motion controls.
 
-Each skill has a reusable prefab, original rune PNG, and four original synthesized sound phases shared by element (40 cues). `BattleCinematicPlayer` caches instances, sequences charge/release/impact/recovery, and restores transforms on interruption. `BattleSoundMix` adds bounded phase, move, finisher and critical dynamics with headroom. Ten original elemental card frames and the shared navy/cyan fantasy panels match the reference direction. Every newer arena has its own measured painted-circle centers and alpha-grounded silhouettes. All ten elements have distinct ambient motion, including snow and embers; reduced motion is respected. XP and evolution celebrations appear only for committed rewards.
+Each skill has a reusable prefab, original rune PNG and independently authored preparation/release/contact/recovery markers, camera strength and arena anticipation intensity. Two original sound palettes per element provide charge/release/impact/block/recovery (100 cues). `BattleCinematicPlayer` retains at most twelve cached instances, maps each prefab's timing onto the existing animations/meshes, synchronizes visible impact feedback and restores presentation on interruption or target loss. `ArenaAnticipationGraphic` stays clear of HUD/controls and respects reduced motion. `BattleSoundMix` retains bounded dynamics/headroom. Training uses the sprite-only `Resources/Aevareth/SkillRunes` lookup, avoiding scene reauthoring and battle audio/prefab dependencies. Existing elemental card frames, arenas, ambient motion and committed XP/evolution celebrations remain.
 
 The 2026-10-21 reference-battle continuation adds distance-based direct lunges, slash/beam releases, recoil, floating feedback, and ten distinct elemental finisher patterns through `BattleSkillGraphic.Ultimates.cs`. Shared release/contact markers remain .27/.53. `HasImpacted` synchronizes HP presentation with contact; ordinary/critical impact holds affect only the local animation clock (65/100 ms), never `Time.timeScale` or combat resolution. Reduced motion removes these movements and holds. Battle now has rune cards and readable intent. Home and World Map were reauthored with their existing builders to connect the already-implemented training search/rune templates and exploration guide.
 
 ## Farm and persistence
 
-`WorldProgress.Sanctuary` stores per-species HP and three paddock occupants. Save schema 9 reads versions 1–8 and adds spent move counts keyed by companion and skill, independent of equipped slot. Legacy moves begin full; re-equipping and reloading do not refill them. Unknown future records survive, malformed documents remain protected, and updates use deep copies and atomic writes. HP allocation adds only the maximum increase, preserving injury. The free farm spring restores HP and known move uses for all owned companions, including travellers outside paddocks; the older assigned-resident rest API remains compatible.
+`WorldProgress.Sanctuary` stores per-species HP and three paddock occupants. Save schema 10 reads versions 1–9, retains spent move counts keyed by companion/skill and adds journey/per-capture skill seeds. Captures retain their actual encounter assignment; saved starting moves never reroll on reload or base-stat changes. Legacy moves begin full; re-equipping and reloading do not refill them. Unknown future records survive, malformed documents remain protected, and updates use deep copies and atomic writes. HP allocation adds only the maximum increase, preserving injury. The free farm spring restores HP and known move uses for all owned companions, including travellers outside paddocks; the older assigned-resident rest API remains compatible.
 
-`SanctuaryScreen` presents a native two-axis farm ScrollRect over the original V4 Lanternroot painting with navy/cyan frames, three alpha-grounded habitats, a visible recovery spring, and restrained leaves/fireflies. Selecting a paddock opens the owned-companion list or resident card with HP, free rest and withdrawal. The spring refills every owned companion immediately without timers or coins. Modal focus, Escape, keyboard/controller navigation, row reveal and mouse/touch input remain native uGUI. Resting or fainted companions cannot enter battle; withdraw a recovered resident to travel. `SanctuarySceneBuilder.Upgrade` extends Home authoring while retaining identity, collection and training.
+`SanctuaryScreen` presents a native two-axis farm inside a consistent 1080×1920 portrait composition, using the new sibling V5 lantern-lit painting and shared teal/brass/parchment styling. V4 is retained. Three alpha-grounded habitats, free recovery, MY FARM recenter, quest/party header and a Codex/Companions/Explore dock remain clear across portrait, tall, tablet and wide hosts. Background farm Selectables pause during modals and restore their prior states; hidden focus cannot move the terrain. HomeLayout defers per-frame layout to the farm resize guard, avoiding redundant forced canvas updates. Selecting a paddock opens the owned-companion list or resident card with HP, free rest and withdrawal. The spring refills every owned companion immediately without timers or coins. Modal focus, Escape, keyboard/controller navigation, row reveal and mouse/touch input remain native uGUI. Resting or fainted companions cannot enter battle; withdraw a recovered resident to travel. `SanctuarySceneBuilder.Upgrade` extends Home authoring while retaining identity, collection and training.
 
 `ExplorationAvatarView` creates four-direction sprites from the retained atlases. `ExplorationAvatarMesh` clips each pose using the baked convex hull in native uGUI; it does not call Sprite.OverrideGeometry or make textures readable. UVs stay inside the frame and feet pivots/visible height remain stable through directional animation.
 
@@ -69,7 +73,7 @@ Preserve texture GUIDs and sprite subasset identities. The world paintings and b
 
 ## Authoring and validation
 
-`ElementalOverhaulSceneBuilder.BuildAndRender` first builds the 60 skill prefabs/catalog/art/audio, then authors all fifty monster definitions, ten maps, World Map, Battle, and farm Home. All sixteen V3 paintings are required before content authoring. `AdventureSceneBuilder.BuildMapsAndRender` refreshes maps from the existing catalog. `SkillPresentationPreviewSceneBuilder.RenderPreviews` captures actual prefab instances. Other focused builders retain their responsibilities. Use `AEVARETH_PREVIEW_DIR` outside Assets. Author in isolation before applying validated scenes, data, and import metadata.
+`ElementalOverhaulSceneBuilder.BuildAndRender` first builds the 120 skill prefabs/catalog/art/audio, then authors all fifty monster definitions, ten maps, World Map, Battle, and farm Home. All sixteen V3 paintings are required before content authoring. `AdventureSceneBuilder.BuildMapsAndRender` refreshes maps from the existing catalog. `SkillPresentationPreviewSceneBuilder.RenderPreviews` captures actual prefab instances. `ElementalSkillAssetBuilder.RefreshRuleMetadata` updates rule identity/power metadata without resetting per-prefab presentation tuning. Other focused builders retain their responsibilities. Use `AEVARETH_PREVIEW_DIR` outside Assets. Author in isolation before applying validated scenes, data, and import metadata.
 
 Run EditMode and PlayMode separately:
 
@@ -92,3 +96,86 @@ Ten-realm validation passed 555 EditMode and 77 PlayMode tests. Evidence and gua
 ## Windows preview, 2026-10-22
 
 A separate Windows x86_64 Mono player passed all 83 gameplay tests, with no failures or skips. The non-development preview built all seven game scenes with zero errors, launched on Windows 11 / Direct3D 11, advanced from title to character creation using native hardware Return input, and exited with code 0. The preview uses CodexPreview/AevarethTenRealms saves and starts in a resizable 540 x 960 window. Its ZIP, file hashes and exclusion of test assemblies were verified. All 2,162 build inputs matched the isolated candidate; all 1,416 protected files remain unchanged. Main Unity stayed idle on Bootstrap. See docs/windows-preview.md and Logs/WindowsBuild/2026-10-22/ for exact artifacts, captures, shader warnings and limits. No gameplay source or package changes were required for this build continuation.
+
+## Farm readiness and recovery feedback, 2026-10-22
+
+FarmRecoverySummary derives missing HP, learned move uses and affected companion counts from read-only progress. SanctuaryScreen shows those counts on all three recovery controls, uses totals on habitat/resident/assignment labels, and committed refill totals or retryable save errors. Known unequipped and cross-element moves count; future records stay preserved. No gameplay/save rules, authored scenes or protected assets changed. All 609 EditMode and 86 standalone Windows tests passed with zero failures/skips. Native Windows captures confirm uses changing 57/60 to 60/60 and an evolved Bramblekin plaque fitting. Six source/test files were applied with backups; main compilation has zero C# errors and all 1,416 protected files remain unchanged. The updated non-development preview is in Builds/Windows/2026-10-22-farm-recovery-v1/. See docs/farm-recovery.md and Logs/FarmRecovery/2026-10-22/ for validation, package hashes and limits.
+
+## Monster skill redesign continuation, 2026-10-22
+
+The 120-skill redesign is applied. Four persistent randomized starting moves and up to four automatic milestone additions respect native element, level, trained stats and produced forms; save schema 10 preserves legacy assignments and unknown records. Explicit cross-element training remains available. Drain uses 180% offence, zero-turn cooldown and 20% actual-damage healing against the retained direct attack's 200% power. Prefabs add independent timing/camera/screen tuning, tactical motifs, recovery audio and bounded interruption cleanup.
+
+Final isolated verification: **816/816 EditMode and 89/89 standalone Windows gameplay tests passed**, zero failures/skips, both Unity exit 0. Actual prefab previews cover 150 frames and 20 contact sheets; all ten elemental impact sheets and representative phase sheets were inspected. All 100 source cues are non-silent and unclipped. The guarded copy applied 482 files with backups; hashes match the validated candidate, all 1,458 protected inputs remain unchanged and there are zero duplicate GUIDs. The player's saves and active main scene were untouched. Main Editor post-copy reload, physical-device behavior, subjective audio audition and frame-time/cold-load benchmarks are not claimed. Evidence is in `Logs/SkillRedesign/2026-10-22/`; see `docs/monster-skills.md` for architecture, compatibility decisions and exact receipts.
+
+## Portrait atlas delivery, 2026-10-22
+
+The previously staged atlas is now applied, with the user's portrait-only correction. Final isolated verification passed **830/830 EditMode and 98/98 standalone Windows gameplay tests**, zero failures/skips, both Unity exit 0. Native captures verify circle/terrain panning, sealed/illuminated unlock, immediate Skip/Cancel and return to the same exploration field/camera. Thirty-two source/scene/art/settings files were applied with backups; all 1,278 monster files, existing skill assets and 2,594 other original inputs are unchanged. World Map keeps its original scene GUID. The open main scene remains Bootstrap; no forced main reload or Play Mode was used. A non-development seven-scene Windows preview built with zero errors at `Builds/Windows/2026-10-22-atlas-portrait-v1/`, including the 120-skill system. See `docs/world-atlas.md`, `docs/windows-preview.md` and `Logs/WorldAtlasPortrait/2026-10-22/` for artifacts, exact receipts and limits.
+
+## Guided exploration delivery, 2026-10-23
+
+The exploration camera/input and guidance update is applied. Verification: **845/845 EditMode**, **103/103 full standalone Windows gameplay**, and **16/16 final native navigation checks** after the last caption refinement, all zero failures/skips and Unity exit 0. Native journeys cover optional branches and return travel without focus helpers, blocked manual gestures, highlighted walking, and camera pause/resume. The guarded copy applied 13 source/test/scene files with backups; original World Map GUID, all 1,278 canonical monster files, world data, skill content and save schema 10 remain intact. Builders/tests used the isolated validation identity; the active main Bootstrap scene and actual player saves were preserved. The non-development seven-scene build is `Builds/Windows/2026-10-23-guided-exploration-v1/`. See `docs/guided-exploration.md`, `docs/windows-preview.md` and `Logs/ExplorationGuidance/2026-10-22/` for exact receipts, captures, review and limits. Main Editor post-copy compilation, physical touch devices and frame-time benchmarks are not claimed.
+
+## Post-battle progression delivery, 2026-10-23
+
+Battle results use immutable `MonsterProgressionRecord` receipts published by
+`WorldSession.LastBattleProgression` only after its existing authoritative save.
+The reusable `ProgressionSequenceController`/`ProgressionCelebrationGraphic` panel
+animates floating EXP, every level boundary, per-level stats/manual points, learned
+skills and sequential actual produced evolutions, with ten-element effects and
+existing skill audio. Stage 5 is Essence only for produced fifth forms. Continue,
+Skip/Cancel, Return, disable/reopen, reduced motion and mute preserve committed
+rewards. Current combat still awards only its victorious active companion; the
+reusable presenter also supports multiple eligible immutable receipts. No save
+schema, eligibility, Data, monster art, original GUID or reward formula changed.
+
+Use explicit `AdventureSceneBuilder.BuildBattleProgressionAndRender` in isolation
+to author only Battle and the reusable `Prefabs/UI/PostBattleProgression.prefab`.
+Do not use broad progression builders merely to refresh this UI. Final validation:
+860/860 EditMode and 107/107 standalone Windows tests, zero failures/skips, exit 0;
+native reward/evolution/queue/lifecycle/save captures; 33 portrait/element renders;
+independent review corrected authored floating EXP placement. Guarded application:
+29 files, all 1,278 canonical monster files preserved, main Bootstrap scene intact.
+The non-development seven-scene Windows x86_64 Mono build succeeded with zero
+errors (existing 485 shader warnings), under `Builds/Windows/2026-10-23-post-battle-progression-v1/`.
+See `docs/post-battle-progression.md`, `docs/windows-preview.md`, and
+`Logs/PostBattleProgression/2026-10-23/`. Actual player saves were not used for
+testing. Main Editor post-copy compilation, physical touch devices, audio listening,
+release-package launch and performance benchmarks remain unverified.
+
+## Sanctuary and Codex delivery, 2026-10-23
+
+`MonsterCodexView` is a dedicated full-screen native Home view, authored by
+`MonsterCodexBuilder` and opened through HomeScreen modal arbitration. All seven
+scene/build indices and the intentional legacy Monster Codex scene are preserved.
+Read-only `MonsterCodexIndex` derives all 50 families, starter/captured/seen states,
+actual forms, habitats and known skills. Nine reusable cards support paged search
+and ten-element/discovery filtering; undiscovered names/art stay concealed.
+Detail pages show actual front/back forms, threshold/reference stats, passives,
+elemental relationships and skill reference, including produced Essence stages.
+No discovery, ownership, training or reward mutation occurs while browsing.
+
+Native popup lifetime (`CodexDropdown`) and search-end-edit frame gating keep
+Cancel at the top overlay. Keyboard/controller focus cannot reach the hidden farm.
+Closing/reopening restores farm pan/focus and recovery state. Existing manual
+points, skills, farm actions and schema 10 remain authoritative and unchanged.
+Use explicit `SanctuaryCodexSceneBuilder.BuildAndRender` in isolation; it authors
+Home only and captures Home/Codex without touching the canonical legacy Codex scene.
+New art/provenance: `Art/Worlds/V5/lanternroot-sanctuary-v5.png` and
+`docs/art/lanternroot-sanctuary-v5.md`; old V4 and all monster content remain intact.
+
+Final verification: 868/868 EditMode, 16/16 focused Editor UI/farm and 116/116
+standalone Windows tests, zero failures/skips. Fifteen authored responsive frames
+and native captures inspected. Independent review's two input findings were
+reproduced and corrected. Guarded application: 30 files, all 1,278 monster files,
+original GUIDs/Data/audio/legacy Codex preserved, active main Bootstrap unchanged.
+Windows x86_64 Mono non-development seven-scene build succeeded with zero errors,
+existing 485 shader warnings. Preview: `Builds/Windows/2026-10-23-sanctuary-codex-v1/`.
+See `docs/sanctuary-codex.md`, `docs/windows-preview.md` and
+`Logs/SanctuaryCodex/2026-10-23/`. Tests/builders use isolated validation identity,
+without actual player saves. Physical devices, main Editor post-copy compilation,
+subjective audio, release-package launch and FPS/memory benchmarks remain untested.
+
+
+## Native skill presentation continuation (2026-10-23)
+
+All 120 original skill prefabs now include four bounded native Particle Systems, two Trail Renderers, a ground Line Renderer and an animated rune accent, with a named recipe for every element/role/behavior. Three shared unlit URP materials and procedural textures avoid additional packages. The original prefab objects/GUIDs, rules, damage, Data, scenes and canonical monster library remain intact. Six hundred unique mono phase textures extend the preserved 100 original cues. BattleCinematicPlayer owns three reused independent audio voices and stage-only camera/actor accents; exact contact, mute, reduced motion and pooled cleanup are retained. Direct target ribbons are gated to contact. Native sampling observed a peak112 particles under budget192 and zero managed allocations after warm-up across every skill; desktop sampling excludes GPU/uGUI costs and physical-phone validation remains open. Explicit NativeSkillVfxSceneBuilder upgrades existing prefabs only in the isolated validation identity; the full elemental asset builder invokes it too. See docs/skill-vfx.md and Logs/SkillVfx/2026-10-23 for individual audits, render/gallery/movie evidence, regression suites, build receipts and the MCP launcher restriction.

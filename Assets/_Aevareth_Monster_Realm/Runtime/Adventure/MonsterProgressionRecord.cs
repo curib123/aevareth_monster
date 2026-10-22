@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>Read-only presentation receipt. Creating or playing it never awards or saves anything.</summary>
+    public sealed class MonsterProgressionRecord
+    {
+        public string MonsterId { get; }
+        public string DisplayName { get; }
+        public MapElement Element { get; }
+        public int BeforeExperience { get; }
+        public int AfterExperience { get; }
+        public int EarnedExperience => AfterExperience - BeforeExperience;
+        public int BeforeLevel => MonsterGrowth.LevelFromExperience(BeforeExperience);
+        public int FinalLevel => MonsterGrowth.LevelFromExperience(AfterExperience);
+        public int InitialStage { get; }
+        public int FinalStage { get; }
+        public int PointsEarned { get; }
+        public int FreeStatPoints { get; }
+        public MonsterStats BeforeStats { get; }
+        public MonsterStats AfterStats { get; }
+        public UnityEngine.Sprite BeforePortrait { get; }
+        public UnityEngine.Sprite AfterPortrait { get; }
+        public IReadOnlyList<ProgressionLevelStep> Levels { get; }
+        public IReadOnlyList<ProgressionEvolutionStep> Evolutions { get; }
+        public IReadOnlyList<BattleSkill> NewSkills { get; }
+
+        public static MonsterProgressionRecord Create(MonsterDefinition monster, WorldProgress before, WorldProgress after)
+        {
+            if (before == null || after == null) throw new ArgumentNullException(nameof(before));
+            var previous = new HashSet<string>(before.GetKnownSkillIds(monster), StringComparer.Ordinal);
+            var skills = new List<BattleSkill>();
+            foreach (string id in after.GetKnownSkillIds(monster))
+            {
+                BattleSkill skill = BattleSkills.Find(id);
+                if (skill != null && !previous.Contains(id)) skills.Add(skill);
+            }
+            return new MonsterProgressionRecord(monster, before.GetMonsterExperience(monster.Id),
+                after.GetMonsterExperience(monster.Id), after.GetAllocation(monster.Id), skills);
+        }
+
+        /// <summary>Read-only authoring sample using exactly the same thresholds and stats as saved receipts.</summary>
+        public static MonsterProgressionRecord Preview(MonsterDefinition monster, int before, int after) =>
+            new MonsterProgressionRecord(monster, before, after, default, new List<BattleSkill>());
+
+        private MonsterProgressionRecord(MonsterDefinition monster, int before, int after,
+            StatAllocation allocation, List<BattleSkill> skills)
+        {
+            if (monster == null) throw new ArgumentNullException(nameof(monster));
+            BeforeExperience = Math.Max(0, Math.Min(MonsterGrowth.MaxExperience, before));
+            AfterExperience = Math.Max(BeforeExperience, Math.Min(MonsterGrowth.MaxExperience, after));
+            MonsterId = monster.Id; DisplayName = monster.DisplayName; Element = monster.Element;
+            InitialStage = monster.GetEvolutionStage(BeforeLevel); FinalStage = monster.GetEvolutionStage(FinalLevel);
+            BeforePortrait = monster.GetFrontForLevel(BeforeLevel); AfterPortrait = monster.GetFrontForLevel(FinalLevel);
+            BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
+            AfterStats = MonsterStats.For(monster, FinalLevel, allocation);
+            int forms = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
+            PointsEarned = MonsterGrowth.PointBudget(FinalLevel, forms) - MonsterGrowth.PointBudget(BeforeLevel, forms);
+            FreeStatPoints = Math.Max(0, MonsterGrowth.PointBudget(FinalLevel, forms) - allocation.Total);
+            NewSkills = skills.AsReadOnly();
+            var levels = new List<ProgressionLevelStep>();
+            var evolutions = new List<ProgressionEvolutionStep>();
+            var notified = new HashSet<string>(StringComparer.Ordinal);
+            for (int level = BeforeLevel + 1; level <= FinalLevel; level++)
+            {
+                var unlocked = new List<BattleSkill>();
+                MonsterStats stats = MonsterStats.For(monster, level, allocation);
+                foreach (BattleSkill skill in skills)
+                    if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats))
+                    { unlocked.Add(skill); notified.Add(skill.Id); }
+                int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
+                levels.Add(new ProgressionLevelStep(level - 1, level, MonsterStats.For(monster, level - 1, allocation),
+                    stats, points, unlocked.AsReadOnly()));
+                if (monster.GetEvolutionStage(level) > monster.GetEvolutionStage(level - 1))
+                    evolutions.Add(new ProgressionEvolutionStep(monster.GetEvolutionStage(level - 1),
+                        monster.GetEvolutionStage(level), level, monster.GetFrontForLevel(level - 1),
+                        monster.GetFrontForLevel(level), MonsterStats.For(monster, level - 1, allocation), stats));
+            }
+            Levels = levels.AsReadOnly(); Evolutions = evolutions.AsReadOnly();
+        }
+    }
+
+    public sealed class ProgressionLevelStep
+    {
+        public int BeforeLevel { get; }
+        public int Level { get; }
+        public MonsterStats BeforeStats { get; }
+        public MonsterStats AfterStats { get; }
+        public int PointsEarned { get; }
+        public IReadOnlyList<BattleSkill> NewSkills { get; }
+        internal ProgressionLevelStep(int before, int level, MonsterStats oldStats, MonsterStats stats,
+            int points, IReadOnlyList<BattleSkill> skills)
+        { BeforeLevel=before; Level=level; BeforeStats=oldStats; AfterStats=stats; PointsEarned=points; NewSkills=skills; }
+    }
+
+    public sealed class ProgressionEvolutionStep
+    {
+        public int BeforeStage { get; }
+        public int Stage { get; }
+        public int Level { get; }
+        public UnityEngine.Sprite BeforePortrait { get; }
+        public UnityEngine.Sprite AfterPortrait { get; }
+        public MonsterStats BeforeStats { get; }
+        public MonsterStats AfterStats { get; }
+        internal ProgressionEvolutionStep(int before, int stage, int level, UnityEngine.Sprite oldArt,
+            UnityEngine.Sprite art, MonsterStats oldStats, MonsterStats stats)
+        { BeforeStage=before; Stage=stage; Level=level; BeforePortrait=oldArt; AfterPortrait=art; BeforeStats=oldStats; AfterStats=stats; }
+    }
+}

@@ -1,0 +1,96 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Aevareth.Adventure
+{
+    public enum CodexDiscovery { All, Discovered, Owned, Undiscovered }
+
+    /// <summary>A read-only encyclopedia snapshot; browsing cannot grant discovery, ownership or growth.</summary>
+    public sealed class MonsterCodexIndex
+    {
+        public IReadOnlyList<MonsterCodexEntry> Entries { get; }
+        public int DiscoveredCount { get; }
+        public int OwnedCount { get; }
+        public MonsterCodexIndex(MonsterDefinition[] catalog, MapDefinition[] maps, WorldProgress progress, string starterId)
+        {
+            progress=progress??new WorldProgress();
+            var owned=new HashSet<string>(progress.CapturedMonsterIds,StringComparer.Ordinal);
+            if(!string.IsNullOrEmpty(starterId))owned.Add(starterId);
+            var unique=new Dictionary<string,MonsterDefinition>(StringComparer.Ordinal);
+            foreach(var monster in catalog??Array.Empty<MonsterDefinition>())
+                if(monster!=null&&!string.IsNullOrEmpty(monster.Id)&&!unique.ContainsKey(monster.Id))unique.Add(monster.Id,monster);
+            var entries=new List<MonsterCodexEntry>();
+            foreach(var monster in unique.Values.OrderBy(m=>m.Id,StringComparer.Ordinal))
+            {
+                bool isOwned=owned.Contains(monster.Id),discovered=isOwned||progress.HasSeenMonster(monster.Id);
+                var habitats=new SortedSet<string>(StringComparer.Ordinal);
+                if(discovered)foreach(var map in maps??Array.Empty<MapDefinition>())
+                {
+                    if(map==null)continue;
+                    bool found=(map.EncounterPool??Array.Empty<MonsterDefinition>()).Any(m=>m!=null&&m.Id==monster.Id);
+                    foreach(var node in map.Nodes??Array.Empty<MapNodeDefinition>())
+                        if(node!=null&&node.Trigger==NodeTrigger.Wild&&(node.WildPool??Array.Empty<MonsterDefinition>()).Any(m=>m!=null&&m.Id==monster.Id))found=true;
+                    if(found)habitats.Add(string.IsNullOrEmpty(map.DisplayName)?map.Id:map.DisplayName);
+                }
+                entries.Add(new MonsterCodexEntry(entries.Count+1,monster,discovered,isOwned,habitats,progress));
+                if(discovered)DiscoveredCount++;
+                if(isOwned)OwnedCount++;
+            }
+            Entries=entries.AsReadOnly();
+        }
+        public IReadOnlyList<MonsterCodexEntry> Query(string search,int element=-1,CodexDiscovery filter=CodexDiscovery.All)
+        {
+            string query=(search??string.Empty).Trim();var result=new List<MonsterCodexEntry>();
+            foreach(var entry in Entries)
+            {
+                if(element>=0&&(int)entry.Monster.Element!=element)continue;
+                if(filter==CodexDiscovery.Discovered&&!entry.Discovered||filter==CodexDiscovery.Owned&&!entry.Owned||filter==CodexDiscovery.Undiscovered&&entry.Discovered)continue;
+                if(query.Length>0&&(!entry.Discovered||entry.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)<0))continue;
+                result.Add(entry);
+            }
+            return result.AsReadOnly();
+        }
+    }
+    public sealed class MonsterCodexEntry
+    {
+        public int Number { get; }
+        public string Id=>Monster.Id;
+        public MonsterDefinition Monster { get; }
+        public bool Discovered { get; }
+        public bool Owned { get; }
+        public string DisplayName=>Discovered?(string.IsNullOrEmpty(Monster.DisplayName)?Id:Monster.DisplayName):"Unknown creature";
+        public string HabitatSummary { get; }
+        public int CompanionLevel { get; }
+        public IReadOnlyList<MonsterCodexForm> Forms { get; }
+        public IReadOnlyList<BattleSkill> KnownSkills { get; }
+        internal MonsterCodexEntry(int number,MonsterDefinition monster,bool discovered,bool owned,IEnumerable<string> habitats,WorldProgress progress)
+        {
+            Number=number;Monster=monster;Discovered=discovered;Owned=owned;
+            HabitatSummary=discovered?(string.Join(" · ",habitats)):string.Empty;
+            CompanionLevel=owned?progress.GetMonsterLevel(Id):1;
+            var forms=new List<MonsterCodexForm>();
+            if(discovered)
+            {
+                // Derive milestones through the authoritative stage function rather than another threshold table.
+                int stage=0;
+                for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
+                    if(monster.GetEvolutionStage(level)>stage)
+                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level)));}
+            }
+            Forms=forms.AsReadOnly();
+            var skills=new List<BattleSkill>();
+            if(owned)foreach(string id in progress.GetKnownSkillIds(monster)){var skill=BattleSkills.Find(id);if(skill!=null)skills.Add(skill);}
+            KnownSkills=skills.AsReadOnly();
+        }
+    }
+    public sealed class MonsterCodexForm
+    {
+        public int Stage { get; }
+        public int Level { get; }
+        public Sprite Front { get; }
+        public Sprite Back { get; }
+        internal MonsterCodexForm(int stage,int level,Sprite front,Sprite back){Stage=stage;Level=level;Front=front;Back=back;}
+    }
+}

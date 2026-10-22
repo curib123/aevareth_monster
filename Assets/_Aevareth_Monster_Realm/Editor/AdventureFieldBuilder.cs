@@ -36,11 +36,11 @@ namespace Aevareth.Editor
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.viewport = viewport.rectTransform;
             scroll.content = content;
-            scroll.horizontal = scroll.vertical = true;
+            scroll.horizontal = scroll.vertical = false;
             scroll.movementType = ScrollRect.MovementType.Clamped;
-            scroll.inertia = true;
+            scroll.inertia = false;
             scroll.decelerationRate = 0.12f;
-            scroll.scrollSensitivity = 70f;
+            scroll.scrollSensitivity = 0f;
             var camera = viewport.gameObject.AddComponent<AdventureFieldCamera>();
             camera.Configure(scroll);
 

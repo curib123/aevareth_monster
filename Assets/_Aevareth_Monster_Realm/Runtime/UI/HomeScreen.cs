@@ -27,6 +27,8 @@ namespace Aevareth.UI
         [SerializeField] private Button _returnToTitleButton;
         [SerializeField] private Text _errorLabel;
         [SerializeField] private CompanionCollectionView _collectionView;
+        [SerializeField] private MonsterCodexView _codexView;
+        [SerializeField] private Button _codexButton;
         [SerializeField] private MonsterDefinition[] _monsterCatalog = Array.Empty<MonsterDefinition>();
         [SerializeField] private string _characterScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Character Creation/Character Creation.unity";
@@ -37,10 +39,11 @@ namespace Aevareth.UI
         private Button _listeningExploreButton;
         private Button _listeningTitleButton;
         private Button _listeningCompanionsButton;
+        private Button _listeningCodexButton;
         private bool _isLoading;
 
         public CompanionCollectionView CollectionView => _collectionView;
-        public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) ||
+        public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen);
 
         private void OnEnable()
@@ -60,6 +63,7 @@ namespace Aevareth.UI
         private void OnDisable()
         {
             CloseCompanions();
+            if (_codexView != null) _codexView.Close();
             UnbindButtons();
         }
 
@@ -76,6 +80,7 @@ namespace Aevareth.UI
             ShowError(string.Empty);
             _collectionView.Open(root.World, root.Profile.StarterId, _monsterCatalog,
                 RefreshParty, OnCollectionClosed);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
         }
 
         public void CloseCompanions()
@@ -83,9 +88,25 @@ namespace Aevareth.UI
             if (_collectionView != null) _collectionView.Close();
         }
 
+        public void OpenCodex()
+        {
+            if (_isLoading || IsCollectionOpen || _codexView == null) return;
+            AppRoot root=GetRoot();SetControlsInteractable(false);ShowError(string.Empty);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.Scroll.StopMovement();
+            _codexView.Open(root.World,root.Profile.StarterId,()=>
+            {
+                SetControlsInteractable(!_isLoading);
+                if (TryGetComponent<SanctuaryScreen>(out var currentFarm)) currentFarm.RefreshInputState();
+                if(isActiveAndEnabled&&EventSystem.current!=null&&_codexButton!=null)
+                    EventSystem.current.SetSelectedGameObject(_codexButton.gameObject);
+            });
+            if (farm != null) farm.RefreshInputState();
+        }
+
         private void OnCollectionClosed()
         {
             SetControlsInteractable(!_isLoading);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
             if (isActiveAndEnabled && EventSystem.current != null && _companionsButton != null)
                 EventSystem.current.SetSelectedGameObject(_companionsButton.gameObject);
         }
@@ -187,6 +208,7 @@ namespace Aevareth.UI
             if (_exploreButton != null) _exploreButton.interactable = interactable;
             if (_returnToTitleButton != null) _returnToTitleButton.interactable = interactable;
             if (_companionsButton != null) _companionsButton.interactable = interactable;
+            if (_codexButton != null) _codexButton.interactable = interactable;
         }
 
         private void ShowError(string message)
@@ -200,6 +222,8 @@ namespace Aevareth.UI
             _listeningEditButton = _editPartyButton;
             _listeningExploreButton = _exploreButton;
             _listeningCompanionsButton = _companionsButton;
+            _listeningCodexButton = _codexButton;
+            if (_listeningCodexButton != null) _listeningCodexButton.onClick.AddListener(OpenCodex);
             if (_listeningCompanionsButton != null) _listeningCompanionsButton.onClick.AddListener(OpenCompanions);
             if (_listeningExploreButton != null) _listeningExploreButton.onClick.AddListener(Explore);
             if (_listeningEditButton != null) _listeningEditButton.onClick.AddListener(EditParty);
@@ -213,9 +237,11 @@ namespace Aevareth.UI
             if (_listeningExploreButton != null) _listeningExploreButton.onClick.RemoveListener(Explore);
             if (_listeningTitleButton != null) _listeningTitleButton.onClick.RemoveListener(ReturnToTitle);
             if (_listeningCompanionsButton != null) _listeningCompanionsButton.onClick.RemoveListener(OpenCompanions);
+            if (_listeningCodexButton != null) _listeningCodexButton.onClick.RemoveListener(OpenCodex);
             _listeningEditButton = _listeningTitleButton = null;
             _listeningExploreButton = null;
             _listeningCompanionsButton = null;
+            _listeningCodexButton = null;
         }
     }
 }

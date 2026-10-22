@@ -158,9 +158,9 @@ namespace Aevareth.Editor
 
                 GameObject[] legacyMapObjects = content.Cast<Transform>().Select(child => child.gameObject).ToArray();
                 WorldSelectionView worldSelection = WorldSelectionBuilder.Build(content, maps, wanderer);
-                RectTransform fieldHost = CreateRect("Full Screen Exploration", canvas.transform);
+                RectTransform fieldHost = CreateRect("Full Screen Exploration", content);
                 Stretch(fieldHost);
-                fieldHost.SetSiblingIndex(content.GetSiblingIndex());
+                fieldHost.SetAsLastSibling();
                 AdventureFieldView fieldView = AdventureFieldBuilder.Build(fieldHost, screen);
 
                 Image modalOverlay = CreateImage("Map Modal Overlay", content, null);
@@ -218,6 +218,8 @@ namespace Aevareth.Editor
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).Where(monster => monster != null).ToArray());
                 Set(serialized, "_hud", hud);
                 Set(serialized, "_fieldView", fieldView);
+                WorldUnlockReveal unlock=WorldUnlockBuilder.Build(content);
+                Set(serialized, "_worldUnlock", unlock);
                 Set(serialized, "_worldSelection", worldSelection);
                 SetArray(serialized, "_legacyMapObjects", legacyMapObjects);
                 Set(serialized, "_collectionView", collection);

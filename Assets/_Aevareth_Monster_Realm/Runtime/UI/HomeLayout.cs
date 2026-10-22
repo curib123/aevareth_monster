@@ -40,6 +40,8 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            // SanctuaryScreen owns resize-aware farm layout. Avoid forcing its canvas every frame.
+            if (TryGetComponent<SanctuaryScreen>(out _)) return;
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||

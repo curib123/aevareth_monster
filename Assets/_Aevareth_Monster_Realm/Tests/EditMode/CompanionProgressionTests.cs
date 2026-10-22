@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
 
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(9));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(10));
             var loaded = new WorldSession(_savePath);
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
+        [TestCase("{\"version\":11,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
         [TestCase("{\"version\":4,\"activeMonsterId\":\"leaf\\nkit\"}")]
         public void CorruptFutureAndInvalidVersionFourSelectionCannotBeOverwritten(string document)
         {
@@ -234,6 +234,7 @@ namespace Aevareth.Tests.EditMode
             Begin(session, map);
             Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, new[] { starter }), Is.True);
             Assert.That(session.ResolveEncounter(false, false), Is.True);
+            Assert.That(session.LastBattleProgression, Is.Empty);
             Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.Zero);
             Assert.That(session.Progress.Coins, Is.Zero);
             Assert.That(session.Progress.HasCompleted(map.Id, "battle"), Is.False);
@@ -242,9 +243,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, new[] { starter }), Is.True);
             session.CancelEncounter();
             Assert.That(session.ResolveEncounter(true, false), Is.False);
+            Assert.That(session.LastBattleProgression, Is.Empty);
             Begin(session, map);
             Assert.That(session.ResolveEncounter(true, false), Is.True);
             Assert.That(session.Progress.MonsterExperience, Is.Empty);
+            Assert.That(session.LastBattleProgression, Is.Empty, "An unbound legacy victory has no eligible participant.");
             Assert.That(session.Progress.Coins, Is.EqualTo(11));
         }
 
@@ -262,6 +265,7 @@ namespace Aevareth.Tests.EditMode
             Directory.CreateDirectory(_savePath);
 
             Assert.That(session.ResolveEncounter(true, true), Is.False);
+            Assert.That(session.LastBattleProgression, Is.Empty, "Failed writes cannot publish an earned reward for animation.");
             Assert.That(session.Progress, Is.SameAs(progress));
             Assert.That(session.Encounter, Is.SameAs(encounter));
             Assert.That(session.Encounter.CompanionId, Is.EqualTo(starter.Id));
@@ -275,12 +279,16 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_savePath);
             Assert.That(session.ResolveEncounter(true, true), Is.True);
             Assert.That(session.Encounter, Is.Null);
+            Assert.That(session.LastBattleProgression, Has.Count.EqualTo(1));
+            Assert.That(session.LastBattleProgression[0].MonsterId, Is.EqualTo(starter.Id), "Capture initialization is not participant EXP.");
+            Assert.That(session.LastBattleProgression[0].EarnedExperience, Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(session.Progress.GetMonsterExperience(enemy.Id), Is.EqualTo(MonsterGrowth.ExperienceForLevel(5)));
             Assert.That(session.Progress.CapturedMonsterIds, Is.EqualTo(new[] { enemy.Id }));
             Assert.That(session.Progress.Coins, Is.EqualTo(11));
             Assert.That(session.Progress.HasCompleted(map.Id, "battle"), Is.True);
             Assert.That(session.ResolveEncounter(true, true), Is.False);
+            Assert.That(session.LastBattleProgression, Has.Count.EqualTo(1), "Retrying a committed result cannot append a duplicate receipt.");
             Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
             Assert.That(Directory.GetFiles(_directory, "*.tmp-*").Length, Is.Zero);
         }

@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1)] [TestCase(2)] [TestCase(3)] [TestCase(4)] [TestCase(5)]
-        public void OlderSavesLoadFacingForwardWithoutRewritingAndUpgradeToNine(int version)
+        public void OlderSavesLoadFacingForwardWithoutRewritingAndUpgradeToTen(int version)
         {
             string original = "{\"version\":" + version + ",\"currentMapId\":\"forest\",\"capturedMonsterIds\":[\"unknown-species\"]}";
             File.WriteAllText(_path, original);
@@ -40,11 +40,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.DepletedWildNodes, Is.Empty);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Assert.That(session.Save(), Is.True);
-            Assert.That(File.ReadAllText(_path), Does.Contain("\"version\": 9"));
+            Assert.That(File.ReadAllText(_path), Does.Contain("\"version\": 10"));
             Assert.That(new WorldSession(_path).Progress.HasSeenMonster("unknown-species"), Is.True);
         }
 
-        [TestCase("{\"version\":10}")]
+        [TestCase("{\"version\":11}")]
         [TestCase("{\"version\":6,\"currentNodes\":[{\"mapId\":\"forest\",\"nodeId\":\"entry\",\"facing\":-1}]}")]
         [TestCase("{\"version\":6,\"currentNodes\":[{\"mapId\":\"forest\",\"nodeId\":\"entry\",\"facing\":4}]}")]
         [TestCase("{\"version\":6,\"depletedWildNodes\":[\"broken-key\"]}")]

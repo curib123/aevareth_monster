@@ -54,7 +54,7 @@ namespace Aevareth.Tests.EditMode
             var session=new WorldSession(_path);
             foreach(MapElement element in Elements.All)
             {
-                var skills=BattleSkills.NativeLearnset(element); int[] limits={25,15,10,10,10,5};
+                var skills=BattleSkills.NativeLearnset(element); int[] limits={25,15,10,10,10,5,25,15,10,10,10,5};
                 for(int i=0;i<skills.Count;i++)
                 { Assert.That(Capacity(skills[i]),Is.EqualTo(limits[i])); Assert.That(Call<int>(session.Progress,"GetSkillUses",_player.Id,skills[i]),Is.EqualTo(limits[i])); }
             }

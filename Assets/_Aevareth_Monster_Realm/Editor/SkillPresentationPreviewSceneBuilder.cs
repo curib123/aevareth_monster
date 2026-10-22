@@ -49,8 +49,8 @@ namespace Aevareth.Editor
                 var catalog = cinematic.FindProperty("_catalog").objectReferenceValue as BattleSkillPresentationCatalog;
                 var effectRoot = cinematic.FindProperty("_effectRoot").objectReferenceValue as RectTransform;
                 var arena = cinematic.FindProperty("_arena").objectReferenceValue as RectTransform;
-                if (catalog == null || catalog.Count != 60 || effectRoot == null || arena == null || !effectRoot.IsChildOf(arena))
-                    throw new InvalidOperationException("The authored Battle scene must reference all 60 skill prefabs inside its arena.");
+                if (catalog == null || catalog.Count != BattleSkills.All.Count || effectRoot == null || arena == null || !effectRoot.IsChildOf(arena))
+                    throw new InvalidOperationException("The authored Battle scene must reference all skill prefabs inside its arena.");
                 var view = new SerializedObject(screen);
                 Image casterArt = view.FindProperty("_playerArt").objectReferenceValue as Image;
                 Image targetArt = view.FindProperty("_enemyArt").objectReferenceValue as Image;
@@ -93,8 +93,7 @@ namespace Aevareth.Editor
                                 throw new InvalidOperationException("Actual skill prefab has no rune image: " + skill.Id);
                             for (int phaseIndex = 0; phaseIndex < Phases.Length; phaseIndex++)
                             {
-                                // All 60 impacts plus the four-phase first ranged cast for every element.
-                                if (index != 0 && phaseIndex != 2) continue;
+                                // Every authored move is inspected at all four presentation phases.
                                 float phase = Phases[phaseIndex];
                                 string phaseName = PhaseNames[phaseIndex];
                                 string path = Path.Combine(elementOutput, skill.Id + "-" + phaseName + ".png");
@@ -108,7 +107,7 @@ namespace Aevareth.Editor
                                     to = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ?
                                         from : layout.VisualCenter(targetArt);
                                     // Sample after PortraitFrame and CanvasScaler changes, so no layout reset erases the effect.
-                                    instance.Sample(from, to, phase, false, false);
+                                    instance.Sample(from, to, instance.LocalTime(phase), false, false);
                                 });
                                 Mesh mesh = instance.Graphic.canvasRenderer.GetMesh();
                                 if (mesh == null || mesh.vertexCount == 0)
@@ -116,9 +115,9 @@ namespace Aevareth.Editor
                                 manifest.Frames.Add(new CaptureFrame
                                 {
                                     SkillId = skill.Id, Element = Elements.DisplayName(element), Kind = skill.Kind.ToString(),
-                                    Phase = phaseName, NormalizedTime = phase, Seconds = phase * instance.Duration,
-                                    DurationSeconds = instance.Duration, ReleaseSeconds = instance.Duration * 0.27f,
-                                    ImpactSeconds = instance.Duration * 0.53f, Prefab = AssetDatabase.GetAssetPath(prefab),
+                                    Phase = phaseName, NormalizedTime = instance.LocalTime(phase), Seconds = instance.LocalTime(phase) * instance.Duration,
+                                    DurationSeconds = instance.Duration, ReleaseSeconds = instance.Duration * instance.ReleaseTime,
+                                    ImpactSeconds = instance.Duration * instance.ContactTime, Prefab = AssetDatabase.GetAssetPath(prefab),
                                     Artwork = AssetDatabase.GetAssetPath(prefab.Artwork), Image = path,
                                     From = from, To = to, VertexCount = mesh.vertexCount
                                 });
@@ -128,7 +127,7 @@ namespace Aevareth.Editor
                         }
                         finally { UnityEngine.Object.DestroyImmediate(created); }
                     }
-                    WriteContactSheet(impacts, 3, Path.Combine(output, elementName + "-six-skill-impacts.png"));
+                    WriteContactSheet(impacts, 3, Path.Combine(output, elementName + "-twelve-skill-impacts.png"));
                     WriteContactSheet(phases, 2, Path.Combine(output, elementName + "-four-cast-phases.png"));
                 }
                 File.WriteAllText(Path.Combine(output, "actual-prefab-capture-manifest.json"), JsonUtility.ToJson(manifest, true));
@@ -189,25 +188,25 @@ namespace Aevareth.Editor
             foreach (BattleSkill skill in BattleSkills.All)
             {
                 BattleSkillPresentation prefab = catalog.Find(skill.Id);
-                for (int phase = 0; phase < 4; phase++)
+                for (int phase = 0; phase < 5; phase++)
                 {
-                    AudioClip clip = prefab.Cue(phase);
+                    AudioClip clip = phase == 4 ? prefab.RecoveryCue : prefab.Cue(phase);
                     if (clip == null) throw new InvalidOperationException("Missing authored audio cue " + phase + " for " + skill.Id);
                     string path = AssetDatabase.GetAssetPath(clip);
                     if (!cues.Add(path)) continue;
                     audition.Append(Elements.DisplayName(skill.Element)).Append(',')
-                        .Append(phase == 0 ? "charge" : phase == 1 ? "release" : phase == 2 ? "impact" : "block").Append(',')
+                        .Append(phase == 0 ? "charge" : phase == 1 ? "release" : phase == 2 ? "impact" : phase == 3 ? "block" : "recovery").Append(',')
                         .Append(clip.length.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)).Append(',').Append(path).Append('\n');
                 }
             }
             File.WriteAllText(Path.Combine(output, "original-audio-audition.csv"), audition.ToString());
             File.WriteAllText(Path.Combine(output, "capture-provenance.txt"),
                 "Actual Battle scene + serialized skill prefab catalog. Every frame instantiates a production prefab and its authored rune image.\n" +
-                "90 frames: 60 skill impacts plus charge/release/recovery for the first ranged move of each element. 20 contact sheets.\n" +
-                "Samples: charge .17, release .40, impact .56, recovery .78. Live release begins at .27; contact at .53; cast lengths 1.18–1.50 seconds.\n" +
+                "480 frames: charge, release, impact and recovery for all 120 skills. 20 contact sheets.\n" +
+                "Samples: charge .17, release .40, impact .56, recovery .78. Per-prefab phases are recorded in the manifest; cast lengths 1.18–1.50 seconds.\n" +
                 "These are static native uGUI timeline samples. They do not capture live camera choreography or audio playback. No combat turn or save is started.\n" +
-                "Glyphs are original procedural PNGs; effects are original native uGUI geometry. WAVs are original deterministic layered mono PCM synthesized by ElementalSkillAssetBuilder. No reference-video audio is copied.\n" +
-                "Auditory review: play a live ranged/direct/shield cast per element, then a blocked cast; check phase transitions, direct pitch .93 / shield pitch 1.08, mute, interruption and device volume. CSV lists all 40 source cues.\n");
+                "Glyphs are original procedural PNGs; effects combine retained native uGUI geometry with Particle System, Trail Renderer, Line Renderer, Animator and the shared Elemental Cast shader. WAVs are 600 original deterministic layered mono PCM textures synthesized by NativeSkillSoundBuilder; the 100 original source cues remain preserved.\n" +
+                "Auditory review: play a live ranged/direct/shield cast per element, then a blocked cast; check phase transitions, mute, interruption and device volume. CSV lists all 600 authored cues. Physical-device audio remains untested.\n");
         }
 
         [Serializable]

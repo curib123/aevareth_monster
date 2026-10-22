@@ -180,17 +180,17 @@ namespace Aevareth.Tests.EditMode
             WorldSession session = SessionAtLevel(1);
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, null, null);
             Button("CompanionTrainingSkillsTab").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(60));
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
             BattleSkill locked = BattleSkills.All.First(skill => skill.UnlockLevel == 40);
             Assert.That(Button("TrainSkill_" + locked.Id).interactable, Is.True, "Locked move descriptions must remain reachable by controller.");
             string original = File.ReadAllText(_path);
             Button("TrainSkill_" + locked.Id).onClick.Invoke();
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Button("TrainingElementFilter").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(6));
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(12));
             Assert.That(Text("TrainingElementFilterLabel").text, Does.Contain("LAND"));
             for (int i = 0; i < 10; i++) Button("TrainingElementFilter").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(60));
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
         }
 
         [Test]

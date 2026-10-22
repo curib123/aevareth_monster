@@ -90,7 +90,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(Find<Button>("TrainingClearSearch"));
             Assert.That(search.text, Is.Empty);
             Assert.That(search.isFocused, Is.True, "Clear must return to the stable search field without rebuilding it.");
-            Assert.That(collection.TrainingView.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(60));
+            Assert.That(collection.TrainingView.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
             yield return Type(search, "nothing matches this name");
             Assert.That(Find<Text>("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.True);
             yield return Click(Find<Button>("TrainingResetFilters"));

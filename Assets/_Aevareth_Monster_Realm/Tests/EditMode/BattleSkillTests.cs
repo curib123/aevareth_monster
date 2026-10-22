@@ -20,7 +20,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryElementHasFourStableReadOnlyStartingMovesAndSixNativeMoves()
+        public void EveryElementHasFourStableReadOnlyStartingMovesAndTwelveNativeMoves()
         {
             foreach (MapElement element in Elements.All)
             {
@@ -36,7 +36,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
                 Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(6));
+                Assert.That(native, Has.Count.EqualTo(12));
                 Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
                 Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
                 Assert.That(native[5].UnlockLevel, Is.EqualTo(40));
@@ -45,10 +45,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CatalogContainsSixtyUniqueCanonicalIdsAndRejectsUnknownElements()
+        public void CatalogContainsOneHundredTwentyUniqueCanonicalIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(60));
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(60));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(120));
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(120));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));

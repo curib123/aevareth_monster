@@ -29,6 +29,8 @@ namespace Aevareth.Adventure
             public SkillData[] learnedSkills;
             public SkillData[] equippedSkills;
             public SkillUseData[] skillUses;
+            public int skillSeed;
+            public SkillSeedData[] monsterSkillSeeds;
         }
 
         [Serializable]
@@ -84,7 +86,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 9 ||
+                if (data == null || data.version < 1 || data.version > 10 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -96,7 +98,8 @@ namespace Aevareth.Adventure
                     (data.version >= 7 && (!ValidHealth(data.monsterHealth) || !ValidFarm(data.farmSlots))) ||
                     (data.version >= 8 && (!ValidAllocations(data.statAllocations) ||
                         !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))) ||
-                    (data.version >= 9 && !ValidSkillUses(data.skillUses)))
+                    (data.version >= 9 && !ValidSkillUses(data.skillUses)) ||
+                    (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -122,7 +125,8 @@ namespace Aevareth.Adventure
                     data.version >= 8 ? ReadAllocations(data.statAllocations) : null,
                     data.version >= 8 ? ReadLearnedSkills(data.learnedSkills) : null,
                     data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null,
-                    data.version >= 9 ? ReadSkillUses(data.skillUses) : null);
+                    data.version >= 9 ? ReadSkillUses(data.skillUses) : null,
+                    data.version >= 10 ? data.skillSeed : 0, data.version >= 10 ? ReadSkillSeeds(data.monsterSkillSeeds) : null);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -645,8 +649,14 @@ namespace Aevareth.Adventure
             if (victory)
             {
                 if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
+                bool firstVictory=!Progress.HasCompleted(Encounter.Map.Id,Encounter.Node.Id);
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 updated.Complete(Encounter.Map, Encounter.Node);
+                if(firstVictory && Encounter.Node.Trigger==NodeTrigger.Boss)
+                {
+                    updated.GrantStoryFlag(WorldUnlockEarnedFlag(Encounter.Map.Id,Encounter.Node.Id));
+                    SnapshotWorldUnlockHistory(Progress,updated,Encounter.Map.Id,Encounter.Node.Id);
+                }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
                 if (!string.IsNullOrEmpty(Encounter.CompanionId))
                     updated.AddMonsterExperience(Encounter.CompanionId,
@@ -661,6 +671,12 @@ namespace Aevareth.Adventure
                     Encounter.Enemy.Id != Encounter.CompanionId && Encounter.Enemy.Id != Encounter.StarterId)
                     updated.InitializeMonsterExperience(Encounter.Enemy.Id, Encounter.Level);
             }
+            if (captured && Encounter.Enemy.Id != Encounter.StarterId && !WasCaptured(Encounter.Enemy.Id))
+            {
+                updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
+                updated.MaterializeSkills(Encounter.Enemy);
+            }
+            updated.MaterializeSkills(Encounter.CompanionDefinition);
             if (battle != null && Encounter.CompanionDefinition != null)
             {
                 MonsterDefinition participant = Encounter.CompanionDefinition;
@@ -673,10 +689,16 @@ namespace Aevareth.Adventure
                 updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
                     (long)battle.PlayerHp + Math.Max(0, maximum - battle.PlayerMaxHp)));
             }
+            // Derive presentation before committing, then publish only when the existing atomic save succeeds.
+            // Capture initialization and reserve companions are not battle EXP participants.
+            var progression = new List<MonsterProgressionRecord>();
+            if (victory && Encounter.CompanionDefinition != null)
+                progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
             if (!TrySave(updated))
                 return false;
 
             Progress = updated;
+            LastBattleProgression = progression.AsReadOnly();
             Encounter = null;
             return true;
         }
@@ -771,7 +793,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 9,
+                    version = 10,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -787,7 +809,9 @@ namespace Aevareth.Adventure
                     statAllocations = ToAllocations(progress),
                     learnedSkills = ToLearnedSkills(progress),
                     skillUses = ToSkillUses(progress),
-                    equippedSkills = ToEquippedSkills(progress)
+                    equippedSkills = ToEquippedSkills(progress),
+                    skillSeed = progress.SkillSeed,
+                    monsterSkillSeeds = ToSkillSeeds(progress)
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))

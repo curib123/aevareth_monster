@@ -55,7 +55,7 @@ namespace Aevareth.UI
             }
             Set(_name, skill.DisplayName, Ivory);
             Set(_cost, battle.GetSkillUses(slot) + "/" + skill.MaxUses, Gold);
-            Set(_metadata, Elements.DisplayName(skill.Element).ToUpperInvariant() + " · " + skill.Kind.ToString().ToUpperInvariant(), Quiet);
+            Set(_metadata, Elements.DisplayName(skill.Element).ToUpperInvariant() + " · " + skill.Role.ToString().ToUpperInvariant(), Quiet);
             Set(_effect, EffectHint(skill, battle.PreviewSkillDamage(slot), battle.PlayerMaxHp), Ivory);
             string affinity = AffinityHint(skill, battle.EnemyElement);
             int effectiveness = Elements.EffectivenessPercent(skill.Element, battle.EnemyElement);
@@ -71,8 +71,11 @@ namespace Aevareth.UI
             string turns = skill.DurationTurns + (skill.DurationTurns == 1 ? " turn" : " turns");
             if (skill.Kind == SkillKind.Shield)
             {
-                int shield = (int)Math.Max(1L, (long)Math.Max(1, maximumHp) * 30L / 100L);
-                return "Shield " + shield + " HP (30%) · " + turns;
+                bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
+                int percent = cleansing ? 20 : 30;
+                int shield = (int)Math.Max(1L, (long)Math.Max(1, maximumHp) * percent / 100L);
+                return "Shield " + shield + " HP (" + percent + "%) · " + turns +
+                    (cleansing ? "\nCleanse negative effects" : string.Empty);
             }
             if (skill.Kind == SkillKind.Buff)
             {
@@ -82,8 +85,15 @@ namespace Aevareth.UI
                 return (skill.Status != StatusKind.None ? skill.Status + ": " : string.Empty) + buff + " · " + turns;
             }
             string damage = Math.Max(0, normalHitDamage) + " damage · normal hit";
-            if (skill.Kind != SkillKind.Debuff) return damage;
-            string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/turn" : "Weaken: −25% offence";
+            if (skill.Kind != SkillKind.Debuff)
+            {
+                string trait = skill.Behavior == SkillBehavior.Piercing ? "Pierce: half defence" :
+                    skill.Behavior == SkillBehavior.Drain ? "Drain: 20% damage as HP" :
+                    skill.Behavior == SkillBehavior.Shatter ? "Shatter: breaks shields" : string.Empty;
+                return trait.Length == 0 ? damage : damage + "\n" + trait;
+            }
+            string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/turn" :
+                skill.Status == StatusKind.Sunder ? "Sunder: −25% defence" : "Weaken: −25% offence";
             return damage + "\n" + status + " · " + turns;
         }
 

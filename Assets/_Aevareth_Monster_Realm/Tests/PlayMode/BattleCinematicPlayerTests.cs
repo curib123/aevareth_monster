@@ -191,6 +191,60 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator CustomPrefabTimingControlsTheLiveImpactMarker()
+        {
+            var skill = BattleSkills.ForElement(MapElement.Grass)[0];
+            _catalog.Find(skill.Id).ConfigureSequence(null, .1f, .4f, .7f, .85f, .5f, .1f);
+            IEnumerator cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, false);
+            bool impact = false;
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    if (_player.NormalizedTime < .7f) Assert.That(_player.HasImpacted, Is.False);
+                    if (_player.HasImpacted && !impact)
+                    {
+                        impact = true;
+                        Assert.That(_player.NormalizedTime, Is.EqualTo(.7f).Within(.001f));
+                        Assert.That(_player.ActiveGraphic.NormalizedTime, Is.EqualTo(.53f).Within(.001f));
+                    }
+                    yield return cast.Current;
+                }
+                Assert.That(impact, Is.True);
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
+        [UnityTest]
+        public IEnumerator DisabledTargetClearsAnticipationAndTheCachedCastCanBeReused()
+        {
+            var skill = BattleSkills.ForElement(MapElement.Grass)[0];
+            var prototype = _catalog.Find(skill.Id);
+            var screen = Child("Anticipation", prototype.transform).gameObject.AddComponent<ArenaAnticipationGraphic>();
+            prototype.ConfigureSequence(screen, .08f, .27f, .53f, .76f, .5f, .1f);
+            IEnumerator cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, false);
+            try
+            {
+                while (cast.MoveNext() && _player.NormalizedTime < .2f) yield return cast.Current;
+                var active = _root.GetComponentsInChildren<BattleSkillPresentation>(false)[0];
+                Assert.That(active.Anticipation.Opacity, Is.GreaterThan(0f));
+                _target.gameObject.SetActive(false);
+                Assert.That(cast.MoveNext(), Is.False);
+                Assert.That(active.Anticipation.Opacity, Is.Zero);
+                Assert.That(_player.IsPlaying, Is.False);
+                _target.gameObject.SetActive(true);
+                IEnumerator next = _player.PlaySkill(skill, _caster, _target, null, false, 12, false);
+                try
+                {
+                    Assert.That(next.MoveNext(), Is.True);
+                    Assert.That(_root.GetComponentsInChildren<BattleSkillPresentation>(false)[0], Is.SameAs(active));
+                }
+                finally { (next as System.IDisposable)?.Dispose(); }
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
         private RectTransform Child(string name, Transform parent = null)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();

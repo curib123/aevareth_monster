@@ -21,7 +21,7 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _paddocks = Array.Empty<Button>();
         [SerializeField] private Text[] _paddockLabels = Array.Empty<Text>();
         [SerializeField] private Image[] _residents = Array.Empty<Image>();
-        [SerializeField] private Button _rest, _close, _withdraw, _modalRest, _spring;
+        [SerializeField] private Button _rest, _close, _withdraw, _modalRest, _spring, _recenter;
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         [SerializeField] private Image _residentPreview;
@@ -36,6 +36,8 @@ namespace Aevareth.UI
         private Vector2 _lastSize;
         private Rect _lastSafe;
         private GameObject _lastFocus;
+        private bool _backgroundPaused;
+        private readonly Dictionary<Selectable,bool> _pausedControls = new Dictionary<Selectable,bool>();
         public bool IsAssignmentOpen => _assignmentModal != null && _assignmentModal.activeSelf;
         public ScrollRect Scroll => _scroll;
         private AppRoot Root => AppRoot.Instance;
@@ -52,11 +54,13 @@ namespace Aevareth.UI
             if (_modalRest != null) _modalRest.onClick.AddListener(Rest);
             if (_close != null) _close.onClick.AddListener(ClosePaddock);
             if (_withdraw != null) _withdraw.onClick.AddListener(Withdraw);
+            if (_recenter != null) _recenter.onClick.AddListener(Recenter);
             ApplyLayout(); RefreshFarm();
         }
         private void Start() { ApplyLayout(); RefreshFarm(); if (_scroll != null) _scroll.normalizedPosition = new Vector2(0.5f, 0.75f); }
         private void OnDisable()
         {
+            SetBackgroundBrowsing(true);
             for (int i = 0; i < _paddockActions.Count && i < _paddocks.Length; i++)
                 _paddocks[i].onClick.RemoveListener(_paddockActions[i]);
             _paddockActions.Clear();
@@ -65,6 +69,7 @@ namespace Aevareth.UI
             if (_modalRest != null) _modalRest.onClick.RemoveListener(Rest);
             if (_close != null) _close.onClick.RemoveListener(ClosePaddock);
             if (_withdraw != null) _withdraw.onClick.RemoveListener(Withdraw);
+            if (_recenter != null) _recenter.onClick.RemoveListener(Recenter);
             if (_assignmentModal != null) _assignmentModal.SetActive(false);
             ClearRows();
         }
@@ -72,7 +77,7 @@ namespace Aevareth.UI
         {
             if (((RectTransform)transform).rect.size != _lastSize || Screen.safeArea != _lastSafe) ApplyLayout();
             bool browse = _home == null || !_home.IsCollectionOpen;
-            if (_scroll != null && _scroll.enabled != browse) { _scroll.StopMovement(); _scroll.enabled = browse; }
+            RefreshInputState();
             for (int i = 0; i < _residents.Length; i++)
                 if (_residents[i] != null && _residents[i].enabled)
                 {
@@ -92,7 +97,7 @@ namespace Aevareth.UI
                 _rows.anchoredPosition = new Vector2(_rows.anchoredPosition.x,
                     Mathf.Clamp(offset,0,Mathf.Max(0,_rows.rect.height - _assignmentScroll.viewport.rect.height)));
             }
-            if (currentFocus != null && currentFocus != _lastFocus && currentFocus.transform.IsChildOf(_terrain))
+            if (browse && currentFocus != null && currentFocus != _lastFocus && currentFocus.transform.IsChildOf(_terrain))
             {
                 _scroll.StopMovement();
                 var point = (Vector2)_scroll.viewport.InverseTransformPoint(currentFocus.transform.position);
@@ -107,6 +112,32 @@ namespace Aevareth.UI
             if (focused == null || !focused.transform.IsChildOf(_assignmentModal.transform))
                 EventSystem.current.SetSelectedGameObject(_close.gameObject);
         }
+        private void SetBackgroundBrowsing(bool browse)
+        {
+            if (_backgroundPaused == !browse) return;
+            _backgroundPaused = !browse;
+            if (!browse)
+            {
+                foreach (Button button in _paddocks) PauseControl(button);
+                PauseControl(_rest); PauseControl(_spring); PauseControl(_recenter);
+            }
+            else
+            {
+                foreach (var saved in _pausedControls) if (saved.Key != null) saved.Key.interactable = saved.Value;
+                _pausedControls.Clear();
+            }
+        }
+        public void RefreshInputState()
+        {
+            bool browse=_home==null||!_home.IsCollectionOpen;
+            SetBackgroundBrowsing(browse);
+            if(_scroll!=null&&_scroll.enabled!=browse){_scroll.StopMovement();_scroll.enabled=browse;}
+        }
+        private void PauseControl(Selectable control)
+        {
+            if (control == null || _pausedControls.ContainsKey(control)) return;
+            _pausedControls.Add(control,control.interactable); control.interactable=false;
+        }
         public void ApplyLayout()
         {
             if (_safeRoot == null || _scroll == null || _terrain == null) return;
@@ -117,17 +148,17 @@ namespace Aevareth.UI
             Rect safe = target != null ? new Rect(Vector2.zero, display) : Screen.safeArea;
             if (display.x <= 0 || display.y <= 0) return;
             if (safe.width <= 0 || safe.height <= 0) safe = new Rect(Vector2.zero, display);
-            _safeRoot.anchorMin = safe.min / display; _safeRoot.anchorMax = safe.max / display;
-            _safeRoot.offsetMin = _safeRoot.offsetMax = Vector2.zero;
-            Vector2 safeSize = Vector2.Scale(size, _safeRoot.anchorMax - _safeRoot.anchorMin);
-            float unit = Mathf.Clamp(Mathf.Min(safeSize.x / 1080f, safeSize.y / 1200f), 0.6f, 1.4f);
-            Edge(_header, true, 280f * unit); Edge(_footer, false, 190f * unit);
+            Vector2 safeSize = Vector2.Scale(size, safe.size / display);
+            float unit = Mathf.Min(safeSize.x / 1080f, safeSize.y / 1920f);
+            _safeRoot.anchorMin = _safeRoot.anchorMax = Vector2.zero;
+            _safeRoot.pivot = Vector2.one * .5f; _safeRoot.sizeDelta = new Vector2(1080,1920);
+            _safeRoot.anchoredPosition = Vector2.Scale(size,safe.min/display) + safeSize*.5f;
+            _safeRoot.localScale = Vector3.one * unit;
+            Edge(_header, true, 330f); Edge(_footer, false, 330f);
             var viewport = (RectTransform)_scroll.transform;
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
-            viewport.offsetMin = new Vector2(0, 190f * unit); viewport.offsetMax = new Vector2(0, -280f * unit);
-            // A true landscape with native two-axis scrolling, independent from screen orientation.
-            float width = Mathf.Max(1240f, safeSize.x * 1.06f);
-            _terrain.sizeDelta = new Vector2(width, width * 1.5f);
+            viewport.offsetMin = new Vector2(0, 330f); viewport.offsetMax = new Vector2(0, -330f);
+            _terrain.sizeDelta = new Vector2(1240f, 1860f);
             if (_collectionPanel != null) CenterPanel(_collectionPanel, size, unit, 1600f);
             if (_assignmentPanel != null) CenterPanel(_assignmentPanel, size, unit, 1250f);
             Canvas.ForceUpdateCanvases();
@@ -135,6 +166,11 @@ namespace Aevareth.UI
             Vector2 position = _terrain.anchoredPosition;
             _terrain.anchoredPosition = new Vector2(Mathf.Clamp(position.x, -limit.x, limit.x), Mathf.Clamp(position.y, -limit.y, limit.y));
             _lastSize = size; _lastSafe = Screen.safeArea;
+        }
+        public void Recenter()
+        {
+            if (_scroll == null || (_home != null && _home.IsCollectionOpen)) return;
+            _scroll.StopMovement(); _scroll.normalizedPosition = new Vector2(.5f,.75f);
         }
         private static void Edge(RectTransform rect, bool top, float height)
         {
@@ -250,8 +286,10 @@ namespace Aevareth.UI
             if (Root == null || _residentPreview == null) return;
             var progress = Root.World.Progress;
             string id = progress.GetFarmMonster(_selectedSlot); var resident = Find(id);
-            _residentPreview.sprite = resident != null ? resident.GetFrontForLevel(progress.GetMonsterLevel(id)) : null;
-            _residentPreview.enabled = resident != null;
+            Sprite sprite = resident != null ? resident.GetFrontForLevel(progress.GetMonsterLevel(id)) : null;
+            Rect bounds=new Rect(0,0,1,1);
+            for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]==sprite){bounds=_visibleRects[i];break;}
+            MonsterSilhouetteLayout.Fit(_residentPreview,sprite,bounds,new Vector2(_assignmentPanel.rect.width*.5f,_assignmentPanel.rect.height*.46f),new Vector2(430,300));
             if (_residentInfo != null) _residentInfo.text = resident != null ? resident.DisplayName + "  ·  Lv. " +
                 progress.GetMonsterLevel(id) + "  ·  HP " + progress.GetMonsterHp(resident) + "/" +
                 progress.GetMonsterStats(resident).MaxHp + " · " + FarmRecoverySummary.UsesLabel(progress, resident) : id;
@@ -259,6 +297,7 @@ namespace Aevareth.UI
         public void ClosePaddock()
         {
             if (_assignmentModal != null) _assignmentModal.SetActive(false); ClearRows();
+            RefreshInputState();
             if (isActiveAndEnabled && EventSystem.current != null && _selectedSlot < _paddocks.Length)
                 EventSystem.current.SetSelectedGameObject(_paddocks[_selectedSlot].gameObject);
         }

@@ -1,89 +1,115 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>A portrait camera over the native terrain; drag browsing never changes the player's location.</summary>
-    public sealed class AdventureFieldCamera : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IScrollHandler
+    /// <summary>Game-controlled portrait framing over the native exploration terrain.</summary>
+    public sealed class AdventureFieldCamera : MonoBehaviour
     {
         [SerializeField] private ScrollRect _scroll;
         [SerializeField, Min(0.01f)] private float _easeTime = 0.24f;
-        private Vector2 _target;
-        private Vector2 _velocity;
-        private bool _following;
-        private bool _dragging;
-        private bool _travelFollow;
+        private Vector2 _target, _velocity;
+        private float _targetScale = 1f, _scaleVelocity;
+        private bool _following, _travelFollow, _paused;
+        private Rect _safeArea;
+        private Vector2 _player;
 
-        public void Configure(ScrollRect scroll) => _scroll = scroll;
-
-        public void Focus(Vector2 worldPoint, bool immediate = false)
+        public void Configure(ScrollRect scroll) { _scroll = scroll; LockManualInput(); }
+        private void OnEnable() => LockManualInput();
+        private void LockManualInput()
+        {
+            if (_scroll == null) return;
+            _scroll.horizontal = _scroll.vertical = _scroll.inertia = false;
+            _scroll.scrollSensitivity = 0f;
+            _scroll.StopMovement();
+        }
+        public void SetSafeArea(Rect area) => _safeArea = area;
+        public void SetPaused(bool paused)
+        {
+            _paused = paused;
+            if (!paused) return;
+            _velocity = Vector2.zero;
+            _scaleVelocity = 0f;
+            if (_scroll != null) _scroll.StopMovement();
+        }
+        // Single-point focus remains available for editor terrain previews.
+        public void Focus(Vector2 worldPoint, bool immediate = false) => FocusPair(worldPoint, worldPoint, immediate);
+        public void FocusPair(Vector2 player, Vector2 destination, bool immediate = false)
         {
             _travelFollow = false;
-            if (_scroll == null || _scroll.content == null || _scroll.viewport == null) return;
-            RectTransform content = _scroll.content;
-            Vector2 viewport = _scroll.viewport.rect.size;
-            Vector2 scale = content.localScale;
-            Vector2 size = Vector2.Scale(content.rect.size, scale);
-            Vector2 point = Vector2.Scale(worldPoint, scale);
-            Vector2 desired = Vector2.Scale(viewport, new Vector2(0.5f, 0.46f)) - point;
-            _target = new Vector2(Mathf.Clamp(desired.x, Mathf.Min(0f, viewport.x - size.x), 0f),
-                Mathf.Clamp(desired.y, Mathf.Min(0f, viewport.y - size.y), 0f));
-            _following = !immediate;
-            if (!immediate) return;
-            _scroll.StopMovement();
-            content.anchoredPosition = _target;
-            _velocity = Vector2.zero;
+            Frame(player, destination, immediate, false);
         }
-
-        public void Follow(Vector2 worldPoint, Vector2 direction)
+        public void FollowPair(Vector2 player, Vector2 destination)
         {
-            Focus(worldPoint + direction.normalized * 175f);
-            // Travel locks manual ScrollRect input while the camera still follows the moving adventurer.
+            Frame(player, destination, false, true);
             _travelFollow = true;
         }
-
-        public void OnBeginDrag(PointerEventData eventData)
+        public void Follow(Vector2 worldPoint, Vector2 direction) =>
+            FollowPair(worldPoint, worldPoint + direction.normalized * 175f);
+        private Rect SafeArea(Vector2 viewport) => _safeArea.width > 0f && _safeArea.height > 0f ? _safeArea :
+            new Rect(45f, 300f, Mathf.Max(1f, viewport.x - 90f), Mathf.Max(1f, viewport.y - 590f));
+        private void Frame(Vector2 player, Vector2 destination, bool immediate, bool keepZoom)
         {
-            if (eventData.button != PointerEventData.InputButton.Left) return;
-            _dragging = true;
-            ReleaseFocus();
+            if (_paused || _scroll == null || _scroll.content == null || _scroll.viewport == null) return;
+            LockManualInput();
+            _player = player;
+            RectTransform content = _scroll.content;
+            Vector2 viewport = _scroll.viewport.rect.size;
+            Rect safe = SafeArea(viewport);
+            // Reserve room for the grounded avatar, landing and short caption as well as their centers.
+            Vector2 lower = Vector2.Min(player, destination) - new Vector2(90f, 100f);
+            Vector2 upper = Vector2.Max(player, destination) + new Vector2(90f, 160f);
+            Vector2 span = upper - lower;
+            float scale = Mathf.Min(1f, safe.width / Mathf.Max(1f, span.x), safe.height / Mathf.Max(1f, span.y));
+            // Do not pump the zoom as the remaining walking distance gets shorter.
+            _targetScale = keepZoom ? Mathf.Min(_targetScale, scale) : scale;
+            Vector2 position = content.anchoredPosition + player * (content.localScale.x - _targetScale);
+            _target = Fit(position, lower, upper, _targetScale, safe, viewport, content.rect.size);
+            _following = !immediate;
+            if (!immediate) return;
+            content.localScale = Vector3.one * _targetScale;
+            content.anchoredPosition = _target;
+            _velocity = Vector2.zero; _scaleVelocity = 0f;
         }
-
-        public void OnEndDrag(PointerEventData eventData)
+        private static Vector2 Fit(Vector2 position, Vector2 lower, Vector2 upper, float scale,
+            Rect safe, Vector2 viewport, Vector2 content)
         {
-            if (eventData.button == PointerEventData.InputButton.Left) _dragging = false;
+            // The interval leaves the camera untouched while both subjects remain comfortably in view.
+            Vector2 min = safe.min - lower * scale;
+            Vector2 max = safe.max - upper * scale;
+            position.x = Mathf.Clamp(position.x, Mathf.Min(min.x, max.x), Mathf.Max(min.x, max.x));
+            position.y = Mathf.Clamp(position.y, Mathf.Min(min.y, max.y), Mathf.Max(min.y, max.y));
+            return new Vector2(Mathf.Clamp(position.x, Mathf.Min(0f, viewport.x - content.x * scale), 0f),
+                Mathf.Clamp(position.y, Mathf.Min(0f, viewport.y - content.y * scale) - (viewport.y - safe.yMax + 160f), safe.yMin + 100f));
         }
-
-        public void OnScroll(PointerEventData eventData) => ReleaseFocus();
-
-        private void ReleaseFocus()
-        {
-            _following = false;
-            _travelFollow = false;
-            _velocity = Vector2.zero;
-        }
-
         private void LateUpdate()
         {
-            if (!_following || _dragging || _scroll == null || _scroll.content == null) return;
-            if (!_scroll.isActiveAndEnabled && !_travelFollow) { ReleaseFocus(); return; }
+            if (!_following || _paused || _scroll == null || _scroll.content == null) return;
+            if (!_scroll.isActiveAndEnabled && !_travelFollow) { _following = false; return; }
             _scroll.StopMovement();
-            _scroll.content.anchoredPosition = Vector2.SmoothDamp(_scroll.content.anchoredPosition, _target,
+            RectTransform content = _scroll.content;
+            float scale = Mathf.SmoothDamp(content.localScale.x, _targetScale, ref _scaleVelocity,
+                _easeTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            Vector2 position = Vector2.SmoothDamp(content.anchoredPosition, _target,
                 ref _velocity, _easeTime, Mathf.Infinity, Time.unscaledDeltaTime);
-            if ((_scroll.content.anchoredPosition - _target).sqrMagnitude < 0.01f)
+            // Keep the avatar inside the unobscured view even during a long curved walk.
+            if (_travelFollow)
+                position = Fit(position, _player - new Vector2(50f, 70f), _player + new Vector2(50f, 145f),
+                    scale, SafeArea(_scroll.viewport.rect.size), _scroll.viewport.rect.size, content.rect.size);
+            content.localScale = Vector3.one * scale;
+            content.anchoredPosition = position;
+            if ((position - _target).sqrMagnitude < 0.01f && Mathf.Abs(scale - _targetScale) < 0.0001f)
             {
-                _scroll.content.anchoredPosition = _target;
-                ReleaseFocus();
+                content.localScale = Vector3.one * _targetScale;
+                content.anchoredPosition = _target;
+                _following = false;
+                _velocity = Vector2.zero; _scaleVelocity = 0f;
             }
         }
-
         private void OnDisable()
         {
-            _following = false;
-            _travelFollow = false;
-            _dragging = false;
-            _velocity = Vector2.zero;
+            _following = _travelFollow = false;
+            _velocity = Vector2.zero; _scaleVelocity = 0f;
             if (_scroll != null) _scroll.StopMovement();
         }
     }

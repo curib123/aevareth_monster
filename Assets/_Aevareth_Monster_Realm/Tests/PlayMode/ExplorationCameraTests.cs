@@ -22,7 +22,7 @@ namespace Aevareth.Tests.PlayMode
             var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(ScrollRect));
             viewport.transform.SetParent(_root.transform, false);
             var viewportRect = viewport.GetComponent<RectTransform>();
-            viewportRect.sizeDelta = new Vector2(800f, 1000f);
+            viewportRect.sizeDelta = new Vector2(1080f, 1920f);
             var content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
             content.SetParent(viewport.transform, false);
             content.anchorMin = content.anchorMax = content.pivot = Vector2.zero;
@@ -43,29 +43,36 @@ namespace Aevareth.Tests.PlayMode
         public void TearDown() => Object.DestroyImmediate(_root);
 
         [UnityTest]
-        public IEnumerator WheelBrowsingRemainsWhereThePlayerScrolledAfterAutomaticFocus()
+        public IEnumerator WheelAndDragCannotReleaseTheAutomaticCamera()
         {
-            _camera.Focus(new Vector2(1700f, 3000f));
             Vector2 before = _scroll.content.anchoredPosition;
             var pointer = new PointerEventData(EventSystem.current) { scrollDelta = Vector2.down * 3f };
             ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.scrollHandler);
+            pointer.position = new Vector2(400, 400);
+            ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.beginDragHandler);
+            pointer.position += new Vector2(300, 400);
+            ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.dragHandler);
+            ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.endDragHandler);
             yield return null;
-            Vector2 browsed = _scroll.content.anchoredPosition;
-            Assert.That(Vector2.Distance(before, browsed), Is.GreaterThan(50f));
+            Assert.That(Vector2.Distance(before, _scroll.content.anchoredPosition), Is.LessThan(.1f));
+            _camera.Focus(new Vector2(1700f, 3000f));
+            ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.scrollHandler);
             yield return new WaitForSecondsRealtime(0.6f);
-            Assert.That(Vector2.Distance(browsed, _scroll.content.anchoredPosition), Is.LessThan(0.1f),
-                "Camera easing must release the viewport when the player uses the wheel.");
+            Assert.That(Vector2.Distance(before, _scroll.content.anchoredPosition), Is.GreaterThan(20f),
+                "A wheel gesture must not cancel game-directed framing.");
         }
 
         [UnityTest]
-        public IEnumerator HorizontalWheelBrowsingAlsoCancelsCameraFocus()
+        public IEnumerator HorizontalWheelCannotMoveTheAutomaticCamera()
         {
+            Vector2 before = _scroll.content.anchoredPosition;
             var pointer = new PointerEventData(EventSystem.current) { scrollDelta = Vector2.left * 3f };
             ExecuteEvents.Execute(_scroll.gameObject, pointer, ExecuteEvents.scrollHandler);
             yield return null;
             float browsed = _scroll.content.anchoredPosition.x;
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.That(_scroll.content.anchoredPosition.x, Is.EqualTo(browsed).Within(0.1f));
+            Assert.That(Vector2.Distance(before, _scroll.content.anchoredPosition), Is.LessThan(.1f));
         }
 
         [UnityTest]
@@ -87,6 +94,54 @@ namespace Aevareth.Tests.PlayMode
             _camera.Follow(new Vector2(2600f, 4200f), Vector2.up);
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.That(Vector2.Distance(before, _scroll.content.anchoredPosition), Is.GreaterThan(500f));
+        }
+
+        [UnityTest]
+        public IEnumerator ModalPauseFreezesPositionAndZoomEvenIfAFollowRequestArrives()
+        {
+            _camera.FocusPair(new Vector2(1200, 2000), new Vector2(2200, 3200));
+            _camera.SetPaused(true);
+            Vector2 before = _scroll.content.anchoredPosition;
+            float scale = _scroll.content.localScale.x;
+            _camera.FollowPair(new Vector2(2500, 4000), new Vector2(2800, 4500));
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.That(Vector2.Distance(before, _scroll.content.anchoredPosition), Is.LessThan(.01f));
+            Assert.That(_scroll.content.localScale.x, Is.EqualTo(scale));
+        }
+
+        [UnityTest]
+        public IEnumerator ClosingAModalResumesTheInterruptedAutomaticFraming()
+        {
+            _camera.Focus(new Vector2(2400, 4300));
+            _camera.SetPaused(true);
+            Vector2 paused = _scroll.content.anchoredPosition;
+            yield return new WaitForSecondsRealtime(.2f);
+            Assert.That(Vector2.Distance(paused, _scroll.content.anchoredPosition), Is.LessThan(.01f));
+            _camera.SetPaused(false);
+            yield return new WaitForSecondsRealtime(.7f);
+            Assert.That(Vector2.Distance(paused, _scroll.content.anchoredPosition), Is.GreaterThan(500f));
+        }
+
+        [UnityTest]
+        public IEnumerator CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion()
+        {
+            Vector2 start = new Vector2(900, 1800), destination = new Vector2(1600, 2800);
+            _camera.FocusPair(start, destination, true);
+            float elapsed = 0f;
+            while (elapsed < 1.2f)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / 1.2f);
+                Vector2 player = Vector2.Lerp(start, destination, t) + Vector2.left * (Mathf.Sin(t * Mathf.PI) * 180f);
+                _camera.FollowPair(player, destination);
+                yield return new WaitForEndOfFrame();
+                foreach (Vector2 point in new[] {player, destination})
+                {
+                    Vector2 visible = _scroll.content.anchoredPosition + point * _scroll.content.localScale.x;
+                    Assert.That(visible.x, Is.InRange(45f, 1035f));
+                    Assert.That(visible.y, Is.InRange(300f, 1630f));
+                }
+            }
         }
     }
 }

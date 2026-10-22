@@ -51,7 +51,7 @@ namespace Aevareth.Tests.EditMode
                     Vector2 to = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ? from : target;
                     foreach (float phase in new[] { 0.17f, 0.40f, 0.56f, 0.78f })
                     {
-                        instance.Sample(from, to, phase, false, false);
+                        instance.Sample(from, to, instance.LocalTime(phase), false, false);
                         Assert.That(instance.Graphic.From, Is.EqualTo(from));
                         Assert.That(instance.Graphic.To, Is.EqualTo(to));
                         List<UIVertex> stream = Geometry(instance.Graphic);
@@ -173,11 +173,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EverySkillOwnsAReusablePrefabWithBoundedTimingAndFourOriginalCues()
+        public void EverySkillOwnsAReusablePrefabWithBoundedTimingAndOriginalPhaseAndRecoveryCues()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
             Assert.That(catalog, Is.Not.Null);
-            Assert.That(catalog.Count, Is.EqualTo(60));
+            Assert.That(catalog.Count, Is.EqualTo(120));
             var checkedCues = new HashSet<UnityEngine.AudioClip>();
             foreach (BattleSkill skill in BattleSkills.All)
             {
@@ -189,7 +189,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(prefab.Artwork, Is.Not.Null, skill.Id);
                 Assert.That(prefab.Graphic, Is.Not.Null, skill.Id);
                 Assert.That(prefab.Cues.Count, Is.EqualTo(4));
-                foreach (var cue in prefab.Cues)
+                foreach (var cue in prefab.Cues.Concat(new[] { prefab.RecoveryCue }))
                 {
                     Assert.That(cue, Is.Not.Null, skill.Id);
                     Assert.That(cue.length, Is.InRange(0.15f, 0.65f));
@@ -204,8 +204,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(UnityEngine.Mathf.Abs(samples[samples.Length - 1]), Is.LessThan(0.01f));
                 }
             }
-            Assert.That(BattleSkills.All.Select(skill => catalog.Find(skill.Id)).Distinct().Count(), Is.EqualTo(60));
-            Assert.That(checkedCues.Count, Is.EqualTo(40));
+            Assert.That(BattleSkills.All.Select(skill => catalog.Find(skill.Id)).Distinct().Count(), Is.EqualTo(120));
+            Assert.That(checkedCues.Count, Is.EqualTo(600));
         }
     }
 }

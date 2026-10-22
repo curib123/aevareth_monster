@@ -52,6 +52,7 @@ namespace Aevareth.UI
         private static readonly Color Muted = new Color(.67f, .72f, .76f);
         private readonly List<Binding> _bindings = new List<Binding>();
         private readonly List<SkillRow> _rows = new List<SkillRow>();
+        private SkillRuneLibrary _runeLibrary;
         private WorldSession _session;
         private MonsterDefinition _monster;
         private MonsterDefinition[] _catalog;
@@ -207,8 +208,8 @@ namespace Aevareth.UI
             if (!IsOpen || _monster == null || _session == null) return;
             BattleSkill skill = BattleSkills.Find(id);
             if (skill == null) return;
-            if (_session.Progress.GetMonsterLevel(_monster.Id) < skill.UnlockLevel)
-            { _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " unlocks at level " + skill.UnlockLevel + ". " + skill.Description, false); return; }
+            if (!SkillLearning.Eligible(skill, _monster, _session.Progress.GetMonsterLevel(_monster.Id), _session.Progress.GetMonsterStats(_monster)))
+            { _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " requires " + skill.Requirements + ". " + skill.Description, false); return; }
             var equipped = _session.Progress.GetEquippedSkills(_monster);
             for (int i = 0; i < equipped.Count; i++)
                 if (equipped[i] != null && equipped[i].Id == id)
@@ -294,20 +295,20 @@ namespace Aevareth.UI
             foreach (SkillRow row in _rows)
             {
                 BattleSkill skill = row.Skill;
-                bool learned = known.Contains(skill.Id), unlocked = level >= skill.UnlockLevel;
+                bool learned = known.Contains(skill.Id), unlocked = SkillLearning.Eligible(skill, _monster, level, stats);
                 int equippedSlot = -1;
                 for (int i = 0; i < equipped.Count; i++)
                     if (equipped[i] != null && equipped[i].Id == skill.Id) { equippedSlot = i; break; }
                 bool selected = pending != null && pending.Id == skill.Id;
                 row.Name.text = skill.DisplayName;
                 row.Name.color = selected ? Gold : Ivory;
-                row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Kind + " · " + _session.Progress.GetSkillUses(_monster.Id,skill) + "/" + skill.MaxUses + " uses · " +
+                row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Role + " · " + skill.Tier + " · " + _session.Progress.GetSkillUses(_monster.Id,skill) + "/" + skill.MaxUses + " uses · " +
                     (skill.CooldownTurns == 0 ? "No cooldown" : skill.CooldownTurns + (skill.CooldownTurns == 1 ? " turn cooldown" : " turns cooldown"));
                 row.Details.text = skill.Description;
                 row.Border.color = selected ? Gold : new Color(.27f, .36f, .44f);
                 row.State.text = equippedSlot >= 0 ? "LEARNED · EQUIPPED IN SLOT " + (equippedSlot + 1) :
                     selected ? "SELECTED · CHOOSE A SLOT ABOVE" : learned ? "LEARNED · READY TO EQUIP" : unlocked ? "AVAILABLE TO LEARN · LV. " + skill.UnlockLevel :
-                    "LOCKED · REQUIRES LEVEL " + skill.UnlockLevel;
+                    "LOCKED · " + skill.Requirements.ToUpperInvariant();
                 row.State.color = learned ? Gold : unlocked ? Ivory : Muted;
                 row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + skill.UnlockLevel;
                 // Locked and equipped cards stay focusable so controller users can read every move.
@@ -374,6 +375,7 @@ namespace Aevareth.UI
         private void BuildRows()
         {
             if (_skillTemplate == null) return;
+            if (_runeLibrary == null) _runeLibrary = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
             for (int skillIndex = 0; skillIndex < BattleSkills.All.Count; skillIndex++)
             {
                 BattleSkill skill = BattleSkills.All[skillIndex];
@@ -387,7 +389,8 @@ namespace Aevareth.UI
                     State = button.transform.Find("State").GetComponent<Text>(),
                     Action = button.transform.Find("Action").GetComponentInChildren<Text>(true),
                     Border = button.GetComponent<Image>(), Rune = button.transform.Find("Rune").GetComponent<Image>() };
-                row.Rune.sprite = skillIndex < _skillArtwork.Length ? _skillArtwork[skillIndex] : null;
+                row.Rune.sprite = _runeLibrary != null ? _runeLibrary.Find(skill.Id) :
+                    skillIndex < _skillArtwork.Length ? _skillArtwork[skillIndex] : null;
                 row.Rune.enabled = row.Rune.sprite != null;
                 row.Rune.color = Color.white;
                 Color elementAccent = MapElementGraphic.ElementColor(skill.Element);

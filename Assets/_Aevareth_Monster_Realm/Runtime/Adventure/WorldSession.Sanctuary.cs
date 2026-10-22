@@ -23,10 +23,14 @@ namespace Aevareth.Adventure
             var monster = GetActiveMonster(starterId, catalog);
             if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))
                 throw new InvalidOperationException(LastError);
+            WorldProgress assigned = Progress.Copy();
+            assigned.MaterializeSkills(monster);
+            if (!TrySave(assigned)) throw new InvalidOperationException(LastError);
+            Progress = assigned;
             _activeBattleEncounter=Encounter;
             _activeBattle = new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 Progress.GetMonsterLevel(monster.Id), Encounter.Level, Progress.GetMonsterHp(monster),
-                Progress.GetMonsterStats(monster), Progress.GetEquippedSkills(monster), Progress.GetBattleSkillUses(monster));
+                Progress.GetMonsterStats(monster), Progress.GetEquippedSkills(monster), Progress.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id));
             return _activeBattle;
         }
         public bool ResolveBattle(BattleState battle)

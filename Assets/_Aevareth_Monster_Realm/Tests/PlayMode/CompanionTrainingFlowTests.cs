@@ -219,7 +219,7 @@ namespace Aevareth.Tests.PlayMode
 
             ScrollRect library = Find<ScrollRect>("CompanionTrainingScroll");
             Assert.That(library.content.rect.height, Is.GreaterThan(library.viewport.rect.height));
-            Assert.That(BattleSkills.All.Count, Is.EqualTo(60));
+            Assert.That(BattleSkills.All.Count, Is.EqualTo(120));
             EventSystem.current.SetSelectedGameObject(Find<Button>("TrainSkill_" + BattleSkills.All[0].Id).gameObject);
             yield return null;
             yield return PressControllerDown();

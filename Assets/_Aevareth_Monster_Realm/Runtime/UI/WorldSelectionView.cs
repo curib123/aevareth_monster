@@ -26,6 +26,9 @@ namespace Aevareth.UI
         [SerializeField] private Button _enterButton;
         [SerializeField] private Button _homeButton;
         [SerializeField] private Button _companionsButton;
+        [SerializeField] private Button _recenterButton;
+        [SerializeField] private RectTransform _chromeHeader;
+        [SerializeField] private UnityEngine.UI.Image _chromeGuide;
         private WorldMapScreen _owner;
         private WorldSession _session;
         private MapDefinition _current, _inspected;
@@ -40,6 +43,7 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            if (_recenterButton != null) _recenterButton.onClick.AddListener(Recenter);
             if (_enterButton != null) _enterButton.onClick.AddListener(EnterInspected);
             if (_homeButton != null) _homeButton.onClick.AddListener(Home);
             if (_companionsButton != null) _companionsButton.onClick.AddListener(Companions);
@@ -47,6 +51,7 @@ namespace Aevareth.UI
         private void OnDisable()
         {
             if (_owner != null) _owner.CancelWorldSelectionTravel();
+            if (_recenterButton != null) _recenterButton.onClick.RemoveListener(Recenter);
             if (_enterButton != null) _enterButton.onClick.RemoveListener(EnterInspected);
             if (_homeButton != null) _homeButton.onClick.RemoveListener(Home);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(Companions);
@@ -79,7 +84,8 @@ namespace Aevareth.UI
             Inspect(inspected != null ? inspected : current);
             ConfigureNavigation();
             RevealMap(inspected != null ? inspected : current);
-            ShowFeedback("Hover or focus a world to discover it. Select an open world to travel.");
+            FocusRealm(inspected != null ? inspected : current);
+            ShowFeedback("Swipe to explore the atlas. Select an open realm to travel.");
         }
 
         public void Inspect(MapDefinition map)
@@ -113,13 +119,7 @@ namespace Aevareth.UI
             }
             if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF 5 DISCOVERED";
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInspected(node.Map == map);
-            // Only keyboard/controller focus reveals an offscreen card. Pointer inspection is read-only
-            // and never pulls the terrain away from a drag or changes the saved journey.
-            if (Application.isPlaying && EventSystem.current != null)
-                foreach (WorldSelectionNodeView node in _nodes)
-                    if (node != null && node.Map == map && node.Button != null &&
-                        EventSystem.current.currentSelectedGameObject == node.Button.gameObject)
-                    { RevealMap(map); break; }
+
         }
 
         public void Choose(MapDefinition map)
@@ -138,6 +138,7 @@ namespace Aevareth.UI
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected);
+            if (_recenterButton != null) _recenterButton.interactable=available;
             if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
         }
         public void ShowFeedback(string message) { if (_feedback != null) _feedback.text = message ?? string.Empty; }
@@ -219,37 +220,47 @@ namespace Aevareth.UI
         private void Home() { if (_available && _owner != null) _owner.GoHome(); }
         private void Companions() { if (_available && _owner != null) _owner.OpenCompanions(); }
 
+        public WorldSelectionNodeView GetNode(MapDefinition map)
+        { foreach(var node in _nodes) if(node!=null && node.Map==map) return node; return null; }
+        public void FocusRealm(MapDefinition map)
+        { Inspect(map); var node=GetNode(map); if(node!=null) CenterCamera(node.Position); }
+        public void RevealFocusedRealm(MapDefinition map) { Inspect(map); RevealMap(map); }
+        public void RestoreCamera(Vector2 offset) => SetCameraOffset(offset);
+        public void SetCinematic(bool active)
+        {
+            if(_recenterButton!=null) _recenterButton.gameObject.SetActive(!active);
+            if(_chromeHeader!=null) _chromeHeader.gameObject.SetActive(!active);
+            if(_chromeGuide!=null) _chromeGuide.gameObject.SetActive(!active);
+            if(_feedback!=null) _feedback.gameObject.SetActive(!active);
+            foreach(var button in new[]{_homeButton,_enterButton,_companionsButton})
+                if(button!=null) button.gameObject.SetActive(!active);
+        }
+        private void Recenter() { if(_available) FocusRealm(_current); }
         private void RevealMap(MapDefinition map)
         {
-            if (_worldScroll == null || _worldScroll.content == null || _worldScroll.viewport == null) return;
-            foreach (WorldSelectionNodeView node in _nodes)
+            var node=GetNode(map);
+            if(node==null || _worldScroll==null || _worldScroll.viewport==null) return;
+            Vector2 offset=_worldScroll.content.anchoredPosition;
+            Vector2 point=Vector2.Scale(node.Position,_worldScroll.content.localScale);
+            Vector2 half=Vector2.Scale(((RectTransform)node.transform).rect.size*.5f,_worldScroll.content.localScale)+Vector2.one*24;
+            Vector2 size=_worldScroll.viewport.rect.size;
+            for(int axis=0;axis<2;axis++)
             {
-                if (node == null || node.Map != map) continue;
-                RectTransform rect = (RectTransform)node.transform;
-                float margin = rect.rect.height * .5f + 24f;
-                float y = _worldScroll.content.anchoredPosition.y;
-                float low = node.Position.y - margin + y, high = node.Position.y + margin + y;
-                if (high > _worldScroll.viewport.rect.height) y -= high - _worldScroll.viewport.rect.height;
-                else if (low < 0f) y -= low;
-                SetCameraOffset(y);
-                return;
+                float low=point[axis]-half[axis]+offset[axis], high=point[axis]+half[axis]+offset[axis];
+                if(high>size[axis]) offset[axis]-=high-size[axis];
+                else if(low<0) offset[axis]-=low;
             }
+            SetCameraOffset(offset);
         }
-
         private void CenterCamera(Vector2 point)
+        { if(_worldScroll!=null && _worldScroll.viewport!=null)
+            SetCameraOffset(_worldScroll.viewport.rect.size*.5f-Vector2.Scale(point,_worldScroll.content.localScale)); }
+        private void SetCameraOffset(Vector2 offset)
         {
-            if (_worldScroll == null || _worldScroll.viewport == null) return;
-            SetCameraOffset(_worldScroll.viewport.rect.height * .5f - point.y);
-        }
-
-        private void SetCameraOffset(float y)
-        {
-            if (_worldScroll == null || _worldScroll.content == null || _worldScroll.viewport == null) return;
+            if(_worldScroll==null || _worldScroll.content==null || _worldScroll.viewport==null) return;
             _worldScroll.StopMovement();
-            float range = Mathf.Max(0f, _worldScroll.content.rect.height - _worldScroll.viewport.rect.height);
-            Vector2 position = _worldScroll.content.anchoredPosition;
-            position.y = Mathf.Clamp(y, -range, 0f);
-            _worldScroll.content.anchoredPosition = position;
+            Vector2 range=Vector2.Max(Vector2.zero,Vector2.Scale(_worldScroll.content.rect.size,_worldScroll.content.localScale)-_worldScroll.viewport.rect.size);
+            _worldScroll.content.anchoredPosition=new Vector2(Mathf.Clamp(offset.x,-range.x,0),Mathf.Clamp(offset.y,-range.y,0));
         }
 
         private void Update()
@@ -261,6 +272,21 @@ namespace Aevareth.UI
             _avatarPortrait.rectTransform.localRotation = Quaternion.Euler(0f, 0f, wave * (_walking ? 4f : 0.5f));
         }
 
+        private Button Neighbor(int origin,Vector2 direction)
+        {
+            Button best=null; float score=float.PositiveInfinity;
+            foreach(var node in _nodes)
+            {
+                if(node==null || node==_nodes[origin]) continue;
+                Vector2 delta=node.Position-_nodes[origin].Position;
+                float forward=Vector2.Dot(delta,direction);
+                if(forward<=1) continue;
+                float lateral=Mathf.Abs(Vector2.Dot(delta,new Vector2(-direction.y,direction.x)));
+                float candidate=delta.magnitude+lateral*2.5f;
+                if(candidate<score) { score=candidate; best=node.Button; }
+            }
+            return best;
+        }
         private void ConfigureNavigation()
         {
             for (int i = 0; i < _nodes.Length; i++)
@@ -268,14 +294,22 @@ namespace Aevareth.UI
                 if (_nodes[i] == null || _nodes[i].Button == null) continue;
                 Navigation nav = _nodes[i].Button.navigation;
                 nav.mode = Navigation.Mode.Explicit;
-                nav.selectOnUp = i >= 2 ? _nodes[i - 2].Button : _enterButton;
-                nav.selectOnDown = i + 2 < _nodes.Length ? _nodes[i + 2].Button : _enterButton;
-                nav.selectOnLeft = i % 2 == 1 ? _nodes[i - 1].Button : _homeButton;
-                nav.selectOnRight = i % 2 == 0 && i + 1 < _nodes.Length ? _nodes[i + 1].Button : _companionsButton;
+                nav.selectOnUp=Neighbor(i,Vector2.up) ?? _recenterButton;
+                nav.selectOnDown=Neighbor(i,Vector2.down) ?? _enterButton;
+                nav.selectOnLeft=Neighbor(i,Vector2.left) ?? _homeButton;
+                nav.selectOnRight=Neighbor(i,Vector2.right) ?? _companionsButton;
                 _nodes[i].Button.navigation = nav;
             }
             Button first = _nodes.Length > 0 && _nodes[0] != null ? _nodes[0].Button : null;
             Button last = _nodes.Length > 0 && _nodes[_nodes.Length - 1] != null ? _nodes[_nodes.Length - 1].Button : first;
+            if(_recenterButton!=null)
+            {
+                Navigation recenter=_recenterButton.navigation;
+                recenter.mode=Navigation.Mode.Explicit;
+                recenter.selectOnDown=first; recenter.selectOnUp=last;
+                recenter.selectOnLeft=_homeButton; recenter.selectOnRight=_companionsButton;
+                _recenterButton.navigation=recenter;
+            }
             Button[] footer = { _homeButton, _enterButton, _companionsButton };
             for (int i = 0; i < footer.Length; i++)
             {

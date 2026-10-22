@@ -42,6 +42,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _captureButton;
         [SerializeField] private Button _retreatButton;
         [SerializeField] private GameObject _resultPanel;
+        [SerializeField] private ProgressionSequenceController _progressionController;
         [SerializeField] private Text _resultTitle;
         [SerializeField] private Text _resultDescription;
         [SerializeField] private Text _growthSummary;
@@ -95,6 +96,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if (_progressionController != null) _progressionController.Hide();
             UnbindButtons();
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
@@ -459,15 +461,20 @@ namespace Aevareth.UI
                     int experience = _world.Progress.GetMonsterExperience(_playerMonster.Id);
                     ShowGrowth(_playerMonster, _experienceBeforeBattle, experience,
                         Math.Max(0, experience - _experienceBeforeBattle));
-                    if (!_growthPresented && Application.isPlaying && isActiveAndEnabled)
-                    {
-                        // The result is already committed. Re-enabling this view cannot replay a reward.
-                        _growthPresented = true;
-                        StartCoroutine(AnimateCommittedGrowth(_playerMonster, _experienceBeforeBattle, experience));
-                    }
+
                 }
             }
             if (_resultPanel != null) _resultPanel.SetActive(true);
+            if (_progressionController != null)
+            {
+                _progressionController.CompletionFocus = _returnButton;
+                if (_resolved && _battle != null && _battle.Victory && _world.LastBattleProgression.Count > 0)
+                {
+                    _progressionController.Present(_world.LastBattleProgression, !_growthPresented && Application.isPlaying);
+                    _growthPresented = true;
+                }
+                else _progressionController.Hide();
+            }
             if (_returnButton != null) _returnButton.interactable = !_loading;
             if (_returnButton != null)
             {
@@ -510,6 +517,7 @@ namespace Aevareth.UI
                 Debug.LogError("Adventure world map scene is not enabled: " + _mapScenePath, this);
                 return;
             }
+            if (_progressionController != null) _progressionController.SkipAnimation();
             _loading = true;
             if (_returnButton != null) _returnButton.interactable = false;
             try
@@ -669,6 +677,11 @@ namespace Aevareth.UI
             ShowGrowth(player, previousExperience, newExperience, awarded);
             ShowEvolution(player, previousExperience, newExperience);
             if (_resultPanel != null) _resultPanel.SetActive(true);
+            if (_progressionController != null)
+            {
+                var record = MonsterProgressionRecord.Preview(player, previousExperience, newExperience);
+                _progressionController.Preview(record, record.Evolutions.Count > 0 ? ProgressionPhase.EvolutionComplete : ProgressionPhase.Summary, 1f);
+            }
             if (_returnButton != null) _returnButton.interactable = true;
         }
 
@@ -702,69 +715,6 @@ namespace Aevareth.UI
             SetText(_growthProgress, atCap ? "MAX LEVEL" : $"XP {progress} / {span}");
             SetFill(_growthFill, atCap ? 1 : progress, atCap ? 1 : span);
             SetGrowthVisible(true);
-        }
-
-        private IEnumerator AnimateCommittedGrowth(MonsterDefinition player, int previousExperience, int newExperience)
-        {
-            int cursor = Math.Max(0, previousExperience);
-            int target = Math.Min(MonsterGrowth.MaxExperience, Math.Max(cursor, newExperience));
-            int levels = MonsterGrowth.LevelFromExperience(target) - MonsterGrowth.LevelFromExperience(cursor);
-            float segmentDuration = Mathf.Min(2.2f, 0.65f + levels * 0.25f) / (levels + 1f);
-            while (cursor < target)
-            {
-                int level = MonsterGrowth.LevelFromExperience(cursor);
-                if (level >= MonsterGrowth.MaxLevel) break;
-                int nextLevel = MonsterGrowth.ExperienceForLevel(level + 1);
-                int end = Math.Min(target, nextLevel);
-                int start = cursor;
-                float elapsed = 0f;
-                while (elapsed < segmentDuration)
-                {
-                    float time = Mathf.Clamp01(elapsed / segmentDuration);
-                    int displayed = Mathf.RoundToInt(Mathf.Lerp(start, end, Mathf.SmoothStep(0f, 1f, time)));
-                    int baseXp = MonsterGrowth.ExperienceForLevel(level);
-                    int span = nextLevel - baseXp;
-                    SetText(_growthProgress, $"Lv. {level}   XP {displayed - baseXp} / {span}");
-                    SetFill(_growthFill, displayed - baseXp, span);
-                    elapsed += Time.unscaledDeltaTime;
-                    yield return null;
-                }
-                cursor = end;
-            }
-            ShowGrowth(player, previousExperience, newExperience, Math.Max(0, newExperience - previousExperience));
-            int oldLevel = MonsterGrowth.LevelFromExperience(previousExperience);
-            int newLevel = MonsterGrowth.LevelFromExperience(newExperience);
-            for (int stage = 1; stage <= 4; stage++)
-            {
-                int milestone = stage == 1 ? 10 : stage == 2 ? 20 : stage == 3 ? 40 : 80;
-                if (oldLevel >= milestone || newLevel < milestone) continue;
-                if (!ShowEvolution(player, MonsterGrowth.ExperienceForLevel(milestone - 1),
-                    MonsterGrowth.ExperienceForLevel(milestone))) continue;
-                yield return AnimateEvolution();
-            }
-        }
-
-        private IEnumerator AnimateEvolution()
-        {
-            float age = 0f;
-            float duration = ReducedMotion ? 1f : 1.8f;
-            while (age < duration)
-            {
-                if (_evolutionAfterArt != null)
-                {
-                    float blend = Mathf.SmoothStep(0f, 1f, age / 0.55f);
-                    _evolutionAfterArt.color = new Color(1f, 1f, 1f, blend);
-                    _evolutionAfterArt.rectTransform.localScale = Vector3.one * (ReducedMotion ? 1f : 0.93f + blend * 0.07f);
-                }
-                age += Time.unscaledDeltaTime;
-                yield return null;
-            }
-            if (_evolutionAfterArt != null)
-            {
-                _evolutionAfterArt.color = Color.white;
-                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
-            }
-            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
         }
 
         private bool ShowEvolution(MonsterDefinition player, int previousExperience, int newExperience)

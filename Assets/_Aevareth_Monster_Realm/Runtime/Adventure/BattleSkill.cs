@@ -4,7 +4,10 @@ using System.Collections.Generic;
 namespace Aevareth.Adventure
 {
     public enum SkillKind { Ranged, Direct, Buff, Shield, Debuff }
-    public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison }
+    public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
+    public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff, Ultimate }
+    public enum SkillTier { Beginner, Intermediate, Advanced, Ultimate }
+    public enum SkillBehavior { Standard, Piercing, Drain, Stance, Cleanse, Sunder, Shatter }
 
     /// <summary>Immutable shared rules. Each definition has a reusable presentation prefab.</summary>
     public sealed class BattleSkill
@@ -21,10 +24,22 @@ namespace Aevareth.Adventure
         public int CooldownTurns { get; }
         public int UnlockLevel { get; }
         public string Description { get; }
+        public SkillBehavior Behavior { get; }
+        public SkillRole Role => UnlockLevel >= 40 ? SkillRole.Ultimate : (SkillRole)Kind;
+        public SkillTier Tier => UnlockLevel >= 40 ? SkillTier.Ultimate : UnlockLevel >= 20 ? SkillTier.Advanced :
+            UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
+        public int MinimumOffence { get; }
+        public int MinimumDefence { get; }
+        public int MinimumEvolutionStage { get; }
+        public string Requirements => "level " + UnlockLevel +
+            (MinimumOffence > 0 ? " / offence " + MinimumOffence : string.Empty) +
+            (MinimumDefence > 0 ? " / defence " + MinimumDefence : string.Empty) +
+            (MinimumEvolutionStage > 1 ? " / form " + MinimumEvolutionStage + " when available" : string.Empty);
 
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
-            int cooldownTurns = 0, int unlockLevel = 1)
+            int cooldownTurns = 0, int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
+            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1)
         {
             Id = id;
             DisplayName = displayName;
@@ -36,7 +51,14 @@ namespace Aevareth.Adventure
             DurationTurns = durationTurns;
             CooldownTurns = cooldownTurns;
             UnlockLevel = unlockLevel;
-            Description = Describe(kind, status, powerPercent, durationTurns);
+            Behavior = behavior;
+            MinimumOffence = minimumOffence;
+            MinimumDefence = minimumDefence;
+            MinimumEvolutionStage = minimumEvolutionStage;
+            Description = behavior == SkillBehavior.Cleanse ? "Remove poison, weaken and sunder; shield 20% maximum HP for " + durationTurns + " turns." :
+                Describe(kind, status, powerPercent, durationTurns) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
+                behavior == SkillBehavior.Drain ? " Restore 20% of damage dealt as HP." :
+                behavior == SkillBehavior.Shatter ? " Break the enemy shield before dealing damage." : string.Empty);
         }
 
         private static string Describe(SkillKind kind, StatusKind status, int power, int duration)
@@ -44,14 +66,14 @@ namespace Aevareth.Adventure
             if (kind == SkillKind.Shield) return "Block damage with a shield equal to 30% maximum HP for " + duration + " turns.";
             string effect = status == StatusKind.Empower ? "Gain 30% offence" : status == StatusKind.Guard ? "Gain 50% defence" :
                 status == StatusKind.Focus ? "Gain 15 percentage points of critical chance" : status == StatusKind.Weaken ?
-                "Lower enemy offence by 25%" : status == StatusKind.Poison ? "Poison the enemy for 5% maximum HP each turn" : string.Empty;
+                "Lower enemy offence by 25%" : status == StatusKind.Poison ? "Poison the enemy for 5% maximum HP each turn" : status == StatusKind.Sunder ? "Lower enemy defence by 25%" : string.Empty;
             if (kind == SkillKind.Buff) return effect + " for " + duration + " turns.";
             string damage = power + "% offence as " + (kind == SkillKind.Direct ? "a direct strike" : "an elemental attack") + ".";
             return string.IsNullOrEmpty(effect) ? damage : damage + " " + effect + " for " + duration + " turns.";
         }
     }
 
-    public static class BattleSkills
+    public static partial class BattleSkills
     {
         private static readonly Dictionary<MapElement, IReadOnlyList<BattleSkill>> Native = new Dictionary<MapElement, IReadOnlyList<BattleSkill>>();
         private static readonly Dictionary<MapElement, IReadOnlyList<BattleSkill>> Initial = new Dictionary<MapElement, IReadOnlyList<BattleSkill>>();
@@ -81,6 +103,11 @@ namespace Aevareth.Adventure
                 Initial.Add(element, Array.AsReadOnly(new[] { skills[0], skills[1], skills[2], skills[3] }));
                 foreach (BattleSkill skill in skills) { all.Add(skill); ById.Add(skill.Id, skill); }
             }
+            all.Clear();
+            foreach (MapElement element in Elements.All)
+                for (int i = 0; i < 6; i++) all.Add(Native[element][i]);
+            foreach (MapElement element in Elements.All)
+                for (int i = 6; i < 12; i++) all.Add(Native[element][i]);
             All = all.AsReadOnly();
         }
 
@@ -95,8 +122,8 @@ namespace Aevareth.Adventure
 
         private static IReadOnlyList<BattleSkill> Create(MapElement element, params string[] names)
         {
-            var skills = new BattleSkill[names.Length];
-            for (int i = 0; i < skills.Length; i++)
+            var skills = new BattleSkill[12];
+            for (int i = 0; i < names.Length; i++)
             {
                 string id = element.ToString().ToLowerInvariant() + "-" + names[i].ToLowerInvariant().Replace(' ', '-');
                 SkillKind kind = i == 1 ? SkillKind.Direct : i == 2 ? SkillKind.Buff : i == 3 ? SkillKind.Shield : i == 4 ? SkillKind.Debuff : SkillKind.Ranged;
@@ -108,6 +135,7 @@ namespace Aevareth.Adventure
                     i >= 2 && i <= 4 ? 3 : 0, i >= 2 && i <= 4 ? 3 : i == 5 ? 2 : 0,
                     i == 4 ? 10 : i == 5 ? 40 : 1);
             }
+            AddVariants(element, skills);
             return Array.AsReadOnly(skills);
         }
     }

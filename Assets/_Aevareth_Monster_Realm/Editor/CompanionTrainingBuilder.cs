@@ -81,7 +81,7 @@ namespace Aevareth.Editor
             knownFilterLabel.name = "TrainingKnownFilterLabel";
             knownFilterLabel.fontSize = knownFilterLabel.resizeTextMaxSize = 23;
             Region((RectTransform)knownFilter.transform, .51f, .16f, 1f, .51f);
-            Text resultCount = Label("TrainingSearchCount", filters, "60 OF 60 MOVES", 18);
+            Text resultCount = Label("TrainingSearchCount", filters, BattleSkills.All.Count + " OF " + BattleSkills.All.Count + " MOVES", 18);
             resultCount.color = new Color(.70f, .76f, .81f); resultCount.resizeTextMinSize = 16;
             Region(resultCount.rectTransform, .01f, 0f, .99f, .15f);
 

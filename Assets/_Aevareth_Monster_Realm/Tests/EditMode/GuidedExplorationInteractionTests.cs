@@ -1,0 +1,85 @@
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class GuidedExplorationInteractionTests
+    {
+        private Scene _scene;
+        private WorldMapScreen _screen;
+        private AdventureFieldView _field;
+        private WorldSession _session;
+        private MapDefinition _map;
+        [SetUp] public void SetUp()
+        {
+            _scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            _screen = _scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+            _map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            _session = new WorldSession(); _session.SelectMap(_map);
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_screen, _session);
+            _screen.PreviewMap(_map);
+            _field = _screen.GetComponentInChildren<AdventureFieldView>(true);
+        }
+        [TearDown] public void TearDown() => EditorSceneManager.CloseScene(_scene, true);
+
+        [Test] public void OnlyCurrentAndAuthoritativelyReachableStopsAcceptTaps()
+        {
+            foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.IsNodeVisible(_map, node)))
+                Assert.That(_field.GetStopButton(node.Id).interactable,
+                    Is.EqualTo(_session.CanTravelTo(_map, node, out _)), node.Id);
+        }
+
+        [Test] public void CurrentActionThenNextConnectedStopCarryTheVisibleGuide()
+        {
+            AssertGuide(_session.GetCurrentNode(_map).Id);
+            _session.VisitNode(_map, _session.GetCurrentNode(_map).Id, 0);
+            _field.Refresh(_map, _session.GetCurrentNode(_map), null, null);
+            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
+            Assert.That(next, Is.Not.Null);
+            Assert.That(next, Is.Not.SameAs(_session.GetCurrentNode(_map)));
+            AssertGuide(next.Id);
+            Assert.That(_field.GetStopButton(next.Id).interactable, Is.True);
+            Assert.That(_session.IsTravelling, Is.False, "Showing directions must not start walking.");
+        }
+
+        [Test] public void OptionalAndBacktrackingNeighborsRemainVisibleWithoutManualPanning()
+        {
+            _session.VisitNode(_map, _session.GetCurrentNode(_map).Id, 0);
+            Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
+            Assert.That(_session.ArriveAtNode(), Is.True);
+            Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(node => node.Id == "keeper")), Is.True);
+            _field.Refresh(_map, _session.GetCurrentNode(_map), null, null);
+            foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.CanTravelTo(_map, node, out _)))
+            {
+                Vector2 point = _field.Scroll.content.anchoredPosition + _field.GetNodePosition(node.Id) * _field.Scroll.content.localScale.x;
+                Assert.That(point.x, Is.InRange(45f, 1035f), node.Id + " must be reachable by touch without panning");
+                Assert.That(point.y, Is.InRange(300f, 1630f), node.Id + " must clear the navigation overlays");
+            }
+            typeof(AdventureFieldView).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_field, null);
+            MapNodeDefinition guide = ExplorationGuidance.NextStep(_session, _map);
+            RectTransform landing = _field.GetStopButton(guide.Id).transform.parent as RectTransform;
+            RectTransform plate = landing.Find("Field Location Nameplate") as RectTransform;
+            Vector2 center = landing.anchoredPosition + plate.anchoredPosition;
+            Rect caption = new Rect(center - plate.rect.size * .5f, plate.rect.size);
+            Vector2 hero = _field.HeroMapPosition;
+            Assert.That(caption.Overlaps(new Rect(hero + new Vector2(-64, 0), new Vector2(128, 128))), Is.False,
+                "The NEXT plaque must leave the chibi avatar visible at a branch.");
+        }
+        private void AssertGuide(string id)
+        {
+            Transform root = _field.GetStopButton(id).transform.parent;
+            Text type = root.Find("Field Location Type").GetComponent<Text>();
+            Assert.That(type.gameObject.activeSelf, Is.True);
+            Assert.That(type.text, Does.StartWith("NEXT"));
+            Assert.That(root.Find("Current Location Halo").GetComponent<Image>().enabled, Is.True);
+        }
+    }
+}

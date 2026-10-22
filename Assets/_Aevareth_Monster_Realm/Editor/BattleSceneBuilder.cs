@@ -210,41 +210,19 @@ namespace Aevareth.Editor
                 resultOverlay.color = new Color(0.008f, 0.025f, 0.065f, 0.88f);
                 resultOverlay.raycastTarget = true;
                 RectTransform resultRoot = resultOverlay.rectTransform;
-                Surface("Battle Result Card", resultRoot, 540, 1020, 940, 900);
-                Text resultEyebrow = BattleLabel("ResultEyebrow", resultRoot,
-                    "A CHAPTER OF YOUR JOURNEY", 540, 1370, 850, 50, 22);
+                Surface("Battle Result Card", resultRoot, 540, 1008, 950, 1630);
+                Text resultEyebrow = BattleLabel("ResultEyebrow", resultRoot, "A CHAPTER OF YOUR JOURNEY", 540, 1740, 850, 50, 22);
                 resultEyebrow.color = Gold;
-                Text resultTitle = BattleLabel("ResultTitle", resultRoot,
-                    "Victory", 540, 1280, 830, 106, 64, true);
-                Text resultDescription = BattleLabel("ResultDescription", resultRoot,
-                    "The path ahead is now open.", 540, 1140, 810, 140, 32);
-                Text growthSummary = BattleLabel("BattleGrowthSummary", resultRoot,
-                    string.Empty, 540, 980, 810, 135, 29);
-                growthSummary.color = Gold;
-                Text growthProgress = BattleLabel("BattleGrowthProgress", resultRoot,
-                    string.Empty, 540, 885, 810, 42, 27);
-                growthProgress.color = Cyan;
-                RectTransform growthFill = GrowthTrack(resultRoot, 540, 835, 760, 22);
-                Image evolutionCard = Surface("EvolutionCelebration", resultRoot,
-                    540, 1110, 860, 640);
-                evolutionCard.color = new Color(0.82f, 0.69f, 0.32f, 1f);
-                evolutionCard.transform.Find("Navy Glass").GetComponent<Image>().color =
-                    new Color(0.015f, 0.05f, 0.1f, 1f);
-                evolutionCard.raycastTarget = true;
-                RectTransform evolutionRoot = evolutionCard.rectTransform;
-                BattleLabel("EvolutionTitle", evolutionRoot,
-                    "A NEW FORM AWAKENS", 430, 580, 800, 64, 40, true).color = Gold;
-                Image evolutionBefore = CreateImage("Evolution Before", evolutionRoot, player.Front);
-                AdventureUiBuilder.Place(evolutionBefore.rectTransform, 220, 350, 340, 340);
-                evolutionBefore.preserveAspect = true;
-                Image evolutionAfter = CreateImage("Evolution After", evolutionRoot, player.Front);
-                AdventureUiBuilder.Place(evolutionAfter.rectTransform, 640, 350, 340, 340);
-                evolutionAfter.preserveAspect = true;
-                Text evolutionCaption = BattleLabel("EvolutionCaption", evolutionRoot,
-                    string.Empty, 430, 105, 790, 130, 30, true);
-                evolutionCaption.color = Gold;
-                evolutionCard.gameObject.SetActive(false);
-                Button returnButton = ActionButton("BattleReturnButton", resultRoot, "RETURN TO MAP", 540, 715, 800, 112);
+                Text resultTitle = BattleLabel("ResultTitle", resultRoot, "Victory", 540, 1660, 830, 96, 60, true);
+                Text resultDescription = BattleLabel("ResultDescription", resultRoot, "The path ahead is now open.", 540, 1545, 810, 116, 29);
+                ProgressionSequenceController progression = PostBattleProgressionBuilder.Build(resultRoot);
+                Text growthSummary = progression.transform.Find("BattleGrowthSummary").GetComponent<Text>();
+                Text growthProgress = progression.transform.Find("BattleGrowthProgress").GetComponent<Text>();
+                RectTransform growthFill = progression.transform.Find("Battle XP Track/Battle XP Fill") as RectTransform;
+                Image evolutionBefore = progression.transform.Find("ProgressionPortrait").GetComponent<Image>();
+                Image evolutionAfter = progression.transform.Find("ProgressionAfterPortrait").GetComponent<Image>();
+                Text evolutionCaption = progression.transform.Find("ProgressionStage").GetComponent<Text>();
+                Button returnButton = ActionButton("BattleReturnButton", resultRoot, "RETURN TO MAP", 540, 222, 800, 104);
                 resultOverlay.gameObject.SetActive(false);
 
                 var serialized = new SerializedObject(screen);
@@ -286,7 +264,8 @@ namespace Aevareth.Editor
                 Set(serialized, "_growthProgress", growthProgress);
                 Set(serialized, "_growthFill", growthFill);
                 Set(serialized, "_returnButton", returnButton);
-                Set(serialized, "_evolutionCelebration", evolutionCard.gameObject);
+                Set(serialized, "_progressionController", progression);
+                Set(serialized, "_evolutionCelebration", evolutionAfter.gameObject);
                 Set(serialized, "_evolutionBeforeArt", evolutionBefore);
                 Set(serialized, "_evolutionAfterArt", evolutionAfter);
                 Set(serialized, "_evolutionCaption", evolutionCaption);

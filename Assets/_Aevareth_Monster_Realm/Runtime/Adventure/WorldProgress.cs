@@ -27,7 +27,7 @@ namespace Aevareth.Adventure
         public IReadOnlyDictionary<string, int> MonsterExperience { get; }
 
         public WorldProgress() : this(string.Empty, Array.Empty<string>(), Array.Empty<string>(),
-            Array.Empty<string>()) { }
+            Array.Empty<string>(), skillSeed: SkillLearning.Seed(Environment.TickCount, Guid.NewGuid().ToString("N"))) { }
 
         internal WorldProgress(string currentMapId, IEnumerable<string> completedNodes,
             IEnumerable<string> storyFlags, IEnumerable<string> capturedMonsterIds, int coins = 0,
@@ -40,12 +40,16 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string, StatAllocation>> statAllocations = null,
             IEnumerable<KeyValuePair<string, List<string>>> learnedSkills = null,
             IEnumerable<KeyValuePair<string, string[]>> equippedSkills = null,
-            IEnumerable<SkillUseRecord> skillUses = null)
+            IEnumerable<SkillUseRecord> skillUses = null, int skillSeed = 0,
+            IEnumerable<KeyValuePair<string, int>> monsterSkillSeeds = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
             InitializeTraining(statAllocations, learnedSkills, equippedSkills);
             InitializeSkillUses(skillUses);
+            _skillSeed = skillSeed;
+            if (monsterSkillSeeds != null)
+                foreach (var record in monsterSkillSeeds) _monsterSkillSeeds.Add(record.Key, record.Value);
             ActiveMonsterId = activeMonsterId ?? string.Empty;
             _completedNodes = new List<string>(completedNodes);
             _storyFlags = new List<string>(storyFlags);
@@ -140,7 +144,7 @@ namespace Aevareth.Adventure
         {
             return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
-                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values);
+                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds);
         }
 
         internal void AddMonsterExperience(string monsterId, int experience)

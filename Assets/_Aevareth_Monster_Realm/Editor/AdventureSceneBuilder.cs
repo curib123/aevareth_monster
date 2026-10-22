@@ -45,6 +45,13 @@ namespace Aevareth.Editor
             RenderBattleSkillsTo(output);
         }
 
+        /// <summary>Authors only the battle progression panel against the existing immutable catalog.</summary>
+        public static void BuildBattleProgressionAndRender()
+        {
+            BattleSceneBuilder.Build(RequireBattleCatalog());
+            PostBattleProgressionSceneBuilder.RenderPreviews();
+        }
+
         /// <summary>Authors progression UI using existing definitions; never recreates regions or monsters.</summary>
         public static void BuildProgressionAndRender()
         {
