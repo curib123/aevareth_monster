@@ -44,7 +44,15 @@ namespace Aevareth.UI
 
         public CompanionCollectionView CollectionView => _collectionView;
         public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
-            (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen);
+            (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
+            (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
+        public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;
+
+        public void RefreshPresentationModalState()
+        {
+            SetControlsInteractable(!_isLoading && !IsCollectionOpen);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
+        }
 
         private void OnEnable()
         {

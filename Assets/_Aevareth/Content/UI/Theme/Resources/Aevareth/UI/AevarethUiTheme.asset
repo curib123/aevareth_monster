@@ -1,0 +1,264 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f80b1bc6decb43f8a6ba58942cf3a347, type: 3}
+  m_Name: AevarethUiTheme
+  m_EditorClassIdentifier:
+  _sprites:
+  - Id: brand_emblem
+    Sprite: {fileID: 21300000, guid: f9ef8c752304561b956991322219c3ec, type: 3}
+  - Id: brand_logo
+    Sprite: {fileID: 21300000, guid: ec2f0f89a86e5f89839c09e88d9a8c21, type: 3}
+  - Id: button_danger
+    Sprite: {fileID: 21300000, guid: 5c855e5e06ca560b8af807a266621566, type: 3}
+  - Id: button_disabled
+    Sprite: {fileID: 21300000, guid: 091b49ee46c4537b827f4a07e36fb37c, type: 3}
+  - Id: button_hover
+    Sprite: {fileID: 21300000, guid: a2db9dd7b8eb5fb48d9c025d363be431, type: 3}
+  - Id: button_pressed
+    Sprite: {fileID: 21300000, guid: fb2186e9ebf15bd4b84dd60a2e9792ed, type: 3}
+  - Id: button_primary
+    Sprite: {fileID: 21300000, guid: 03193c1983ab5e1589601187398b5f61, type: 3}
+  - Id: button_round
+    Sprite: {fileID: 21300000, guid: 2b69b7eb6c015464b9e1e5159c092777, type: 3}
+  - Id: button_secondary
+    Sprite: {fileID: 21300000, guid: 44ea717f5c6d5232bfb4678d9432178f, type: 3}
+  - Id: button_selected
+    Sprite: {fileID: 21300000, guid: 8f5dce8197235b16817f684c4c07e120, type: 3}
+  - Id: card
+    Sprite: {fileID: 21300000, guid: 9a74ef362100519ea3c502d17baaec9c, type: 3}
+  - Id: card_inset
+    Sprite: {fileID: 21300000, guid: aed8d5d2cd925523a59d8fa4be104564, type: 3}
+  - Id: dialogue
+    Sprite: {fileID: 21300000, guid: f3ddac75df295554ab22cd1bb1c022c6, type: 3}
+  - Id: element_air
+    Sprite: {fileID: 21300000, guid: da8d4bc699305b07b1f862033c727011, type: 3}
+  - Id: element_dark
+    Sprite: {fileID: 21300000, guid: ece97455040f59a1a32be792adccb368, type: 3}
+  - Id: element_electric
+    Sprite: {fileID: 21300000, guid: a74640f333985d4e9011f60699f07de6, type: 3}
+  - Id: element_fire
+    Sprite: {fileID: 21300000, guid: 3afb66e566095eb59af7989d860e34ea, type: 3}
+  - Id: element_ice
+    Sprite: {fileID: 21300000, guid: c379afe0b84755e090b1d265ff6a6594, type: 3}
+  - Id: element_land
+    Sprite: {fileID: 21300000, guid: 211fdf799827571fad0d61bd9e8ef691, type: 3}
+  - Id: element_light
+    Sprite: {fileID: 21300000, guid: 7552e5f29d0d5583aeb2bd29c6f70259, type: 3}
+  - Id: element_poison
+    Sprite: {fileID: 21300000, guid: 466fe59614d2588aa75660b64dfb81a1, type: 3}
+  - Id: element_psychic
+    Sprite: {fileID: 21300000, guid: 98c921648bf15aa68239e2874c4c4744, type: 3}
+  - Id: element_water
+    Sprite: {fileID: 21300000, guid: 74cef0f89e4e597cac9934f5b84d624d, type: 3}
+  - Id: footer
+    Sprite: {fileID: 21300000, guid: e03bbc002abe58f482f0eeda4fcdbf50, type: 3}
+  - Id: frame_common
+    Sprite: {fileID: 21300000, guid: 8e619abdf3935c80bcdbc7dcfe88921c, type: 3}
+  - Id: frame_epic
+    Sprite: {fileID: 21300000, guid: 2140b0e31ab057099c342d32ee2ac78b, type: 3}
+  - Id: frame_equipped
+    Sprite: {fileID: 21300000, guid: 39f1808ede685bc198e12491cfc5f7c8, type: 3}
+  - Id: frame_legendary
+    Sprite: {fileID: 21300000, guid: 5fecadeb80bf5c98a7e9e3fa69a8faa2, type: 3}
+  - Id: frame_locked
+    Sprite: {fileID: 21300000, guid: 00d59c7250fd59ef9127508a3b09732a, type: 3}
+  - Id: frame_rare
+    Sprite: {fileID: 21300000, guid: 196183ed5b2559069bd7a64d2943623f, type: 3}
+  - Id: frame_selected
+    Sprite: {fileID: 21300000, guid: e43de1028a7456be8c6ba0560f46bc30, type: 3}
+  - Id: frame_uncommon
+    Sprite: {fileID: 21300000, guid: 27b055b7e67e542cab79c62b3c4eb742, type: 3}
+  - Id: item_currency
+    Sprite: {fileID: 21300000, guid: 06f47c5e5fd856b2b9bade8710cce3d1, type: 3}
+  - Id: item_potion
+    Sprite: {fileID: 21300000, guid: 78e35003fcb554559df99c710632e369, type: 3}
+  - Id: item_prism_orb
+    Sprite: {fileID: 21300000, guid: 11accb02d85a5f03819cb1c63d649709, type: 3}
+  - Id: item_recovery
+    Sprite: {fileID: 21300000, guid: d5b5c77891245485b0bc206ad4b7ed58, type: 3}
+  - Id: modal
+    Sprite: {fileID: 21300000, guid: 283c11a066b9509e8900bb84c7927839, type: 3}
+  - Id: nav_back
+    Sprite: {fileID: 21300000, guid: fd59c23f81d7564d86890614d8a9db95, type: 3}
+  - Id: nav_bag
+    Sprite: {fileID: 21300000, guid: ba814ac775e85b359d1561ed2747f1df, type: 3}
+  - Id: nav_close
+    Sprite: {fileID: 21300000, guid: 505cd099a4de536e8b67627fcdf7f823, type: 3}
+  - Id: nav_codex
+    Sprite: {fileID: 21300000, guid: 704de8b6b08a5a2693ca8759f2454636, type: 3}
+  - Id: nav_heal
+    Sprite: {fileID: 21300000, guid: 3f4b92bcc9c65e2681416e0a8dd0a8df, type: 3}
+  - Id: nav_home
+    Sprite: {fileID: 21300000, guid: 916a69666276549a8a99a7b70d77577c, type: 3}
+  - Id: nav_journal
+    Sprite: {fileID: 21300000, guid: e70bd4dfd5fe5e61a3b1726f568c8546, type: 3}
+  - Id: nav_map
+    Sprite: {fileID: 21300000, guid: 5386fa4acc9751d0a9aacc2cbe2bc19d, type: 3}
+  - Id: nav_settings
+    Sprite: {fileID: 21300000, guid: 98b57111eb7f55b3bcbe6a2bc33ae651, type: 3}
+  - Id: nav_shop
+    Sprite: {fileID: 21300000, guid: 4e1a86f43cda589982b7c76ce6ae921b, type: 3}
+  - Id: nav_team
+    Sprite: {fileID: 21300000, guid: a75071475f2f5aa8a762e7b58087b9ca, type: 3}
+  - Id: nav_train
+    Sprite: {fileID: 21300000, guid: 82f71a5425c45a53acd881f3e52e9b64, type: 3}
+  - Id: ornament_defeat
+    Sprite: {fileID: 21300000, guid: 2e5db48f57295e40bcaa50fae947e6f3, type: 3}
+  - Id: ornament_evolution
+    Sprite: {fileID: 21300000, guid: c96811741e1a5779929ed78f362833d6, type: 3}
+  - Id: ornament_levelup
+    Sprite: {fileID: 21300000, guid: 7f8ac4e7fbe1552ab4fb61984f1359dd, type: 3}
+  - Id: ornament_reward
+    Sprite: {fileID: 21300000, guid: 08d970d2197652f5b657bb69d2b3c7be, type: 3}
+  - Id: ornament_victory
+    Sprite: {fileID: 21300000, guid: 19c6ad05e1ca569fbf4811d5eb90960c, type: 3}
+  - Id: panel
+    Sprite: {fileID: 21300000, guid: 3dd1ca97c36852b0838f40da4164d456, type: 3}
+  - Id: progress_fill
+    Sprite: {fileID: 21300000, guid: 6349c45f182d5827baf6a462a8ba7a40, type: 3}
+  - Id: progress_shield
+    Sprite: {fileID: 21300000, guid: 398026116cdb513a8cc8c0dfa2f51350, type: 3}
+  - Id: progress_tick
+    Sprite: {fileID: 21300000, guid: 1b4e0176676053c8b2e2a9e5c76c9e17, type: 3}
+  - Id: progress_track
+    Sprite: {fileID: 21300000, guid: 3ea31e8621f85753a010caa3b1fe6522, type: 3}
+  - Id: skill_frame_air
+    Sprite: {fileID: 21300000, guid: 2bd65ed84501503eac03b902851541dc, type: 3}
+  - Id: skill_frame_dark
+    Sprite: {fileID: 21300000, guid: c9fe25398688585e981688aee186fab1, type: 3}
+  - Id: skill_frame_electric
+    Sprite: {fileID: 21300000, guid: 5f2af555d22159c6a4cb51d79dac6764, type: 3}
+  - Id: skill_frame_fire
+    Sprite: {fileID: 21300000, guid: 9b0166a90ed15944b064d828a2200ddd, type: 3}
+  - Id: skill_frame_ice
+    Sprite: {fileID: 21300000, guid: 0cedb04c6fdd5646acf654548cc898a9, type: 3}
+  - Id: skill_frame_land
+    Sprite: {fileID: 21300000, guid: 729fac70a5dd5c07a1877651934fe475, type: 3}
+  - Id: skill_frame_light
+    Sprite: {fileID: 21300000, guid: bf493fb26df0508bb3a2eb63ea38179f, type: 3}
+  - Id: skill_frame_poison
+    Sprite: {fileID: 21300000, guid: 492b64a6132f5c998998aaa913dd2341, type: 3}
+  - Id: skill_frame_psychic
+    Sprite: {fileID: 21300000, guid: ec01442f59ce51b79399be36be21ba5c, type: 3}
+  - Id: skill_frame_water
+    Sprite: {fileID: 21300000, guid: 812130e922105568bef79c1f367ce7b2, type: 3}
+  - Id: slot
+    Sprite: {fileID: 21300000, guid: 601e0717e01f56aa941e32bf188b9f04, type: 3}
+  - Id: stat_attack
+    Sprite: {fileID: 21300000, guid: 0032fab07709513e905bb08905228467, type: 3}
+  - Id: stat_defense
+    Sprite: {fileID: 21300000, guid: 0e1c182b7d835838b088bda5c3c01d44, type: 3}
+  - Id: stat_hp
+    Sprite: {fileID: 21300000, guid: 1b0225a71b2d5bfb8382c4b0c1b7585b, type: 3}
+  - Id: stat_speed
+    Sprite: {fileID: 21300000, guid: a18cd41eaeac58cb80d9fcb563fb6ce7, type: 3}
+  - Id: state_alert
+    Sprite: {fileID: 21300000, guid: d6f38393ea625a9c84bc8af38ee4ef34, type: 3}
+  - Id: state_arrow
+    Sprite: {fileID: 21300000, guid: bd05afad68d25ebba6ba07ac261a9418, type: 3}
+  - Id: state_check
+    Sprite: {fileID: 21300000, guid: 05517adfd8d45545b6f5ff98e3792afa, type: 3}
+  - Id: state_focus
+    Sprite: {fileID: 21300000, guid: aa417953453659ef8ddd6a79f6f66bdd, type: 3}
+  - Id: state_loading
+    Sprite: {fileID: 21300000, guid: 96f6684835f5520e93bfbffaf6297452, type: 3}
+  - Id: state_lock
+    Sprite: {fileID: 21300000, guid: aa73c48f0324561fbdee8ed3e6fd1a29, type: 3}
+  - Id: state_mute
+    Sprite: {fileID: 21300000, guid: 6e1db338dad352a7b63b3b27efeb4d0c, type: 3}
+  - Id: state_notification
+    Sprite: {fileID: 21300000, guid: 7622e9d5ddde5c8eb74b544a0adfacd6, type: 3}
+  - Id: state_pause
+    Sprite: {fileID: 21300000, guid: 4d486f2fb2085526840c321ea3e20ae6, type: 3}
+  - Id: state_save
+    Sprite: {fileID: 21300000, guid: 22518ec5e3d0565c9f29d24a90442f1d, type: 3}
+  - Id: state_sound
+    Sprite: {fileID: 21300000, guid: fd061cf7bb7b554d8fd9a050abfd16c4, type: 3}
+  - Id: state_target
+    Sprite: {fileID: 21300000, guid: 2ea784fd47f35c13b997f009e435ad23, type: 3}
+  - Id: title
+    Sprite: {fileID: 21300000, guid: 4af50bd60f8d5000a40b41eaa9d73905, type: 3}
+  - Id: toast
+    Sprite: {fileID: 21300000, guid: b4b47ea2c41b5e46a73f698ab03eb297, type: 3}
+  - Id: tooltip
+    Sprite: {fileID: 21300000, guid: 6cec90eff6a257b99f1b959939992d95, type: 3}
+  _cues:
+  - Id: ui_cancel
+    Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
+  - Id: ui_capture_failure
+    Clip: {fileID: 8300000, guid: 78e20572243d5e9b8f12ae4ae28ca75f, type: 3}
+  - Id: ui_capture_success
+    Clip: {fileID: 8300000, guid: 55452ed699185f4fb53dba88253a6150, type: 3}
+  - Id: ui_click
+    Clip: {fileID: 8300000, guid: 1aaf00a32f355e5089c9041141608756, type: 3}
+  - Id: ui_close
+    Clip: {fileID: 8300000, guid: c2e216ac0fda5f1c8869b906edaa034e, type: 3}
+  - Id: ui_confirm
+    Clip: {fileID: 8300000, guid: 324d32f08d5d5de9a2ffb7c6557c3079, type: 3}
+  - Id: ui_defeat
+    Clip: {fileID: 8300000, guid: a37a6dcc5e54507f8136758dacc331b3, type: 3}
+  - Id: ui_error
+    Clip: {fileID: 8300000, guid: 944c591262d35106b0db89898274634c, type: 3}
+  - Id: ui_item
+    Clip: {fileID: 8300000, guid: 3b5b658badae588db084e51a9105d4d6, type: 3}
+  - Id: ui_levelup
+    Clip: {fileID: 8300000, guid: 67362dbdd5e052cbb47a8ad4550bf658, type: 3}
+  - Id: ui_locked
+    Clip: {fileID: 8300000, guid: dc482cb6ca12530580f4af4558c62a10, type: 3}
+  - Id: ui_notification
+    Clip: {fileID: 8300000, guid: c0f2d734451050a8a41b134df71f4bc4, type: 3}
+  - Id: ui_open
+    Clip: {fileID: 8300000, guid: 91262df2142854cdbd23c18c3a1bcef1, type: 3}
+  - Id: ui_purchase
+    Clip: {fileID: 8300000, guid: 1434642384f457fbbad20d1af5cf09be, type: 3}
+  - Id: ui_quest
+    Clip: {fileID: 8300000, guid: ceb20a2c180855dea5af2637eb40a74b, type: 3}
+  - Id: ui_skill
+    Clip: {fileID: 8300000, guid: 341fc952779d5b5fa6cc6592d23ca8e1, type: 3}
+  - Id: ui_victory
+    Clip: {fileID: 8300000, guid: edd361a021da506291e53d7a5839e37a, type: 3}
+  _surface: {r: 0.07843137, g: 0.14117647, b: 0.22745098, a: 1}
+  _charcoal: {r: 0.04705882, g: 0.07843137, b: 0.13333333, a: 1}
+  _gold: {r: 0.78823529, g: 0.65490196, b: 0.41568627, a: 1}
+  _text: {r: 0.95294118, g: 0.92549020, b: 0.86666667, a: 1}
+  _muted: {r: 0.63921569, g: 0.69803922, b: 0.78039216, a: 1}
+  _pressScale: 0.97
+  _motionDuration: 0.14
+  _minTouchTarget: 88
+  _spacingUnit: 8
+  _contentPadding: 32
+  _iconSize: 56
+  _fontBody: 28
+  _fontHeading: 40
+  _fontCaption: 22
+  _transitionDuration: 0.22
+  _elements:
+  - Id: land
+    Color: {r: 0.61, g: 0.94, b: 0.23, a: 1}
+  - Id: water
+    Color: {r: 0.24, g: 0.78, b: 1, a: 1}
+  - Id: fire
+    Color: {r: 1, g: 0.42, b: 0.08, a: 1}
+  - Id: air
+    Color: {r: 0.64, g: 1, b: 0.86, a: 1}
+  - Id: electric
+    Color: {r: 1, g: 0.87, b: 0.18, a: 1}
+  - Id: ice
+    Color: {r: 0.61, g: 0.92, b: 1, a: 1}
+  - Id: light
+    Color: {r: 1, g: 0.91, b: 0.62, a: 1}
+  - Id: dark
+    Color: {r: 0.64, g: 0.43, b: 0.95, a: 1}
+  - Id: poison
+    Color: {r: 0.79, g: 0.46, b: 1, a: 1}
+  - Id: psychic
+    Color: {r: 1, g: 0.46, b: 0.79, a: 1}

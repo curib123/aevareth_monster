@@ -1,0 +1,3525 @@
+{
+  "schemaVersion": 1,
+  "name": "Aevareth Original UI Kit",
+  "generator": "tools/ui-art/generate_ui_assets.py",
+  "renderer": "inkscape",
+  "generationEnvironment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "renderer": "Inkscape 1.2.2 (b0a8486541, 2022-12-01)"
+  },
+  "palette": {
+    "charcoal": "#0C1422",
+    "midnight": "#14243A",
+    "antiqueGold": "#C9A76A",
+    "ivory": "#F2E6C9"
+  },
+  "guidNamespace": "6ef9a55b-d321-4a36-9a17-858eac0d69ad",
+  "nineSliceBorderUnits": "Source PNG pixels; named left, bottom, right, top (Unity x,y,z,w)",
+  "importStatus": "Pending Unity Editor import and in-game review",
+  "assets": [
+    {
+      "id": "panel",
+      "path": "Assets/_Aevareth/Content/UI/Panels/panel.png",
+      "source": "tools/ui-art/sources/Panels/panel.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 320
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "3dd1ca97c36852b0838f40da4164d456",
+      "spriteFileId": 21300000,
+      "sha256": "f8654e7deef9d36d7ce8f71951b7a7f654dc1d4e38356e7f3fe85a4f76d762cb",
+      "sourceSha256": "ec3e7a45c6f8104e0e40f592448789d2b562f4a75570ddd56d2547b4607324d5",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "modal",
+      "path": "Assets/_Aevareth/Content/UI/Panels/modal.png",
+      "source": "tools/ui-art/sources/Panels/modal.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "283c11a066b9509e8900bb84c7927839",
+      "spriteFileId": 21300000,
+      "sha256": "f4f66f5c7a47d9c82b0330c64bcd7377ded1db9858527b60c0164adadca53a3c",
+      "sourceSha256": "821a2a18b561e818c9273867daa423fa9fbe9b9189fce8638ee9beb334ede201",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "tooltip",
+      "path": "Assets/_Aevareth/Content/UI/Panels/tooltip.png",
+      "source": "tools/ui-art/sources/Panels/tooltip.svg",
+      "dimensions": {
+        "width": 320,
+        "height": 160
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 24,
+        "bottom": 24,
+        "right": 24,
+        "top": 24
+      },
+      "guid": "6cec90eff6a257b99f1b959939992d95",
+      "spriteFileId": 21300000,
+      "sha256": "2796464beaeb37421158d462c8cf4b03bbae197de44f671e0ae01aeff325eee2",
+      "sourceSha256": "dfd9e43e940f52229cadca945539c7820aadbae90475cd72681154fd24d2e6f9",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "dialogue",
+      "path": "Assets/_Aevareth/Content/UI/Panels/dialogue.png",
+      "source": "tools/ui-art/sources/Panels/dialogue.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "f3ddac75df295554ab22cd1bb1c022c6",
+      "spriteFileId": 21300000,
+      "sha256": "4ca3251c52c540d5be28e58d51eff92afdabd608a197f1165552ea55a7a7fe1d",
+      "sourceSha256": "95efd5cd107319ccda06c483c42e59e91c32ce08ffa8de83ae3615f68ea8eb42",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "card",
+      "path": "Assets/_Aevareth/Content/UI/Panels/card.png",
+      "source": "tools/ui-art/sources/Panels/card.svg",
+      "dimensions": {
+        "width": 320,
+        "height": 400
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "9a74ef362100519ea3c502d17baaec9c",
+      "spriteFileId": 21300000,
+      "sha256": "96edf35e2e770b41e08792811016ba1547a8e0bcab9388250a444507f8d29d69",
+      "sourceSha256": "f734a8f6e4497e04d415848cccfeec81f417df2cb64ca181b32fc347a8530db8",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "title",
+      "path": "Assets/_Aevareth/Content/UI/Panels/title.png",
+      "source": "tools/ui-art/sources/Panels/title.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 128
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "4af50bd60f8d5000a40b41eaa9d73905",
+      "spriteFileId": 21300000,
+      "sha256": "01f4687b57da7cdb4d4e26f396a3e9e102e37b50367e976505aa745ee3b8abfa",
+      "sourceSha256": "5623955573291bb292e9fe5a9d60aff9c2e3f0371f26e27b6dc165653ee630bf",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "slot",
+      "path": "Assets/_Aevareth/Content/UI/Panels/slot.png",
+      "source": "tools/ui-art/sources/Panels/slot.svg",
+      "dimensions": {
+        "width": 192,
+        "height": 192
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 24,
+        "bottom": 24,
+        "right": 24,
+        "top": 24
+      },
+      "guid": "601e0717e01f56aa941e32bf188b9f04",
+      "spriteFileId": 21300000,
+      "sha256": "b757f1d45a89517fb7824c0740b934b486511e14f4584792ed8e6447ee8ce3fb",
+      "sourceSha256": "9cd1801b3377602941dd84a9cb8e20d947d31ca5999676199fbeadda79fcabd2",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "card_inset",
+      "path": "Assets/_Aevareth/Content/UI/Panels/card_inset.png",
+      "source": "tools/ui-art/sources/Panels/card_inset.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 160
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "aed8d5d2cd925523a59d8fa4be104564",
+      "spriteFileId": 21300000,
+      "sha256": "ab1d8c52b52edfd3afe1baa385b214556e2f16fe218e358544656f30d38fe366",
+      "sourceSha256": "dc6497698b2d9ff3e131fe63b9e1d423b81660faafff90d5c8dd300cc88d18fd",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "toast",
+      "path": "Assets/_Aevareth/Content/UI/Panels/toast.png",
+      "source": "tools/ui-art/sources/Panels/toast.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 112
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "b4b47ea2c41b5e46a73f698ab03eb297",
+      "spriteFileId": 21300000,
+      "sha256": "82d4cc27571fea9eebd984e28d5a871f5b1a6ce554bc94ebd2478b00896e2a2c",
+      "sourceSha256": "4ba6c1bbffd52eee8b121d61f7da8957c02e69baf5358c3f748265ae91c1be20",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "footer",
+      "path": "Assets/_Aevareth/Content/UI/Panels/footer.png",
+      "source": "tools/ui-art/sources/Panels/footer.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 144
+      },
+      "category": "Panels",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "e03bbc002abe58f482f0eeda4fcdbf50",
+      "spriteFileId": 21300000,
+      "sha256": "d77d1e483f992d5da1ceaa521a8d3b7d08c1b13449e6ca8c9e2720e779c427e4",
+      "sourceSha256": "16b1fd397cfb7c07121fc0fbaedb4d211034387ade7b0627df34ecf5472be1a4",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced Image. Keep all four border dimensions fixed; interior remains clear for live text and art."
+    },
+    {
+      "id": "button_primary",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_primary.png",
+      "source": "tools/ui-art/sources/Buttons/button_primary.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "03193c1983ab5e1589601187398b5f61",
+      "spriteFileId": 21300000,
+      "sha256": "adaf2dd5cfde154373f7e877b22fd3a264231ee393384fd9b4bff7a751d54510",
+      "sourceSha256": "6ff6859f55d2bdb0c0048d8e9a4e514d8e0ec194a1cabec3bb70143a0fc0a2b2",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_secondary",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_secondary.png",
+      "source": "tools/ui-art/sources/Buttons/button_secondary.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "44ea717f5c6d5232bfb4678d9432178f",
+      "spriteFileId": 21300000,
+      "sha256": "b617975b52bee7b1f9e714b5cbbb2ffc21da57737be3089cfa9274f99c2ddeac",
+      "sourceSha256": "e5d7091c809e3bb26184224b11f270eb484be3ee6acc15b852aa703416382b06",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_danger",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_danger.png",
+      "source": "tools/ui-art/sources/Buttons/button_danger.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "5c855e5e06ca560b8af807a266621566",
+      "spriteFileId": 21300000,
+      "sha256": "875d225790e725ca9eefa4830cdee2c24b6616e82b0e13e92597517a5ef10aa1",
+      "sourceSha256": "1dfb7c1ffaa06bd9692036163fdc4028015daae31e3859e1dee7b505e3817acd",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_disabled",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_disabled.png",
+      "source": "tools/ui-art/sources/Buttons/button_disabled.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "091b49ee46c4537b827f4a07e36fb37c",
+      "spriteFileId": 21300000,
+      "sha256": "e4dc4511165c0f76f54ffda6bea1d7e19b95661156055b7f6410b9766fdc464c",
+      "sourceSha256": "3b7c4c177e66af5d4f4529b28756e646db4339c9a9ae53dda0596b8d54920a20",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_selected",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_selected.png",
+      "source": "tools/ui-art/sources/Buttons/button_selected.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "8f5dce8197235b16817f684c4c07e120",
+      "spriteFileId": 21300000,
+      "sha256": "c3a57b569850f1b679240117c6d4a8bf04b585493f7f0e53e792e4547fc3dc20",
+      "sourceSha256": "824e84fddf7be154023035cbe70372811f18f4112f853b00579559e069ea6052",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_hover",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_hover.png",
+      "source": "tools/ui-art/sources/Buttons/button_hover.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "a2db9dd7b8eb5fb48d9c025d363be431",
+      "spriteFileId": 21300000,
+      "sha256": "326abaec5aeb43abdd9842a7e5ede4a1415955c968e411295b42823636460540",
+      "sourceSha256": "ac5ce7a30e76035be14548f434d63b4595fa5fb4556de7a859ae7280ca9170f6",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_pressed",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_pressed.png",
+      "source": "tools/ui-art/sources/Buttons/button_pressed.svg",
+      "dimensions": {
+        "width": 384,
+        "height": 112
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "fb2186e9ebf15bd4b84dd60a2e9792ed",
+      "spriteFileId": 21300000,
+      "sha256": "87fcdbc273f58f717217ca693fde02a2ce2522f5a3fc3e65dc51c47c9a9ed2a4",
+      "sourceSha256": "c1c5ddb3363abaac0ddb640672ab6d3445d3743828e220e2ede4f667c74dd030",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Sliced button surface. Primary expects charcoal text; other states expect ivory text. Hover/pressed are optional shared states."
+    },
+    {
+      "id": "button_round",
+      "path": "Assets/_Aevareth/Content/UI/Buttons/button_round.png",
+      "source": "tools/ui-art/sources/Buttons/button_round.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Buttons",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "2b69b7eb6c015464b9e1e5159c092777",
+      "spriteFileId": 21300000,
+      "sha256": "0eb58212a217990e81d30865bc7f62e1c05958e841b761a958f7b4a75a20afd8",
+      "sourceSha256": "eaa1de6dc5879067d7fd340ba55e222c0c230cf4fd40acc840a29b424fae08de",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Use as a uGUI Image sprite; white tint preserves authored colors."
+    },
+    {
+      "id": "progress_track",
+      "path": "Assets/_Aevareth/Content/UI/Bars/progress_track.png",
+      "source": "tools/ui-art/sources/Bars/progress_track.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 48
+      },
+      "category": "Bars",
+      "nineSliceBorders": {
+        "left": 24,
+        "bottom": 20,
+        "right": 24,
+        "top": 20
+      },
+      "guid": "3ea31e8621f85753a010caa3b1fe6522",
+      "spriteFileId": 21300000,
+      "sha256": "a1b75708c8a085c829d405dd699dcfa56885c33e444e52247b1ff31e09d96259",
+      "sourceSha256": "e3d0f0be34234f73518a9fc27ec480f18bbc094387fbf3599f3f10290292ccf6",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Use as a uGUI Image sprite; white tint preserves authored colors."
+    },
+    {
+      "id": "progress_fill",
+      "path": "Assets/_Aevareth/Content/UI/Bars/progress_fill.png",
+      "source": "tools/ui-art/sources/Bars/progress_fill.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 32
+      },
+      "category": "Bars",
+      "nineSliceBorders": {
+        "left": 16,
+        "bottom": 14,
+        "right": 16,
+        "top": 14
+      },
+      "guid": "6349c45f182d5827baf6a462a8ba7a40",
+      "spriteFileId": 21300000,
+      "sha256": "e1faef4e8ed1ade9d2015943abafe92b0b9ced67770a3d206f647890e80a6fc2",
+      "sourceSha256": "f5f8aa20f9aec58e0006f28533c9a0c0bc9896ffe3c15199b712b84647770c14",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "White tintable progress fill. Apply semantic HP/XP/energy color and use Image.Type.Filled with horizontal fill."
+    },
+    {
+      "id": "progress_shield",
+      "path": "Assets/_Aevareth/Content/UI/Bars/progress_shield.png",
+      "source": "tools/ui-art/sources/Bars/progress_shield.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 32
+      },
+      "category": "Bars",
+      "nineSliceBorders": {
+        "left": 16,
+        "bottom": 14,
+        "right": 16,
+        "top": 14
+      },
+      "guid": "398026116cdb513a8cc8c0dfa2f51350",
+      "spriteFileId": 21300000,
+      "sha256": "dc3ce18813f40c49d5ae36907f9eadc5a69d87c03c0ec74bcf389e66513184b3",
+      "sourceSha256": "7807b79653c335cc2bdc9f58f8349092e8968ae6742d3be9dfb3d7321d2f2eb1",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "White tintable shield overlay; no baked semantic color."
+    },
+    {
+      "id": "progress_tick",
+      "path": "Assets/_Aevareth/Content/UI/Bars/progress_tick.png",
+      "source": "tools/ui-art/sources/Bars/progress_tick.svg",
+      "dimensions": {
+        "width": 16,
+        "height": 48
+      },
+      "category": "Bars",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "1b4e0176676053c8b2e2a9e5c76c9e17",
+      "spriteFileId": 21300000,
+      "sha256": "932438023cf6c6a97f54330bcbb0d5ac500d718fbccab5b018c555fdb6d815bb",
+      "sourceSha256": "c0c6bee9ed6bc0659b28dddfbc970fdafe982bfa23e9dcd2a6a192272df7f13f",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Use as a uGUI Image sprite; white tint preserves authored colors."
+    },
+    {
+      "id": "element_fire",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_fire.png",
+      "source": "tools/ui-art/sources/Elements/element_fire.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "3afb66e566095eb59af7989d860e34ea",
+      "spriteFileId": 21300000,
+      "sha256": "ea2b5c9ba1b047a1bd8ed7d780f73f8bd4c5d65d2ab352c49d01d574edca4e2c",
+      "sourceSha256": "1f9401070474e25311cfa3447682c829d1fbc864094aa6d1e7f5ce94aabe30c1",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fire element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_water",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_water.png",
+      "source": "tools/ui-art/sources/Elements/element_water.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "74cef0f89e4e597cac9934f5b84d624d",
+      "spriteFileId": 21300000,
+      "sha256": "f80439b544c9bbe0edabee43e9696fb3164b9868e3ec649968f8cd864fd6f369",
+      "sourceSha256": "2a94b5d769d6ca162c99226ec839853df65d49567b9c5c4a47ec6716c5a2beef",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Water element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_land",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_land.png",
+      "source": "tools/ui-art/sources/Elements/element_land.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "211fdf799827571fad0d61bd9e8ef691",
+      "spriteFileId": 21300000,
+      "sha256": "74e5f3b4ef19b716d2ee7bb33865848e0c8a6be87c5e7bbd965db9f7ab2bdd87",
+      "sourceSha256": "31ab0343d4c704b0cb74cfdc4acad526dc787a0542db898a301dd9fc8e65d025",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Land element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_electric",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_electric.png",
+      "source": "tools/ui-art/sources/Elements/element_electric.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "a74640f333985d4e9011f60699f07de6",
+      "spriteFileId": 21300000,
+      "sha256": "0382578303c53633c7bd6c1fb4a17cfd99ef35007d1ed1f819c330879bbc5b14",
+      "sourceSha256": "babeafbc32d16fc97bae680200929aef6d9eebb0045938486bd93964030861de",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Electric element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_ice",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_ice.png",
+      "source": "tools/ui-art/sources/Elements/element_ice.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "c379afe0b84755e090b1d265ff6a6594",
+      "spriteFileId": 21300000,
+      "sha256": "f706acbf82b9db044ee270915670172edd305e2f63f6678691f749a04469a1b8",
+      "sourceSha256": "b18e01513118f7fb51d314c76e3c310e2565380226ee0bc5faa901a8936d4d6e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Ice element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_air",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_air.png",
+      "source": "tools/ui-art/sources/Elements/element_air.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "da8d4bc699305b07b1f862033c727011",
+      "spriteFileId": 21300000,
+      "sha256": "03f8f8a7ef4bc9418ba11f9600589997c99015f33f183c96125f53e01523cf91",
+      "sourceSha256": "3b9335f2e5ddeab8dd1b0f34a8deb90f15bbd2874e6bd020e4acbad8a18d8259",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Air element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_light",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_light.png",
+      "source": "tools/ui-art/sources/Elements/element_light.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "7552e5f29d0d5583aeb2bd29c6f70259",
+      "spriteFileId": 21300000,
+      "sha256": "5815ed97a8282af62a38cbfd4e0f905fa21cb93f0250dd74764013bee1f0a546",
+      "sourceSha256": "47420a237ce29dd4f2d7322dae16afa8b7708fe3caeb2ccf024ffcbee7eb0d7a",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Light element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_dark",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_dark.png",
+      "source": "tools/ui-art/sources/Elements/element_dark.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "ece97455040f59a1a32be792adccb368",
+      "spriteFileId": 21300000,
+      "sha256": "d16c30e2b1c77662f8d1cc26370207a4f1d8b27e5ce56389683e0fe416d195cb",
+      "sourceSha256": "7a3b608a7ac836437b17364506bbce40901a1830fa209dfa3b886ed7a8a06b21",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Dark element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_poison",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_poison.png",
+      "source": "tools/ui-art/sources/Elements/element_poison.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "466fe59614d2588aa75660b64dfb81a1",
+      "spriteFileId": 21300000,
+      "sha256": "918c49378236026a355f6505713e9c75940e37347bc65a0f4845e65e8cd44967",
+      "sourceSha256": "740342d3c5ffd98c0f41a36cc5302b5422c5c41caac7c441508ba14a3a297ab4",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Poison element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "element_psychic",
+      "path": "Assets/_Aevareth/Content/UI/Elements/element_psychic.png",
+      "source": "tools/ui-art/sources/Elements/element_psychic.svg",
+      "dimensions": {
+        "width": 160,
+        "height": 160
+      },
+      "category": "Elements",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "98c921648bf15aa68239e2874c4c4744",
+      "spriteFileId": 21300000,
+      "sha256": "61ec94d62c0842db29caea76e8ce3499ce4705ec2e11a0e76742897b327c3b70",
+      "sourceSha256": "b73d9ec9623efec3de1ee48b3ea5ea86961deba5ff32db1bebc616becdf89763",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Psychic element medallion; symbol and silhouette are distinct without lettering or color-only identification."
+    },
+    {
+      "id": "nav_home",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_home.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_home.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "916a69666276549a8a99a7b70d77577c",
+      "spriteFileId": 21300000,
+      "sha256": "4b0a0c09486f9355fb8ca7c2249a4907a9450ea88ee66aa510359af6426cf722",
+      "sourceSha256": "bfe9cbf98fb2f4fc7bf281ccf6f4c6719c56628e90171b93e89afc4905ad7453",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_team",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_team.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_team.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "a75071475f2f5aa8a762e7b58087b9ca",
+      "spriteFileId": 21300000,
+      "sha256": "59558ac7d42545fe2dfa86cb8d764bb2bd9bc9174fbaf51a5e6b7400599b9c98",
+      "sourceSha256": "ec114e7bad5baf28885fc1bacba22f145fe193706fb86c6ae5c112cce2a9b6de",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_bag",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_bag.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_bag.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "ba814ac775e85b359d1561ed2747f1df",
+      "spriteFileId": 21300000,
+      "sha256": "2a1ed1e97aad0e9f89b164cf0696648c604696c94ce41d1a3bdff1bbb5d62954",
+      "sourceSha256": "95b35934ed7b839f4d6cbd58d64bac6381ec1ade0a5fcb5ae7710baa21acea43",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_journal",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_journal.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_journal.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "e70bd4dfd5fe5e61a3b1726f568c8546",
+      "spriteFileId": 21300000,
+      "sha256": "1983a24cce640ca7c4c54bf7306bf25237107cd18699b6021a0a84ed05b2555b",
+      "sourceSha256": "e264e9c9093e237fd26e1450a7eca98073e09d5c2c20c2e981a9b497d6ad7b7c",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_codex",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_codex.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_codex.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "704de8b6b08a5a2693ca8759f2454636",
+      "spriteFileId": 21300000,
+      "sha256": "036903f3f217421d876ab80325376ce7667b36d177f125994d5b325497256c73",
+      "sourceSha256": "1a434be9c695fdd07ce99c88060ff5d02c4c81e6c7110bbd955bffc390db50c1",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_shop",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_shop.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_shop.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "4e1a86f43cda589982b7c76ce6ae921b",
+      "spriteFileId": 21300000,
+      "sha256": "410dac427611ed569ac192317f9290425d2014d02b2d3c4cd3a6b30c4d171a78",
+      "sourceSha256": "ddc992b0819c3e6a35ee4de1f3da51509a1cacbe976ae7988ba6f34178cc1b90",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_settings",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_settings.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_settings.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "98b57111eb7f55b3bcbe6a2bc33ae651",
+      "spriteFileId": 21300000,
+      "sha256": "84b27fbbb4d45a5925836086a0a9ee95cd3a6fbbe689cd45942d4790ff950067",
+      "sourceSha256": "b5b5e7918778c637ec755475f4f23c06941b63e8e2c03e505e1cfb002340c11f",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_back",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_back.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_back.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "fd59c23f81d7564d86890614d8a9db95",
+      "spriteFileId": 21300000,
+      "sha256": "73292509dc4d7011ae51a46234c9d23cc56bb7e6894e48aa8346bb888af6b6e9",
+      "sourceSha256": "ce10d3ea0c28fa025bf73b4f6aede454a3500f743e04fc1a1f3a8fc619468a84",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_close",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_close.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_close.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "505cd099a4de536e8b67627fcdf7f823",
+      "spriteFileId": 21300000,
+      "sha256": "41de36adb5ec4054c26f027dcc1b2e5ff8578a535065500787c6e933579fefce",
+      "sourceSha256": "f0e4e8109a409cceb80909811740d674f18e901863077f1f3394cd5acb15d621",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_heal",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_heal.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_heal.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "3f4b92bcc9c65e2681416e0a8dd0a8df",
+      "spriteFileId": 21300000,
+      "sha256": "f9d7994bd02650ff7286b8e56c868d5cc6556768d3ea493ad79bca84bb84b8ce",
+      "sourceSha256": "88a04b1eb32f266d2e06b419f565bad81d8c9e00fa1c45f34d98c0c43171b095",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_train",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_train.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_train.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "82f71a5425c45a53acd881f3e52e9b64",
+      "spriteFileId": 21300000,
+      "sha256": "8b1358f4e2fb2e7effd922ae951f17f7afef27cb64b6c95aca8900effa25b7b5",
+      "sourceSha256": "ff42a9a42dd92306c9051fdf9b8f9e8e7c54e3afb719aba03ab75b6008beef46",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "nav_map",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_map.png",
+      "source": "tools/ui-art/sources/Icons/Navigation/nav_map.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Navigation",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "5386fa4acc9751d0a9aacc2cbe2bc19d",
+      "spriteFileId": 21300000,
+      "sha256": "c5f377efa23aea0b15ed3a8b7bb1421fbaafc80198b9202924320eb59c5806a6",
+      "sourceSha256": "8295d5d066d84b071530fefe8e3c3418c7b5f892743b8f935f51b10f99d424fc",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "stat_hp",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_hp.png",
+      "source": "tools/ui-art/sources/Icons/Stats/stat_hp.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Stats",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "1b0225a71b2d5bfb8382c4b0c1b7585b",
+      "spriteFileId": 21300000,
+      "sha256": "4862e285a1824913900680301d4663a0ea460a27235808749225e4a18e8458e2",
+      "sourceSha256": "2b7ad786cdaace66b42ccfe0f5bf3a2f0a678222ee17414dd62cd70f4a80567e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "stat_attack",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_attack.png",
+      "source": "tools/ui-art/sources/Icons/Stats/stat_attack.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Stats",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "0032fab07709513e905bb08905228467",
+      "spriteFileId": 21300000,
+      "sha256": "2286733e60d9bc9792fa73b286b698324e2a77946241faab50670c272dcb9e74",
+      "sourceSha256": "c105a7aeb26b4c8a18afb5ccc5039a4f11fa1e579b54d5c6a71593a5be7a3ec6",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "stat_defense",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_defense.png",
+      "source": "tools/ui-art/sources/Icons/Stats/stat_defense.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Stats",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "0e1c182b7d835838b088bda5c3c01d44",
+      "spriteFileId": 21300000,
+      "sha256": "ca850de59739ae424190e764816ea4f47a6c351b03d1504514c6e5719eadc01a",
+      "sourceSha256": "e66e50576fa04764a5d1d5ab98a5b1c129db21618bcb543f9c6080e60b549bde",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "stat_speed",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_speed.png",
+      "source": "tools/ui-art/sources/Icons/Stats/stat_speed.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Stats",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "a18cd41eaeac58cb80d9fcb563fb6ce7",
+      "spriteFileId": 21300000,
+      "sha256": "1b3ae54141ed15eb3ed86d08576d4b08a33a0f8e4043c82ac8f4529e43c94f19",
+      "sourceSha256": "eac87600274afc753e397d1dc9b0592554cb0cf37809f017855014b30cb258d5",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "item_potion",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_potion.png",
+      "source": "tools/ui-art/sources/Icons/Items/item_potion.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Items",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "78e35003fcb554559df99c710632e369",
+      "spriteFileId": 21300000,
+      "sha256": "6a2df2386292373266984d6511a6191c1a471eec55f29c2a15bb0c2e96433af6",
+      "sourceSha256": "d6adcd04fad20ed9337bccda97c997240e0b455c5382549ef8bb67ac880b4a85",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "item_recovery",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_recovery.png",
+      "source": "tools/ui-art/sources/Icons/Items/item_recovery.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Items",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "d5b5c77891245485b0bc206ad4b7ed58",
+      "spriteFileId": 21300000,
+      "sha256": "1832aa8339ff9a10a6477cb1bf0bcf98e33a67749f68e639c6c21b58e3add85c",
+      "sourceSha256": "f537493969bbea67e5030b0a847d3bba323fe8ffc52cdbd96ee44c2b2246bffe",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "item_prism_orb",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_prism_orb.png",
+      "source": "tools/ui-art/sources/Icons/Items/item_prism_orb.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Items",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "11accb02d85a5f03819cb1c63d649709",
+      "spriteFileId": 21300000,
+      "sha256": "962508897e76c501e43613b6051793cacf34d96b5580dd8f69074ee9df66160d",
+      "sourceSha256": "985e8681dda65b3df927db578f6d4a6ddb5c82e53b3d52857b5d298356a872c0",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "item_currency",
+      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_currency.png",
+      "source": "tools/ui-art/sources/Icons/Items/item_currency.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/Items",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "06f47c5e5fd856b2b9bade8710cce3d1",
+      "spriteFileId": 21300000,
+      "sha256": "954ab9b4a011353f09d6b696251b7a27efef528d8710c499c692ad9092059875",
+      "sourceSha256": "d872b948ba26c3e27191429ff2141b294907a446f418959e16f76389b42c6399",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_lock",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_lock.png",
+      "source": "tools/ui-art/sources/Icons/States/state_lock.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "aa73c48f0324561fbdee8ed3e6fd1a29",
+      "spriteFileId": 21300000,
+      "sha256": "e9eaab97bdefef6e53692d6534d78bbb00c8d6587834137de71b9796381a6dd2",
+      "sourceSha256": "18e9b5a452dae6fffc7311d8e062a3fa2dbe13b14b614bda30d2459f8ba6acc9",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_check",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_check.png",
+      "source": "tools/ui-art/sources/Icons/States/state_check.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "05517adfd8d45545b6f5ff98e3792afa",
+      "spriteFileId": 21300000,
+      "sha256": "d6f1014675fa678889c281bce80950a4ac0ac56aa71824d4782ac912239c7e8a",
+      "sourceSha256": "6b7d20bd779ace58d6fc39c3b85091d4607e42e3ae7e8ffbbf57861729998bb9",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_alert",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_alert.png",
+      "source": "tools/ui-art/sources/Icons/States/state_alert.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "d6f38393ea625a9c84bc8af38ee4ef34",
+      "spriteFileId": 21300000,
+      "sha256": "44d336c64823181f7a8aeabcae5bdd3400a7e2acb50ec88ff3895a6304452e9d",
+      "sourceSha256": "43d3c350f11d41ddedf999ed3156ad87a92832862500302a4fff21b715ba5ed2",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_notification",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_notification.png",
+      "source": "tools/ui-art/sources/Icons/States/state_notification.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "7622e9d5ddde5c8eb74b544a0adfacd6",
+      "spriteFileId": 21300000,
+      "sha256": "1f3c8a6db4400763ac8f5603af72b503b799593db096f23be24370c34f653c8b",
+      "sourceSha256": "f5d5e8ac1358eb6606f0901c0c72ab8069dcb83f685b866e28026b24a02b6c61",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_arrow",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_arrow.png",
+      "source": "tools/ui-art/sources/Icons/States/state_arrow.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "bd05afad68d25ebba6ba07ac261a9418",
+      "spriteFileId": 21300000,
+      "sha256": "8d25e515de5ac95b9f44774e2c5a34340a60216a46d81c22f0a957b5c3c7cf6e",
+      "sourceSha256": "4b8ac5de88c476ae91a42ac7560368f681b630bc28a57bf7006e9d583dd28bda",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_target",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_target.png",
+      "source": "tools/ui-art/sources/Icons/States/state_target.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "2ea784fd47f35c13b997f009e435ad23",
+      "spriteFileId": 21300000,
+      "sha256": "b959d67254331beb8fde2455771ba6eedb8fb9c70947a1d80b917c2a3eeb7cea",
+      "sourceSha256": "ddcb818dbe6a334a69519726f9a3e5d5879d211aa5f82512df511f5fe12bd24e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_save",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_save.png",
+      "source": "tools/ui-art/sources/Icons/States/state_save.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "22518ec5e3d0565c9f29d24a90442f1d",
+      "spriteFileId": 21300000,
+      "sha256": "bffd838b9b076fbfe6cf8fdfb80101ec78cb06576786f6a1e809b6ff43a34834",
+      "sourceSha256": "dcd3c6a1a0de8e12cde6e9a2b16ef06164bff281d1713173c95abdb233a25814",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_loading",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_loading.png",
+      "source": "tools/ui-art/sources/Icons/States/state_loading.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "96f6684835f5520e93bfbffaf6297452",
+      "spriteFileId": 21300000,
+      "sha256": "01042580f80c9c78a6dfe172363d8131fc6b5db3867b08dbf93c8ca74ca288b7",
+      "sourceSha256": "1302360ef3cdd644532d18077cf9e695aa864746d1085b7dd59e3a2c20a1942e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_focus",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_focus.png",
+      "source": "tools/ui-art/sources/Icons/States/state_focus.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "aa417953453659ef8ddd6a79f6f66bdd",
+      "spriteFileId": 21300000,
+      "sha256": "bfd4a49df2f8357bec3c2854e93a7104851dd0a98785dcb2243044d74e1a4030",
+      "sourceSha256": "58a3aa7c879805d025621a409781da0f75d3601a2914a93aee2cc1f37a44f187",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_sound",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_sound.png",
+      "source": "tools/ui-art/sources/Icons/States/state_sound.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "fd061cf7bb7b554d8fd9a050abfd16c4",
+      "spriteFileId": 21300000,
+      "sha256": "458359d36c8c381815fbaa67d610b72582762108671cbeed0e23d4f0fcfd9140",
+      "sourceSha256": "dd028c3ff76b08de8d1bed5eb2f3277cf777ae902bbb6c03deba260c00c656f8",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_mute",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_mute.png",
+      "source": "tools/ui-art/sources/Icons/States/state_mute.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "6e1db338dad352a7b63b3b27efeb4d0c",
+      "spriteFileId": 21300000,
+      "sha256": "78f67a112fddcdcdb2f410648d74293e2f4bfc263a7b1fb1934bd98fbeb557b2",
+      "sourceSha256": "2dc129260ede47d984c52f7908597410e3887a0fe3f87802283075ec04bf1467",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "state_pause",
+      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_pause.png",
+      "source": "tools/ui-art/sources/Icons/States/state_pause.svg",
+      "dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "category": "Icons/States",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "4d486f2fb2085526840c321ea3e20ae6",
+      "spriteFileId": 21300000,
+      "sha256": "d94d50b276f6bea38c46078ed11e0a8eb0a9699159c9530a312fe0878d53c1ac",
+      "sourceSha256": "1c3d3167abf2475549124e0140f43f5334d77c041c3d4a05e40dc8678cb3ea2d",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Icon-only sprite with transparent background; pair with a visible label or accessible control name."
+    },
+    {
+      "id": "frame_common",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_common.png",
+      "source": "tools/ui-art/sources/Frames/frame_common.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "8e619abdf3935c80bcdbc7dcfe88921c",
+      "spriteFileId": 21300000,
+      "sha256": "338d2110deee76616c3ea16628da0af0aaefd795557b3542820a418fc4b397a0",
+      "sourceSha256": "e362d6f726f07e534dbafff1e6cd7bf248f5998320327b98e41c1d27a1f95496",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_uncommon",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_uncommon.png",
+      "source": "tools/ui-art/sources/Frames/frame_uncommon.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "27b055b7e67e542cab79c62b3c4eb742",
+      "spriteFileId": 21300000,
+      "sha256": "785dabdb648c6ed6ba1a66f6daa3473732aa1c9c30f6fd12cf216978c97b1ffe",
+      "sourceSha256": "b842b22e793ca93a44cba89166179eec17e8996b757ab94c9aa1271116c80e9d",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_rare",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_rare.png",
+      "source": "tools/ui-art/sources/Frames/frame_rare.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "196183ed5b2559069bd7a64d2943623f",
+      "spriteFileId": 21300000,
+      "sha256": "fc97b5e8588fceeb0764c98c8d4f86c91a7772e0514f7b1b9aaa9e0d44b19534",
+      "sourceSha256": "a33a6d9d4aac6604f249a4031ecda6ac7a73edd82ba06f50671a1f3cb24ae994",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_epic",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_epic.png",
+      "source": "tools/ui-art/sources/Frames/frame_epic.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "2140b0e31ab057099c342d32ee2ac78b",
+      "spriteFileId": 21300000,
+      "sha256": "243a2cd7bb918d371fcf15fa1e836f674bfe0ec778afdde4711228a4fd5500b5",
+      "sourceSha256": "4e2c24ef330e60116983b04004d8df731157d09279a3f98979568fa76c497ee4",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_legendary",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_legendary.png",
+      "source": "tools/ui-art/sources/Frames/frame_legendary.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "5fecadeb80bf5c98a7e9e3fa69a8faa2",
+      "spriteFileId": 21300000,
+      "sha256": "9252290d4eaae8b4c586c8187e07bf453f656d6a42d044bbdfa6ea7a858d18aa",
+      "sourceSha256": "5b2f5f109350a9146cdff49aba5fd6ecfbc18e1d4dab641b3de4b0d38105424b",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_selected",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_selected.png",
+      "source": "tools/ui-art/sources/Frames/frame_selected.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "e43de1028a7456be8c6ba0560f46bc30",
+      "spriteFileId": 21300000,
+      "sha256": "c472efa02346ec28f6e17fac1ed3498846d34f4edb8d44bf23e02dffb5a8432c",
+      "sourceSha256": "ea85ebdd64811aadeb979fb38c9eb4f0dbfdc5ce6dc608cb5b18197f5a71cf67",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_locked",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_locked.png",
+      "source": "tools/ui-art/sources/Frames/frame_locked.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "00d59c7250fd59ef9127508a3b09732a",
+      "spriteFileId": 21300000,
+      "sha256": "cf5516657b706249049ea2d8a541c764f18eedc3744ed7b62770b907a1c74029",
+      "sourceSha256": "187a9e56feaa05ffb80187a817d9aa5650c74283a713301c1af9f178ccd06cd0",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "frame_equipped",
+      "path": "Assets/_Aevareth/Content/UI/Frames/frame_equipped.png",
+      "source": "tools/ui-art/sources/Frames/frame_equipped.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 52,
+        "bottom": 52,
+        "right": 52,
+        "top": 52
+      },
+      "guid": "39f1808ede685bc198e12491cfc5f7c8",
+      "spriteFileId": 21300000,
+      "sha256": "62dc46657cfc07fc2f05ca41c03a8f938e1ce580449a9fab128617fdfba34a64",
+      "sourceSha256": "8f86ca7b323458c6ad97d249c3095be8c602b359fc000c3e9500968ecf192ea7",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Transparent frame overlay. Rarity uses color and corner decoration; add a live rarity label where meaning is required."
+    },
+    {
+      "id": "skill_frame_fire",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_fire.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_fire.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "9b0166a90ed15944b064d828a2200ddd",
+      "spriteFileId": 21300000,
+      "sha256": "a39439f887434091a9180f820086024e8ffcca81c30b5f9da2cad83020be9071",
+      "sourceSha256": "47e4a0537a4377c7ebf2f432f8459d98ec3ac58d573dc3cfcfaefcd9514852b1",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced fire skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_water",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_water.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_water.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "812130e922105568bef79c1f367ce7b2",
+      "spriteFileId": 21300000,
+      "sha256": "a762df0b44b9d6f716abbf36d204ee64fb65244a1f46b7518d2d6d205422e04c",
+      "sourceSha256": "10536f9dad03a9b83cc13067d3e6139fef4bf236fd975cc913aed05d86f6834a",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced water skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_land",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_land.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_land.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "729fac70a5dd5c07a1877651934fe475",
+      "spriteFileId": 21300000,
+      "sha256": "9283470fe066180899d50bcd8c34f1cd4287180a9c060252c234c431fd4d0f19",
+      "sourceSha256": "8bb5df004462ed1f985c9cff1c2a8b3f63b0b0dcfafe597ae414dc93f219d69a",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced land skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_electric",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_electric.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_electric.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "5f2af555d22159c6a4cb51d79dac6764",
+      "spriteFileId": 21300000,
+      "sha256": "3a94aa337c8cad909a9b396ef146adbc7ad672cd09710239b3859929d78abba0",
+      "sourceSha256": "e4829943cc1050bac77d5af99984b872a74edbb12ed666332787f47fedc27c2c",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced electric skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_ice",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_ice.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_ice.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "0cedb04c6fdd5646acf654548cc898a9",
+      "spriteFileId": 21300000,
+      "sha256": "8a1c23d4918433ba80d082ba22d4c3cd95c73002cf7ef9c222227aedd317b96d",
+      "sourceSha256": "7aa3fc6b71b58ff000633987214535765b2e72e1e63a88a6282acca79a16ebfa",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced ice skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_air",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_air.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_air.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "2bd65ed84501503eac03b902851541dc",
+      "spriteFileId": 21300000,
+      "sha256": "2e473e0e84d3ab3226c1d721878b0c28f6223ee0e472965eb920a2c0b6c97031",
+      "sourceSha256": "515b05979cc344cd292e1bb2520498e2a0026a226085e2e932573119dfe45e1a",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced air skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_light",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_light.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_light.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "bf493fb26df0508bb3a2eb63ea38179f",
+      "spriteFileId": 21300000,
+      "sha256": "f8e75b08e0d7bc639a7de333558d8dded352a03f28d7010cb54f7b137d14b9be",
+      "sourceSha256": "197a7555bc0b5afcb1b9021c9abbe441ea4566a9aed831f8eb7151f78036f6b4",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced light skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_dark",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_dark.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_dark.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "c9fe25398688585e981688aee186fab1",
+      "spriteFileId": 21300000,
+      "sha256": "1848300082b02aa5b34b5b6004b10f32c994c149c843fbf3adbcf6a2d4540713",
+      "sourceSha256": "a6766bfb4904e923b456d5d0fddcc89ff99d069a14979a6e8e4c7b9b53378886",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced dark skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_poison",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_poison.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_poison.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "492b64a6132f5c998998aaa913dd2341",
+      "spriteFileId": 21300000,
+      "sha256": "dcb6bca57e6008adebdf688b49e04d24f4d7550524e402a3f79f0e11e604670f",
+      "sourceSha256": "bee59bd00cf3ce7482fa821c55654bdbd3a60b7f8ad6a1f3e1ca6ef8884a2571",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced poison skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "skill_frame_psychic",
+      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_psychic.png",
+      "source": "tools/ui-art/sources/Frames/skill_frame_psychic.svg",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "category": "Frames",
+      "nineSliceBorders": {
+        "left": 32,
+        "bottom": 32,
+        "right": 32,
+        "top": 32
+      },
+      "guid": "ec01442f59ce51b79399be36be21ba5c",
+      "spriteFileId": 21300000,
+      "sha256": "75f0f7375c367c11ac38b746328e965938bc2801e1e7bd8ca2903f6eee6beda8",
+      "sourceSha256": "75693d3dca0c4f446d4f079a802495e276d89b50c3367df92b6d67c46fa3573e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Nine-sliced psychic skill card background. Preserve existing skill rune art and live text/commands; clear dark center supports ivory labels."
+    },
+    {
+      "id": "ornament_victory",
+      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_victory.png",
+      "source": "tools/ui-art/sources/Ornaments/ornament_victory.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Ornaments",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "19c6ad05e1ca569fbf4811d5eb90960c",
+      "spriteFileId": 21300000,
+      "sha256": "79c887da6cce9953174ff677f3ca65567a224db3e7208084a2868c80ed76e514",
+      "sourceSha256": "5dcd0d97d6a4be8c2d6ca761bf0f0ddb5d65c391ac6b621c0d9fdd82c49dbb75",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fixed-aspect ornament panel. Place live heading under the central motif and body copy in the clear center; do not nine-slice."
+    },
+    {
+      "id": "ornament_defeat",
+      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_defeat.png",
+      "source": "tools/ui-art/sources/Ornaments/ornament_defeat.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Ornaments",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "2e5db48f57295e40bcaa50fae947e6f3",
+      "spriteFileId": 21300000,
+      "sha256": "f99fd2130c7267e77aa1c5ac78aab7c4006b0cc1c79f5744bba7a7312663a672",
+      "sourceSha256": "880107e7e1cb1d968ae0f6fb24cf80d13f9a6c4a9ddd597ad3f9ed1a403a2ab5",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fixed-aspect ornament panel. Place live heading under the central motif and body copy in the clear center; do not nine-slice."
+    },
+    {
+      "id": "ornament_levelup",
+      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_levelup.png",
+      "source": "tools/ui-art/sources/Ornaments/ornament_levelup.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Ornaments",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "7f8ac4e7fbe1552ab4fb61984f1359dd",
+      "spriteFileId": 21300000,
+      "sha256": "6fdc7e91899b6d12f0c1a217b7012a8bd1b03448d8327c0bb949f9a5fdd17cd6",
+      "sourceSha256": "19a7c9229e0931f75b2f64dbb5c4e45e958de2391735729d06a03960bfbb27b0",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fixed-aspect ornament panel. Place live heading under the central motif and body copy in the clear center; do not nine-slice."
+    },
+    {
+      "id": "ornament_evolution",
+      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_evolution.png",
+      "source": "tools/ui-art/sources/Ornaments/ornament_evolution.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Ornaments",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "c96811741e1a5779929ed78f362833d6",
+      "spriteFileId": 21300000,
+      "sha256": "b34baae3d790c58a4357c56a754d913f530a1f2730f36af38413f0a09c7ff63f",
+      "sourceSha256": "cb9fe5fc1e592a4125d3d91e09ea90f290f7afe809fe3808c0d0770d348e2fb1",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fixed-aspect ornament panel. Place live heading under the central motif and body copy in the clear center; do not nine-slice."
+    },
+    {
+      "id": "ornament_reward",
+      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_reward.png",
+      "source": "tools/ui-art/sources/Ornaments/ornament_reward.svg",
+      "dimensions": {
+        "width": 640,
+        "height": 240
+      },
+      "category": "Ornaments",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "08d970d2197652f5b657bb69d2b3c7be",
+      "spriteFileId": 21300000,
+      "sha256": "1210bcd6099955da460ffc2e8055195453e6832d3c71830b0a762a6daaf61eb9",
+      "sourceSha256": "7d215733095659c131953803ffa94c6f2bb841efc4e58d799c22f7e1352be598",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Fixed-aspect ornament panel. Place live heading under the central motif and body copy in the clear center; do not nine-slice."
+    },
+    {
+      "id": "brand_emblem",
+      "path": "Assets/_Aevareth/Content/UI/Branding/brand_emblem.png",
+      "source": "tools/ui-art/sources/Branding/brand_emblem.svg",
+      "dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "category": "Branding",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "f9ef8c752304561b956991322219c3ec",
+      "spriteFileId": 21300000,
+      "sha256": "9fd9d0c9f3b07a7cc415b21648ac4a28ce5236a76548f36cdb7a42f4408b1a80",
+      "sourceSha256": "e99ec5ef5be9aca0b8353598acda0aa199465862147a83810822a518e978bc90",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "Original compass-star emblem; no font or third-party mark used."
+    },
+    {
+      "id": "brand_logo",
+      "path": "Assets/_Aevareth/Content/UI/Branding/brand_logo.png",
+      "source": "tools/ui-art/sources/Branding/brand_logo.svg",
+      "dimensions": {
+        "width": 768,
+        "height": 192
+      },
+      "category": "Branding",
+      "nineSliceBorders": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "guid": "ec2f0f89a86e5f89839c09e88d9a8c21",
+      "spriteFileId": 21300000,
+      "sha256": "1574efc0b834d3215ec6bae7bad6669d1cdb3b7c9beb7560c7f2b807664dfe68",
+      "sourceSha256": "49313be07a781d60a487c9e5fe56dd7fe190f56b1ea738c142942e1c4917702c",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      },
+      "usage": "AEVARETH drawn from original vector letterforms; no rendered text, font dependency or third-party mark."
+    }
+  ],
+  "audio": [
+    {
+      "id": "ui_click",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_click.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "1aaf00a32f355e5089c9041141608756",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.11501133786848072,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.38323974609375,
+      "rmsAmplitude": 0.07070287700577513,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.075,
+            960,
+            0.6,
+            "pluck",
+            0.76
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "75733eefcb3539df48606a22bc3d774e8c66d0181d3a06f0ea308e1cc1cd6fa8",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_confirm",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_confirm.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "324d32f08d5d5de9a2ffb7c6557c3079",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.33501133786848075,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.562530517578125,
+      "rmsAmplitude": 0.11356915909017873,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.16,
+            660,
+            0.6,
+            "bell",
+            1
+          ],
+          [
+            0.075,
+            0.22,
+            990,
+            0.55,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "d22d9c0949e67f8d12ee4208bd1f668974f3584fdbc13b3b4e69550c4f794b0b",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_cancel",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_cancel.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "8e1ec39c72035249b1da5fb23f9528be",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.26501133786848075,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.55859375,
+      "rmsAmplitude": 0.1521899839380422,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.11,
+            590,
+            0.55,
+            "soft",
+            1
+          ],
+          [
+            0.065,
+            0.16,
+            392,
+            0.5,
+            "soft",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "4a164bc08dd17e2cfd51ae584fde1d4f886713b935bffd67ef3241da8beb1e23",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_open",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_open.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "91262df2142854cdbd23c18c3a1bcef1",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.36,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.540802001953125,
+      "rmsAmplitude": 0.14067853804119657,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.23,
+            370,
+            0.55,
+            "air",
+            1.8
+          ],
+          [
+            0.08,
+            0.24,
+            740,
+            0.3,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "2cddb649d73e29f43baa72629715c5f7e99b8ad2e006e1b8785b241c71244b2d",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_close",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_close.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "c2e216ac0fda5f1c8869b906edaa034e",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.28,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.49652099609375,
+      "rmsAmplitude": 0.14097346800965546,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.24,
+            620,
+            0.5,
+            "air",
+            0.58
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "e2b1c02fed19cdd623514b02e40a716949d592989cfa749596403e705f387975",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_notification",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_notification.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "c0f2d734451050a8a41b134df71f4bc4",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.47,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.474822998046875,
+      "rmsAmplitude": 0.09067516505965964,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.27,
+            880,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.11,
+            0.32,
+            1174.66,
+            0.42,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "ebc725ed8af8edcb4941d01eb0353fe1646895132e1705605154dc9b60d5569b",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_skill",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_skill.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "341fc952779d5b5fa6cc6592d23ca8e1",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.38,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.454803466796875,
+      "rmsAmplitude": 0.09757079765089391,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.14,
+            360,
+            0.45,
+            "air",
+            2.7
+          ],
+          [
+            0.07,
+            0.27,
+            1080,
+            0.35,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "0a53dce6be3acb4e8bce39beac801d319735314a5bccdbe3f26648edbb1f1776",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_item",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_item.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "3b5b658badae588db084e51a9105d4d6",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.49002267573696145,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.469146728515625,
+      "rmsAmplitude": 0.11577665613956785,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.18,
+            523.25,
+            0.4,
+            "soft",
+            1
+          ],
+          [
+            0.08,
+            0.21,
+            783.99,
+            0.4,
+            "soft",
+            1
+          ],
+          [
+            0.17,
+            0.28,
+            1046.5,
+            0.3,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "95b67fc4a3277eb2c25fca05afd73d924456393814b1562960f156965f9c071e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_levelup",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_levelup.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "67362dbdd5e052cbb47a8ad4550bf658",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.9,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.418426513671875,
+      "rmsAmplitude": 0.09045067533400138,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.24,
+            523.25,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.12,
+            0.25,
+            659.25,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.24,
+            0.28,
+            783.99,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.36,
+            0.5,
+            1046.5,
+            0.36,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "9ba009447963e5dbaf7c6e088e1d92f746a154863871aa18256e36543250f369",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_quest",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_quest.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "ceb20a2c180855dea5af2637eb40a74b",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.9100226757369615,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.43084716796875,
+      "rmsAmplitude": 0.08261787693418242,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.3,
+            587.33,
+            0.35,
+            "bell",
+            1
+          ],
+          [
+            0.16,
+            0.3,
+            739.99,
+            0.35,
+            "bell",
+            1
+          ],
+          [
+            0.32,
+            0.55,
+            880,
+            0.38,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "a0fde983cd09c45ca88b997c133f8c92e50833c28b3602280409a32a0b505e47",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_purchase",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_purchase.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "1434642384f457fbbad20d1af5cf09be",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.38,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.347564697265625,
+      "rmsAmplitude": 0.06951803477807753,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.18,
+            1318.5,
+            0.35,
+            "bell",
+            1
+          ],
+          [
+            0.07,
+            0.27,
+            1760,
+            0.3,
+            "bell",
+            1
+          ],
+          [
+            0.11,
+            0.15,
+            880,
+            0.18,
+            "pluck",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "50aaae74c23ab43b2f94df93430974510bf5f0c0024e04ea99183837d2d7a33c",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_capture_success",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_capture_success.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "55452ed699185f4fb53dba88253a6150",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.9800226757369614,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.666656494140625,
+      "rmsAmplitude": 0.09123349677835224,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.18,
+            392,
+            0.35,
+            "pluck",
+            1
+          ],
+          [
+            0.13,
+            0.2,
+            523.25,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.26,
+            0.24,
+            659.25,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.39,
+            0.55,
+            1046.5,
+            0.4,
+            "bell",
+            1
+          ],
+          [
+            0.39,
+            0.55,
+            783.99,
+            0.22,
+            "bell",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "2f72aee8b1d507a0eca9b802dd92e0746fbf40c388860e87e21ecd0124e17dd5",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_capture_failure",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_capture_failure.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "78e20572243d5e9b8f12ae4ae28ca75f",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.5700226757369614,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.413482666015625,
+      "rmsAmplitude": 0.11868799569828907,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.17,
+            587.33,
+            0.38,
+            "soft",
+            1
+          ],
+          [
+            0.11,
+            0.2,
+            440,
+            0.38,
+            "soft",
+            1
+          ],
+          [
+            0.23,
+            0.3,
+            349.23,
+            0.34,
+            "soft",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "48267ffcbb130690846c666e7bea3d9c6842076fd7c09792141122656daa3edd",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_victory",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_victory.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "edd361a021da506291e53d7a5839e37a",
+      "audioFileId": 8300000,
+      "durationSeconds": 1.29,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.67999267578125,
+      "rmsAmplitude": 0.11615298686250614,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.3,
+            523.25,
+            0.32,
+            "brass",
+            1
+          ],
+          [
+            0,
+            0.3,
+            392,
+            0.22,
+            "brass",
+            1
+          ],
+          [
+            0.2,
+            0.3,
+            659.25,
+            0.32,
+            "brass",
+            1
+          ],
+          [
+            0.4,
+            0.3,
+            783.99,
+            0.32,
+            "brass",
+            1
+          ],
+          [
+            0.6,
+            0.65,
+            1046.5,
+            0.3,
+            "bell",
+            1
+          ],
+          [
+            0.6,
+            0.65,
+            659.25,
+            0.22,
+            "brass",
+            1
+          ],
+          [
+            0.6,
+            0.65,
+            523.25,
+            0.24,
+            "brass",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "68e1cd4c2d7bd60953130251c2a3817ff3cbec2eafcac9c46d22ac4c875924ec",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_defeat",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_defeat.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "a37a6dcc5e54507f8136758dacc331b3",
+      "audioFileId": 8300000,
+      "durationSeconds": 1.1000226757369616,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.519287109375,
+      "rmsAmplitude": 0.11984672166218571,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.38,
+            440,
+            0.35,
+            "soft",
+            1
+          ],
+          [
+            0,
+            0.38,
+            349.23,
+            0.2,
+            "soft",
+            1
+          ],
+          [
+            0.24,
+            0.42,
+            329.63,
+            0.3,
+            "soft",
+            1
+          ],
+          [
+            0.48,
+            0.58,
+            261.63,
+            0.3,
+            "soft",
+            1
+          ],
+          [
+            0.48,
+            0.58,
+            311.13,
+            0.14,
+            "soft",
+            1
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "3381833a062428b36374dbfca902117dce65523d1912de0bd372ea68c275a06d",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_error",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_error.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "944c591262d35106b0db89898274634c",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.35,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.355804443359375,
+      "rmsAmplitude": 0.10178818706428258,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.12,
+            220,
+            0.4,
+            "soft",
+            0.9
+          ],
+          [
+            0.16,
+            0.15,
+            220,
+            0.4,
+            "soft",
+            0.9
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "8e2873d6506c06cd2a2c931058293df0659d1e2391c4f300030f4b037de44c7e",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    },
+    {
+      "id": "ui_locked",
+      "path": "Assets/_Aevareth/Content/UI/Audio/ui_locked.wav",
+      "source": "tools/ui-art/generate_ui_assets.py",
+      "category": "Audio",
+      "guid": "dc482cb6ca12530580f4af4558c62a10",
+      "audioFileId": 8300000,
+      "durationSeconds": 0.24501133786848073,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "peakAmplitude": 0.30963134765625,
+      "rmsAmplitude": 0.06912913323225417,
+      "recipe": {
+        "events": [
+          [
+            0,
+            0.085,
+            185,
+            0.5,
+            "pluck",
+            0.8
+          ],
+          [
+            0.075,
+            0.13,
+            246.94,
+            0.25,
+            "soft",
+            0.8
+          ]
+        ],
+        "eventFields": [
+          "offsetSeconds",
+          "durationSeconds",
+          "frequencyHz",
+          "amplitude",
+          "timbre",
+          "endFrequencyRatio"
+        ],
+        "fadesMilliseconds": 5,
+        "peakCeiling": 0.68
+      },
+      "sha256": "8fd81d15407d681b1e1eeb74380b9d002e8d9bcdb1e921246aa785270adb39f9",
+      "provenance": {
+        "origin": "Original procedural source authored for this repository; no external art used",
+        "authoringMethod": "Original Python-generated SVG geometry and synthesized PCM audio",
+        "thirdPartyArtwork": false,
+        "fontFilesUsed": false,
+        "status": "Generated and statically validated; Unity import and in-game review pending"
+      }
+    }
+  ],
+  "previews": [
+    "tools/ui-art/previews/ui_surfaces_contact_sheet.png",
+    "tools/ui-art/previews/ui_symbols_contact_sheet.png"
+  ]
+}

@@ -276,7 +276,8 @@ namespace Aevareth.UI
                 _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : 28f) * direction,
                     blocked ? 0f : 10f) * kick;
                 // One brief local tint; no full-screen flash or time-scale change.
-                _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
+                _target.color = AevarethUiPreferences.ReducedFlash ? _targetColor :
+                    Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
                 if (native)
                 {
                     float weight = recipe.Role == SkillRole.Ultimate ? 1.3f : 1f;

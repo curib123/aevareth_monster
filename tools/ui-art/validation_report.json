@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "result": "passed",
+  "pngCount": 89,
+  "svgCount": 89,
+  "audioCount": 17,
+  "uniqueSpriteHashes": 89,
+  "uniqueAssetGuids": 106,
+  "checks": [
+    "PNG dimensions, RGBA, transparency, nonempty pixels, distinct image hashes",
+    "SVG XML parsing and source SHA-256",
+    "Manifest hashes and required Unity sprite import settings",
+    "Unique generated asset GUIDs",
+    "Mono 44.1 kHz 16-bit PCM WAV format, amplitude, non-silence, zero endpoints"
+  ],
+  "problems": [],
+  "notValidated": [
+    "Unity Editor import or SpriteAtlas build",
+    "In-game scale, contrast, slicing, controller focus or accessibility",
+    "Subjective listening and gameplay mix",
+    "Physical devices and performance"
+  ]
+}
