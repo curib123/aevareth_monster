@@ -1,0 +1,4 @@
+# Exact Python package versions used for the committed renders and PCM cues.
+# Install Inkscape 1.2.2 separately, or select an installed CairoSVG renderer.
+numpy==2.3.5
+Pillow==12.3.0

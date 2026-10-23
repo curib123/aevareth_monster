@@ -41,7 +41,11 @@ namespace Aevareth.UI
             }
             BattleSkill skill = battle.Skills[slot];
             var face=GetComponent<Image>();
-            if(face!=null && (int)skill.Element<_elementFrames.Length)
+            Sprite themedFrame = AevarethUiRuntime.Theme != null
+                ? AevarethUiRuntime.Theme.FindSprite(AevarethUiSkin.ElementFrameId(skill.Element.ToString())) : null;
+            if (face != null && themedFrame != null)
+            { face.color = Color.white; face.sprite = themedFrame; face.type = Image.Type.Sliced; face.pixelsPerUnitMultiplier = 1f; }
+            else if(face!=null && (int)skill.Element<_elementFrames.Length)
             { face.color=Color.white; face.sprite=_elementFrames[(int)skill.Element]; face.type=Image.Type.Sliced; face.pixelsPerUnitMultiplier=3f; }
             bool available = battle.CanUseSkill(slot) && !selecting;
             Color element = BattleSkillGraphic.ElementColor(skill.Element);

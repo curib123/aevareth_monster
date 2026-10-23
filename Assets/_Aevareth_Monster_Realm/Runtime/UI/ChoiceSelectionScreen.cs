@@ -230,6 +230,7 @@ namespace Aevareth.UI
                 if (_choiceBorders != null && i < _choiceBorders.Length && _choiceBorders[i] != null)
                     _choiceBorders[i].color = selected ? _selectedColor : _idleColor;
                 SetImageColor(_choicePanels, i, selected ? _selectedPanelColor : _idlePanelColor);
+                ApplyThemeToChoice(i, selected);
                 SetImageColor(_choicePortraits, i, selected
                     ? Color.white : new Color(0.89f, 0.92f, 0.98f, 0.86f));
                 SetImageColor(_choiceOrnaments, i, new Color(1f, 1f, 1f, selected ? 0.96f : 0.48f));
@@ -260,6 +261,19 @@ namespace Aevareth.UI
             int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
             if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
+        }
+
+        private void ApplyThemeToChoice(int index, bool selected)
+        {
+            AevarethUiTheme theme = AevarethUiRuntime.Theme;
+            if (theme == null || _choicePanels == null || index >= _choicePanels.Length || _choicePanels[index] == null) return;
+            Sprite sprite = theme.FindSprite("card");
+            if (sprite == null) return;
+            Image panel = _choicePanels[index];
+            panel.sprite = sprite; panel.type = Image.Type.Sliced; panel.pixelsPerUnitMultiplier = 1f;
+            panel.color = selected ? Color.white : new Color(.78f, .82f, .9f, 1f);
+            if (_choiceOrnaments != null && index < _choiceOrnaments.Length && _choiceOrnaments[index] != null)
+                _choiceOrnaments[index].enabled = false;
         }
 
         private bool TryGetCharacterDetails(out string characterName, out int characterAge)

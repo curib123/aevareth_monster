@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="48" viewBox="0 0 512 48"><defs>
+      <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20364F"/><stop offset="0.42" stop-color="#14243A"/><stop offset="1" stop-color="#0C1422"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#F3D79C"/><stop offset="0.48" stop-color="#C9A76A"/><stop offset="1" stop-color="#8A663B"/></linearGradient>
+      <linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF5DD"/><stop offset="1" stop-color="#C9A76A"/></linearGradient>
+      <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C9A76A"/><stop offset="1" stop-color="#C9A76A" stop-opacity="0.52"/></linearGradient>
+      <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.76"/></linearGradient>
+    </defs><rect x="3" y="3" width="506" height="42" rx="20" fill="#040A13" stroke="#C9A76A" stroke-width="2" /><rect x="9" y="9" width="494" height="30" rx="14" fill="#17283B" /></svg>

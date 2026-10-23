@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "baseline": "539ff8f1e220b689669889dc91177cb6c225b7c1",
+  "scope": "Static source snapshot, new metadata/references and intended patch paths only",
+  "original_files_changed": [
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/BattleButtonMotion.cs",
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/BattleCinematicPlayer.cs",
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/BattleSkillCardView.cs",
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/ChoiceSelectionScreen.cs",
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/HomeScreen.cs",
+    "Assets/_Aevareth_Monster_Realm/Runtime/UI/ProgressionSequenceController.cs"
+  ],
+  "original_files_deleted": [],
+  "metadata_guids_scanned": 357,
+  "theme_sprite_references": 89,
+  "theme_cue_references": 17,
+  "csharp_syntax": {
+    "status": "passed",
+    "files": 205,
+    "compiler": false,
+    "api_type_checking": false
+  },
+  "unity_compile_import_tests_build_device": "not run; Unity Editor unavailable",
+  "errors": []
+}

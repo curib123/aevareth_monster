@@ -18,6 +18,11 @@ namespace Aevareth.UI
         private void Awake() { _button = GetComponent<Button>(); _originalScale = transform.localScale; }
         private void Update()
         {
+            if (AevarethUiPreferences.ReducedMotion)
+            {
+                transform.localScale = _originalScale;
+                return;
+            }
             float target = _button != null && _button.IsInteractable() ? _pressed ? 0.96f : _hovered || _selected ? 1.025f : 1f : 1f;
             transform.localScale = Vector3.Lerp(transform.localScale, _originalScale * target, 1f - Mathf.Exp(-18f * Time.unscaledDeltaTime));
         }

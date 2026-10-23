@@ -255,7 +255,8 @@ namespace Aevareth.UI
             if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, evolution, ReducedMotion); }
             float wave = ReducedMotion ? 0 : Mathf.Sin(t * Mathf.PI);
             if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * (evolution ? .055f : .04f));
-            if (_flash != null) _flash.color = new Color(1f, .94f, .74f, ReducedMotion ? 0 : wave * (evolution ? .045f : .14f));
+            if (_flash != null) _flash.color = new Color(1f, .94f, .74f,
+                ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0 : wave * (evolution ? .045f : .14f));
         }
         private void EvolutionFrame(MapElement element, float t)
         {
