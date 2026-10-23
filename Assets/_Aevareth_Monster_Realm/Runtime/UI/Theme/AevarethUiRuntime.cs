@@ -12,6 +12,18 @@ namespace Aevareth.UI
         private static AevarethUiRuntime _instance;
         private AevarethUiAudio _audio;
 
+        // Editor previews and explicit builders use the same generated theme as play mode.
+        // Missing presentation assets never fall back to a retired UI asset directory.
+        public static AevarethUiTheme ResolveTheme() => Theme != null ? Theme :
+            Resources.Load<AevarethUiTheme>(ThemeResource);
+
+        /// <summary>Called after the owning presenter has confirmed the actual outcome.</summary>
+        public static void PlayCue(string id)
+        {
+            if (Application.isPlaying && _instance != null && _instance._audio != null)
+                _instance._audio.Play(id);
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() { _instance = null; Theme = null; }
 

@@ -5004,7 +5004,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 633cd25417b7e0c4c99b53b39c493a2f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 46dab7f05d1d55d6a6f87251e449493e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -5079,7 +5079,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 633cd25417b7e0c4c99b53b39c493a2f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 46dab7f05d1d55d6a6f87251e449493e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -5651,7 +5651,7 @@ MonoBehaviour:
   _duration: 1.18
   _graphic: {fileID: 8444841513990189726}
   _sigil: {fileID: 8048975938062413301}
-  _artwork: {fileID: 21300000, guid: 633cd25417b7e0c4c99b53b39c493a2f, type: 3}
+  _artwork: {fileID: 21300000, guid: 46dab7f05d1d55d6a6f87251e449493e, type: 3}
   _cues:
   - {fileID: 8300000, guid: dcebeb814c9f96842ba029b18995bb30, type: 3}
   - {fileID: 8300000, guid: a6b1770bfc8dee94f839c424487dc462, type: 3}

@@ -21,6 +21,7 @@ namespace Aevareth.UI
             _number.text=entry.Number.ToString("000")+"  /  "+Elements.DisplayName(entry.Monster.Element).ToUpperInvariant();
             _name.text=entry.DisplayName;
             _state.text=entry.Owned?"BONDED COMPANION":entry.Discovered?"DISCOVERED":"UNDISCOVERED";
+            AevarethUiSkin.ApplyCodexState(_button, entry.Monster.Element.ToString(), entry.Owned, entry.Discovered);
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
         private void OnDestroy(){if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);}

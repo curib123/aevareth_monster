@@ -111,7 +111,7 @@ namespace Aevareth.Editor
                 Set(scrollInput, "_screen", screen);
                 scrollInput.ApplyModifiedPropertiesWithoutUndo();
 
-                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Onboarding/readability-gradient.png");
+                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png");
                 Image topShade = CreateImage("Map Header Readability", content, gradient);
                 AdventureUiBuilder.Place(topShade.rectTransform, 540, 1650, 1080, 540);
                 topShade.rectTransform.localRotation = Quaternion.Euler(0, 0, 180);
@@ -202,7 +202,7 @@ namespace Aevareth.Editor
                 modalOverlay.gameObject.SetActive(false);
 
                 Font headingFont = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Art/UI/Selection/Enhanced/Fonts/Cinzel.ttf");
-                Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Selection/Enhanced/ornate-frame.png");
+                Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
                 CompanionCollectionView collection = HomeSceneBuilder.BuildCollection(content, headingFont, ornament,
                     out RectTransform collectionPanel);
                 AdventureUiBuilder.Place(collectionPanel, 540, 960, 980, 1740);
@@ -274,6 +274,7 @@ namespace Aevareth.Editor
                 screen.PreviewWorldSelection(maps[0]);
                 Canvas.ForceUpdateCanvases();
                 EnsureFolder(Root + "/Scenes/World Map");
+                FantasyUiStyle.ApplyToScene(scene);
                 EditorSceneManager.SaveScene(scene, ScenePath);
                 AssetDatabase.SaveAssets();
             }
@@ -357,8 +358,7 @@ namespace Aevareth.Editor
         {
             RectTransform brand = CreateRect("Aevareth Map Brand", content);
             AdventureUiBuilder.Place(brand, 540, 1686, 920, 236);
-            Sprite emblemArt = AssetDatabase.LoadAssetAtPath<Sprite>(Root +
-                "/Art/UI/Onboarding/Aevareth Monster Realm Crystal Emblem.png");
+            Sprite emblemArt = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Branding/brand_emblem.png");
             Image emblem = CreateImage("Crystal Emblem and Aevareth Wordmark", brand, emblemArt);
             AdventureUiBuilder.Place(emblem.rectTransform, 460, 118, 860, 236);
             emblem.preserveAspect = true;

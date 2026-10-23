@@ -32,7 +32,7 @@ namespace Aevareth.Editor
         private const string HomePath = Root + "/Scenes/Home/Home.unity";
         private const string AppRootPath = Root + "/Prefabs/Core/AppRoot.prefab";
         private const string InputActionsPath = "Assets/Settings/InputSystem_Actions.inputactions";
-        private const string GradientPath = Art + "/readability-gradient.png";
+        private const string GradientPath = "Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png";
 
         public static void BuildAndRender()
         {
@@ -49,7 +49,7 @@ namespace Aevareth.Editor
                 EnsureFolder(Root + "/Scenes/Onboarding");
                 EnsureFolder(Art);
                 Sprite cover = ImportSprite(Art + "/onboarding-cover.png");
-                Sprite emblem = ImportSprite(Art + "/Aevareth Monster Realm Crystal Emblem.png");
+                Sprite emblem = ImportSprite("Assets/_Aevareth/Content/UI/Branding/brand_emblem.png");
                 Sprite gradient = BuildGradient();
                 BuildAppRoot();
                 BuildBootstrap();
@@ -110,7 +110,7 @@ namespace Aevareth.Editor
             try
             {
                 BuildOnboarding(AssetDatabase.LoadAssetAtPath<Sprite>(Art + "/onboarding-cover.png"),
-                    AssetDatabase.LoadAssetAtPath<Sprite>(Art + "/Aevareth Monster Realm Crystal Emblem.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Branding/brand_emblem.png"),
                     AssetDatabase.LoadAssetAtPath<Sprite>(GradientPath));
                 AssetDatabase.SaveAssets();
             }
@@ -283,6 +283,7 @@ namespace Aevareth.Editor
             Canvas.ForceUpdateCanvases();
             canvasObject.GetComponent<OnboardingLayout>().ApplyLayout();
             Canvas.ForceUpdateCanvases();
+            FantasyUiStyle.ApplyToScene(scene);
             EditorSceneManager.SaveScene(scene, OnboardingPath);
         }
 
@@ -387,27 +388,7 @@ namespace Aevareth.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
-        private static Sprite BuildGradient()
-        {
-            Texture2D texture = new Texture2D(2, 256, TextureFormat.RGBA32, false);
-            try
-            {
-                for (int y = 0; y < texture.height; y++)
-                {
-                    float t = 1f - y / 255f;
-                    Color color = new Color(0.012f, 0.024f, 0.055f, Mathf.SmoothStep(0f, 0.82f, t));
-                    texture.SetPixel(0, y, color);
-                    texture.SetPixel(1, y, color);
-                }
-                texture.Apply();
-                File.WriteAllBytes(GradientPath, texture.EncodeToPNG());
-            }
-            finally
-            {
-                Object.DestroyImmediate(texture);
-            }
-            return ImportSprite(GradientPath);
-        }
+        private static Sprite BuildGradient() => FantasyUiStyle.Sprite("Backgrounds/readability_gradient.png");
 
         internal static void EnsureFolder(string path)
         {

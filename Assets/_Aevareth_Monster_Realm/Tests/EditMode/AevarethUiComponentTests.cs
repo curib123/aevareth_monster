@@ -355,24 +355,53 @@ namespace Aevareth.Tests.EditMode
         public void HomeSettingsReserveTheirFooterSlotAndOwnOnlyOneOverlay()
         {
             AevarethSettingsPanel settings = CreateSettings(out HomeScreen home);
+            // Apply SanctuaryScreen's fixed three-row geometry before installing the
+            // extension: settings must not turn the status back into stretched anchors.
+            Object.DestroyImmediate(settings);
+            RectTransform footer = Find<RectTransform>(home.transform, "Farm Navigation");
+            footer.sizeDelta = new Vector2(1080f, 472f);
+            RectTransform status = Find<RectTransform>(home.transform, "Farm Status");
+            PortraitResponsiveLayout.Place(status, 1080f * .36f, 88f, 1016f * .66f, 108f);
+            RectTransform recenter = (RectTransform)Child("FarmRecenterButton", footer).transform;
+            PortraitResponsiveLayout.Place(recenter, 1080f - 32f - 1016f * .15f, 236f, 1016f * .3f - 9f, 132f);
+            Vector2 statusSize = status.sizeDelta, statusPosition = status.anchoredPosition;
+            settings = home.gameObject.AddComponent<AevarethSettingsPanel>();
             settings.Configure(home, _theme, null);
             settings.Configure(home, _theme, null);
             int overlays = 0, launches = 0;
+            RectTransform launch = null;
             foreach (RectTransform rect in home.GetComponentsInChildren<RectTransform>(true))
             {
                 if (rect.name == "Presentation Settings Overlay") overlays++;
                 if (rect.name == "PresentationSettingsButton")
                 {
                     launches++;
-                    Assert.That(rect.anchorMin, Is.EqualTo(new Vector2(0.75f, 0.02f)));
-                    Assert.That(rect.anchorMax, Is.EqualTo(new Vector2(0.97f, 0.29f)));
+                    launch = rect;
+                    Assert.That(rect.anchorMin, Is.EqualTo(Vector2.zero));
+                    Assert.That(rect.anchorMax, Is.EqualTo(Vector2.zero));
+                    Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(908f, 88f)));
+                    Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(280f, 132f)));
                     Assert.That(rect.gameObject.layer, Is.EqualTo(5));
                 }
-                if (rect.name == "Farm Status") Assert.That(rect.anchorMax.x, Is.EqualTo(0.72f));
             }
             Assert.That(overlays, Is.EqualTo(1));
             Assert.That(launches, Is.EqualTo(1));
+            Assert.That(status.anchorMin, Is.EqualTo(Vector2.zero));
+            Assert.That(status.anchorMax, Is.EqualTo(Vector2.zero));
+            Assert.That(status.sizeDelta, Is.EqualTo(statusSize));
+            Assert.That(status.anchoredPosition, Is.EqualTo(statusPosition));
+            Canvas.ForceUpdateCanvases();
+            Assert.That(Bounds(launch).Overlaps(Bounds(recenter)), Is.False, "Settings must not intercept MY FARM.");
+            Assert.That(Bounds(launch).Overlaps(Bounds(status)), Is.False, "The farm status must remain readable.");
             Assert.That(home.CanOpenPresentationSettings, Is.True);
+
+            Rect Bounds(RectTransform item)
+            {
+                var corners = new Vector3[4]; item.GetWorldCorners(corners);
+                Vector2 min = footer.InverseTransformPoint(corners[0]);
+                Vector2 max = footer.InverseTransformPoint(corners[2]);
+                return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            }
         }
 
         [Test]

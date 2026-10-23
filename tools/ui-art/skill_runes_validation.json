@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "result": "passed",
+  "spriteCount": 120,
+  "editableSvgCount": 120,
+  "uniquePngHashes": 120,
+  "uniqueCentralGrayscaleGlyphs": 120,
+  "uniqueSpriteGuids": 120,
+  "roleCounts": {
+    "Ranged": 20,
+    "Direct": 20,
+    "Buff": 20,
+    "Shield": 20,
+    "Debuff": 20,
+    "Ultimate": 20
+  },
+  "checks": [
+    "Exact 120-skill C# catalog coverage, IDs, kinds, roles, behaviors and statuses",
+    "256\u00d7256 decoded RGBA PNGs, visible alpha and transparent gutter",
+    "Parsed editable SVGs match freshly reconstructed per-ability source",
+    "PNG, SVG and importer SHA-256; unique PNG and central grayscale hashes",
+    "Stable UUID5 GUIDs, single Sprite fileID 21300000, sRGB, clamp, alpha, no mipmaps",
+    "Contact-sheet decoding and canonical C# input digests"
+  ],
+  "problems": [],
+  "notValidated": [
+    "Unity Editor import, SpriteAtlas packing or native rendering",
+    "In-game display size, contrast, localization or final artistic acceptance"
+  ]
+}

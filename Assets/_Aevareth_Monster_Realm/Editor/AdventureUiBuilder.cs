@@ -24,24 +24,7 @@ namespace Aevareth.Editor
             get
             {
                 if (_circle != null) return _circle;
-                string path = Root + "/Art/UI/Adventure/node-circle.png";
-                EnsureFolder(Root + "/Art/UI/Adventure");
-                if (!System.IO.File.Exists(path))
-                {
-                    var texture = new Texture2D(128, 128, TextureFormat.RGBA32, false);
-                    var pixels = new Color[128 * 128];
-                    for (int y = 0; y < 128; y++)
-                        for (int x = 0; x < 128; x++)
-                        {
-                            float distance = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(64, 64));
-                            pixels[y * 128 + x] = new Color(1, 1, 1, Mathf.Clamp01(64f - distance));
-                        }
-                    texture.SetPixels(pixels);
-                    texture.Apply();
-                    System.IO.File.WriteAllBytes(path, texture.EncodeToPNG());
-                    UnityEngine.Object.DestroyImmediate(texture);
-                }
-                _circle = ImportSprite(path);
+                _circle = FantasyUiStyle.Sprite("Icons/States/state_node.png");
                 return _circle;
             }
         }
@@ -103,30 +86,23 @@ namespace Aevareth.Editor
         internal static Image Panel(string name, Transform parent, float x, float y, float width, float height)
         {
             Image panel = CreateImage(name, parent, null);
-            panel.color = new Color(0.12f, 0.61f, 0.84f, 0.90f);
+            FantasyUiStyle.Panel(panel);
             Place(panel.rectTransform, x, y, width, height);
-            Image fill = CreateImage("Navy Glass", panel.transform, null);
-            Stretch(fill.rectTransform);
-            fill.rectTransform.offsetMin = new Vector2(2, 2);
-            fill.rectTransform.offsetMax = new Vector2(-2, -2);
-            fill.color = Navy;
-            Image rule = CreateImage("Gold Inlay", panel.transform, null);
-            Place(rule.rectTransform, width * 0.5f, height - 4, width * 0.7f, 2);
-            rule.color = new Color(1, 0.83f, 0.49f, 0.62f);
             return panel;
         }
 
         internal static Button Button(string name, Transform parent, string text, float x, float y, float width, float height)
         {
             Image panel = Panel(name, parent, x, y, width, height);
+            panel.sprite = FantasyUiStyle.Sprite("Buttons/button_secondary.png");
             panel.raycastTarget = true;
             var button = panel.gameObject.AddComponent<Button>();
             button.targetGraphic = panel;
             var colors = button.colors;
-            colors.normalColor = new Color(0.42f, 0.80f, 1f);
-            colors.highlightedColor = new Color(0.72f, 0.96f, 1f);
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, .96f, .86f);
             colors.pressedColor = new Color(1f, 0.83f, 0.49f);
-            colors.selectedColor = new Color(0.72f, 0.96f, 1f);
+            colors.selectedColor = new Color(1f, .96f, .86f);
             colors.disabledColor = new Color(0.3f, 0.38f, 0.45f, 0.65f);
             button.colors = colors;
             Label("Label", panel.transform, text, width * 0.5f, height * 0.5f, width - 20, height - 16, 30);

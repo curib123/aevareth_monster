@@ -20,7 +20,7 @@ namespace Aevareth.Editor
         {
             if (canvas == null) throw new ArgumentNullException(nameof(canvas));
             Font heading = AssetDatabase.LoadAssetAtPath<Font>(Art + "/Fonts/Cinzel.ttf");
-            Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>(Art + "/ornate-frame.png");
+            Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
             Image blocker = CreateImage("CompanionTrainingModal", canvas, null);
             Stretch(blocker.rectTransform);
             blocker.color = new Color(.005f, .015f, .025f, .94f); blocker.raycastTarget = true;
@@ -179,7 +179,7 @@ namespace Aevareth.Editor
             // prefabs and audio into Home/Map, delaying their cold scene entrances.
             var artwork = new Sprite[BattleSkills.All.Count];
             for (int i = 0; i < artwork.Length; i++)
-                artwork[i] = AssetDatabase.LoadAssetAtPath<Sprite>(ElementalSkillAssetBuilder.ArtworkRoot + "/" + BattleSkills.All[i].Id + ".png");
+                artwork[i] = AssetDatabase.LoadAssetAtPath<Sprite>(ElementalSkillAssetBuilder.ArtworkRoot + "/rune_" + BattleSkills.All[i].Id + ".png");
             SetArray(serialized, "_skillArtwork", artwork);
             SetArray(serialized, "_statValues", statValues); SetArray(serialized, "_statButtons", statButtons);
             SetArray(serialized, "_growthInfo", growthInfo);
@@ -197,7 +197,7 @@ namespace Aevareth.Editor
             Button button = border.gameObject.AddComponent<Button>();
             button.targetGraphic = border.transform.Find("Interior").GetComponent<Image>();
             Colors(button);
-            Sprite circle = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Adventure/node-circle.png");
+            Sprite circle = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Icons/States/state_node.png");
             Image accent = CreateImage("Rune Accent", border.rectTransform, circle);
             RunePosition(accent.rectTransform, 82f); accent.preserveAspect = true;
             accent.color = new Color(Gold.r, Gold.g, Gold.b, .58f);

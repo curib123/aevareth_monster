@@ -16,8 +16,6 @@ namespace Aevareth.UI
         private RectTransform _overlay;
         private RectTransform _safeRoot;
         private RectTransform _frame;
-        private RectTransform _status;
-        private Vector2 _originalStatusAnchorMax;
         private Vector2 _lastSafeSize;
         private GameObject _settingsPage;
         private GameObject _helpPage;
@@ -173,6 +171,7 @@ namespace Aevareth.UI
             _helpPage.SetActive(_showingHelp);
             _title.text = _showingHelp ? "How to play" : "Settings";
             _eyebrow.text = _showingHelp ? "FIELD GUIDE" : "PREFERENCES";
+            AevarethUiSkin.ApplyStatusLabel(_eyebrow, _showingHelp ? "nav_journal" : "nav_settings", _theme);
             if (_showingHelp) SetNavigation(_helpBack, _close);
             else SetNavigation(_mute, _volume, _motion, _flash, _help, _close);
         }
@@ -191,6 +190,7 @@ namespace Aevareth.UI
             _motion.SetIsOnWithoutNotify(AevarethUiPreferences.ReducedMotion);
             _flash.SetIsOnWithoutNotify(AevarethUiPreferences.ReducedFlash);
             _volume.SetValueWithoutNotify(AevarethUiPreferences.UiVolume);
+            RefreshPreferenceIcons();
             UpdateVolumeLabel();
         }
 
@@ -198,6 +198,7 @@ namespace Aevareth.UI
         {
             if (!IsOpen) return;
             AevarethUiPreferences.Muted = value;
+            RefreshPreferenceIcons();
             if (_audio != null) _audio.Play("ui_click");
         }
 
@@ -205,6 +206,7 @@ namespace Aevareth.UI
         {
             if (!IsOpen) return;
             AevarethUiPreferences.ReducedMotion = value;
+            RefreshPreferenceIcons();
             if (_audio != null) _audio.Play("ui_click");
         }
 
@@ -212,6 +214,7 @@ namespace Aevareth.UI
         {
             if (!IsOpen) return;
             AevarethUiPreferences.ReducedFlash = value;
+            RefreshPreferenceIcons();
             if (_audio != null) _audio.Play("ui_click");
         }
 
@@ -227,6 +230,14 @@ namespace Aevareth.UI
         {
             if (_volumeLabel != null) _volumeLabel.text = "UI volume  ·  " +
                 Mathf.RoundToInt(AevarethUiPreferences.UiVolume * 100f) + "%";
+        }
+
+        private void RefreshPreferenceIcons()
+        {
+            if (_mute != null) AevarethUiSkin.ApplyStatusLabel(_mute.GetComponentInChildren<Text>(true),
+                AevarethUiPreferences.Muted ? "state_mute" : "state_sound", _theme);
+            if (_motion != null) AevarethUiSkin.ApplyStatusLabel(_motion.GetComponentInChildren<Text>(true), "state_pause", _theme);
+            if (_flash != null) AevarethUiSkin.ApplyStatusLabel(_flash.GetComponentInChildren<Text>(true), "state_alert", _theme);
         }
 
         private void Bind()
@@ -257,18 +268,17 @@ namespace Aevareth.UI
         private bool Build()
         {
             RectTransform footer = null;
+            RectTransform status = null;
             foreach (RectTransform rect in _home.GetComponentsInChildren<RectTransform>(true))
             {
                 if (rect.name == "Farm Navigation") footer = rect;
-                if (rect.name == "Farm Status") _status = rect;
+                if (rect.name == "Farm Status") status = rect;
             }
             // This extension is admitted only to the current farm layout.
             if (footer == null) return false;
-            if (_status != null)
+            if (status != null)
             {
-                _originalStatusAnchorMax = _status.anchorMax;
-                _status.anchorMax = new Vector2(0.72f, _status.anchorMax.y);
-                Text statusText = _status.GetComponent<Text>();
+                Text statusText = status.GetComponent<Text>();
                 if (statusText != null) _font = statusText.font;
             }
             if (_font == null)
@@ -277,7 +287,11 @@ namespace Aevareth.UI
                     if (label.font != null) { _font = label.font; break; }
             }
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _launch = MakeButton("PresentationSettingsButton", footer, "SETTINGS", 0.75f, 0.02f, 0.97f, 0.29f, false, CaptionSize);
+            _launch = MakeButton("PresentationSettingsButton", footer, "SETTINGS", 0f, 0f, 0f, 0f, false, CaptionSize);
+            // SanctuaryScreen owns the footer's three disjoint rows and reapplies this
+            // placement on resize. Do not mutate the separately owned status anchors.
+            PortraitResponsiveLayout.Place((RectTransform)_launch.transform, footer.rect.width - 172f, 88f, 280f, 132f);
+            AevarethUiSkin.ApplyStatusLabel(_launch.GetComponentInChildren<Text>(true), "nav_settings", _theme);
 
             _overlay = Rect("Presentation Settings Overlay", _home.transform, 0f, 0f, 1f, 1f);
             Image blocker = _overlay.gameObject.AddComponent<Image>();
@@ -289,7 +303,6 @@ namespace Aevareth.UI
             _safeRoot = Rect("Settings Safe Area", _overlay, 0f, 0f, 1f, 1f);
             _safeRoot.gameObject.AddComponent<AevarethSafeArea>();
             _frame = Rect("Settings Portrait Frame", _safeRoot, 0.5f, 0.5f, 0.5f, 0.5f);
-            _frame.sizeDelta = new Vector2(1080f, 1920f);
             RectTransform panel = Rect("Settings Panel", _frame, 0.05f, 0.05f, 0.95f, 0.95f);
             Surface(panel, "modal", SurfaceColor, true);
             _eyebrow = Label("Settings Eyebrow", panel, "PREFERENCES", CaptionSize, Gold, 0.08f, 0.925f, 0.92f, 0.965f);
@@ -322,6 +335,7 @@ namespace Aevareth.UI
             _modal.Configure(group, _mute);
             SetPage();
             _overlay.gameObject.SetActive(false);
+            _home.GetComponent<SanctuaryScreen>()?.ApplyLayout();
             return true;
         }
 
@@ -330,7 +344,10 @@ namespace Aevareth.UI
             if (_safeRoot == null || _frame == null) return;
             Vector2 size = _safeRoot.rect.size;
             if (size.x <= 0f || size.y <= 0f) return;
-            _frame.localScale = Vector3.one * Mathf.Min(size.x / 1080f, size.y / 1920f);
+            // The parent already owns the device safe-area inset. Portrait hosts use
+            // all remaining height; only wide desktop hosts use a centered portrait.
+            PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(size, size, new Rect(Vector2.zero, size));
+            PortraitResponsiveLayout.ApplyRoot(_frame, metrics);
             _lastSafeSize = size;
         }
 
@@ -342,9 +359,12 @@ namespace Aevareth.UI
             toggle.targetGraphic = face;
             Label("Label", rect, caption, BodySize, TextColor, 0.06f, 0.12f, 0.80f, 0.88f);
             RectTransform box = Rect("Checkbox", rect, 0.86f, 0.30f, 0.94f, 0.70f);
-            Surface(box, null, Charcoal, false);
+            Surface(box, "slot", Charcoal, false);
             RectTransform mark = Rect("Check", box, 0.18f, 0.18f, 0.82f, 0.82f);
-            toggle.graphic = Surface(mark, null, Gold, false);
+            Image check = Surface(mark, "state_check", Gold, false);
+            check.type = Image.Type.Simple;
+            check.preserveAspect = true;
+            toggle.graphic = check;
             toggle.toggleTransition = Toggle.ToggleTransition.None;
             SetColors(toggle);
             return toggle;
@@ -369,7 +389,9 @@ namespace Aevareth.UI
             RectTransform handleArea = Rect("Volume Handle Area", rect, 0.04f, 0.1f, 0.96f, 0.9f);
             RectTransform handle = Rect("Volume Handle", handleArea, 0f, 0f, 0f, 1f);
             handle.sizeDelta = new Vector2(_theme != null ? _theme.IconSize : 56f, 0f);
-            Image thumb = Surface(handle, "button_primary", Gold, false);
+            Image thumb = Surface(handle, "button_round", Gold, false);
+            thumb.type = Image.Type.Simple;
+            thumb.preserveAspect = true;
             slider.fillRect = fill;
             slider.handleRect = handle;
             slider.targetGraphic = thumb;
@@ -463,11 +485,9 @@ namespace Aevareth.UI
 
         private void DestroyOwnedUi()
         {
-            if (_status != null && Mathf.Approximately(_status.anchorMax.x, 0.72f))
-                _status.anchorMax = _originalStatusAnchorMax;
             if (_overlay != null) DestroyObject(_overlay.gameObject);
             if (_launch != null) DestroyObject(_launch.gameObject);
-            _overlay = _safeRoot = _frame = _status = null;
+            _overlay = _safeRoot = _frame = null;
             _modal = null;
             _launch = null;
         }

@@ -42,6 +42,8 @@ namespace Aevareth.UI
         private Vector2 _lastDisplay;
         private Rect _lastSafeArea;
         private bool _hasApplied;
+        private Image _coverImage;
+        private Sprite _lastCoverSprite;
 
         private void OnEnable()
         {
@@ -54,7 +56,8 @@ namespace Aevareth.UI
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
-                display != _lastDisplay || safeArea != _lastSafeArea))
+                display != _lastDisplay || safeArea != _lastSafeArea ||
+                (_coverImage != null && _coverImage.sprite != _lastCoverSprite)))
                 ApplyLayout();
         }
 
@@ -68,12 +71,8 @@ namespace Aevareth.UI
             if (canvasSize.x <= 0 || canvasSize.y <= 0 || display.x <= 0 || display.y <= 0)
                 return;
 
-            _safeArea.anchorMin = new Vector2(Mathf.Clamp01(safeArea.xMin / display.x),
-                Mathf.Clamp01(safeArea.yMin / display.y));
-            _safeArea.anchorMax = new Vector2(Mathf.Clamp01(safeArea.xMax / display.x),
-                Mathf.Clamp01(safeArea.yMax / display.y));
-            _safeArea.offsetMin = _safeArea.offsetMax = Vector2.zero;
-            Vector2 safeSize = Vector2.Scale(canvasSize, _safeArea.anchorMax - _safeArea.anchorMin);
+            PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(canvasSize, display, safeArea);
+            PortraitResponsiveLayout.ApplyRoot(_safeArea, metrics);
             Image cover = _background.GetComponent<Image>();
             float aspect = cover != null && cover.sprite != null
                 ? cover.sprite.rect.width / cover.sprite.rect.height : 941f / 1672f;
@@ -83,19 +82,15 @@ namespace Aevareth.UI
             _background.anchoredPosition = Vector2.zero;
             _background.sizeDelta = new Vector2(coverWidth, coverWidth / aspect);
 
-            // Selection has one portrait composition. A wide Editor or render-test viewport
-            // contains that composition instead of rearranging it into a landscape screen.
-            float maxAspect = safeSize.x > safeSize.y ? 9f / 16f : 0.75f;
-            float width = Mathf.Min(safeSize.x, safeSize.y * maxAspect);
-            float height = Mathf.Min(safeSize.y, width * 2f);
-            float originX = (safeSize.x - width) * 0.5f;
-            float originY = (safeSize.y - height) * 0.5f;
-            float unit = Mathf.Min(width / 1080f, height / 1920f);
+            // Header/footer retain their touch sizes; the card area receives all extra height.
+            float width = metrics.LogicalSize.x;
+            float height = metrics.LogicalSize.y;
+            const float originX = 0f, originY = 0f, unit = 1f;
             float inset = 64f * unit;
             float contentWidth = width - inset * 2f;
 
             PlaceInSafeArea(_backButton, originX, originY, inset + 92f * unit,
-                height - 72f * unit, 184f * unit, 76f * unit);
+                height - 82f * unit, 200f * unit, 132f * unit);
             PlaceInSafeArea(_eyebrow, originX, originY, width * 0.58f,
                 height - 72f * unit, width * 0.54f, 42f * unit);
             PlaceInSafeArea(_stepOrnament, originX, originY, width - inset - 16f * unit,
@@ -146,16 +141,17 @@ namespace Aevareth.UI
                     PlaceInSafeArea(_cards[i], originX, originY, centerX,
                         cardBottom + cardHeight * 0.5f, cardWidth, cardHeight);
 
-                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.64f,
-                        cardWidth * 0.98f, cardHeight * 0.64f);
-                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.275f,
+                    float portraitHeight = Mathf.Max(1f, cardHeight - 222f);
+                    PlaceAt(_portraits, i, cardWidth * 0.5f, 204f + portraitHeight * .5f,
+                        cardWidth * 0.98f, portraitHeight);
+                    PlaceAt(_cardRules, i, cardWidth * 0.5f, 182f,
                         cardWidth * 0.78f, 2f * unit);
-                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.205f,
-                        cardWidth * 0.86f, 46f * unit);
-                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.15f,
-                        cardWidth * 0.86f, 26f * unit);
-                    PlaceAt(_states, i, cardWidth * 0.5f, cardHeight * 0.105f,
-                        cardWidth * 0.86f, 24f * unit);
+                    PlaceAt(_names, i, cardWidth * 0.5f, 131f,
+                        cardWidth * 0.86f, 56f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.5f, 76f,
+                        cardWidth * 0.86f, 32f * unit);
+                    PlaceAt(_states, i, cardWidth * 0.5f, 32f,
+                        cardWidth * 0.86f, 32f * unit);
                 }
                 else
                 {
@@ -164,15 +160,16 @@ namespace Aevareth.UI
                     Place(_cards[i], contentPadding + cardWidth * 0.5f + i * (cardWidth + gap),
                         cardAreaHeight * 0.5f, cardWidth, cardHeight);
 
-                    PlaceAt(_portraits, i, cardWidth * 0.5f, cardHeight * 0.61f,
-                        cardWidth * 0.96f, cardHeight * 0.69f);
-                    PlaceAt(_cardRules, i, cardWidth * 0.5f, cardHeight * 0.25f,
+                    float portraitHeight = Mathf.Max(1f, cardHeight - 260f);
+                    PlaceAt(_portraits, i, cardWidth * 0.5f, 240f + portraitHeight * .5f,
+                        cardWidth * 0.96f, portraitHeight);
+                    PlaceAt(_cardRules, i, cardWidth * 0.5f, 215f,
                         cardWidth * 0.78f, 2f * unit);
-                    PlaceAt(_names, i, cardWidth * 0.5f, cardHeight * 0.184f,
-                        cardWidth * 0.86f, 66f * unit);
-                    PlaceAt(_types, i, cardWidth * 0.5f, cardHeight * 0.117f,
+                    PlaceAt(_names, i, cardWidth * 0.5f, 155f,
+                        cardWidth * 0.86f, 70f * unit);
+                    PlaceAt(_types, i, cardWidth * 0.5f, 80f,
                         cardWidth * 0.86f, 42f * unit);
-                    PlaceAt(_states, i, cardWidth * 0.5f, cardHeight * 0.085f,
+                    PlaceAt(_states, i, cardWidth * 0.5f, 32f,
                         cardWidth * 0.86f, 32f * unit);
                 }
             }
@@ -213,13 +210,14 @@ namespace Aevareth.UI
             PlaceInSafeArea(_detailDescription, originX, originY, width * 0.5f,
                 327f * unit, contentWidth - 88f * unit, 80f * unit);
             PlaceInSafeArea(_confirmButton, originX, originY, width * 0.5f,
-                168f * unit, contentWidth, 110f * unit);
+                168f * unit, contentWidth, 132f * unit);
             PlaceInSafeArea(_errorLabel, originX, originY, width * 0.5f,
                 (_isCharacterSelection ? 950f : 60f) * unit, contentWidth,
                 (_isCharacterSelection ? 32f : 44f) * unit);
             _lastSize = canvasSize;
             _lastDisplay = display;
             _lastSafeArea = safeArea;
+            _lastCoverSprite = cover != null ? cover.sprite : null;
             _hasApplied = true;
         }
 
@@ -227,6 +225,7 @@ namespace Aevareth.UI
         {
             if (_canvas == null) _canvas = GetComponent<Canvas>();
             if (_canvasRect == null) _canvasRect = transform as RectTransform;
+            if (_coverImage == null && _background != null) _coverImage = _background.GetComponent<Image>();
         }
 
         private void GetDisplayBounds(out Vector2 display, out Rect safeArea)

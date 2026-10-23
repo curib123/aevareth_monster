@@ -65,8 +65,8 @@ namespace Aevareth.Tests.EditMode
             string[] importedPaths =
             {
                 Root + "/Art/UI/Onboarding/onboarding-cover.png",
-                Root + "/Art/UI/Onboarding/Aevareth Monster Realm Crystal Emblem.png",
-                Root + "/Art/UI/Onboarding/readability-gradient.png",
+                "Assets/_Aevareth/Content/UI/Branding/brand_emblem.png",
+                "Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png",
                 Root + "/Art/UI/Selection/Enhanced/Fonts/Cinzel.ttf",
                 "Assets/Settings/InputSystem_Actions.inputactions"
             };

@@ -267,6 +267,8 @@ namespace Aevareth.UI
                         selected ? "ACTIVE COMPANION" : "SELECT COMPANION";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
+                AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,
+                    _session.Progress.IsResting(row.Monster.Id), _session.Progress.GetMonsterHp(row.Monster) <= 0);
             }
         }
 
@@ -346,6 +348,7 @@ namespace Aevareth.UI
             if (_status == null) return;
             _status.text = message;
             _status.color = error ? new Color(1f, 0.73f, 0.63f) : Ivory;
+            AevarethUiSkin.ApplyStatusLabel(_status, error ? "state_alert" : "state_notification");
         }
 
         private void ClearRows()

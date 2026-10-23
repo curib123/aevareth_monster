@@ -122,6 +122,7 @@ namespace Aevareth.UI
             _casterPose = new Pose(caster.rectTransform);
             _targetPose = new Pose(target.rectTransform);
             _arenaPose = new Pose(_arena);
+            PrepareFeedbackRoot(layout);
             if (_feedback != null) _feedbackPose = new Pose(_feedback.rectTransform);
             _casterColor = caster.color;
             _targetColor = target.color;
@@ -292,6 +293,22 @@ namespace Aevareth.UI
             if (_layout != null) _layout.SyncGrounding();
         }
 
+        private void PrepareFeedbackRoot(BattleStageLayout layout)
+        {
+            if (_feedback == null || layout == null || _arena == null || !(_arena.parent is RectTransform parent)) return;
+            RectTransform rect = _feedback.rectTransform;
+            Vector2 size = rect.rect.size;
+            if (rect.parent != parent) rect.SetParent(parent, false);
+            // Combat artwork may fit down to a much smaller arena. Readable impact
+            // text belongs to the responsive UI space, with its own unit-scale pose.
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = Vector2.one * .5f;
+            rect.sizeDelta = size;
+            rect.localScale = Vector3.one;
+            rect.localRotation = Quaternion.identity;
+            rect.SetAsLastSibling();
+        }
+
         private void ShowFeedback(BattleSkill skill, Image receiver, BattleStageLayout layout,
             int damage, bool critical, bool blocked)
         {
@@ -305,8 +322,22 @@ namespace Aevareth.UI
             _feedback.color = blocked ? new Color(0.67f, 0.91f, 1f) : critical ? new Color(1f, 0.87f, 0.39f) :
                 BattleSkillGraphic.ElementColor(skill.Element);
             Vector2 point = layout != null ? layout.VisualTop(receiver) : Center(receiver, null) + Vector2.up * 150f;
-            _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, 180f, 900f),
-                Mathf.Clamp(point.y + 32f, 930f, 1560f));
+            RectTransform parent = _feedback.rectTransform.parent as RectTransform;
+            if (layout != null && parent != null && _arena != null && parent == _arena.parent)
+            {
+                point = layout.ProjectToParent(point, parent);
+                // Reserve the complete pop/rise envelope even with reduced motion:
+                // changing that preference during this cast cannot push text into HUD.
+                Vector2 halfSize = _feedback.rectTransform.rect.size * .6f; // Maximum pop is 1.2.
+                float left = Mathf.Min(parent.rect.width * .5f, halfSize.x + 16f);
+                float right = Mathf.Max(left, parent.rect.width - halfSize.x - 16f);
+                float bottom = 900f + halfSize.y;
+                float top = Mathf.Max(bottom, parent.rect.height - 355f - halfSize.y - 46f);
+                _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, left, right),
+                    Mathf.Clamp(point.y + 32f, bottom, top));
+            }
+            else _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, 180f, 900f),
+                    Mathf.Clamp(point.y + 32f, 930f, 1560f));
             _feedbackPosition = _feedback.rectTransform.anchoredPosition;
             _feedback.gameObject.SetActive(true);
         }

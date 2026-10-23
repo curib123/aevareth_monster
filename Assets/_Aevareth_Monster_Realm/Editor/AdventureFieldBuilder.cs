@@ -82,8 +82,7 @@ namespace Aevareth.Editor
 
             ExplorationAvatarView avatar = ExplorationAvatarBuilder.Build(content, "Field Player", new Vector2(1600f, 320f), 128f);
             RectTransform heroRoot = avatar.GetComponent<RectTransform>();
-            Sprite backArt = File.Exists(Root + "/Art/UI/Adventure/V2/back-medallion.png")
-                ? ImportSprite(Root + "/Art/UI/Adventure/V2/back-medallion.png") : AdventureUiBuilder.Circle;
+            Sprite backArt = FantasyUiStyle.Sprite("Icons/Navigation/nav_back.png");
             Image backFace = CreateImage("FieldReturnToMapButton", root, backArt);
             AdventureUiBuilder.Place(backFace.rectTransform, 80f, 1840f, 112f, 112f);
             backFace.preserveAspect = true;

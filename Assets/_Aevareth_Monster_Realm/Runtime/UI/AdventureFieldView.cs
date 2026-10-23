@@ -478,6 +478,8 @@ namespace Aevareth.UI
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
                 if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
                 nodeView.Configure(this, node.Id);
+                AevarethUiSkin.ApplyMarkerStatus(_stopButtons[index].transform, _map.Element.ToString(),
+                    !unlocked, completed, current || next);
             }
             // Optional encounters use the opposite bank from nearby story stops.
             float side = CaptionSide(root.anchoredPosition.x);
