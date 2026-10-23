@@ -291,6 +291,7 @@ namespace Aevareth.Editor
             SanctuarySceneBuilder.Upgrade(canvas, catalog, collectionPanel);
             EnsureFolder(Root + "/Scenes/Home");
             FantasyUiStyle.ApplyToScene(scene);
+            HomeHubSceneBuilder.Upgrade(canvas, catalog, headingFont);
             EditorSceneManager.SaveScene(scene, HomePath);
         }
 

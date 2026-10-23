@@ -73,11 +73,13 @@ namespace Aevareth.UI
             foreach (Button button in root.GetComponentsInChildren<Button>(true))
             {
                 if (IsWorldOrPortraitControl(button)) continue;
+                var homeHub = button.GetComponentInParent<HomeHubScreen>();
+                bool hubChrome = homeHub != null && homeHub.OwnsControl(button);
                 Text[] labels = button.GetComponentsInChildren<Text>(true);
                 bool backIcon = IsBackIcon(button.name);
                 // Unknown icon-only controls keep their action glyph. Rich cards retain their
                 // contents; a selected/equipped frame is supplied by the owning presenter.
-                if (button.GetComponent<BattleSkillCardView>() == null && button.targetGraphic is Image face &&
+                if (!hubChrome && button.GetComponent<BattleSkillCardView>() == null && button.targetGraphic is Image face &&
                     (labels.Length > 0 || backIcon))
                 {
                     bool card = IsRichCard(button.name);
@@ -154,6 +156,8 @@ namespace Aevareth.UI
         {
             foreach (Button button in root.GetComponentsInChildren<Button>(true))
             {
+                var hub = button.GetComponentInParent<HomeHubScreen>();
+                if (hub != null && hub.OwnsControl(button)) continue;
                 string id;
                 switch (button.name)
                 {

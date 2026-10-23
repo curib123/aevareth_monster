@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Home presentation preferences and help; never reads or changes journey saves.</summary>
-    [DisallowMultipleComponent]
+    [ExecuteAlways, DisallowMultipleComponent]
     public sealed class AevarethSettingsPanel : MonoBehaviour, ICancelHandler
     {
         private HomeScreen _home;
@@ -32,6 +32,7 @@ namespace Aevareth.UI
         private Text _eyebrow;
         private Font _font;
         private bool _showingHelp;
+        private bool _ownsLaunch;
         private int _openedFrame = -1;
         private int _cancelFrame = -1;
 
@@ -269,13 +270,14 @@ namespace Aevareth.UI
         {
             RectTransform footer = null;
             RectTransform status = null;
+            RectTransform hubSlot = _home.TryGetComponent<HomeHubScreen>(out var hub) ? hub.SettingsSlot : null;
             foreach (RectTransform rect in _home.GetComponentsInChildren<RectTransform>(true))
             {
                 if (rect.name == "Farm Navigation") footer = rect;
                 if (rect.name == "Farm Status") status = rect;
             }
             // This extension is admitted only to the current farm layout.
-            if (footer == null) return false;
+            if (footer == null && hubSlot == null) return false;
             if (status != null)
             {
                 Text statusText = status.GetComponent<Text>();
@@ -287,11 +289,23 @@ namespace Aevareth.UI
                     if (label.font != null) { _font = label.font; break; }
             }
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _launch = MakeButton("PresentationSettingsButton", footer, "SETTINGS", 0f, 0f, 0f, 0f, false, CaptionSize);
+            Button authoredLaunch = hubSlot != null ? hubSlot.GetComponentInChildren<Button>(true) : null;
+            _ownsLaunch = authoredLaunch == null;
+            _launch = authoredLaunch != null ? authoredLaunch : MakeButton("PresentationSettingsButton", hubSlot != null ? hubSlot : footer, "SETTINGS", 0f, 0f, hubSlot != null ? 1f : 0f, hubSlot != null ? 1f : 0f, false, CaptionSize);
             // SanctuaryScreen owns the footer's three disjoint rows and reapplies this
             // placement on resize. Do not mutate the separately owned status anchors.
-            PortraitResponsiveLayout.Place((RectTransform)_launch.transform, footer.rect.width - 172f, 88f, 280f, 132f);
-            AevarethUiSkin.ApplyStatusLabel(_launch.GetComponentInChildren<Text>(true), "nav_settings", _theme);
+            if (hubSlot == null)
+            {
+                PortraitResponsiveLayout.Place((RectTransform)_launch.transform, footer.rect.width - 172f, 88f, 280f, 132f);
+                AevarethUiSkin.ApplyStatusLabel(_launch.GetComponentInChildren<Text>(true), "nav_settings", _theme);
+            }
+            else if (authoredLaunch == null)
+            {
+                Text caption = _launch.GetComponentInChildren<Text>(true); caption.text = "Settings"; caption.fontSize = 20;
+                RectTransform captionRect = caption.rectTransform; captionRect.anchorMin = new Vector2(.02f, .05f); captionRect.anchorMax = new Vector2(.98f, .32f); captionRect.offsetMin = captionRect.offsetMax = Vector2.zero;
+                RectTransform iconRect = Rect("Settings Icon", _launch.transform, .25f, .40f, .75f, .85f);
+                Image icon = Surface(iconRect, "nav_settings", Gold, false); icon.type = Image.Type.Simple; icon.preserveAspect = true;
+            }
 
             _overlay = Rect("Presentation Settings Overlay", _home.transform, 0f, 0f, 1f, 1f);
             Image blocker = _overlay.gameObject.AddComponent<Image>();
@@ -486,10 +500,11 @@ namespace Aevareth.UI
         private void DestroyOwnedUi()
         {
             if (_overlay != null) DestroyObject(_overlay.gameObject);
-            if (_launch != null) DestroyObject(_launch.gameObject);
+            if (_launch != null && _ownsLaunch) DestroyObject(_launch.gameObject);
             _overlay = _safeRoot = _frame = null;
             _modal = null;
             _launch = null;
+            _ownsLaunch = false;
         }
 
         private static void DestroyObject(Object value)

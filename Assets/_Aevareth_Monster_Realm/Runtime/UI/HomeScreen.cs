@@ -64,6 +64,7 @@ namespace Aevareth.UI
         {
             BindButtons();
             RefreshParty();
+            if (TryGetComponent<HomeHubScreen>(out _)) return;
             if (!IsCollectionOpen && EventSystem.current != null && _editPartyButton != null)
                 EventSystem.current.SetSelectedGameObject(_editPartyButton.gameObject);
         }
@@ -157,8 +158,10 @@ namespace Aevareth.UI
             if (active != null)
             {
                 starter = string.IsNullOrWhiteSpace(active.DisplayName) ? active.Id : active.DisplayName;
+                if (TryGetComponent<HomeHubScreen>(out _))
+                    starterSprite = active.GetFrontForLevel(root.World.Progress.GetMonsterLevel(active.Id));
                 // The original chosen companion retains its sanctuary portrait.
-                if (active.Id != profile.StarterId || starterSprite == null)
+                else if (active.Id != profile.StarterId || starterSprite == null)
                     starterSprite = active.Front;
             }
             if (_identityLabel != null) _identityLabel.text = profile.HasCharacterDetails
@@ -168,6 +171,7 @@ namespace Aevareth.UI
             SetPortrait(_characterPortrait, characterSprite);
             SetPortrait(_starterPortrait, starterSprite);
             if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshFarm();
+            if (TryGetComponent<HomeHubScreen>(out var hub)) hub.RefreshParty(root.World, active);
         }
 
         private static AppRoot GetRoot()
@@ -212,6 +216,7 @@ namespace Aevareth.UI
 
         private void SetControlsInteractable(bool interactable)
         {
+            if (TryGetComponent<HomeHubScreen>(out var hub)) hub.SetControlsInteractable(interactable);
             if (_editPartyButton != null) _editPartyButton.interactable = interactable;
             if (_exploreButton != null) _exploreButton.interactable = interactable;
             if (_returnToTitleButton != null) _returnToTitleButton.interactable = interactable;

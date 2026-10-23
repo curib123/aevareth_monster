@@ -24,6 +24,7 @@ Read [project rules](../AGENTS.md), [Unity project context](../Assets/_Aevareth_
 | [Skill VFX](skill-vfx.md) | Native effects, audio, performance evidence, and constraints |
 | [Post-battle progression](post-battle-progression.md) | Committed EXP, levels, skills, and evolutions |
 | [Sanctuary and Codex](sanctuary-codex.md) | Home, collection, discovery, and modal navigation |
+| [RPG Home hub](rpg-home-hub.md) | Terrace Home, active companion, shared navigation, Sanctuary tab and validation |
 | [Farm recovery](farm-recovery.md) | HP and skill-use recovery feedback |
 
 ## UI system

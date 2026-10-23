@@ -153,11 +153,17 @@ namespace Aevareth.UI
             PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(size, display, safe);
             if (metrics.LogicalSize.x <= 0f || metrics.LogicalSize.y <= 0f) return;
             PortraitResponsiveLayout.ApplyRoot(_safeRoot, metrics);
-            Edge(_header, true, 360f); Edge(_footer, false, 472f);
+            bool hubLayout = TryGetComponent<HomeHubScreen>(out _);
+            Edge(_header, true, hubLayout ? 220f : 360f); Edge(_footer, false, hubLayout ? 274f : 472f);
+            if (hubLayout)
+            {
+                if (_header != null) _header.anchoredPosition = new Vector2(0, -190f);
+                if (_footer != null) _footer.anchoredPosition = new Vector2(0, 184f);
+            }
             LayoutFarmControls(metrics.LogicalSize.x);
             var viewport = (RectTransform)_scroll.transform;
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
-            viewport.offsetMin = new Vector2(0, 472f); viewport.offsetMax = new Vector2(0, -360f);
+            viewport.offsetMin = new Vector2(0, hubLayout ? 470f : 472f); viewport.offsetMax = new Vector2(0, hubLayout ? -420f : -360f);
             float terrainScale = Mathf.Max(1f, Mathf.Max(metrics.LogicalSize.x / 1240f,
                 (metrics.LogicalSize.y - 832f) / 1860f));
             _terrain.sizeDelta = new Vector2(1240f, 1860f) * terrainScale;
@@ -173,6 +179,15 @@ namespace Aevareth.UI
 
         private void LayoutFarmControls(float width)
         {
+            if (TryGetComponent<HomeHubScreen>(out _))
+            {
+                PortraitResponsiveLayout.Place(_rest != null ? (RectTransform)_rest.transform : null, width * .35f, 182f, width * .65f - 32f, 112f);
+                PortraitResponsiveLayout.Place(_recenter != null ? (RectTransform)_recenter.transform : null, width * .84f, 182f, width * .28f - 32f, 112f);
+                if (_status != null) PortraitResponsiveLayout.Place(_status.rectTransform, width * .5f, 62f, width - 64f, 92f);
+                if (_objective != null) PortraitResponsiveLayout.Place(_objective.rectTransform, width * .5f, 60f, width - 100f, 90f);
+                if (_spring != null) ((RectTransform)_spring.transform).sizeDelta = new Vector2(350f, 132f);
+                return;
+            }
             if (_header != null)
             {
                 PortraitResponsiveLayout.Place(_header.Find("EditPartyButton") as RectTransform, width * .865f, 112f, width * .19f, 132f);
@@ -243,8 +258,10 @@ namespace Aevareth.UI
         }
         public void OpenPaddock(int slot)
         {
+            if (TryGetComponent<HomeHubScreen>(out var hub) && !hub.IsSanctuary) return;
             if (Root == null || IsAssignmentOpen || (_home != null && _home.IsCollectionOpen)) return;
             _selectedSlot = slot; ClearRows(); _assignmentModal.SetActive(true);
+            _home?.RefreshPresentationModalState();
             bool occupied = !string.IsNullOrEmpty(Root.World.Progress.GetFarmMonster(slot));
             _withdraw.gameObject.SetActive(occupied);
             _modalRest.gameObject.SetActive(occupied);
@@ -297,6 +314,7 @@ namespace Aevareth.UI
         }
         public void Rest()
         {
+            if (TryGetComponent<HomeHubScreen>(out var hub) && !hub.IsSanctuary) return;
             if (Root == null || (_home != null && _home.IsCollectionOpen && !IsAssignmentOpen)) return;
             var before = FarmRecoverySummary.Capture(Root.World.Progress, Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog));
             bool success = Root.World.TryRecoverCompanions(Root.Profile.StarterId, _catalog);
@@ -322,6 +340,7 @@ namespace Aevareth.UI
         public void ClosePaddock()
         {
             if (_assignmentModal != null) _assignmentModal.SetActive(false); ClearRows();
+            _home?.RefreshPresentationModalState();
             RefreshInputState();
             if (isActiveAndEnabled && EventSystem.current != null && _selectedSlot < _paddocks.Length)
                 EventSystem.current.SetSelectedGameObject(_paddocks[_selectedSlot].gameObject);

@@ -155,6 +155,7 @@ namespace Aevareth.Tests.PlayMode
 
             int trainedMaximum = session.Progress.GetMonsterStats(trainee).MaxHp;
             int coinsBeforeCare = session.Progress.Coins;
+            yield return FocusAndClick(Find<Button>("SanctuaryButton"));
             Button paddock = Find<Button>("FarmPaddock_0");
             yield return FocusAndClick(paddock);
             Assert.That(farm.IsAssignmentOpen, Is.True);
