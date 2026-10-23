@@ -29,7 +29,7 @@ import generate_ui_assets as kit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-DEST = ROOT / "Assets/_Aevareth/Content/UI/Icons/Skills"
+DEST = ROOT / "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills"
 SOURCES = HERE / "sources/Icons/Skills"
 MANIFEST = HERE / "skill_runes_manifest.json"
 REPORT = HERE / "skill_runes_validation.json"

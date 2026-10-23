@@ -7,6 +7,14 @@ Updated 2026-10-23. Project: `C:/Users/studi/aevareth_monster`.
 Unity 6000.5.6f1, URP 17.6.0, uGUI 2.5.0, Input System 1.20.0, Unity Test Framework 1.7.0.
 First-party content lives under `Assets/_Aevareth_Monster_Realm`. Runtime namespaces are `Aevareth.Core`, `Aevareth.Adventure`, and `Aevareth.UI`. Serialized private fields use `_camelCase`.
 
+The former parallel `Assets/_Aevareth` UI root is consolidated by asset type under
+`Assets/_Aevareth_Monster_Realm`: textures and icons in `Art/UI/Generated`, cues in
+`Audio/UI`, templates in `Prefabs/UI/Components`, and the runtime theme in
+`Resources/Aevareth/UI`. The empty `Content` tree is retired. Asset metadata and
+GUIDs are retained; the theme lookup remains `Aevareth/UI/AevarethUiTheme`.
+Current builders/manifests use these paths; UI generator UUID5 inputs retain the
+original path identity through `tools/ui-art/ui_paths.py`.
+
 `Aevareth.Runtime` contains the journey profile, world session, combat, growth, and presenters. `Aevareth.Editor` explicitly authors scenes and definitions; no builder runs automatically on import. EditMode tests cover domain rules, persistence, authored data, and editor tooling. PlayMode tests exercise native input, navigation, travel, collection, combat, animation, and saves.
 
 Coplay MCP for Unity 10.3.0 is installed as a pinned local UPM archive. The local HTTP server is configured in Codex as `unityMCP` at `http://127.0.0.1:8080/mcp`; editor auto-start is enabled on this machine. A live MCP probe read this project's active scene, installed package version, and Console on 2026-10-21. Start a new Codex session to discover the configured tools. Setup and package provenance are in `docs/unity-mcp.md`; connection evidence is under `Logs/UnityMcp/2026-10-21/`. Continue using isolated validation projects for builders and tests. Never author over an unsaved active scene or use the player's saves for validation.

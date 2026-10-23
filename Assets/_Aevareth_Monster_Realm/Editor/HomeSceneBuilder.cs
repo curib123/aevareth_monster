@@ -38,14 +38,14 @@ namespace Aevareth.Editor
             {
                 Sprite backdrop = RequireAsset<Sprite>(File.Exists(Art + "/medieval-sanctuary.png")
                     ? Art + "/medieval-sanctuary.png" : Art + "/realm-backdrop.png");
-                Sprite ornament = RequireAsset<Sprite>("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
+                Sprite ornament = RequireAsset<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_legendary.png");
                 Sprite wanderer = RequireAsset<Sprite>(Art + "/wanderer.png");
                 Sprite wayfarer = RequireAsset<Sprite>(Art + "/wayfarer.png");
                 Sprite leafkit = RequireAsset<Sprite>(Art + "/leafkit.png");
                 Sprite aquafin = RequireAsset<Sprite>(Art + "/aquafin.png");
                 Sprite flampio = RequireAsset<Sprite>(Art + "/flampio.png");
                 Font headingFont = RequireAsset<Font>(Art + "/Fonts/Cinzel.ttf");
-                Sprite gradient = RequireAsset<Sprite>("Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png");
+                Sprite gradient = RequireAsset<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png");
                 BuildHome(backdrop, ornament, gradient, headingFont, wanderer, wayfarer, leafkit, aquafin, flampio);
                 AssetDatabase.SaveAssets();
                 Debug.Log("Aevareth Home authored with the saved party and journey navigation.");

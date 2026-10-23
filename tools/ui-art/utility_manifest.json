@@ -4,7 +4,7 @@
   "assets": [
     {
       "id": "state_node",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_node.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_node.png",
       "source": "tools/ui-art/sources/Icons/States/state_node.svg",
       "dimensions": {
         "width": 128,
@@ -32,7 +32,7 @@
     },
     {
       "id": "readability_gradient",
-      "path": "Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png",
       "source": "tools/ui-art/sources/Backgrounds/readability_gradient.svg",
       "dimensions": {
         "width": 8,

@@ -16,7 +16,7 @@ The complete original tree `b685c96f95825938268855417fcc07e65d9143bf` (commit `8
 
 The deletion allowlist contains exactly **127 PNGs and their 127 `.meta` files**. It authorizes no recursive directory removal. Remaining folders may contain protected artwork, font files or historical production records. Font and font-license files are separately protected.
 
-The machine-readable source of truth is [`tools/ui-art/legacy_ui_map.json`](tools/ui-art/legacy_ui_map.json). It records each original path, GUID, sprite fileID and source blob hashes; each replacement path, GUID and fileID; protected exceptions; all 254 allowed file deletions; and a fingerprinted inventory of 2,546 original source, metadata and serialized files required for a complete scan. These identities were read from the original metadata, including the named atlas subassets.
+The machine-readable source of truth is [`tools/ui-art/legacy_ui_map.json`](../../tools/ui-art/legacy_ui_map.json). It records each original path, GUID, sprite fileID and source blob hashes; each replacement path, GUID and fileID; protected exceptions; all 254 allowed file deletions; and a fingerprinted inventory of 2,546 original source, metadata and serialized files required for a complete scan. These identities were read from the original metadata, including the named atlas subassets.
 
 ## Decorative replacements
 
@@ -51,7 +51,7 @@ The atlas's stale importer name table also contains older IDs. They are not sile
 
 ## Skill identity and artwork
 
-Each original `Skills/<skill-id>.png` maps to `Assets/_Aevareth/Content/UI/Icons/Skills/rune_<skill-id>.png`. The 120 generated PNGs have distinct art and GUIDs. The legacy `grass-` prefix remains in skill IDs; the Land visual label does not rename saved skills or change enum values.
+Each original `Skills/<skill-id>.png` maps to `Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_<skill-id>.png`. The 120 generated PNGs have distinct art and GUIDs. The legacy `grass-` prefix remains in skill IDs; the Land visual label does not rename saved skills or change enum values.
 
 Only external Sprite references change in the skill presentation prefabs and `Resources/Aevareth/SkillRunes.asset`. Skill IDs, lookup order, power, element, role, behavior, uses, unlock conditions, animation timing, VFX data and audio references remain intact. New rune art retains element and role cues, with a distinct glyph for each skill; this avoids collapsing twelve skills into one generic element icon.
 
@@ -72,7 +72,7 @@ The following original PNGs remain inside `Art/UI` because they are production c
 
 ## Migration and safety checks
 
-[`tools/ui-art/migrate_legacy_ui.py`](tools/ui-art/migrate_legacy_ui.py) defaults to a read-only audit. It scans all supported text files under `Assets`, `ProjectSettings` and `Packages`, including every original `.meta`, scene, prefab, ScriptableObject, material, animation, controller, template, input asset and source file. Missing files from the original reference inventory block mutation. Known retired PNG/metadata pairs may be absent after retirement.
+[`tools/ui-art/migrate_legacy_ui.py`](../../tools/ui-art/migrate_legacy_ui.py) defaults to a read-only audit. It scans all supported text files under `Assets`, `ProjectSettings` and `Packages`, including every original `.meta`, scene, prefab, ScriptableObject, material, animation, controller, template, input asset and source file. Missing files from the original reference inventory block mutation. Known retired PNG/metadata pairs may be absent after retirement.
 
 Before mutation it verifies replacement manifest identities, PNG hashes and dimensions, Sprite import metadata and GUID uniqueness. It compares protected embedded artwork metadata to the original blob hashes; it also compares the original binaries when the checkout contains them. Source-only checkouts may omit production binary art, but cannot omit reference-bearing metadata or serialized files.
 

@@ -1,6 +1,12 @@
 # Aevareth original UI asset sources
 
-This directory reproduces the new UI kit under `Assets/_Aevareth/Content/UI`.
+This directory reproduces the UI kit within the existing game asset folders:
+
+- `Assets/_Aevareth_Monster_Realm/Art/UI/Generated`: textures, icons, SVG sources, and contact sheets.
+- `Assets/_Aevareth_Monster_Realm/Audio/UI`: interface sound cues.
+- `Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components`: reusable component templates.
+- `Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI`: runtime theme.
+
 It owns the generated decorative UI and the 120 replacement skill runes.
 The explicit migration tool applies exact Sprite references and retires old
 decorative UI only; monster, character, map/environment art and battle audio remain unchanged.
@@ -36,15 +42,15 @@ python tools/ui-art/validate_ui_integration.py --baseline <incoming-commit>
 The integration scripts author only the new theme/prefab assets and documentation;
 they do not regenerate scenes or change gameplay data. The optional syntax scan
 requires `tree-sitter` and `tree-sitter-c-sharp` and explicitly reports if skipped.
-It does not compile C# or run Unity tests. See `UI_QA_TEST_REPORT.md` for native
+It does not compile C# or run Unity tests. See [the UI QA report](../../docs/ui/UI_QA_TEST_REPORT.md) for native
 acceptance and the original snapshot/remote baseline distinction.
 
 Run from the repository root or any directory. The generator locates the root
 from its own path. Existing generated files are replaced only if the current
 manifest identifies them as owned by this generator. An unrelated existing
-asset is a hard error. Folder metadata is created only for new owned folders
-below `Assets/_Aevareth/Content/UI`; the parent UI folder and its ancestors remain
-the integration author's responsibility. No automatic Unity builder or editor
+asset is a hard error. The artwork/cue generator creates metadata only within
+its owned `Art/UI/Generated` and `Audio/UI` trees; metadata for existing parent
+folders remains unchanged. No automatic Unity builder or editor
 callback is installed.
 
 Files are staged outside `Assets` and replaced atomically, so an editor or a
@@ -65,8 +71,11 @@ all cues and their synthesis recipes. `nineSliceBorders` is an object with
 `spriteBorder.x/y/z/w`. Zero borders denote fixed-aspect artwork.
 
 GUIDs are deterministic UUID5 values using namespace
-`6ef9a55b-d321-4a36-9a17-858eac0d69ad` and the complete repository-relative asset
-path. Single Sprite references use file ID `21300000`; audio references use
+`6ef9a55b-d321-4a36-9a17-858eac0d69ad` and the original repository-relative asset
+identity. `ui_paths.py` maps the current Art, Audio, Prefabs, and Resources paths
+to their original `Assets/_Aevareth/Content/UI` identity only for GUID generation,
+so regeneration preserves all existing references. Current manifests and builders
+use the current asset-type locations. Single Sprite references use file ID `21300000`; audio references use
 `8300000`. A source asset rename therefore requires a deliberate metadata
 migration rather than simply renaming and regenerating it.
 
@@ -130,7 +139,11 @@ The main theme builder consumes the merged catalog. Preserve stable paths/GUIDs.
 `apply_ui_scene_surfaces.py --apply` changes only admitted Image appearance in
 existing scenes. `migrate_legacy_ui.py --apply` changes exact external Sprite pairs;
 `--retire` requires a complete reference scan with zero old references before
-removing the explicit 127 PNG/meta pairs. Read `UI_MIGRATION_REPORT.md` first.
+removing the explicit 127 PNG/meta pairs. Read [the migration report](../../docs/ui/UI_MIGRATION_REPORT.md) first.
 Scene builders now require generated exports and apply the shared theme before
 saving, so rebuilding cannot regenerate retired artwork. Always run builders in
 an isolated Unity validation project, with original LFS content restored.
+
+UI design, inventory, implementation and QA documents live under `docs/ui`.
+`build_ui_manifest.py` writes `docs/ui/UI_ASSET_MANIFEST.md`; it does not recreate
+root-level UI documents. See the [documentation index](../../docs/README.md).

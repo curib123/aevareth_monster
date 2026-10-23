@@ -105,3 +105,9 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local Python tooling caches and environments (tools stay outside Assets)
+__pycache__/
+*.py[cod]
+/.venv/
+.pytest_cache/

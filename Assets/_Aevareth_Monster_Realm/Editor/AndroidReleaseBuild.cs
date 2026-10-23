@@ -52,7 +52,7 @@ namespace Aevareth.Editor
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
-            PlayerSettings.Android.useAPKExpansionFiles = false;
+            PlayerSettings.Android.splitApplicationBinary = false;
             PlayerSettings.Android.useCustomKeystore = true;
             PlayerSettings.Android.keystoreName = keystore;
             PlayerSettings.Android.keyaliasName = alias;

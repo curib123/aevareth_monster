@@ -10,7 +10,7 @@ namespace Aevareth.Editor
     /// <summary>Explicit imports for the original fantasy skin, shared by scene builders.</summary>
     internal static class FantasyUiStyle
     {
-        internal const string Art = "Assets/_Aevareth/Content/UI/";
+        internal const string Art = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/";
         internal static Sprite Sprite(string relativePath)
         {
             string path = Art + relativePath;
@@ -35,7 +35,7 @@ namespace Aevareth.Editor
         internal static void ApplyToScene(UnityEngine.SceneManagement.Scene scene)
         {
             var theme = AssetDatabase.LoadAssetAtPath<Aevareth.UI.AevarethUiTheme>(
-                Art + "Theme/Resources/Aevareth/UI/AevarethUiTheme.asset");
+                "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/AevarethUiTheme.asset");
             if (theme == null) throw new System.InvalidOperationException("The generated Aevareth UI theme is missing.");
             foreach (GameObject root in scene.GetRootGameObjects())
                 Aevareth.UI.AevarethUiSkin.Apply(root.transform, theme);

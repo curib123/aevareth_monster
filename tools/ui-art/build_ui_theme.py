@@ -3,14 +3,15 @@
 import json
 import re
 import uuid
+from ui_paths import stable_guid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMESPACE = uuid.UUID('ec66cde6-1e59-44bf-a992-2827290d5641')
-PATH = 'Assets/_Aevareth/Content/UI/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset'
+PATH = 'Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/AevarethUiTheme.asset'
 
 def guid(path):
-    return uuid.uuid5(NAMESPACE, path).hex
+    return stable_guid(NAMESPACE, path)
 
 def ensure_meta(path, folder=False):
     meta = Path(str(path) + '.meta')

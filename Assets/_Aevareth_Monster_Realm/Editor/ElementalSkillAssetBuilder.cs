@@ -17,7 +17,7 @@ namespace Aevareth.Editor
         public const string CatalogPath = Root + "/Data/Adventure/Skills/ElementalSkillPresentations.asset";
         public const string AudioRoot = Root + "/Audio/Skills";
         public const string PrefabRoot = Root + "/Prefabs/Skills";
-        public const string ArtworkRoot = "Assets/_Aevareth/Content/UI/Icons/Skills";
+        public const string ArtworkRoot = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills";
 
         [MenuItem("Tools/Aevareth/Build Elemental Skill Assets")]
         public static void Build()

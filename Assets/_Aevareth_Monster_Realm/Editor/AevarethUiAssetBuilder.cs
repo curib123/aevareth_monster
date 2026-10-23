@@ -20,9 +20,10 @@ namespace Aevareth.Editor
     /// </summary>
     public static class AevarethUiAssetBuilder
     {
-        private const string UiRoot = "Assets/_Aevareth/Content/UI";
+        private const string UiRoot = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated";
         private const string ManifestPath = "tools/ui-art/manifest.json";
-        private const string ThemePath = UiRoot + "/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset";
+        private const string ThemePath = "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/AevarethUiTheme.asset";
+        private const string PrefabRoot = "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components";
         private const string AtlasPath = UiRoot + "/AevarethUi.spriteatlas";
         private const string AtlasOwner = "Aevareth.UiAtlas.v1";
 
@@ -247,7 +248,7 @@ namespace Aevareth.Editor
 
         private static void ValidatePrefab(string name, AevarethUiTheme theme, List<string> errors)
         {
-            string path = UiRoot + "/Prefabs/" + name + ".prefab";
+            string path = PrefabRoot + "/" + name + ".prefab";
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab == null)
             {

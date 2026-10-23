@@ -19,6 +19,7 @@ import subprocess
 import sys
 import uuid
 import wave
+from ui_paths import stable_guid, UI_AUDIO_ROOT
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -27,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFont, __version__ as PILLOW_VERSION
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-DEST = ROOT / "Assets/_Aevareth/Content/UI"
+DEST = ROOT / "Assets/_Aevareth_Monster_Realm/Art/UI/Generated"
 SOURCES = HERE / "sources"
 MANIFEST = HERE / "manifest.json"
 NAMESPACE = uuid.UUID("6ef9a55b-d321-4a36-9a17-858eac0d69ad")
@@ -54,7 +55,7 @@ def digest(p: Path) -> str:
 
 
 def guid(p: Path, suffix: str = "") -> str:
-    return uuid.uuid5(NAMESPACE, relative(p) + suffix).hex
+    return stable_guid(NAMESPACE, relative(p) + suffix)
 
 
 def safe_write(p: Path, content: str | bytes) -> None:
@@ -217,7 +218,9 @@ TextureImporter:
 
 def folder_meta(p: Path) -> None:
     # UI itself and its ancestors are owned by the integration agent.
-    while p != DEST and p.is_relative_to(DEST):
+    audio_root = ROOT / UI_AUDIO_ROOT
+    boundary = audio_root.parent if p.is_relative_to(audio_root) else DEST
+    while p != boundary and (p.is_relative_to(DEST) or p.is_relative_to(audio_root)):
         meta = Path(str(p) + ".meta")
         if not meta.exists():
             safe_write(meta, f"fileFormatVersion: 2\nguid: {guid(p)}\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {{}}\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n")
@@ -526,7 +529,7 @@ def make_audio() -> None:
         samples[:fade]*=np.linspace(0,1,fade)
         samples[-fade:]*=np.linspace(1,0,fade)
         pcm=np.round(samples*32767).astype("<i2")
-        p=DEST/"Audio"/f"ui_{name}.wav"
+        p=ROOT/UI_AUDIO_ROOT/f"ui_{name}.wav"
         if p.exists() and p not in OWNED:raise RuntimeError(f"Refusing to overwrite {p}")
         p.parent.mkdir(parents=True,exist_ok=True)
         audio_bytes=io.BytesIO()

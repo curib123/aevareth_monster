@@ -20,7 +20,7 @@ namespace Aevareth.Editor
         {
             if (canvas == null) throw new ArgumentNullException(nameof(canvas));
             Font heading = AssetDatabase.LoadAssetAtPath<Font>(Art + "/Fonts/Cinzel.ttf");
-            Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
+            Sprite ornament = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_legendary.png");
             Image blocker = CreateImage("CompanionTrainingModal", canvas, null);
             Stretch(blocker.rectTransform);
             blocker.color = new Color(.005f, .015f, .025f, .94f); blocker.raycastTarget = true;
@@ -197,7 +197,7 @@ namespace Aevareth.Editor
             Button button = border.gameObject.AddComponent<Button>();
             button.targetGraphic = border.transform.Find("Interior").GetComponent<Image>();
             Colors(button);
-            Sprite circle = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Icons/States/state_node.png");
+            Sprite circle = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_node.png");
             Image accent = CreateImage("Rune Accent", border.rectTransform, circle);
             RunePosition(accent.rectTransform, 82f); accent.preserveAspect = true;
             accent.color = new Color(Gold.r, Gold.g, Gold.b, .58f);

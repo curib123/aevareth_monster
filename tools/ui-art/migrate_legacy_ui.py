@@ -18,12 +18,24 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 import tempfile
+from ui_paths import relocated_asset_path
 
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP_PATH = "tools/ui-art/legacy_ui_map.json"
 OLD_ROOT = "Assets/_Aevareth_Monster_Realm/Art/UI/"
-NEW_ROOT = "Assets/_Aevareth/Content/UI/"
+NEW_ROOT = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/"
+# Audited repository cleanup, 2026-10-23. Keep the original snapshot inventory
+# immutable while acknowledging only these deliberately removed stock/empty paths.
+# This does not extend --retire's PNG/metadata deletion allowlist.
+OBSOLETE_PROJECT_FILES = frozenset({
+    "Assets/Settings/Lit2DSceneTemplate.scenetemplate",
+    "Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta",
+    "Assets/Settings/Scenes/URP2DSceneTemplate.unity",
+    "Assets/Settings/Scenes/URP2DSceneTemplate.unity.meta",
+    "Assets/Settings/Scenes.meta",
+    OLD_ROOT + "Fantasy.meta", OLD_ROOT + "Skills.meta",
+})
 SCAN_ROOTS = ("Assets", "ProjectSettings", "Packages")
 SERIALIZED_SUFFIXES = {
     ".unity", ".prefab", ".asset", ".mat", ".anim", ".controller",
@@ -118,7 +130,7 @@ def load_plan(root: Path, map_path: str = MAP_PATH):
         old_guids.add(guid)
         retired.update((path, path + ".meta"))
         for item in asset["spriteReplacements"]:
-            target = item["newPath"]
+            target = relocated_asset_path(item["newPath"])
             safe_path(root, target)
             if not target.startswith(NEW_ROOT) or not target.endswith(".png"):
                 raise ValueError("Replacement outside generated UI PNG scope: " + target)
@@ -218,7 +230,7 @@ def audit(root: Path, plan: dict, replacements: dict, retired: set[str]):
     expected = {item["path"] for item in plan["requiredSnapshotFiles"]}
     for relative in sorted(expected):
         path = safe_path(root, relative)
-        if not path.is_file() and relative not in retired:
+        if not path.is_file() and relative not in retired and relative not in OBSOLETE_PROJECT_FILES:
             missing.append(relative)
     if missing:
         errors.append("Partial project snapshot: required source/serialized/metadata files are missing")
@@ -408,7 +420,8 @@ def self_test() -> None:
         old_path.parent.mkdir(parents=True)
         old_path.write_bytes(png)
         old_metadata = "guid: " + old + "\nTextureImporter:\n  spriteMode: 1\n  textureType: 8\n"
-        old_path.with_name(old_path.name + ".meta").write_text(old_metadata)
+        # The inventoried hash below is over these exact LF bytes on every OS.
+        old_path.with_name(old_path.name + ".meta").write_bytes(old_metadata.encode())
         scene = root / "Assets/Scene.unity"
         scene.write_text(original)
         source = root / "Assets/Builder.cs"
@@ -427,6 +440,21 @@ def self_test() -> None:
         retired = {replacement.old_path, replacement.old_path + ".meta"}
         result, updates = audit(root, plan, table, retired)
         assert not result["errors"] and result["mappedReferencesRemaining"] == 1
+        # The later project cleanup deliberately removed these exact obsolete
+        # template files and empty-folder metadata, not arbitrary snapshot input.
+        cleaned_paths = (
+            "Assets/Settings/Lit2DSceneTemplate.scenetemplate",
+            "Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta",
+            "Assets/Settings/Scenes/URP2DSceneTemplate.unity",
+            "Assets/Settings/Scenes/URP2DSceneTemplate.unity.meta",
+            "Assets/Settings/Scenes.meta",
+            OLD_ROOT + "Fantasy.meta", OLD_ROOT + "Skills.meta",
+        )
+        plan["requiredSnapshotFiles"].extend({"path": path} for path in cleaned_paths)
+        assert not audit(root, plan, table, retired)[0]["missingSnapshotFiles"]
+        plan["requiredSnapshotFiles"].append({"path": "Assets/Settings/Keep.scenetemplate"})
+        assert audit(root, plan, table, retired)[0]["missingSnapshotFiles"] == ["Assets/Settings/Keep.scenetemplate"]
+        plan["requiredSnapshotFiles"].pop()
         source.unlink()
         assert audit(root, plan, table, retired)[0]["missingSnapshotFiles"] == ["Assets/Builder.cs"]
         source.write_text('class Builder { string old = "/Art/UI/Skills"; }')

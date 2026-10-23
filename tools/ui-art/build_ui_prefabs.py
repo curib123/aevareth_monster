@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Author additive, presentation-only Unity 6/uGUI prefab assets.
 
-Run after generate_ui_assets.py. The only output is the new UI/Prefabs folder;
+Run after generate_ui_assets.py. Outputs stay in Prefabs/UI/Components;
 existing scenes, Data, monster content and inherited prefabs are never touched.
 GUIDs and local file IDs are deterministic. Asset references come from the
 original-art manifest and the checked-in component .meta files. This exporter is
@@ -21,13 +21,14 @@ import hashlib
 import json
 import re
 import uuid
+from ui_paths import stable_guid, UI_PREFAB_ROOT, UI_THEME_ROOT
 from dataclasses import dataclass, field
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-UI = ROOT / "Assets/_Aevareth/Content/UI"
-DEST = UI / "Prefabs"
+UI = ROOT / "Assets/_Aevareth_Monster_Realm/Art/UI/Generated"
+DEST = ROOT / UI_PREFAB_ROOT
 MANIFEST = HERE / "manifest.json"
 NAMESPACE = uuid.UUID("bcaac85e-d960-4639-88d9-161cb77973d8")
 MARKER = "# Authored by tools/ui-art/build_ui_prefabs.py; presentation-only, Unity import unverified."
@@ -50,7 +51,7 @@ THEME_REF = "{fileID: 0}"
 
 
 def guid(path: Path) -> str:
-    return uuid.uuid5(NAMESPACE, path.relative_to(ROOT).as_posix()).hex
+    return stable_guid(NAMESPACE, path.relative_to(ROOT).as_posix())
 
 
 def fid(value: str) -> int:
@@ -429,7 +430,7 @@ def main() -> None:
     global ASSETS, THEME_REF
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate-only", action="store_true")
-    parser.add_argument("--theme-path", default="Assets/_Aevareth/Content/UI/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset")
+    parser.add_argument("--theme-path", default="Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/AevarethUiTheme.asset")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     ASSETS = {entry["id"]: entry for entry in manifest["assets"]}
@@ -441,8 +442,8 @@ def main() -> None:
         if f"guid: {entry['guid']}" not in meta:
             raise ValueError(f"Manifest/meta GUID mismatch: {path}")
     theme = ROOT / args.theme_path
-    if not theme.is_relative_to(UI):
-        raise ValueError("Theme must live within the additive UI folder")
+    if not theme.is_relative_to(ROOT / UI_THEME_ROOT):
+        raise ValueError("Theme must live within the shared UI Resources folder")
     theme_meta = theme.with_suffix(theme.suffix + ".meta")
     if not theme.exists() or not theme_meta.exists():
         raise ValueError(f"Theme asset must exist before prefabs are authored: {theme.relative_to(ROOT)}")

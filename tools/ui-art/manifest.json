@@ -21,7 +21,7 @@
   "assets": [
     {
       "id": "panel",
-      "path": "Assets/_Aevareth/Content/UI/Panels/panel.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/panel.png",
       "source": "tools/ui-art/sources/Panels/panel.svg",
       "dimensions": {
         "width": 512,
@@ -49,7 +49,7 @@
     },
     {
       "id": "modal",
-      "path": "Assets/_Aevareth/Content/UI/Panels/modal.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/modal.png",
       "source": "tools/ui-art/sources/Panels/modal.svg",
       "dimensions": {
         "width": 512,
@@ -77,7 +77,7 @@
     },
     {
       "id": "tooltip",
-      "path": "Assets/_Aevareth/Content/UI/Panels/tooltip.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/tooltip.png",
       "source": "tools/ui-art/sources/Panels/tooltip.svg",
       "dimensions": {
         "width": 320,
@@ -105,7 +105,7 @@
     },
     {
       "id": "dialogue",
-      "path": "Assets/_Aevareth/Content/UI/Panels/dialogue.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/dialogue.png",
       "source": "tools/ui-art/sources/Panels/dialogue.svg",
       "dimensions": {
         "width": 640,
@@ -133,7 +133,7 @@
     },
     {
       "id": "card",
-      "path": "Assets/_Aevareth/Content/UI/Panels/card.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/card.png",
       "source": "tools/ui-art/sources/Panels/card.svg",
       "dimensions": {
         "width": 320,
@@ -161,7 +161,7 @@
     },
     {
       "id": "title",
-      "path": "Assets/_Aevareth/Content/UI/Panels/title.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/title.png",
       "source": "tools/ui-art/sources/Panels/title.svg",
       "dimensions": {
         "width": 640,
@@ -189,7 +189,7 @@
     },
     {
       "id": "slot",
-      "path": "Assets/_Aevareth/Content/UI/Panels/slot.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/slot.png",
       "source": "tools/ui-art/sources/Panels/slot.svg",
       "dimensions": {
         "width": 192,
@@ -217,7 +217,7 @@
     },
     {
       "id": "card_inset",
-      "path": "Assets/_Aevareth/Content/UI/Panels/card_inset.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/card_inset.png",
       "source": "tools/ui-art/sources/Panels/card_inset.svg",
       "dimensions": {
         "width": 256,
@@ -245,7 +245,7 @@
     },
     {
       "id": "toast",
-      "path": "Assets/_Aevareth/Content/UI/Panels/toast.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/toast.png",
       "source": "tools/ui-art/sources/Panels/toast.svg",
       "dimensions": {
         "width": 512,
@@ -273,7 +273,7 @@
     },
     {
       "id": "footer",
-      "path": "Assets/_Aevareth/Content/UI/Panels/footer.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Panels/footer.png",
       "source": "tools/ui-art/sources/Panels/footer.svg",
       "dimensions": {
         "width": 640,
@@ -301,7 +301,7 @@
     },
     {
       "id": "button_primary",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_primary.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_primary.png",
       "source": "tools/ui-art/sources/Buttons/button_primary.svg",
       "dimensions": {
         "width": 384,
@@ -329,7 +329,7 @@
     },
     {
       "id": "button_secondary",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_secondary.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_secondary.png",
       "source": "tools/ui-art/sources/Buttons/button_secondary.svg",
       "dimensions": {
         "width": 384,
@@ -357,7 +357,7 @@
     },
     {
       "id": "button_danger",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_danger.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_danger.png",
       "source": "tools/ui-art/sources/Buttons/button_danger.svg",
       "dimensions": {
         "width": 384,
@@ -385,7 +385,7 @@
     },
     {
       "id": "button_disabled",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_disabled.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_disabled.png",
       "source": "tools/ui-art/sources/Buttons/button_disabled.svg",
       "dimensions": {
         "width": 384,
@@ -413,7 +413,7 @@
     },
     {
       "id": "button_selected",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_selected.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_selected.png",
       "source": "tools/ui-art/sources/Buttons/button_selected.svg",
       "dimensions": {
         "width": 384,
@@ -441,7 +441,7 @@
     },
     {
       "id": "button_hover",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_hover.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_hover.png",
       "source": "tools/ui-art/sources/Buttons/button_hover.svg",
       "dimensions": {
         "width": 384,
@@ -469,7 +469,7 @@
     },
     {
       "id": "button_pressed",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_pressed.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_pressed.png",
       "source": "tools/ui-art/sources/Buttons/button_pressed.svg",
       "dimensions": {
         "width": 384,
@@ -497,7 +497,7 @@
     },
     {
       "id": "button_round",
-      "path": "Assets/_Aevareth/Content/UI/Buttons/button_round.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_round.png",
       "source": "tools/ui-art/sources/Buttons/button_round.svg",
       "dimensions": {
         "width": 128,
@@ -525,7 +525,7 @@
     },
     {
       "id": "progress_track",
-      "path": "Assets/_Aevareth/Content/UI/Bars/progress_track.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/progress_track.png",
       "source": "tools/ui-art/sources/Bars/progress_track.svg",
       "dimensions": {
         "width": 512,
@@ -553,7 +553,7 @@
     },
     {
       "id": "progress_fill",
-      "path": "Assets/_Aevareth/Content/UI/Bars/progress_fill.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/progress_fill.png",
       "source": "tools/ui-art/sources/Bars/progress_fill.svg",
       "dimensions": {
         "width": 512,
@@ -581,7 +581,7 @@
     },
     {
       "id": "progress_shield",
-      "path": "Assets/_Aevareth/Content/UI/Bars/progress_shield.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/progress_shield.png",
       "source": "tools/ui-art/sources/Bars/progress_shield.svg",
       "dimensions": {
         "width": 512,
@@ -609,7 +609,7 @@
     },
     {
       "id": "progress_tick",
-      "path": "Assets/_Aevareth/Content/UI/Bars/progress_tick.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/progress_tick.png",
       "source": "tools/ui-art/sources/Bars/progress_tick.svg",
       "dimensions": {
         "width": 16,
@@ -637,7 +637,7 @@
     },
     {
       "id": "element_fire",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_fire.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_fire.png",
       "source": "tools/ui-art/sources/Elements/element_fire.svg",
       "dimensions": {
         "width": 160,
@@ -665,7 +665,7 @@
     },
     {
       "id": "element_water",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_water.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_water.png",
       "source": "tools/ui-art/sources/Elements/element_water.svg",
       "dimensions": {
         "width": 160,
@@ -693,7 +693,7 @@
     },
     {
       "id": "element_land",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_land.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
       "source": "tools/ui-art/sources/Elements/element_land.svg",
       "dimensions": {
         "width": 160,
@@ -721,7 +721,7 @@
     },
     {
       "id": "element_electric",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_electric.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_electric.png",
       "source": "tools/ui-art/sources/Elements/element_electric.svg",
       "dimensions": {
         "width": 160,
@@ -749,7 +749,7 @@
     },
     {
       "id": "element_ice",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_ice.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_ice.png",
       "source": "tools/ui-art/sources/Elements/element_ice.svg",
       "dimensions": {
         "width": 160,
@@ -777,7 +777,7 @@
     },
     {
       "id": "element_air",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_air.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_air.png",
       "source": "tools/ui-art/sources/Elements/element_air.svg",
       "dimensions": {
         "width": 160,
@@ -805,7 +805,7 @@
     },
     {
       "id": "element_light",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_light.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_light.png",
       "source": "tools/ui-art/sources/Elements/element_light.svg",
       "dimensions": {
         "width": 160,
@@ -833,7 +833,7 @@
     },
     {
       "id": "element_dark",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_dark.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_dark.png",
       "source": "tools/ui-art/sources/Elements/element_dark.svg",
       "dimensions": {
         "width": 160,
@@ -861,7 +861,7 @@
     },
     {
       "id": "element_poison",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_poison.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_poison.png",
       "source": "tools/ui-art/sources/Elements/element_poison.svg",
       "dimensions": {
         "width": 160,
@@ -889,7 +889,7 @@
     },
     {
       "id": "element_psychic",
-      "path": "Assets/_Aevareth/Content/UI/Elements/element_psychic.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_psychic.png",
       "source": "tools/ui-art/sources/Elements/element_psychic.svg",
       "dimensions": {
         "width": 160,
@@ -917,7 +917,7 @@
     },
     {
       "id": "nav_home",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_home.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_home.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_home.svg",
       "dimensions": {
         "width": 128,
@@ -945,7 +945,7 @@
     },
     {
       "id": "nav_team",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_team.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_team.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_team.svg",
       "dimensions": {
         "width": 128,
@@ -973,7 +973,7 @@
     },
     {
       "id": "nav_bag",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_bag.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_bag.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_bag.svg",
       "dimensions": {
         "width": 128,
@@ -1001,7 +1001,7 @@
     },
     {
       "id": "nav_journal",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_journal.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_journal.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_journal.svg",
       "dimensions": {
         "width": 128,
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "nav_codex",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_codex.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_codex.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_codex.svg",
       "dimensions": {
         "width": 128,
@@ -1057,7 +1057,7 @@
     },
     {
       "id": "nav_shop",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_shop.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_shop.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_shop.svg",
       "dimensions": {
         "width": 128,
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "nav_settings",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_settings.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_settings.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_settings.svg",
       "dimensions": {
         "width": 128,
@@ -1113,7 +1113,7 @@
     },
     {
       "id": "nav_back",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_back.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_back.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_back.svg",
       "dimensions": {
         "width": 128,
@@ -1141,7 +1141,7 @@
     },
     {
       "id": "nav_close",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_close.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_close.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_close.svg",
       "dimensions": {
         "width": 128,
@@ -1169,7 +1169,7 @@
     },
     {
       "id": "nav_heal",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_heal.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_heal.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_heal.svg",
       "dimensions": {
         "width": 128,
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "nav_train",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_train.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_train.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_train.svg",
       "dimensions": {
         "width": 128,
@@ -1225,7 +1225,7 @@
     },
     {
       "id": "nav_map",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Navigation/nav_map.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_map.png",
       "source": "tools/ui-art/sources/Icons/Navigation/nav_map.svg",
       "dimensions": {
         "width": 128,
@@ -1253,7 +1253,7 @@
     },
     {
       "id": "stat_hp",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_hp.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_hp.png",
       "source": "tools/ui-art/sources/Icons/Stats/stat_hp.svg",
       "dimensions": {
         "width": 128,
@@ -1281,7 +1281,7 @@
     },
     {
       "id": "stat_attack",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_attack.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_attack.png",
       "source": "tools/ui-art/sources/Icons/Stats/stat_attack.svg",
       "dimensions": {
         "width": 128,
@@ -1309,7 +1309,7 @@
     },
     {
       "id": "stat_defense",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_defense.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_defense.png",
       "source": "tools/ui-art/sources/Icons/Stats/stat_defense.svg",
       "dimensions": {
         "width": 128,
@@ -1337,7 +1337,7 @@
     },
     {
       "id": "stat_speed",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Stats/stat_speed.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_speed.png",
       "source": "tools/ui-art/sources/Icons/Stats/stat_speed.svg",
       "dimensions": {
         "width": 128,
@@ -1365,7 +1365,7 @@
     },
     {
       "id": "item_potion",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_potion.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_potion.png",
       "source": "tools/ui-art/sources/Icons/Items/item_potion.svg",
       "dimensions": {
         "width": 128,
@@ -1393,7 +1393,7 @@
     },
     {
       "id": "item_recovery",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_recovery.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_recovery.png",
       "source": "tools/ui-art/sources/Icons/Items/item_recovery.svg",
       "dimensions": {
         "width": 128,
@@ -1421,7 +1421,7 @@
     },
     {
       "id": "item_prism_orb",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_prism_orb.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_prism_orb.png",
       "source": "tools/ui-art/sources/Icons/Items/item_prism_orb.svg",
       "dimensions": {
         "width": 128,
@@ -1449,7 +1449,7 @@
     },
     {
       "id": "item_currency",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Items/item_currency.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_currency.png",
       "source": "tools/ui-art/sources/Icons/Items/item_currency.svg",
       "dimensions": {
         "width": 128,
@@ -1477,7 +1477,7 @@
     },
     {
       "id": "state_lock",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_lock.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_lock.png",
       "source": "tools/ui-art/sources/Icons/States/state_lock.svg",
       "dimensions": {
         "width": 128,
@@ -1505,7 +1505,7 @@
     },
     {
       "id": "state_check",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_check.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_check.png",
       "source": "tools/ui-art/sources/Icons/States/state_check.svg",
       "dimensions": {
         "width": 128,
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "state_alert",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_alert.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_alert.png",
       "source": "tools/ui-art/sources/Icons/States/state_alert.svg",
       "dimensions": {
         "width": 128,
@@ -1561,7 +1561,7 @@
     },
     {
       "id": "state_notification",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_notification.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_notification.png",
       "source": "tools/ui-art/sources/Icons/States/state_notification.svg",
       "dimensions": {
         "width": 128,
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "state_arrow",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_arrow.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_arrow.png",
       "source": "tools/ui-art/sources/Icons/States/state_arrow.svg",
       "dimensions": {
         "width": 128,
@@ -1617,7 +1617,7 @@
     },
     {
       "id": "state_target",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_target.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_target.png",
       "source": "tools/ui-art/sources/Icons/States/state_target.svg",
       "dimensions": {
         "width": 128,
@@ -1645,7 +1645,7 @@
     },
     {
       "id": "state_save",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_save.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_save.png",
       "source": "tools/ui-art/sources/Icons/States/state_save.svg",
       "dimensions": {
         "width": 128,
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "state_loading",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_loading.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_loading.png",
       "source": "tools/ui-art/sources/Icons/States/state_loading.svg",
       "dimensions": {
         "width": 128,
@@ -1701,7 +1701,7 @@
     },
     {
       "id": "state_focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_focus.png",
       "source": "tools/ui-art/sources/Icons/States/state_focus.svg",
       "dimensions": {
         "width": 128,
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "state_sound",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_sound.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_sound.png",
       "source": "tools/ui-art/sources/Icons/States/state_sound.svg",
       "dimensions": {
         "width": 128,
@@ -1757,7 +1757,7 @@
     },
     {
       "id": "state_mute",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_mute.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_mute.png",
       "source": "tools/ui-art/sources/Icons/States/state_mute.svg",
       "dimensions": {
         "width": 128,
@@ -1785,7 +1785,7 @@
     },
     {
       "id": "state_pause",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_pause.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_pause.png",
       "source": "tools/ui-art/sources/Icons/States/state_pause.svg",
       "dimensions": {
         "width": 128,
@@ -1813,7 +1813,7 @@
     },
     {
       "id": "frame_common",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_common.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_common.png",
       "source": "tools/ui-art/sources/Frames/frame_common.svg",
       "dimensions": {
         "width": 256,
@@ -1841,7 +1841,7 @@
     },
     {
       "id": "frame_uncommon",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_uncommon.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_uncommon.png",
       "source": "tools/ui-art/sources/Frames/frame_uncommon.svg",
       "dimensions": {
         "width": 256,
@@ -1869,7 +1869,7 @@
     },
     {
       "id": "frame_rare",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_rare.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_rare.png",
       "source": "tools/ui-art/sources/Frames/frame_rare.svg",
       "dimensions": {
         "width": 256,
@@ -1897,7 +1897,7 @@
     },
     {
       "id": "frame_epic",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_epic.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_epic.png",
       "source": "tools/ui-art/sources/Frames/frame_epic.svg",
       "dimensions": {
         "width": 256,
@@ -1925,7 +1925,7 @@
     },
     {
       "id": "frame_legendary",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_legendary.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_legendary.png",
       "source": "tools/ui-art/sources/Frames/frame_legendary.svg",
       "dimensions": {
         "width": 256,
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "frame_selected",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_selected.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_selected.png",
       "source": "tools/ui-art/sources/Frames/frame_selected.svg",
       "dimensions": {
         "width": 256,
@@ -1981,7 +1981,7 @@
     },
     {
       "id": "frame_locked",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_locked.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_locked.png",
       "source": "tools/ui-art/sources/Frames/frame_locked.svg",
       "dimensions": {
         "width": 256,
@@ -2009,7 +2009,7 @@
     },
     {
       "id": "frame_equipped",
-      "path": "Assets/_Aevareth/Content/UI/Frames/frame_equipped.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_equipped.png",
       "source": "tools/ui-art/sources/Frames/frame_equipped.svg",
       "dimensions": {
         "width": 256,
@@ -2037,7 +2037,7 @@
     },
     {
       "id": "skill_frame_fire",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_fire.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_fire.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_fire.svg",
       "dimensions": {
         "width": 512,
@@ -2065,7 +2065,7 @@
     },
     {
       "id": "skill_frame_water",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_water.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_water.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_water.svg",
       "dimensions": {
         "width": 512,
@@ -2093,7 +2093,7 @@
     },
     {
       "id": "skill_frame_land",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_land.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_land.svg",
       "dimensions": {
         "width": 512,
@@ -2121,7 +2121,7 @@
     },
     {
       "id": "skill_frame_electric",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_electric.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_electric.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_electric.svg",
       "dimensions": {
         "width": 512,
@@ -2149,7 +2149,7 @@
     },
     {
       "id": "skill_frame_ice",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_ice.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_ice.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_ice.svg",
       "dimensions": {
         "width": 512,
@@ -2177,7 +2177,7 @@
     },
     {
       "id": "skill_frame_air",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_air.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_air.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_air.svg",
       "dimensions": {
         "width": 512,
@@ -2205,7 +2205,7 @@
     },
     {
       "id": "skill_frame_light",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_light.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_light.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_light.svg",
       "dimensions": {
         "width": 512,
@@ -2233,7 +2233,7 @@
     },
     {
       "id": "skill_frame_dark",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_dark.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_dark.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_dark.svg",
       "dimensions": {
         "width": 512,
@@ -2261,7 +2261,7 @@
     },
     {
       "id": "skill_frame_poison",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_poison.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_poison.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_poison.svg",
       "dimensions": {
         "width": 512,
@@ -2289,7 +2289,7 @@
     },
     {
       "id": "skill_frame_psychic",
-      "path": "Assets/_Aevareth/Content/UI/Frames/skill_frame_psychic.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_psychic.png",
       "source": "tools/ui-art/sources/Frames/skill_frame_psychic.svg",
       "dimensions": {
         "width": 512,
@@ -2317,7 +2317,7 @@
     },
     {
       "id": "ornament_victory",
-      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_victory.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Ornaments/ornament_victory.png",
       "source": "tools/ui-art/sources/Ornaments/ornament_victory.svg",
       "dimensions": {
         "width": 640,
@@ -2345,7 +2345,7 @@
     },
     {
       "id": "ornament_defeat",
-      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_defeat.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Ornaments/ornament_defeat.png",
       "source": "tools/ui-art/sources/Ornaments/ornament_defeat.svg",
       "dimensions": {
         "width": 640,
@@ -2373,7 +2373,7 @@
     },
     {
       "id": "ornament_levelup",
-      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_levelup.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Ornaments/ornament_levelup.png",
       "source": "tools/ui-art/sources/Ornaments/ornament_levelup.svg",
       "dimensions": {
         "width": 640,
@@ -2401,7 +2401,7 @@
     },
     {
       "id": "ornament_evolution",
-      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_evolution.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Ornaments/ornament_evolution.png",
       "source": "tools/ui-art/sources/Ornaments/ornament_evolution.svg",
       "dimensions": {
         "width": 640,
@@ -2429,7 +2429,7 @@
     },
     {
       "id": "ornament_reward",
-      "path": "Assets/_Aevareth/Content/UI/Ornaments/ornament_reward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Ornaments/ornament_reward.png",
       "source": "tools/ui-art/sources/Ornaments/ornament_reward.svg",
       "dimensions": {
         "width": 640,
@@ -2457,7 +2457,7 @@
     },
     {
       "id": "brand_emblem",
-      "path": "Assets/_Aevareth/Content/UI/Branding/brand_emblem.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Branding/brand_emblem.png",
       "source": "tools/ui-art/sources/Branding/brand_emblem.svg",
       "dimensions": {
         "width": 256,
@@ -2485,7 +2485,7 @@
     },
     {
       "id": "brand_logo",
-      "path": "Assets/_Aevareth/Content/UI/Branding/brand_logo.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Branding/brand_logo.png",
       "source": "tools/ui-art/sources/Branding/brand_logo.svg",
       "dimensions": {
         "width": 768,
@@ -2513,7 +2513,7 @@
     },
     {
       "id": "state_node",
-      "path": "Assets/_Aevareth/Content/UI/Icons/States/state_node.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/States/state_node.png",
       "source": "tools/ui-art/sources/Icons/States/state_node.svg",
       "dimensions": {
         "width": 128,
@@ -2541,7 +2541,7 @@
     },
     {
       "id": "readability_gradient",
-      "path": "Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png",
       "source": "tools/ui-art/sources/Backgrounds/readability_gradient.svg",
       "dimensions": {
         "width": 8,
@@ -2569,7 +2569,7 @@
     },
     {
       "id": "rune_grass-leaf-dart",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-leaf-dart.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-leaf-dart.svg",
       "dimensions": {
         "width": 256,
@@ -2613,7 +2613,7 @@
     },
     {
       "id": "rune_grass-vine-lash",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-vine-lash.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-vine-lash.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-vine-lash.svg",
       "dimensions": {
         "width": 256,
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "rune_grass-grove-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-grove-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-grove-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-grove-focus.svg",
       "dimensions": {
         "width": 256,
@@ -2701,7 +2701,7 @@
     },
     {
       "id": "rune_grass-root-aegis",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-root-aegis.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-root-aegis.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-root-aegis.svg",
       "dimensions": {
         "width": 256,
@@ -2745,7 +2745,7 @@
     },
     {
       "id": "rune_grass-thornbind",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-thornbind.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-thornbind.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-thornbind.svg",
       "dimensions": {
         "width": 256,
@@ -2789,7 +2789,7 @@
     },
     {
       "id": "rune_grass-verdant-surge",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-verdant-surge.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-verdant-surge.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-verdant-surge.svg",
       "dimensions": {
         "width": 256,
@@ -2833,7 +2833,7 @@
     },
     {
       "id": "rune_grass-seed-lance",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-seed-lance.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-seed-lance.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-seed-lance.svg",
       "dimensions": {
         "width": 256,
@@ -2877,7 +2877,7 @@
     },
     {
       "id": "rune_grass-bramble-feast",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-bramble-feast.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-bramble-feast.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-bramble-feast.svg",
       "dimensions": {
         "width": 256,
@@ -2921,7 +2921,7 @@
     },
     {
       "id": "rune_grass-earthguard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-earthguard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-earthguard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-earthguard.svg",
       "dimensions": {
         "width": 256,
@@ -2965,7 +2965,7 @@
     },
     {
       "id": "rune_grass-cleansing-grove",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-cleansing-grove.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-cleansing-grove.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-cleansing-grove.svg",
       "dimensions": {
         "width": 256,
@@ -3009,7 +3009,7 @@
     },
     {
       "id": "rune_grass-eroding-roots",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-eroding-roots.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-eroding-roots.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-eroding-roots.svg",
       "dimensions": {
         "width": 256,
@@ -3053,7 +3053,7 @@
     },
     {
       "id": "rune_grass-worldroot-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_grass-worldroot-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-worldroot-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_grass-worldroot-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -3097,7 +3097,7 @@
     },
     {
       "id": "rune_water-bubble-shot",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-bubble-shot.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-bubble-shot.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-bubble-shot.svg",
       "dimensions": {
         "width": 256,
@@ -3141,7 +3141,7 @@
     },
     {
       "id": "rune_water-aqua-slash",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-aqua-slash.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-aqua-slash.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-aqua-slash.svg",
       "dimensions": {
         "width": 256,
@@ -3185,7 +3185,7 @@
     },
     {
       "id": "rune_water-tide-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-tide-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tide-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-tide-focus.svg",
       "dimensions": {
         "width": 256,
@@ -3229,7 +3229,7 @@
     },
     {
       "id": "rune_water-aqua-wall",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-aqua-wall.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-aqua-wall.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-aqua-wall.svg",
       "dimensions": {
         "width": 256,
@@ -3273,7 +3273,7 @@
     },
     {
       "id": "rune_water-undertow",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-undertow.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-undertow.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-undertow.svg",
       "dimensions": {
         "width": 256,
@@ -3317,7 +3317,7 @@
     },
     {
       "id": "rune_water-tidal-wave",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-tidal-wave.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tidal-wave.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-tidal-wave.svg",
       "dimensions": {
         "width": 256,
@@ -3361,7 +3361,7 @@
     },
     {
       "id": "rune_water-pressure-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-pressure-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-pressure-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-pressure-needle.svg",
       "dimensions": {
         "width": 256,
@@ -3405,7 +3405,7 @@
     },
     {
       "id": "rune_water-leeching-current",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-leeching-current.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-leeching-current.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-leeching-current.svg",
       "dimensions": {
         "width": 256,
@@ -3449,7 +3449,7 @@
     },
     {
       "id": "rune_water-deepwater-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-deepwater-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-deepwater-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-deepwater-guard.svg",
       "dimensions": {
         "width": 256,
@@ -3493,7 +3493,7 @@
     },
     {
       "id": "rune_water-purifying-tide",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-purifying-tide.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-purifying-tide.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-purifying-tide.svg",
       "dimensions": {
         "width": 256,
@@ -3537,7 +3537,7 @@
     },
     {
       "id": "rune_water-eroding-rain",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-eroding-rain.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-eroding-rain.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-eroding-rain.svg",
       "dimensions": {
         "width": 256,
@@ -3581,7 +3581,7 @@
     },
     {
       "id": "rune_water-abyssal-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_water-abyssal-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-abyssal-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_water-abyssal-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -3625,7 +3625,7 @@
     },
     {
       "id": "rune_fire-ember-shot",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-ember-shot.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-ember-shot.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-ember-shot.svg",
       "dimensions": {
         "width": 256,
@@ -3669,7 +3669,7 @@
     },
     {
       "id": "rune_fire-blazing-claw",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-blazing-claw.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-blazing-claw.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-blazing-claw.svg",
       "dimensions": {
         "width": 256,
@@ -3713,7 +3713,7 @@
     },
     {
       "id": "rune_fire-kindle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-kindle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-kindle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-kindle.svg",
       "dimensions": {
         "width": 256,
@@ -3757,7 +3757,7 @@
     },
     {
       "id": "rune_fire-flame-ward",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-flame-ward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-flame-ward.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-flame-ward.svg",
       "dimensions": {
         "width": 256,
@@ -3801,7 +3801,7 @@
     },
     {
       "id": "rune_fire-scorch",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-scorch.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-scorch.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-scorch.svg",
       "dimensions": {
         "width": 256,
@@ -3845,7 +3845,7 @@
     },
     {
       "id": "rune_fire-inferno-wave",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-inferno-wave.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-inferno-wave.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-inferno-wave.svg",
       "dimensions": {
         "width": 256,
@@ -3889,7 +3889,7 @@
     },
     {
       "id": "rune_fire-cinder-lance",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-cinder-lance.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinder-lance.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-cinder-lance.svg",
       "dimensions": {
         "width": 256,
@@ -3933,7 +3933,7 @@
     },
     {
       "id": "rune_fire-phoenix-fang",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-phoenix-fang.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-phoenix-fang.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-phoenix-fang.svg",
       "dimensions": {
         "width": 256,
@@ -3977,7 +3977,7 @@
     },
     {
       "id": "rune_fire-furnace-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-furnace-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-furnace-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-furnace-focus.svg",
       "dimensions": {
         "width": 256,
@@ -4021,7 +4021,7 @@
     },
     {
       "id": "rune_fire-ash-renewal",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-ash-renewal.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-ash-renewal.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-ash-renewal.svg",
       "dimensions": {
         "width": 256,
@@ -4065,7 +4065,7 @@
     },
     {
       "id": "rune_fire-molten-armor",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-molten-armor.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-molten-armor.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-molten-armor.svg",
       "dimensions": {
         "width": 256,
@@ -4109,7 +4109,7 @@
     },
     {
       "id": "rune_fire-caldera-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_fire-caldera-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-caldera-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_fire-caldera-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -4153,7 +4153,7 @@
     },
     {
       "id": "rune_air-gale-dart",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-gale-dart.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-gale-dart.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-gale-dart.svg",
       "dimensions": {
         "width": 256,
@@ -4197,7 +4197,7 @@
     },
     {
       "id": "rune_air-sky-talon",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-sky-talon.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-sky-talon.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-sky-talon.svg",
       "dimensions": {
         "width": 256,
@@ -4241,7 +4241,7 @@
     },
     {
       "id": "rune_air-tailwind",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-tailwind.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-tailwind.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-tailwind.svg",
       "dimensions": {
         "width": 256,
@@ -4285,7 +4285,7 @@
     },
     {
       "id": "rune_air-wind-veil",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-wind-veil.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-wind-veil.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-wind-veil.svg",
       "dimensions": {
         "width": 256,
@@ -4329,7 +4329,7 @@
     },
     {
       "id": "rune_air-vacuum-bind",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-vacuum-bind.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-vacuum-bind.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-vacuum-bind.svg",
       "dimensions": {
         "width": 256,
@@ -4373,7 +4373,7 @@
     },
     {
       "id": "rune_air-tempest-spiral",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-tempest-spiral.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-tempest-spiral.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-tempest-spiral.svg",
       "dimensions": {
         "width": 256,
@@ -4417,7 +4417,7 @@
     },
     {
       "id": "rune_air-vacuum-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-vacuum-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-vacuum-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-vacuum-needle.svg",
       "dimensions": {
         "width": 256,
@@ -4461,7 +4461,7 @@
     },
     {
       "id": "rune_air-siphon-talon",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-siphon-talon.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-siphon-talon.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-siphon-talon.svg",
       "dimensions": {
         "width": 256,
@@ -4505,7 +4505,7 @@
     },
     {
       "id": "rune_air-cloudguard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-cloudguard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-cloudguard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-cloudguard.svg",
       "dimensions": {
         "width": 256,
@@ -4549,7 +4549,7 @@
     },
     {
       "id": "rune_air-clear-skies",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-clear-skies.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-clear-skies.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-clear-skies.svg",
       "dimensions": {
         "width": 256,
@@ -4593,7 +4593,7 @@
     },
     {
       "id": "rune_air-shearing-gust",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-shearing-gust.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-shearing-gust.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-shearing-gust.svg",
       "dimensions": {
         "width": 256,
@@ -4637,7 +4637,7 @@
     },
     {
       "id": "rune_air-heavens-divide",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_air-heavens-divide.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-heavens-divide.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_air-heavens-divide.svg",
       "dimensions": {
         "width": 256,
@@ -4681,7 +4681,7 @@
     },
     {
       "id": "rune_electric-spark-bolt",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-spark-bolt.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-spark-bolt.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-spark-bolt.svg",
       "dimensions": {
         "width": 256,
@@ -4725,7 +4725,7 @@
     },
     {
       "id": "rune_electric-thunder-claw",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-thunder-claw.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-thunder-claw.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-thunder-claw.svg",
       "dimensions": {
         "width": 256,
@@ -4769,7 +4769,7 @@
     },
     {
       "id": "rune_electric-overcharge",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-overcharge.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-overcharge.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-overcharge.svg",
       "dimensions": {
         "width": 256,
@@ -4813,7 +4813,7 @@
     },
     {
       "id": "rune_electric-static-barrier",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-static-barrier.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-static-barrier.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-static-barrier.svg",
       "dimensions": {
         "width": 256,
@@ -4857,7 +4857,7 @@
     },
     {
       "id": "rune_electric-voltage-drain",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-voltage-drain.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-voltage-drain.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-voltage-drain.svg",
       "dimensions": {
         "width": 256,
@@ -4901,7 +4901,7 @@
     },
     {
       "id": "rune_electric-storm-lance",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-storm-lance.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-storm-lance.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-storm-lance.svg",
       "dimensions": {
         "width": 256,
@@ -4945,7 +4945,7 @@
     },
     {
       "id": "rune_electric-arc-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-arc-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-arc-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-arc-needle.svg",
       "dimensions": {
         "width": 256,
@@ -4989,7 +4989,7 @@
     },
     {
       "id": "rune_electric-battery-bite",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-battery-bite.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-battery-bite.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-battery-bite.svg",
       "dimensions": {
         "width": 256,
@@ -5033,7 +5033,7 @@
     },
     {
       "id": "rune_electric-circuit-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-circuit-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-circuit-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-circuit-guard.svg",
       "dimensions": {
         "width": 256,
@@ -5077,7 +5077,7 @@
     },
     {
       "id": "rune_electric-grounding-ward",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-grounding-ward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-grounding-ward.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-grounding-ward.svg",
       "dimensions": {
         "width": 256,
@@ -5121,7 +5121,7 @@
     },
     {
       "id": "rune_electric-ion-corrosion",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-ion-corrosion.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-ion-corrosion.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-ion-corrosion.svg",
       "dimensions": {
         "width": 256,
@@ -5165,7 +5165,7 @@
     },
     {
       "id": "rune_electric-thunderbreak",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_electric-thunderbreak.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-thunderbreak.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_electric-thunderbreak.svg",
       "dimensions": {
         "width": 256,
@@ -5209,7 +5209,7 @@
     },
     {
       "id": "rune_ice-frost-shard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-frost-shard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-frost-shard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-frost-shard.svg",
       "dimensions": {
         "width": 256,
@@ -5253,7 +5253,7 @@
     },
     {
       "id": "rune_ice-glacier-fang",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-glacier-fang.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-glacier-fang.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-glacier-fang.svg",
       "dimensions": {
         "width": 256,
@@ -5297,7 +5297,7 @@
     },
     {
       "id": "rune_ice-rime-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-rime-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-rime-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-rime-guard.svg",
       "dimensions": {
         "width": 256,
@@ -5341,7 +5341,7 @@
     },
     {
       "id": "rune_ice-ice-shield",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-ice-shield.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-ice-shield.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-ice-shield.svg",
       "dimensions": {
         "width": 256,
@@ -5385,7 +5385,7 @@
     },
     {
       "id": "rune_ice-cold-snap",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-cold-snap.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-cold-snap.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-cold-snap.svg",
       "dimensions": {
         "width": 256,
@@ -5429,7 +5429,7 @@
     },
     {
       "id": "rune_ice-frost-destruction",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-frost-destruction.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-frost-destruction.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-frost-destruction.svg",
       "dimensions": {
         "width": 256,
@@ -5473,7 +5473,7 @@
     },
     {
       "id": "rune_ice-permafrost-lance",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-permafrost-lance.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-permafrost-lance.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-permafrost-lance.svg",
       "dimensions": {
         "width": 256,
@@ -5517,7 +5517,7 @@
     },
     {
       "id": "rune_ice-rime-leech",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-rime-leech.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-rime-leech.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-rime-leech.svg",
       "dimensions": {
         "width": 256,
@@ -5561,7 +5561,7 @@
     },
     {
       "id": "rune_ice-crystal-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-crystal-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-crystal-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-crystal-focus.svg",
       "dimensions": {
         "width": 256,
@@ -5605,7 +5605,7 @@
     },
     {
       "id": "rune_ice-thawing-ward",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-thawing-ward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-thawing-ward.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-thawing-ward.svg",
       "dimensions": {
         "width": 256,
@@ -5649,7 +5649,7 @@
     },
     {
       "id": "rune_ice-brittle-armor",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-brittle-armor.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-brittle-armor.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-brittle-armor.svg",
       "dimensions": {
         "width": 256,
@@ -5693,7 +5693,7 @@
     },
     {
       "id": "rune_ice-glacial-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_ice-glacial-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-glacial-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_ice-glacial-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -5737,7 +5737,7 @@
     },
     {
       "id": "rune_light-radiant-ray",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-radiant-ray.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-radiant-ray.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-radiant-ray.svg",
       "dimensions": {
         "width": 256,
@@ -5781,7 +5781,7 @@
     },
     {
       "id": "rune_light-dawn-strike",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-dawn-strike.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-dawn-strike.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-dawn-strike.svg",
       "dimensions": {
         "width": 256,
@@ -5825,7 +5825,7 @@
     },
     {
       "id": "rune_light-beacon-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-beacon-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-beacon-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-beacon-focus.svg",
       "dimensions": {
         "width": 256,
@@ -5869,7 +5869,7 @@
     },
     {
       "id": "rune_light-halo-shield",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-halo-shield.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-halo-shield.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-halo-shield.svg",
       "dimensions": {
         "width": 256,
@@ -5913,7 +5913,7 @@
     },
     {
       "id": "rune_light-dazzle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-dazzle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-dazzle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-dazzle.svg",
       "dimensions": {
         "width": 256,
@@ -5957,7 +5957,7 @@
     },
     {
       "id": "rune_light-solar-chorus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-solar-chorus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-solar-chorus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-solar-chorus.svg",
       "dimensions": {
         "width": 256,
@@ -6001,7 +6001,7 @@
     },
     {
       "id": "rune_light-prismatic-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-prismatic-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-prismatic-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-prismatic-needle.svg",
       "dimensions": {
         "width": 256,
@@ -6045,7 +6045,7 @@
     },
     {
       "id": "rune_light-dawn-renewal",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-dawn-renewal.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-dawn-renewal.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-dawn-renewal.svg",
       "dimensions": {
         "width": 256,
@@ -6089,7 +6089,7 @@
     },
     {
       "id": "rune_light-sunward-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-sunward-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-sunward-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-sunward-guard.svg",
       "dimensions": {
         "width": 256,
@@ -6133,7 +6133,7 @@
     },
     {
       "id": "rune_light-purifying-halo",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-purifying-halo.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-purifying-halo.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-purifying-halo.svg",
       "dimensions": {
         "width": 256,
@@ -6177,7 +6177,7 @@
     },
     {
       "id": "rune_light-revealing-ray",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-revealing-ray.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-revealing-ray.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-revealing-ray.svg",
       "dimensions": {
         "width": 256,
@@ -6221,7 +6221,7 @@
     },
     {
       "id": "rune_light-daybreak-judgment",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_light-daybreak-judgment.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-daybreak-judgment.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_light-daybreak-judgment.svg",
       "dimensions": {
         "width": 256,
@@ -6265,7 +6265,7 @@
     },
     {
       "id": "rune_dark-dark-sphere",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-dark-sphere.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-dark-sphere.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-dark-sphere.svg",
       "dimensions": {
         "width": 256,
@@ -6309,7 +6309,7 @@
     },
     {
       "id": "rune_dark-night-slash",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-night-slash.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-night-slash.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-night-slash.svg",
       "dimensions": {
         "width": 256,
@@ -6353,7 +6353,7 @@
     },
     {
       "id": "rune_dark-umbral-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-umbral-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-umbral-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-umbral-focus.svg",
       "dimensions": {
         "width": 256,
@@ -6397,7 +6397,7 @@
     },
     {
       "id": "rune_dark-night-mantle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-night-mantle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-night-mantle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-night-mantle.svg",
       "dimensions": {
         "width": 256,
@@ -6441,7 +6441,7 @@
     },
     {
       "id": "rune_dark-dread-mark",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-dread-mark.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-dread-mark.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-dread-mark.svg",
       "dimensions": {
         "width": 256,
@@ -6485,7 +6485,7 @@
     },
     {
       "id": "rune_dark-eclipse-collapse",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-eclipse-collapse.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-eclipse-collapse.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-eclipse-collapse.svg",
       "dimensions": {
         "width": 256,
@@ -6529,7 +6529,7 @@
     },
     {
       "id": "rune_dark-shadow-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-shadow-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-shadow-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-shadow-needle.svg",
       "dimensions": {
         "width": 256,
@@ -6573,7 +6573,7 @@
     },
     {
       "id": "rune_dark-night-feast",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-night-feast.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-night-feast.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-night-feast.svg",
       "dimensions": {
         "width": 256,
@@ -6617,7 +6617,7 @@
     },
     {
       "id": "rune_dark-veiled-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-veiled-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-veiled-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-veiled-guard.svg",
       "dimensions": {
         "width": 256,
@@ -6661,7 +6661,7 @@
     },
     {
       "id": "rune_dark-void-cleansing",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-void-cleansing.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-void-cleansing.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-void-cleansing.svg",
       "dimensions": {
         "width": 256,
@@ -6705,7 +6705,7 @@
     },
     {
       "id": "rune_dark-hollow-armor",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-hollow-armor.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-hollow-armor.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-hollow-armor.svg",
       "dimensions": {
         "width": 256,
@@ -6749,7 +6749,7 @@
     },
     {
       "id": "rune_dark-oblivion-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_dark-oblivion-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-oblivion-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_dark-oblivion-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -6793,7 +6793,7 @@
     },
     {
       "id": "rune_poison-venom-dart",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-venom-dart.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-venom-dart.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-venom-dart.svg",
       "dimensions": {
         "width": 256,
@@ -6837,7 +6837,7 @@
     },
     {
       "id": "rune_poison-toxic-fang",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-toxic-fang.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-toxic-fang.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-toxic-fang.svg",
       "dimensions": {
         "width": 256,
@@ -6881,7 +6881,7 @@
     },
     {
       "id": "rune_poison-fungal-guard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-fungal-guard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-fungal-guard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-fungal-guard.svg",
       "dimensions": {
         "width": 256,
@@ -6925,7 +6925,7 @@
     },
     {
       "id": "rune_poison-spore-shield",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-spore-shield.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-spore-shield.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-spore-shield.svg",
       "dimensions": {
         "width": 256,
@@ -6969,7 +6969,7 @@
     },
     {
       "id": "rune_poison-virulent-bloom",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-virulent-bloom.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-virulent-bloom.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-virulent-bloom.svg",
       "dimensions": {
         "width": 256,
@@ -7013,7 +7013,7 @@
     },
     {
       "id": "rune_poison-miasma-burst",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-miasma-burst.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-miasma-burst.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-miasma-burst.svg",
       "dimensions": {
         "width": 256,
@@ -7057,7 +7057,7 @@
     },
     {
       "id": "rune_poison-caustic-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-caustic-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-caustic-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-caustic-needle.svg",
       "dimensions": {
         "width": 256,
@@ -7101,7 +7101,7 @@
     },
     {
       "id": "rune_poison-parasitic-fang",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-parasitic-fang.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-parasitic-fang.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-parasitic-fang.svg",
       "dimensions": {
         "width": 256,
@@ -7145,7 +7145,7 @@
     },
     {
       "id": "rune_poison-venom-focus",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-venom-focus.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-venom-focus.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-venom-focus.svg",
       "dimensions": {
         "width": 256,
@@ -7189,7 +7189,7 @@
     },
     {
       "id": "rune_poison-antidote-ward",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-antidote-ward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-antidote-ward.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-antidote-ward.svg",
       "dimensions": {
         "width": 256,
@@ -7233,7 +7233,7 @@
     },
     {
       "id": "rune_poison-corrosive-bloom",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-corrosive-bloom.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-corrosive-bloom.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-corrosive-bloom.svg",
       "dimensions": {
         "width": 256,
@@ -7277,7 +7277,7 @@
     },
     {
       "id": "rune_poison-plague-rupture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_poison-plague-rupture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-plague-rupture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_poison-plague-rupture.svg",
       "dimensions": {
         "width": 256,
@@ -7321,7 +7321,7 @@
     },
     {
       "id": "rune_psychic-mind-bolt",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-mind-bolt.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-mind-bolt.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-mind-bolt.svg",
       "dimensions": {
         "width": 256,
@@ -7365,7 +7365,7 @@
     },
     {
       "id": "rune_psychic-astral-palm",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-astral-palm.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-astral-palm.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-astral-palm.svg",
       "dimensions": {
         "width": 256,
@@ -7409,7 +7409,7 @@
     },
     {
       "id": "rune_psychic-clairvoyance",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-clairvoyance.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-clairvoyance.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-clairvoyance.svg",
       "dimensions": {
         "width": 256,
@@ -7453,7 +7453,7 @@
     },
     {
       "id": "rune_psychic-psycho-shield",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-psycho-shield.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-psycho-shield.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-psycho-shield.svg",
       "dimensions": {
         "width": 256,
@@ -7497,7 +7497,7 @@
     },
     {
       "id": "rune_psychic-mind-fracture",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-mind-fracture.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-mind-fracture.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-mind-fracture.svg",
       "dimensions": {
         "width": 256,
@@ -7541,7 +7541,7 @@
     },
     {
       "id": "rune_psychic-astral-singularity",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-astral-singularity.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-astral-singularity.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-astral-singularity.svg",
       "dimensions": {
         "width": 256,
@@ -7585,7 +7585,7 @@
     },
     {
       "id": "rune_psychic-thought-needle",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-thought-needle.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-thought-needle.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-thought-needle.svg",
       "dimensions": {
         "width": 256,
@@ -7629,7 +7629,7 @@
     },
     {
       "id": "rune_psychic-essence-palm",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-essence-palm.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-essence-palm.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-essence-palm.svg",
       "dimensions": {
         "width": 256,
@@ -7673,7 +7673,7 @@
     },
     {
       "id": "rune_psychic-mindguard",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-mindguard.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-mindguard.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-mindguard.svg",
       "dimensions": {
         "width": 256,
@@ -7717,7 +7717,7 @@
     },
     {
       "id": "rune_psychic-lucid-ward",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-lucid-ward.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-lucid-ward.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-lucid-ward.svg",
       "dimensions": {
         "width": 256,
@@ -7761,7 +7761,7 @@
     },
     {
       "id": "rune_psychic-fractured-armor",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-fractured-armor.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-fractured-armor.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-fractured-armor.svg",
       "dimensions": {
         "width": 256,
@@ -7805,7 +7805,7 @@
     },
     {
       "id": "rune_psychic-reality-break",
-      "path": "Assets/_Aevareth/Content/UI/Icons/Skills/rune_psychic-reality-break.png",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-reality-break.png",
       "source": "tools/ui-art/sources/Icons/Skills/rune_psychic-reality-break.svg",
       "dimensions": {
         "width": 256,
@@ -7851,7 +7851,7 @@
   "audio": [
     {
       "id": "ui_click",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_click.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_click.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "1aaf00a32f355e5089c9041141608756",
@@ -7895,7 +7895,7 @@
     },
     {
       "id": "ui_confirm",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_confirm.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_confirm.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "324d32f08d5d5de9a2ffb7c6557c3079",
@@ -7947,7 +7947,7 @@
     },
     {
       "id": "ui_cancel",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_cancel.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_cancel.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "8e1ec39c72035249b1da5fb23f9528be",
@@ -7999,7 +7999,7 @@
     },
     {
       "id": "ui_open",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_open.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_open.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "91262df2142854cdbd23c18c3a1bcef1",
@@ -8051,7 +8051,7 @@
     },
     {
       "id": "ui_close",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_close.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_close.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "c2e216ac0fda5f1c8869b906edaa034e",
@@ -8095,7 +8095,7 @@
     },
     {
       "id": "ui_notification",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_notification.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_notification.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "c0f2d734451050a8a41b134df71f4bc4",
@@ -8147,7 +8147,7 @@
     },
     {
       "id": "ui_skill",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_skill.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_skill.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "341fc952779d5b5fa6cc6592d23ca8e1",
@@ -8199,7 +8199,7 @@
     },
     {
       "id": "ui_item",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_item.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_item.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "3b5b658badae588db084e51a9105d4d6",
@@ -8259,7 +8259,7 @@
     },
     {
       "id": "ui_levelup",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_levelup.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_levelup.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "67362dbdd5e052cbb47a8ad4550bf658",
@@ -8327,7 +8327,7 @@
     },
     {
       "id": "ui_quest",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_quest.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_quest.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "ceb20a2c180855dea5af2637eb40a74b",
@@ -8387,7 +8387,7 @@
     },
     {
       "id": "ui_purchase",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_purchase.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_purchase.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "1434642384f457fbbad20d1af5cf09be",
@@ -8447,7 +8447,7 @@
     },
     {
       "id": "ui_capture_success",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_capture_success.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_capture_success.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "55452ed699185f4fb53dba88253a6150",
@@ -8523,7 +8523,7 @@
     },
     {
       "id": "ui_capture_failure",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_capture_failure.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_capture_failure.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "78e20572243d5e9b8f12ae4ae28ca75f",
@@ -8583,7 +8583,7 @@
     },
     {
       "id": "ui_victory",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_victory.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_victory.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "edd361a021da506291e53d7a5839e37a",
@@ -8675,7 +8675,7 @@
     },
     {
       "id": "ui_defeat",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_defeat.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_defeat.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "a37a6dcc5e54507f8136758dacc331b3",
@@ -8751,7 +8751,7 @@
     },
     {
       "id": "ui_error",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_error.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_error.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "944c591262d35106b0db89898274634c",
@@ -8803,7 +8803,7 @@
     },
     {
       "id": "ui_locked",
-      "path": "Assets/_Aevareth/Content/UI/Audio/ui_locked.wav",
+      "path": "Assets/_Aevareth_Monster_Realm/Audio/UI/ui_locked.wav",
       "source": "tools/ui-art/generate_ui_assets.py",
       "category": "Audio",
       "guid": "dc482cb6ca12530580f4af4558c62a10",

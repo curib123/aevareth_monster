@@ -95,7 +95,7 @@ Counts are from the incoming complete remote tree, before this change. Non-meta 
 | `Art/Battle` | 10 | 10 | Existing arenas, including the V3 extension; preserve. |
 | `Prefabs/UI` | 1 | 0 | `PostBattleProgression.prefab` and its metadata; preserve receipt presenter authority. |
 
-Other protected associated content includes all existing `Data`, monster/skill prefabs, sprite metadata, Resources catalogs, original audio, scenes, packages, and existing documentation. This redesign places new assets in the sibling `Assets/_Aevareth/Content/UI` tree; it does not repurpose a canonical art directory.
+Other protected associated content includes all existing `Data`, monster/skill prefabs, sprite metadata, Resources catalogs, original audio, scenes, packages, and existing documentation. This redesign places new assets in the sibling `Assets/_Aevareth_Monster_Realm/Art/UI/Generated` tree; it does not repurpose a canonical art directory.
 
 ## Explicit presentation surfaces
 

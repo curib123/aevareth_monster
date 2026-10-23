@@ -4,7 +4,7 @@
 
 The new UI vocabulary uses midnight surfaces, antique brass edges, ivory marks, clipped corners and restrained rune geometry. Quiet interiors support the existing painted worlds and detailed creatures. Decoration belongs on panel edges and empty space; controls, state labels and numbers retain a clear reading area.
 
-This is the shared presentation system for the existing native uGUI game. Original monster, character, NPC, map, arena and title-cover art remains in `Assets/_Aevareth_Monster_Realm`. Superseded decorative UI and skill-rune sprites are replaced by original exports under `Assets/_Aevareth/Content/UI`; exact identities are documented in `UI_MIGRATION_REPORT.md`. New inventory/shop/rarity symbols are reusable visual vocabulary, not evidence of gameplay systems that do not exist.
+This is the shared presentation system for the existing native uGUI game. Original monster, character, NPC, map, arena and title-cover art remains in `Assets/_Aevareth_Monster_Realm`. Superseded decorative UI and skill-rune sprites are replaced by original exports under `Assets/_Aevareth_Monster_Realm/Art/UI/Generated`; exact identities are documented in `UI_MIGRATION_REPORT.md`. New inventory/shop/rarity symbols are reusable visual vocabulary, not evidence of gameplay systems that do not exist.
 
 Source and provenance are deterministic: `tools/ui-art/generate_ui_assets.py`, original editable SVG files in `tools/ui-art/sources`, and `tools/ui-art/manifest.json`. The PNG exports and original analytic sound synthesis do not require AI image-generation access or a paid asset pack. Raster contact sheets are asset previews, not Unity gameplay screenshots.
 
@@ -54,7 +54,7 @@ The table records muted static-art accents. `AevarethUiTheme.FindElementColor` a
 
 ## Asset catalog
 
-All paths below are relative to `Assets/_Aevareth/Content/UI`. The delivery contains **211 PNG exports, 211 original SVG sources, and 17 WAV cues**. The manifest is the exact machine-readable inventory and hash authority.
+All paths below are relative to `Assets/_Aevareth_Monster_Realm/Art/UI/Generated`. The delivery contains **211 PNG exports, 211 original SVG sources, and 17 WAV cues**. The manifest is the exact machine-readable inventory and hash authority.
 
 The current manifest exports 4,592,309 PNG bytes and 831,606 WAV bytes. Sprites total 12,922,624 pixels, or 51,690,496 raw RGBA bytes before packing/compression; this excludes Unity and atlas overhead. Profile the player rather than treating disk size as runtime memory.
 

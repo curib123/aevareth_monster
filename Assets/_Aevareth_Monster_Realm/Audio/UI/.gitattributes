@@ -1,0 +1,2 @@
+# Preserve the generated UI cue storage policy after moving out of the art kit.
+*.wav -filter -diff -merge -text

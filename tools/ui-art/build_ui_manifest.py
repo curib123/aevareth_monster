@@ -114,13 +114,13 @@ def build():
               'authoritative state and listeners. Modal/transition CanvasGroups begin hidden and nonblocking.', '',
               '| Name | Category | Unity path | Source | Format / size | Status / usage | Animation | Import / tests | Provenance |',
               '| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
-    for p in sorted((ROOT / 'Assets/_Aevareth/Content/UI/Prefabs').glob('*.prefab')):
+    for p in sorted((ROOT / 'Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components').glob('*.prefab')):
         values = [p.stem, 'Prefabs', f'`{p.relative_to(ROOT).as_posix()}`', '`tools/ui-art/build_ui_prefabs.py`',
                   'Unity YAML / responsive RectTransform', 'RF / host-bound reusable uGUI template',
                   'Shared feedback/progress/modal components as applicable; transition is a host-driven CanvasGroup',
                   'Native import pending; YAML graph/reference checks passed', 'Original authored prefab + P1 sprites; existing Unity UI/font resources']
         lines.append('| ' + ' | '.join(values) + ' |')
-    lines += ['| AevarethUiTheme | Theme | `Assets/_Aevareth/Content/UI/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset` | '
+    lines += ['| AevarethUiTheme | Theme | `Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/AevarethUiTheme.asset` | '
               f'`tools/ui-art/build_ui_theme.py` | ScriptableObject YAML / {len(data["assets"])} sprites, 17 cues | RF / shared runtime theme | '
               'Central motion tokens | Native import pending; serialized references checked | Original configuration |', '',
               '## Retained and unavailable categories', '',
@@ -135,7 +135,9 @@ def build():
               'There are no new monster, character, map/environment images, third-party fonts, materials or shaders.', '',
               'The two files in `tools/ui-art/previews/` are asset contact sheets, not game screenshots. '
               'The exact final acceptance gaps are recorded in `UI_QA_TEST_REPORT.md` and `UI_IMPLEMENTATION_STATUS.md`.', '']
-    (ROOT / 'UI_ASSET_MANIFEST.md').write_text('\n'.join(lines), encoding='utf-8')
+    documentation = ROOT / 'docs/ui'
+    documentation.mkdir(parents=True, exist_ok=True)
+    (documentation / 'UI_ASSET_MANIFEST.md').write_text('\n'.join(lines), encoding='utf-8')
     print(f"Indexed {len(data['assets'])} sprites, {len(data['audio'])} cues and 12 prefab templates.")
 
 

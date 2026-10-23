@@ -62,9 +62,9 @@ namespace Aevareth.Editor
                 Sprite background = ImportSprite(File.Exists(sanctuary) ? sanctuary : Art + "/realm-backdrop.png");
                 Sprite wanderer = ImportSprite(Art + "/wanderer.png");
                 Sprite wayfarer = ImportSprite(Art + "/wayfarer.png");
-                Sprite ornament = ImportOrnament("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
+                Sprite ornament = ImportOrnament("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/frame_legendary.png");
                 Font headingFont = ImportHeadingFont(Art + "/Fonts/Cinzel.ttf");
-                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png");
+                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png");
                 BuildSelection(true, background, ornament, gradient, headingFont, new[] { wanderer, wayfarer });
                 BuildSelection(false, background, ornament, gradient, headingFont,
                     new[] { ImportSprite(Art + "/leafkit.png"), ImportSprite(Art + "/aquafin.png"),
