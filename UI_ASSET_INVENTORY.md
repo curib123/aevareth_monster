@@ -1,5 +1,23 @@
 # UI asset and screen inventory
 
+## Current migration addendum — 2026-10-23
+
+The initial inventory below records the incoming project. The continuation now applies 211 generated sprites and retires 127 decorative PNGs plus metadata. `UI_MIGRATION_REPORT.md` and `tools/ui-art/legacy_ui_map.json` supersede initial retain-all/additive decisions for these explicitly mapped UI textures. Existing gameplay and protected art remain unchanged.
+
+| Inventory group | Count | Current action | Acceptance |
+| --- | ---: | --- | --- |
+| Original shared UI kit | 89 PNG/SVG pairs | Bound to existing surfaces, controls, theme and reusable templates | Static checks pass; Unity rendering pending |
+| Original per-skill runes | 120 PNG/SVG pairs | Replaces each old skill rune in catalog and prefab references | Exact skill coverage and deterministic reproduction pass |
+| Compatible mask/readability utilities | 2 PNG/SVG pairs | Replaces legacy circle and gradient without changing their roles | Alpha/import/reference checks pass |
+| Superseded decorative UI textures | 127 PNG + 127 meta | Remove after exact-reference migration | Zero remaining live old references required |
+| Protected PNGs inside old UI folder | 13 | Preserve monster, character, NPC and background content | Original remote blobs remain identical |
+| Existing font and OFL | 2 files plus metadata | Preserve in place | No redistributed replacement or invented license |
+| Reusable cue/template exports | 17 WAV + 12 prefabs | Reuse current handlers; unsupported commands remain inert | Native interaction/audio acceptance pending |
+
+Responsive acceptance requires actual native renders and input at short/tall phones, tablet portrait and cutout cases; geometry source/tests do not establish all-device visual acceptance.
+
+## Incoming repository audit (historical baseline)
+
 ## Audit scope and evidence
 
 This audit targets **`curib123/aevareth_monster`**, not the separate `aevareth_monster_realm` repository. The source inventory was checked against the complete remote tree at commit `8ec2521052e9ca6c947d4b77eced21724713ca2e` and the downloaded first-party source snapshot. All 191 first-party C# files listed by that tree were present for the final source scan.

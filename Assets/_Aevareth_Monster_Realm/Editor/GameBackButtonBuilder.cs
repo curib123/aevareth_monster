@@ -8,7 +8,7 @@ namespace Aevareth.Editor
     {
         internal static Button Build(RectTransform parent, string name, Vector2 position)
         {
-            Sprite art = ImportSprite(AdventureUiBuilder.Root + "/Art/UI/Adventure/V2/back-medallion.png");
+            Sprite art = FantasyUiStyle.Sprite("Icons/Navigation/nav_back.png");
             Image face = CreateImage(name, parent, art);
             AdventureUiBuilder.Place(face.rectTransform, position.x, position.y, 112f, 112f);
             face.preserveAspect = true;

@@ -62,9 +62,9 @@ namespace Aevareth.Editor
                 Sprite background = ImportSprite(File.Exists(sanctuary) ? sanctuary : Art + "/realm-backdrop.png");
                 Sprite wanderer = ImportSprite(Art + "/wanderer.png");
                 Sprite wayfarer = ImportSprite(Art + "/wayfarer.png");
-                Sprite ornament = ImportOrnament(Art + "/ornate-frame.png");
+                Sprite ornament = ImportOrnament("Assets/_Aevareth/Content/UI/Frames/frame_legendary.png");
                 Font headingFont = ImportHeadingFont(Art + "/Fonts/Cinzel.ttf");
-                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Onboarding/readability-gradient.png");
+                Sprite gradient = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth/Content/UI/Backgrounds/readability_gradient.png");
                 BuildSelection(true, background, ornament, gradient, headingFont, new[] { wanderer, wayfarer });
                 BuildSelection(false, background, ornament, gradient, headingFont,
                     new[] { ImportSprite(Art + "/leafkit.png"), ImportSprite(Art + "/aquafin.png"),
@@ -121,13 +121,9 @@ namespace Aevareth.Editor
 
         private static Sprite ImportOrnament(string path)
         {
-            Sprite sprite = ImportSprite(path);
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            // Preserve corner engraving while letting the transparent center fit any card.
-            importer.spriteBorder = new Vector4(sprite.rect.width * 0.22f, sprite.rect.height * 0.18f,
-                sprite.rect.width * 0.22f, sprite.rect.height * 0.18f);
-            importer.SaveAndReimport();
-            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) throw new FileNotFoundException("Generated ornament is missing.", path);
+            return sprite; // Keep the generated importer's authored nine-slice borders.
         }
 
         private static Font ImportHeadingFont(string path)
@@ -457,6 +453,7 @@ namespace Aevareth.Editor
             Canvas.ForceUpdateCanvases();
             canvasObject.GetComponent<ChoiceSelectionLayout>().ApplyLayout();
             Canvas.ForceUpdateCanvases();
+            FantasyUiStyle.ApplyToScene(scene);
             EditorSceneManager.SaveScene(scene, character ? CharacterPath : StarterPath);
         }
 

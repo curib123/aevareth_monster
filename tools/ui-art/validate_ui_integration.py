@@ -8,11 +8,38 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ALLOWED_ORIGINALS = {
-    'Assets/_Aevareth_Monster_Realm/Runtime/UI/' + name + '.cs'
-    for name in ('BattleButtonMotion', 'BattleCinematicPlayer', 'BattleSkillCardView',
-                 'ChoiceSelectionScreen', 'HomeScreen', 'ProgressionSequenceController')
-}
+PRESENTATION_PREFIXES = (
+    'Assets/_Aevareth/Content/UI/',
+    'Assets/_Aevareth_Monster_Realm/Runtime/UI/',
+    'Assets/_Aevareth_Monster_Realm/Editor/',
+    'Assets/_Aevareth_Monster_Realm/Tests/',
+    'tools/ui-art/',
+)
+
+
+def check_serialized_change(path, baseline, plan, errors):
+    before = subprocess.check_output(['git', 'show', f'{baseline}:{path}'], cwd=ROOT).decode()
+    after = (ROOT / path).read_bytes().decode()
+    # All inherited skill-presentation/catalog edits must be exact Sprite remaps.
+    for asset in plan['retireAssets']:
+        for replacement in asset['spriteReplacements']:
+            old = '{fileID: ' + str(replacement['oldFileId']) + ', guid: ' + asset['oldGuid'] + ', type: 3}'
+            new = '{fileID: ' + str(replacement['newFileId']) + ', guid: ' + replacement['newGuid'] + ', type: 3}'
+            after = after.replace(new, old)
+    if path.endswith('.unity'):
+        # The authored skin may only change image appearance, never scene bindings,
+        # transforms, masks, event listeners, navigation or gameplay components.
+        split = re.compile(r'(?=^--- !u!\d+ &-?\d+.*$)', re.M)
+        old_parts, new_parts = split.split(before), split.split(after)
+        if len(old_parts) != len(new_parts):
+            errors.append('Scene object count changed: ' + path); return
+        fields = re.compile(r'(?m)^  (?:m_Sprite|m_Color|m_Type|m_PixelsPerUnitMultiplier|m_Enabled): .*?\r?\n')
+        for old, new in zip(old_parts, new_parts):
+            if old == new: continue
+            if 'guid: fe87c0e1cc204ed48ad3b37840f39efc' not in old or fields.sub('', old) != fields.sub('', new):
+                errors.append('Unexpected serialized scene behavior/geometry change: ' + path); return
+    elif before != after:
+        errors.append('Non-sprite change in inherited catalog/prefab: ' + path)
 
 
 def main():
@@ -20,6 +47,8 @@ def main():
     parser.add_argument('--baseline', default='HEAD', help='Original local source-snapshot commit')
     args = parser.parse_args()
     errors = []
+    plan = json.loads((ROOT / 'tools/ui-art/legacy_ui_map.json').read_text())
+    retired = set(plan['deletionAllowlist'])
     manifest = json.loads((ROOT / 'tools/ui-art/manifest.json').read_text())
     guids = defaultdict(list)
     for meta in (ROOT / 'Assets').rglob('*.meta'):
@@ -39,9 +68,21 @@ def main():
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         if exists:
             changed_originals.append(path)
-            if path not in ALLOWED_ORIGINALS: errors.append('Unexpected original-file change: ' + path)
+            if path in retired:
+                if (ROOT / path).exists(): errors.append('Retired asset still present: ' + path)
+            elif path.startswith(PRESENTATION_PREFIXES) or path.startswith('UI_'):
+                pass
+            elif path.startswith('Assets/_Aevareth_Monster_Realm/Scenes/') or path.startswith('Assets/_Aevareth_Monster_Realm/Prefabs/Skills/') or path in ('Assets/_Aevareth_Monster_Realm/Resources/Aevareth/SkillRunes.asset', 'Assets/_Aevareth_Monster_Realm/Prefabs/UI/PostBattleProgression.prefab'):
+                check_serialized_change(path, args.baseline, plan, errors)
+            elif path == 'ProjectSettings/ProjectSettings.asset':
+                before = subprocess.check_output(['git', 'show', f'{args.baseline}:{path}'], cwd=ROOT, text=True)
+                after = (ROOT / path).read_text()
+                allowed = re.compile(r'(?m)^  (?:resizableWindow|fullscreenMode|defaultScreenOrientation|allowedAutorotateToPortrait|allowedAutorotateToPortraitUpsideDown|allowedAutorotateToLandscapeRight|allowedAutorotateToLandscapeLeft|androidStartInFullscreen|useSwappy): .*\n')
+                if allowed.sub('', before) != allowed.sub('', after): errors.append('Non-display project setting changed')
+            else: errors.append('Unexpected original-file change: ' + path)
     deleted = subprocess.check_output(['git', 'diff', '--name-only', '--diff-filter=D', args.baseline], cwd=ROOT, text=True).splitlines()
-    if deleted: errors.append('Deleted original files: ' + ', '.join(deleted))
+    unexpected_deletions = set(deleted) - retired
+    if unexpected_deletions: errors.append('Unexpected deleted files: ' + ', '.join(sorted(unexpected_deletions)))
     theme = ROOT / 'Assets/_Aevareth/Content/UI/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset'
     theme_text = theme.read_text()
     for entry in [*manifest['assets'], *manifest['audio']]:
@@ -69,7 +110,8 @@ def main():
         pass
     result = {
         'status': 'failed' if errors else 'passed', 'baseline': args.baseline,
-        'scope': 'Static source snapshot, new metadata/references and intended patch paths only',
+        'scope': 'Full reference snapshot; presentation changes, exact inherited Sprite remaps and explicit legacy UI retirement only',
+        'remote_retirement_allowlist_count': len(retired),
         'original_files_changed': changed_originals, 'original_files_deleted': deleted,
         'metadata_guids_scanned': len(guids), 'theme_sprite_references': len(manifest['assets']),
         'theme_cue_references': len(manifest['audio']), 'csharp_syntax': syntax,

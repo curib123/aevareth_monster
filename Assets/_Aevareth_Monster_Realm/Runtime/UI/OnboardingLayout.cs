@@ -20,6 +20,8 @@ namespace Aevareth.UI
         private Rect _lastSafeArea;
         private Vector2 _lastDisplaySize;
         private bool _hasApplied;
+        private Sprite _lastCoverSprite, _lastEmblemSprite;
+        private Image _coverImage, _emblemImage;
 
         private void OnEnable()
         {
@@ -35,7 +37,9 @@ namespace Aevareth.UI
             GetDisplayBounds(out Vector2 displaySize, out Rect safeArea);
             Vector2 size = _canvasRect.rect.size;
             if (!_hasApplied || size != _lastCanvasSize ||
-                safeArea != _lastSafeArea || displaySize != _lastDisplaySize)
+                safeArea != _lastSafeArea || displaySize != _lastDisplaySize ||
+                (_coverImage != null && _coverImage.sprite != _lastCoverSprite) ||
+                (_emblemImage != null && _emblemImage.sprite != _lastEmblemSprite))
                 ApplyLayout();
         }
 
@@ -54,20 +58,10 @@ namespace Aevareth.UI
             if (displaySize.x <= 0f || displaySize.y <= 0f)
                 return;
 
-            Vector2 safeMin = new Vector2(
-                Mathf.Clamp01(safeArea.xMin / displaySize.x),
-                Mathf.Clamp01(safeArea.yMin / displaySize.y));
-            Vector2 safeMax = new Vector2(
-                Mathf.Clamp01(safeArea.xMax / displaySize.x),
-                Mathf.Clamp01(safeArea.yMax / displaySize.y));
-            _safeArea.anchorMin = safeMin;
-            _safeArea.anchorMax = safeMax;
-            _safeArea.offsetMin = Vector2.zero;
-            _safeArea.offsetMax = Vector2.zero;
-
-            float width = canvasSize.x * (safeMax.x - safeMin.x);
-            float height = canvasSize.y * (safeMax.y - safeMin.y);
-            bool landscape = width > height;
+            PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(canvasSize, displaySize, safeArea);
+            PortraitResponsiveLayout.ApplyRoot(_safeArea, metrics);
+            float width = metrics.LogicalSize.x;
+            float height = metrics.LogicalSize.y;
 
             Image cover = _background.GetComponent<Image>();
             float coverAspect = cover != null && cover.sprite != null
@@ -83,40 +77,25 @@ namespace Aevareth.UI
             float upperFocalOffset = Mathf.Min(0.10f, verticalCropFraction * 0.146f);
             _background.anchoredPosition = new Vector2(0f, -coverSize.y * upperFocalOffset);
 
-            const float emblemAspect = 1448f / 1086f;
-            // Native ivory controls use a slim profile; artwork buttons retain their original proportions.
-            Image beginImage = _beginButton.GetComponent<Image>();
-            float buttonAspect = beginImage != null && beginImage.sprite != null
-                ? beginImage.sprite.rect.width / beginImage.sprite.rect.height : 8f;
-            if (landscape)
-            {
-                float emblemWidth = Mathf.Min(width * 0.42f, height * 0.68f * emblemAspect);
-                Place(_emblem, new Vector2(width * 0.265f, height * 0.63f),
-                    new Vector2(emblemWidth, emblemWidth / emblemAspect));
-                Place(_tagline, new Vector2(width * 0.265f, height * 0.305f),
-                    new Vector2(width * 0.43f, height * 0.09f));
-                float buttonWidth = Mathf.Min(width * 0.39f, height * 0.82f);
-                float buttonHeight = buttonWidth / buttonAspect;
-                Place(_beginButton, new Vector2(width * 0.765f, height * 0.14f + buttonHeight * 0.5f),
-                    new Vector2(buttonWidth, buttonHeight));
-            }
-            else
-            {
-                float emblemWidth = Mathf.Min(width * 0.82f, height * 0.325f * emblemAspect);
-                float emblemHeight = emblemWidth / emblemAspect;
-                Place(_emblem, new Vector2(width * 0.5f, height * 0.97f - emblemHeight * 0.5f),
-                    new Vector2(emblemWidth, emblemHeight));
-                Place(_tagline, new Vector2(width * 0.5f, height * 0.615f),
-                    new Vector2(width * 0.88f, height * 0.045f));
-                float buttonWidth = Mathf.Min(width * 0.88f, height * 0.50f);
-                float buttonHeight = buttonWidth / buttonAspect;
-                Place(_beginButton, new Vector2(width * 0.5f, height * 0.045f + buttonHeight * 0.5f),
-                    new Vector2(buttonWidth, buttonHeight));
-            }
+            Image emblemImage = _emblem.GetComponent<Image>();
+            float emblemAspect = emblemImage != null && emblemImage.sprite != null
+                ? emblemImage.sprite.rect.width / emblemImage.sprite.rect.height : 1f;
+            float emblemHeight = Mathf.Min(height * .285f, width * .76f / emblemAspect);
+            float emblemWidth = emblemHeight * emblemAspect;
+            Place(_emblem, new Vector2(width * .5f, height - 54f - emblemHeight * .5f),
+                new Vector2(emblemWidth, emblemHeight));
+            // The generated wordmark extends another 24% of the emblem's height below it.
+            float emblemBottom = height - 54f - emblemHeight * 1.24f;
+            float taglineY = Mathf.Min(height * .56f, emblemBottom - 60f);
+            Place(_tagline, new Vector2(width * .5f, taglineY), new Vector2(width * .88f, 84f));
+            float buttonWidth = Mathf.Min(width - 128f, 980f);
+            Place(_beginButton, new Vector2(width * .5f, 138f), new Vector2(buttonWidth, 156f));
 
             _lastCanvasSize = canvasSize;
             _lastDisplaySize = displaySize;
             _lastSafeArea = safeArea;
+            _lastCoverSprite = cover != null ? cover.sprite : null;
+            _lastEmblemSprite = emblemImage != null ? emblemImage.sprite : null;
             _hasApplied = true;
         }
 
@@ -126,6 +105,8 @@ namespace Aevareth.UI
                 _canvas = GetComponent<Canvas>();
             if (_canvasRect == null)
                 _canvasRect = transform as RectTransform;
+            if (_coverImage == null && _background != null) _coverImage = _background.GetComponent<Image>();
+            if (_emblemImage == null && _emblem != null) _emblemImage = _emblem.GetComponent<Image>();
         }
 
         private void GetDisplayBounds(out Vector2 size, out Rect safeArea)

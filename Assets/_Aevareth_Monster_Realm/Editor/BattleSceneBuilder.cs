@@ -112,7 +112,6 @@ namespace Aevareth.Editor
                 Set(stage, "_playerHalo", playerHalo);
                 stage.ApplyModifiedPropertiesWithoutUndo();
                 ConfigureSpriteBounds(stageLayout, monsters);
-                stageLayout.Configure(map, enemy, player);
 
                 Text location = BattleLabel("BattleLocation", content,
                     "VERDANT REACH", 540, 1903, 960, 26, 19);
@@ -272,9 +271,11 @@ namespace Aevareth.Editor
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EventSystem events = UnityEngine.Object.FindFirstObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;
+                stageLayout.Configure(map, enemy, player);
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();
                 Canvas.ForceUpdateCanvases();
                 EnsureFolder("Assets/_Aevareth_Monster_Realm/Scenes/Battle");
+                FantasyUiStyle.ApplyToScene(scene);
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
             finally

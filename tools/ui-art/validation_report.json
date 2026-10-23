@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "result": "passed",
-  "pngCount": 89,
-  "svgCount": 89,
+  "pngCount": 211,
+  "svgCount": 211,
   "audioCount": 17,
-  "uniqueSpriteHashes": 89,
-  "uniqueAssetGuids": 106,
+  "uniqueSpriteHashes": 211,
+  "uniqueAssetGuids": 228,
   "checks": [
     "PNG dimensions, RGBA, transparency, nonempty pixels, distinct image hashes",
     "SVG XML parsing and source SHA-256",

@@ -61,6 +61,7 @@ namespace Aevareth.UI
         private bool _showSkills, _knownOnly;
         private int _elementIndex = -1;
         private Vector2 _lastSize;
+        private Vector2 _lastDisplay;
         private Rect _lastSafe;
         private GameObject _lastFocus;
         private InputField _listeningSearch;
@@ -131,7 +132,8 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!IsOpen) return;
-            if (((RectTransform)transform).rect.size != _lastSize || Screen.safeArea != _lastSafe) ApplyLayout();
+            PortraitResponsiveLayout.GetDisplayBounds(GetComponentInParent<Canvas>(), out Vector2 display, out Rect safe);
+            if (((RectTransform)transform).rect.size != _lastSize || safe != _lastSafe || display != _lastDisplay) ApplyLayout();
             if (EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())
@@ -150,29 +152,29 @@ namespace Aevareth.UI
             if (_panel == null) return;
             Vector2 size = ((RectTransform)transform).rect.size;
             Canvas canvas = GetComponentInParent<Canvas>();
-            RenderTexture target = canvas != null && canvas.worldCamera != null ? canvas.worldCamera.targetTexture : null;
-            Vector2 display = target != null ? new Vector2(target.width, target.height) : new Vector2(Screen.width, Screen.height);
-            Rect safe = target != null ? new Rect(Vector2.zero, display) : Screen.safeArea;
-            if (display.x <= 0 || display.y <= 0) return;
-            if (safe.width <= 0 || safe.height <= 0) safe = new Rect(Vector2.zero, display);
-            Vector2 safeSize = Vector2.Scale(size, safe.size / display);
-            float unit = Mathf.Clamp(Mathf.Min(safeSize.x / 1000f, safeSize.y / 1240f), .55f, 1.2f);
-            _panel.anchorMin = _panel.anchorMax = safe.center / display;
-            _panel.pivot = new Vector2(.5f, .5f); _panel.anchoredPosition = Vector2.zero;
-            _panel.localScale = new Vector3(unit, unit, 1f);
-            _panel.sizeDelta = new Vector2(Mathf.Min(1040f, (safeSize.x - 32f) / unit), Mathf.Min(1660f, (safeSize.y - 32f) / unit));
-            Top(_header, 18f, 116f); Top(_tabs, 144f, 58f);
-            Top(_equipment, 214f, 158f); Top(_filters, 384f, 142f);
+            PortraitResponsiveLayout.GetDisplayBounds(canvas, out Vector2 display, out Rect safe);
+            PortraitFrame frame = canvas != null ? canvas.GetComponent<PortraitFrame>() : null;
+            bool insidePortrait = frame != null && frame.Content != null && transform.IsChildOf(frame.Content);
+            // World Map already supplies a safe logical portrait parent; Home supplies
+            // the root canvas. Applying the device inset twice would shrink the map modal.
+            PortraitResponsiveMetrics metrics = insidePortrait
+                ? PortraitResponsiveLayout.Calculate(size, size, new Rect(Vector2.zero, size))
+                : PortraitResponsiveLayout.Calculate(size, display, safe);
+            if (metrics.LogicalSize.x <= 0f || metrics.LogicalSize.y <= 0f) return;
+            PortraitResponsiveLayout.ApplyRoot(_panel, metrics);
+            _panel.sizeDelta = Vector2.Max(Vector2.one, metrics.LogicalSize - Vector2.one * 48f);
+            Top(_header, 18f, 116f); Top(_tabs, 144f, 88f);
+            Top(_equipment, 244f, 260f); Top(_filters, 516f, 260f);
             _footer.anchorMin = Vector2.zero; _footer.anchorMax = new Vector2(1f, 0f);
-            _footer.pivot = new Vector2(.5f, 0f); _footer.sizeDelta = new Vector2(-48f, 144f);
+            _footer.pivot = new Vector2(.5f, 0f); _footer.sizeDelta = new Vector2(-48f, 216f);
             _footer.anchoredPosition = new Vector2(0f, 18f);
             RectTransform scrollRect = (RectTransform)_scroll.transform;
             scrollRect.anchorMin = Vector2.zero; scrollRect.anchorMax = Vector2.one;
-            scrollRect.offsetMin = new Vector2(24f, 180f);
-            scrollRect.offsetMax = new Vector2(-24f, _showSkills ? -540f : -220f);
+            scrollRect.offsetMin = new Vector2(24f, 252f);
+            scrollRect.offsetMax = new Vector2(-24f, _showSkills ? -800f : -248f);
             LayoutRebuilder.ForceRebuildLayoutImmediate(_content);
             Canvas.ForceUpdateCanvases();
-            _lastSize = size; _lastSafe = Screen.safeArea;
+            _lastSize = size; _lastSafe = safe; _lastDisplay = display;
         }
 
         private static void Top(RectTransform rect, float top, float height)
@@ -189,6 +191,8 @@ namespace Aevareth.UI
             _equipment.gameObject.SetActive(skills); _filters.gameObject.SetActive(skills);
             _growthTab.GetComponent<Image>().color = skills ? Muted : Gold;
             _skillsTab.GetComponent<Image>().color = skills ? Gold : Muted;
+            AevarethUiSkin.ApplyTab(_growthTab, !skills);
+            AevarethUiSkin.ApplyTab(_skillsTab, skills);
             ApplyLayout(); _scroll.StopMovement(); _scroll.verticalNormalizedPosition = 1f;
             ConfigureNavigation();
             if (skills) SetStatus("Learn any unlocked move, then choose a slot to equip it. Browsing never changes training.", false);
@@ -201,6 +205,8 @@ namespace Aevareth.UI
             { SetStatus(_session.LastError, true); return; }
             Refresh(); _changed?.Invoke();
             SetStatus("Training saved. " + _session.Progress.GetFreeStatPoints(_monster) + " points available.", false);
+            AevarethUiSkin.ApplyStatusLabel(_status, "state_save");
+            AevarethUiRuntime.PlayCue("ui_confirm");
         }
 
         private void ChooseSkill(string id)
@@ -209,7 +215,10 @@ namespace Aevareth.UI
             BattleSkill skill = BattleSkills.Find(id);
             if (skill == null) return;
             if (!SkillLearning.Eligible(skill, _monster, _session.Progress.GetMonsterLevel(_monster.Id), _session.Progress.GetMonsterStats(_monster)))
-            { _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " requires " + skill.Requirements + ". " + skill.Description, false); return; }
+            {
+                _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " requires " + skill.Requirements + ". " + skill.Description, false);
+                AevarethUiSkin.ApplyStatusLabel(_status, "state_lock"); AevarethUiRuntime.PlayCue("ui_locked"); return;
+            }
             var equipped = _session.Progress.GetEquippedSkills(_monster);
             for (int i = 0; i < equipped.Count; i++)
                 if (equipped[i] != null && equipped[i].Id == id)
@@ -220,6 +229,7 @@ namespace Aevareth.UI
                 if (!_session.TryLearnSkill(_monster.Id, id, _starterId, _catalog))
                 { SetStatus(_session.LastError, true); return; }
                 _changed?.Invoke();
+                AevarethUiRuntime.PlayCue("ui_skill");
             }
             _pendingSkillId = id;
             Refresh();
@@ -236,6 +246,8 @@ namespace Aevareth.UI
             _pendingSkillId = null;
             Refresh(); _changed?.Invoke();
             SetStatus(name + " equipped in slot " + (slot + 1) + ". Training saved.", false);
+            AevarethUiSkin.ApplyStatusLabel(_status, "state_save");
+            AevarethUiRuntime.PlayCue("ui_confirm");
             Focus(_skillsTab);
         }
 
@@ -261,6 +273,7 @@ namespace Aevareth.UI
             _title.text = string.IsNullOrWhiteSpace(_monster.DisplayName) ? _monster.Id : _monster.DisplayName;
             _identity.text = Elements.DisplayName(_monster.Element).ToUpperInvariant() + "  ·  LEVEL " + level +
                 "  ·  FORM " + _monster.GetEvolutionStage(level);
+            AevarethUiSkin.ApplyElementLabel(_identity, _monster.Element.ToString());
             _portrait.sprite = _monster.GetFrontForLevel(level); _portrait.enabled = _portrait.sprite != null;
             _points.text = free + (free == 1 ? " POINT AVAILABLE" : " POINTS AVAILABLE");
             string[] values = {
@@ -313,6 +326,7 @@ namespace Aevareth.UI
                 row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + skill.UnlockLevel;
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
+                AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, learned, unlocked);
             }
             ApplyFilters();
         }
@@ -389,8 +403,9 @@ namespace Aevareth.UI
                     State = button.transform.Find("State").GetComponent<Text>(),
                     Action = button.transform.Find("Action").GetComponentInChildren<Text>(true),
                     Border = button.GetComponent<Image>(), Rune = button.transform.Find("Rune").GetComponent<Image>() };
-                row.Rune.sprite = _runeLibrary != null ? _runeLibrary.Find(skill.Id) :
-                    skillIndex < _skillArtwork.Length ? _skillArtwork[skillIndex] : null;
+                // Both sources are generated assets; do not revive serialized legacy GUI art.
+                row.Rune.sprite = AevarethUiRuntime.ResolveTheme()?.FindSprite("rune_" + skill.Id);
+                if (row.Rune.sprite == null && _runeLibrary != null) row.Rune.sprite = _runeLibrary.Find(skill.Id);
                 row.Rune.enabled = row.Rune.sprite != null;
                 row.Rune.color = Color.white;
                 Color elementAccent = MapElementGraphic.ElementColor(skill.Element);
@@ -454,7 +469,11 @@ namespace Aevareth.UI
             Reveal((RectTransform)button.transform);
         }
         private void SetStatus(string value, bool error)
-        { _status.text = value; _status.color = error ? new Color(1f, .73f, .63f) : Ivory; }
+        {
+            _status.text = value; _status.color = error ? new Color(1f, .73f, .63f) : Ivory;
+            AevarethUiSkin.ApplyStatusLabel(_status, error ? "state_alert" : "state_notification");
+            if (error) AevarethUiRuntime.PlayCue("ui_error");
+        }
         private void Bind(Button button, UnityAction listener)
         {
             if (button == null) return;

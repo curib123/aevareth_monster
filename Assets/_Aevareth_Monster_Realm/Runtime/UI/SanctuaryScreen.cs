@@ -35,6 +35,8 @@ namespace Aevareth.UI
         private int _selectedSlot;
         private Vector2 _lastSize;
         private Rect _lastSafe;
+        private Vector2 _lastDisplay;
+        private Canvas _layoutCanvas;
         private GameObject _lastFocus;
         private bool _backgroundPaused;
         private readonly Dictionary<Selectable,bool> _pausedControls = new Dictionary<Selectable,bool>();
@@ -75,7 +77,9 @@ namespace Aevareth.UI
         }
         private void LateUpdate()
         {
-            if (((RectTransform)transform).rect.size != _lastSize || Screen.safeArea != _lastSafe) ApplyLayout();
+            if (_layoutCanvas == null) _layoutCanvas = GetComponent<Canvas>();
+            PortraitResponsiveLayout.GetDisplayBounds(_layoutCanvas, out Vector2 display, out Rect safe);
+            if (((RectTransform)transform).rect.size != _lastSize || safe != _lastSafe || display != _lastDisplay) ApplyLayout();
             bool browse = _home == null || !_home.IsCollectionOpen;
             RefreshInputState();
             for (int i = 0; i < _residents.Length; i++)
@@ -141,31 +145,57 @@ namespace Aevareth.UI
         public void ApplyLayout()
         {
             if (_safeRoot == null || _scroll == null || _terrain == null) return;
-            Canvas canvas = GetComponent<Canvas>();
+            if (TryGetComponent<HomeLayout>(out var homeLayout)) homeLayout.ApplyBackgroundLayout();
+            if (_layoutCanvas == null) _layoutCanvas = GetComponent<Canvas>();
+            Canvas canvas = _layoutCanvas;
             Vector2 size = ((RectTransform)transform).rect.size;
-            RenderTexture target = canvas.worldCamera != null ? canvas.worldCamera.targetTexture : null;
-            Vector2 display = target != null ? new Vector2(target.width, target.height) : new Vector2(Screen.width, Screen.height);
-            Rect safe = target != null ? new Rect(Vector2.zero, display) : Screen.safeArea;
-            if (display.x <= 0 || display.y <= 0) return;
-            if (safe.width <= 0 || safe.height <= 0) safe = new Rect(Vector2.zero, display);
-            Vector2 safeSize = Vector2.Scale(size, safe.size / display);
-            float unit = Mathf.Min(safeSize.x / 1080f, safeSize.y / 1920f);
-            _safeRoot.anchorMin = _safeRoot.anchorMax = Vector2.zero;
-            _safeRoot.pivot = Vector2.one * .5f; _safeRoot.sizeDelta = new Vector2(1080,1920);
-            _safeRoot.anchoredPosition = Vector2.Scale(size,safe.min/display) + safeSize*.5f;
-            _safeRoot.localScale = Vector3.one * unit;
-            Edge(_header, true, 330f); Edge(_footer, false, 330f);
+            PortraitResponsiveLayout.GetDisplayBounds(canvas, out Vector2 display, out Rect safe);
+            PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(size, display, safe);
+            if (metrics.LogicalSize.x <= 0f || metrics.LogicalSize.y <= 0f) return;
+            PortraitResponsiveLayout.ApplyRoot(_safeRoot, metrics);
+            Edge(_header, true, 360f); Edge(_footer, false, 472f);
+            LayoutFarmControls(metrics.LogicalSize.x);
             var viewport = (RectTransform)_scroll.transform;
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
-            viewport.offsetMin = new Vector2(0, 330f); viewport.offsetMax = new Vector2(0, -330f);
-            _terrain.sizeDelta = new Vector2(1240f, 1860f);
-            if (_collectionPanel != null) CenterPanel(_collectionPanel, size, unit, 1600f);
-            if (_assignmentPanel != null) CenterPanel(_assignmentPanel, size, unit, 1250f);
+            viewport.offsetMin = new Vector2(0, 472f); viewport.offsetMax = new Vector2(0, -360f);
+            float terrainScale = Mathf.Max(1f, Mathf.Max(metrics.LogicalSize.x / 1240f,
+                (metrics.LogicalSize.y - 832f) / 1860f));
+            _terrain.sizeDelta = new Vector2(1240f, 1860f) * terrainScale;
+            PortraitResponsiveLayout.FitPanel(_collectionPanel, metrics.ContentRect, metrics.Scale, metrics.LogicalSize - Vector2.one * 64f);
+            PortraitResponsiveLayout.LayoutCollectionPanel(_collectionPanel);
+            PortraitResponsiveLayout.FitPanel(_assignmentPanel, metrics.ContentRect, metrics.Scale, new Vector2(960f, 1360f));
             Canvas.ForceUpdateCanvases();
             Vector2 limit = Vector2.Max(Vector2.zero, (_terrain.rect.size - _scroll.viewport.rect.size) * .5f);
             Vector2 position = _terrain.anchoredPosition;
             _terrain.anchoredPosition = new Vector2(Mathf.Clamp(position.x, -limit.x, limit.x), Mathf.Clamp(position.y, -limit.y, limit.y));
-            _lastSize = size; _lastSafe = Screen.safeArea;
+            _lastSize = size; _lastSafe = safe; _lastDisplay = display;
+        }
+
+        private void LayoutFarmControls(float width)
+        {
+            if (_header != null)
+            {
+                PortraitResponsiveLayout.Place(_header.Find("EditPartyButton") as RectTransform, width * .865f, 112f, width * .19f, 132f);
+                PortraitResponsiveLayout.Place(_header.Find("ReturnToTitleButton") as RectTransform, width * .865f, 260f, width * .19f, 132f);
+                if (_objective != null) PortraitResponsiveLayout.Place(_objective.rectTransform, width * .39f, 64f, width * .66f, 104f);
+            }
+            if (_footer != null)
+            {
+                float gap = 18f, inset = 32f, available = width - inset * 2f;
+                float third = (available - gap * 2f) / 3f;
+                string[] names = { "CompanionsButton", "MonsterCodexButton", "ExploreButton" };
+                for (int i = 0; i < names.Length; i++)
+                    PortraitResponsiveLayout.Place(_footer.Find(names[i]) as RectTransform,
+                        inset + third * .5f + i * (third + gap), 384f, third, 132f);
+                PortraitResponsiveLayout.Place(_rest != null ? (RectTransform)_rest.transform : null,
+                    inset + available * .35f, 236f, available * .7f - gap * .5f, 132f);
+                PortraitResponsiveLayout.Place(_recenter != null ? (RectTransform)_recenter.transform : null,
+                    width - inset - available * .15f, 236f, available * .3f - gap * .5f, 132f);
+                if (_status != null) PortraitResponsiveLayout.Place(_status.rectTransform, inset + available * .33f, 88f, available * .66f, 108f);
+                PortraitResponsiveLayout.Place(_footer.Find("PresentationSettingsButton") as RectTransform,
+                    width - 172f, 88f, 280f, 132f);
+            }
+            if (_spring != null) ((RectTransform)_spring.transform).sizeDelta = new Vector2(350f, 132f);
         }
         public void Recenter()
         {
@@ -174,14 +204,9 @@ namespace Aevareth.UI
         }
         private static void Edge(RectTransform rect, bool top, float height)
         {
+            if (rect == null) return;
             rect.anchorMin = new Vector2(0, top ? 1 : 0); rect.anchorMax = new Vector2(1, top ? 1 : 0);
             rect.pivot = new Vector2(0.5f, top ? 1 : 0); rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(0, height);
-        }
-        private static void CenterPanel(RectTransform panel, Vector2 size, float unit, float height)
-        {
-            panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f); panel.pivot = new Vector2(0.5f, 0.5f);
-            panel.anchoredPosition = Vector2.zero;
-            panel.sizeDelta = new Vector2(Mathf.Min(size.x - 60f, 960f * unit), Mathf.Min(size.y - 60f, height * unit));
         }
         public void ConfigureSpriteBounds(Sprite[] sprites, Rect[] visibleRects)
         {

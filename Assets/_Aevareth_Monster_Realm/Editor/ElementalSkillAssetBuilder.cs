@@ -17,7 +17,7 @@ namespace Aevareth.Editor
         public const string CatalogPath = Root + "/Data/Adventure/Skills/ElementalSkillPresentations.asset";
         public const string AudioRoot = Root + "/Audio/Skills";
         public const string PrefabRoot = Root + "/Prefabs/Skills";
-        public const string ArtworkRoot = Root + "/Art/UI/Skills";
+        public const string ArtworkRoot = "Assets/_Aevareth/Content/UI/Icons/Skills";
 
         [MenuItem("Tools/Aevareth/Build Elemental Skill Assets")]
         public static void Build()
@@ -54,9 +54,9 @@ namespace Aevareth.Editor
             var prefabs = new List<BattleSkillPresentation>();
             foreach (BattleSkill skill in BattleSkills.All)
             {
-                string artworkPath = ArtworkRoot + "/" + skill.Id + ".png";
-                WriteIfChanged(artworkPath, DrawArtwork(skill));
-                Sprite artwork = ImportSprite(artworkPath);
+                string artworkPath = ArtworkRoot + "/rune_" + skill.Id + ".png";
+                Sprite artwork = AssetDatabase.LoadAssetAtPath<Sprite>(artworkPath);
+                if (artwork == null) throw new FileNotFoundException("Generate/import the original UI skill runes before building presentations.", artworkPath);
                 var root = new GameObject(skill.DisplayName + " Presentation", typeof(RectTransform),
                     typeof(BattleSkillPresentation));
                 root.layer = 5;
@@ -238,118 +238,6 @@ namespace Aevareth.Editor
                 return stream.ToArray();
             }
         }
-
-        private static byte[] DrawArtwork(BattleSkill skill)
-        {
-            const int size = 192;
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            try
-            {
-                var pixels = new Color32[size * size];
-                Color tint = BattleSkillGraphic.ElementColor(skill.Element);
-                for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    Vector2 point = new Vector2((x + 0.5f) / size * 2f - 1f, (y + 0.5f) / size * 2f - 1f);
-                    float radius = point.magnitude;
-                    float angle = Mathf.Atan2(point.y, point.x);
-                    float ring = Coverage(Mathf.Abs(radius - 0.83f), 0.012f);
-                    ring = Mathf.Max(ring, Coverage(Mathf.Abs(radius - 0.74f), 0.007f) * 0.7f);
-                    float ornaments = Coverage(Mathf.Abs(radius - 0.89f), 0.02f) *
-                        Mathf.Pow(Mathf.Max(0f, Mathf.Cos(angle * (5f + (int)skill.Kind))), 16f);
-                    float glyph = ElementGlyph(skill.Element, point / 0.62f);
-                    if (skill.Behavior != SkillBehavior.Standard)
-                    {
-                        float marks = Coverage(Mathf.Abs(radius - .59f), .017f) *
-                            Mathf.Pow(Mathf.Max(0f, Mathf.Cos(angle * (3f + (int)skill.Role))), 8f);
-                        ornaments = Mathf.Max(ornaments, marks);
-                    }
-                    float halo = Mathf.Exp(-radius * radius * 7f) * 0.18f;
-                    Color color = Color.Lerp(tint, new Color(1f, 0.89f, 0.59f), Mathf.Clamp01(ring + ornaments));
-                    color = Color.Lerp(color, Color.white, glyph * 0.3f);
-                    color.a = Mathf.Clamp01(Mathf.Max(glyph, Mathf.Max(ring * 0.9f, ornaments)) + halo);
-                    pixels[y * size + x] = color;
-                }
-                texture.SetPixels32(pixels);
-                texture.Apply();
-                return texture.EncodeToPNG();
-            }
-            finally { UnityEngine.Object.DestroyImmediate(texture); }
-        }
-
-        private static float ElementGlyph(MapElement element, Vector2 p)
-        {
-            float radius = p.magnitude;
-            float angle = Mathf.Atan2(p.y, p.x);
-            switch (element)
-            {
-                case MapElement.Grass:
-                    return Mathf.Max(Coverage(Mathf.Abs(p.x + p.y * 0.25f) + p.y * p.y * 0.55f, 0.38f),
-                        Coverage(SegmentDistance(p, new Vector2(-0.3f, -0.8f), new Vector2(0.3f, 0.8f)), 0.035f));
-                case MapElement.Water:
-                    return p.y < -0.85f || p.y > 0.95f ? 0f :
-                        Coverage(new Vector2(p.x / Mathf.Max(0.1f, 0.7f - p.y * 0.48f), (p.y + 0.22f) / 0.72f).magnitude, 1f);
-                case MapElement.Fire:
-                    return Mathf.Max(Flame(p, 0f, 1f), Mathf.Max(Flame(p, -0.36f, 0.63f), Flame(p, 0.35f, 0.75f)));
-                case MapElement.Air:
-                    float wind = 0f;
-                    for (int i = 0; i < 3; i++)
-                    {
-                        float height = (i - 1) * 0.36f;
-                        wind = Mathf.Max(wind, Coverage(SegmentDistance(p, new Vector2(-0.8f + i * 0.16f, height),
-                            new Vector2(0.35f + i * 0.12f, height)), 0.055f));
-                        if (p.x > 0.35f + i * 0.12f)
-                            wind = Mathf.Max(wind, Coverage(Mathf.Abs(Vector2.Distance(p,
-                                new Vector2(0.35f + i * 0.12f, height + 0.16f)) - 0.16f), 0.045f));
-                    }
-                    return wind;
-                case MapElement.Electric:
-                    return Mathf.Max(Coverage(SegmentDistance(p, new Vector2(0.35f, 0.9f), new Vector2(-0.3f, 0f)), 0.12f),
-                        Mathf.Max(Coverage(SegmentDistance(p, new Vector2(-0.3f, 0f), new Vector2(0.3f, 0.05f)), 0.12f),
-                        Coverage(SegmentDistance(p, new Vector2(0.3f, 0.05f), new Vector2(-0.28f, -0.9f)), 0.12f)));
-                case MapElement.Ice:
-                    float crystal = 0f;
-                    for (int i = 0; i < 6; i++)
-                    {
-                        float a = i * Mathf.PI / 3f;
-                        Vector2 tip = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                        crystal = Mathf.Max(crystal, Coverage(SegmentDistance(p, Vector2.zero, tip * 0.83f), 0.04f));
-                        Vector2 branch = new Vector2(Mathf.Cos(a + 0.6f), Mathf.Sin(a + 0.6f));
-                        crystal = Mathf.Max(crystal, Coverage(SegmentDistance(p, tip * 0.5f, tip * 0.5f + branch * 0.25f), 0.03f));
-                    }
-                    return crystal;
-                case MapElement.Light:
-                    return Mathf.Max(Coverage(radius, 0.36f),
-                        Coverage(radius, 0.88f) * Coverage(Mathf.Abs(Mathf.Sin(angle * 4f)) * radius, 0.055f));
-                case MapElement.Dark:
-                    return Mathf.Min(Coverage(radius, 0.82f), 1f - Coverage((p - new Vector2(0.35f, 0.23f)).magnitude, 0.7f));
-                case MapElement.Poison:
-                    return Mathf.Max(Coverage((p - new Vector2(-0.37f, 0.36f)).magnitude, 0.26f),
-                        Mathf.Max(Coverage((p - new Vector2(0.32f, 0.5f)).magnitude, 0.2f),
-                        Coverage((p - new Vector2(0.04f, -0.25f)).magnitude, 0.49f)));
-                case MapElement.Psychic:
-                    return Mathf.Max(Coverage(Mathf.Abs(new Vector2(p.x, p.y * 2f).magnitude - 0.8f), 0.065f),
-                        Mathf.Max(Coverage(radius, 0.23f), Coverage(Mathf.Abs(radius - 1f), 0.025f) * 0.65f));
-                default: return 0f;
-            }
-        }
-
-        private static float Flame(Vector2 point, float x, float height)
-        {
-            float y = (point.y + 0.6f) / height;
-            if (y < 0f || y > 1.6f) return 0f;
-            float width = Mathf.Sin(y / 1.6f * Mathf.PI) * 0.24f;
-            return Coverage(Mathf.Abs(point.x - x - Mathf.Sin(y * 3f) * 0.12f), width);
-        }
-
-        private static float SegmentDistance(Vector2 point, Vector2 from, Vector2 to)
-        {
-            Vector2 delta = to - from;
-            float t = Mathf.Clamp01(Vector2.Dot(point - from, delta) / delta.sqrMagnitude);
-            return Vector2.Distance(point, from + delta * t);
-        }
-
-        private static float Coverage(float distance, float width) => Mathf.Clamp01((width - distance) * 96f + 0.5f);
 
         private static void WriteIfChanged(string path, byte[] bytes)
         {

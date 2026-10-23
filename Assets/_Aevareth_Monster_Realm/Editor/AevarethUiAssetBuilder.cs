@@ -37,7 +37,7 @@ namespace Aevareth.Editor
         private static readonly string[] SpriteDirectories =
         {
             "Panels/", "Buttons/", "Bars/", "Elements/", "Icons/", "Frames/",
-            "Ornaments/", "Branding/"
+            "Ornaments/", "Branding/", "Backgrounds/"
         };
 
         [Serializable]

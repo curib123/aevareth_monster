@@ -69,6 +69,7 @@ namespace Aevareth.UI
         private int _coinsBeforeBattle;
         private int _experienceBeforeBattle;
         private bool _growthPresented;
+        private bool _resultFeedbackPlayed;
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
         private Button[] _boundButtons;
@@ -116,6 +117,12 @@ namespace Aevareth.UI
 
         private void Update()
         {
+            if (_stageLayout != null && !_busy)
+            {
+                _stageLayout.ApplyResponsiveLayout();
+                _enemyOrigin = _stageLayout.EnemyGround;
+                _playerOrigin = _stageLayout.PlayerGround;
+            }
             if (!_initialized || _busy || _battle == null || _battle.IsOver) return;
             if (ReducedMotion)
             {
@@ -374,7 +381,12 @@ namespace Aevareth.UI
                 _feedback.color = special ? new Color(1f, 0.84f, 0.35f) : Color.white;
                 Vector2 targetTop = _stageLayout != null ? _stageLayout.VisualTop(target)
                     : target == _enemyArt ? _enemyOrigin + Vector2.up * 190f : _playerOrigin + Vector2.up * 150f;
-                _feedback.rectTransform.anchoredPosition = new Vector2(targetTop.x, Mathf.Min(1595f, targetTop.y + 30f));
+                RectTransform feedbackParent = _feedback.rectTransform.parent as RectTransform;
+                if (_stageLayout != null) targetTop = _stageLayout.ProjectToParent(targetTop, feedbackParent);
+                float feedbackCeiling = feedbackParent != null
+                    ? Mathf.Max(0f, feedbackParent.rect.height - 355f - _feedback.rectTransform.rect.height * .5f)
+                    : targetTop.y + 30f;
+                _feedback.rectTransform.anchoredPosition = new Vector2(targetTop.x, Mathf.Min(feedbackCeiling, targetTop.y + 30f));
             }
             float elapsed = 0f;
             while (elapsed < duration)
@@ -400,6 +412,8 @@ namespace Aevareth.UI
         {
             if (_captureOrb != null) _captureOrb.gameObject.SetActive(true);
             Vector2 from = _stageLayout != null ? _stageLayout.VisualCenter(_playerArt) : _playerOrigin;
+            if (_stageLayout != null && _captureOrb != null)
+                from = _stageLayout.ProjectToParent(from, _captureOrb.parent as RectTransform);
             float elapsed = 0f;
             const float duration = 0.8f;
             while (elapsed < duration)
@@ -414,6 +428,7 @@ namespace Aevareth.UI
                 if (_captureOrb != null)
                 {
                     Vector2 to = _stageLayout != null ? _stageLayout.VisualCenter(_enemyArt) : _enemyOrigin;
+                    if (_stageLayout != null) to = _stageLayout.ProjectToParent(to, _captureOrb.parent as RectTransform);
                     _captureOrb.anchoredPosition = ReducedMotion ? to : Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
                     _captureOrb.localScale = ReducedMotion ? Vector3.one : Vector3.one * (0.35f + Mathf.Sin(t * Mathf.PI) * 0.9f);
                     _captureOrb.localRotation = ReducedMotion ? Quaternion.identity : Quaternion.Euler(0f, 0f, t * 240f);
@@ -455,6 +470,7 @@ namespace Aevareth.UI
                     description += "\n+" + (_world.Progress.Coins - _coinsBeforeBattle) + " coins earned.";
                 SetText(_resultTitle, title);
                 SetText(_resultDescription, description);
+                ApplyCommittedResultFeedback();
                 if (_resolved && _battle.Victory && _playerMonster != null && _encounter != null &&
                     _encounter.CompanionId == _playerMonster.Id)
                 {
@@ -465,6 +481,8 @@ namespace Aevareth.UI
                 }
             }
             if (_resultPanel != null) _resultPanel.SetActive(true);
+            if (_battle == null && _resultPanel != null)
+                AevarethUiSkin.SetOutcomeOrnament(_resultPanel.transform, null);
             if (_progressionController != null)
             {
                 _progressionController.CompletionFocus = _returnButton;
@@ -483,6 +501,20 @@ namespace Aevareth.UI
             }
             if (EventSystem.current != null && _returnButton != null)
                 EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
+        }
+
+        private void ApplyCommittedResultFeedback()
+        {
+            string ornament = !_resolved || _battle == null ? null : _battle.Captured ? "ornament_reward" :
+                _battle.Victory ? "ornament_victory" : _battle.PlayerHp <= 0 ? "ornament_defeat" : null;
+            if (_resultPanel != null) AevarethUiSkin.SetOutcomeOrnament(_resultPanel.transform, ornament);
+            if (!_resolved || _battle == null || _resultFeedbackPlayed) return;
+            // ResolveBattle is the commit boundary. A failed save, preview, repeated
+            // refresh or reopened panel cannot announce an earned result twice.
+            _resultFeedbackPlayed = true;
+            if (_battle.Captured) AevarethUiRuntime.PlayCue("ui_capture_success");
+            else if (_battle.Victory) AevarethUiRuntime.PlayCue("ui_victory");
+            else if (_battle.PlayerHp <= 0) AevarethUiRuntime.PlayCue("ui_defeat");
         }
 
         private bool NeedsFarmRecovery()
@@ -548,6 +580,8 @@ namespace Aevareth.UI
                 SetText(_enemyStatus,_battle.EnemyStatusSummary);
                 SetText(_playerStatus, _battle.PlayerStatusSummary);
             }
+            if (_encounter?.Enemy != null) AevarethUiSkin.ApplyElementLabel(_enemyName, _encounter.Enemy.Element.ToString());
+            if (_playerMonster != null) AevarethUiSkin.ApplyElementLabel(_playerName, _playerMonster.Element.ToString());
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
             SetFill(_energyFill, _battle.PlayerEnergy, _battle.PlayerMaxEnergy);
             if (_skillPanel != null && _skillPanel.IsOpen) _skillPanel.Refresh();

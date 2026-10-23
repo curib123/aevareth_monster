@@ -1,8 +1,9 @@
 # Aevareth original UI asset sources
 
 This directory reproduces the new UI kit under `Assets/_Aevareth/Content/UI`.
-It does not replace or modify the existing production artwork, skill runes,
-monster art, character art, map paintings, environment art, or audio.
+It owns the generated decorative UI and the 120 replacement skill runes.
+The explicit migration tool applies exact Sprite references and retires old
+decorative UI only; monster, character, map/environment art and battle audio remain unchanged.
 
 The artwork consists entirely of original procedural vector geometry. The logo
 uses custom vector letterforms rather than a font. The cues use analytic tone
@@ -11,10 +12,9 @@ art license is asserted or required by this source record.
 
 ## Regeneration
 
-Requirements: Python 3.10 or later, NumPy, Pillow, and either CairoSVG or the
-Inkscape command line. The generator selects CairoSVG when present and otherwise
-uses Inkscape. The committed render was produced with Inkscape. The only system
-font access is for labels in the two non-production contact sheets; no font file
+Requirements: Python 3.10 or later, NumPy, Pillow, and the Inkscape command line. The base-kit renderer also supports CairoSVG,
+but the utility and per-skill subcatalogs use Inkscape. The committed render was produced with Inkscape. The only system
+font access is for labels in the four non-production contact sheets; no font file
 is copied into the project and no sprite uses font rendering.
 
 ```bash
@@ -22,7 +22,7 @@ python tools/ui-art/generate_ui_assets.py --renderer inkscape
 python tools/ui-art/generate_ui_assets.py --validate-only
 ```
 
-After changing the manifest or reusable component contract, the additive integration
+After changing the manifest or reusable component contract, the shared integration
 sources can be regenerated explicitly from the repository root:
 
 ```bash
@@ -88,7 +88,7 @@ is installed by this generator.
 - Progress fill and shield sprites are white so gameplay presenters can tint
   them. Retain the authoritative gameplay value and semantic color handling.
 - The ten skill frames contain a dark center, element edge accent, and gold
-  corner detailing. Keep the original rune art, live labels, cooldowns, finite
+  corner detailing. Use the per-skill replacement rune; retain live labels, cooldowns, finite
   uses, and commands over these backgrounds.
 - Element medallions have different symbols as well as different colors.
   Runtime labels remain required where the element name matters.
@@ -108,7 +108,7 @@ reward/capture/purchase sound until its authoritative operation succeeds.
 
 ## Review evidence and limits
 
-`validation_report.json` records static file validation. The two sheets in
+`validation_report.json` records static file validation. The four sheets in
 `previews/` show the delivered PNGs against a UI-review background and are
 explicitly marked as asset contact sheets, not Unity screenshots.
 
@@ -119,3 +119,18 @@ not verify Unity import, SpriteAtlas packing, scene use, actual nine-slice
 rendering, in-game readability, controller focus, touch behavior, subjective
 audio quality, mix balance, or performance. Those remain separate integration
 and device-review tasks.
+
+## Applied migration and source ownership
+
+The complete catalog has 211 PNG/SVG pairs and 17 cues. The main generator invokes
+`generate_ui_utilities.py` and `generate_skill_runes.py`, then merges their catalogs
+through `merge_ui_manifests.py`. Each subgenerator owns its own fragment/exports.
+The main theme builder consumes the merged catalog. Preserve stable paths/GUIDs.
+
+`apply_ui_scene_surfaces.py --apply` changes only admitted Image appearance in
+existing scenes. `migrate_legacy_ui.py --apply` changes exact external Sprite pairs;
+`--retire` requires a complete reference scan with zero old references before
+removing the explicit 127 PNG/meta pairs. Read `UI_MIGRATION_REPORT.md` first.
+Scene builders now require generated exports and apply the shared theme before
+saving, so rebuilding cannot regenerate retired artwork. Always run builders in
+an isolated Unity validation project, with original LFS content restored.

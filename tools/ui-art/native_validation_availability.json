@@ -1,0 +1,18 @@
+{
+  "executables": {
+    "Unity": null,
+    "unity": null,
+    "UnityHub": null,
+    "dotnet": null,
+    "csc": null,
+    "mcs": null,
+    "adb": null,
+    "gradle": null
+  },
+  "unityEditMode": "not run",
+  "unityPlayMode": "not run",
+  "playerBuild": "not run",
+  "unityRenderedScreenshots": "not captured",
+  "deviceAcceptance": "not run",
+  "reason": "Unity Editor and native compiler/platform toolchain unavailable in this workspace"
+}

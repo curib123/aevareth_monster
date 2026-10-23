@@ -34,6 +34,7 @@ namespace Aevareth.UI
         private MapDefinition _current, _inspected;
         private bool _revealMonsters, _available = true, _walking;
         private float _avatarTime;
+        private Vector2 _lastLayoutSize;
 
         public bool IsOpen => gameObject.activeSelf;
         public MapDefinition InspectedMap => _inspected;
@@ -43,10 +44,95 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            ApplyLayout();
             if (_recenterButton != null) _recenterButton.onClick.AddListener(Recenter);
             if (_enterButton != null) _enterButton.onClick.AddListener(EnterInspected);
             if (_homeButton != null) _homeButton.onClick.AddListener(Home);
             if (_companionsButton != null) _companionsButton.onClick.AddListener(Companions);
+        }
+
+        private void LateUpdate()
+        {
+            RectTransform parent = transform.parent as RectTransform;
+            if (parent != null && parent.rect.size != _lastLayoutSize) ApplyLayout();
+        }
+
+        public void ApplyLayout()
+        {
+            RectTransform root = transform as RectTransform;
+            RectTransform parent = transform.parent as RectTransform;
+            if (root == null || parent == null || parent.rect.width <= 0f || parent.rect.height <= 0f) return;
+            Vector2 size = parent.rect.size;
+            Vector2 inspectedPoint = Vector2.zero;
+            bool preserveCenter = _worldScroll != null && _worldScroll.viewport != null && _worldScroll.content != null &&
+                _lastLayoutSize != Vector2.zero;
+            if (preserveCenter) inspectedPoint = (_worldScroll.viewport.rect.size * .5f - _worldScroll.content.anchoredPosition) /
+                Mathf.Max(.01f, _worldScroll.content.localScale.x);
+            PortraitResponsiveLayout.Stretch(root);
+            PortraitResponsiveLayout.Stretch(_chromeHeader);
+            if (_controls != null) PortraitResponsiveLayout.Stretch((RectTransform)_controls.transform);
+            float width = size.x, height = size.y;
+            if (_chromeHeader != null)
+            {
+                PlaceNamed(_chromeHeader, "World Selection Eyebrow", width * .5f, height - 52f, width - 80f, 38f);
+                PlaceNamed(_chromeHeader, "World Selection Heading", width * .5f, height - 122f, width - 64f, 70f);
+                PlaceNamed(_chromeHeader, "World Selection Invitation", width * .5f, height - 185f, width - 80f, 54f);
+            }
+            const float viewportBottom = 738f;
+            float viewportHeight = height - viewportBottom - 230f;
+            if (_worldScroll != null && _worldScroll.viewport != null)
+            {
+                PortraitResponsiveLayout.Place((RectTransform)_worldScroll.transform, width * .5f,
+                    viewportBottom + viewportHeight * .5f, width, viewportHeight);
+                if (_worldScroll.content != null)
+                {
+                    Vector2 terrain = _worldScroll.content.rect.size;
+                    float scale = Mathf.Max(.75f, Mathf.Max(width / terrain.x, viewportHeight / terrain.y));
+                    _worldScroll.content.localScale = Vector3.one * scale;
+                }
+            }
+            if (_chromeGuide != null)
+            {
+                RectTransform guide = _chromeGuide.rectTransform;
+                float guideWidth = width - 80f;
+                PortraitResponsiveLayout.Place(guide, width * .5f, 410f, guideWidth, 500f);
+                PlaceNamed(guide, "World Details Eyebrow", guideWidth * .5f, 465f, guideWidth - 100f, 28f);
+                if (_title != null) PortraitResponsiveLayout.Place(_title.rectTransform, guideWidth * .5f, 423f, guideWidth - 80f, 52f);
+                if (_description != null) PortraitResponsiveLayout.Place(_description.rectTransform, guideWidth * .5f, 356f, guideWidth - 100f, 100f);
+                if (_status != null) PortraitResponsiveLayout.Place(_status.rectTransform, guideWidth * .5f, 285f, guideWidth - 90f, 52f);
+                if (_discovery != null) PortraitResponsiveLayout.Place(_discovery.rectTransform, guideWidth * .5f, 238f, guideWidth - 100f, 30f);
+                float column = (guideWidth - 76f) / 5f;
+                for (int i = 0; i < _portraits.Length; i++)
+                {
+                    float x = 38f + column * (i + .5f);
+                    if (_portraits[i] != null) PortraitResponsiveLayout.Place(_portraits[i].transform.parent as RectTransform, x, 142f, 150f, 128f);
+                    if (i < _names.Length && _names[i] != null) PortraitResponsiveLayout.Place(_names[i].rectTransform, x, 48f, column - 10f, 52f);
+                }
+            }
+            if (_feedback != null) PortraitResponsiveLayout.Place(_feedback.rectTransform, width * .5f, 700f, width - 80f, 52f);
+            float buttonGap = 18f, side = 32f, available = width - side * 2f - buttonGap * 2f;
+            float homeWidth = available * .28f, enterWidth = available * .4f, companionWidth = available * .32f;
+            PlaceButton(_homeButton, side + homeWidth * .5f, 80f, homeWidth, 132f);
+            PlaceButton(_enterButton, side + homeWidth + buttonGap + enterWidth * .5f, 80f, enterWidth, 132f);
+            PlaceButton(_companionsButton, width - side - companionWidth * .5f, 80f, companionWidth, 132f);
+            PlaceButton(_recenterButton, width - 172f, height - 310f, 280f, 132f);
+            _lastLayoutSize = size;
+            if (_worldScroll != null && _worldScroll.content != null && _worldScroll.viewport != null)
+            {
+                _worldScroll.viewport.ForceUpdateRectTransforms();
+                SetCameraOffset(preserveCenter ? _worldScroll.viewport.rect.size * .5f - inspectedPoint * _worldScroll.content.localScale.x : _worldScroll.content.anchoredPosition);
+            }
+        }
+
+        private static void PlaceNamed(RectTransform parent, string name, float x, float y, float width, float height) =>
+            PortraitResponsiveLayout.Place(parent.Find(name) as RectTransform, x, y, width, height);
+
+        private static void PlaceButton(Button button, float x, float y, float width, float height)
+        {
+            if (button == null) return;
+            PortraitResponsiveLayout.Place((RectTransform)button.transform, x, y, width, height);
+            Text label = button.GetComponentInChildren<Text>(true);
+            if (label != null) PortraitResponsiveLayout.Place(label.rectTransform, width * .5f, height * .5f, width - 28f, height - 20f);
         }
         private void OnDisable()
         {

@@ -7,6 +7,22 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def usage(identifier):
+    if identifier.startswith('rune_'):
+        return 'Exact existing skill: rune catalog, battle skill presentation prefab and skill UI'
+    if identifier.startswith('element_'):
+        return 'Existing collection/training/Codex/field-state labels; theme'
+    if identifier.startswith('frame_'):
+        return 'Collection/training/Codex selection, lock and equipped state; reusable frames'
+    if identifier.startswith('stat_'):
+        return 'Read-only training/stat labels'
+    if identifier in ('brand_logo', 'brand_emblem'):
+        return 'Live onboarding and map branding'
+    if identifier == 'readability_gradient':
+        return 'Existing screen readability overlays, same alpha/orientation semantics'
+    if identifier == 'state_node':
+        return 'Existing tintable circular map markers and masks'
+    if identifier.startswith('ornament_'):
+        return 'Committed battle/progression results; no reward authority'
     if identifier.startswith('skill_frame_'):
         return 'Live battle skill cards; element chosen by existing move state'
     return {
@@ -42,7 +58,7 @@ def animation(identifier):
     if identifier.startswith('skill_frame_'):
         return 'Existing battle card motion retained; no transaction callbacks'
     if identifier.startswith('ornament_'):
-        return 'Unbound; show only after committed progression/outcome'
+        return 'Presented only after committed battle/progression state; existing sequence timing retained'
     if identifier in ('state_loading', 'state_save'):
         return 'Unbound; host must supply real loading/save state'
     return 'Static; host may use cosmetic fade; no animation is required by the asset'
@@ -82,14 +98,14 @@ def build():
         lines.append('| ' + ' | '.join(values) + ' |')
     lines += ['', '## Original audio exports', '',
               'Click/cancel feedback and settings opening are connected through the shared UI voice. '
-              'Other cues are supplied for presenter integration; their presence does not imply a purchase, '
-              'capture, reward or quest event is newly bound. Existing battle/progression SFX are retained.', '',
+              'Training confirmations and committed battle outcomes also use semantic cues. Other cues remain reusable; '
+              'no purchase or quest-claim command is invented. Existing battle/progression SFX are retained.', '',
               '| Name | Category | Unity path | Source | Format / resolution | Status | Use | Animation / trigger | Import | Provenance | Tests |',
               '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
     for a in data['audio']:
         values = [a['id'], 'Audio', f"`{a['path']}`", '`tools/ui-art/generate_ui_assets.py` + manifest recipe',
                   'WAV / mono 44.1 kHz / 16-bit', 'PC',
-                  'Live native click/cancel/settings feedback' if a['id'] in ('ui_click', 'ui_cancel', 'ui_open') else 'Reusable cue; not newly bound to a domain event',
+                  'Bound to existing accepted UI action or committed battle result' if a['id'] in ('ui_click', 'ui_cancel', 'ui_open', 'ui_confirm', 'ui_skill', 'ui_victory', 'ui_defeat', 'ui_capture_success') else 'Reusable cue; not newly bound to a domain event',
                   'Shared bounded voice; mute/UI volume; only accepted actions', 'I2', 'P2', 'T2']
         lines.append('| ' + ' | '.join(values) + ' |')
     lines += ['', '## Reusable native Unity assets', '',
@@ -105,10 +121,11 @@ def build():
                   'Native import pending; YAML graph/reference checks passed', 'Original authored prefab + P1 sprites; existing Unity UI/font resources']
         lines.append('| ' + ' | '.join(values) + ' |')
     lines += ['| AevarethUiTheme | Theme | `Assets/_Aevareth/Content/UI/Theme/Resources/Aevareth/UI/AevarethUiTheme.asset` | '
-              '`tools/ui-art/build_ui_theme.py` | ScriptableObject YAML / 89 sprites, 17 cues | RF / shared runtime theme | '
+              f'`tools/ui-art/build_ui_theme.py` | ScriptableObject YAML / {len(data["assets"])} sprites, 17 cues | RF / shared runtime theme | '
               'Central motion tokens | Native import pending; serialized references checked | Original configuration |', '',
               '## Retained and unavailable categories', '',
-              'All incoming production art, UI art, fonts, scenes, audio and catalogs remain in place. '
+              'Protected creature, character, world/arena/environment art and fonts remain unchanged. Exactly 127 '
+              'superseded decorative UI PNGs and metadata are retired after Sprite-reference migration; see UI_MIGRATION_REPORT.md. '
               'See `UI_ASSET_INVENTORY.md` for the incoming tree inventory and absent domain systems. '
               'New elemental symbols include Poison/Psychic as required by the actual ten-element game. '
               'Land resolves from the existing Grass enum without data migration.', '',

@@ -31,6 +31,9 @@ namespace Aevareth.UI
         private Vector2 _lastDisplay;
         private Rect _lastSafeArea;
         private bool _hasApplied;
+        private Vector2 _lastBackgroundSize;
+        private Image _coverImage;
+        private Sprite _lastCoverSprite;
 
         private void OnEnable()
         {
@@ -41,11 +44,12 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             // SanctuaryScreen owns resize-aware farm layout. Avoid forcing its canvas every frame.
-            if (TryGetComponent<SanctuaryScreen>(out _)) return;
+            if (TryGetComponent<SanctuaryScreen>(out _)) { ApplyBackgroundLayout(); return; }
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
-                display != _lastDisplay || safeArea != _lastSafeArea))
+                display != _lastDisplay || safeArea != _lastSafeArea ||
+                (_coverImage != null && _coverImage.sprite != _lastCoverSprite)))
                 ApplyLayout();
         }
 
@@ -61,31 +65,16 @@ namespace Aevareth.UI
             if (canvasSize.x <= 0 || canvasSize.y <= 0 || display.x <= 0 || display.y <= 0)
                 return;
 
-            _safeArea.anchorMin = new Vector2(Mathf.Clamp01(safeArea.xMin / display.x),
-                Mathf.Clamp01(safeArea.yMin / display.y));
-            _safeArea.anchorMax = new Vector2(Mathf.Clamp01(safeArea.xMax / display.x),
-                Mathf.Clamp01(safeArea.yMax / display.y));
-            _safeArea.offsetMin = _safeArea.offsetMax = Vector2.zero;
-            Vector2 safeSize = Vector2.Scale(canvasSize, _safeArea.anchorMax - _safeArea.anchorMin);
-            if (safeSize.x <= 0 || safeSize.y <= 0)
+            PortraitResponsiveMetrics metrics = PortraitResponsiveLayout.Calculate(canvasSize, display, safeArea);
+            PortraitResponsiveLayout.ApplyRoot(_safeArea, metrics);
+            if (metrics.LogicalSize.x <= 0 || metrics.LogicalSize.y <= 0)
                 return;
 
-            Image cover = _background.GetComponent<Image>();
-            float aspect = cover != null && cover.sprite != null
-                ? cover.sprite.rect.width / cover.sprite.rect.height : 9f / 16f;
-            float coverWidth = Mathf.Max(canvasSize.x, canvasSize.y * aspect);
-            _background.anchorMin = _background.anchorMax = new Vector2(0.5f, 0.5f);
-            _background.pivot = new Vector2(0.5f, 0.5f);
-            _background.anchoredPosition = Vector2.zero;
-            _background.sizeDelta = new Vector2(coverWidth, coverWidth / aspect);
+            ApplyBackgroundLayout();
 
-            // Keep one portrait composition, including inside wide Editor test viewports.
-            float maxAspect = safeSize.x > safeSize.y ? 9f / 16f : 0.75f;
-            float width = Mathf.Min(safeSize.x, safeSize.y * maxAspect);
-            float height = Mathf.Min(safeSize.y, width * 2f);
-            float originX = (safeSize.x - width) * 0.5f;
-            float originY = (safeSize.y - height) * 0.5f;
-            float unit = Mathf.Min(width / 1080f, height / 1920f);
+            float width = metrics.LogicalSize.x;
+            float height = metrics.LogicalSize.y;
+            const float originX = 0f, originY = 0f, unit = 1f;
             float inset = 64f * unit;
             float contentWidth = width - inset * 2f;
 
@@ -129,9 +118,9 @@ namespace Aevareth.UI
             Place(_errorLabel, originX, originY, width * 0.5f,
                 60f * unit, contentWidth, 44f * unit);
 
-            Vector2 safeOrigin = Vector2.Scale(canvasSize, _safeArea.anchorMin);
-            Place(_collectionPanel, originX + safeOrigin.x, originY + safeOrigin.y,
-                width * 0.5f, height * 0.5f, contentWidth, height - inset * 2f);
+            PortraitResponsiveLayout.FitPanel(_collectionPanel, metrics.ContentRect, metrics.Scale,
+                metrics.LogicalSize - Vector2.one * 64f);
+            PortraitResponsiveLayout.LayoutCollectionPanel(_collectionPanel);
 
             _lastSize = canvasSize;
             _lastDisplay = display;
@@ -139,10 +128,27 @@ namespace Aevareth.UI
             _hasApplied = true;
         }
 
+        public void ApplyBackgroundLayout()
+        {
+            CacheCanvas();
+            if (_background == null || _canvasRect == null) return;
+            Vector2 size = _canvasRect.rect.size;
+            Sprite sprite = _coverImage != null ? _coverImage.sprite : null;
+            if (size.x <= 0f || size.y <= 0f || (size == _lastBackgroundSize && sprite == _lastCoverSprite)) return;
+            float aspect = sprite != null ? sprite.rect.width / sprite.rect.height : 9f / 16f;
+            float width = Mathf.Max(size.x, size.y * aspect);
+            _background.anchorMin = _background.anchorMax = Vector2.one * .5f;
+            _background.pivot = Vector2.one * .5f;
+            _background.anchoredPosition = Vector2.zero;
+            _background.sizeDelta = new Vector2(width, width / aspect);
+            _lastBackgroundSize = size; _lastCoverSprite = sprite;
+        }
+
         private void CacheCanvas()
         {
             if (_canvas == null) _canvas = GetComponent<Canvas>();
             if (_canvasRect == null) _canvasRect = transform as RectTransform;
+            if (_coverImage == null && _background != null) _coverImage = _background.GetComponent<Image>();
         }
 
         private void GetDisplayBounds(out Vector2 display, out Rect safeArea)

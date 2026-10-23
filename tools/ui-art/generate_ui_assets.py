@@ -637,6 +637,12 @@ def main() -> None:
     renderer_version=subprocess.run(["inkscape","--version"],capture_output=True,text=True,check=True).stdout.strip() if RENDERER=="inkscape" else cairosvg.__version__
     make_panels();make_buttons();make_bars();make_elements();make_icons();make_frames();make_ornaments();make_branding();make_audio();make_previews()
     data={"schemaVersion":1,"name":"Aevareth Original UI Kit","generator":"tools/ui-art/generate_ui_assets.py","renderer":RENDERER,"generationEnvironment":{"python":sys.version.split()[0],"numpy":np.__version__,"pillow":PILLOW_VERSION,"renderer":renderer_version},"palette":{"charcoal":INK,"midnight":NAVY,"antiqueGold":GOLD,"ivory":IVORY},"guidNamespace":str(NAMESPACE),"nineSliceBorderUnits":"Source PNG pixels; named left, bottom, right, top (Unity x,y,z,w)","importStatus":"Pending Unity Editor import and in-game review","assets":ASSETS,"audio":AUDIO,"previews":["tools/ui-art/previews/ui_surfaces_contact_sheet.png","tools/ui-art/previews/ui_symbols_contact_sheet.png"]}
+    # The two authored subcatalogs own their exports; a full rebuild regenerates
+    # them before assembling the complete theme catalog.
+    for generator in ("generate_ui_utilities.py", "generate_skill_runes.py"):
+        subprocess.run([sys.executable, str(HERE / generator)], check=True)
+    from merge_ui_manifests import merge
+    data = merge(data)
     safe_write(MANIFEST,json.dumps(data,indent=2)+"\n")
     report=validate(data);safe_write(HERE/"validation_report.json",json.dumps(report,indent=2)+"\n")
     print(json.dumps({"manifest":relative(MANIFEST),"renderer":RENDERER,**report},indent=2))

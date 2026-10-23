@@ -4,7 +4,7 @@
 
 The new UI vocabulary uses midnight surfaces, antique brass edges, ivory marks, clipped corners and restrained rune geometry. Quiet interiors support the existing painted worlds and detailed creatures. Decoration belongs on panel edges and empty space; controls, state labels and numbers retain a clear reading area.
 
-This is an additive presentation system for the existing native uGUI game. Original monster, character, NPC, map, arena, skill-rune, title-cover and historical UI art remains in `Assets/_Aevareth_Monster_Realm`. New UI art is isolated under `Assets/_Aevareth/Content/UI`. New inventory/shop/rarity symbols are reusable visual vocabulary, not evidence of gameplay systems that do not exist.
+This is the shared presentation system for the existing native uGUI game. Original monster, character, NPC, map, arena and title-cover art remains in `Assets/_Aevareth_Monster_Realm`. Superseded decorative UI and skill-rune sprites are replaced by original exports under `Assets/_Aevareth/Content/UI`; exact identities are documented in `UI_MIGRATION_REPORT.md`. New inventory/shop/rarity symbols are reusable visual vocabulary, not evidence of gameplay systems that do not exist.
 
 Source and provenance are deterministic: `tools/ui-art/generate_ui_assets.py`, original editable SVG files in `tools/ui-art/sources`, and `tools/ui-art/manifest.json`. The PNG exports and original analytic sound synthesis do not require AI image-generation access or a paid asset pack. Raster contact sheets are asset previews, not Unity gameplay screenshots.
 
@@ -54,9 +54,9 @@ The table records muted static-art accents. `AevarethUiTheme.FindElementColor` a
 
 ## Asset catalog
 
-All paths below are relative to `Assets/_Aevareth/Content/UI`. The delivery contains **89 PNG exports, 89 original SVG sources, and 17 WAV cues**. The manifest is the exact machine-readable inventory and hash authority.
+All paths below are relative to `Assets/_Aevareth/Content/UI`. The delivery contains **211 PNG exports, 211 original SVG sources, and 17 WAV cues**. The manifest is the exact machine-readable inventory and hash authority.
 
-The static integration report records 450,509 bytes of PNG data and 831,606 bytes of WAV data. The sprite sources total 5,039,872 pixels, or an estimated 20,159,488 raw RGBA bytes before atlas packing. This estimate excludes Unity overhead and is not a measured player-memory result.
+The current manifest exports 4,592,309 PNG bytes and 831,606 WAV bytes. Sprites total 12,922,624 pixels, or 51,690,496 raw RGBA bytes before packing/compression; this excludes Unity and atlas overhead. Profile the player rather than treating disk size as runtime memory.
 
 | Group | Names | Export size | Slice border |
 | --- | --- | --- | --- |
@@ -122,3 +122,13 @@ Settings and Help are reachable from Home through `AevarethSettingsPanel` and mu
 Check visual hierarchy at 540×960, 1080×1920, a tall phone ratio, tablet and wide desktop host while preserving the portrait game frame. Exercise safe-area cutouts, mouse hover, keyboard/controller focus, touch, disabled states, long labels, nested modal cancel, sound off, zero UI volume, reduced motion and reduced flash. Inspect actual screen captures and audio in an isolated Unity project with a disposable save identity.
 
 Source/asset static checks and contact sheets can be completed here. Unity compilation, actual imports/sprite slicing, prefab deserialization, in-game rendering, audio audition, touch-device behavior, memory and frame-time checks are not certified by this document. See `UI_IMPLEMENTATION_PLAN.md` for file ownership and acceptance work.
+
+## Responsive portrait contract
+
+`PortraitResponsiveLayout` calculates safe canvas bounds and uniform logical coordinates. Portrait scale is the smaller of safe width/1080 and safe height/1760. Content fills the entire safe area: ordinary tall phones keep 1080 logical width and gain height, while short/tablet portraits gain width. Layouts must use the computed width/height rather than assume 1920. A wide desktop host gets a centered 1080×1920 portrait frame. Backgrounds use aspect-preserving cover against full canvas bounds.
+
+Only the outer content owner applies the physical safe-area inset; nested collection/training/modal panels use their parent's already-safe logical bounds. Fixed headers and action docks stay separated; lists expand between them. Graphics never stretch nonuniformly. Existing modal guards own input. RenderTexture previews use target dimensions rather than host Screen.safeArea.
+
+The 120 ability runes each combine a distinct central glyph, a shared elemental sigil and a role crest. Rune IDs retain exact existing skill IDs, including grass-prefixed saved/content IDs. The tintable white `state_node` remains compatible with circle masks and state tinting. `readability_gradient` has a transparent upper edge and darker lower edge; existing rotations/alpha are retained.
+
+Battle preserves an internal 1080×1920 arena coordinate space for original painted ground contacts and skill choreography. A uniform arena transform fits the presentation envelope between the responsive HUD and bottom controls; the outer backdrop covers the display. Capture and damage overlays project arena points into their own parent space. Short/tablet portraits can expose ambient margins around the fitted arena; native visual review remains required.

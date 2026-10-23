@@ -77,6 +77,7 @@ namespace Aevareth.UI
         public void Hide()
         {
             StopAllCoroutines(); _records.Clear(); ResetTransient(); Phase = ProgressionPhase.Hidden;
+            if (_phaseLabel != null) AevarethUiSkin.SetOutcomeOrnament(_phaseLabel.transform, null);
             gameObject.SetActive(false);
         }
         public void SkipAnimation()
@@ -177,6 +178,12 @@ namespace Aevareth.UI
         private void SetPhase(ProgressionPhase phase, string text)
         {
             Phase = phase; Set(_phaseLabel, text);
+            // Receipts drive these phases. The existing level/evolution audio and
+            // animation remain their single owner; no duplicate cue is added here.
+            if (_phaseLabel != null) AevarethUiSkin.SetOutcomeOrnament(_phaseLabel.transform,
+                phase == ProgressionPhase.LevelUp ? "ornament_levelup" :
+                phase == ProgressionPhase.Evolution || phase == ProgressionPhase.EvolutionComplete ? "ornament_evolution" :
+                phase == ProgressionPhase.SkillUnlocked ? "ornament_reward" : null);
             if (_advance == null) return;
             _advance.gameObject.SetActive(IsPlaying);
             _advance.interactable = IsPlaying;
