@@ -133,6 +133,7 @@ namespace Aevareth.UI
             ApplyBranding(root, theme);
             ApplyNavigationIcons(root, theme);
             ApplyStaticIcons(root, theme);
+            BattleHudStyle.Apply(root);
             return applied;
         }
 

@@ -1848,11 +1848,8 @@ namespace Aevareth.Tests.PlayMode
                     .GetComponentsInChildren<Text>().Select(text => text.text));
                 Assert.That(label, Does.Contain(state.Skills[index].DisplayName));
                 Assert.That(label, Does.Contain(state.Skills[index].MaxUses + "/" + state.Skills[index].MaxUses));
-                if (state.Skills[index].Kind == SkillKind.Buff)
-                    Assert.That(label, Does.Contain(state.Skills[index].Status.ToString()));
-                else if (state.Skills[index].Kind == SkillKind.Shield)
-                    Assert.That(label, Does.Contain("Shield"));
-                else Assert.That(label, Does.Contain(state.PreviewSkillDamage(index).ToString()));
+                Assert.That(FindButton("BattleMoveButton" + index).GetComponentsInChildren<Text>()
+                    .Count(text => !string.IsNullOrEmpty(text.text)), Is.EqualTo(2), "Cards show only name and live uses while ready.");
             }
             int damage = state.PreviewSkillDamage(1);
             yield return Click(FindButton("BattleMoveButton1"));
@@ -1884,20 +1881,48 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator InlineBattleNavigationReachesAndKeepsPresentationControls()
+        public IEnumerator InlineBattleNavigationReachesAllCardsAndVisibleActions()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
             yield return OpenWildBattle(MapElement.Grass);
             EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
             yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleSoundButton").gameObject));
-            yield return null;
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleSoundButton").gameObject));
-            yield return PressCollectionKey(Key.RightArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMotionButton").gameObject));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
+            for (int i=1;i<4;i++)
+            {
+                yield return PressCollectionKey(Key.RightArrow);
+                Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton"+i).gameObject));
+            }
             yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));
+            yield return PressCollectionKey(Key.LeftArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
+            yield return PressCollectionKey(Key.UpArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton1").gameObject));
             Assert.That(CurrentBattleScreen().State.TurnNumber,Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator InlineNavigationStillReachesCaptureAfterCompletingAMove()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenWildBattle(MapElement.Grass);
+            BattleState state = CurrentBattleScreen().State;
+            yield return Click(FindButton("BattleMoveButton0"));
+            yield return WaitForBattleAction();
+            Assert.That(state.IsOver, Is.False, "The first wild encounter must survive this opening move.");
+            Assert.That(FindButton("BattleCaptureButton").interactable, Is.True);
+            EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
+            yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,
+                Is.SameAs(FindButton("BattleCaptureButton").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,
+                Is.SameAs(FindButton("BattleRetreatButton").gameObject));
+            yield return PressCollectionKey(Key.LeftArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,
+                Is.SameAs(FindButton("BattleCaptureButton").gameObject));
+            Assert.That(state.TurnNumber, Is.EqualTo(1), "Navigating the actions must not advance combat.");
         }
 
         [UnityTest]
@@ -1914,7 +1939,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 var button=FindButton("BattleMoveButton"+i,false);
                 Assert.That(button.gameObject.activeInHierarchy,Is.True); Assert.That(button.interactable,Is.False);
-                Assert.That(button.GetComponentsInChildren<Text>().Single(t=>t.name=="SkillAvailability").text,Does.Contain("Empty"));
+                Assert.That(button.GetComponentsInChildren<Text>().Single(t=>t.name=="SkillAvailability").text,Does.Contain("EMPTY"));
             }
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.Zero);
             yield return Click(FindButton("BattleRetreatButton")); yield return WaitForBattleAction();
@@ -1942,7 +1967,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return PressCollectionKey(Key.DownArrow);
                 GameObject selected=EventSystem.current.currentSelectedGameObject;
-                Assert.That(selected.transform.IsChildOf(panel.transform) || selected.name=="BattleCaptureButton" || selected.name=="BattleRetreatButton" || selected.name=="BattleSoundButton" || selected.name=="BattleMotionButton",Is.True);
+                Assert.That(selected.transform.IsChildOf(panel.transform) || selected.name=="BattleCaptureButton" || selected.name=="BattleRetreatButton",Is.True);
             }
             yield return PressCollectionKey(Key.Escape);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));

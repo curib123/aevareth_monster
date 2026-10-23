@@ -40,25 +40,19 @@ namespace Aevareth.UI
                 return;
             }
             BattleSkill skill = battle.Skills[slot];
-            var face=GetComponent<Image>();
-            Sprite themedFrame = AevarethUiRuntime.Theme != null
-                ? AevarethUiRuntime.Theme.FindSprite(AevarethUiSkin.ElementFrameId(skill.Element.ToString())) : null;
-            if (face != null && themedFrame != null)
-            { face.color = Color.white; face.sprite = themedFrame; face.type = Image.Type.Sliced; face.pixelsPerUnitMultiplier = 1f; }
-            else if(face!=null && (int)skill.Element<_elementFrames.Length)
-            { face.color=Color.white; face.sprite=_elementFrames[(int)skill.Element]; face.type=Image.Type.Sliced; face.pixelsPerUnitMultiplier=3f; }
+            BattleHudStyle.ApplyCard(GetComponent<Button>(), skill);
             bool available = battle.CanUseSkill(slot) && !selecting;
             Color element = BattleSkillGraphic.ElementColor(skill.Element);
             if (_elementAccent != null) _elementAccent.color = new Color(element.r, element.g, element.b, available ? 0.85f : 0.45f);
             if (_rune != null)
             {
                 BattleSkillPresentation presentation = catalog != null ? catalog.Find(skill.Id) : null;
-                _rune.sprite = presentation != null ? presentation.Artwork : null;
+                _rune.sprite = BattleHudStyle.SkillArtwork(skill.Id) ?? (presentation != null ? presentation.Artwork : null);
                 _rune.enabled = _rune.sprite != null;
-                _rune.color = Color.white;
+                _rune.color = available ? Color.white : new Color(.62f, .62f, .62f, 1f);
             }
             Set(_name, skill.DisplayName, Ivory);
-            Set(_cost, battle.GetSkillUses(slot) + "/" + skill.MaxUses, Gold);
+            Set(_cost, battle.GetSkillUses(slot) + "/" + skill.MaxUses, Ivory);
             Set(_metadata, Elements.DisplayName(skill.Element).ToUpperInvariant() + " · " + skill.Role.ToString().ToUpperInvariant(), Quiet);
             Set(_effect, EffectHint(skill, battle.PreviewSkillDamage(slot), battle.PlayerMaxHp), Ivory);
             string affinity = AffinityHint(skill, battle.EnemyElement);
@@ -66,7 +60,10 @@ namespace Aevareth.UI
             bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             Set(_affinity, affinity, self ? Gold : effectiveness > 100 ? Advantage : effectiveness < 100 ? Resisted : Quiet);
             // Availability stays opaque. Button tint changes the frame only, so disabled reasons remain readable.
-            Set(_availability, AvailabilityHint(battle, slot, selecting), available ? Quiet : Ivory);
+            int cooldown = battle.GetSkillCooldown(slot);
+            Set(_availability, battle.GetSkillUses(slot) <= 0 ? "EMPTY" : cooldown > 0 ? "CD " + cooldown : string.Empty, Ivory);
+            if (_availability != null) _availability.gameObject.SetActive(!battle.IsOver && !selecting &&
+                (battle.GetSkillUses(slot) <= 0 || cooldown > 0));
         }
 
         public static string EffectHint(BattleSkill skill, int normalHitDamage, int maximumHp)

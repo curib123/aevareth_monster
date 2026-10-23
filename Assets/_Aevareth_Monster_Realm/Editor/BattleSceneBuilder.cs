@@ -55,7 +55,7 @@ namespace Aevareth.Editor
                 // The arena shares the portrait composition with the fighters; the outer
                 // environment remains an ambient fill for tablet and landscape displays.
                 background.sprite = map.BattleArt;
-                background.color = new Color(0.12f, 0.17f, 0.23f, 1f);
+                background.color = Color.white;
                 RectTransform arena = CreateRect("Battle Arena", content);
                 Stretch(arena);
                 Image stageBackground = CreateImage("Battle Stage Environment", arena, map.BattleArt);
@@ -271,11 +271,12 @@ namespace Aevareth.Editor
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EventSystem events = UnityEngine.Object.FindFirstObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;
-                stageLayout.Configure(map, enemy, player);
+                screen.PreviewBattle(map, enemy, player, true);
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();
                 Canvas.ForceUpdateCanvases();
                 EnsureFolder("Assets/_Aevareth_Monster_Realm/Scenes/Battle");
                 FantasyUiStyle.ApplyToScene(scene);
+                BattleHudStyle.Apply(canvas.transform);
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
             finally
@@ -320,25 +321,25 @@ namespace Aevareth.Editor
         private static BattleSkillPanel SkillPanel(RectTransform parent,BattleSkillPresentationCatalog catalog,Button capture,Button retreat)
         {
             Image glass=CreateImage("Battle Skill Panel",parent,null);
-            AdventureUiBuilder.Place(glass.rectTransform,540,340,1010,500); glass.color=Color.clear; glass.raycastTarget=false;
+            AdventureUiBuilder.Place(glass.rectTransform,540,376,984,232); glass.color=Color.clear; glass.raycastTarget=false;
             var panel=glass.gameObject.AddComponent<BattleSkillPanel>(); var root=glass.rectTransform;
             Text title=BattleLabel("BattleSkillTitle",root,"EQUIPPED SKILLS",505,480,900,28,22);
             Text energy=BattleLabel("BattleSkillEnergy",root,"MOVE USES",505,480,900,28,22);
             Text hint=BattleLabel("BattleSkillHint",root,"Uses carry between battles. Refill free at the farm.",505,8,960,22,17);
-            title.gameObject.SetActive(false); energy.gameObject.SetActive(false);
+            title.gameObject.SetActive(false); energy.gameObject.SetActive(false); hint.gameObject.SetActive(false);
             var buttons=new Button[4]; var labels=new Text[4]; var cards=new BattleSkillCardView[4];
             Sprite[] frames=FantasyUiStyle.ElementCards();
             for(int i=0;i<4;i++)
             {
-                float x=i%2==0 ? 255 : 755, y=i<2 ? 375 : 140;
-                Button button=ActionButton("BattleMoveButton"+i,root,"Equipped move",x,y,480,218);
+                float x=116.25f+i*250.5f, y=116f;
+                Button button=ActionButton("BattleMoveButton"+i,root,"Equipped move",x,y,232.5f,232);
                 Image face=button.GetComponent<Image>(); face.sprite=frames[0]; face.type=Image.Type.Sliced; face.pixelsPerUnitMultiplier=3f;
                 Text label=button.GetComponentInChildren<Text>(); label.name="BattleMoveLabel"+i;
-                AdventureUiBuilder.Place(label.rectTransform,247,164,226,32); label.alignment=TextAnchor.MiddleLeft;
+                AdventureUiBuilder.Place(label.rectTransform,116.25f,62,218.5f,40); label.alignment=TextAnchor.MiddleCenter;
                 label.fontSize=label.resizeTextMaxSize=27; label.resizeTextMinSize=21; label.supportRichText=false;
-                Image rune=CreateImage("Skill Rune",button.transform,null); AdventureUiBuilder.Place(rune.rectTransform,62,112,80,80); rune.preserveAspect=true;
+                Image rune=CreateImage("Skill Rune",button.transform,null); AdventureUiBuilder.Place(rune.rectTransform,116.25f,147,178,154); rune.preserveAspect=true;
                 Image marker=CreateImage("Element Accent",button.transform,null); marker.enabled=false;
-                Text cost=BattleLabel("SkillCost",button.transform,"25/25",406,164,76,30,24); cost.alignment=TextAnchor.MiddleRight; cost.color=Gold;
+                Text cost=BattleLabel("SkillCost",button.transform,"25/25",116.25f,29,212.5f,33,26); cost.alignment=TextAnchor.MiddleCenter; cost.color=Ivory;
                 Text metadata=BattleLabel("SkillMetadata",button.transform,string.Empty,292,135,330,20,18); metadata.alignment=TextAnchor.MiddleLeft;
                 Text effect=BattleLabel("SkillEffect",button.transform,string.Empty,292,107,330,45,21); effect.alignment=TextAnchor.MiddleLeft; effect.resizeTextMinSize=18;
                 Text affinity=BattleLabel("SkillAffinity",button.transform,string.Empty,292,76,330,20,18); affinity.alignment=TextAnchor.MiddleLeft;

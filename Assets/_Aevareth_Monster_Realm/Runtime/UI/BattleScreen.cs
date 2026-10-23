@@ -203,8 +203,8 @@ namespace Aevareth.UI
             bool isBoss = _encounter.Node.Trigger == NodeTrigger.Boss;
             SetText(_encounterType, isBoss ? "GUARDIAN CHALLENGE" : _encounter.IsTrainer ? "TRAINER CHALLENGE" : "WILD ENCOUNTER");
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
-            SetText(_enemyName, $"{_encounter.Enemy.DisplayName}  Lv. {_battle.EnemyLevel}");
-            SetText(_playerName, $"{player.DisplayName}  Lv. {_battle.PlayerLevel}");
+            SetText(_enemyName, $"{_encounter.Enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
+            SetText(_playerName, $"{player.DisplayName.ToUpperInvariant()}  LV. {_battle.PlayerLevel}");
             SetText(_message, isBoss ? "The Crown Guardian awaits. Show the strength of your bond."
                 : _encounter.IsTrainer
                 ? "A trainer challenges your companion. Choose your move."
@@ -262,6 +262,7 @@ namespace Aevareth.UI
         private IEnumerator PerformAction(BattleAction action, int skillIndex = -1)
         {
             _busy = true;
+            if (_message != null) _message.gameObject.SetActive(false);
             switch (action)
             {
                 case BattleAction.Attack: _battle.Attack(false); break;
@@ -271,6 +272,7 @@ namespace Aevareth.UI
                         _busy = false;
                         Refresh();
                         SetText(_message,_world != null ? _world.LastError : "Return to the farm to recover.");
+                        if (_message != null) _message.gameObject.SetActive(true);
                         yield break;
                     }
                     break;
@@ -580,8 +582,6 @@ namespace Aevareth.UI
                 SetText(_enemyStatus,_battle.EnemyStatusSummary);
                 SetText(_playerStatus, _battle.PlayerStatusSummary);
             }
-            if (_encounter?.Enemy != null) AevarethUiSkin.ApplyElementLabel(_enemyName, _encounter.Enemy.Element.ToString());
-            if (_playerMonster != null) AevarethUiSkin.ApplyElementLabel(_playerName, _playerMonster.Element.ToString());
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
             SetFill(_energyFill, _battle.PlayerEnergy, _battle.PlayerMaxEnergy);
             if (_skillPanel != null && _skillPanel.IsOpen) _skillPanel.Refresh();
@@ -606,11 +606,12 @@ namespace Aevareth.UI
         private void SetControls(bool enabled)
         {
             bool panelOpen = _skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline;
-            if(_skillPanel != null) _skillPanel.SetInteraction(enabled);
             if (_fightButton != null) _fightButton.interactable = enabled && !panelOpen;
             if (_skillButton != null) _skillButton.interactable = enabled;
             if (_captureButton != null) _captureButton.interactable = enabled && !panelOpen && _encounter != null && !_encounter.IsTrainer;
             if (_retreatButton != null) _retreatButton.interactable = enabled && !panelOpen;
+            // The panel rebuilds navigation from the actions' current availability.
+            if (_skillPanel != null) _skillPanel.SetInteraction(enabled);
         }
 
         private void FocusActions(BattleAction? previousAction = null)
@@ -695,8 +696,8 @@ namespace Aevareth.UI
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
             SetText(_encounterType, "WILD ENCOUNTER");
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
-            SetText(_enemyName, enemy.DisplayName + "  Lv. " + _battle.EnemyLevel);
-            SetText(_playerName, player.DisplayName + "  Lv. " + _battle.PlayerLevel);
+            SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
+            SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
             SetText(_message, "Choose one of your four skills. Uses carry between battles; refill free at the farm.");
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
@@ -707,6 +708,10 @@ namespace Aevareth.UI
                 if (showSkills) _skillPanel.Open(null);
             }
             Refresh();
+            // Editor previews have no session encounter; author the visible wild-battle controls enabled.
+            if (_captureButton != null) _captureButton.interactable = !_battle.IsOver;
+            if (_retreatButton != null) _retreatButton.interactable = !_battle.IsOver;
+            if (_skillPanel != null) _skillPanel.SetInteraction(!_battle.IsOver);
         }
 
         /// <summary>Samples the saved-result presentation without creating a session or awarding experience.</summary>

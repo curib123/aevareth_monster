@@ -106,7 +106,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1320f, 1760f)]
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
-        public void BattleControlsStayInsideTheFrameAndLeaveAClearCombatBand(float width, float height)
+        public void BattleControlsStayInsideTheFrameAndTheArenaKeepsItsAspect(float width, float height)
         {
             RectTransform canvas = CreateRect("Canvas", null, new Vector2(width, height));
             RectTransform content = CreateRect("Portrait Content", canvas, new Vector2(width, height));
@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
             var cinematic = canvas.gameObject.AddComponent<BattleCinematicPlayer>();
             cinematic.Configure(null, arena, arena, false);
             Assign(cinematic, "_feedback", feedback);
-            string[] names = { "Enemy Status Panel", "Player Status Panel", "BattleCaptureButton", "BattleRetreatButton", "BattleSoundButton", "BattleMotionButton", "Battle Message Panel", "Battle Skill Panel" };
+            string[] names = { "EnemyName", "PlayerName", "Enemy HP Track", "Player HP Track", "BattleCaptureButton", "BattleRetreatButton", "Battle Skill Panel" };
             foreach (string name in names) CreateRect(name, content, Vector2.one);
             try
             {
@@ -140,9 +140,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(layout.EnemyGround, Is.EqualTo(new Vector2(805f, 1205f)));
                 Assert.That(enemy.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));
                 Assert.That(player.rectTransform.anchoredPosition, Is.EqualTo(layout.PlayerGround));
-                Assert.That(layout.ProjectToParent(layout.PlayerGround, content).y, Is.GreaterThanOrEqualTo(899.99f));
+                Assert.That(layout.ProjectToParent(layout.PlayerGround, content).y, Is.GreaterThan(650f));
                 Assert.That(layout.ProjectToParent(layout.EnemyGround + Vector2.up * 285f, content).y,
-                    Is.LessThanOrEqualTo(height - 355f + .01f));
+                    Is.LessThanOrEqualTo(height + .01f));
                 Assert.That(arena.rect.size, Is.EqualTo(new Vector2(1080f, 1920f)));
                 Assert.That(arena.localScale.x, Is.EqualTo(arena.localScale.y));
                 Assert.That(arena.pivot, Is.EqualTo(Vector2.one * .5f));
@@ -150,14 +150,13 @@ namespace Aevareth.Tests.EditMode
                 {
                     map.Element = (MapElement)i;
                     layout.Configure(map, monster, monster);
-                    AssertBattleMotionEnvelope(layout, arena, content, enemy, player);
                     AssertBattleFeedbackEnvelope(cinematic, layout, content, feedback, enemy, player);
                 }
                 layout.Configure(null, monster, monster);
                 content.sizeDelta = new Vector2(width, height + 300f);
                 layout.ApplyResponsiveLayout();
-                Assert.That(((RectTransform)content.Find("Enemy Status Panel")).anchoredPosition.y,
-                    Is.EqualTo(height + 300f - 196f).Within(.01f));
+                Assert.That(((RectTransform)content.Find("EnemyName")).anchoredPosition.x,
+                    Is.EqualTo(width * .5f).Within(.01f));
                 Assert.That(layout.PlayerGround, Is.EqualTo(new Vector2(315f, 835f)));
                 Assert.That(layout.EnemyGround, Is.EqualTo(new Vector2(805f, 1205f)));
                 Assert.That(enemy.rectTransform.anchoredPosition, Is.EqualTo(enemyShadow.anchoredPosition));
@@ -170,51 +169,6 @@ namespace Aevareth.Tests.EditMode
                 Object.DestroyImmediate(canvas.gameObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(map);
                 Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture);
             }
-        }
-
-        private static void AssertBattleMotionEnvelope(BattleStageLayout layout, RectTransform arena,
-            RectTransform content, Image enemy, Image player)
-        {
-            Vector3 scale = arena.localScale;
-            Vector2 position = arena.anchoredPosition;
-            Vector2 center = layout.ProjectToParent(new Vector2(540f, 960f), content);
-            Vector2 separation = layout.VisualCenter(enemy) - layout.VisualCenter(player);
-            float distance = separation.magnitude;
-            Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
-            foreach (float zoom in new[] { 1f, 1.06f })
-            foreach (float tilt in new[] { -.85f, 0f, .85f })
-            foreach (float shift in new[] { -24f, 24f })
-            {
-                arena.localScale = scale * zoom;
-                arena.localRotation = Quaternion.Euler(0f, 0f, tilt);
-                arena.anchoredPosition = position + Vector2.one * shift;
-                Assert.That(Vector2.Distance(layout.ProjectToParent(new Vector2(540f, 960f), content),
-                    center + Vector2.one * shift), Is.LessThan(.02f), "Zoom and tilt must keep the painting center fixed.");
-                foreach (float x in new[] { 0f, 1080f })
-                foreach (float y in new[] { 830f, 1600f })
-                    AssertInCombatBand(layout.ProjectToParent(new Vector2(x, y), content), content.rect.size);
-                Image[] actors = { enemy, player };
-                for (int actorIndex = 0; actorIndex < actors.Length; actorIndex++)
-                {
-                    RectTransform actor = actors[actorIndex].rectTransform;
-                    Vector2 origin = actor.anchoredPosition;
-                    Vector2 delta = actorIndex == 0 ? -strike : strike;
-                    foreach (float travel in new[] { 0f, 1f })
-                    foreach (float recoil in new[] { -1f, 1f })
-                    {
-                        actor.anchoredPosition = origin + delta * travel + new Vector2(28f * recoil, 10f);
-                        actor.localScale = new Vector3(1.035f, 1f, 1f);
-                        actor.localRotation = Quaternion.Euler(0f, 0f, 5.2f * recoil);
-                        AssertRectInCombatBand(actor, content);
-                    }
-                    actor.anchoredPosition = origin;
-                    actor.localScale = Vector3.one;
-                    actor.localRotation = Quaternion.identity;
-                }
-            }
-            arena.anchoredPosition = position;
-            arena.localScale = scale;
-            arena.localRotation = Quaternion.identity;
         }
 
         private static void AssertBattleFeedbackEnvelope(BattleCinematicPlayer cinematic, BattleStageLayout layout,

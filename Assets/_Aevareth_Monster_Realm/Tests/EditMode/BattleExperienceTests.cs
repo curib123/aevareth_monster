@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredInlineCardsNavigateRowsColumnsUtilitiesAndPreferences()
+        public void AuthoredInlineCardsNavigateOneRowAndVisibleActions()
         {
             Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
             try
@@ -138,17 +138,19 @@ namespace Aevareth.Tests.EditMode
                 Button[] slots = panel.GetComponentsInChildren<Button>(true)
                     .Where(button => button.name.StartsWith("BattleMoveButton")).OrderBy(button => button.name).ToArray();
                 Button close = InScene<Button>(scene).Single(button => button.name == "BattleRetreatButton");
+                Button capture = InScene<Button>(scene).Single(button => button.name == "BattleCaptureButton");
                 Button sound = InScene<Button>(scene).Single(button => button.name == "BattleSoundButton");
                 Button motion = InScene<Button>(scene).Single(button => button.name == "BattleMotionButton");
                 Assert.That(slots, Has.Length.EqualTo(4));
                 Assert.That(slots[0].navigation.selectOnRight, Is.SameAs(slots[1]));
-                Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(slots[2]));
-                Assert.That(slots[2].navigation.selectOnUp, Is.SameAs(slots[0]));
+                Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(capture));
+                Assert.That(slots[2].navigation.selectOnUp, Is.Null);
                 Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
-                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[3]));
-                Assert.That(close.navigation.selectOnDown, Is.SameAs(motion));
-                Assert.That(motion.navigation.selectOnDown, Is.SameAs(slots[1]));
-                Assert.That(slots[0].navigation.selectOnUp, Is.SameAs(sound));
+                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[2]));
+                Assert.That(close.navigation.selectOnDown, Is.Null);
+                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[1]));
+                Assert.That(sound.gameObject.activeSelf, Is.False); Assert.That(motion.gameObject.activeSelf, Is.False);
+                Assert.That(slots[0].navigation.selectOnUp, Is.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

@@ -32,6 +32,7 @@ namespace Aevareth.UI
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
         private Vector2 _lastLayoutSize;
+        private Rect _lastDisplayBounds;
         private bool _configured;
         public Vector2 EnemyGround { get; private set; }
         public Vector2 PlayerGround { get; private set; }
@@ -62,7 +63,8 @@ namespace Aevareth.UI
             RectTransform content = arena != null ? arena.parent as RectTransform : null;
             if (content == null || content.rect.width <= 0f || content.rect.height <= 0f) return;
             Vector2 size = content.rect.size;
-            if (size == _lastLayoutSize) return;
+            Rect displayBounds = DisplayBounds(arena, size);
+            if (size == _lastLayoutSize && displayBounds == _lastDisplayBounds) return;
             LayoutControls(content, size);
             if (!_configured) return;
             MapDefinition map = _map;
@@ -79,16 +81,10 @@ namespace Aevareth.UI
                 : originalArena ? _grassEnemyGround : _elementalEnemyGround;
             Vector2 playerGround = originalArena ? _playerGround : PaintedGround(element,false,map != null ? map.BattleArt : null);
             if(!originalArena) enemyGround=PaintedGround(element,true,map != null ? map.BattleArt : null);
-            // The elevated Water arena is closer to the header, so its distant fighter is shorter.
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
-            enemySize.y = Mathf.Min(enemySize.y, Mathf.Max(180f, 1710f - enemyGround.y));
             Fit(_enemyArt, _enemySprite, enemyGround, enemySize,
                 _enemyShadow, _enemyHalo);
             Fit(_playerArt, _playerSprite, playerGround, _nearCompanionSize, _playerShadow, _playerHalo);
-            EnemyGround = enemyGround;
-            PlayerGround = playerGround;
-            // The arena, paintings, fighters, shadows and skill effects keep one uniform
-            // transform. Their original painted ground pixels remain invariant on every host.
             Vector2 enemyVisible = _enemySprite != null && _enemyArt != null
                 ? Vector2.Scale(_enemyArt.rectTransform.sizeDelta, VisibleRect(_enemySprite).size) : enemySize;
             Vector2 playerVisible = _playerSprite != null && _playerArt != null
@@ -99,62 +95,106 @@ namespace Aevareth.UI
             Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
             Rect enemyBounds = FighterPresentationBounds(enemyGround, enemyVisible, -strike);
             Rect playerBounds = FighterPresentationBounds(playerGround, playerVisible, strike);
-            Rect fighterBounds = Rect.MinMaxRect(Mathf.Min(enemyBounds.xMin, playerBounds.xMin),
+            Rect fighters = Rect.MinMaxRect(Mathf.Min(enemyBounds.xMin, playerBounds.xMin),
                 Mathf.Min(enemyBounds.yMin, playerBounds.yMin), Mathf.Max(enemyBounds.xMax, playerBounds.xMax),
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
-            FitPresentation(arena, size, fighterBounds);
+            FitPresentation(arena, content, size, displayBounds, fighters);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
+            EnemyGround = enemyGround;
+            PlayerGround = playerGround;
             if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, playerGround);
             _lastLayoutSize = size;
+            _lastDisplayBounds = displayBounds;
+        }
+
+        private static Rect DisplayBounds(RectTransform arena, Vector2 size)
+        {
+            RectTransform content = arena.parent as RectTransform;
+            Canvas canvas = arena.GetComponentInParent<Canvas>();
+            RectTransform display = canvas != null ? canvas.transform as RectTransform : null;
+            Vector2 center = size * .5f;
+            Vector2 fullSize = size;
+            if (content != null && display != null)
+            {
+                Vector2 lower = content.InverseTransformPoint(display.TransformPoint(display.rect.min));
+                Vector2 upper = content.InverseTransformPoint(display.TransformPoint(display.rect.max));
+                fullSize = upper - lower;
+                center = (lower + upper) * .5f - content.rect.min;
+            }
+            return new Rect(center - fullSize * .5f, fullSize);
         }
 
         private static Rect FighterPresentationBounds(Vector2 ground, Vector2 visible, Vector2 strike)
         {
-            // Either actor can be the direct attacker. Include the exact furthest lunge
-            // plus the cinematic's maximum 1.035 width, 5.2-degree recoil and 28/10 offsets.
-            float halfWidth = visible.x * .5f * 1.035f;
+            // Both direct-attack directions, idle breathing, windup, critical recoil and shadows.
+            float halfWidth = visible.x * .5f * 1.045f;
+            float height = visible.y * 1.008f;
             float sin = Mathf.Sin(5.2f * Mathf.Deg2Rad);
-            float horizontal = halfWidth + visible.y * sin + 28f;
-            float vertical = halfWidth * sin;
+            float horizontal = halfWidth + height * sin + 28f;
+            float vertical = Mathf.Max(halfWidth * sin, visible.x * .105f);
             Vector2 end = ground + strike;
             return Rect.MinMaxRect(Mathf.Min(ground.x, end.x) - horizontal,
                 Mathf.Min(ground.y, end.y) - vertical, Mathf.Max(ground.x, end.x) + horizontal,
-                Mathf.Max(ground.y, end.y) + visible.y + vertical + 10f);
+                Mathf.Max(ground.y, end.y) + height + halfWidth * sin + 10f);
         }
 
-        private static void FitPresentation(RectTransform arena, Vector2 size, Rect fighters)
+        private static void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
+            Rect displayBounds, Rect fighters)
         {
-            // SkillVfxLayer keeps complete particle billboards in y=830..1600. Fit the
-            // full effect band and moving silhouettes. Floating feedback is separately
-            // laid out by BattleCinematicPlayer in content space to keep its text legible.
-            float left = Mathf.Min(fighters.xMin, 0f);
-            float right = Mathf.Max(fighters.xMax, 1080f);
-            float bottom = Mathf.Min(fighters.yMin, 830f);
-            float top = Mathf.Max(fighters.yMax, 1600f);
-
-            // BattleCinematicPlayer can zoom by 6%, tilt by .85 degrees and combine its
-            // camera offset with impact shake. Bounds include either rotation direction
-            // and 24 parent units of translation, without changing any arena-local point.
-            const float maximumZoom = 1.06f, cameraPadding = 24f;
+            float scale = Mathf.Min(size.x / 1080f, size.y / 1760f);
+            float padding = 24f;
+            var names = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" };
+            float headerBottom = size.y, headerTop = 0f;
+            foreach (string name in names)
+            {
+                RectTransform rect = content.Find(name) as RectTransform;
+                if (rect == null) continue;
+                headerBottom = Mathf.Min(headerBottom, rect.anchoredPosition.y - rect.rect.height * .5f);
+                headerTop = Mathf.Max(headerTop, rect.anchoredPosition.y + rect.rect.height * .5f);
+            }
+            RectTransform playerName = content.Find("PlayerName") as RectTransform;
+            float bottom = playerName != null ? playerName.anchoredPosition.y + playerName.rect.height * .5f + padding : 661f * scale;
+            float lift = Mathf.Max(0f, size.y - 48f * scale - headerTop);
+            // The cinematic zooms around the painting's centered pivot, then adds camera shake.
             float angle = .85f * Mathf.Deg2Rad;
             float sin = Mathf.Sin(angle), cos = Mathf.Cos(angle);
-            float halfSpan = Mathf.Max(540f - left, right - 540f);
-            float lower = bottom - 960f, upper = top - 960f;
-            float radius = (halfSpan * cos + Mathf.Max(-lower, upper) * sin) * maximumZoom;
-            float minimumY = (lower * cos - halfSpan * sin) * maximumZoom;
-            float maximumY = (upper * cos + halfSpan * sin) * maximumZoom;
-            const float combatBottom = 900f;
-            float combatHeight = Mathf.Max(1f, size.y - 355f - combatBottom);
-            float fit = Mathf.Min(Mathf.Max(1f, size.x - cameraPadding * 2f) / (radius * 2f),
-                Mathf.Max(1f, combatHeight - cameraPadding * 2f) / (maximumY - minimumY));
+            float halfSpan = Mathf.Max(540f - fighters.xMin, fighters.xMax - 540f);
+            float lower = fighters.yMin - 960f, upper = fighters.yMax - 960f;
+            float radius = (halfSpan * cos + Mathf.Max(-lower, upper) * sin) * 1.06f;
+            Rect envelope = Rect.MinMaxRect(-radius, (lower * cos - halfSpan * sin) * 1.06f,
+                radius, (upper * cos + halfSpan * sin) * 1.06f);
+            float cover = Mathf.Max(displayBounds.width / 1080f, displayBounds.height / 1920f);
+            float ceiling = headerBottom + lift - padding;
+            // A cover candidate must satisfy the painting and the complete moving silhouette at once.
+            Vector2 min = new Vector2(Mathf.Max(displayBounds.xMax - 540f * cover, padding - envelope.xMin * cover),
+                Mathf.Max(displayBounds.yMax - 960f * cover, bottom + padding - envelope.yMin * cover));
+            Vector2 max = new Vector2(Mathf.Min(displayBounds.xMin + 540f * cover, size.x - padding - envelope.xMax * cover),
+                Mathf.Min(displayBounds.yMin + 960f * cover, ceiling - padding - envelope.yMax * cover));
+            float fit = cover;
+            Vector2 center;
+            if (displayBounds.width <= displayBounds.height && min.x <= max.x && min.y <= max.y)
+                center = new Vector2(Mathf.Clamp(displayBounds.center.x, min.x, max.x), Mathf.Clamp(displayBounds.center.y, min.y, max.y));
+            else
+            {
+                // The existing outer painting remains fullscreen. Fit the grounded arena rather
+                // than losing a contact offscreen or collapsing a companion to a one-pixel sprite.
+                ceiling = headerBottom - padding;
+                fit = Mathf.Min((size.x - padding * 2f) / envelope.width,
+                    Mathf.Max(1f, ceiling - bottom - padding * 2f) / envelope.height);
+                center = new Vector2(size.x * .5f - envelope.center.x * fit,
+                    (bottom + ceiling) * .5f - envelope.center.y * fit);
+            }
             arena.anchorMin = arena.anchorMax = Vector2.zero;
             arena.pivot = Vector2.one * .5f;
             arena.sizeDelta = new Vector2(1080f, 1920f);
             arena.localScale = Vector3.one * fit;
-            // Compensate for the centered pivot; camera zoom/tilt now rotate about the
-            // painting center while the entire worst-case envelope stays in the band.
-            arena.anchoredPosition = new Vector2(size.x * .5f,
-                combatBottom + combatHeight * .5f - (minimumY + maximumY) * .5f * fit);
+            arena.anchoredPosition = center;
+            float shift = Mathf.Clamp(center.y + envelope.yMax * fit + padding * 2f - headerBottom, 0f, lift);
+            foreach (string name in names)
+            {
+                RectTransform rect = content.Find(name) as RectTransform;
+                if (rect != null) rect.anchoredPosition += Vector2.up * shift;
+            }
         }
 
         /// <summary>Projects arena-local presentation points to another UI container without moving the painted contacts.</summary>
@@ -169,54 +209,36 @@ namespace Aevareth.UI
         private static void LayoutControls(RectTransform root, Vector2 size)
         {
             float width = size.x, height = size.y, center = width * .5f;
-            Place(root, "Battle Control Shade", center, 440f, width, 880f);
-            Place(root, "BattleLocation", center, height - 20f, width - 140f, 30f);
-            Place(root, "Enemy Status Panel", center, height - 196f, width - 70f, 280f);
-            Place(root, "EncounterType", center, height - 78f, width - 650f, 44f);
-            Place(root, "EnemyName", center, height - 180f, width - 160f, 42f);
-            Place(root, "Enemy HP Track", center - 60f, height - 220f, width - 350f, 18f);
-            Place(root, "EnemyHp", width - 130f, height - 220f, 140f, 32f);
-            Place(root, "EnemyBattleStatus", center, height - 250f, width - 180f, 28f);
-            PlaceButton(root, "BattleSoundButton", 160f, height - 90f, 220f, 132f);
-            PlaceButton(root, "BattleMotionButton", width - 185f, height - 90f, 270f, 132f);
-            RectTransform enemyPanel = root.Find("Enemy Status Panel") as RectTransform;
-            if (enemyPanel != null)
-            {
-                Place(enemyPanel, "Battle Intent Strip", (width - 70f) * .5f, 29f, width - 126f, 48f);
-                RectTransform intent = enemyPanel.Find("Battle Intent Strip/Navy Glass") as RectTransform;
-                if (intent != null) Place(intent, "EnemyIntent", (width - 130f) * .5f, 23f, width - 190f, 42f);
-            }
-            float playerCenter = width * .36f;
-            Place(root, "Player Status Panel", playerCenter, 800f, width * .64f, 120f);
-            Place(root, "PlayerName", playerCenter, 829f, width * .64f - 80f, 36f);
-            Place(root, "Player HP Track", playerCenter - 56f, 794f, width * .64f - 235f, 18f);
-            Place(root, "PlayerHp", playerCenter + width * .32f - 98f, 794f, 140f, 30f);
-            Place(root, "PlayerBattleStatus", playerCenter, 761f, width * .64f - 60f, 24f);
-            Place(root, "Battle Message Panel", center, 699f, width - 70f, 72f);
-            Place(root, "BattleMessage", center, 699f, width - 144f, 60f);
-            PlaceButton(root, "BattleCaptureButton", width * .265f, 82f, width * .45f, 132f);
-            PlaceButton(root, "BattleRetreatButton", width * .735f, 82f, width * .45f, 132f);
+            float hudWidth = Mathf.Min(width, height * 1080f / 1760f);
+            float scale = hudWidth / 1080f;
+            Place(root, "EnemyName", center, height - 302f * scale, 760f * scale, 54f * scale);
+            Place(root, "Enemy HP Track", center, height - 353f * scale, 680f * scale, 44f * scale);
+            Place(root, "EnemyHp", center + 270f * scale, height - 399f * scale, 150f * scale, 40f * scale);
+            Place(root, "PlayerName", center, 610f * scale, 760f * scale, 54f * scale);
+            // Bar and its adjacent count form one centered group, as in the supplied reference.
+            Place(root, "Player HP Track", center - 67f * scale, 557f * scale, 550f * scale, 44f * scale);
+            Place(root, "PlayerHp", center + 270f * scale, 557f * scale, 150f * scale, 40f * scale);
+            PlaceButton(root, "BattleCaptureButton", center - 252f * scale, 140f * scale, 474f * scale, 132f * scale);
+            PlaceButton(root, "BattleRetreatButton", center + 252f * scale, 140f * scale, 474f * scale, 132f * scale);
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {
-                float panelWidth = width - 70f;
-                PortraitResponsiveLayout.Place(skills, center, 405f, panelWidth, 500f);
-                Place(skills, "BattleSkillHint", panelWidth * .5f, 14f, panelWidth - 50f, 28f);
-                float cardWidth = (panelWidth - 50f) * .5f;
+                float panelWidth = 984f * scale, gap = 18f * scale;
+                float cardWidth = (panelWidth - gap * 3f) / 4f, cardHeight = 232f * scale;
+                PortraitResponsiveLayout.Place(skills, center, 376f * scale, panelWidth, cardHeight);
                 for (int i = 0; i < 4; i++)
                 {
                     string name = "BattleMoveButton" + i;
-                    Place(skills, name, 15f + cardWidth * .5f + (i % 2) * (cardWidth + 20f), i < 2 ? 375f : 140f, cardWidth, 218f);
+                    Place(skills, name, cardWidth * .5f + i * (cardWidth + gap), cardHeight * .5f, cardWidth, cardHeight);
                     RectTransform card = skills.Find(name) as RectTransform;
                     if (card == null) continue;
-                    Place(card, "BattleMoveLabel" + i, 134f + (cardWidth - 254f) * .5f, 164f, cardWidth - 254f, 36f);
-                    Place(card, "SkillCost", cardWidth - 74f, 164f, 90f, 30f);
-                    Place(card, "SkillMetadata", 127f + (cardWidth - 150f) * .5f, 135f, cardWidth - 150f, 20f);
-                    Place(card, "SkillEffect", 127f + (cardWidth - 150f) * .5f, 107f, cardWidth - 150f, 45f);
-                    Place(card, "SkillAffinity", 127f + (cardWidth - 150f) * .5f, 76f, cardWidth - 150f, 20f);
-                    Place(card, "SkillAvailability", 127f + (cardWidth - 150f) * .5f, 56f, cardWidth - 150f, 20f);
+                    Place(card, "Skill Rune", cardWidth * .5f, 147f * scale, 178f * scale, 154f * scale);
+                    Place(card, "BattleMoveLabel" + i, cardWidth * .5f, 62f * scale, cardWidth - 14f * scale, 40f * scale);
+                    Place(card, "SkillCost", cardWidth * .5f, 29f * scale, cardWidth - 20f * scale, 33f * scale);
+                    Place(card, "SkillAvailability", cardWidth * .5f, 204f * scale, cardWidth - 24f * scale, 26f * scale);
                 }
             }
+            BattleHudStyle.Apply(root.parent);
             RectTransform result = root.Find("Battle Result Overlay") as RectTransform;
             if (result != null)
             {

@@ -1,0 +1,11 @@
+# Battle reference UI
+
+The user's `1000203877.png` defines the layout. Runtime values and interaction remain in `BattleScreen`, `BattleSkillPanel` and `BattleSkillCardView`. `BattleStageLayout` covers the full display with the existing arena and lays out safe-area controls. `BattleHudStyle` applies this battle-only skin after shared theming; shared screens and assets are preserved.
+
+Regenerate frames using `python3 tools/battle-ui/build_reference_assets.py` (Inkscape and Pillow). This preserves the supplied editable SVG sources and stable metadata. The bundled serif is DejaVu Serif; its license is in `docs/ui/DejaVu-Fonts-LICENSE.txt`.
+
+`sources/skill-atlas.png` was made with built-in image generation, using the user's screenshot only as a style reference. The prompt requested a transparent 12-column, 10-row sprite atlas, with rows ordered Land, Water, Fire, Air, Electric, Ice, Light, Dark, Poison, Psychic. Columns follow the existing per-element catalog order: ranged projectile, direct slash, focus buff, shield, binding debuff, ultimate, piercing lance, draining attack, stance, cleansing shield, sunder, shattering ultimate. No text, frames, medallions or backgrounds. Each ability must be distinct, painterly and luminous like the reference. In particular, Land uses the green leaf dart, amber focus crystal, swirling bramble leaves and turquoise cleansing vortex shown in the screenshot. The delivered 1374×1145 atlas is preserved unchanged; `slice_skill_atlas.py` losslessly extracts all 120 cells into existing stable skill IDs.
+
+Run `python3 tools/battle-ui/slice_skill_atlas.py` to reproduce those skill sprites and their coverage manifest. `python3 tools/battle-ui/apply_reference_scene.py` is a bounded, idempotent source migration for the delivered scene; it preserves existing object IDs and serialized game bindings. The native authoring path remains `BattleSceneBuilder.Build` in Unity.
+
+Run `python3 -m unittest discover -s tools/tests -p 'test_*.py' -q` for repository checks. `ReferenceBattleHudTests` adds native EditMode layout, skin-idempotence and artwork coverage checks; existing interaction tests follow the new horizontal navigation. Unity Editor and PlayMode tests must be run in a Unity validation copy. A Python layout preview is explicitly marked as a resource QA image and is not an in-game screenshot.
