@@ -192,23 +192,50 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
-            if(_inline)
+            if (_inline)
             {
-                Button[] controls = { NavigationButton(0), NavigationButton(1), NavigationButton(2), NavigationButton(3),
-                    _captureButton, _closeButton, _soundButton, _motionButton };
-                for (int i = 0; i < controls.Length; i++)
+                // Keep Capture reachable even when a skill becomes exhausted after a turn.
+                // Legacy Sound/Motion controls must not steal vertical focus from battle actions.
+                Button capture = Usable(_captureButton, _closeButton);
+                Button retreat = Usable(_closeButton, _captureButton);
+                for (int i = 0; i < 4; i++)
                 {
-                    Button current = controls[i];
+                    Button current = NavigationButton(i);
                     if (current == null) continue;
-                    Button horizontal = controls[i ^ 1];
-                    Button up = i < 2 ? controls[i + 6] : i < 4 ? AvailableButton(i - 2, _closeButton) :
-                        i < 6 ? AvailableButton(i - 2, _closeButton) : controls[i - 2];
-                    Button down = i < 2 ? AvailableButton(i + 2, _closeButton) : i < 4 ? controls[i + 2] :
-                        i < 6 ? controls[i + 2] : AvailableButton(i - 6, _closeButton);
-                    current.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                        selectOnLeft = Usable(horizontal, current), selectOnRight = Usable(horizontal, current),
-                        selectOnUp = Usable(up, _closeButton), selectOnDown = Usable(down, _closeButton) };
+                    Button horizontal = AvailableButton(i ^ 1, current);
+                    Button up = i >= 2
+                        ? AvailableButton(i - 2, AvailableButton(i ^ 1, retreat))
+                        : current;
+                    Button down = i < 2
+                        ? AvailableButton(i + 2, capture)
+                        : i == 2 ? capture : retreat;
+                    current.navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = horizontal,
+                        selectOnRight = horizontal,
+                        selectOnUp = Usable(up, current),
+                        selectOnDown = Usable(down, retreat)
+                    };
                 }
+                if (_captureButton != null)
+                    _captureButton.navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = retreat,
+                        selectOnRight = retreat,
+                        selectOnUp = FirstAvailable(2, 0, 3, 1),
+                        selectOnDown = retreat
+                    };
+                if (_closeButton != null)
+                    _closeButton.navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = capture,
+                        selectOnRight = capture,
+                        selectOnUp = FirstAvailable(3, 1, 2, 0),
+                        selectOnDown = capture
+                    };
                 return;
             }
             for (int i = 0; i < 5; i++)

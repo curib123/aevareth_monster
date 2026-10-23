@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Reflection;
+using UnityEngine.EventSystems;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -23,6 +25,57 @@ namespace Aevareth.Tests.EditMode
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
+        [Test] public void CaptureRemainsReachableWhenTheLowerLeftSkillIsExhausted()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var buttons = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<Button>(true)).ToArray();
+                var panel = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleSkillPanel>(true)).Single();
+                var topLeft = buttons.Single(b => b.name == "BattleMoveButton0");
+                var lowerLeft = buttons.Single(b => b.name == "BattleMoveButton2");
+                var capture = buttons.Single(b => b.name == "BattleCaptureButton");
+                var retreat = buttons.Single(b => b.name == "BattleRetreatButton");
+                topLeft.interactable = true;
+                lowerLeft.interactable = false;
+                capture.interactable = true;
+                retreat.interactable = true;
+                typeof(BattleSkillPanel).GetMethod("ConfigureNavigation", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(panel, null);
+                Assert.That(topLeft.navigation.selectOnDown, Is.SameAs(capture),
+                    "An exhausted lower card must not make Capture unreachable.");
+                Assert.That(capture.navigation.selectOnUp, Is.SameAs(topLeft));
+                Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(capture));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test] public void UnsuccessfulCaptureRestoresFocusToCapture()
+        {
+            EventSystem previous = EventSystem.current;
+            var eventObject = new GameObject("Battle Navigation EventSystem", typeof(EventSystem));
+            var screenObject = new GameObject("Battle Screen", typeof(BattleScreen));
+            var captureObject = new GameObject("Capture", typeof(RectTransform), typeof(CanvasRenderer),
+                typeof(Image), typeof(Button));
+            try
+            {
+                EventSystem.current = eventObject.GetComponent<EventSystem>();
+                var capture = captureObject.GetComponent<Button>();
+                typeof(BattleScreen).GetField("_captureButton", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(screenObject.GetComponent<BattleScreen>(), capture);
+                typeof(BattleScreen).GetMethod("FocusActions", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(screenObject.GetComponent<BattleScreen>(), new object[] { BattleAction.Capture });
+                Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(captureObject));
+            }
+            finally
+            {
+                EventSystem.current = previous;
+                Object.DestroyImmediate(screenObject);
+                Object.DestroyImmediate(captureObject);
+                Object.DestroyImmediate(eventObject);
+            }
+        }
+
         [TestCase("emberfall-peaks",304f,828f,764f,456f)]
         [TestCase("zephyr-heights",223f,873f,806f,464f)]
         [TestCase("stormforge-reach",440f,822f,610f,479f)]

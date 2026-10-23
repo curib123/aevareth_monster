@@ -316,7 +316,7 @@ namespace Aevareth.UI
             Refresh();
             SetText(_message, _battle.LastMessage);
             if (_battle.IsOver) ShowResult();
-            else FocusActions();
+            else FocusActions(action);
         }
 
         private IEnumerator AnimateResolvedSkill(BattleSkill skill, Image caster, Image target,
@@ -613,10 +613,20 @@ namespace Aevareth.UI
             if (_retreatButton != null) _retreatButton.interactable = enabled && !panelOpen;
         }
 
-        private void FocusActions()
+        private void FocusActions(BattleAction? previousAction = null)
         {
-            if(_skillPanel != null && _skillPanel.Inline) _skillPanel.FocusMoves();
-            else if(EventSystem.current!=null && _fightButton!=null) EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
+            if (EventSystem.current == null) return;
+            // A failed capture must return controller focus to Capture, not the first
+            // skill card. The player can try another orb without traversing the HUD.
+            if (previousAction == BattleAction.Capture && _captureButton != null &&
+                _captureButton.IsActive() && _captureButton.IsInteractable())
+            {
+                EventSystem.current.SetSelectedGameObject(_captureButton.gameObject);
+                return;
+            }
+            if (_skillPanel != null && _skillPanel.Inline) _skillPanel.FocusMoves();
+            else if (_fightButton != null && _fightButton.IsActive() && _fightButton.IsInteractable())
+                EventSystem.current.SetSelectedGameObject(_fightButton.gameObject);
         }
 
         private void ResetArt()
