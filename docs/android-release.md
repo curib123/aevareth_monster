@@ -1,15 +1,15 @@
-# Android release 1.0.0
+# Android release 1.0.1
 
-[GitHub release](https://github.com/curib123/aevareth_monster/releases/tag/v1.0.0)
+This local build includes the [RPG Home hub](rpg-home-hub.md), shared navigation and Sanctuary tab.
 
-Local artifact: `Builds/Android/Aevareth-1.0.0-arm64.apk` (751,922,395 bytes).
-SHA-256: `4ccef23fa47fd73d176d82a724ab3c6d22b1793be1c4a163c7d3dda0878e42a9`.
-The APK and `SHA256SUMS.txt` are release assets, excluded from Git source history.
+Local artifact: `Builds/Android/Aevareth-1.0.1-home-hub-arm64.apk` (746,164,999 bytes).
+SHA-256: `481407323dd3690800ee0720dad7ed9b667173b644b864f60bbf202696df6540`.
+The APK and `Builds/Android/SHA256SUMS-home-hub.txt` are local artifacts, excluded from Git source history.
 
 ## Configuration
 
 - Unity 6000.5.6f1; non-development IL2CPP, ARM64 only.
-- Package `com.curib123.aevarethmonster`, version 1.0.0, version code 1.
+- Package `com.curib123.aevarethmonster`, version 1.0.1, version code 2.
 - Android 8.0/API 26 minimum; target API 36.
 - Portrait orientation; all seven authored game scenes, Bootstrap first.
 - Graphics APIs: Vulkan, OpenGLES3.
@@ -17,11 +17,19 @@ The APK and `SHA256SUMS.txt` are release assets, excluded from Git source histor
 
 ## Validation
 
-The isolated Android build succeeded with zero errors and 970 warnings in 2073.4 seconds of the BuildPipeline step. Setup/import time is recorded separately in `run.json`. APK signature verification, certificate matching, ZIP CRC, version/package/ABI/portrait checks, exclusion of test assemblies, zipalign and every native ELF load segment's 16 KB alignment passed.
+The isolated Android build succeeded with zero errors and 971 warnings in 1784.95 seconds of the BuildPipeline step. Setup/import time is recorded separately in `run.json`. APK signature verification, certificate matching, ZIP CRC, version/package/ABI/portrait checks, exclusion of test and Editor assemblies, zipalign and every native ELF load segment's 16 KB alignment passed. IL2CPP metadata also confirms the new HomeHubScreen is included.
 
-The 3,884 source/assets from the preceding validation match exactly; that earlier run passed 992 EditMode and 120 standalone Windows tests. No gameplay source changed during Android packaging. No physical Android device was connected. Installation/launch, touch, pause/resume, GPU performance, memory/thermals, cold load and speaker playback are not validated on Android.
+All 20 changed game assets match the validated build candidate. The protection audit passed for 1,444 files, including all 1,278 canonical monster files; the feature changes no monster or associated Data files. Packages remain unchanged. Feature commit `af3a606` was integrated as `bb1ac83`, preserving `93a2172`; all 211 concurrent metadata changes have identical effective import settings because their added platform overrides are disabled. Unity's target-build serialization changes in three disposable rendering assets were reviewed and excluded from source.
 
-Evidence: `Logs/AndroidRelease/2026-10-23/`, including the build/run receipts, Editor log, APK metadata/signature/alignment reports, source comparison, checksums and GitHub upload verification. Logs are local and ignored by Git.
+The final focused Home/navigation/recovery PlayMode run passed 8/8; full EditMode passed 1,071/1,074 with three matching baseline failures. The [Home delivery record](rpg-home-hub.md) describes the initial native run, corrected failures and remaining capture/rune test limitations. All 35 tooling tests, 12 prefab checks and the merged structure audit passed. Most build warnings concern existing package shaders; CS0108 for the unchanged AevarethSettingsPanel.DestroyObject helper is also present in the feature baseline source.
+
+No physical Android device was connected. Installation/launch, touch, pause/resume, GPU performance, memory/thermals, cold load and speaker playback are not validated on Android.
+
+Evidence: `Logs/AndroidRelease/2026-10-23/home-hub-v1/` and `Logs/HomeHub/2026-10-23/`, including build/run receipts, Editor log, APK metadata/signature/alignment reports, input comparisons and checksums. Logs are local and ignored by Git.
+
+## Previous release
+
+The [published 1.0.0 release](https://github.com/curib123/aevareth_monster/releases/tag/v1.0.0) and local `Builds/Android/Aevareth-1.0.0-arm64.apk` remain available. Its SHA-256 is `4ccef23fa47fd73d176d82a724ab3c6d22b1793be1c4a163c7d3dda0878e42a9`; it uses the same retained signing certificate as 1.0.1.
 
 ## Reproduce
 
