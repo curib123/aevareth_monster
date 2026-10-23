@@ -43,6 +43,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            if (TryGetComponent<HomeHubScreen>(out _)) return;
             // SanctuaryScreen owns resize-aware farm layout. Avoid forcing its canvas every frame.
             if (TryGetComponent<SanctuaryScreen>(out _)) { ApplyBackgroundLayout(); return; }
             CacheCanvas();
@@ -55,6 +56,7 @@ namespace Aevareth.UI
 
         public void ApplyLayout()
         {
+            if (TryGetComponent<HomeHubScreen>(out var hub)) { hub.ApplyLayout(); return; }
             if (TryGetComponent<SanctuaryScreen>(out var farm)) { farm.ApplyLayout(); return; }
             CacheCanvas();
             if (_canvasRect == null || _background == null || _safeArea == null)

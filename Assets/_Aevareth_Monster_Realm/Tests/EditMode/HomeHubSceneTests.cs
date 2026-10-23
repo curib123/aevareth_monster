@@ -1,0 +1,102 @@
+using System.Linq;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class HomeHubSceneTests
+    {
+        private SceneSetup[] _previous;
+        private Canvas _canvas;
+
+        [SetUp]
+        public void OpenHome()
+        {
+            _previous = EditorSceneManager.GetSceneManagerSetup();
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity", OpenSceneMode.Single);
+            _canvas = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Canvas>()).Single();
+        }
+
+        [TearDown]
+        public void RestoreScenes()
+        {
+            if (_previous.Any(scene => scene.isLoaded && scene.isActive && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(_previous);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
+
+        [Test]
+        public void HomeStartsAtTheHubAndSanctuarySwitchesWithoutLoadingAProfile()
+        {
+            Transform hub = Find("Home Hub");
+            Assert.That(hub, Is.Not.Null, "Home must open as the new RPG hub.");
+            Transform farm = Find("Lanternroot Farm");
+            Assert.That(hub.gameObject.activeSelf, Is.True);
+            Assert.That(farm.gameObject.activeSelf, Is.False);
+            var priorRoot = AppRoot.Instance;
+            Find("SanctuaryButton").GetComponent<Button>().onClick.Invoke();
+            Assert.That(hub.gameObject.activeSelf, Is.False);
+            Assert.That(farm.gameObject.activeSelf, Is.True);
+            Find("HomeButton").GetComponent<Button>().onClick.Invoke();
+            Assert.That(hub.gameObject.activeSelf, Is.True);
+            Assert.That(farm.gameObject.activeSelf, Is.False);
+            Assert.That(AppRoot.Instance, Is.SameAs(priorRoot), "Tabs only change presentation.");
+        }
+
+        [Test]
+        public void HomeReplacesTheOldHiddenPartyComposition()
+        {
+            Assert.That(Find("Home Hub"), Is.Not.Null);
+            Assert.That(_canvas.transform.Find("Safe Area"), Is.Null, "Remove the obsolete inactive Home surface.");
+            Assert.That(Find("Saved Party Panel"), Is.Null);
+            Assert.That(Find("Hub Navigation"), Is.Not.Null);
+            Assert.That(Find("Settings Launch Slot"), Is.Not.Null);
+            Assert.That(_canvas.GetComponent<HomeScreen>(), Is.Not.Null);
+            Assert.That(_canvas.GetComponent<SanctuaryScreen>(), Is.Not.Null);
+            Assert.That(_canvas.GetComponentsInChildren<CompanionCollectionView>(true).Length, Is.EqualTo(1));
+            Assert.That(_canvas.GetComponentsInChildren<MonsterCodexView>(true).Length, Is.EqualTo(1));
+        }
+
+        private Transform Find(string name) => _canvas.GetComponentsInChildren<Transform>(true).FirstOrDefault(item => item.name == name);
+
+        [TestCase(1080, 1920)]
+        [TestCase(1080, 2400)]
+        [TestCase(1536, 2048)]
+        [TestCase(1920, 1080)]
+        public void HubControlsStayInsideTheSafePortraitAndDoNotOverlap(int width, int height)
+        {
+            Camera camera = _canvas.worldCamera;
+            var target = new RenderTexture(width, height, 24);
+            try
+            {
+                camera.targetTexture = target;
+                Canvas.ForceUpdateCanvases();
+                _canvas.GetComponent<HomeLayout>().ApplyLayout();
+                Canvas.ForceUpdateCanvases();
+                var safe = Find("Hub Safe Area") as RectTransform;
+                Assert.That(safe, Is.Not.Null);
+                Rect header = Bounds("Hub Header"), quest = Bounds("Hub Journal"), action = Bounds("ExploreButton"), dock = Bounds("Hub Navigation");
+                Rect available = new Rect(Vector2.zero, safe.rect.size);
+                foreach (Rect control in new[] { header, quest, action, dock })
+                {
+                    Assert.That(control.xMin, Is.GreaterThanOrEqualTo(-1f));
+                    Assert.That(control.yMin, Is.GreaterThanOrEqualTo(-1f));
+                    Assert.That(control.xMax, Is.LessThanOrEqualTo(available.xMax + 1f));
+                    Assert.That(control.yMax, Is.LessThanOrEqualTo(available.yMax + 1f));
+                }
+                Assert.That(header.Overlaps(quest) || quest.Overlaps(action) || action.Overlaps(dock), Is.False);
+                Rect Bounds(string name)
+                {
+                    var corners = new Vector3[4]; ((RectTransform)Find(name)).GetWorldCorners(corners);
+                    Vector2 min = safe.InverseTransformPoint(corners[0]); min += safe.rect.size * .5f;
+                    Vector2 max = safe.InverseTransformPoint(corners[2]); max += safe.rect.size * .5f;
+                    return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+                }
+            }
+            finally { camera.targetTexture = null; Object.DestroyImmediate(target); }
+        }
+    }
+}

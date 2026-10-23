@@ -73,6 +73,12 @@ The 2026-10-21 reference-battle continuation adds distance-based direct lunges, 
 
 `ExplorationAvatarView` creates four-direction sprites from the retained atlases. `ExplorationAvatarMesh` clips each pose using the baked convex hull in native uGUI; it does not call Sprite.OverrideGeometry or make textures readable. UVs stay inside the frame and feet pivots/visible height remain stable through directional animation.
 
+## RPG Home hub, 2026-10-23
+
+HomeHubScreen now owns Home presentation and Home/Sanctuary tab state, with a shared profile/coin/settings header and five-destination dock. HomeScreen retains navigation and collection/Codex/settings arbitration; SanctuaryScreen retains farm transactions. The active companion uses its saved evolution and condition, and the journal uses the campaign objective. Defeat or exhaustion of every equipped move selects Sanctuary on arrival. Tab changes do not write saves. Modal control changes synchronize immediately through HomeScreen, including the new dock, and Cancel cannot close a modal and leave Sanctuary in the same frame.
+
+HomeHubSceneBuilder.BuildAndRender explicitly authors Home and six previews in isolation. The old composition is removed before saving; the Home scene GUID remains unchanged. The original generated terrace and Unity metadata live under Art/UI/Home. See docs/rpg-home-hub.md and docs/art/rpg-home-hub.md for scope, validation and the exact art prompt. Existing monster content, associated Data, world IDs and enum/save values remain protected.
+
 ## Asset maintenance
 
 All monster content removed during the earlier cleanup was restored from `7bf8620`: 50 families, 225 stages, 450 front/back sprites, comparison sheets, manifest, original metadata, monster prefab scaffolding, and codex. The entire production library remains preserved; all families now have runtime definitions. Root `AGENTS.md` protects this content from cleanup. Fire is playable again under the latest ten-world request.

@@ -1,0 +1,180 @@
+using System;
+using Aevareth.Adventure;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Read-only Home presentation and tab state. WorldSession owns progression.</summary>
+    [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Canvas))]
+    public sealed class HomeHubScreen : MonoBehaviour
+    {
+        [SerializeField] private HomeScreen _home;
+        [SerializeField] private SanctuaryScreen _farm;
+        [SerializeField] private RectTransform _safeRoot, _hub, _farmRoot, _header, _dock, _background;
+        [SerializeField] private RectTransform _settingsSlot, _eyebrow, _nameplate, _quest, _error;
+        [SerializeField] private RectTransform _titleButton;
+        [SerializeField] private Button _homeButton, _sanctuaryButton, _adventureButton, _continueButton;
+        [SerializeField] private Button[] _chrome = Array.Empty<Button>();
+        [SerializeField] private Image _hero, _hpFill, _shadow;
+        [SerializeField] private Text _coins, _heroMeta, _objective;
+        [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
+        [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
+        private Canvas _canvas;
+        private Vector2 _lastSize, _lastDisplay;
+        private Rect _lastSafe;
+        private bool _isSanctuary, _allowed = true, _needsRecovery;
+        private int _inputRestoredFrame = -1;
+        private Sprite _lastSprite;
+        public bool IsSanctuary => _isSanctuary;
+        public RectTransform SettingsSlot => _settingsSlot;
+        public bool OwnsControl(Button button) => Array.IndexOf(_chrome, button) >= 0;
+
+        private void OnEnable()
+        {
+            Bind();
+            SetTab(false, false);
+            ApplyLayout();
+        }
+        private void Start()
+        {
+            if (!Application.isPlaying) return;
+            _home?.RefreshParty();
+            if (_needsRecovery) SetTab(true, false);
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject((_needsRecovery ? _sanctuaryButton : _continueButton)?.gameObject);
+        }
+        private void OnDisable() => Unbind();
+        private void Bind()
+        {
+            Unbind();
+            if (_homeButton != null) _homeButton.onClick.AddListener(ShowHome);
+            if (_sanctuaryButton != null) _sanctuaryButton.onClick.AddListener(ShowSanctuary);
+            if (_adventureButton != null) _adventureButton.onClick.AddListener(Explore);
+        }
+        private void Unbind()
+        {
+            if (_homeButton != null) _homeButton.onClick.RemoveListener(ShowHome);
+            if (_sanctuaryButton != null) _sanctuaryButton.onClick.RemoveListener(ShowSanctuary);
+            if (_adventureButton != null) _adventureButton.onClick.RemoveListener(Explore);
+        }
+        private void Explore() => _home?.Explore();
+        public void ShowHome() { Bind(); SetTab(false, true); }
+        public void ShowSanctuary() => SetTab(true, true);
+        private void SetTab(bool sanctuary, bool focus)
+        {
+            if (focus && _home != null && !_home.CanOpenPresentationSettings) return;
+            _isSanctuary = sanctuary;
+            if (_farm != null && _farm.Scroll != null) _farm.Scroll.StopMovement();
+            if (_hub != null) _hub.gameObject.SetActive(!sanctuary);
+            if (_farmRoot != null) _farmRoot.gameObject.SetActive(sanctuary);
+            MarkTab(_homeButton, !sanctuary);
+            MarkTab(_sanctuaryButton, sanctuary);
+            if (Application.isPlaying && focus) _home?.RefreshParty();
+            if (focus && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject((sanctuary ? _sanctuaryButton : _homeButton)?.gameObject);
+        }
+        private static void MarkTab(Button button, bool active)
+        {
+            if (button == null) return;
+            Transform marker = button.transform.Find("Active Destination");
+            if (marker != null) marker.gameObject.SetActive(active);
+        }
+        public void SetControlsInteractable(bool allowed)
+        {
+            if (!_allowed && allowed) _inputRestoredFrame = Time.frameCount;
+            _allowed = allowed;
+            foreach (Button control in _chrome) if (control != null) control.interactable = allowed;
+        }
+        private void LateUpdate()
+        {
+            if (_canvas == null) _canvas = GetComponent<Canvas>();
+            PortraitResponsiveLayout.GetDisplayBounds(_canvas, out Vector2 display, out Rect safe);
+            Vector2 size = ((RectTransform)transform).rect.size;
+            if (size != _lastSize || display != _lastDisplay || safe != _lastSafe || (_hero != null && _hero.sprite != _lastSprite)) ApplyLayout();
+            bool allowed = _home == null || _home.CanOpenPresentationSettings;
+            if (allowed != _allowed) SetControlsInteractable(allowed);
+            if (!Application.isPlaying) return;
+            if (_hero != null && !_isSanctuary)
+            {
+                float breath = AevarethUiPreferences.ReducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.5f) * .004f;
+                _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, 1f + breath, 1f);
+            }
+            if (_isSanctuary && allowed && _inputRestoredFrame != Time.frameCount && EventSystem.current?.currentInputModule is InputSystemUIInputModule input &&
+                input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) ShowHome();
+        }
+
+        public void RefreshParty(WorldSession world, MonsterDefinition active)
+        {
+            if (world == null) return;
+            if (_coins != null) _coins.text = world.Progress.Coins.ToString("N0");
+            if (_objective != null) _objective.text = CampaignJournal.Objective(world.Progress);
+            if (_heroMeta != null)
+            {
+                if (active == null) _heroMeta.text = "Choose a companion in Companions";
+                else
+                {
+                    int level = world.Progress.GetMonsterLevel(active.Id);
+                    int hp = world.Progress.GetMonsterHp(active), maximum = world.Progress.GetMonsterStats(active).MaxHp;
+                    bool hasMoves = false, hasUsableMove = false;
+                    foreach (BattleSkill move in world.Progress.GetEquippedSkills(active))
+                    {
+                        hasMoves = true;
+                        if (world.Progress.GetSkillUses(active.Id, move) > 0) hasUsableMove = true;
+                    }
+                    _needsRecovery = hp <= 0 || (hasMoves && !hasUsableMove);
+                    string element = active.Element == MapElement.Grass ? "Land" : active.Element.ToString();
+                    _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum;
+                    if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;
+                }
+            }
+            ApplyHeroLayout();
+        }
+
+        public void ApplyLayout()
+        {
+            if (_safeRoot == null) return;
+            if (_canvas == null) _canvas = GetComponent<Canvas>();
+            PortraitResponsiveLayout.GetDisplayBounds(_canvas, out Vector2 display, out Rect safe);
+            Vector2 size = ((RectTransform)transform).rect.size;
+            var metrics = PortraitResponsiveLayout.Calculate(size, display, safe);
+            if (metrics.LogicalSize.x <= 0 || metrics.LogicalSize.y <= 0) return;
+            PortraitResponsiveLayout.ApplyRoot(_safeRoot, metrics);
+            float w = metrics.LogicalSize.x, h = metrics.LogicalSize.y;
+            Place(_header, w * .5f, h - 104f, w - 56f, 152f);
+            Place(_dock, w * .5f, 90f, w, 180f);
+            Place(_eyebrow, w * .5f, h * .815f, w - 200f, 64f);
+            Place(_nameplate, w * .5f, h * .43f, Mathf.Min(w - 112f, 920f), 154f);
+            Place(_quest, w * .5f, 530f, w - 96f, 220f);
+            Place(_continueButton != null ? (RectTransform)_continueButton.transform : null, w * .5f, 300f, w - 96f, 132f);
+            Place(_error, w * .5f, 204f, w - 96f, 48f);
+            Place(_titleButton, w - 110f, h - 226f, 156f, 64f);
+            if (_background != null)
+            {
+                Sprite sprite = _background.GetComponent<Image>().sprite;
+                float aspect = sprite != null ? sprite.rect.width / sprite.rect.height : 9f / 16f;
+                float width = Mathf.Max(w, h * aspect);
+                Place(_background, w * .5f, h * .5f, width, width / aspect);
+            }
+            ApplyHeroLayout();
+            _farm?.ApplyLayout();
+            _lastSize = size; _lastDisplay = display; _lastSafe = safe;
+        }
+        private void ApplyHeroLayout()
+        {
+            if (_safeRoot == null || _hero == null) return;
+            float w = _safeRoot.rect.width, h = _safeRoot.rect.height;
+            Sprite sprite = _hero.sprite;
+            Rect visible = new Rect(0, 0, 1, 1);
+            for (int i = 0; i < Mathf.Min(_sprites.Length, _visibleRects.Length); i++)
+                if (_sprites[i] == sprite) { visible = _visibleRects[i]; break; }
+            MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, h * .49f), new Vector2(660f, 530f));
+            if (_shadow != null) Place(_shadow.rectTransform, w * .5f, h * .49f, 370f, 65f);
+            _lastSprite = sprite;
+        }
+        private static void Place(RectTransform rect, float x, float y, float width, float height) =>
+            PortraitResponsiveLayout.Place(rect, x, y, width, height);
+    }
+}

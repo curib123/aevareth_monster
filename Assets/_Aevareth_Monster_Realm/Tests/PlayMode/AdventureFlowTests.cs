@@ -1558,6 +1558,7 @@ namespace Aevareth.Tests.PlayMode
         {
             File.WriteAllText(WorldPath, "{\"version\":7,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}");
             yield return LoadScene(HomePath);
+            yield return Click(FindButton("SanctuaryButton"));
             SanctuaryScreen farm = Object.FindFirstObjectByType<SanctuaryScreen>();
             Assert.That(farm, Is.Not.Null);
             Button paddock = FindButton("FarmPaddock_0", false);
@@ -1600,6 +1601,7 @@ namespace Aevareth.Tests.PlayMode
             BattleSkill move = BattleSkills.ForElement(MapElement.Fire)[0];
             File.WriteAllText(WorldPath,"{\"version\":9,\"skillUses\":[{\"monsterId\":\"flampio\",\"skillId\":\""+move.Id+"\",\"spent\":3}]}");
             yield return LoadScene(HomePath);
+            yield return Click(FindButton("SanctuaryButton"));
             Assert.That(FindText("Farm Status").text, Does.Contain("3 move uses"),
                 "The farm must expose depleted moves even when HP is full.");
             Assert.That(FindButton("FarmRestButton").GetComponentInChildren<Text>().text, Does.Contain("1"));
@@ -1628,6 +1630,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath, "{\"version\":9,\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":"+
                 MonsterGrowth.ExperienceForLevel(40)+"}]}");
             yield return LoadScene(HomePath);
+            yield return Click(FindButton("SanctuaryButton"));
             var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
             Button paddock = FindButton("FarmPaddock_0",false);
             Text label = paddock.GetComponentsInChildren<Text>().Single();
@@ -1662,6 +1665,7 @@ namespace Aevareth.Tests.PlayMode
             BattleSkill move = BattleSkills.ForElement(MapElement.Fire)[0];
             string original="{\"version\":9,\"skillUses\":[{\"monsterId\":\"flampio\",\"skillId\":\""+move.Id+"\",\"spent\":3}]}";
             File.WriteAllText(WorldPath, original); yield return LoadScene(HomePath);
+            yield return Click(FindButton("SanctuaryButton"));
             _restoreBlockedWorldPath=() =>
             { if(Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath,original); };
             File.Delete(WorldPath); Directory.CreateDirectory(WorldPath);
@@ -1684,12 +1688,14 @@ namespace Aevareth.Tests.PlayMode
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(HomePath);
+            yield return Click(FindButton("SanctuaryButton"));
             SanctuaryScreen farm = Object.FindFirstObjectByType<SanctuaryScreen>();
             farm.OpenPaddock(1); yield return null;
             Assert.That(farm.IsAssignmentOpen, Is.True);
             yield return PressCollectionKey(Key.Escape);
             Assert.That(farm.IsAssignmentOpen, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.GetFarmMonster(1), Is.Empty);
+            Assert.That(Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary, Is.True, "Closing a resident modal must not also leave Sanctuary.");
         }
 
         [UnityTest]
@@ -1703,6 +1709,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text,Is.EqualTo("RETURN TO FARM"));
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
             var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
+            Assert.That(Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary, Is.True, "Defeated companions go directly to recovery.");
             farm.OpenPaddock(0); yield return null;
             yield return Click(FindButton("FarmAssign_flampio"));
             yield return Click(FindButton("FarmRestButton"));
@@ -2010,6 +2017,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("Companion_flampio").transform.Find("Name").GetComponent<Text>().text,
                 Does.Contain("Lv. " + newLevel));
             yield return Click(FindButton("CloseCompanionsButton"));
+            yield return Click(FindButton("SanctuaryButton"));
             EventSystem.current.SetSelectedGameObject(FindButton("FarmSpringButton").gameObject);
             yield return null;
             yield return Click(FindButton("FarmSpringButton"));
@@ -2099,13 +2107,14 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator RecoverAtFarm(string worldId)
         {
             CurrentMapScreen().GoHome(); yield return WaitForScene(HomePath);
+            if (!Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary) yield return Click(FindButton("SanctuaryButton"));
             var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
             farm.OpenPaddock(0); yield return null;
             yield return Click(FindButton("FarmAssign_" + AppRoot.Instance.Profile.StarterId));
             yield return Click(FindButton("FarmRestButton"));
             farm.OpenPaddock(0); yield return null;
             yield return Click(FindButton("FarmWithdrawButton"));
-            yield return Click(FindButton("ExploreButton")); yield return WaitForScene(MapPath);
+            yield return Click(FindButton("AdventureDockButton")); yield return WaitForScene(MapPath);
             yield return EnterWorld(worldId);
         }
 
