@@ -798,6 +798,8 @@ namespace Aevareth.Tests.PlayMode
                     .All(group => group.alpha >= 0.99f),
                 "The scene entrance should finish before a user can interact with its visible controls.");
             yield return null;
+            if (path == OnboardingPath || path == CharacterPath || path == StarterPath)
+                yield return UiAuditRecorder.Capture("scene-ready-" + SceneManager.GetActiveScene().name);
         }
 
         private static IEnumerator ClickButton(Mouse mouse, Button button)

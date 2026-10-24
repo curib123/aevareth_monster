@@ -86,11 +86,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.GetComponentsInChildren<Button>(true).Where(b => b.name.StartsWith("TrainingSlot")).All(b => !b.interactable), Is.True);
             string original = File.ReadAllText(_path);
             Button card = Button("TrainSkill_" + move.Id);
-            Color normal = card.GetComponent<Image>().color;
+            Image frame = card.transform.Find("Aevareth State Frame").GetComponent<Image>();
+            Sprite normal = frame.sprite;
+            Sprite selected = AevarethUiRuntime.ResolveTheme().FindSprite("frame_selected");
+            Assert.That(selected, Is.Not.Null);
             card.onClick.Invoke();
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain(move.DisplayName));
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain("slot"));
-            Assert.That(card.GetComponent<Image>().color, Is.Not.EqualTo(normal));
+            Assert.That(frame.sprite, Is.SameAs(selected));
+            Assert.That(frame.sprite, Is.Not.SameAs(normal));
             Assert.That(Button("TrainingSlot2").interactable, Is.True);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original), "Choosing an already learned move is read-only.");
             string equippedBefore = _session.Progress.GetEquippedSkills(_monster)[2].Id;
@@ -99,12 +103,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(equippedBefore));
             Assert.That(Text("TrainingStatus").text, Is.EqualTo(_session.LastError));
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain(move.DisplayName));
+            Assert.That(frame.sprite, Is.SameAs(selected), "A failed save retains the selected card for retry.");
             Assert.That(Button("TrainingSlot2").interactable, Is.True);
             Assert.That(_changes, Is.Zero);
             Directory.Delete(_path);
             Button("TrainingSlot2").onClick.Invoke();
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(move.Id));
             Assert.That(_changes, Is.EqualTo(1));
+            Assert.That(frame.sprite, Is.SameAs(AevarethUiRuntime.ResolveTheme().FindSprite("frame_equipped")));
             Assert.That(_view.GetComponentsInChildren<Button>(true).Where(b => b.name.StartsWith("TrainingSlot")).All(b => !b.interactable), Is.True);
         }
 
@@ -116,8 +122,13 @@ namespace Aevareth.Tests.EditMode
                 "Browsing training must not load the catalog's entire effect prefab graph.");
             Assert.That(dependencies.OfType<BattleSkillPresentation>(), Is.Empty);
             Assert.That(dependencies.OfType<AudioClip>(), Is.Empty);
-            Assert.That(dependencies.OfType<Sprite>().Any(sprite => sprite.name == BattleSkills.All[0].Id), Is.True,
+            Sprite rune = AssetDatabase.LoadAssetAtPath<Sprite>(ElementalSkillAssetBuilder.ArtworkRoot +
+                "/rune_" + BattleSkills.All[0].Id + ".png");
+            Assert.That(rune, Is.Not.Null);
+            Assert.That(dependencies.OfType<Sprite>(), Does.Contain(rune),
                 "The original rune artwork remains available without battle presentation dependencies.");
+            Assert.That(Button("TrainSkill_" + BattleSkills.All[0].Id).transform.Find("Rune").GetComponent<Image>().sprite,
+                Is.SameAs(rune), "The retained rune must also be displayed on the skill card.");
         }
 
         [Test]

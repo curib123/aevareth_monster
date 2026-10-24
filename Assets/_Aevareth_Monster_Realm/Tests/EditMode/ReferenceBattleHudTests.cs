@@ -24,6 +24,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
+                AssertStageBindings(stage, content);
                 content.sizeDelta = new Vector2(width, height);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
@@ -102,6 +103,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(background.rectTransform.rect.width, Is.GreaterThanOrEqualTo(displayWidth - .1f));
                 Assert.That(background.rectTransform.rect.height, Is.GreaterThanOrEqualTo(height + lowerInset + upperInset - .1f));
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
+                AssertStageBindings(stage, content);
                 content.sizeDelta = new Vector2(width, height);
                 content.localScale = Vector3.one;
                 content.anchoredPosition = new Vector2(displayWidth * .5f, lowerInset + height * .5f);
@@ -203,6 +205,17 @@ namespace Aevareth.Tests.EditMode
             }
             return Rect.MinMaxRect(min.x - content.rect.xMin, min.y - content.rect.yMin,
                 max.x - content.rect.xMin, max.y - content.rect.yMin);
+        }
+
+        private static void AssertStageBindings(BattleStageLayout stage, RectTransform content)
+        {
+            var serialized = new SerializedObject(stage);
+            var background = serialized.FindProperty("_stageBackground").objectReferenceValue as Image;
+            Assert.That(background, Is.Not.Null, "Responsive battle layout needs the inner stage painting.");
+            Assert.That(background.transform.parent.parent, Is.SameAs(content),
+                "The stage painting must resolve to the portrait content that owns the controls.");
+            Assert.That(content.rect.width, Is.GreaterThan(0f));
+            Assert.That(content.rect.height, Is.GreaterThan(0f));
         }
 
         private static Rect Bounds(RectTransform content, RectTransform rect)

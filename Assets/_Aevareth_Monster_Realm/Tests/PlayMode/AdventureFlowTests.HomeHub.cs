@@ -30,6 +30,7 @@ namespace Aevareth.Tests.PlayMode
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("CompanionsButton"));
             Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
+            yield return UiAuditRecorder.Capture("home-collection-open");
             yield return Click(FindButton("CloseCompanionsButton"));
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
@@ -50,6 +51,7 @@ namespace Aevareth.Tests.PlayMode
             Button launch = FindButton("PresentationSettingsButton");
             yield return Click(launch);
             Assert.That(settings.IsOpen, Is.True);
+            yield return UiAuditRecorder.Capture("home-settings-open");
             hub.ShowSanctuary();
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(FindButton("Rest_flampio", false).interactable, Is.False);

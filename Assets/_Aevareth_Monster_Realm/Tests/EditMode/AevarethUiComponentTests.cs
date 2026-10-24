@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
@@ -193,9 +194,10 @@ namespace Aevareth.Tests.EditMode
             Camera camera = Child("Preview camera").AddComponent<Camera>();
             camera.enabled = false;
             camera.orthographic = true;
-            _portraitTarget = new RenderTexture(432, 768, 0);
-            _wideTarget = new RenderTexture(1024, 512, 0);
+            _portraitTarget = new RenderTexture(432, 768, 24);
+            _wideTarget = new RenderTexture(1024, 512, 24);
             camera.targetTexture = _portraitTarget;
+            camera.aspect = 432f / 768f;
             GameObject canvasObject = Child("Preview Canvas");
             Canvas canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -214,6 +216,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(container.anchorMax.x, Is.EqualTo(1f).Within(0.0001f));
             Assert.That(container.anchorMax.y, Is.EqualTo(1f).Within(0.0001f));
             camera.targetTexture = _wideTarget;
+            // Match the explicit preview renderer when changing target dimensions.
+            camera.aspect = 2f;
+            if (GraphicsSettings.currentRenderPipeline == null) camera.Render();
+            else RenderPipeline.SubmitRenderRequest(camera,
+                new RenderPipeline.StandardRequest { destination = _wideTarget });
             Canvas.ForceUpdateCanvases();
             Lifecycle(safe, "LateUpdate");
             Assert.That(canvasRect.rect.width / canvasRect.rect.height, Is.EqualTo(2f).Within(0.001f));

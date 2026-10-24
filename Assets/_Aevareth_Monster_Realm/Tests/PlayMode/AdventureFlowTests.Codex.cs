@@ -194,6 +194,7 @@ namespace Aevareth.Tests.PlayMode
         }
         private static IEnumerator CaptureSanctuaryCodex(string name)
         {
+            yield return UiAuditRecorder.Capture(name);
             if(Application.isEditor&&Application.isBatchMode)yield break;
             string directory=Environment.GetEnvironmentVariable("AEVARETH_SANCTUARY_CAPTURE_DIR");if(string.IsNullOrEmpty(directory))yield break;
             Directory.CreateDirectory(directory);yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(Path.Combine(directory,name));yield return null;

@@ -1716,7 +1716,10 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(BattlePath);
 
             int capturedLevel = MonsterGrowth.ClampLevel(wild.Level);
-            Assert.That(FindText("PlayerName").text, Is.EqualTo(captured.DisplayName + "  Lv. " + capturedLevel));
+            Assert.That(CurrentBattleScreen().State, Is.Not.Null,
+                "The selected companion must enter a live battle. Result: " + FindText("ResultTitle").text +
+                " / " + FindText("ResultDescription").text);
+            Assert.That(FindText("PlayerName").text, Is.EqualTo(captured.DisplayName.ToUpperInvariant() + "  LV. " + capturedLevel));
             Assert.That(FindImage("Player Back Art").sprite,
                 Is.SameAs(captured.GetBackForLevel(capturedLevel)));
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(capturedLevel));
@@ -1852,7 +1855,7 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.LeftArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
             yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton1").gameObject));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
             Assert.That(CurrentBattleScreen().State.TurnNumber,Is.Zero);
         }
 

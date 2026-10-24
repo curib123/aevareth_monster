@@ -171,6 +171,11 @@ namespace Aevareth.UI
                 Place(_background, w * .5f, h * .5f, width, width / aspect);
             }
             ApplyHeroLayout();
+            RectTransform companions = _home != null && _home.CollectionView != null
+                ? _home.CollectionView.transform.Find("CompanionCollectionPanel") as RectTransform : null;
+            PortraitResponsiveLayout.FitPanel(companions, metrics.ContentRect, metrics.Scale,
+                metrics.LogicalSize - Vector2.one * 64f);
+            PortraitResponsiveLayout.LayoutCollectionPanel(companions);
             _farm?.ApplyLayout();
             _lastSize = size; _lastDisplay = display; _lastSafe = safe;
         }
