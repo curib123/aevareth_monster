@@ -15,14 +15,27 @@ namespace Aevareth.Core
 
         private IEnumerator Start()
         {
-            int sceneIndex = string.IsNullOrWhiteSpace(_onboardingScenePath)
+            if (AppRoot.Instance == null)
+            {
+                if (_appRootPrefab == null)
+                {
+                    Debug.LogError("Bootstrap is missing its AppRoot prefab reference.", this);
+                    yield break;
+                }
+                AppRoot root = Instantiate(_appRootPrefab);
+                root.gameObject.name = _appRootPrefab.gameObject.name;
+            }
+            AppRoot app=AppRoot.Instance;
+            string destination=string.IsNullOrEmpty(app.ProfileLoadError)?JourneyStartup.SceneFor(app.SavedProfile):_onboardingScenePath;
+            if(string.IsNullOrEmpty(app.ProfileLoadError))JourneyStartup.PrepareResume(app);
+            int sceneIndex = string.IsNullOrWhiteSpace(destination)
                 ? -1
-                : SceneUtility.GetBuildIndexByScenePath(_onboardingScenePath);
+                : SceneUtility.GetBuildIndexByScenePath(destination);
 
             if (sceneIndex < 0)
             {
                 Debug.LogError(
-                    "Bootstrap cannot open Onboarding. Add its configured scene to the enabled build scenes.",
+                    "Bootstrap cannot open the saved journey destination. Add its scene to the enabled build scenes.",
                     this);
                 yield break;
             }
@@ -31,18 +44,6 @@ namespace Aevareth.Core
             {
                 Debug.LogError("Bootstrap must transition to a different scene.", this);
                 yield break;
-            }
-
-            if (AppRoot.Instance == null)
-            {
-                if (_appRootPrefab == null)
-                {
-                    Debug.LogError("Bootstrap is missing its AppRoot prefab reference.", this);
-                    yield break;
-                }
-
-                AppRoot root = Instantiate(_appRootPrefab);
-                root.gameObject.name = _appRootPrefab.gameObject.name;
             }
 
             AsyncOperation loadOperation = null;

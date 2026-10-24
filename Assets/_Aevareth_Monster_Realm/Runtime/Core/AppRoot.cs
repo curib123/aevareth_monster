@@ -15,6 +15,8 @@ namespace Aevareth.Core
         private JourneyProfileStore _profileStore;
         private WorldSession _world;
         private float _nextRecoveryTick;
+        public string ProfileLoadError {get;private set;}=string.Empty;
+        public JourneyProfile SavedProfile=>_savedProfile;
 
         public JourneyProfile Profile => _profile;
         public WorldSession World => _world ?? (_world = new WorldSession(
@@ -46,34 +48,51 @@ namespace Aevareth.Core
             {
                 _profile = _profileStore.Load();
                 _savedProfile = _profile;
+                ProfileLoadError=_profileStore.LastLoadError;
             }
             catch (Exception exception)
             {
+                ProfileLoadError="Your saved journey could not be read. Restart to retry; the original file is preserved.";
                 Debug.LogWarning($"The journey profile could not be read: {exception.Message}", this);
             }
         }
 
         public void SelectCharacter(string characterId)
         {
+            if(_savedProfile.HasCharacter&&characterId!=_savedProfile.CharacterId)throw new InvalidOperationException("Your saved adventurer is permanent for this journey.");
             _profile = _profile.WithCharacter(characterId);
         }
 
         public void SetCharacterDetails(string characterName, int characterAge)
         {
+            if(_savedProfile.HasCharacterDetails&&_savedProfile.OnboardingStage>=JourneyOnboardingStage.StarterSelection&&
+                (characterName.Trim()!=_savedProfile.CharacterName||characterAge!=_savedProfile.CharacterAge))throw new InvalidOperationException("Your adventurer has already been saved.");
             _profile = _profile.WithCharacterDetails(characterName, characterAge);
         }
 
         public void SelectStarter(string starterId)
         {
+            if(_savedProfile.OnboardingStage>=JourneyOnboardingStage.Introduction&&starterId!=_savedProfile.StarterId)throw new InvalidOperationException("Your first bond is permanent for this journey.");
             _profile = _profile.WithStarter(starterId);
         }
 
-        public bool SaveProfile()
+        public bool SaveProfile()=>TrySaveProfile(_profile);
+        public bool SaveCharacterSelection()=>TrySaveProfile(_profile.ConfirmCharacter());
+        public bool SaveStarterSelection()
         {
+            if(_savedProfile.OnboardingStage<JourneyOnboardingStage.StarterSelection||!_savedProfile.HasCharacterDetails)return false;
+            return TrySaveProfile(_profile.ConfirmStarter());
+        }
+        public bool CompleteIntroduction()=>TrySaveProfile(_profile.CompleteIntroduction());
+        public bool AdvanceTutorial(int expectedPage)=>TrySaveProfile(_profile.AdvanceTutorial(expectedPage));
+        private bool TrySaveProfile(JourneyProfile profile)
+        {
+            if(!string.IsNullOrEmpty(ProfileLoadError))return false;
+            if(ReferenceEquals(profile,_savedProfile))return true;
             try
             {
-                _profileStore.Save(_profile);
-                _savedProfile = _profile;
+                _profileStore.Save(profile);
+                _profile = _savedProfile = profile;
                 return true;
             }
             catch (Exception exception)

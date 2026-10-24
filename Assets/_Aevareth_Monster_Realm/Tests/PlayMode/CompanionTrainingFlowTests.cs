@@ -45,7 +45,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
-                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", StarterId, "Train Aelia", 21));
+                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", StarterId, "Train Aelia", 21, JourneyOnboardingStage.Complete));
                 File.WriteAllText(WorldPath, "{\"version\":8,\"activeMonsterId\":\"" + StarterId + "\"," +
                     "\"capturedMonsterIds\":[\"" + TraineeId + "\"],\"monsterExperience\":[{\"monsterId\":\"" + TraineeId +
                     "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(10) + "}]," +

@@ -76,7 +76,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -99,6 +99,9 @@ namespace Aevareth.UI
         {
             BindButtons();
             AppRoot root = AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
+            if(!string.IsNullOrEmpty(root.ProfileLoadError)){ShowFeedback(root.ProfileLoadError);return;}
+            if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Introduction)
+            {GildedLoadingScreen.LoadSceneAsync(JourneyStartup.SceneFor(root.SavedProfile));return;}
             _session = root.World;
             _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
             if (_maps == null || _maps.Length == 0)
@@ -107,6 +110,14 @@ namespace Aevareth.UI
                 return;
             }
             HideLegacyMap();
+            if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete)
+            {
+                _mapIndex=0;
+                for(int i=0;i<_maps.Length;i++)if(_maps[i]!=null&&_maps[i].Id==_session.Progress.CurrentMapId)_mapIndex=i;
+                _currentMap=_maps[_mapIndex];_firstJourney=FirstJourneyFlow.Create(this,root);
+                if(_firstJourney==null)ShowFeedback("The introduction is unavailable. Restart after restoring its presentation resource; your choices remain saved.");
+                return;
+            }
             if (!_session.InitializeCompanionSkills(root.Profile.StarterId, _monsterCatalog))
             {
                 ShowFeedback(_session.LastError);
@@ -652,20 +663,21 @@ namespace Aevareth.UI
 
         public void MaybeLater()
         {
-            if (_isLoading || IsTravelling) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking) return;
             if (_session != null && _session.Encounter != null) _session.CancelEncounter();
             CloseModal();
         }
 
         public void GoHome()
         {
-            if (_isLoading || IsTravelling) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking) return;
             MaybeLater();
             Navigate(_homeScenePath);
         }
 
         private void Navigate(string path)
         {
+            if(IsFirstJourneyBlocking)return;
             if (string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
             {
                 ShowModalError("This screen is unavailable. Please try again.");

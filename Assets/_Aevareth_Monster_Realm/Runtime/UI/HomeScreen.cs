@@ -150,6 +150,12 @@ namespace Aevareth.UI
 
         public void EditParty()
         {
+            if(GetRoot().SavedProfile.HasCharacter)
+            {
+                if(TryGetComponent<AevarethSettingsPanel>(out var settings))settings.Open();
+                else ShowError("Your adventurer and first bond are permanently saved for this journey.");
+                return;
+            }
             Navigate(_characterScenePath);
         }
 

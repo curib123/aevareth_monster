@@ -102,17 +102,7 @@ namespace Aevareth.Editor
 
         private static void BuildLoading()
         {
-            var root=new GameObject("Gilded Loading",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster),typeof(GildedLoadingScreen));root.layer=5;
-            var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=32000;
-            var scaler=root.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1080,1920);scaler.matchWidthOrHeight=.5f;
-            var veil=CreateImage("Loading Backdrop",root.transform,null);Stretch(veil.rectTransform);veil.color=GildedArtBuilder.Ink;veil.raycastTarget=true;
-            var frame=CreateRect("Loading Portrait",root.transform);var art=CreateImage("Loading Illustration",frame,GildedArtBuilder.Sprite("Loading"));Stretch(art.rectTransform);art.raycastTarget=true;
-            var orbit=CreateRect("Loading Sigil Orbit",frame);
-            var layout=Layout(canvas,frame,true,(orbit,new Rect(215,400,510,510)));
-            var dot=CreateImage("Loading Accent",orbit,AdventureUiBuilder.Circle);dot.color=new Color(.38f,.82f,1,.8f);dot.rectTransform.anchorMin=dot.rectTransform.anchorMax=new Vector2(.96f,.5f);dot.rectTransform.sizeDelta=Vector2.one*8;dot.raycastTarget=false;
-            Set(root.GetComponent<GildedLoadingScreen>(),"_accent",orbit);
-            Canvas.ForceUpdateCanvases();layout.ApplyLayout();Canvas.ForceUpdateCanvases();
-            EnsureFolder(Root+"/Resources/Aevareth/UI");PrefabUtility.SaveAsPrefabAsset(root,Root+"/Resources/Aevareth/UI/GildedLoading.prefab");
+            var root=FirstJourneySceneBuilder.BuildLoadingResource();var canvas=root.GetComponent<Canvas>();var layout=root.GetComponent<GildedLayout>();
             var cameraObject=new GameObject("Gilded Loading Preview Camera",typeof(Camera));var camera=cameraObject.GetComponent<Camera>();camera.orthographic=true;camera.transform.position=new Vector3(0,0,-10);camera.cullingMask=1<<5;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=GildedArtBuilder.Ink;
             canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
             RenderSet(canvas,"04-loading",layout.ApplyLayout);

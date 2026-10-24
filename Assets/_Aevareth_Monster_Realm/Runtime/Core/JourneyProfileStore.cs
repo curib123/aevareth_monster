@@ -16,9 +16,12 @@ namespace Aevareth.Core
             public string starterId;
             public string characterName;
             public int characterAge;
+            public int onboardingStage;
+            public int tutorialPage;
         }
 
         public string FilePath { get; }
+        public string LastLoadError {get;private set;}=string.Empty;
 
         public JourneyProfileStore(string filePath)
         {
@@ -30,6 +33,7 @@ namespace Aevareth.Core
 
         public JourneyProfile Load()
         {
+            LastLoadError=string.Empty;
             if (!File.Exists(FilePath))
                 return new JourneyProfile();
 
@@ -38,16 +42,25 @@ namespace Aevareth.Core
             try
             {
                 ProfileData data = JsonUtility.FromJson<ProfileData>(json);
-                if (data == null || (data.version != 1 && data.version != JourneyProfile.CurrentSchemaVersion))
-                    return new JourneyProfile();
+                if (data == null || data.version<1 || data.version>JourneyProfile.CurrentSchemaVersion)
+                {LastLoadError="The saved journey format could not be read. The original file has been preserved.";return new JourneyProfile();}
 
                 // Legacy choices remain intact until the owner explicitly saves the missing details.
-                return data.version == 1
+                JourneyProfile profile=data.version == 1
                     ? new JourneyProfile(data.characterId, data.starterId)
                     : new JourneyProfile(data.characterId, data.starterId, data.characterName, data.characterAge);
+                if(data.version<3)
+                {
+                    // Established journeys must not be forced through newly added onboarding.
+                    var stage=profile.HasCharacter&&!string.IsNullOrEmpty(profile.StarterId)?JourneyOnboardingStage.Complete:
+                        profile.HasCharacterDetails?JourneyOnboardingStage.StarterSelection:JourneyOnboardingStage.CharacterSelection;
+                    return new JourneyProfile(profile.CharacterId,profile.StarterId,profile.CharacterName,profile.CharacterAge,stage);
+                }
+                return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,(JourneyOnboardingStage)data.onboardingStage,data.tutorialPage);
             }
             catch (ArgumentException)
             {
+                LastLoadError="The saved journey could not be read. The original file has been preserved.";
                 return new JourneyProfile();
             }
         }
@@ -67,7 +80,9 @@ namespace Aevareth.Core
                 characterId = profile.CharacterId,
                 starterId = profile.StarterId,
                 characterName = profile.CharacterName,
-                characterAge = profile.CharacterAge
+                characterAge = profile.CharacterAge,
+                onboardingStage=(int)profile.OnboardingStage,
+                tutorialPage=profile.TutorialPage
             };
             string temporaryPath = FilePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try

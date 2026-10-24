@@ -39,7 +39,7 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 _profileFiles = new JourneyProfileFileScope(ProfilePath); _worldFiles = new JourneyProfileFileScope(WorldPath);
-                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Search Aelia", 21));
+                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Search Aelia", 21, JourneyOnboardingStage.Complete));
                 File.WriteAllText(WorldPath, "{\"version\":8}");
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Aevareth.Core;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
@@ -31,6 +32,7 @@ namespace Aevareth.UI
         private Text _volumeLabel;
         private Text _title;
         private Text _eyebrow;
+        private Text _profileSummary;
         private Font _font;
         private bool _showingHelp;
         private bool _ownsLaunch;
@@ -189,6 +191,10 @@ namespace Aevareth.UI
         private void RefreshPreferences()
         {
             if (_mute == null) return;
+            var profile=AppRoot.Instance!=null?AppRoot.Instance.SavedProfile:null;
+            if(_profileSummary!=null&&profile!=null&&profile.HasCharacter)
+                _profileSummary.text=(string.IsNullOrEmpty(profile.CharacterName)?(profile.CharacterId=="wayfarer"?"Wayfarer":"Wanderer"):profile.CharacterName)+
+                    (profile.CharacterAge>0?" · Age "+profile.CharacterAge:string.Empty)+" · Saved adventurer";
             _mute.SetIsOnWithoutNotify(AevarethUiPreferences.Muted);
             _motion.SetIsOnWithoutNotify(AevarethUiPreferences.ReducedMotion);
             _flash.SetIsOnWithoutNotify(AevarethUiPreferences.ReducedFlash);
@@ -332,7 +338,7 @@ namespace Aevareth.UI
             _title = Label("Settings Title", panel, "Settings", HeadingSize, TextColor, 0.08f, 0.85f, 0.92f, 0.925f);
             _settingsPage = Rect("Preferences", panel, 0f, 0f, 1f, 1f).gameObject;
             _helpPage = Rect("Help", panel, 0f, 0f, 1f, 1f).gameObject;
-            Label("Settings Introduction", _settingsPage.transform, "Make the realm comfortable to explore.",
+            _profileSummary=Label("Settings Introduction", _settingsPage.transform, "Make the realm comfortable to explore.",
                 BodySize, MutedColor, 0.08f, 0.77f, 0.92f, 0.835f);
             _mute = MakeToggle("Mute Sound", _settingsPage.transform, "Mute all sound", 0.66f, 0.75f);
             _volumeLabel = Label("UI Volume Label", _settingsPage.transform, "UI volume", BodySize, TextColor,

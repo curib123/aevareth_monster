@@ -49,7 +49,7 @@ namespace Aevareth.Tests.PlayMode
                 // Each scope preserves the original document and existing store backups independently.
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
-                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21));
+                new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "flampio", "Aelia", 21, JourneyOnboardingStage.Complete));
                 _inputScope = new BackgroundInputScope();
                 _mouse = InputSystem.AddDevice<Mouse>();
                 _ignoreHostState = (eventPtr, device) =>
@@ -1785,7 +1785,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement element)
         {
             string starter = element == MapElement.Grass ? "leafkit" : element == MapElement.Water ? "aquafin" : "flampio";
-            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", starter, "Aelia", 21));
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", starter, "Aelia", 21, JourneyOnboardingStage.Complete));
             yield return OpenWildBattle(element);
             BattleState state = CurrentBattleScreen().State;
             BattleSkillPanel panel = SceneComponent<BattleSkillPanel>();
@@ -1885,7 +1885,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ExhaustedSkillsStayVisibleAndRetreatReturnsHome()
         {
-            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer","aquafin","Aelia",21));
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer","aquafin","Aelia",21,JourneyOnboardingStage.Complete));
             string records=string.Join(",",BattleSkills.ForElement(MapElement.Water).Select(skill =>
                 "{\"monsterId\":\"aquafin\",\"skillId\":\""+skill.Id+"\",\"spent\":"+skill.MaxUses+"}"));
             File.WriteAllText(WorldPath,"{\"version\":9,\"skillUses\":["+records+"]}");
@@ -2543,7 +2543,7 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerator WaitForScene(string path)
         {
-            yield return WaitFor(() => SceneManager.GetActiveScene().path == path,
+            yield return WaitFor(() => SceneManager.GetActiveScene().path == path && !GildedLoadingScreen.IsVisible,
                 "The requested adventure scene should become active: " + path);
             yield return null;
             yield return WaitFor(() => EventSystem.current != null &&

@@ -1,5 +1,32 @@
 # Unity project context
 
+## First-time journey, 2026-10-25
+
+Fresh saves now launch Character Selection -> committed adventurer -> Starter
+Selection -> committed starter -> loading -> complete unskippable original story
+-> Verdant Reach exploration -> four saved Lira tutorial pages -> normal gameplay.
+Profile schema 3 stores monotonic onboarding and tutorial checkpoints. Returning
+schema 1/2 established journeys migrate to Complete in memory and resume the
+saved field without repeating onboarding. The existing seven scene indices,
+world IDs, collection authority and world save schema remain unchanged.
+
+The loading resource now uses the exact existing onboarding background and an
+animated horizontal async progress bar. A separate reusable first-journey
+Resources prefab owns the native starfield, gold perspective crawl, timed Reduced
+Motion pages, recovery UI and tutorial. Default cinematic duration is 47.2 seconds;
+there is no skip input. Selection, introduction and dialogue checkpoints advance
+only after successful writes. Restart restores the first unfinished stage/page.
+Saved character/starter choices are permanent; the avatar opens read-only Settings.
+
+Use explicit FirstJourneySceneBuilder.BuildAndRender only in the disposable
+CodexValidation/AevarethExplorationValidated project. It authors the two resource
+prefabs, refuses modified loaded scenes and restores validation scene setup.
+Main Editor scenes and player saves are never builder/test targets. See
+`docs/first-journey-onboarding.md` and `Logs/FirstJourney/2026-10-25/` for exact
+native verification, responsive renders, preserved inputs and delivery receipt.
+This supersedes older startup/loading descriptions below. Release builds, physical
+devices and main Editor post-copy compilation remain unverified.
+
 ## Gilded Sigil presentation, 2026-10-24
 
 The seven approved screens in `docs/ui/sigil-review-2026-10-24/` supersede the

@@ -63,6 +63,7 @@ namespace Aevareth.UI
 
         private void Start()
         {
+            if(RedirectCompletedStage())return;
             // Start also supports components whose references were assigned after AddComponent.
             BindButtons();
             if (!ValidateChoices())
@@ -94,6 +95,8 @@ namespace Aevareth.UI
             }
 
             _selectedId = _choiceIds[index];
+            if(_isCharacterSelection&&AppRoot.Instance!=null&&AppRoot.Instance.SavedProfile.HasCharacter&&_selectedId!=AppRoot.Instance.SavedProfile.CharacterId)
+            {_selectedId=AppRoot.Instance.SavedProfile.CharacterId;ShowError("Your saved adventurer is permanent for this journey.");RefreshPresentation();return;}
             if (!_isCharacterSelection)
             {
                 AppRoot root = GetOrCreateAppRoot();
@@ -109,6 +112,7 @@ namespace Aevareth.UI
         {
             if (_isLoading)
                 return;
+            if(RedirectCompletedStage())return;
             if (!ValidateChoices() || !IsKnownChoice(_selectedId))
             {
                 ShowError("Choose an option before continuing.");
@@ -131,7 +135,7 @@ namespace Aevareth.UI
                 {
                     root.SelectCharacter(_selectedId);
                     root.SetCharacterDetails(characterName, characterAge);
-                    if (!root.SaveProfile())
+                    if (!root.SaveCharacterSelection())
                     {
                         FailAction("Your adventurer could not be saved. Please try again.");
                         return;
@@ -146,7 +150,7 @@ namespace Aevareth.UI
                     }
 
                     root.SelectStarter(_selectedId);
-                    if (!root.SaveProfile())
+                    if (!root.SaveStarterSelection())
                     {
                         FailAction("Your journey could not be saved. Please try again.");
                         return;
@@ -164,7 +168,8 @@ namespace Aevareth.UI
 
         public void GoBack()
         {
-            if (_isLoading || !CanLoadScene(_backScenePath))
+            string destination=_isCharacterSelection?_backScenePath:JourneyStartup.TitleScene;
+            if (_isLoading || !CanLoadScene(destination))
                 return;
 
             _isLoading = true;
@@ -172,7 +177,7 @@ namespace Aevareth.UI
             SetControlsInteractable(false);
             try
             {
-                LoadScene(_backScenePath);
+                LoadScene(destination);
             }
             catch (Exception exception)
             {
@@ -443,9 +448,9 @@ namespace Aevareth.UI
         private void SetControlsInteractable(bool interactable)
         {
             if (_choiceButtons != null)
-                foreach (Button button in _choiceButtons)
-                    if (button != null)
-                        button.interactable = interactable;
+                for(int i=0;i<_choiceButtons.Length;i++)
+                    if (_choiceButtons[i] != null)
+                        _choiceButtons[i].interactable = interactable&&(!_isCharacterSelection||AppRoot.Instance==null||!AppRoot.Instance.SavedProfile.HasCharacter||_choiceIds[i]==AppRoot.Instance.SavedProfile.CharacterId);
             if (_confirmButton != null)
                 _confirmButton.interactable = interactable && IsKnownChoice(_selectedId);
             if (_backButton != null)
@@ -496,6 +501,16 @@ namespace Aevareth.UI
         private static AppRoot GetOrCreateAppRoot()
         {
             return AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
+        }
+        private bool RedirectCompletedStage()
+        {
+            AppRoot root=GetOrCreateAppRoot();
+            if(!string.IsNullOrEmpty(root.ProfileLoadError)){ShowError(root.ProfileLoadError);SetControlsInteractable(false);return true;}
+            var expected=_isCharacterSelection?JourneyOnboardingStage.CharacterSelection:JourneyOnboardingStage.StarterSelection;
+            if(root.SavedProfile.OnboardingStage==expected){SetControlsInteractable(true);return false;}
+            string destination=JourneyStartup.SceneFor(root.SavedProfile);
+            if(!CanLoadScene(destination)){SetControlsInteractable(false);return true;}
+            _isLoading=true;SetControlsInteractable(false);JourneyStartup.PrepareResume(root);LoadScene(destination);return true;
         }
     }
 }

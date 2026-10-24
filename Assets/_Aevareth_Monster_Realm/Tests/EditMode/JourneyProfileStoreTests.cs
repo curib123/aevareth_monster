@@ -72,7 +72,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.CharacterAge, Is.EqualTo(21));
             Assert.That(loaded.HasCharacterDetails, Is.True);
             Assert.That(loaded.IsComplete, Is.True);
-            Assert.That(File.ReadAllText(_filePath), Does.Contain("\"version\": 2"));
+            Assert.That(File.ReadAllText(_filePath), Does.Contain("\"version\": "+JourneyProfile.CurrentSchemaVersion));
         }
 
         [Test]
