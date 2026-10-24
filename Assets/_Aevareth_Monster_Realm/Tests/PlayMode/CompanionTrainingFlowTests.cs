@@ -256,15 +256,19 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             yield return Click(TrainingButton(collection));
             Assert.That(collection.TrainingView != null && collection.TrainingView.IsOpen, Is.True);
+            yield return UiAuditRecorder.Capture("training-growth");
         }
         private static Button TrainingButton(CompanionCollectionView collection) => collection.GetComponentsInChildren<Button>()
             .Single(button => button.name == "Companion_" + TraineeId).transform.Find("TrainButton").GetComponent<Button>();
         private IEnumerator LearnAndEquip(BattleSkill skill, int slot)
         {
             yield return Click(Find<Button>("CompanionTrainingSkillsTab"));
+            yield return UiAuditRecorder.Capture("training-skills");
             yield return FocusAndClick(Find<Button>("TrainSkill_" + skill.Id));
             Assert.That(Find<Button>("TrainingSlot" + slot).interactable, Is.True, "Learning must request an explicit equipment slot.");
+            yield return UiAuditRecorder.Capture("training-selected-" + skill.Id);
             yield return Click(Find<Button>("TrainingSlot" + slot));
+            yield return UiAuditRecorder.Capture("training-equipped-" + skill.Id);
         }
         private IEnumerator FocusAndClick(Button button)
         {

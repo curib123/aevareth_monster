@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 var sprite = library.Find(skill.Id);
                 Assert.That(sprite, Is.Not.Null, skill.Id);
-                Assert.That(sprite.name, Is.EqualTo(skill.Id));
+                Assert.That(sprite.name, Is.EqualTo("rune_" + skill.Id));
                 count++;
             }
             Assert.That(count, Is.EqualTo(120));

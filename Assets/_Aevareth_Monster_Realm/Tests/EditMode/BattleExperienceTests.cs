@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -65,7 +66,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredIntentHasAReadableStableSurfaceAndSkillsAreThePrimaryAction()
+        public void ReferenceHudKeepsIntentConcealedAndSkillsAreThePrimaryAction()
         {
             Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
             try
@@ -74,12 +75,8 @@ namespace Aevareth.Tests.EditMode
                 var serialized = new SerializedObject(screen);
                 Text intent = serialized.FindProperty("_enemyIntent").objectReferenceValue as Text;
                 Assert.That(intent, Is.Not.Null);
-                Assert.That(intent.fontSize, Is.GreaterThanOrEqualTo(32));
-                Assert.That(intent.resizeTextMinSize, Is.GreaterThanOrEqualTo(32));
-                Image surface = intent.GetComponentInParent<Image>();
-                Assert.That(surface, Is.Not.Null);
-                Assert.That(surface.color.r, Is.LessThan(0.2f));
-                Assert.That(surface.color.a, Is.GreaterThanOrEqualTo(0.95f));
+                Assert.That(intent.gameObject.activeInHierarchy, Is.False,
+                    "The approved reference HUD conceals the persistent intent/status panels.");
                 Transform arena = screen.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == "Battle Arena");
                 Assert.That(intent.transform.IsChildOf(arena), Is.False);
                 Assert.That(serialized.FindProperty("_fightButton").objectReferenceValue,Is.Null);
@@ -110,6 +107,11 @@ namespace Aevareth.Tests.EditMode
                 for (int i = 0; i < 4; i++)
                 {
                     BattleSkillCardView card = cards.Single(candidate => candidate.name == "BattleMoveButton" + i);
+                    Text name = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "BattleMoveLabel" + i);
+                    Assert.That(new SerializedObject(card).FindProperty("_name").objectReferenceValue, Is.SameAs(name),
+                        "The equipped move presenter must reference its visible name label.");
+                    Assert.That(name.text, Is.EqualTo(battle.Skills[i].DisplayName),
+                        "Configuring the panel must replace the authored placeholder with the actual move name.");
                     Image rune = card.GetComponentsInChildren<Image>(true).Single(image => image.name == "Skill Rune");
                     Assert.That(rune.sprite, Is.Not.Null, "Every equipped move needs its existing catalog rune.");
                     string aggregate = string.Join(" ", card.GetComponentsInChildren<Text>(true).Select(text => text.text));
@@ -126,6 +128,42 @@ namespace Aevareth.Tests.EditMode
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
+
+        [Test]
+        public void AuthoredManagedBindingsResolveToEveryVisibleCardAndBattleHeader()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                var panel = InScene<BattleSkillPanel>(scene).Single();
+                var cards = panel.GetComponentsInChildren<BattleSkillCardView>(true).OrderBy(card => card.name).ToArray();
+                var boundCards = (BattleSkillCardView[])Managed(panel, "_moveCards");
+                var boundButtons = (Button[])Managed(panel, "_moveButtons");
+                BattleState battle = Battle(BattleSkills.ForElement(MapElement.Fire));
+                panel.Configure(battle, null, null);
+                for (int i = 0; i < cards.Length; i++)
+                {
+                    var label = cards[i].GetComponentsInChildren<Text>(true).Single(text => text.name == "BattleMoveLabel" + i);
+                    Assert.That(boundCards[i], Is.SameAs(cards[i]));
+                    Assert.That(boundButtons[i], Is.SameAs(cards[i].GetComponent<Button>()));
+                    Assert.That(Managed(cards[i], "_name"), Is.SameAs(label));
+                    Assert.That(Managed(cards[i], "_cost"), Is.SameAs(cards[i].GetComponentsInChildren<Text>(true)
+                        .Single(text => text.name == "SkillCost")));
+                    Assert.That(Managed(cards[i], "_rune"), Is.SameAs(cards[i].GetComponentsInChildren<Image>(true)
+                        .Single(image => image.name == "Skill Rune")));
+                    Assert.That(label.text, Is.EqualTo(battle.Skills[i].DisplayName));
+                }
+                var screen = InScene<BattleScreen>(scene).Single();
+                var content = screen.transform.Find("Portrait Content");
+                Assert.That(Managed(screen, "_background"), Is.SameAs(InScene<Image>(scene).Single(image => image.name == "Battle Environment")));
+                Assert.That(Managed(screen, "_enemyName"), Is.SameAs(content.Find("EnemyName").GetComponent<Text>()));
+                Assert.That(Managed(screen, "_playerName"), Is.SameAs(content.Find("PlayerName").GetComponent<Text>()));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static object Managed(object target, string field) => target.GetType()
+            .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(target);
 
         [Test]
         public void AuthoredInlineCardsNavigateOneRowAndVisibleActions()
@@ -148,7 +186,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
                 Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[2]));
                 Assert.That(close.navigation.selectOnDown, Is.Null);
-                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[1]));
+                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[0]));
                 Assert.That(sound.gameObject.activeSelf, Is.False); Assert.That(motion.gameObject.activeSelf, Is.False);
                 Assert.That(slots[0].navigation.selectOnUp, Is.Null);
             }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine.EventSystems;
@@ -59,7 +60,11 @@ namespace Aevareth.Tests.EditMode
                 typeof(Image), typeof(Button));
             try
             {
-                EventSystem.current = eventObject.GetComponent<EventSystem>();
+                var events = eventObject.GetComponent<EventSystem>();
+                // Ordinary MonoBehaviour lifecycles are not dispatched by EditMode tests.
+                // EventSystem.current only accepts systems registered by OnEnable.
+                if (!IsRegistered(events)) EventLifecycle(events, "OnEnable");
+                EventSystem.current = events;
                 var capture = captureObject.GetComponent<Button>();
                 typeof(BattleScreen).GetField("_captureButton", BindingFlags.Instance | BindingFlags.NonPublic)
                     .SetValue(screenObject.GetComponent<BattleScreen>(), capture);
@@ -70,11 +75,27 @@ namespace Aevareth.Tests.EditMode
             }
             finally
             {
-                EventSystem.current = previous;
+                var events = eventObject.GetComponent<EventSystem>();
+                if (IsRegistered(events)) EventLifecycle(events, "OnDisable");
+                if (previous != null && IsRegistered(previous)) EventSystem.current = previous;
                 Object.DestroyImmediate(screenObject);
                 Object.DestroyImmediate(captureObject);
                 Object.DestroyImmediate(eventObject);
             }
+        }
+
+        private static bool IsRegistered(EventSystem system)
+        {
+            var registry = typeof(EventSystem).GetField("m_EventSystems", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(registry, Is.Not.Null);
+            return ((IList<EventSystem>)registry.GetValue(null)).Contains(system);
+        }
+
+        private static void EventLifecycle(EventSystem system, string method)
+        {
+            var callback = typeof(EventSystem).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(callback, Is.Not.Null);
+            callback.Invoke(system, null);
         }
 
         [TestCase("emberfall-peaks",304f,828f,764f,456f)]
