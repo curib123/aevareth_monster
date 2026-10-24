@@ -25,7 +25,8 @@ namespace Aevareth.Tests.PlayMode
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "bramblekin");
             Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetFrontForLevel(40)));
             Assert.That(FindText("Companion Condition").text, Does.Contain("Lv. 40").And.Contain("HP 5/"));
-            Assert.That(FindText("Coin Balance").text, Is.EqualTo("137"));
+            Assert.That(FindText("Celestial Coin Balance").text, Is.EqualTo("0"), "The approved currency components are display-only placeholders.");
+            Assert.That(FindText("Celestial Crystal Balance").text, Is.EqualTo("0"));
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("CompanionsButton"));
             Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);

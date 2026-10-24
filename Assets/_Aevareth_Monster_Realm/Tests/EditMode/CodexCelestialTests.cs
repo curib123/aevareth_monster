@@ -1,0 +1,130 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class CodexCelestialTests
+    {
+        private SceneSetup[] _previous;
+        private MonsterCodexView _view;
+        private string _path;
+        [SetUp] public void SetUp()
+        {
+            _previous=EditorSceneManager.GetSceneManagerSetup();
+            var scene=EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            _view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+            _path=Path.Combine(Path.GetTempPath(),"codex-celestial-"+Guid.NewGuid().ToString("N")+".json");
+        }
+        [TearDown] public void TearDown()
+        {
+            if(File.Exists(_path))File.Delete(_path);
+            if(_previous.Any(scene=>scene.isLoaded&&scene.isActive&&!string.IsNullOrEmpty(scene.path)))EditorSceneManager.RestoreSceneManagerSetup(_previous);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        }
+        [Test] public void OwnedDetailsPinTheSavedCrossElementSlotsAboveAllCatalogSkillsWithoutWriting()
+        {
+            const string slots="\"water-bubble-shot\",\"grass-vine-lash\",\"grass-grove-focus\",\"grass-root-aegis\"";
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"water-bubble-shot\"]}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"water-bubble-shot\",\"spent\":7}]}");
+            string saved=File.ReadAllText(_path);
+            _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");
+            Transform equipped=Find("Codex Equipped Skills"),library=Find("Codex Skill Library");
+            Assert.That(equipped,Is.Not.Null,"The four saved slots need their own pinned section.");
+            Assert.That(library,Is.Not.Null);
+            var panels=equipped.GetComponentsInChildren<MonoBehaviour>().Where(c=>c.GetType().Name=="SkillCardPanel").ToArray();
+            Assert.That(panels.Length,Is.EqualTo(4));
+            Assert.That(panels.Select(p=>((BattleSkill)p.GetType().GetProperty("Skill").GetValue(p)).Id),Is.EqualTo(new[]{"water-bubble-shot","grass-vine-lash","grass-grove-focus","grass-root-aegis"}));
+            Assert.That(panels[0].GetComponentsInChildren<Text>().Any(t=>t.text.Replace(" ",string.Empty).Contains("18/25")),Is.True,"Current uses come from the owned companion.");
+            Assert.That(library.GetComponent<ScrollRect>(),Is.Not.Null);
+            Assert.That(library.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.EqualTo(120));
+            Assert.That(equipped.IsChildOf(library),Is.False,"Equipped slots must stay above the independently scrolling catalog.");
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+        [Test] public void UnownedDiscoveryHasReferenceStatsAndNoInventedEquippedLoadout()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");
+            _view.Open(new WorldSession(_path),"leafkit",null);Open("aquafin");
+            Transform equipped=Find("Codex Equipped Skills");
+            Assert.That(equipped,Is.Not.Null);
+            Assert.That(equipped.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
+            Assert.That(Find("CodexDetailStats").GetComponent<Text>().text,Does.Contain("REFERENCE"));
+            Assert.That(Find("Codex Skill Library").GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.EqualTo(120));
+        }
+        [Test] public void UnknownDetailsConcealFormsAndEverySkillPanel()
+        {
+            _view.Open(new WorldSession(_path),"leafkit",null);Open("aquafin");
+            Assert.That(Find("CodexDetailTitle").GetComponent<Text>().text,Is.EqualTo("Unknown creature"));
+            Assert.That(Find("Codex Skill Library"),Is.Not.Null);
+            Assert.That(_view.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
+            Assert.That(_view.GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.False);
+        }
+        [Test] public void CompactFiltersStartClosedAndToggleWithoutOverlappingOrResettingTheList()
+        {
+            _view.Open(new WorldSession(_path),"leafkit",null);
+            // EditMode does not run MonoBehaviour enable callbacks. Native PlayMode coverage exercises them normally.
+            InvokeLifecycle(_view,"OnEnable");
+            var toggle=Find("CodexFilterToggle");
+            Assert.That(toggle,Is.Not.Null,"Search needs a compact filter control instead of permanently visible filter rows.");
+            var element=Find("CodexElementFilter");var discovery=Find("CodexDiscoveryFilter");
+            Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
+            var scroll=Find("Codex Monster Scroll").GetComponent<ScrollRect>();
+            float closedTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
+            scroll.content.anchoredPosition=new Vector2(0,500);toggle.GetComponent<Button>().onClick.Invoke();
+            Assert.That(element.gameObject.activeInHierarchy&&discovery.gameObject.activeInHierarchy,Is.True);
+            float openTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
+            Assert.That(closedTop-openTop,Is.InRange(110f,130f));
+            Assert.That(scroll.content.anchoredPosition.y,Is.EqualTo(500).Within(.1f));
+            Assert.That(_view.ResultCount,Is.EqualTo(50));
+            toggle.GetComponent<Button>().onClick.Invoke();
+            Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
+        }
+        [Test] public void FilteredDetailReturnsFocusToTheVisiblePooledCard()
+        {
+            GameObject temporaryEvents=null;
+            if(EventSystem.current==null)
+            {
+                temporaryEvents=new GameObject("Codex Focus Test Events",typeof(EventSystem));
+                // EventSystem is not ExecuteAlways: enable its native selection registry explicitly in EditMode.
+                if(EventSystem.current==null)InvokeLifecycle(temporaryEvents.GetComponent<EventSystem>(),"OnEnable");
+            }
+            try
+            {
+                _view.Open(new WorldSession(_path),"leafkit",null);
+                var priorLeafkit=_view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_leafkit");
+                _view.SetFilter("leafkit",-1,CodexDiscovery.All);
+                var visible=_view.GetComponentsInChildren<MonsterCodexCard>().Single();
+                Assert.That(_view.GetComponentsInChildren<MonsterCodexCard>(true).Count(card=>card.name=="CodexEntry_leafkit"),Is.EqualTo(1),"Inactive pool slots must release their prior species identity.");
+                visible.Button.onClick.Invoke();_view.BackToLibrary();
+                Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(visible.Button.gameObject),"A hidden previous pool binding must not replace the visible return target.");
+                Assert.That(priorLeafkit.gameObject.activeSelf,Is.False);
+                priorLeafkit.Button.onClick.Invoke();
+                Assert.That(_view.IsDetailOpen,Is.False,"An unused pool slot must release its previous entry callback.");
+            }
+            finally
+            {
+                if(temporaryEvents!=null)
+                {
+                    InvokeLifecycle(temporaryEvents.GetComponent<EventSystem>(),"OnDisable");
+                    UnityEngine.Object.DestroyImmediate(temporaryEvents);
+                }
+            }
+        }
+        private static void InvokeLifecycle(MonoBehaviour target,string method)=>
+            target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
+        private Transform Find(string name)=>_view.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name==name);
+        private void Open(string id)
+        {
+            if(!_view.GetComponentsInChildren<MonsterCodexCard>().Any(c=>c.name=="CodexEntry_"+id))_view.SetFilter(id,-1,CodexDiscovery.All);
+            _view.GetComponentsInChildren<MonsterCodexCard>().Single(c=>c.name=="CodexEntry_"+id).Button.onClick.Invoke();
+        }
+    }
+}

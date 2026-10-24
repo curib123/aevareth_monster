@@ -45,8 +45,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(cards.Length, Is.EqualTo(3));
             var fainted = cards.Single(card => card.Monster.Id == "flampio");
             Assert.That(fainted.IsSleeping, Is.True);
-            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Is.EqualTo("Sleeping"));
-            Assert.That(fainted.transform.Find("Rest ETA").GetComponent<Text>().text, Does.Contain("Fainted"));
+            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Sleeping").And.Contain("Lv. 1"));
+            Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("Fainted"));
             yield return new WaitForSecondsRealtime(.1f);
             Assert.That(Quaternion.Angle(fainted.transform.Find("Rest Portrait").localRotation, Quaternion.identity), Is.GreaterThan(5f));
             CaptureRestFrame("sleeping");
@@ -54,7 +54,7 @@ namespace Aevareth.Tests.PlayMode
             now = now.AddMinutes(20); Assert.That(session.TryUpdateRecovery(), Is.True);
             yield return new WaitForSecondsRealtime(.35f);
             Assert.That(fainted.IsSleeping, Is.False);
-            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Is.EqualTo("Ready"));
+            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Ready").And.Contain("Lv. 1"));
             Assert.That(fainted.transform.Find("Sleep Zzz").GetComponent<Text>().enabled, Is.False);
             CaptureRestFrame("ready");
             var reloaded = new WorldSession(WorldPath, () => now);

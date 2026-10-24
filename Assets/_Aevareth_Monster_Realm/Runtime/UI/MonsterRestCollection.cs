@@ -57,7 +57,8 @@ namespace Aevareth.UI
                         selectOnDown = _home.CollectionLowerButton, selectOnUp = _home.CollectionUpperButton };
                 }
             }
-            foreach (var card in _cards) card.Refresh();
+            MonsterDefinition active = session.GetActiveMonster(starter, catalog);
+            foreach (var card in _cards) { card.SetSelected(card.Monster == active); card.Refresh(); }
             if (_cards.Count > 0 && _home.CollectionLowerButton != null)
             {
                 var navigation = _home.CollectionLowerButton.navigation;

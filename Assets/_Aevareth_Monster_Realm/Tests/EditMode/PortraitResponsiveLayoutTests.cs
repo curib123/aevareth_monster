@@ -283,48 +283,31 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080, 2400)]
         public void CodexUsesFullSafePortraitAndKeepsReadingControlsInsideIt(int width, int height)
         {
-            RectTransform canvas = TestCanvas(width, height, out RenderTexture target);
-            RectTransform root = CreateRect("Codex", canvas, new Vector2(width, height));
-            PortraitResponsiveLayout.Stretch(root);
-            RectTransform frame = CreateRect("Frame", root, new Vector2(1080, 1920));
-            RectTransform library = CreateRect("Library", frame, Vector2.one);
-            RectTransform detail = CreateRect("Detail", frame, Vector2.one);
-            RectTransform search = CreateRect("CodexSearch", library, Vector2.one);
-            RectTransform next = CreateRect("CodexNextPage", library, Vector2.one);
-            RectTransform reading = CreateRect("Codex Reading Area", detail, Vector2.one);
-            RectTransform more = CreateRect("CodexReadMore", detail, Vector2.one);
-            RectTransform close = CreateRect("CodexCloseButton", frame, Vector2.one);
-            RectTransform card = CreateRect("Card", library, new Vector2(300f, 294f));
-            var cardView = card.gameObject.AddComponent<MonsterCodexCard>();
-            RectTransform number = CreateRect("Codex Number", card, Vector2.one);
-            RectTransform name = CreateRect("Codex Name", card, Vector2.one);
-            RectTransform state = CreateRect("Codex State", card, Vector2.one);
-            Image art = CreateRect("Codex Portrait", card, Vector2.one).gameObject.AddComponent<Image>();
-            var texture = new Texture2D(64, 128);
-            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, 64, 128), Vector2.one * .5f);
-            art.sprite = sprite; Assign(cardView, "_art", art);
-            var codex = root.gameObject.AddComponent<MonsterCodexView>();
-            Assign(codex, "_frame", frame); Assign(codex, "_library", library.gameObject); Assign(codex, "_detail", detail.gameObject);
-            AssignArray(codex, "_cards", new Object[] { cardView });
+            RectTransform canvas=TestCanvas(width,height,out RenderTexture target);
+            RectTransform root=CreateRect("Codex",canvas,new Vector2(width,height));PortraitResponsiveLayout.Stretch(root);
+            RectTransform frame=CreateRect("Frame",root,new Vector2(1080,1920));
+            RectTransform library=CreateRect("Library",frame,Vector2.one),detail=CreateRect("Detail",frame,Vector2.one);
+            RectTransform search=CreateRect("CodexSearch",library,Vector2.one);
+            RectTransform list=CreateRect("Codex Monster Scroll",library,Vector2.one);
+            RectTransform skills=CreateRect("Codex Skill Library",detail,Vector2.one);
+            RectTransform equipped=CreateRect("Codex Equipped Skills",detail,Vector2.one);
+            RectTransform close=CreateRect("CodexCloseButton",library,Vector2.one);
+            RectTransform modalClose=CreateRect("CodexDetailBack",detail,Vector2.one);
+            var codex=root.gameObject.AddComponent<MonsterCodexView>();
+            Assign(codex,"_frame",frame);Assign(codex,"_library",library.gameObject);Assign(codex,"_detail",detail.gameObject);
             try
             {
                 codex.ApplyLayout();
-                Assert.That(frame.rect.size, Is.EqualTo(new Vector2(width, height)));
-                AssertInside(search, frame.rect.size); AssertInside(next, frame.rect.size);
-                AssertInside(reading, frame.rect.size); AssertInside(more, frame.rect.size); AssertInside(close, frame.rect.size);
-                Assert.That(Bounds(reading).Overlaps(Bounds(more)), Is.False);
-                Assert.That(search.rect.height, Is.GreaterThanOrEqualTo(132f));
-                Assert.That(close.rect.height, Is.GreaterThanOrEqualTo(132f));
-                Assert.That(Bounds(art.rectTransform).Overlaps(Bounds(name)), Is.False);
-                Assert.That(Bounds(art.rectTransform).Overlaps(Bounds(number)), Is.False);
-                Assert.That(Bounds(name).Overlaps(Bounds(state)), Is.False);
-                AssertInside(art.rectTransform, card.rect.size);
+                Assert.That(frame.rect.size,Is.EqualTo(new Vector2(width,height)));
+                foreach(var control in new[]{search,list,skills,equipped,close,modalClose})AssertInside(control,frame.rect.size);
+                Assert.That(Bounds(search).Overlaps(Bounds(list)),Is.False);
+                Assert.That(Bounds(skills).Overlaps(Bounds(equipped)),Is.False,"Saved equipment stays pinned above the separate skill scroll.");
+                Assert.That(Bounds(list).yMin,Is.GreaterThanOrEqualTo(180f),"The dock remains outside the library clip.");
+                Assert.That(search.rect.height,Is.GreaterThanOrEqualTo(96f));
+                Assert.That(close.rect.height,Is.GreaterThanOrEqualTo(132f));
+                Assert.That(skills.rect.height,Is.GreaterThan(300f));
             }
-            finally
-            {
-                Object.DestroyImmediate(canvas.gameObject); Object.DestroyImmediate(target);
-                Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture);
-            }
+            finally {Object.DestroyImmediate(canvas.gameObject);Object.DestroyImmediate(target);}
         }
 
         [TestCase(true)]

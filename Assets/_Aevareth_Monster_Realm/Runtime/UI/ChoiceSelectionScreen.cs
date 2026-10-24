@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Globalization;
 using Aevareth.Core;
+using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -23,6 +24,8 @@ namespace Aevareth.UI
         [SerializeField] private Image[] _choiceOrnaments = Array.Empty<Image>();
         [SerializeField] private Image[] _choiceAccents = Array.Empty<Image>();
         [SerializeField] private Color[] _choiceAccentColors = Array.Empty<Color>();
+        [SerializeField] private MonsterCardPanel[] _choiceCards = Array.Empty<MonsterCardPanel>();
+        [SerializeField] private MonsterDefinition[] _choiceMonsters = Array.Empty<MonsterDefinition>();
         [SerializeField] private Button _confirmButton;
         [SerializeField] private Text _confirmLabel;
         [SerializeField] private Button _backButton;
@@ -227,6 +230,12 @@ namespace Aevareth.UI
             for (int i = 0; i < _choiceIds.Length; i++)
             {
                 bool selected = _choiceIds[i] == _selectedId;
+                if (!_isCharacterSelection && i < _choiceCards.Length && _choiceCards[i] != null)
+                {
+                    _choiceCards[i].Show(i < _choiceMonsters.Length ? _choiceMonsters[i] : null, 1, true, selected);
+                    _choiceCards[i].HideHealth();
+                    continue;
+                }
                 if (_choiceBorders != null && i < _choiceBorders.Length && _choiceBorders[i] != null)
                     _choiceBorders[i].color = selected ? _selectedColor : _idleColor;
                 SetImageColor(_choicePanels, i, selected ? _selectedPanelColor : _idlePanelColor);
@@ -371,7 +380,7 @@ namespace Aevareth.UI
                     description = "A curious soul, guided by starlight and untold stories.";
                     break;
                 case "leafkit":
-                    title = "Leafkit \u00b7 Grass";
+                    title = "Leafkit \u00b7 Land";
                     description = "A playful forest spirit. Small paws, boundless courage.";
                     break;
                 case "aquafin":

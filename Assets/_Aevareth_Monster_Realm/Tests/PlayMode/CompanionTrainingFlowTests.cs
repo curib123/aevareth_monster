@@ -156,7 +156,9 @@ namespace Aevareth.Tests.PlayMode
             int trainedMaximum = session.Progress.GetMonsterStats(trainee).MaxHp;
             int coinsBeforeCare = session.Progress.Coins;
             var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == TraineeId);
-            Assert.That(card.transform.Find("Rest HP").GetComponent<Text>().text, Does.Contain("12 / " + trainedMaximum));
+            Text health = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Rest ETA");
+            Assert.That(health.isActiveAndEnabled, Is.True);
+            Assert.That(health.text, Does.Contain("12 / " + trainedMaximum + " HP").And.Contain("until full"));
             Assert.That(RecoveryTestClock.Advance(session, TimeSpan.FromMinutes(20)), Is.True);
             yield return new WaitForSecondsRealtime(.35f);
             Assert.That(card.IsSleeping, Is.False);

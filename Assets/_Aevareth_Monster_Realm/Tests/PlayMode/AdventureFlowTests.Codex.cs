@@ -39,10 +39,10 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("CodexBackArtButton"));
             Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetBackForLevel(10)));
             yield return CaptureSanctuaryCodex("codex-form-native.png");
-            yield return Click(FindButton("CodexSkillsTab"));
-            Assert.That(FindText("CodexDetailBody").text,Does.Contain("reference"));
+            Assert.That(FindComponent<ScrollRect>("Codex Skill Library").content.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.EqualTo(120));
             yield return CaptureSanctuaryCodex("codex-skills-native.png");
             yield return Click(FindButton("CodexDetailBack"));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("CodexEntry_flampio").gameObject),"Returning from a filtered detail restores the visible pooled card, even when a hidden pool slot retains its prior name.");
             yield return Click(FindButton("CodexCloseButton"));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -69,20 +69,21 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("MonsterCodexButton").gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
-        [UnityTest] public IEnumerator CodexPagingReusesCardsAndUnknownNameSearchHasAnHonestEmptyState()
+        [UnityTest] public IEnumerator CodexContinuousListReusesCardsAndUnknownNameSearchHasAnHonestEmptyState()
         {
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
             yield return Click(FindButton("MonsterCodexButton"));
             Func<Button[]> cards=()=>CodexView().GetComponentsInChildren<Button>(true).Where(b=>b.name.StartsWith("CodexEntry_",StringComparison.Ordinal)).ToArray();
-            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(9));
-            yield return Click(FindButton("CodexNextPage"));Assert.That(cards(),Is.EqualTo(original));
-            yield return Click(FindButton("CodexPreviousPage"));
+            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(50));
+            var list=FindComponent<ScrollRect>("Codex Monster Scroll");list.verticalNormalizedPosition=0;yield return null;
+            Assert.That(cards(),Is.EqualTo(original));
             FindComponent<InputField>("CodexSearch").text="aquafin";yield return null;
             Assert.That(CodexValue("ResultCount"),Is.Zero,"Searching cannot reveal an unknown species name.");
             Assert.That(FindText("CodexEmptyState").gameObject.activeInHierarchy,Is.True);
             yield return CaptureSanctuaryCodex("codex-empty-native.png");
             yield return Click(FindButton("CodexClearSearch"));
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(50));
+            yield return Click(FindButton("CodexFilterToggle"));
             FindComponent<Dropdown>("CodexElementFilter").value=3;yield return null;
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(5));
             FindComponent<Dropdown>("CodexDiscoveryFilter").value=2;yield return null;
@@ -93,6 +94,7 @@ namespace Aevareth.Tests.PlayMode
             _keyboard=InputSystem.AddDevice<Keyboard>();
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
             yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("CodexFilterToggle"));
             var dropdown=FindComponent<CodexDropdown>("CodexElementFilter");
             yield return ClickCodexControl(dropdown);Assert.That(dropdown.IsOpen,Is.True);
             yield return CaptureSanctuaryCodex("codex-filter-native.png");
@@ -103,6 +105,9 @@ namespace Aevareth.Tests.PlayMode
             Toggle fire=Resources.FindObjectsOfTypeAll<Toggle>().Single(toggle=>toggle.isActiveAndEnabled&&toggle.GetComponentInChildren<Text>()?.text=="Fire");
             yield return ClickCodexControl(fire);yield return new WaitForSecondsRealtime(.22f);
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(5));Assert.That(dropdown.captionText.text,Is.EqualTo("Fire"));
+            yield return PressCollectionKey(Key.Escape);
+            Assert.That(dropdown.gameObject.activeInHierarchy,Is.False,"The next Cancel closes the filter panel before the Codex.");
+            Assert.That(CodexValue("IsOpen"),Is.True);
         }
         [UnityTest] public IEnumerator CodexExternalDisableReleasesHomeAndCanReopenWithoutDuplicateCards()
         {
@@ -111,23 +116,31 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled,Is.True);
             yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(50));
-            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(9));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(50));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
-        [UnityTest] public IEnumerator CodexReadingButtonAdvancesOneVisiblePageWithoutSkippingText()
+        [UnityTest] public IEnumerator CodexEndOfListAndSkillFocusRevealAndCancelRestoreExactOffset()
         {
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
+            // Home initializes the existing recovery/save schema before this read-only journey.
+            string initializedSave=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));
-            FindComponent<InputField>("CodexSearch").text="flampio";yield return null;
-            yield return Click(FindButton("CodexEntry_flampio"));yield return Click(FindButton("CodexSkillsTab"));
-            Canvas.ForceUpdateCanvases();var scroll=FindComponent<ScrollRect>("Codex Reading Area");
-            Assert.That(scroll.content.rect.height-scroll.viewport.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
-            float before=scroll.content.anchoredPosition.y;
-            yield return Click(FindButton("CodexReadMore"));
-            float advance=scroll.content.anchoredPosition.y-before;
-            Assert.That(advance,Is.InRange(scroll.viewport.rect.height*.8f,scroll.viewport.rect.height),"Reading advances at most one viewport, with a small overlap.");
-            for(int page=0;page<20&&scroll.verticalNormalizedPosition>.001f;page++)yield return Click(FindButton("CodexReadMore"));
-            Assert.That(scroll.verticalNormalizedPosition,Is.LessThan(.001f));
-            yield return Click(FindButton("CodexReadMore"));Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(1).Within(.001f));
+            var scroll=FindComponent<ScrollRect>("Codex Monster Scroll");
+            var last=CodexView().GetComponentsInChildren<MonsterCodexCard>(false).Last();
+            EventSystem.current.SetSelectedGameObject(last.Button.gameObject);yield return null;yield return null;
+            Canvas.ForceUpdateCanvases();
+            Assert.That(scroll.verticalNormalizedPosition,Is.LessThan(.05f),"Controller focus reveals the final species.");
+            Vector2 offset=scroll.content.anchoredPosition;
+            last.Button.onClick.Invoke();yield return null;
+            ((MonsterCodexView)CodexView()).BackToLibrary();yield return null;
+            Assert.That(Vector2.Distance(offset,scroll.content.anchoredPosition),Is.LessThan(.1f));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.Button.gameObject));
+            ((MonsterCodexView)CodexView()).SetFilter("flampio",-1,CodexDiscovery.All);yield return null;
+            yield return Click(FindButton("CodexEntry_flampio"));
+            var library=FindComponent<ScrollRect>("Codex Skill Library");
+            var finalSkill=library.content.GetComponentsInChildren<Selectable>().Last();
+            EventSystem.current.SetSelectedGameObject(finalSkill.gameObject);yield return null;yield return null;
+            Assert.That(library.verticalNormalizedPosition,Is.LessThan(.02f),"Every catalog skill remains reachable through native focus.");
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(initializedSave));
         }
         [UnityTest] public IEnumerator HomeCollectionCloseImmediatelyRestoresCollectionInputBeforeTheNextFrame()
         {

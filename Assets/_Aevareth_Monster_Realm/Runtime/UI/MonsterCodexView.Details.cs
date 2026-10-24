@@ -1,4 +1,4 @@
-using System.Text;
+using System.Collections.Generic;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,69 +7,74 @@ namespace Aevareth.UI
 {
     public sealed partial class MonsterCodexView
     {
+        private SkillRuneLibrary _runeLibrary;
         private void RefreshDetail()
         {
             if(_entry==null)return;
             _detailTitle.text=_entry.DisplayName;
-            _detailElement.text="No. "+_entry.Number.ToString("000")+"  /  "+Elements.DisplayName(_entry.Monster.Element)+"  /  "+(_entry.Owned?"Bonded · Lv. "+_entry.CompanionLevel:_entry.Discovered?"Discovered":"Undiscovered");
+            _detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+(_entry.Owned?"Bonded \u00b7 Lv. "+_entry.CompanionLevel:_entry.Discovered?"Discovered":"Undiscovered");
             for(int i=0;i<_forms.Length;i++)
             {
                 bool available=i<_entry.Forms.Count;_forms[i].gameObject.SetActive(available);
-                if(available){var label=_forms[i].GetComponentInChildren<Text>();label.text=(_entry.Forms[i].Stage==5?"ESSENCE":"STAGE "+(i+1))+"\nLv. "+_entry.Forms[i].Level;label.color=i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f);_forms[i].interactable=true;}
+                if(!available)continue;
+                var label=_forms[i].GetComponentInChildren<Text>();
+                label.text=(_entry.Forms[i].Stage==5?"ESSENCE":"STAGE "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
+                label.color=i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f);
+                _forms[i].interactable=true;
             }
-            _backArt.gameObject.SetActive(_entry.Discovered);_skillsTab.interactable=_entry.Discovered;_overview.interactable=true;
-            _skillsTab.GetComponentInChildren<Text>().color=_skills?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f);
-            _overview.GetComponentInChildren<Text>().color=!_skills?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f);
-            _runes.gameObject.SetActive(_entry.Discovered);
+            _backArt.gameObject.SetActive(_entry.Discovered);
+            if(_overview!=null)_overview.gameObject.SetActive(false);
+            if(_skillsTab!=null)_skillsTab.gameObject.SetActive(false);
+            if(_readMore!=null)_readMore.gameObject.SetActive(false);
+            if(_runes!=null)_runes.gameObject.SetActive(_entry.Discovered);
+            if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Discovered);
+            if(_equippedLabel!=null)_equippedLabel.gameObject.SetActive(_entry.Discovered);
+            if(_detailScroll!=null)_detailScroll.gameObject.SetActive(_entry.Discovered);
+            Transform skillLabel=_detail.transform.Find("CodexSkillLibraryLabel");if(skillLabel!=null)skillLabel.gameObject.SetActive(_entry.Discovered);
+            foreach(var panel in _equippedPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Owned);
             if(!_entry.Discovered)
             {
-                Art(_monsterArt,_entry.Monster.GetFrontForLevel(1),new Vector2(540,1115),new Vector2(440,420));_monsterArt.color=Color.black;
+                Art(_monsterArt,_entry.Monster.GetFrontForLevel(1),Vector2.zero,Vector2.one);_monsterArt.color=Color.black;
                 _formLabel.text="An unwritten chapter";
-                _detailBody.text="UNDISCOVERED\n\nEncounter this creature during exploration to reveal its name, habitats, produced forms and field notes.\n\nYour starter and captured companions are already recorded. Browsing the journal never counts as a sighting.";
-                _readMore.gameObject.SetActive(false);
+                _detailBody.text="Encounter this creature during exploration to reveal its name, produced forms and field notes. Browsing never counts as a sighting.";
+                if(_stats!=null)_stats.text="UNDISCOVERED \u00b7 STATS AND SKILLS UNKNOWN";
+                LayoutDetails(_frame.rect.size);ConfigureNavigation();return;
             }
-            else
+            var form=_entry.Forms[Mathf.Clamp(_form,0,_entry.Forms.Count-1)];
+            Art(_monsterArt,_back?form.Back:form.Front,Vector2.zero,Vector2.one);
+            if(_runes!=null)_runes.SetFrame(_entry.Monster.Element,0,true,true);
+            _backArt.GetComponentInChildren<Text>().text=_back?"VIEW FRONT":"VIEW BACK";
+            _formLabel.text=(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Form archive Lv. "+form.Level;
+            _detailBody.text=PassiveRules.Description(_entry.Monster.Passive)+
+                (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
+            MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
+            if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 untrained")+
+                "\nHP  "+(_entry.Owned?_entry.CompanionHp+" / ":string.Empty)+stats.MaxHp+"     OFFENCE  "+stats.Offence+"     DEFENCE  "+stats.Defence+"     CRIT  "+(stats.CriticalChance*100f).ToString("0.#")+"%";
+            if(_equippedLabel!=null)_equippedLabel.text=_entry.Owned?"EQUIPPED \u00b7 4 SAVED SLOTS":"EQUIPPED \u00b7 NO OWNED COMPANION";
+            var known=new HashSet<string>();foreach(var skill in _entry.KnownSkills)known.Add(skill.Id);
+            var equipped=new HashSet<string>();foreach(var skill in _entry.EquippedSkills)if(skill!=null)equipped.Add(skill.Id);
+            if(_runeLibrary==null)_runeLibrary=Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
+            for(int i=0;i<_equippedPanels.Length;i++)
             {
-                var form=_entry.Forms[Mathf.Clamp(_form,0,_entry.Forms.Count-1)];
-                Art(_monsterArt,_back?form.Back:form.Front,new Vector2(540,1115),new Vector2(440,420));
-                _runes.SetFrame(_entry.Monster.Element,0,true,true);
-                _backArt.GetComponentInChildren<Text>().text=_back?"VIEW FRONT":"VIEW BACK";
-                _formLabel.text=(form.Stage==5?"Stage 5 · Essence":"Stage "+form.Stage)+"   /   Reference Lv. "+form.Level;
-                _detailBody.text=_skills?SkillText():OverviewText(form);
-                _readMore.gameObject.SetActive(true);
+                if(!_entry.Owned)continue;
+                BattleSkill skill=i<_entry.EquippedSkills.Count?_entry.EquippedSkills[i]:null;
+                _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),"EQUIPPED \u00b7 SLOT "+(i+1),false,true);
             }
-            _detailScroll.StopMovement();Canvas.ForceUpdateCanvases();_detailScroll.verticalNormalizedPosition=1;
+            for(int i=0;i<_skillPanels.Length;i++)
+            {
+                BattleSkill skill=BattleSkills.All[i];bool learned=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
+                bool eligible=_entry.Owned&&SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats);
+                string state=isEquipped?"LEARNED \u00b7 EQUIPPED":learned?"LEARNED":
+                    eligible?"UNLEARNED \u00b7 AVAILABLE TO LEARN":"UNLEARNED \u00b7 "+skill.Requirements;
+                _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible);
+            }
+            LayoutDetails(_frame.rect.size);ConfigureNavigation();
         }
-        private string OverviewText(MonsterCodexForm form)
+        private Sprite Rune(BattleSkill skill)
         {
-            MonsterStats stats=MonsterStats.For(_entry.Monster,form.Level);
-            var text=new StringBuilder("REFERENCE STATS · Lv. ").Append(form.Level).Append(" (untrained)\n");
-            text.Append("HP ").Append(stats.MaxHp).Append("     OFF ").Append(stats.Offence).Append("     DEF ").Append(stats.Defence).Append("     CRIT ").Append((stats.CriticalChance*100).ToString("0.#")).Append("%\n\n");
-            text.Append("PASSIVE · ").Append(_entry.Monster.Passive).Append('\n').Append(PassiveRules.Description(_entry.Monster.Passive)).Append("\n\nHABITATS\n");
-            text.Append(string.IsNullOrEmpty(_entry.HabitatSummary)?"No wild habitat recorded in the current realm maps.":_entry.HabitatSummary).Append("\n\nELEMENTAL FIELD NOTES\n");
-            var strong=new StringBuilder();var vulnerable=new StringBuilder();
-            foreach(MapElement element in Elements.All)
-            {
-                if(Elements.EffectivenessPercent(_entry.Monster.Element,element)>100){if(strong.Length>0)strong.Append(", ");strong.Append(Elements.DisplayName(element));}
-                if(Elements.EffectivenessPercent(element,_entry.Monster.Element)>100){if(vulnerable.Length>0)vulnerable.Append(", ");vulnerable.Append(Elements.DisplayName(element));}
-            }
-            text.Append("Native attacks are strong against: ").Append(strong.Length>0?strong.ToString():"none").Append(".\nVulnerable to: ").Append(vulnerable.Length>0?vulnerable.ToString():"none").Append(".\n\nSkill elements determine actual effectiveness.\n\nFORM ARCHIVE\n");
-            text.Append(_entry.Forms.Count).Append(" produced forms. Select a stage above to inspect its front/back art and reference stats.\n\nCompanion training, HP and equipped skills remain unchanged.");
-            return text.ToString();
-        }
-        private string SkillText()
-        {
-            var text=new StringBuilder("SKILL REFERENCE\nNative pool · information only\n\n");
-            if(_entry.Owned)
-            {
-                text.Append("Your companion currently knows ").Append(_entry.KnownSkills.Count).Append(" skills:\n");
-                for(int i=0;i<_entry.KnownSkills.Count;i++){if(i>0)text.Append(" · ");text.Append(_entry.KnownSkills[i].DisplayName);}
-                text.Append("\n\n");
-            }
-            text.Append("Automatic assignments are seeded per companion. Learn and equip moves from Companions. This reference does not unlock them.\n\n");
-            foreach(var skill in BattleSkills.NativeLearnset(_entry.Monster.Element))
-                text.Append(skill.DisplayName).Append("  /  ").Append(skill.Role).Append("\n").Append(skill.MaxUses).Append(" uses · ").Append(skill.Requirements).Append("\n").Append(skill.Description).Append("\n\n");
-            return text.ToString();
+            if(skill==null)return null;
+            Sprite sprite=AevarethUiRuntime.ResolveTheme()?.FindSprite("rune_"+skill.Id);
+            return sprite!=null?sprite:_runeLibrary!=null?_runeLibrary.Find(skill.Id):null;
         }
     }
 }

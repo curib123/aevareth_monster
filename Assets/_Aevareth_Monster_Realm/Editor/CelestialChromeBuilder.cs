@@ -1,0 +1,194 @@
+using System.Linq;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+using static Aevareth.Editor.StartupSceneBuilder;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Explicit presentation-only chrome authoring, shared by Home and the Codex library.</summary>
+    internal static class CelestialChromeBuilder
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm";
+        internal static readonly Color Ink = new Color(.018f, .039f, .085f);
+        internal static readonly Color Face = new Color(.035f, .073f, .13f);
+        internal static readonly Color Gold = new Color(.94f, .79f, .49f);
+        internal static readonly Color Paper = new Color(.88f, .93f, 1f);
+        private static AevarethUiTheme Theme => AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "/Resources/Aevareth/UI/AevarethUiTheme.asset");
+
+        internal static void UpgradeHome(Canvas canvas)
+        {
+            var home = canvas.GetComponent<HomeScreen>(); var hub = canvas.GetComponent<HomeHubScreen>();
+            var hs = new SerializedObject(home); var fields = new SerializedObject(hub);
+            var safe = (RectTransform)fields.FindProperty("_safeRoot").objectReferenceValue;
+            var oldHeader = (RectTransform)fields.FindProperty("_header").objectReferenceValue;
+            var edit = (Button)hs.FindProperty("_editPartyButton").objectReferenceValue;
+            var source = (Image)hs.FindProperty("_characterPortrait").objectReferenceValue;
+            var oldSettingsSlot = (RectTransform)fields.FindProperty("_settingsSlot").objectReferenceValue;
+            Button settings = oldSettingsSlot.GetComponentInChildren<Button>(true);
+            var header = BuildHeader(safe, home, null, source, edit, settings, false, out var settingsSlot, out var bag);
+            header.name = "Hub Header";
+            if (oldHeader != null) Object.DestroyImmediate(oldHeader.gameObject);
+            Set(fields, "_header", header.transform); Set(fields, "_settingsSlot", settingsSlot); Set(fields, "_coins", null);
+            var dock = (RectTransform)fields.FindProperty("_dock").objectReferenceValue;
+            Button[] destinations = {
+                (Button)fields.FindProperty("_homeButton").objectReferenceValue,
+                (Button)fields.FindProperty("_adventureButton").objectReferenceValue,
+                (Button)hs.FindProperty("_companionsButton").objectReferenceValue,
+                (Button)hs.FindProperty("_codexButton").objectReferenceValue };
+            BuildNavigation(dock, home, null, destinations, false, 0);
+            var controls = fields.FindProperty("_chrome");
+            var retained = Enumerable.Range(0, controls.arraySize).Select(i => controls.GetArrayElementAtIndex(i).objectReferenceValue)
+                .Where(c => c != null).Concat(new Object[] { bag }).Distinct().ToArray();
+            SanctuaryUi.Array(fields, "_chrome", retained);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            // Use flat native surfaces in the same indigo palette as the shared panels.
+            foreach (string name in new[] { "Companion Nameplate", "Hub Journal" })
+            {
+                var surface = canvas.GetComponentsInChildren<Image>(true).FirstOrDefault(i => i.name == name);
+                if (surface == null) continue;
+                surface.sprite = null; surface.type = Image.Type.Simple; surface.color = Face;
+                foreach (Transform child in surface.transform)
+                    if (child.name == "Surface") Object.DestroyImmediate(child.gameObject);
+                var border = surface.GetComponent<Outline>() ?? surface.gameObject.AddComponent<Outline>();
+                border.effectColor = new Color(.38f, .48f, .63f, .60f); border.effectDistance = Vector2.one * 1.5f;
+            }
+            var background = ((RectTransform)fields.FindProperty("_background").objectReferenceValue).GetComponent<Image>();
+            background.color = new Color(.30f, .36f, .53f);
+            var shade = canvas.GetComponentsInChildren<Image>(true).FirstOrDefault(i => i.name == "Hub Lower Shade");
+            if (shade != null) { shade.sprite = null; shade.color = new Color(.012f, .03f, .075f, .48f); }
+            hub.ApplyLayout();
+        }
+
+        internal static void AddCodexChrome(Canvas canvas, MonsterCodexView view)
+        {
+            var home = canvas.GetComponent<HomeScreen>(); var hs = new SerializedObject(home);
+            var source = (Image)hs.FindProperty("_characterPortrait").objectReferenceValue;
+            BuildHeader(view.LibraryRoot, home, view, source, null, null, true, out _, out _);
+            var dock = CreateRect("Celestial Codex Navigation", view.LibraryRoot);
+            AnchorBottom(dock, 180);
+            BuildNavigation(dock, home, view, null, true, 3);
+        }
+
+        private static CelestialHeader BuildHeader(Transform parent, HomeScreen home, MonsterCodexView codex, Image source,
+            Button avatarButton, Button settingsButton, bool ownActions, out RectTransform settingsSlot, out Button bag)
+        {
+            var root = CreateRect("Celestial Header", parent); AnchorTop(root, 160);
+            var header = root.gameObject.AddComponent<CelestialHeader>();
+            Image tone = CreateImage("Celestial Header Surface", root, null); Stretch(tone.rectTransform); tone.color = Ink; tone.raycastTarget = false;
+            Image line = CreateImage("Celestial Header Rule", root, null); Region(line.rectTransform, 0, 0, 1, .008f); line.color = new Color(.42f, .52f, .67f, .55f); line.raycastTarget = false;
+            if (avatarButton == null) avatarButton = CreateImage("Celestial Adventurer", root, AdventureUiBuilder.Circle).gameObject.AddComponent<Button>();
+            else
+            {
+                avatarButton.transform.SetParent(root, false);
+                // Preserve the original serialized identity bindings while displaying a head crop.
+                var legacy = CreateRect("Retained Identity Bindings", avatarButton.transform);
+                if (source != null) source.transform.SetParent(legacy, false);
+                var homeFields = new SerializedObject(home);
+                var playerName = homeFields.FindProperty("_characterName").objectReferenceValue as Text;
+                if (playerName != null) playerName.transform.SetParent(legacy, false);
+                foreach (Transform child in avatarButton.transform.Cast<Transform>().Where(t => t != legacy).ToArray()) Object.DestroyImmediate(child.gameObject);
+                legacy.gameObject.SetActive(false);
+            }
+            Region((RectTransform)avatarButton.transform, .025f, .15f, .145f, .90f);
+            var avatarFace = avatarButton.GetComponent<Image>(); avatarFace.sprite = AdventureUiBuilder.Circle; avatarFace.color = Gold; avatarFace.preserveAspect = true; avatarFace.raycastTarget = true;
+            avatarButton.targetGraphic = avatarFace; avatarButton.transition = Selectable.Transition.ColorTint;
+            var mask = CreateImage("Celestial Avatar Mask", avatarButton.transform, AdventureUiBuilder.Circle);
+            Region(mask.rectTransform, .045f, .045f, .955f, .955f); mask.color = Color.white; mask.preserveAspect = true; mask.raycastTarget = false;
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var portraitRoot = CreateRect("Celestial Avatar Head", mask.transform); Stretch(portraitRoot);
+            var portrait = portraitRoot.gameObject.AddComponent<RawImage>(); portrait.raycastTarget = false;
+            Text coin = Resource(root, "Coin", "item_currency", .18f, .44f);
+            Text crystal = Resource(root, "Crystal", null, .47f, .73f);
+            bag = IconButton("Celestial Inventory Bag", root, "nav_bag"); Region((RectTransform)bag.transform, .755f, .22f, .855f, .83f);
+            settingsSlot = CreateRect("Settings Launch Slot", root); Region(settingsSlot, .875f, .22f, .975f, .83f);
+            if (settingsButton == null) settingsButton = IconButton("PresentationSettingsButton", settingsSlot, "nav_settings");
+            else { settingsButton.transform.SetParent(settingsSlot, false); StyleIconButton(settingsButton, "nav_settings"); }
+            Stretch((RectTransform)settingsButton.transform);
+            var fields = new SerializedObject(header);
+            Set(fields, "_avatarSource", source); Set(fields, "_avatar", portrait); Set(fields, "_avatarButton", avatarButton);
+            Set(fields, "_fallbackAvatar", AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Selection/Enhanced/wanderer.png"));
+            Set(fields, "_coinBalance", coin); Set(fields, "_crystalBalance", crystal); Set(fields, "_settingsButton", settingsButton);
+            Set(fields, "_home", home); Set(fields, "_codex", codex); fields.FindProperty("_ownsSettingsAction").boolValue = ownActions;
+            fields.ApplyModifiedPropertiesWithoutUndo(); header.RefreshAvatar(); header.RefreshBalances();
+            if (codex != null)
+                foreach (Transform child in root.GetComponentsInChildren<Transform>(true)) child.name = "Codex " + child.name;
+            return header;
+        }
+
+        private static Text Resource(Transform parent, string name, string icon, float left, float right)
+        {
+            var panel = CreateImage("Celestial " + name + " Component", parent, null); panel.color = Face; panel.raycastTarget = false;
+            Region(panel.rectTransform, left, .25f, right, .81f);
+            var outline = panel.gameObject.AddComponent<Outline>(); outline.effectColor = new Color(.35f, .46f, .62f, .75f); outline.effectDistance = Vector2.one;
+            Graphic glyph;
+            if (name == "Crystal")
+            {
+                var crystal = CreateRect("Celestial Crystal Icon", panel.transform).gameObject.AddComponent<CelestialPanelGraphic>();
+                crystal.Shape = CelestialPanelShape.Crystal; glyph = crystal;
+            }
+            else
+            {
+                var image = CreateImage("Celestial " + name + " Icon", panel.transform, Theme.FindSprite(icon)); image.preserveAspect = true; glyph = image;
+            }
+            Region(glyph.rectTransform, .05f, .12f, .37f, .88f); glyph.raycastTarget = false;
+            var label = Label("Celestial " + name + " Balance", panel.transform, "0", 36);
+            Region(label.rectTransform, .42f, .05f, .94f, .95f); label.alignment = TextAnchor.MiddleLeft; return label;
+        }
+
+        private static CelestialNavigation BuildNavigation(RectTransform dock, HomeScreen home, MonsterCodexView codex, Button[] buttons, bool ownActions, int active)
+        {
+            Image face = dock.GetComponent<Image>() ?? dock.gameObject.AddComponent<Image>(); face.sprite = null; face.color = Ink; face.raycastTarget = true;
+            var navigation = dock.GetComponent<CelestialNavigation>() ?? dock.gameObject.AddComponent<CelestialNavigation>();
+            string[] names = { "HomeButton", "AdventureDockButton", "CompanionsButton", "MonsterCodexButton" };
+            string[] captions = { "Home", "Adventure", "Companions", "Codex" }, icons = { "nav_home", "nav_map", "nav_team", "nav_codex" };
+            if (buttons == null) buttons = names.Select(n => CreateImage(codex != null ? "Codex " + n : n, dock, null).gameObject.AddComponent<Button>()).ToArray();
+            var markers = new Image[4]; var labels = new Graphic[4]; var glyphs = new Graphic[4];
+            for (int i = 0; i < 4; i++)
+            {
+                Button button = buttons[i]; button.transform.SetParent(dock, false);
+                foreach (Transform child in button.transform.Cast<Transform>().ToArray()) Object.DestroyImmediate(child.gameObject);
+                Region((RectTransform)button.transform, i / 4f, .03f, (i + 1f) / 4f, .97f);
+                var background = button.GetComponent<Image>(); background.sprite = null; background.color = Color.clear; background.raycastTarget = true;
+                markers[i] = CreateImage("Active Destination", button.transform, null); Region(markers[i].rectTransform, .06f, .02f, .94f, .98f);
+                markers[i].color = Gold; markers[i].raycastTarget = false;
+                glyphs[i] = CreateImage("Celestial Destination Icon", button.transform, Theme.FindSprite(icons[i]));
+                var image = (Image)glyphs[i]; image.preserveAspect = true; image.raycastTarget = false; Region(image.rectTransform, .34f, .43f, .66f, .86f);
+                labels[i] = Label("Celestial Destination Label", button.transform, captions[i], 27); Region(labels[i].rectTransform, .01f, .07f, .99f, .39f);
+                Image focus = CreateImage("Celestial Destination Focus", button.transform, null); Stretch(focus.rectTransform); focus.color = Color.white; focus.raycastTarget = true;
+                button.targetGraphic = focus; button.transition = Selectable.Transition.ColorTint;
+                var colors = ColorBlock.defaultColorBlock; colors.normalColor = Color.clear; colors.highlightedColor = new Color(.8f, .9f, 1f, .12f);
+                colors.selectedColor = new Color(.8f, .9f, 1f, .23f); colors.pressedColor = new Color(1f, 1f, 1f, .33f); colors.disabledColor = Color.clear; button.colors = colors;
+                button.spriteState = default;
+            }
+            var fields = new SerializedObject(navigation); SanctuaryUi.Array(fields, "_buttons", buttons); SanctuaryUi.Array(fields, "_markers", markers);
+            SanctuaryUi.Array(fields, "_labels", labels); SanctuaryUi.Array(fields, "_icons", glyphs); Set(fields, "_home", home); Set(fields, "_codex", codex);
+            Set(fields, "_collection", home.CollectionView); fields.FindProperty("_ownsActions").boolValue = ownActions;
+            fields.FindProperty("_activeDestination").intValue = active; fields.ApplyModifiedPropertiesWithoutUndo(); navigation.SetActiveDestination(active); return navigation;
+        }
+
+        private static Button IconButton(string name, Transform parent, string icon)
+        { Button button = CreateImage(name, parent, null).gameObject.AddComponent<Button>(); StyleIconButton(button, icon); return button; }
+        private static void StyleIconButton(Button button, string icon)
+        {
+            foreach (Transform child in button.transform.Cast<Transform>().ToArray()) Object.DestroyImmediate(child.gameObject);
+            var face = button.GetComponent<Image>(); face.sprite = null; face.color = Face; face.raycastTarget = true; button.targetGraphic = face;
+            button.transition = Selectable.Transition.ColorTint; button.spriteState = default;
+            Image glyph = CreateImage("Celestial Action Icon", button.transform, Theme.FindSprite(icon)); Region(glyph.rectTransform, .15f, .15f, .85f, .85f);
+            glyph.color = Gold; glyph.preserveAspect = true; glyph.raycastTarget = false;
+        }
+        private static Text Label(string name, Transform parent, string text, int size)
+        {
+            var label = CreateText(name, parent, text, size, FontStyle.Normal); label.color = Paper; label.raycastTarget = false;
+            label.resizeTextForBestFit = true; label.resizeTextMinSize = Mathf.Max(17, size - 5); label.resizeTextMaxSize = size; label.alignment = TextAnchor.MiddleCenter; return label;
+        }
+        private static void AnchorTop(RectTransform rect, float height)
+        { rect.anchorMin = new Vector2(0, 1); rect.anchorMax = Vector2.one; rect.pivot = new Vector2(.5f, 1); rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(0, height); }
+        private static void AnchorBottom(RectTransform rect, float height)
+        { rect.anchorMin = Vector2.zero; rect.anchorMax = new Vector2(1, 0); rect.pivot = new Vector2(.5f, 0); rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(0, height); }
+        private static void Region(RectTransform rect, float l, float b, float r, float t) => SanctuaryUi.Region(rect, l, b, r, t);
+        private static void Set(SerializedObject fields, string name, Object value) => fields.FindProperty(name).objectReferenceValue = value;
+    }
+}

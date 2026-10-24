@@ -52,6 +52,7 @@ namespace Aevareth.UI
             int applied = 0;
             foreach (Image image in root.GetComponentsInChildren<Image>(true))
             {
+                if (IsCelestialSurface(image.transform)) continue;
                 string id;
                 if (!Surfaces.TryGetValue(image.name, out id))
                 {
@@ -72,6 +73,7 @@ namespace Aevareth.UI
 
             foreach (Button button in root.GetComponentsInChildren<Button>(true))
             {
+                if (IsCelestialSurface(button.transform)) continue;
                 if (IsWorldOrPortraitControl(button)) continue;
                 var homeHub = button.GetComponentInParent<HomeHubScreen>();
                 bool hubChrome = homeHub != null && homeHub.OwnsControl(button);
@@ -121,6 +123,7 @@ namespace Aevareth.UI
             }
             foreach (MonsterCodexCard card in root.GetComponentsInChildren<MonsterCodexCard>(true))
             {
+                if (IsCelestialSurface(card.transform)) continue;
                 if (card.Button == null || !(card.Button.targetGraphic is Image face)) continue;
                 Sprite sprite = theme.FindSprite("card");
                 if (sprite == null) continue;
@@ -141,6 +144,7 @@ namespace Aevareth.UI
         {
             foreach (Image image in root.GetComponentsInChildren<Image>(true))
             {
+                if (IsCelestialSurface(image.transform)) continue;
                 if (image.name != "Crystal Emblem" && image.name != "Crystal Emblem and Aevareth Wordmark") continue;
                 bool onboarding = image.name == "Crystal Emblem";
                 Sprite sprite = theme.FindSprite(onboarding ? "brand_emblem" : "brand_logo");
@@ -157,6 +161,7 @@ namespace Aevareth.UI
         {
             foreach (Button button in root.GetComponentsInChildren<Button>(true))
             {
+                if (IsCelestialSurface(button.transform)) continue;
                 var hub = button.GetComponentInParent<HomeHubScreen>();
                 if (hub != null && hub.OwnsControl(button)) continue;
                 string id;
@@ -197,6 +202,7 @@ namespace Aevareth.UI
         {
             foreach (Image image in root.GetComponentsInChildren<Image>(true))
             {
+                if (IsCelestialSurface(image.transform)) continue;
                 if (image.name != "Journey Coin") continue;
                 Sprite sprite = theme.FindSprite("item_currency");
                 if (sprite == null) continue;
@@ -206,6 +212,7 @@ namespace Aevareth.UI
             }
             foreach (Text label in root.GetComponentsInChildren<Text>(true))
             {
+                if (IsCelestialSurface(label.transform)) continue;
                 if (label.name == "Paddock Name") label.color = theme.Text;
                 string id;
                 switch (label.name)
@@ -421,6 +428,12 @@ namespace Aevareth.UI
                     image.enabled = false;
         }
         public static string ElementFrameId(string element) => "skill_frame_" + ElementKey(element);
+        private static bool IsCelestialSurface(Transform item) =>
+            item.GetComponentInParent<MonsterCodexView>(true) != null ||
+            item.GetComponentInParent<MonsterCardPanel>(true) != null ||
+            item.GetComponentInParent<SkillCardPanel>(true) != null ||
+            item.GetComponentInParent<CelestialHeader>(true) != null ||
+            item.GetComponentInParent<CelestialNavigation>(true) != null;
         public static string ElementIconId(string element) => "element_" + ElementKey(element);
         private static string ElementKey(string element) => string.Equals(element, "Grass", StringComparison.OrdinalIgnoreCase)
             ? "land" : (element ?? string.Empty).ToLowerInvariant();

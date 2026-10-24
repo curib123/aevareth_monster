@@ -98,7 +98,10 @@ namespace Aevareth.Editor
             layout.childControlHeight = layout.childControlWidth = true; layout.childForceExpandHeight = true; layout.childForceExpandWidth = false;
             var fitter = content.gameObject.AddComponent<ContentSizeFitter>(); fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             scroll.content = content; scroll.viewport = viewport; scroll.horizontal = true; scroll.vertical = false; scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 50;
-            var card = BuildCard(content);
+            var homeFields = new SerializedObject(canvas.GetComponent<HomeScreen>());
+            var catalogField = homeFields.FindProperty("_monsterCatalog");
+            var catalog = Enumerable.Range(0, catalogField.arraySize).Select(i => (MonsterDefinition)catalogField.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+            var card = BuildCard(content, catalog);
             var empty = Label("Rest Collection Empty", surface.transform, "Choose your first companion to begin.", 24); Stretch(empty.rectTransform);
             var gallery = panel.gameObject.AddComponent<MonsterRestCollection>();
             var galleryFields = new SerializedObject(gallery);
@@ -110,25 +113,20 @@ namespace Aevareth.Editor
             var objective = quest.Find("Hub Objective").GetComponent<Text>(); objective.fontSize = 24; objective.resizeTextMaxSize = 24;
             hub.ShowHome(); Canvas.ForceUpdateCanvases(); hub.ApplyLayout();
         }
-        private static MonsterRestCard BuildCard(Transform parent)
+        private static MonsterRestCard BuildCard(Transform parent, MonsterDefinition[] catalog)
         {
-            var face = CreateImage("Rest Card Template", parent, null); face.color = new Color(.06f, .14f, .19f, .98f); face.raycastTarget = true;
-            var element = face.gameObject.AddComponent<LayoutElement>(); element.preferredWidth = element.minWidth = 310;
-            var button = face.gameObject.AddComponent<Button>(); button.targetGraphic = face;
-            var colors = button.colors; colors.highlightedColor = colors.selectedColor = new Color(1.5f, 1.4f, 1.2f); button.colors = colors;
-            var portrait = CreateImage("Rest Portrait", face.transform, null); portrait.preserveAspect = true; portrait.raycastTarget = false;
-            Region(portrait.rectTransform, .16f, .39f, .84f, .86f);
-            var name = Label("Rest Name", face.transform, "Companion", 21); Region(name.rectTransform, .03f, .86f, .97f, .98f);
-            var condition = Label("Rest Status", face.transform, "Ready", 22); Region(condition.rectTransform, .04f, .29f, .96f, .41f);
-            var hp = Label("Rest HP", face.transform, "HP", 20); Region(hp.rectTransform, .03f, .18f, .97f, .29f);
-            var track = CreateImage("Rest HP Track", face.transform, null); track.color = new Color(.02f, .05f, .08f); track.raycastTarget = false; Region(track.rectTransform, .08f, .14f, .92f, .18f);
-            var fill = CreateImage("Rest HP Fill", track.transform, AdventureUiBuilder.Circle); Stretch(fill.rectTransform); fill.color = new Color(.36f, .85f, .67f); fill.type = Image.Type.Filled; fill.fillMethod = Image.FillMethod.Horizontal; fill.raycastTarget = false;
-            var glow = CreateImage("Recovery Shimmer", track.transform, null); Stretch(glow.rectTransform); glow.color = new Color(.65f, 1f, .85f, .2f); glow.raycastTarget = false;
-            var eta = Label("Rest ETA", face.transform, "Fully recovered", 18); Region(eta.rectTransform, .02f, .01f, .98f, .13f);
-            var zzz = Label("Sleep Zzz", face.transform, "Zzz", 28); zzz.color = new Color(.78f, .88f, 1f); Region(zzz.rectTransform, .70f, .56f, .97f, .76f);
-            var card = face.gameObject.AddComponent<MonsterRestCard>(); var fields = new SerializedObject(card);
-            Set(fields, "_portrait", portrait); Set(fields, "_hpFill", fill); Set(fields, "_glow", glow); Set(fields, "_name", name); Set(fields, "_hp", hp); Set(fields, "_condition", condition); Set(fields, "_eta", eta); Set(fields, "_zzz", zzz); fields.ApplyModifiedPropertiesWithoutUndo();
-            face.gameObject.SetActive(false); return card;
+            var panel = CelestialPanelBuilder.CreateMonster(parent, "Rest Card Template", catalog);
+            var element = panel.GetComponent<LayoutElement>() ?? panel.gameObject.AddComponent<LayoutElement>();
+            element.preferredWidth = element.minWidth = 620;
+            panel.Portrait.name = "Rest Portrait";
+            var condition = panel.GetComponentsInChildren<Text>(true).Single(t => t.name == "Monster Condition"); condition.name = "Rest Status";
+            var eta = panel.GetComponentsInChildren<Text>(true).Single(t => t.name == "Monster Health"); eta.name = "Rest ETA";
+            var fill = panel.GetComponentsInChildren<Image>(true).Single(i => i.name == "Monster Health Fill");
+            var zzz = Label("Sleep Zzz", panel.transform, "Zzz", 28); zzz.color = new Color(.78f, .88f, 1f); Region(zzz.rectTransform, .72f, .58f, .94f, .82f);
+            var card = panel.gameObject.AddComponent<MonsterRestCard>(); var fields = new SerializedObject(card);
+            Set(fields, "_panel", panel); Set(fields, "_portrait", panel.Portrait); Set(fields, "_hpFill", fill);
+            Set(fields, "_condition", condition); Set(fields, "_eta", eta); Set(fields, "_zzz", zzz); fields.ApplyModifiedPropertiesWithoutUndo();
+            panel.gameObject.SetActive(false); return card;
         }
         private static Text Label(string name, Transform parent, string text, int size)
         {

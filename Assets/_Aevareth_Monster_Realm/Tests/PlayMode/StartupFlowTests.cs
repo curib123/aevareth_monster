@@ -253,13 +253,13 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(saved.StarterId, Is.Empty,
                     "The character details must be saved before a companion is confirmed.");
 
-                yield return PressKey(keyboard, Key.RightArrow);
+                yield return PressKey(keyboard, Key.DownArrow);
                 Assert.That(EventSystem.current.currentSelectedGameObject,
                     Is.SameAs(FindButton("StarterChoice_aquafin").gameObject));
                 yield return PressKey(keyboard, Key.Enter);
-                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin" &&
-                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 0.5f) < 0.015f,
-                    "Keyboard navigation should select and center the next companion.");
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin",
+                    "Keyboard navigation should select the next landscape companion panel.");
+                Assert.That(FindButton("StarterChoice_aquafin").transform.Find("Selection Check").gameObject.activeSelf, Is.True);
             }
             finally
             {
@@ -478,7 +478,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return ClickButton(mouse, FindButton("CharacterChoice_wanderer"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
-                yield return ScrollToLastStarter(mouse);
+                yield return SelectLastStarter(mouse);
                 yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForHomeViaMap();
@@ -640,7 +640,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion()
+        public IEnumerator CompanionPanelClicksSelectDraftAndRestoreTheSavedCompanion()
         {
             new JourneyProfileStore(ProfilePath).Save(
                 new JourneyProfile("wanderer", characterName: "Aelia", characterAge: 21));
@@ -655,15 +655,14 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForScene(CharacterPath);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
-                yield return DragCompanionsToMiddle(mouse);
-                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin" &&
-                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 0.5f) < 0.015f,
-                    "Dragging halfway must select and snap to the nearest companion.");
+                yield return ClickButton(mouse, FindButton("StarterChoice_aquafin"));
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "aquafin",
+                    "Clicking the middle panel selects the companion.");
                 Assert.That(AppRoot.Instance.Profile.StarterId, Is.EqualTo("aquafin"));
                 Assert.That(new JourneyProfileStore(ProfilePath).Load().StarterId, Is.Empty,
-                    "Carousel movement is a draft until the companion is confirmed.");
+                    "Panel selection remains a draft until the companion is confirmed.");
 
-                yield return ScrollToLastStarter(mouse);
+                yield return SelectLastStarter(mouse);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Flampio");
@@ -673,9 +672,9 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForScene(CharacterPath);
                 yield return ClickButton(mouse, FindButton("ConfirmSelectionButton"));
                 yield return WaitForScene(StarterPath);
-                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio" &&
-                    Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 1f) < 0.015f,
-                    "Returning to the companion screen must center the saved companion.");
+                yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio",
+                    "Returning to the companion screen must restore the saved companion.");
+                Assert.That(FindButton("StarterChoice_flampio").transform.Find("Selection Check").gameObject.activeSelf, Is.True);
             }
             finally
             {
@@ -708,18 +707,6 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindCharacterInput("CharacterAgeInput").text, Is.EqualTo(characterAge));
         }
 
-        private static ScrollRect FindCarousel()
-        {
-            var scroll = Resources.FindObjectsOfTypeAll<ScrollRect>().SingleOrDefault(candidate =>
-                candidate.gameObject.scene == SceneManager.GetActiveScene() &&
-                candidate.name == "Companion Carousel Viewport");
-            Assert.That(scroll, Is.Not.Null, "Companion selection should expose its scrollable gallery.");
-            Assert.That(scroll.content, Is.Not.Null);
-            Assert.That(scroll.viewport, Is.Not.Null);
-            Assert.That(scroll.content.rect.width, Is.GreaterThan(scroll.viewport.rect.width));
-            return scroll;
-        }
-
         private static IEnumerator TypeIntoInput(Mouse mouse, InputField input, string text)
         {
             yield return ClickRect(mouse, (RectTransform)input.transform);
@@ -734,45 +721,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(input.text, Is.EqualTo(text), "GUI text events must reach the focused input field.");
         }
 
-        private static IEnumerator DragCompanionsToMiddle(Mouse mouse)
+        private static IEnumerator SelectLastStarter(Mouse mouse)
         {
-            Canvas.ForceUpdateCanvases();
-            var scroll = FindCarousel();
-            var canvas = scroll.GetComponentInParent<Canvas>();
-            var start = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
-                scroll.viewport.TransformPoint(scroll.viewport.rect.center));
-            float distance = (scroll.content.rect.width - scroll.viewport.rect.width) * 0.5f;
-            var end = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
-                scroll.viewport.TransformPoint(scroll.viewport.rect.center + Vector2.left * distance));
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = start });
-            yield return null;
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = start }.WithButton(MouseButton.Left));
-            yield return null;
-            for (int step = 1; step <= 8; step++)
-            {
-                InputSystem.QueueStateEvent(mouse,
-                    new MouseState { position = Vector2.Lerp(start, end, step / 8f) }.WithButton(MouseButton.Left));
-                yield return null;
-            }
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = end });
-            yield return null;
-        }
-
-        private static IEnumerator ScrollToLastStarter(Mouse mouse)
-        {
-            Canvas.ForceUpdateCanvases();
-            var scroll = FindCarousel();
-            var canvas = scroll.GetComponentInParent<Canvas>();
-            var position = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,
-                scroll.viewport.TransformPoint(scroll.viewport.rect.center));
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
-            yield return null;
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = position, scroll = new Vector2(0f, 12000f) });
-            yield return null;
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
-            yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio" &&
-                Mathf.Abs(FindCarousel().horizontalNormalizedPosition - 1f) < 0.015f,
-                "A mouse wheel gesture must select and center the last companion.");
+            yield return ClickButton(mouse, FindButton("StarterChoice_flampio"));
+            yield return WaitFor(() => CurrentChoiceScreen().SelectedId == "flampio",
+                "A native pointer click selects the last landscape companion panel.");
         }
 
         private static void AssertHomeDestination(string characterName, string starterName)
@@ -789,18 +742,22 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen, Is.Not.Null, "Home should own its journey summary and navigation.");
             Assert.That(screen.isActiveAndEnabled, Is.True);
 
-            AssertHomeLabel("CharacterName", characterName);
+            AssertHomeLabel("CharacterName", characterName, false);
+            var avatar = Resources.FindObjectsOfTypeAll<RawImage>().Single(candidate =>
+                candidate.gameObject.scene == scene && candidate.name == "Celestial Avatar Head");
+            Assert.That(avatar.isActiveAndEnabled, Is.True, "The compact header displays the retained adventurer identity as a head crop.");
+            Assert.That(avatar.texture.name.ToLowerInvariant(), Does.Contain(AppRoot.Instance.Profile.CharacterId));
             AssertHomeLabel("StarterName", starterName);
             Assert.That(FindButton("EditPartyButton").isActiveAndEnabled, Is.True);
             Assert.That(FindButton("ReturnToTitleButton").isActiveAndEnabled, Is.True);
         }
 
-        private static void AssertHomeLabel(string name, string expectedText)
+        private static void AssertHomeLabel(string name, string expectedText, bool requireVisible = true)
         {
             var label = Resources.FindObjectsOfTypeAll<Text>().SingleOrDefault(candidate =>
                 candidate.gameObject.scene == SceneManager.GetActiveScene() && candidate.name == name);
             Assert.That(label, Is.Not.Null, $"Home should display {name}.");
-            Assert.That(label.isActiveAndEnabled, Is.True, $"{name} should be visible.");
+            if (requireVisible) Assert.That(label.isActiveAndEnabled, Is.True, $"{name} should be visible.");
             Assert.That(label.text, Is.EqualTo(expectedText));
         }
 

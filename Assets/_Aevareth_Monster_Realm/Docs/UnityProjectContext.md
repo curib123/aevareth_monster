@@ -1,5 +1,39 @@
 # Unity project context
 
+## Celestial Crest presentation, 2026-10-24
+
+The user approved the third displayed Celestial Crest direction. `MonsterCardPanel`
+is shared by the Home automatic-rest collection, the three retained starters and
+the Codex; `SkillCardPanel` composes independent existing rune icons for the four
+saved equipped slots and the read-only catalog. The ten elemental variants keep
+Land's Grass enum/save identity and all canonical creature artwork/GUIDs.
+
+Codex now uses one continuous vertical list, compact search/filter controls and a
+full-view detail modal with produced form/front/back inspection, current or
+labelled reference stats, four equipped slots and a separate scroll of all 120
+learned/unlearned skills. Unknown entries remain concealed. Header uses a circular
+saved-character head crop, display-only zero coin/crystal components, inert bag
+and existing settings; the dock has Home/Adventure/Companions/Codex.
+
+Use explicit `CelestialSceneBuilder.BuildAndRender` only in the isolated
+CodexValidation/AevarethExplorationValidated project; previews and fixture saves
+belong outside Assets. It authors the existing Home/Starter scenes and two new
+UI component prefabs, never on import. Retain original scene metadata. No gameplay,
+recovery, skills, data or save-schema changes are part of this UI work.
+See `docs/celestial-crest-ui.md`, the approved board in `docs/ui/`, and the delivery
+receipt/native captures under `Logs/Celestial/2026-10-24/` for final verification.
+
+Delivery validation: 20/20 Celestial EditMode checks and 35/35 affected native
+PlayMode journeys passed, zero failures/skips. Full EditMode: 1,207/1,226 passed,
+with the same 19 established baseline failures. Initial full native: 113/129
+passed, 16 failed (12 pre-existing; four UI regressions subsequently corrected
+and rechecked green). The complete suite is not claimed green. Seventeen native
+renders cover four host shapes and ten-element components. Guarded application
+delivers 54 files with backups, preserving 4,492 original inputs including all
+1,278 monster files, all Data, original GUIDs and the main Editor scene setup.
+No new player build, physical-device/performance check or main Editor post-copy
+compile is claimed. Exact filters, failed evidence and receipts remain in Logs.
+
 ## Current Home and recovery, 2026-10-24
 
 Home uses `MonsterRestCollection` directly in the RPG hub. All owned injured companions sleep and recover automatically using UTC elapsed time, including offline intervals; full HP shows Ready. Save schema 11 preserves versions 1-10 and fractional HP/checkpoints. Battle participants pause recovery, reserves continue, and actual evolutions preserve HP proportionally. Home exposes no Farm surface or manual healing controls; old farm records remain compatible. Returning Home settles the retained homecoming story milestone automatically. Skill-use counts remain finite and unchanged.

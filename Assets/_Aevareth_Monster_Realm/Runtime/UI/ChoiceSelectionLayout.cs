@@ -8,6 +8,7 @@ namespace Aevareth.UI
     public sealed class ChoiceSelectionLayout : MonoBehaviour
     {
         [SerializeField] private bool _isCharacterSelection;
+        [SerializeField] private bool _celestialCards;
         [SerializeField] private RectTransform _background;
         [SerializeField] private RectTransform _safeArea;
         [SerializeField] private RectTransform _eyebrow;
@@ -88,6 +89,13 @@ namespace Aevareth.UI
             const float originX = 0f, originY = 0f, unit = 1f;
             float inset = 64f * unit;
             float contentWidth = width - inset * 2f;
+            if (!_isCharacterSelection && _celestialCards)
+            {
+                ApplyCelestialLayout(width, height, contentWidth);
+                _lastSize = canvasSize; _lastDisplay = display; _lastSafeArea = safeArea;
+                _lastCoverSprite = cover != null ? cover.sprite : null; _hasApplied = true;
+                return;
+            }
 
             PlaceInSafeArea(_backButton, originX, originY, inset + 92f * unit,
                 height - 82f * unit, 200f * unit, 132f * unit);
@@ -226,6 +234,28 @@ namespace Aevareth.UI
             if (_canvas == null) _canvas = GetComponent<Canvas>();
             if (_canvasRect == null) _canvasRect = transform as RectTransform;
             if (_coverImage == null && _background != null) _coverImage = _background.GetComponent<Image>();
+        }
+
+        private void ApplyCelestialLayout(float width, float height, float contentWidth)
+        {
+            Place(_backButton, 120, height - 74, 150, 100);
+            Place(_eyebrow, width * .60f, height - 68, width * .64f, 42);
+            Place(_title, width * .5f, height - 188, contentWidth, 96);
+            Place(_subtitle, width * .5f, height - 268, contentWidth, 54);
+            Place(_headerRule, width * .5f, height - 318, contentWidth, 2);
+            if (_stepOrnament != null) _stepOrnament.gameObject.SetActive(false);
+            float bottom = 510, top = height - 356, gap = 24;
+            float cardHeight = Mathf.Min(500, (top - bottom - gap * 2) / 3);
+            for (int i = 0; i < _cards.Length; i++)
+            {
+                Place(_cards[i], width * .5f, top - cardHeight * .5f - i * (cardHeight + gap), contentWidth, cardHeight);
+                _cards[i].GetComponent<MonsterCardPanel>()?.FitPortrait();
+            }
+            Place(_detailPanel, width * .5f, 364, contentWidth, 154);
+            Place(_detailTitle, width * .5f, 404, contentWidth - 64, 48);
+            Place(_detailDescription, width * .5f, 339, contentWidth - 64, 70);
+            Place(_confirmButton, width * .5f, 181, contentWidth, 128);
+            Place(_errorLabel, width * .5f, 70, contentWidth, 52);
         }
 
         private void GetDisplayBounds(out Vector2 display, out Rect safeArea)

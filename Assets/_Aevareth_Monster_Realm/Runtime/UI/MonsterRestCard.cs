@@ -10,23 +10,26 @@ namespace Aevareth.UI
     {
         [SerializeField] private Image _portrait, _hpFill, _glow;
         [SerializeField] private Text _name, _hp, _condition, _eta, _zzz;
+        [SerializeField] private MonsterCardPanel _panel;
         private WorldSession _session;
         private MonsterDefinition _monster;
         private Vector3 _baseScale;
         private Quaternion _baseRotation;
         private Vector2 _zzzPosition;
         private float _nextRefresh, _fillTarget;
-        private bool _sleeping;
+        private bool _sleeping, _selected;
         public MonsterDefinition Monster => _monster;
         public bool IsSleeping => _sleeping;
+        public void SetSelected(bool selected) { _selected = selected; _panel?.SetSelected(selected); }
 
         public void Bind(WorldSession session, MonsterDefinition monster)
         {
             _session = session; _monster = monster;
+            if (_panel != null) { _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false); _portrait = _panel.Portrait; }
             _baseScale = _portrait.rectTransform.localScale;
             _baseRotation = _portrait.rectTransform.localRotation;
             _zzzPosition = _zzz.rectTransform.anchoredPosition;
-            Refresh(); _hpFill.fillAmount = _fillTarget;
+            Refresh(); if (_hpFill != null) _hpFill.fillAmount = _fillTarget;
         }
         public void Refresh()
         {
@@ -37,17 +40,22 @@ namespace Aevareth.UI
             _sleeping = !inBattle && hp < maximum;
             _portrait.sprite = _monster.GetFrontForLevel(level);
             _portrait.enabled = _portrait.sprite != null;
-            _name.text = _monster.DisplayName + "  ·  Lv. " + level;
-            _hp.text = "HP " + hp + " / " + maximum;
+            if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
+            if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
             _condition.text = inBattle ? "In battle" : _sleeping ? "Sleeping" : "Ready";
             _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
             double seconds = Math.Ceiling(_session.RecoverySecondsRemaining(_monster));
-            _eta.text = inBattle ? "Recovery paused" : _sleeping ?
+            string eta = inBattle ? "Recovery paused" : _sleeping ?
                 (hp == 0 ? "Fainted · " : string.Empty) + (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Waking up…") : "Fully recovered";
+            if (_eta != null && _panel == null) _eta.text = eta;
+            if (_panel != null)
+            {
+                _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + _condition.text);
+                _panel.SetHealth(hp, maximum, eta);
+            }
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
             _zzz.enabled = _sleeping;
-            _glow.enabled = _sleeping && hp > 0;
-            _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f);
+            if (_glow != null) { _glow.enabled = _sleeping && hp > 0; _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f); }
         }
         private void LateUpdate()
         {
@@ -59,12 +67,12 @@ namespace Aevareth.UI
             _portrait.rectTransform.localRotation = _baseRotation * Quaternion.Euler(0, 0, _sleeping ? -9f : 0f);
             _portrait.rectTransform.localScale = Vector3.Scale(_baseScale,
                 new Vector3(1f - breath * .35f, (_sleeping ? .90f : 1f) + breath, 1f));
-            _hpFill.fillAmount = reduced ? _fillTarget : Mathf.Lerp(_hpFill.fillAmount, _fillTarget, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 7f));
+            if (_hpFill != null) _hpFill.fillAmount = reduced ? _fillTarget : Mathf.Lerp(_hpFill.fillAmount, _fillTarget, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 7f));
             if (!_sleeping) return;
             float drift = reduced ? .3f : Mathf.Repeat(time * .23f, 1f);
             _zzz.rectTransform.anchoredPosition = _zzzPosition + new Vector2(drift * 10f, drift * 35f);
             Color z = _zzz.color; z.a = reduced ? .7f : Mathf.Sin(drift * Mathf.PI) * .9f; _zzz.color = z;
-            Color glow = _glow.color; glow.a = reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f; _glow.color = glow;
+            if (_glow != null) { Color glow = _glow.color; glow.a = reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f; _glow.color = glow; }
         }
         private void OnDisable()
         {

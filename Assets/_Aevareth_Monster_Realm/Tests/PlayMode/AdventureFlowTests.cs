@@ -1589,13 +1589,21 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath, "{\"version\":9,\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return LoadScene(HomePath);
             var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "bramblekin");
-            Text label = card.transform.Find("Rest Name").GetComponent<Text>();
-            Assert.That(label.text, Does.Contain("Bramblekin").And.Contain("40"));
-            var settings = label.GetGenerationSettings(label.rectTransform.rect.size);
-            settings.resizeTextForBestFit = false; settings.fontSize = label.resizeTextMinSize;
-            float needed = label.cachedTextGeneratorForLayout.GetPreferredHeight(label.text, settings) / label.pixelsPerUnit;
-            Assert.That(needed, Is.LessThanOrEqualTo(label.rectTransform.rect.height + 1f));
-            Assert.That(card.transform.Find("Rest HP").GetComponent<Text>().text, Does.Contain("HP"));
+            Text label = card.transform.Find("Monster Name").GetComponent<Text>();
+            Text condition = card.transform.Find("Rest Status").GetComponent<Text>();
+            Text health = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Rest ETA");
+            Assert.That(label.text, Is.EqualTo("Bramblekin"));
+            Assert.That(condition.text, Does.Contain("Lv. 40").And.Contain("Ready"));
+            int maximum = AppRoot.Instance.World.Progress.GetMonsterStats(card.Monster).MaxHp;
+            Assert.That(health.text, Does.Contain(maximum + " / " + maximum + " HP").And.Contain("Fully recovered"));
+            foreach (Text text in new[] { label, condition, health })
+            {
+                Assert.That(text.isActiveAndEnabled, Is.True);
+                var settings = text.GetGenerationSettings(text.rectTransform.rect.size);
+                settings.resizeTextForBestFit = false; settings.fontSize = text.resizeTextMinSize;
+                float needed = text.cachedTextGeneratorForLayout.GetPreferredHeight(text.text, settings) / text.pixelsPerUnit;
+                Assert.That(needed, Is.LessThanOrEqualTo(text.rectTransform.rect.height + 1f), text.name + " must remain inside its shared card band.");
+            }
             yield return CaptureFarmIfRequested("home-evolved-rest-card");
         }
 
