@@ -8,7 +8,7 @@
 
 **Tech stack:** Unity 6000.5.6f1, URP, uGUI, Input System, existing original art/audio.
 
-**Spec:** docs/superpowers/specs/2026-10-22-world-atlas-design.md
+**Spec:** docs/archive/development-history/specs/2026-10-22-world-atlas-design.md
 
 ## Global constraints
 

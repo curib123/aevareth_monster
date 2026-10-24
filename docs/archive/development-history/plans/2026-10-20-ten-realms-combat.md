@@ -6,7 +6,7 @@
 
 **Tech stack:** Unity 6000.5.6f1, URP 17.6, uGUI, Input System, original generated bitmap environments and locally authored sound effects.
 
-**Spec:** `docs/superpowers/specs/2026-10-20-ten-realms-combat-design.md`.
+**Spec:** `docs/archive/development-history/specs/2026-10-20-ten-realms-combat-design.md`.
 
 ## Execution and ownership
 

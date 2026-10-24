@@ -1,4 +1,4 @@
-# SDD ledger ? plan: docs/superpowers/plans/2026-10-21-fantasy-experience.md
+# SDD ledger ? plan: docs/archive/development-history/plans/2026-10-21-fantasy-experience.md
 
 Execution: inline, isolated Unity project am-sync-cad287bc. User authorized full redesign and persistent uses.
 

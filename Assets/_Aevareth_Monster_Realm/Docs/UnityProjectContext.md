@@ -138,7 +138,7 @@ Unity.exe -batchmode --burst-disable-compilation -projectPath <isolated-project>
   -testResults <results.xml> -logFile <editor.log>
 ```
 
-Validation uses the separate `CodexValidation/AevarethExplorationValidated` save identity. Validation does not open the player's real save directory. Current farm/campaign evidence is in `Logs/SanctuaryCampaign/2026-10-20/`; prior exploration and cleanup evidence remains in `Logs/ExplorationRefresh/2026-10-20/`. The design and work ledger are under `docs/superpowers/`. Farm art generation details and the final prompt are in `docs/art/lanternroot-farm.md`.
+Validation uses the separate `CodexValidation/AevarethExplorationValidated` save identity. Validation does not open the player's real save directory. Current farm/campaign evidence is in `Logs/SanctuaryCampaign/2026-10-20/`; prior exploration and cleanup evidence remains in `Logs/ExplorationRefresh/2026-10-20/`. The historical design and work ledger are preserved under `docs/archive/development-history/`. Farm art generation details and the final prompt are in `docs/art/lanternroot-farm.md`.
 
 Windows x86_64 preview validation is recorded in docs/windows-preview.md. Physical devices remain untested.
 

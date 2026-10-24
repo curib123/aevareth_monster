@@ -4,7 +4,7 @@ Run the commands below from the repository root. Tool source stays outside `Asse
 
 ## Project structure
 
-Python 3.10 or newer is sufficient; no third-party packages or Unity installation are required.
+The structure audit requires Python 3.10 or newer, with no third-party packages or Unity installation. The complete `tools/tests` suite additionally requires PyYAML for the existing battle-scene fixture tests; use a tooling Python environment with that dependency available.
 
 ```powershell
 python tools/project_structure.py
@@ -36,11 +36,11 @@ Other Unity builders and native tests are documented in the [project context](..
 
 ## Audited obsolete-file cleanup
 
-`cleanup-obsolete.ps1` has an explicit, guarded list of obsolete previews, one identical APK copy, an unused stock scene template, empty retired-UI folders, and the Python test cache. It defaults to a read-only plan. Review [the cleanup audit](../docs/project-cleanup.md) for preservation rules, verification, and the current unapplied status.
+`cleanup-obsolete.ps1` has an older explicit, guarded list of obsolete previews, one identical APK copy, stock scene templates, empty retired-UI folders, and the Python test cache. It defaults to a read-only plan. The 2026-10-24 maintenance pass removed only the verified stock templates/empty asset containers and organized documentation; it did not run this broader artifact deletion script. Review [the cleanup record](../docs/project-cleanup.md) for exact scope and preservation evidence.
 
 ```powershell
 .\tools\cleanup-obsolete.ps1
 .\tools\cleanup-obsolete.ps1 -Apply -WhatIf
 ```
 
-The `-Apply` switch performs deletion when run locally. Tool approval blocked deletion in this session; no cleanup was applied automatically.
+The `-Apply` switch performs the script's broader deletion list. An earlier session's tool approval blocked that bulk operation; historical release artifacts remain retained. Re-audit retained releases and exact inputs before any future application.

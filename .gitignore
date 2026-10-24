@@ -111,3 +111,6 @@ __pycache__/
 *.py[cod]
 /.venv/
 .pytest_cache/
+
+# Local GPT/AI planning documents; persistent project documentation stays tracked.
+/docs/gpt-plans/

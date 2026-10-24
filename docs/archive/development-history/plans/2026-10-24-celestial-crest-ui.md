@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, uGUI, C#, existing PNG/vector source artwork and Test Framework.
 
-**Spec:** `docs/superpowers/specs/2026-10-24-celestial-crest-ui-design.md`
+**Spec:** `docs/archive/development-history/specs/2026-10-24-celestial-crest-ui-design.md`
 
 ## Global Constraints
 

@@ -27,6 +27,8 @@ All first-party game content lives under `Assets/_Aevareth_Monster_Realm`. UI ar
 | `Assets/Settings` | Existing Unity rendering and input assets |
 | `Packages`, `ProjectSettings` | Shared Unity/package configuration; retain the local pinned MCP archive and lock |
 | `docs/ui` | UI design, inventory, manifest, migration, implementation, and QA documents |
+| `docs/archive/development-history` | Preserved historical game/monster designs and execution records; never active task instructions |
+| `docs/gpt-plans` | Ignored local GPT/AI Markdown plans and temporary instructions; keep only relevant active work |
 | `tools/ui-art` | Editable procedural UI sources, generators, manifests, and historical receipts |
 | `tools/tests` | Standard-library tests for repository tools; never imported into Unity |
 

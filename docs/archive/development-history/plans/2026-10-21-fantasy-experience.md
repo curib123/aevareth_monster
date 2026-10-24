@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, uGUI, Input System, existing original monster catalog, built-in image generation, Coplay MCP 10.3.0.
 
-**Spec:** `docs/superpowers/specs/2026-10-21-fantasy-experience-design.md`.
+**Spec:** `docs/archive/development-history/specs/2026-10-21-fantasy-experience-design.md`.
 
 ## Constraints and review focus
 

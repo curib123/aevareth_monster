@@ -34,11 +34,13 @@ UI records are grouped under `docs/ui`. Their original filenames are retained. E
 - [Design system](ui/UI_ASSET_DESIGN_SYSTEM.md)
 - [Asset inventory](ui/UI_ASSET_INVENTORY.md)
 - [Generated asset manifest](ui/UI_ASSET_MANIFEST.md)
-- [Implementation plan](ui/UI_IMPLEMENTATION_PLAN.md)
+- [Implementation record](ui/UI_IMPLEMENTATION_RECORD.md)
 - [Implementation status](ui/UI_IMPLEMENTATION_STATUS.md)
 - [Migration report](ui/UI_MIGRATION_REPORT.md)
 - [QA report and remaining native acceptance](ui/UI_QA_TEST_REPORT.md)
 
 ## Supporting records
 
-`art/` holds art provenance and production notes. `plans/` and `superpowers/` retain implementation/design history. `skills_reference/` contains existing workflow reference material. Local screenshots, test XML, receipts and backups live in ignored `Logs/`; release artifacts live in ignored `Builds/`.
+`art/` holds art provenance and production notes. [Development history](archive/development-history/README.md) preserves historical game/monster designs and execution records; it is not an active instruction source. `skills_reference/` contains existing workflow reference material. Local screenshots, test XML, receipts and backups live in ignored `Logs/`; release artifacts live in ignored `Builds/`.
+
+Future GPT/AI Markdown plans, temporary instructions, and execution ledgers belong exclusively in ignored `docs/gpt-plans/`. Replace obsolete plans there before new work, retaining only relevant active work. Durable documentation remains tracked. See [persistent planning rules](../AGENTS.md#gptai-planning-files).

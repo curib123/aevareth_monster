@@ -1,6 +1,6 @@
 # Post-battle progression implementation
 
-Spec: docs/superpowers/specs/2026-10-23-post-battle-progression-design.md
+Spec: docs/archive/development-history/specs/2026-10-23-post-battle-progression-design.md
 
 1. Snapshot and sync the isolated validation project. Add failing tests for immutable progression receipts: no level, multi-level with excess EXP, every actual stage, manual points, learned skills, level cap and multiple eligible records.
 2. Implement receipt derivation and the reusable presentation state machine. Add bounded ten-element UI effects, existing SFX, skip/Continue, reduced motion and lifecycle cleanup. Integrate committed receipts into BattleScreen, replace obsolete animation coroutine code, and author a reusable panel prefab/Battle scene through an explicit isolated builder.

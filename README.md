@@ -22,6 +22,8 @@ Assets/
 Packages/                  Pinned package manifest, lock, and local MCP archive
 ProjectSettings/           Shared Unity configuration and ordered build scenes
 docs/                      Architecture, feature delivery, art provenance, UI records
+  archive/development-history/ Preserved historical game design and execution records
+  gpt-plans/               Current local GPT/AI plans only; ignored by Git
 tools/                     Repository validation, UI generation, Android build runner
 Builds/                    Local build artifacts; ignored
 Logs/                      Local validation evidence and backups; ignored
@@ -35,13 +37,15 @@ All first-party game code and content live in `_Aevareth_Monster_Realm`. UI asse
 - Use the [documentation index](docs/README.md) for architecture, feature records, and release instructions.
 - Use the [tooling guide](tools/README.md) for validation and asset-generation commands.
 
-From the repository root, with Python 3.10 or newer:
+From the repository root, with Python 3.10 or newer (the full tooling suite also requires PyYAML for battle-scene fixtures):
 
 ```powershell
 python tools/project_structure.py
 python -m unittest discover -s tools/tests -v
 ```
 
-These checks require no Unity Editor or Python dependencies. They check repository structure, metadata, assemblies, package paths, and startup-scene identities; they do not compile the game.
+The structure audit requires no Unity Editor or third-party Python packages. These checks cover repository structure, metadata, assemblies, package paths, startup-scene identities, and tooling fixtures; they do not compile the game.
 
 Run Unity tests, explicit scene builders, and builds in an **isolated validation project** with a disposable save identity. Keep the active editor scene and actual player saves untouched. Preserve the canonical monster library even when individual assets are not currently referenced. Land continues to use the legacy `Grass` enum/save value.
+
+All future GPT/AI Markdown plans and temporary execution instructions belong only in ignored `docs/gpt-plans/`. Replace obsolete plans there when work changes; preserve other active work. Durable documentation remains tracked. See [project rules](AGENTS.md#gptai-planning-files) and the [maintenance record](docs/project-cleanup.md).

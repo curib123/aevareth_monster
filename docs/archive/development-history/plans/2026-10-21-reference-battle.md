@@ -8,7 +8,7 @@
 
 **Tech stack:** Unity 6000.5.6f1, native uGUI, existing skill prefabs, original artwork and audio, Coplay Unity MCP 10.3.0.
 
-**Spec:** `docs/superpowers/specs/2026-10-20-ten-realms-combat-design.md`.
+**Spec:** `docs/archive/development-history/specs/2026-10-20-ten-realms-combat-design.md`.
 
 ## Constraints and review focus
 

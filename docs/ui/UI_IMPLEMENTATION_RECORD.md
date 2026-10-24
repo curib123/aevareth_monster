@@ -1,4 +1,4 @@
-# UI implementation plan and execution record
+# UI implementation record
 
 The source and asset implementation is complete for the existing gameplay screens. Native Unity acceptance is still required. This document describes the current result, including the requested asset replacement and fullscreen portrait continuation.
 

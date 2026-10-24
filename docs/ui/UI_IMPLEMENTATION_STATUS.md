@@ -27,6 +27,6 @@ Inventory, shop, generic quest claiming, a six-member battle party and other abs
 
 ## Evidence and sources
 
-See `UI_ASSET_INVENTORY.md`, `UI_ASSET_DESIGN_SYSTEM.md`, `UI_IMPLEMENTATION_PLAN.md`, `UI_ASSET_MANIFEST.md`, `UI_MIGRATION_REPORT.md` and `UI_QA_TEST_REPORT.md`. Machine-readable asset, migration and static-validation receipts are in `tools/ui-art/`.
+See `UI_ASSET_INVENTORY.md`, `UI_ASSET_DESIGN_SYSTEM.md`, `UI_IMPLEMENTATION_RECORD.md`, `UI_ASSET_MANIFEST.md`, `UI_MIGRATION_REPORT.md` and `UI_QA_TEST_REPORT.md`. Machine-readable asset, migration and static-validation receipts are in `tools/ui-art/`.
 
 Sources are original SVG geometry rendered with Inkscape and analytic PCM synthesis. No unavailable AI image-generation service is claimed. Contact sheets are asset reviews, not Unity-rendered game screenshots.

@@ -121,7 +121,7 @@ Settings and Help are reachable from Home through `AevarethSettingsPanel` and mu
 
 Check visual hierarchy at 540×960, 1080×1920, a tall phone ratio, tablet and wide desktop host while preserving the portrait game frame. Exercise safe-area cutouts, mouse hover, keyboard/controller focus, touch, disabled states, long labels, nested modal cancel, sound off, zero UI volume, reduced motion and reduced flash. Inspect actual screen captures and audio in an isolated Unity project with a disposable save identity.
 
-Source/asset static checks and contact sheets can be completed here. Unity compilation, actual imports/sprite slicing, prefab deserialization, in-game rendering, audio audition, touch-device behavior, memory and frame-time checks are not certified by this document. See `UI_IMPLEMENTATION_PLAN.md` for file ownership and acceptance work.
+Source/asset static checks and contact sheets can be completed here. Unity compilation, actual imports/sprite slicing, prefab deserialization, in-game rendering, audio audition, touch-device behavior, memory and frame-time checks are not certified by this document. See `UI_IMPLEMENTATION_RECORD.md` for file ownership and acceptance work.
 
 ## Responsive portrait contract
 

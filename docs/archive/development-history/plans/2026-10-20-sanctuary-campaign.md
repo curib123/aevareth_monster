@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, native uGUI, Input System, Unity Test Framework.
 
-**Spec:** docs/superpowers/specs/2026-10-20-sanctuary-campaign-design.md
+**Spec:** docs/archive/development-history/specs/2026-10-20-sanctuary-campaign-design.md
 
 ## Global constraints
 

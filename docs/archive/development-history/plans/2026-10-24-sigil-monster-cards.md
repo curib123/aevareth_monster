@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, native uGUI, existing theme/icons, two new generated UI sprites.
 
-**Spec:** `docs/superpowers/specs/2026-10-24-sigil-monster-cards-design.md`
+**Spec:** `docs/archive/development-history/specs/2026-10-24-sigil-monster-cards-design.md`
 
 ## Global constraints
 

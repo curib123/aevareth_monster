@@ -7,7 +7,7 @@ Architecture: existing WorldSession remains authoritative; a pure Codex index
 derives display information, pooled native views present it, focused builders
 author Home. Seven scene indices and existing legacy Codex content stay intact.
 Tech: Unity 6000.5.6f1, uGUI, Input System; no new dependencies.
-Spec: docs/superpowers/specs/2026-10-23-sanctuary-codex-design.md
+Spec: docs/archive/development-history/specs/2026-10-23-sanctuary-codex-design.md
 
 Global constraints: preserve all canonical monster content, original GUIDs, world
 IDs/enum values, schema 10, recovery/party/skill/progression rules and player saves.

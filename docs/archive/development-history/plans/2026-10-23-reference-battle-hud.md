@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, URP, uGUI, C#, SVG/PNG, Python validation.
 
-**Spec:** `docs/superpowers/specs/2026-10-23-reference-battle-hud-design.md`
+**Spec:** `docs/archive/development-history/specs/2026-10-23-reference-battle-hud-design.md`
 
 ## Global constraints
 

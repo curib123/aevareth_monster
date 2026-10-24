@@ -116,7 +116,7 @@ Do not blindly skin `Viewport`/mask Images, terrain, title cover, emblem, avatar
 
 The full remote-tree search found no files with these case-insensitive names: `GAMEPLAY_UI_PLAYBOOK`, `ART_DIRECTION_3D`, `IMPLEMENTATION_STATUS`, `TRANSITION_INVENTORY`, or `all_plan`. They have not been silently assumed, fabricated, or imported from the other repository.
 
-Authoritative alternatives in this repository are `UnityProjectContext.md`, `AGENTS.md`, `docs/ten-realms-delivery.md`, `docs/monster-skills.md`, `docs/world-atlas.md`, `docs/guided-exploration.md`, `docs/farm-recovery.md`, `docs/post-battle-progression.md`, `docs/sanctuary-codex.md`, `docs/skill-vfx.md`, and the associated `docs/superpowers` design/work ledgers.
+Authoritative alternatives in this repository are `UnityProjectContext.md`, `AGENTS.md`, `docs/ten-realms-delivery.md`, `docs/monster-skills.md`, `docs/world-atlas.md`, `docs/guided-exploration.md`, `docs/farm-recovery.md`, `docs/post-battle-progression.md`, `docs/sanctuary-codex.md`, and `docs/skill-vfx.md`. Associated historical design/work ledgers are preserved under `docs/archive/development-history/`; they are not active task instructions.
 
 ## Acceptance references
 

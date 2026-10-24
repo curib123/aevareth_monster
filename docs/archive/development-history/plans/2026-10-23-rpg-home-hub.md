@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unity 6000.5.6f1, uGUI, Input System, C#, built-in image generation.
 
-**Spec:** `docs/superpowers/specs/2026-10-23-rpg-home-hub-design.md`
+**Spec:** `docs/archive/development-history/specs/2026-10-23-rpg-home-hub-design.md`
 
 ## Global Constraints
 
@@ -62,4 +62,4 @@
 - [x] Verify protected hashes, scene GUID, asset references and repository structure; apply only validated outputs to the live checkout.
 - [x] Record captures, results and limitations; commit the coherent redesign and leave the user's workspace ready to use.
 
-Feature commit: `af3a606`; integrated as `bb1ac83` while retaining concurrent UI import metadata commit `93a2172`. Full EditMode: 1,071/1,074 passed, three matching baseline failures. Final focused PlayMode: 8/8 passed. See [delivery evidence and limits](../../rpg-home-hub.md). The subsequent user-requested Android 1.0.1/code2 build uses the same validated feature inputs and a fresh APK path.
+Feature commit: `af3a606`; integrated as `bb1ac83` while retaining concurrent UI import metadata commit `93a2172`. Full EditMode: 1,071/1,074 passed, three matching baseline failures. Final focused PlayMode: 8/8 passed. See [delivery evidence and limits](../../../rpg-home-hub.md). The subsequent user-requested Android 1.0.1/code2 build uses the same validated feature inputs and a fresh APK path.
