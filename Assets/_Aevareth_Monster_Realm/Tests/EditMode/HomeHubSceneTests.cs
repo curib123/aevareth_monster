@@ -29,21 +29,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void HomeStartsAtTheHubAndSanctuarySwitchesWithoutLoadingAProfile()
+        public void HomeStartsWithTheInlineMonsterCollectionWithoutLoadingAProfile()
         {
-            Transform hub = Find("Home Hub");
-            Assert.That(hub, Is.Not.Null, "Home must open as the new RPG hub.");
-            Transform farm = Find("Lanternroot Farm");
-            Assert.That(hub.gameObject.activeSelf, Is.True);
-            Assert.That(farm.gameObject.activeSelf, Is.False);
+            Assert.That(Find("Home Hub").gameObject.activeSelf, Is.True);
+            Assert.That(Find("Lanternroot Farm"), Is.Null);
+            Assert.That(Find("Monster Collection").GetComponent<ScrollRect>().horizontal, Is.True);
             var priorRoot = AppRoot.Instance;
-            Find("SanctuaryButton").GetComponent<Button>().onClick.Invoke();
-            Assert.That(hub.gameObject.activeSelf, Is.False);
-            Assert.That(farm.gameObject.activeSelf, Is.True);
             Find("HomeButton").GetComponent<Button>().onClick.Invoke();
-            Assert.That(hub.gameObject.activeSelf, Is.True);
-            Assert.That(farm.gameObject.activeSelf, Is.False);
-            Assert.That(AppRoot.Instance, Is.SameAs(priorRoot), "Tabs only change presentation.");
+            Assert.That(AppRoot.Instance, Is.SameAs(priorRoot), "Home presentation does not create a profile.");
         }
 
         [Test]
@@ -55,7 +48,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Find("Hub Navigation"), Is.Not.Null);
             Assert.That(Find("Settings Launch Slot"), Is.Not.Null);
             Assert.That(_canvas.GetComponent<HomeScreen>(), Is.Not.Null);
-            Assert.That(_canvas.GetComponent<SanctuaryScreen>(), Is.Not.Null);
+            Assert.That(_canvas.GetComponent<SanctuaryScreen>(), Is.Null);
             Assert.That(_canvas.GetComponentsInChildren<CompanionCollectionView>(true).Length, Is.EqualTo(1));
             Assert.That(_canvas.GetComponentsInChildren<MonsterCodexView>(true).Length, Is.EqualTo(1));
         }
@@ -79,8 +72,9 @@ namespace Aevareth.Tests.EditMode
                 var safe = Find("Hub Safe Area") as RectTransform;
                 Assert.That(safe, Is.Not.Null);
                 Rect header = Bounds("Hub Header"), quest = Bounds("Hub Journal"), action = Bounds("ExploreButton"), dock = Bounds("Hub Navigation");
+                Rect collection = Bounds("Monster Collection Panel"), nameplate = Bounds("Companion Nameplate");
                 Rect available = new Rect(Vector2.zero, safe.rect.size);
-                foreach (Rect control in new[] { header, quest, action, dock })
+                foreach (Rect control in new[] { header, quest, action, dock, collection })
                 {
                     Assert.That(control.xMin, Is.GreaterThanOrEqualTo(-1f));
                     Assert.That(control.yMin, Is.GreaterThanOrEqualTo(-1f));
@@ -88,6 +82,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(control.yMax, Is.LessThanOrEqualTo(available.yMax + 1f));
                 }
                 Assert.That(header.Overlaps(quest) || quest.Overlaps(action) || action.Overlaps(dock), Is.False);
+                if(_canvas.GetComponent<HomeHubScreen>().UsesSigilGallery)
+                {
+                    Assert.That(Find("Companion Nameplate").gameObject.activeSelf,Is.False,"The shared card replaces the separate HP plaque.");
+                    Assert.That(collection.Overlaps(quest)||collection.Overlaps(header),Is.False,"The shared carousel must stay clear of chrome and the objective.");
+                }
+                else Assert.That(nameplate.Overlaps(collection), Is.False);
                 Rect Bounds(string name)
                 {
                     var corners = new Vector3[4]; ((RectTransform)Find(name)).GetWorldCorners(corners);

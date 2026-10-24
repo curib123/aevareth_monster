@@ -1,0 +1,74 @@
+using System;
+using Aevareth.Adventure;
+using UnityEngine;
+
+namespace Aevareth.UI
+{
+    /// <summary>Authored presentation data only. No battle state or gameplay randomness.</summary>
+    [Serializable]
+    public struct SkillVfxRecipe
+    {
+        public string SkillId, Motif;
+        public MapElement Element;
+        public SkillRole Role;
+        public SkillBehavior Behavior;
+        public int Seed, Variant, ContactParticles;
+        public float Size, Bend, Spin, Camera, Tilt;
+        public Color Primary, Secondary;
+        public bool Self => Role==SkillRole.Buff||Role==SkillRole.Shield;
+    }
+
+    public static class SkillVfxRecipes
+    {
+        // Native learnset order: six original roles followed by their six tactical variants.
+        private static readonly string[][] Motifs =
+        {
+            new[]{"Spiralling leaf dart","Whipping thorn vine","Crown of new leaves","Interwoven root aegis","Coiling thorn snare","Worldtree leaf surge","Piercing seed spear","Returning bramble sap","Orbiting earthen runes","Rising cleansing petals","Roots eroding armor","Radial worldroot eruption"},
+            new[]{"Pearled bubble stream","Crescent water blade","Tidal focus ripples","Curved aqua curtain","Descending undertow vortex","Rolling tidal crests","Compressed pressure needle","Returning leech current","Deepwater bubble orbit","Purifying rain halo","Armor-eroding rainfall","Abyssal geyser rupture"},
+            new[]{"Ember comet and ash","Three blazing claw arcs","Kindling flame spiral","Crown of warding fire","Lingering scorch bloom","Layered inferno crests","White-hot cinder lance","Phoenix fang and returning embers","Furnace focus corona","White ash renewal plume","Molten armor fragments","Caldera fissure eruption"},
+            new[]{"Feathered gale dart","Sweeping sky talons","Rising tailwind ribbons","Braided wind veil","Vacuum binding funnel","Corkscrew tempest","Compressed vacuum needle","Siphoning feather crescent","Cloudguard vapor orbit","Clear-skies dispelling breath","Crossed shearing gusts","Heaven-dividing air blades"},
+            new[]{"Branching spark bolt","Zigzag thunder claws","Overcharge spark crown","Faceted static lattice","Voltage-draining cage","Storm lance descent","Braided arc needle","Returning battery arcs","Orbiting circuit guard","Grounding sparks and ward","Ion-corroded fragments","Forked thunderbreak shock"},
+            new[]{"Faceted frost shard","Glacier fang crescents","Rime crystal crown","Interlocking ice facets","Cold-snap crystal ring","Ascending frost monoliths","Narrow permafrost lance","Returning rime mist","Prismatic crystal focus","Melting thawing ward","Shattered brittle armor","Glacial crystal rupture"},
+            new[]{"Radiant ray and star dust","Dawn blade crescent","Beacon star crown","Twin halo shield","Dazzling crossburst","Solar chorus rays","Prismatic light needle","Returning dawn feathers","Sunward radiant guard","Purifying halo ascent","Revealing focused rays","Daybreak judgment pillar"},
+            new[]{"Umbra sphere and violet smoke","Crossed night crescents","Umbral moon focus","Folded night mantle","Dread-mark tendrils","Collapsing eclipse","Needle of black glass","Returning night-feast motes","Veiled guardian orbit","Void-cleansing implosion","Hollow armor fragments","Oblivion rift eruption"},
+            new[]{"Venom droplet and mist","Twin toxic fang arcs","Fungal spore crown","Rotating spore shield","Virulent flower bloom","Miasma billowing burst","Caustic acid needle","Returning parasitic spores","Venom-focus double helix","Clear antidote ward","Corrosive petal rain","Plague spore eruption"},
+            new[]{"Concentric mind bolt","Astral palm crescent","Clairvoyant star eye","Triple psychic lens","Fractured mind orbit","Astral singularity","Piercing thought prism","Returning essence ribbons","Telekinetic mindguard","Lucid cleansing lens","Fractured armor orbit","Reality-splitting rays"}
+        };
+        private static readonly Color[] Primaries =
+        {
+            new Color(.40f,.95f,.20f),new Color(.12f,.72f,1f),new Color(1f,.26f,.045f),
+            new Color(.32f,1f,.82f),new Color(1f,.81f,.12f),new Color(.45f,.86f,1f),
+            new Color(1f,.88f,.43f),new Color(.62f,.23f,.96f),new Color(.52f,.97f,.12f),new Color(.94f,.34f,1f)
+        };
+        private static readonly Color[] Secondaries =
+        {
+            new Color(1f,.89f,.42f),new Color(.78f,1f,1f),new Color(1f,.87f,.42f),
+            new Color(.91f,1f,.97f),new Color(.77f,.92f,1f),new Color(.92f,.97f,1f),
+            new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f)
+        };
+        public static SkillVfxRecipe For(BattleSkill skill)
+        {
+            if(skill==null)throw new ArgumentNullException(nameof(skill));
+            int index=0;var pool=BattleSkills.NativeLearnset(skill.Element);
+            while(index<pool.Count&&pool[index].Id!=skill.Id)index++;
+            if(index>=12)throw new ArgumentException("Skill is not in its native presentation catalog.",nameof(skill));
+            int element=(int)skill.Element;bool variant=index>=6;
+            float power=Mathf.InverseLerp(55,350,skill.PowerPercent);
+            bool ultimate=skill.Role==SkillRole.Ultimate;
+            return new SkillVfxRecipe
+            {
+                SkillId=skill.Id,Motif=Motifs[element][index],Element=skill.Element,Role=skill.Role,Behavior=skill.Behavior,
+                Seed=StableSeed(skill.Id),Variant=variant?1:0,
+                ContactParticles=ultimate?80:skill.Kind==SkillKind.Direct?56:skill.Kind==SkillKind.Shield?48:40,
+                Size=ultimate?1.45f+element*.018f:.86f+power*.29f+(variant?.08f:0),
+                Bend=skill.Behavior==SkillBehavior.Piercing?9f:38f+element*6f+(variant?18f:0),
+                Spin=new[]{1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f}[element],
+                Camera=ultimate?.93f:skill.Role==SkillRole.Direct?.70f:skill.Role==SkillRole.Buff?.25f:skill.Role==SkillRole.Shield?.33f:.49f,
+                Tilt=(element%2==0?1:-1)*(ultimate?.85f:skill.Role==SkillRole.Direct?.40f:.15f),
+                Primary=Primaries[element],Secondary=Secondaries[element]
+            };
+        }
+        public static int StableSeed(string value)
+        {unchecked{uint hash=2166136261;foreach(char c in value){hash^=c;hash*=16777619;}return (int)(hash&0x7fffffff);}}
+    }
+}

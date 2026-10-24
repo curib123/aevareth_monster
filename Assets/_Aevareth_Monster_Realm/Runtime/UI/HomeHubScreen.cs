@@ -22,6 +22,13 @@ namespace Aevareth.UI
         [SerializeField] private Text _coins, _heroMeta, _objective;
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
+        [SerializeField] private RectTransform _collection;
+        [SerializeField] private bool _sigilGallery;
+        public bool UsesSigilGallery => _sigilGallery;
+        private WorldSession _world;
+        private MonsterDefinition _active;
+        private float _nextRefresh;
+        private bool _heroSleeping;
         private Canvas _canvas;
         private Vector2 _lastSize, _lastDisplay;
         private Rect _lastSafe;
@@ -42,9 +49,9 @@ namespace Aevareth.UI
         {
             if (!Application.isPlaying) return;
             _home?.RefreshParty();
-            if (_needsRecovery) SetTab(true, false);
+            if (_needsRecovery && _farmRoot != null) SetTab(true, false);
             if (EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject((_needsRecovery ? _sanctuaryButton : _continueButton)?.gameObject);
+                EventSystem.current.SetSelectedGameObject((_needsRecovery && _farmRoot != null ? _sanctuaryButton : _continueButton)?.gameObject);
         }
         private void OnDisable() => Unbind();
         private void Bind()
@@ -66,6 +73,7 @@ namespace Aevareth.UI
         private void SetTab(bool sanctuary, bool focus)
         {
             if (focus && _home != null && !_home.CanOpenPresentationSettings) return;
+            sanctuary = sanctuary && _farmRoot != null;
             _isSanctuary = sanctuary;
             if (_farm != null && _farm.Scroll != null) _farm.Scroll.StopMovement();
             if (_hub != null) _hub.gameObject.SetActive(!sanctuary);
@@ -97,10 +105,13 @@ namespace Aevareth.UI
             bool allowed = _home == null || _home.CanOpenPresentationSettings;
             if (allowed != _allowed) SetControlsInteractable(allowed);
             if (!Application.isPlaying) return;
+            if (_world != null && Time.unscaledTime >= _nextRefresh)
+            { _nextRefresh = Time.unscaledTime + .5f; RefreshParty(_world, _active); }
             if (_hero != null && !_isSanctuary)
             {
-                float breath = AevarethUiPreferences.ReducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.5f) * .004f;
-                _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, 1f + breath, 1f);
+                float breath = AevarethUiPreferences.ReducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.5f) * (_heroSleeping ? .012f : .004f);
+                _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, (_heroSleeping ? .94f : 1f) + breath, 1f);
+                _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, _heroSleeping ? -7f : 0);
             }
             if (_isSanctuary && allowed && _inputRestoredFrame != Time.frameCount && EventSystem.current?.currentInputModule is InputSystemUIInputModule input &&
                 input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) ShowHome();
@@ -109,6 +120,7 @@ namespace Aevareth.UI
         public void RefreshParty(WorldSession world, MonsterDefinition active)
         {
             if (world == null) return;
+            _world = world; _active = active;
             if (_coins != null) _coins.text = world.Progress.Coins.ToString("N0");
             if (_objective != null) _objective.text = CampaignJournal.Objective(world.Progress);
             if (_heroMeta != null)
@@ -125,8 +137,9 @@ namespace Aevareth.UI
                         if (world.Progress.GetSkillUses(active.Id, move) > 0) hasUsableMove = true;
                     }
                     _needsRecovery = hp <= 0 || (hasMoves && !hasUsableMove);
+                    _heroSleeping = hp < maximum && !world.IsMonsterInBattle(active.Id);
                     string element = active.Element == MapElement.Grass ? "Land" : active.Element.ToString();
-                    _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum;
+                    _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum + "  /  " + (_heroSleeping ? "Sleeping" : world.IsMonsterInBattle(active.Id) ? "In battle" : "Ready");
                     if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;
                 }
             }
@@ -143,11 +156,32 @@ namespace Aevareth.UI
             if (metrics.LogicalSize.x <= 0 || metrics.LogicalSize.y <= 0) return;
             PortraitResponsiveLayout.ApplyRoot(_safeRoot, metrics);
             float w = metrics.LogicalSize.x, h = metrics.LogicalSize.y;
+            if (_sigilGallery)
+            {
+                Place(_header,w*.5f,h-100,w-56,152);
+                Place(_dock,w*.5f,90,w-32,180);
+                Place(_quest,w*.5f,460,w-96,140);
+                Place(_continueButton!=null?(RectTransform)_continueButton.transform:null,w*.5f,298,w-96,124);
+                Place(_error,w*.5f,206,w-96,42);
+                float bottom=550, top=h-295;
+                Place(_collection,w*.5f,(bottom+top)*.5f,w,top-bottom);
+                float cardHeight=Mathf.Min(top-bottom-130,(w-230)*1.25f);
+                _collection?.GetComponent<MonsterRestCollection>()?.SetCardSize(new Vector2(cardHeight*.8f,cardHeight));
+                if(_background!=null)
+                {
+                    var sprite=_background.GetComponent<Image>().sprite;
+                    float aspect=sprite!=null?sprite.rect.width/sprite.rect.height:9f/16f;
+                    float width=Mathf.Max(w,h*aspect);Place(_background,w*.5f,h*.5f,width,width/aspect);
+                }
+                _lastSize=size;_lastDisplay=display;_lastSafe=safe;
+                return;
+            }
             Place(_header, w * .5f, h - 104f, w - 56f, 152f);
             Place(_dock, w * .5f, 90f, w, 180f);
             Place(_eyebrow, w * .5f, h * .815f, w - 200f, 64f);
-            Place(_nameplate, w * .5f, h * .43f, Mathf.Min(w - 112f, 920f), 154f);
-            Place(_quest, w * .5f, 530f, w - 96f, 220f);
+            Place(_nameplate, w * .5f, NameplateY(h), Mathf.Min(w - 112f, 920f), 154f);
+            Place(_quest, w * .5f, _collection != null ? 430f : 530f, w - 96f, _collection != null ? 112f : 220f);
+            Place(_collection, w * .5f, 700f, w - 64f, 410f);
             Place(_continueButton != null ? (RectTransform)_continueButton.transform : null, w * .5f, 300f, w - 96f, 132f);
             Place(_error, w * .5f, 204f, w - 96f, 48f);
             Place(_titleButton, w - 110f, h - 226f, 156f, 64f);
@@ -170,10 +204,15 @@ namespace Aevareth.UI
             Rect visible = new Rect(0, 0, 1, 1);
             for (int i = 0; i < Mathf.Min(_sprites.Length, _visibleRects.Length); i++)
                 if (_sprites[i] == sprite) { visible = _visibleRects[i]; break; }
-            MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, h * .49f), new Vector2(660f, 530f));
-            if (_shadow != null) Place(_shadow.rectTransform, w * .5f, h * .49f, 370f, 65f);
+            // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
+            float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;
+            float height = _collection != null ? Mathf.Clamp(Mathf.Min(h - 330f, h * .815f - 48f) - feet, 160f, 430f) : 530f;
+            MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, feet), new Vector2(660f, height));
+            float shadowScale = _collection != null ? Mathf.Clamp(height / 430f, .55f, 1f) : 1f;
+            if (_shadow != null) Place(_shadow.rectTransform, w * .5f, feet, 370f * shadowScale, 65f * shadowScale);
             _lastSprite = sprite;
         }
+        private float NameplateY(float height) => _collection != null ? Mathf.Max(height * .53f, 1006f) : height * .43f;
         private static void Place(RectTransform rect, float x, float y, float width, float height) =>
             PortraitResponsiveLayout.Place(rect, x, y, width, height);
     }

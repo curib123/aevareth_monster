@@ -14,6 +14,8 @@ namespace Aevareth.UI
     public sealed class ChoiceSelectionScreen : MonoBehaviour
     {
         [SerializeField] private bool _isCharacterSelection;
+        [SerializeField] private MonsterCardPanel[] _monsterCards = Array.Empty<MonsterCardPanel>();
+        [SerializeField] private Aevareth.Adventure.MonsterDefinition[] _starterDefinitions = Array.Empty<Aevareth.Adventure.MonsterDefinition>();
         [SerializeField] private string[] _choiceIds = Array.Empty<string>();
         [SerializeField] private Button[] _choiceButtons = Array.Empty<Button>();
         [SerializeField] private Image[] _choiceBorders = Array.Empty<Image>();
@@ -227,6 +229,8 @@ namespace Aevareth.UI
             for (int i = 0; i < _choiceIds.Length; i++)
             {
                 bool selected = _choiceIds[i] == _selectedId;
+                if (!_isCharacterSelection && i < _monsterCards.Length && i < _starterDefinitions.Length && _monsterCards[i] != null)
+                { _monsterCards[i].ShowStarter(_starterDefinitions[i], selected); continue; }
                 if (_choiceBorders != null && i < _choiceBorders.Length && _choiceBorders[i] != null)
                     _choiceBorders[i].color = selected ? _selectedColor : _idleColor;
                 SetImageColor(_choicePanels, i, selected ? _selectedPanelColor : _idlePanelColor);
@@ -371,7 +375,7 @@ namespace Aevareth.UI
                     description = "A curious soul, guided by starlight and untold stories.";
                     break;
                 case "leafkit":
-                    title = "Leafkit \u00b7 Grass";
+                    title = "Leafkit \u00b7 Land";
                     description = "A playful forest spirit. Small paws, boundless courage.";
                     break;
                 case "aquafin":

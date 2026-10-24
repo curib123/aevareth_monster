@@ -292,6 +292,7 @@ namespace Aevareth.Editor
             EnsureFolder(Root + "/Scenes/Home");
             FantasyUiStyle.ApplyToScene(scene);
             HomeHubSceneBuilder.Upgrade(canvas, catalog, headingFont);
+            MonsterRestSceneBuilder.Upgrade(canvas);
             EditorSceneManager.SaveScene(scene, HomePath);
         }
 

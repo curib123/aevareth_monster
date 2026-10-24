@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 23:04:56Z" end-time="2026-10-23 23:04:57Z" duration="0.3432733">
+  <test-suite type="TestSuite" id="1000" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="1207" result="Failed" site="Child" start-time="2026-10-23 23:04:56Z" end-time="2026-10-23 23:04:57Z" duration="0.343273" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="2364" name="Aevareth.EditModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.EditModeTests.dll" runstate="Runnable" testcasecount="1207" result="Failed" site="Child" start-time="2026-10-23 23:04:56Z" end-time="2026-10-23 23:04:57Z" duration="0.284764" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22308" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="2365" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="1207" result="Failed" site="Child" start-time="2026-10-23 23:04:56Z" end-time="2026-10-23 23:04:57Z" duration="0.245208" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="2366" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="1207" result="Failed" site="Child" start-time="2026-10-23 23:04:57Z" end-time="2026-10-23 23:04:57Z" duration="0.180856" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="2367" name="EditMode" fullname="Aevareth.Tests.EditMode" runstate="Runnable" testcasecount="1184" result="Failed" site="Child" start-time="2026-10-23 23:04:57Z" end-time="2026-10-23 23:04:57Z" duration="0.147631" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1551" name="MonsterCardPanelTests" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-23 23:04:57Z" end-time="2026-10-23 23:04:57Z" duration="0.078430" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1552" name="SharedCardPrefabIsAvailableForAllSelectionSurfaces" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.SharedCardPrefabIsAvailableForAllSelectionSurfaces" methodname="SharedCardPrefabIsAvailableForAllSelectionSurfaces" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1762234537" result="Failed" start-time="2026-10-23 23:04:57Z" end-time="2026-10-23 23:04:57Z" duration="0.034566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The approved shared monster-card panel must be a reusable prefab.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterCardPanelTests.SharedCardPrefabIsAvailableForAllSelectionSurfaces () [0x0000a] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterCardPanelTests.cs:13
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

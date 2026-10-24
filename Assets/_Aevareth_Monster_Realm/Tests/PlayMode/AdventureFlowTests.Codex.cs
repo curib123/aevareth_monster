@@ -46,16 +46,16 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("CodexCloseButton"));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
-        [UnityTest] public IEnumerator CodexCancelRestoresExactFarmPanAndNavigationFocus()
+        [UnityTest] public IEnumerator CodexCancelRestoresExactCollectionPanAndNavigationFocus()
         {
-            File.WriteAllText(WorldPath,"{\"version\":10,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}");
+            File.WriteAllText(WorldPath,"{\"version\":10}");
             yield return LoadScene(HomePath);
-            SanctuaryScreen farm=UnityEngine.Object.FindFirstObjectByType<SanctuaryScreen>();
-            farm.Scroll.StopMovement();farm.Scroll.normalizedPosition=new Vector2(.25f,.45f);yield return null;
-            Vector2 origin=farm.Scroll.content.anchoredPosition;string saved=File.ReadAllText(WorldPath);
+            ScrollRect farm=FindObject("Monster Collection").GetComponent<ScrollRect>();
+            farm.StopMovement();farm.normalizedPosition=new Vector2(.25f,.45f);yield return null;
+            Vector2 origin=farm.content.anchoredPosition;string saved=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));yield return null;
-            Assert.That(farm.Scroll.enabled,Is.False);Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.True);
-            farm.Rest();farm.OpenPaddock(0);Assert.That(farm.IsAssignmentOpen,Is.False,"The Codex must block underlying farm actions.");
+            Assert.That(farm.enabled,Is.False);Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.True);
+            Assert.That(FindButton("Rest_flampio", false).interactable, Is.False, "The Codex blocks underlying collection actions.");
             yield return Click(FindButton("CodexEntry_aquafin"));
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Unknown creature"));
             _keyboard=InputSystem.AddDevice<Keyboard>();
@@ -64,8 +64,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CodexValue("IsDetailOpen"),Is.False);Assert.That(CodexValue("IsOpen"),Is.True,"One Cancel must close only the top detail page.");
             InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Escape));yield return null;yield return null;
             InputSystem.QueueStateEvent(_keyboard,new KeyboardState());yield return null;
-            Assert.That(CodexValue("IsOpen"),Is.False);Assert.That(farm.Scroll.enabled,Is.True);
-            Assert.That(Vector2.Distance(origin,farm.Scroll.content.anchoredPosition),Is.LessThan(.1f));
+            Assert.That(CodexValue("IsOpen"),Is.False);Assert.That(farm.enabled,Is.True);
+            Assert.That(Vector2.Distance(origin,farm.content.anchoredPosition),Is.LessThan(.1f));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("MonsterCodexButton").gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
@@ -74,7 +74,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
             yield return Click(FindButton("MonsterCodexButton"));
             Func<Button[]> cards=()=>CodexView().GetComponentsInChildren<Button>(true).Where(b=>b.name.StartsWith("CodexEntry_",StringComparison.Ordinal)).ToArray();
-            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(9));
+            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(4));
             yield return Click(FindButton("CodexNextPage"));Assert.That(cards(),Is.EqualTo(original));
             yield return Click(FindButton("CodexPreviousPage"));
             FindComponent<InputField>("CodexSearch").text="aquafin";yield return null;
@@ -109,7 +109,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));CodexView().gameObject.SetActive(false);yield return null;
             Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
-            Assert.That(UnityEngine.Object.FindFirstObjectByType<SanctuaryScreen>().Scroll.enabled,Is.True);
+            Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled,Is.True);
             yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(50));
             Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(9));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
@@ -129,20 +129,20 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(scroll.verticalNormalizedPosition,Is.LessThan(.001f));
             yield return Click(FindButton("CodexReadMore"));Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(1).Within(.001f));
         }
-        [UnityTest] public IEnumerator HomeCollectionCloseImmediatelyRestoresFarmInputBeforeTheNextFrame()
+        [UnityTest] public IEnumerator HomeCollectionCloseImmediatelyRestoresCollectionInputBeforeTheNextFrame()
         {
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
             var home=UnityEngine.Object.FindFirstObjectByType<HomeScreen>();home.OpenCompanions();yield return null;
-            Assert.That(FindButton("FarmSpringButton",false).interactable,Is.False);
+            Assert.That(FindButton("Rest_flampio",false).interactable,Is.False);
             home.CloseCompanions();
-            Assert.That(FindButton("FarmSpringButton",false).interactable,Is.True,"Closing a Home modal restores the farm synchronously.");
+            Assert.That(FindButton("Rest_flampio",false).interactable,Is.True,"Closing a Home modal restores the farm synchronously.");
         }
-        [UnityTest] public IEnumerator CodexDirectionalFocusStaysInsideItsPageWithoutMovingTheHiddenFarm()
+        [UnityTest] public IEnumerator CodexDirectionalFocusStaysInsideItsPageWithoutMovingTheHiddenCollection()
         {
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);
-            var farm=UnityEngine.Object.FindFirstObjectByType<SanctuaryScreen>();
+            var farm=FindObject("Monster Collection").GetComponent<ScrollRect>();
             yield return Click(FindButton("MonsterCodexButton"));yield return null;
-            Vector2 origin=farm.Scroll.content.anchoredPosition;
+            Vector2 origin=farm.content.anchoredPosition;
             var card=CodexView().GetComponentsInChildren<MonsterCodexCard>(false)[0].Button;
             var directions=new[]{MoveDirection.Right,MoveDirection.Left,MoveDirection.Down,MoveDirection.Up};
             Selectable current=card;
@@ -158,7 +158,7 @@ namespace Aevareth.Tests.PlayMode
                     current=selected.GetComponent<Selectable>();yield return null;
                 }
             }
-            Assert.That(Vector2.Distance(origin,farm.Scroll.content.anchoredPosition),Is.LessThan(.1f));
+            Assert.That(Vector2.Distance(origin,farm.content.anchoredPosition),Is.LessThan(.1f));
         }
         [UnityTest] public IEnumerator CodexSearchEndEditConsumesTheSameFrameCancelBeforeTheParentPollsIt()
         {

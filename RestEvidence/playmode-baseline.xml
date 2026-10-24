@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Failed(Child)" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.2375906">
+  <test-suite type="TestSuite" id="1144" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="126" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.237591" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1137" name="Aevareth.PlayModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.PlayModeTests.dll" runstate="Runnable" testcasecount="126" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.226610" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1138" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="126" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.224464" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1139" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="126" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.223026" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1140" name="PlayMode" fullname="Aevareth.Tests.PlayMode" runstate="Runnable" testcasecount="126" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.221124" total="13" passed="1" failed="12" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1001" name="AdventureFlowTests" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" testcasecount="84" result="Failed" site="Child" start-time="2026-10-23 13:41:01Z" end-time="2026-10-23 13:43:25Z" duration="143.143108" total="11" passed="1" failed="10" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1057" name="BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" methodname="BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="703010210" result="Failed" start-time="2026-10-23 13:41:02Z" end-time="2026-10-23 13:41:25Z" duration="23.247260" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The pointer must resolve a strike even when an enemy passive restores HP on its response.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking>d__87.MoveNext () [0x002d7] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:916
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1076" name="CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" methodname="CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="2012931795" result="Failed" start-time="2026-10-23 13:41:25Z" end-time="2026-10-23 13:41:31Z" duration="5.721797" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 15 but was 7. Strings differ at index 0.
+  Expected: "Barkskip  Lv. 2"
+  But was:  "Flampio"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle>d__113.MoveNext () [0x004b0] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1765
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1075" name="DefeatSavesZeroHpAndReturnsDirectlyToTheFarmForFreeRecovery" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DefeatSavesZeroHpAndReturnsDirectlyToTheFarmForFreeRecovery" methodname="DefeatSavesZeroHpAndReturnsDirectlyToTheFarmForFreeRecovery" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1413520796" result="Failed" start-time="2026-10-23 13:41:31Z" end-time="2026-10-23 13:41:34Z" duration="3.420557" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 0
+  But was:  1
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<DefeatSavesZeroHpAndReturnsDirectlyToTheFarmForFreeRecovery>d__112.MoveNext () [0x000b0] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1707
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1078" name="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" methodname="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="151800044" result="Failed" start-time="2026-10-23 13:41:34Z" end-time="2026-10-23 13:41:37Z" duration="3.347640" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "Seed Lance"
+  But was:  "Equipped move 25/25"
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor>d__117.MoveNext () [0x00220] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1849
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1079" name="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" methodname="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="2092025557" result="Failed" start-time="2026-10-23 13:41:37Z" end-time="2026-10-23 13:41:43Z" duration="5.616179" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "Pressure Needle"
+  But was:  "Equipped move 25/25"
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor>d__117.MoveNext () [0x00220] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1849
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1082" name="ExhaustedSkillsStayVisibleAndRetreatLeadsToFreeFarmRecovery" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ExhaustedSkillsStayVisibleAndRetreatLeadsToFreeFarmRecovery" methodname="ExhaustedSkillsStayVisibleAndRetreatLeadsToFreeFarmRecovery" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="582925141" result="Failed" start-time="2026-10-23 13:41:43Z" end-time="2026-10-23 13:41:49Z" duration="5.681966" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ExhaustedSkillsStayVisibleAndRetreatLeadsToFreeFarmRecovery>d__120.MoveNext () [0x00126] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1941
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1038" name="FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" methodname="FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1708743832" result="Passed" start-time="2026-10-23 13:41:49Z" end-time="2026-10-23 13:43:11Z" duration="82.590920" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="InlineBattleNavigationReachesAllCardsAndVisibleActions" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.InlineBattleNavigationReachesAllCardsAndVisibleActions" methodname="InlineBattleNavigationReachesAllCardsAndVisibleActions" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1259426921" result="Failed" start-time="2026-10-23 13:43:11Z" end-time="2026-10-23 13:43:14Z" duration="3.224633" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: same as <BattleMoveButton2 (UnityEngine.GameObject)>
+  But was:  <BattleMoveButton1 (UnityEngine.GameObject)>
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<InlineBattleNavigationReachesAllCardsAndVisibleActions>d__118.MoveNext () [0x000e5] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1894
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1081" name="InlineNavigationStillReachesCaptureAfterCompletingAMove" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.InlineNavigationStillReachesCaptureAfterCompletingAMove" methodname="InlineNavigationStillReachesCaptureAfterCompletingAMove" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1883374033" result="Failed" start-time="2026-10-23 13:43:14Z" end-time="2026-10-23 13:43:18Z" duration="3.368296" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Navigating the actions must not advance combat.
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<InlineNavigationStillReachesCaptureAfterCompletingAMove>d__119.MoveNext () [0x001ce] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1925
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1040" name="PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" methodname="PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1708344543" result="Failed" start-time="2026-10-23 13:43:18Z" end-time="2026-10-23 13:43:21Z" duration="3.370329" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: less than 78
+  But was:  78
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture>d__68.MoveNext () [0x00294] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:507
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1083" name="SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" methodname="SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1664219942" result="Failed" start-time="2026-10-23 13:43:21Z" end-time="2026-10-23 13:43:25Z" duration="3.363247" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 24
+  But was:  25
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls>d__121.MoveNext () [0x00205] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1977
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1108" name="ExplorationCameraTests" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-23 13:43:25Z" end-time="2026-10-23 13:43:25Z" duration="0.032981" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1115" name="CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" methodname="CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="541178571" result="Failed" start-time="2026-10-23 13:43:25Z" end-time="2026-10-23 13:43:25Z" duration="0.020138" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[Unhandled log message: '[Exception] Exception: UnityTest yielded WaitForEndOfFrame, which is not evoked in batchmode.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                  <stack-trace><![CDATA[UnityEngine.TestTools.Utils.CoroutineRunner+<WrapEnumeratorForChecks>d__8.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@1405238725ab/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:68)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <ad78ec25e30a41adb27f06b0ae6b00c9>:0)
+
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Exception: UnityTest yielded WaitForEndOfFrame, which is not evoked in batchmode.
+UnityEngine.TestTools.Utils.CoroutineRunner+<WrapEnumeratorForChecks>d__8.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@1405238725ab/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:68)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <ad78ec25e30a41adb27f06b0ae6b00c9>:0)
+
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1116" name="RuntimeSkillRuneTests" fullname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" classname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-23 13:43:25Z" end-time="2026-10-23 13:43:25Z" duration="0.010619" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1117" name="ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" fullname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests.ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" methodname="ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" classname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" runstate="Runnable" seed="1592745089" result="Failed" start-time="2026-10-23 13:43:25Z" end-time="2026-10-23 13:43:25Z" duration="0.008456" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 15 but was 20. Strings differ at index 0.
+  Expected: "grass-leaf-dart"
+  But was:  "rune_grass-leaf-dart"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.RuntimeSkillRuneTests.ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer () [0x00080] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\RuntimeSkillRuneTests.cs:21
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

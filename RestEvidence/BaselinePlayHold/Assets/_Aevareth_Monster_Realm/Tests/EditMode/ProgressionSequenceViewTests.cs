@@ -1,0 +1,102 @@
+using System;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class ProgressionSequenceViewTests
+    {
+        private GameObject _root;
+        private MonsterDefinition _monster, _other;
+        private Texture2D _texture;
+        private Sprite _first, _second;
+        private Component _controller;
+        private Image _portrait;
+        [SetUp] public void SetUp()
+        {
+            Type type = typeof(BattleScreen).Assembly.GetType("Aevareth.UI.ProgressionSequenceController");
+            Assert.That(type, Is.Not.Null, "Battle progression needs one reusable presentation controller.");
+            _root = new GameObject("Progression view", typeof(RectTransform));
+            _controller = _root.AddComponent(type);
+            _portrait = new GameObject("Portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            _portrait.transform.SetParent(_root.transform, false);
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_portrait").objectReferenceValue = _portrait;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            _texture = new Texture2D(8, 8);
+            _first = Sprite.Create(_texture, new Rect(0, 0, 4, 8), Vector2.one * .5f);
+            _second = Sprite.Create(_texture, new Rect(4, 0, 4, 8), Vector2.one * .5f);
+            _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            _monster.Id="first";_monster.DisplayName="First";_monster.EvolutionFront=new[]{_first,_second};
+            _other = ScriptableObject.CreateInstance<MonsterDefinition>();
+            _other.Id="second";_other.DisplayName="Second";_other.EvolutionFront=new[]{_first,_second};
+        }
+        [TearDown] public void TearDown()
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            foreach (Object asset in new Object[]{_monster,_other,_first,_second,_texture}) if(asset!=null) Object.DestroyImmediate(asset);
+        }
+        [Test] public void SkipShowsTheExactFinalExpLevelStageAndSprite()
+        {
+            var receipt=MonsterProgressionRecord.Preview(_monster,880,1097);
+            Preview(receipt,"Experience",0f);
+            Call("SkipAnimation");
+            Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
+            Assert.That(Value("DisplayedExperience"),Is.EqualTo(1097));
+            Assert.That(Value("DisplayedLevel"),Is.EqualTo(10));
+            Assert.That(Value("DisplayedStage"),Is.EqualTo(2));
+            Assert.That(_portrait.sprite,Is.SameAs(_second));
+            Assert.That(receipt.AfterExperience,Is.EqualTo(1097));
+        }
+        [Test] public void EvolutionPreviewKeepsTheProducedOldFormUntilItsTransformation()
+        {
+            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            Preview(receipt,"Evolution",.1f);
+            Assert.That(_portrait.sprite,Is.SameAs(_first));
+            Assert.That(Value("Phase").ToString(),Is.EqualTo("Evolution"));
+            Preview(receipt,"EvolutionComplete",1f);
+            Assert.That(_portrait.sprite,Is.SameAs(_second));
+        }
+        [Test] public void BatchSummaryHandlesMultipleMonstersAndDeduplicatesRepeatedParticipants()
+        {
+            var first=MonsterProgressionRecord.Preview(_monster,0,100);
+            var second=MonsterProgressionRecord.Preview(_other,880,1080);
+            Call("Present",new[]{first,second,first},false);
+            Assert.That(Value("ParticipantCount"),Is.EqualTo(2));
+            Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
+            Assert.That(_portrait.sprite,Is.SameAs(_second));
+        }
+        [Test] public void FloatingExpKeepsItsAuthoredOriginThroughBuilderHideFirstPresentAndReopen()
+        {
+            var label = new GameObject("Floating EXP", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            label.transform.SetParent(_root.transform, false);
+            var origin = new Vector2(754, 1190);
+            label.rectTransform.anchoredPosition = origin;
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_floatingExp").objectReferenceValue = label;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Call("Hide");
+            Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Builder cleanup must preserve authored placement before first enable.");
+            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1097);
+            Call("Present", new[]{receipt}, false);
+            label.rectTransform.anchoredPosition += Vector2.up * 65;
+            _root.SetActive(false);
+            _root.SetActive(true);
+            Call("SkipAnimation");
+            Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Reopening must restore the original placement rather than capture a transient animation offset.");
+        }
+        private void Preview(MonsterProgressionRecord record,string phase,float age)
+        {
+            Type type=_controller.GetType().Assembly.GetType("Aevareth.UI.ProgressionPhase");
+            Call("Preview",record,Enum.Parse(type,phase),age);
+        }
+        private object Value(string name)=>_controller.GetType().GetProperty(name).GetValue(_controller);
+        private void Call(string name,params object[] args)=>_controller.GetType().GetMethod(name).Invoke(_controller,args);
+    }
+}

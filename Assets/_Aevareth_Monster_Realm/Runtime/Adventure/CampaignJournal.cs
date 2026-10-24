@@ -32,7 +32,7 @@ namespace Aevareth.Adventure
             if (!p.HasStoryFlag("lanterns-homecoming"))
                 return "A new dawn — visit Lira once more to share the restored lantern song.";
             if (!p.HasStoryFlag("sanctuary-epilogue"))
-                return "A place to belong — return to Lanternroot Farm and rest a companion to celebrate your homecoming.";
+                return "A place to belong — return Home to celebrate your homecoming with your companions. Rest happens automatically.";
             if (!p.HasCompleted("tideglass-coast", "guardian"))
                 return "The tidekeeper's trust — return to Tideglass Coast, follow the upper coast trail and defeat its Crown Guardian to open the road to Emberfall Peaks.";
             for (int i = 0; i < SigilWorldIds.Length; i++)
@@ -54,8 +54,8 @@ namespace Aevareth.Adventure
                         : "Then follow the Concord Homecoming road back to Verdant Reach.");
             }
             if (!p.HasCompleted("astral-reverie", "world-passage") && !p.HasStoryFlag("concord-homecoming"))
-                return "Concord Homecoming — all ten guardians have answered. Follow the passage beside Astral Reverie's crown back to Verdant Reach, then bring your companions home to Lanternroot Farm.";
-            return "The concord shines — story complete. All ten realms now answer one another. Return to Lanternroot Farm, care for your companions and explore every road together.";
+                return "Concord Homecoming — all ten guardians have answered. Follow the passage beside Astral Reverie's crown back to Verdant Reach, then bring your companions Home.";
+            return "The concord shines — story complete. All ten realms now answer one another. Return Home, enjoy time with your companions and explore every road together.";
         }
         public static string Story => "Lira's forest lanterns are fading, and Mira's sea beacon has lost its song. " +
             "The old bond between root and wave can only be restored by a keeper who earns the guardians' trust. " +
@@ -63,6 +63,6 @@ namespace Aevareth.Adventure
             "Their restored lantern road reaches eight more sigil realms: Emberfall Peaks, Zephyr Heights, Stormforge Reach, " +
             "Frostveil Expanse, Dawnspire Sanctuary, Umbral Hollow, Venomfen Marsh and Astral Reverie. " +
             "Learn each keeper's promise, earn every guardian's trust, and bring the concord of all ten realms home. " +
-            "Every companion you befriend has a place waiting at Lanternroot Farm.";
+            "Every companion you befriend has a place waiting at Home.";
     }
 }

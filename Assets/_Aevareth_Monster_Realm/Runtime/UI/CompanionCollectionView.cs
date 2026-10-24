@@ -30,6 +30,7 @@ namespace Aevareth.UI
             public UnityAction Listener;
             public Button TrainingButton;
             public UnityAction TrainingListener;
+            public MonsterCardPanel Card;
         }
 
         private static readonly Color Gold = new Color(0.91f, 0.79f, 0.53f);
@@ -45,6 +46,7 @@ namespace Aevareth.UI
         private GameObject _lastFocus;
         private string _trainingMonsterId;
         private int _trainingClosedFrame = -1;
+        private float _nextRecoveryRefresh;
 
         public bool IsOpen { get; private set; }
         public CompanionTrainingView TrainingView => _trainingView;
@@ -111,6 +113,8 @@ namespace Aevareth.UI
             _trainingClosedFrame = Time.frameCount;
             if (_scroll != null) _scroll.enabled = true;
             if (!IsOpen || EventSystem.current == null) return;
+            if (Time.unscaledTime >= _nextRecoveryRefresh)
+            { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
             foreach (Row row in _rows)
                 if (row.Monster.Id == _trainingMonsterId && row.TrainingButton != null)
                 {
@@ -162,6 +166,8 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!IsOpen || EventSystem.current == null) return;
+            if (Time.unscaledTime >= _nextRecoveryRefresh)
+            { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
             if ((_trainingView != null && _trainingView.IsOpen) || _trainingClosedFrame == Time.frameCount) return;
             // The UI module sends Cancel to the focused Button rather than bubbling it to this view.
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
@@ -207,6 +213,7 @@ namespace Aevareth.UI
                         Border = button.GetComponent<Image>(),
                         Indicator = button.transform.Find("ActiveIndicator").GetComponent<Text>()
                     };
+                    row.Card=button.GetComponentInChildren<MonsterCardPanel>(true);
                     RefreshRow(row);
                     string id = monster.Id;
                     row.Listener = () => TrySelectCompanion(id);
@@ -241,7 +248,7 @@ namespace Aevareth.UI
             int experience = _session.Progress.GetMonsterExperience(monster.Id);
             MonsterStats stats = _session.Progress.GetMonsterStats(monster);
             Image portrait = row.Button.transform.Find("Portrait").GetComponent<Image>();
-            portrait.sprite = monster.GetFrontForLevel(level); portrait.enabled = portrait.sprite != null;
+            portrait.sprite = monster.GetFrontForLevel(level); portrait.enabled = row.Card == null && portrait.sprite != null;
             row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
             Text element = row.Button.transform.Find("Element").GetComponent<Text>();
             element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + monster.GetEvolutionStage(level);
@@ -259,16 +266,15 @@ namespace Aevareth.UI
             foreach (Row row in _rows)
             {
                 bool selected = active != null && active.Id == row.Monster.Id;
+                if(row.Card!=null)row.Card.ShowOwned(_session,row.Monster,selected);
                 if (row.Border != null) row.Border.color = selected ? Gold : MutedGold;
                 if (row.Indicator != null)
                 {
-                    row.Indicator.text = _session.Progress.IsResting(row.Monster.Id) ? "AT THE FARM" :
-                        _session.Progress.GetMonsterHp(row.Monster) <= 0 ? "NEEDS RECOVERY" :
-                        selected ? "ACTIVE COMPANION" : "SELECT COMPANION";
+                    row.Indicator.text = _session.Progress.GetMonsterHp(row.Monster) < _session.Progress.GetMonsterStats(row.Monster).MaxHp ? "Sleeping" : "Ready";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
                 AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,
-                    _session.Progress.IsResting(row.Monster.Id), _session.Progress.GetMonsterHp(row.Monster) <= 0);
+                    false, _session.Progress.GetMonsterHp(row.Monster) <= 0);
             }
         }
 

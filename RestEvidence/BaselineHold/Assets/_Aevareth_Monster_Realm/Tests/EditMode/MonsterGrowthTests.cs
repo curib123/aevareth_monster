@@ -1,0 +1,208 @@
+using System.Collections.Generic;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class MonsterGrowthTests
+    {
+        private readonly List<MonsterDefinition> _assets = new List<MonsterDefinition>();
+
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (MonsterDefinition asset in _assets)
+                Object.DestroyImmediate(asset);
+            _assets.Clear();
+        }
+
+        [TestCase(int.MinValue, 1, 0)]
+        [TestCase(1, 1, 0)]
+        [TestCase(2, 2, 40)]
+        [TestCase(3, 3, 100)]
+        [TestCase(10, 10, 1080)]
+        [TestCase(20, 20, 4180)]
+        [TestCase(100, 100, 100980)]
+        [TestCase(int.MaxValue, 100, 100980)]
+        public void LevelThresholdsClampToTheSupportedRange(int level, int expectedLevel, int expectedExperience)
+        {
+            Assert.That(MonsterGrowth.ClampLevel(level), Is.EqualTo(expectedLevel));
+            Assert.That(MonsterGrowth.ExperienceForLevel(level), Is.EqualTo(expectedExperience));
+        }
+
+        [TestCase(int.MinValue, 1, 0, 40)]
+        [TestCase(0, 1, 0, 40)]
+        [TestCase(39, 1, 39, 40)]
+        [TestCase(40, 2, 0, 60)]
+        [TestCase(99, 2, 59, 60)]
+        [TestCase(100, 3, 0, 80)]
+        [TestCase(3780, 19, 0, 400)]
+        [TestCase(4179, 19, 399, 400)]
+        [TestCase(4180, 20, 0, 420)]
+        [TestCase(100980, 100, 0, 0)]
+        [TestCase(int.MaxValue, 100, 0, 0)]
+        public void ExperienceTracksProgressWithinEachLevelAndStopsAtTheCap(int experience, int expectedLevel,
+            int expectedIntoLevel, int expectedSpan)
+        {
+            Assert.That(MonsterGrowth.LevelFromExperience(experience), Is.EqualTo(expectedLevel));
+            Assert.That(MonsterGrowth.ExperienceIntoLevel(experience), Is.EqualTo(expectedIntoLevel));
+            Assert.That(MonsterGrowth.ExperienceToNextLevel(experience), Is.EqualTo(expectedSpan));
+        }
+
+        [TestCase(60, 12, 1, 60, 12)]
+        [TestCase(60, 12, 5, 70, 13)]
+        [TestCase(60, 12, 20, 106, 19)]
+        [TestCase(13, 50, 2, 14, 52)]
+        [TestCase(60, 12, int.MinValue, 60, 12)]
+        [TestCase(60, 12, int.MaxValue, 298, 48)]
+        [TestCase(int.MaxValue, int.MaxValue, 20, int.MaxValue, int.MaxValue)]
+        public void StatsScaleWithHalfUpRoundingAndCannotOverflow(int baseHp, int baseAttack, int level,
+            int expectedHp, int expectedAttack)
+        {
+            Assert.That(MonsterGrowth.ScaleMaxHp(baseHp, level), Is.EqualTo(expectedHp));
+            Assert.That(MonsterGrowth.ScaleAttack(baseAttack, level), Is.EqualTo(expectedAttack));
+        }
+
+        [TestCase(5, false, false, 120)]
+        [TestCase(5, true, false, 180)]
+        [TestCase(5, true, true, 300)]
+        [TestCase(5, false, true, 300)]
+        [TestCase(int.MinValue, false, false, 40)]
+        [TestCase(int.MaxValue, true, true, 5050)]
+        public void ExperienceRewardsIncludeOnlyTheApplicableEncounterBonus(int level, bool trainer,
+            bool boss, int expectedReward)
+        {
+            Assert.That(MonsterGrowth.RewardExperience(level, trainer, boss), Is.EqualTo(expectedReward));
+        }
+
+        [Test]
+        public void LegacyBattlesKeepLevelOneStatsAndEnergy()
+        {
+            var battle = new BattleState(Monster(60, 12), Monster(80, 9), false, 0);
+
+            Assert.That(battle.PlayerLevel, Is.EqualTo(1));
+            Assert.That(battle.EnemyLevel, Is.EqualTo(1));
+            Assert.That(battle.PlayerMaxHp, Is.EqualTo(60));
+            Assert.That(battle.EnemyMaxHp, Is.EqualTo(80));
+            Assert.That(battle.PlayerAttack, Is.EqualTo(12));
+            Assert.That(battle.EnemyAttack, Is.EqualTo(9));
+            Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
+            Assert.That(battle.PlayerMaxEnergy, Is.EqualTo(60));
+        }
+
+        [Test]
+        public void BasicAttacksAndRetaliationUseEachMonstersLevel()
+        {
+            var battle = new BattleState(Monster(60, 12), Monster(80, 10), false, 0, 5, 10);
+
+            battle.Attack(false);
+
+            Assert.That(battle.PlayerLevel, Is.EqualTo(5));
+            Assert.That(battle.EnemyLevel, Is.EqualTo(10));
+            Assert.That(battle.PlayerMaxHp, Is.EqualTo(70));
+            Assert.That(battle.EnemyMaxHp, Is.EqualTo(109));
+            Assert.That(battle.PlayerAttack, Is.EqualTo(13));
+            Assert.That(battle.EnemyAttack, Is.EqualTo(13));
+            Assert.That(battle.EnemyHp, Is.EqualTo(96));
+            Assert.That(battle.PlayerHp, Is.EqualTo(44));
+            Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
+        }
+
+        [Test]
+        public void ElementalSkillsApplyEffectivenessToTheScaledAttack()
+        {
+            var battle = new BattleState(Monster(60, 16), Monster(100, 10, MapElement.Water), false, 0, 5, 10);
+
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(28));
+            Assert.That(battle.TryUseSkill(0), Is.True);
+
+            Assert.That(battle.EnemyHp, Is.EqualTo(108));
+            Assert.That(battle.PlayerHp, Is.EqualTo(50));
+            Assert.That(battle.PlayerEnergy, Is.EqualTo(50));
+        }
+
+        [Test]
+        public void CaptureChanceUsesTheScaledHealthFraction()
+        {
+            // Seed 13 rolls between the chances at 20/100 HP (72%) and 96/176 HP (49.5%).
+            var lowLevel = new BattleState(Monster(1000, 80), Monster(100, 1), false, 13, 1, 1);
+            var highLevel = new BattleState(Monster(1000, 80), Monster(100, 1), false, 13, 1, 20);
+            lowLevel.Attack(false);
+            highLevel.Attack(false);
+
+            Assert.That(lowLevel.TryCapture(), Is.True);
+            Assert.That(highLevel.TryCapture(), Is.False);
+            Assert.That(highLevel.EnemyHp, Is.EqualTo(96));
+            Assert.That(highLevel.PlayerHp, Is.EqualTo(996));
+        }
+
+        [Test]
+        public void BattlingAtDifferentLevelsPreservesTheSharedSpeciesDefinitions()
+        {
+            MonsterDefinition player = Monster(60, 12);
+            MonsterDefinition enemy = Monster(80, 10);
+            var trained = new BattleState(player, enemy, false, 0, 20, 20);
+            var untrained = new BattleState(player, enemy, false, 0);
+
+            trained.Attack(false);
+
+            Assert.That(player.MaxHp, Is.EqualTo(60));
+            Assert.That(player.Attack, Is.EqualTo(12));
+            Assert.That(enemy.MaxHp, Is.EqualTo(80));
+            Assert.That(enemy.Attack, Is.EqualTo(10));
+            Assert.That(untrained.PlayerHp, Is.EqualTo(60));
+            Assert.That(untrained.EnemyHp, Is.EqualTo(80));
+            Assert.That(untrained.PreviewSkillDamage(1), Is.EqualTo(24));
+        }
+
+        [Test]
+        public void ExtremeBattleInputsClampLevelsAndSaturateStatsAndDamage()
+        {
+            var battle = new BattleState(Monster(int.MaxValue, int.MaxValue), Monster(int.MaxValue, 1), false,
+                0, int.MaxValue, int.MinValue);
+
+            Assert.That(battle.PlayerLevel, Is.EqualTo(100));
+            Assert.That(battle.EnemyLevel, Is.EqualTo(1));
+            Assert.That(battle.PlayerMaxHp, Is.EqualTo(int.MaxValue));
+            Assert.That(battle.PlayerAttack, Is.EqualTo(int.MaxValue));
+            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(int.MaxValue));
+            Assert.That(battle.TryUseSkill(1), Is.True);
+            Assert.That(battle.EnemyHp, Is.Zero);
+            Assert.That(battle.PlayerHp, Is.EqualTo(int.MaxValue));
+            Assert.That(battle.Victory, Is.True);
+        }
+
+        [Test]
+        public void BattleStatsRemainStableWhenSharedDefinitionsChange()
+        {
+            MonsterDefinition player = Monster(1000, 12);
+            MonsterDefinition enemy = Monster(1000, 7);
+            var battle = new BattleState(player, enemy, false, 0);
+            player.MaxHp = enemy.MaxHp = 1;
+            player.Attack = enemy.Attack = 100;
+
+            battle.Attack(false);
+
+            Assert.That(battle.EnemyHp, Is.EqualTo(988));
+            Assert.That(battle.PlayerHp, Is.EqualTo(986));
+            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(24));
+            Assert.That(battle.PlayerMaxHp, Is.EqualTo(1000));
+            Assert.That(battle.EnemyMaxHp, Is.EqualTo(1000));
+        }
+
+        private MonsterDefinition Monster(int hp, int attack, MapElement element = MapElement.Grass)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            _assets.Add(monster);
+            monster.Id = monster.DisplayName = element.ToString();
+            monster.Element = element;
+            monster.MaxHp = hp;
+            monster.Attack = attack;
+            monster.Defence = 0;
+            monster.CritPercent = 0;
+            return monster;
+        }
+    }
+}

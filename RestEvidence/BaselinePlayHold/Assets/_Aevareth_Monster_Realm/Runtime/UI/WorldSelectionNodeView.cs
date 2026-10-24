@@ -1,0 +1,89 @@
+using Aevareth.Adventure;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>A world can always receive focus, including while its entrance is locked.</summary>
+    public sealed class WorldSelectionNodeView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler, ISelectHandler, IDeselectHandler
+    {
+        [SerializeField] private Button _button;
+        [SerializeField] private RectTransform _visual;
+        [SerializeField] private Image _ring;
+        [SerializeField] private RawImage _terrain;
+        [SerializeField] private Text _title;
+        [SerializeField] private Text _status;
+        [SerializeField] private Text _lock;
+        private WorldSelectionView _owner;
+        [SerializeField] private MapDefinition _map;
+        private bool _hovered, _focused, _inspected;
+        private Color _accent;
+
+        public Button Button => _button;
+        public MapDefinition Map => _map;
+        public Vector2 Position => ((RectTransform)transform).anchoredPosition;
+
+        private void OnEnable() { if (_button != null) _button.onClick.AddListener(Choose); }
+        private void OnDisable()
+        {
+            if (_button != null) _button.onClick.RemoveListener(Choose);
+            _hovered = _focused = false;
+            if (_visual != null) _visual.localScale = Vector3.one;
+        }
+
+        public void Configure(WorldSelectionView owner, MapDefinition map, string status, bool locked)
+        {
+            _owner = owner;
+            _map = map;
+            _accent = locked ? new Color(0.47f, 0.52f, 0.60f) : MapElementGraphic.ElementColor(map.Element);
+            if (_button != null) _button.name = "WorldNode_" + map.Id;
+            if (_title != null) _title.text = map.DisplayName;
+            if (_status != null) { _status.text = status; _status.color = locked ? new Color(0.69f, 0.75f, 0.83f) : new Color(1f, 0.89f, 0.62f); }
+            if (_lock != null) _lock.gameObject.SetActive(locked);
+            if (_terrain != null)
+            {
+                Sprite art = map.MapArt;
+                _terrain.texture = art != null ? art.texture : null;
+                _terrain.color = locked ? Color.black : Color.white;
+                // A square crop preserves the world artwork's proportions inside the island medallion.
+                float fraction = art != null ? Mathf.Min(1f, art.rect.width / art.rect.height) : 1f;
+                _terrain.uvRect = new Rect(0f, 0.46f - fraction * 0.5f, 1f, fraction);
+            }
+            ApplyHighlight(true);
+        }
+
+        public void SetInspected(bool value) { _inspected = value; ApplyHighlight(!Application.isPlaying); }
+        public void SetInteraction(bool available) { if (_button != null) _button.interactable = available; }
+        public void OnPointerEnter(PointerEventData eventData)
+        { _hovered=true; if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
+        public void OnPointerMove(PointerEventData eventData)
+        { if(!eventData.dragging && eventData.delta.sqrMagnitude>.01f) Preview(); }
+        public void OnPointerExit(PointerEventData eventData) { _hovered = false; }
+        public void OnSelect(BaseEventData eventData)
+        { _focused=true; Preview(); if(!(eventData is PointerEventData) && _owner!=null) _owner.RevealFocusedRealm(_map); }
+        public void SetUnlockProgress(float amount)
+        { if(_terrain!=null) _terrain.color=Color.Lerp(Color.black,Color.white,Mathf.Clamp01(amount)); }
+        public void RestoreAppearance()
+        { if(_terrain!=null) _terrain.color=_lock!=null && _lock.gameObject.activeSelf ? Color.black : Color.white; }
+        public void OnDeselect(BaseEventData eventData) { _focused = false; }
+
+        private void Preview()
+        {
+            if (_owner != null) _owner.Inspect(_map);
+            ApplyHighlight(!Application.isPlaying);
+        }
+        private void Choose() { if (_owner != null) _owner.Choose(_map); }
+        private void Update() => ApplyHighlight(false);
+        private void ApplyHighlight(bool immediate)
+        {
+            bool emphasized = _hovered || _focused || _inspected;
+            if (_visual != null)
+            {
+                Vector3 scale = Vector3.one * (emphasized ? 1.055f : 1f);
+                _visual.localScale = immediate ? scale : Vector3.Lerp(_visual.localScale, scale, 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime));
+            }
+            if (_ring != null) _ring.color = emphasized ? new Color(0.43f, 0.92f, 1f) : _accent;
+        }
+    }
+}

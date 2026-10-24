@@ -1,0 +1,486 @@
+using System.Collections;
+using System.Collections.Generic;
+using Aevareth.Adventure;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Short, cancellable arena choreography. Never owns or advances battle rules.</summary>
+    [DisallowMultipleComponent]
+    public sealed class BattleCinematicPlayer : MonoBehaviour
+    {
+        private const string MutedPreference = "Aevareth.Presentation.Muted";
+        private const string MotionPreference = "Aevareth.Presentation.ReducedMotion";
+        public const float ReleaseTime = 0.27f;
+        public const float ContactTime = 0.53f;
+
+        [SerializeField] private BattleSkillPresentationCatalog _catalog;
+        [SerializeField] private RectTransform _arena;
+        [SerializeField] private RectTransform _effectRoot;
+        [SerializeField] private AudioSource _audio;
+        [SerializeField] private Text _feedback;
+        [SerializeField] private Button _muteButton;
+        [SerializeField] private Button _motionButton;
+        [SerializeField] private Text _muteLabel;
+        [SerializeField] private Text _motionLabel;
+
+        private readonly Dictionary<string, BattleSkillPresentation> _instances =
+            new Dictionary<string, BattleSkillPresentation>(System.StringComparer.Ordinal);
+        private BattleSkillPresentation _active;
+        private BattleStageLayout _layout;
+        private Image _caster;
+        private Image _target;
+        private Pose _casterPose;
+        private Pose _targetPose;
+        private Pose _arenaPose;
+        private Pose _feedbackPose;
+        private Vector2 _strikeDelta;
+        private Vector2 _feedbackPosition;
+        private Color _casterColor;
+        private Color _targetColor;
+        private int _generation;
+        private bool _muted;
+        private bool _reducedMotion;
+        private bool _persistPreferences = true;
+        private Button _boundMute;
+        private Button _boundMotion;
+        private AudioSource[] _voices;
+        private float _baseVoiceVolume;
+
+        public bool IsPlaying { get; private set; }
+        public bool HasImpacted { get; private set; }
+        public float NormalizedTime { get; private set; }
+        public BattleSkillGraphic ActiveGraphic => _active != null ? _active.Graphic : null;
+        public bool Muted
+        {
+            get => _muted;
+            set
+            {
+                _muted = value;
+                SetVoiceMute(value);
+                SavePreference(MutedPreference, value);
+                RefreshLabels();
+            }
+        }
+        public bool ReducedMotion
+        {
+            get => _reducedMotion;
+            set
+            {
+                _reducedMotion = value;
+                // Switching during a cast takes effect immediately, without cancelling the turn.
+                if (value && IsPlaying) RestorePoses();
+                SavePreference(MotionPreference, value);
+                RefreshLabels();
+            }
+        }
+
+        public void Configure(BattleSkillPresentationCatalog catalog, RectTransform arena,
+            RectTransform effectRoot, bool persistPreferences = true)
+        {
+            ResetPresentation();
+            _catalog = catalog;
+            _arena = arena;
+            _effectRoot = effectRoot;
+            _persistPreferences = persistPreferences;
+        }
+
+        public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
+            BattleStageLayout layout, bool enemyCaster, int damage, bool critical)
+        {
+            ResetPresentation();
+            if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
+                _arena == null || _effectRoot == null || _catalog == null) yield break;
+            BattleSkillPresentation prefab = _catalog.Find(skill.Id);
+            if (prefab == null) yield break;
+            if (!_instances.TryGetValue(skill.Id, out _active) || _active == null)
+            {
+                if (_instances.Count >= 12)
+                {
+                    string oldest = null;
+                    foreach (var instance in _instances)
+                    {
+                        oldest = instance.Key;
+                        if (instance.Value != null) Destroy(instance.Value.gameObject);
+                        break;
+                    }
+                    if (oldest != null) _instances.Remove(oldest);
+                }
+                _active = Instantiate(prefab, _effectRoot, false);
+                _active.name = "Cast " + skill.Id;
+                RectTransform rect = _active.GetComponent<RectTransform>();
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                rect.localScale = Vector3.one;
+                _instances[skill.Id] = _active;
+            }
+            _layout = layout;
+            _caster = caster;
+            _target = target;
+            _casterPose = new Pose(caster.rectTransform);
+            _targetPose = new Pose(target.rectTransform);
+            _arenaPose = new Pose(_arena);
+            PrepareFeedbackRoot(layout);
+            if (_feedback != null) _feedbackPose = new Pose(_feedback.rectTransform);
+            _casterColor = caster.color;
+            _targetColor = target.color;
+            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+            bool attacking = skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
+                skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
+            bool blocked = attacking && damage <= 0;
+            Vector2 from = Center(caster, layout);
+            Vector2 to = self ? from : Center(target, layout);
+            Vector2 separation = to - from;
+            float distance = separation.magnitude;
+            _strikeDelta = separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
+            _active.gameObject.SetActive(true);
+            _active.BeginCast(_generation,critical);
+            IsPlaying = true;
+            int generation = _generation;
+            float elapsed = 0f;
+            float duration = _active.Duration;
+            float releaseTime = _active.ReleaseTime;
+            float contactTime = _active.ContactTime;
+            bool released = false;
+            bool contacted = false;
+            bool recovered = false;
+            float impactHold = 0f;
+            PlayCue(_active.Cue(0), skill, 0, false);
+            try
+            {
+                while (elapsed < duration)
+                {
+                    if (generation != _generation || !isActiveAndEnabled || _caster == null || _target == null ||
+                        !_caster.gameObject.activeInHierarchy || !_target.gameObject.activeInHierarchy)
+                        yield break;
+                    float time = Mathf.Clamp01(elapsed / duration);
+                    if (!released && time >= releaseTime)
+                    {
+                        released = true;
+                        PlayCue(_active.Cue(1), skill, 1, false);
+                    }
+                    if (!contacted && time >= contactTime)
+                    {
+                        contacted = true;
+                        HasImpacted = true;
+                        // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
+                        elapsed = duration * contactTime;
+                        time = contactTime;
+                        impactHold = !_reducedMotion && attacking ? critical ? 0.10f : 0.065f : 0f;
+                        PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
+                        ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
+                    }
+                    if (!recovered && time >= _active.RecoveryTime)
+                    {
+                        recovered = true;
+                        PlayCue(_active.RecoveryCue, skill, 4, false);
+                    }
+                    NormalizedTime = time;
+                    ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
+                    _active.Sample(from, to, time, _reducedMotion, blocked);
+                    if (_feedback != null && contacted)
+                    {
+                        float recovery = Mathf.Clamp01((time - _active.RecoveryTime) / (1f - _active.RecoveryTime));
+                        Color tint = _feedback.color;
+                        tint.a = 1f - recovery;
+                        _feedback.color = tint;
+                        float rise = Mathf.SmoothStep(0f, 1f, (time - contactTime) / (1f - contactTime));
+                        _feedback.rectTransform.anchoredPosition = _feedbackPosition +
+                            Vector2.up * (_reducedMotion ? 0f : rise * 46f);
+                        float pop = _reducedMotion ? 1f : 1f + (1f - Mathf.Clamp01((time - contactTime) / 0.15f)) * 0.2f;
+                        _feedback.rectTransform.localScale = _feedbackPose.Scale * pop;
+                    }
+                    if (_reducedMotion) impactHold = 0f;
+                    if (impactHold > 0f) impactHold -= Time.unscaledDeltaTime;
+                    else elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+            }
+            finally
+            {
+                // A discarded older iterator must never reset a newer cast.
+                if (generation == _generation) ResetPresentation();
+            }
+        }
+
+        public void ResetPresentation()
+        {
+            _generation++;
+            RestorePoses();
+            if (IsPlaying && _feedback != null) _feedbackPose.Restore(_feedback.rectTransform);
+            IsPlaying = false;
+            HasImpacted = false;
+            NormalizedTime = 0f;
+            _caster = _target = null;
+            _layout = null;
+            StopVoices();
+            if (_feedback != null) _feedback.gameObject.SetActive(false);
+            foreach (BattleSkillPresentation instance in _instances.Values)
+            {
+                if (instance == null) continue;
+                instance.ResetEffect();
+                instance.gameObject.SetActive(false);
+            }
+            _active = null;
+        }
+
+        private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)
+        {
+            RestorePoses();
+            if (_reducedMotion) return;
+            float charge = Mathf.Sin(Mathf.Clamp01(time / ReleaseTime) * Mathf.PI * 0.5f);
+            float release = Mathf.Clamp01((time - ReleaseTime) / (ContactTime - ReleaseTime));
+            float recovery = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((time - 0.64f) / 0.36f));
+            float envelope = time < ReleaseTime ? charge : recovery;
+            bool native = _active.NativeVfx != null;
+            SkillVfxRecipe recipe = native ? _active.NativeVfx.Recipe : default;
+            float push = !native ? .022f : recipe.Role == SkillRole.Ultimate ? .06f :
+                recipe.Self ? .022f : recipe.Role == SkillRole.Direct ? .047f : .038f;
+            _arena.localScale = _arenaPose.Scale * (1f + envelope * push * _active.CameraStrength);
+            if (native)
+            {
+                float facing = enemyCaster ? -1f : 1f;
+                _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0,
+                    recipe.Tilt * facing * envelope);
+                _arena.anchoredPosition += new Vector2(-facing * 11f, recipe.Self ? -4f : -8f) *
+                    envelope * _active.CameraStrength;
+            }
+            if (_caster != null && time < ContactTime)
+            {
+                float windup = time < ReleaseTime ? charge : 1f - release;
+                _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
+                    new Vector3(1f + windup * 0.025f, 1f - windup * 0.025f, 1f));
+                if (native)
+                {
+                    float facing = enemyCaster ? -1f : 1f;
+                    _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0,
+                        -facing * windup * (recipe.Role == SkillRole.Direct ? 3.5f : 1.8f));
+                    _caster.rectTransform.anchoredPosition += recipe.Self ? Vector2.up * windup * 9f :
+                        new Vector2(-facing * windup * 9f, 0);
+                    _caster.color = Color.Lerp(_casterColor, recipe.Secondary, windup * .12f);
+                }
+            }
+            if (skill.Kind == SkillKind.Direct && time >= ReleaseTime)
+            {
+                float travel = time < ContactTime ? Mathf.SmoothStep(0f, 1f, release) : recovery;
+                _caster.rectTransform.anchoredPosition += _strikeDelta * travel;
+            }
+            if (time >= ContactTime && time < 0.68f && attacking)
+            {
+                float hit = Mathf.Clamp01((time - ContactTime) / 0.15f);
+                float kick = Mathf.Cos(hit * Mathf.PI * 0.5f);
+                float direction = enemyCaster ? -1f : 1f;
+                _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
+                    Mathf.Sin(hit * Mathf.PI * 3f) * 3f) * kick * (critical ? 1.35f : 1f) * _active.CameraStrength;
+                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : 28f) * direction,
+                    blocked ? 0f : 10f) * kick;
+                // One brief local tint; no full-screen flash or time-scale change.
+                _target.color = AevarethUiPreferences.ReducedFlash ? _targetColor :
+                    Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
+                if (native)
+                {
+                    float weight = recipe.Role == SkillRole.Ultimate ? 1.3f : 1f;
+                    _target.rectTransform.localRotation = _targetPose.Rotation *
+                        Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * kick * weight);
+                    _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale,
+                        new Vector3(1f + kick * .035f, 1f - kick * .045f, 1f));
+                    _arena.anchoredPosition += new Vector2(Mathf.Sin(hit * 37f), Mathf.Cos(hit * 29f)) *
+                        kick * (critical ? 5f : 2.5f) * recipe.Camera * weight;
+                }
+            }
+            if (_layout != null) _layout.SyncGrounding();
+        }
+
+        private void PrepareFeedbackRoot(BattleStageLayout layout)
+        {
+            if (_feedback == null || layout == null || _arena == null || !(_arena.parent is RectTransform parent)) return;
+            RectTransform rect = _feedback.rectTransform;
+            Vector2 size = rect.rect.size;
+            if (rect.parent != parent) rect.SetParent(parent, false);
+            // Combat artwork may fit down to a much smaller arena. Readable impact
+            // text belongs to the responsive UI space, with its own unit-scale pose.
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = Vector2.one * .5f;
+            rect.sizeDelta = size;
+            rect.localScale = Vector3.one;
+            rect.localRotation = Quaternion.identity;
+            rect.SetAsLastSibling();
+        }
+
+        private void ShowFeedback(BattleSkill skill, Image receiver, BattleStageLayout layout,
+            int damage, bool critical, bool blocked)
+        {
+            if (_feedback == null) return;
+            string text = skill.Kind == SkillKind.Shield ? "SHIELD" : skill.Kind == SkillKind.Buff ?
+                skill.Status.ToString().ToUpperInvariant() :
+                skill.Kind == SkillKind.Debuff ? skill.Status.ToString().ToUpperInvariant() +
+                    (damage > 0 ? "\n−" + damage : string.Empty) :
+                blocked ? "BLOCK" : critical ? "CRITICAL\n−" + Mathf.Max(0, damage) : "−" + Mathf.Max(0, damage);
+            _feedback.text = text;
+            _feedback.color = blocked ? new Color(0.67f, 0.91f, 1f) : critical ? new Color(1f, 0.87f, 0.39f) :
+                BattleSkillGraphic.ElementColor(skill.Element);
+            Vector2 point = layout != null ? layout.VisualTop(receiver) : Center(receiver, null) + Vector2.up * 150f;
+            RectTransform parent = _feedback.rectTransform.parent as RectTransform;
+            if (layout != null && parent != null && _arena != null && parent == _arena.parent)
+            {
+                point = layout.ProjectToParent(point, parent);
+                // Reserve the complete pop/rise envelope even with reduced motion:
+                // changing that preference during this cast cannot push text into HUD.
+                Vector2 halfSize = _feedback.rectTransform.rect.size * .6f; // Maximum pop is 1.2.
+                float left = Mathf.Min(parent.rect.width * .5f, halfSize.x + 16f);
+                float right = Mathf.Max(left, parent.rect.width - halfSize.x - 16f);
+                float bottom = 900f + halfSize.y;
+                float top = Mathf.Max(bottom, parent.rect.height - 355f - halfSize.y - 46f);
+                _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, left, right),
+                    Mathf.Clamp(point.y + 32f, bottom, top));
+            }
+            else _feedback.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(point.x, 180f, 900f),
+                    Mathf.Clamp(point.y + 32f, 930f, 1560f));
+            _feedbackPosition = _feedback.rectTransform.anchoredPosition;
+            _feedback.gameObject.SetActive(true);
+        }
+
+        private static Vector2 Center(Image image, BattleStageLayout layout) => layout != null ?
+            layout.VisualCenter(image) : image.rectTransform.anchoredPosition + Vector2.up * 100f;
+
+        private void PlayCue(AudioClip clip, BattleSkill skill, int phase, bool critical)
+        {
+            if (_muted || _audio == null || clip == null) return;
+            Vector2 mix = BattleSoundMix.Sample(skill, phase, critical);
+            EnsureVoices();
+            AudioSource voice = _voices[phase == 0 || phase == 4 ? 0 : phase == 1 ? 1 : 2];
+            // A voice owns one phase, so its pitch never changes another phase already playing.
+            voice.Stop();
+            voice.pitch = mix.x;
+            voice.clip = clip;
+            voice.volume = _baseVoiceVolume * mix.y;
+            voice.Play();
+        }
+
+        private void EnsureVoices()
+        {
+            if (_voices != null || _audio == null) return;
+            _baseVoiceVolume = _audio.volume;
+            _voices = new AudioSource[3];
+            _voices[0] = _audio;
+            for (int i = 1; i < _voices.Length; i++)
+            {
+                var child = new GameObject("Skill audio voice " + i);
+                child.transform.SetParent(_audio.transform, false);
+                var voice = child.AddComponent<AudioSource>();
+                voice.playOnAwake = false;
+                voice.loop = false;
+                voice.spatialBlend = 0;
+                voice.outputAudioMixerGroup = _audio.outputAudioMixerGroup;
+                voice.priority = _audio.priority;
+                voice.ignoreListenerPause = _audio.ignoreListenerPause;
+                voice.mute = _muted;
+                _voices[i] = voice;
+            }
+        }
+
+        private void SetVoiceMute(bool value)
+        {
+            if (_audio != null) { _audio.mute = value; if (value) _audio.Stop(); }
+            if (_voices == null) return;
+            foreach (var voice in _voices)
+                if (voice != null) { voice.mute = value; if (value) voice.Stop(); }
+        }
+
+        private void StopVoices()
+        {
+            if (_audio != null) { _audio.Stop(); _audio.pitch = 1; }
+            if (_voices == null) return;
+            foreach (var voice in _voices)
+                if (voice != null) { voice.Stop(); voice.clip = null; voice.pitch = 1; }
+            if (_audio != null) _audio.volume = _baseVoiceVolume;
+        }
+
+        private void RestorePoses()
+        {
+            if (!IsPlaying) return;
+            if (_arena != null) _arenaPose.Restore(_arena);
+            if (_caster != null)
+            {
+                _casterPose.Restore(_caster.rectTransform);
+                _caster.color = _casterColor;
+            }
+            if (_target != null)
+            {
+                _targetPose.Restore(_target.rectTransform);
+                _target.color = _targetColor;
+            }
+            if (_layout != null) _layout.SyncGrounding();
+        }
+
+        private void OnEnable()
+        {
+            if (_persistPreferences)
+            {
+                _muted = PlayerPrefs.GetInt(MutedPreference, 0) != 0;
+                _reducedMotion = PlayerPrefs.GetInt(MotionPreference, 0) != 0;
+            }
+            SetVoiceMute(_muted);
+            BindButtons();
+            RefreshLabels();
+        }
+
+        private void OnDisable()
+        {
+            UnbindButtons();
+            ResetPresentation();
+        }
+
+        private void BindButtons()
+        {
+            UnbindButtons();
+            _boundMute = _muteButton;
+            _boundMotion = _motionButton;
+            if (_boundMute != null) _boundMute.onClick.AddListener(ToggleMute);
+            if (_boundMotion != null) _boundMotion.onClick.AddListener(ToggleMotion);
+        }
+
+        private void UnbindButtons()
+        {
+            if (_boundMute != null) _boundMute.onClick.RemoveListener(ToggleMute);
+            if (_boundMotion != null) _boundMotion.onClick.RemoveListener(ToggleMotion);
+            _boundMute = _boundMotion = null;
+        }
+
+        private void ToggleMute() => Muted = !Muted;
+        private void ToggleMotion() => ReducedMotion = !ReducedMotion;
+        private void RefreshLabels()
+        {
+            if (_muteLabel != null) _muteLabel.text = _muted ? "SOUND: OFF" : "SOUND: ON";
+            if (_motionLabel != null) _motionLabel.text = _reducedMotion ? "MOTION: REDUCED" : "MOTION: FULL";
+        }
+
+        private void SavePreference(string key, bool value)
+        {
+            if (!_persistPreferences || !Application.isPlaying) return;
+            PlayerPrefs.SetInt(key, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        private readonly struct Pose
+        {
+            internal readonly Vector2 Position;
+            internal readonly Vector3 Scale;
+            internal readonly Quaternion Rotation;
+            internal Pose(RectTransform rect)
+            {
+                Position = rect.anchoredPosition;
+                Scale = rect.localScale;
+                Rotation = rect.localRotation;
+            }
+            internal void Restore(RectTransform rect)
+            {
+                rect.anchoredPosition = Position;
+                rect.localScale = Scale;
+                rect.localRotation = Rotation;
+            }
+        }
+    }
+}

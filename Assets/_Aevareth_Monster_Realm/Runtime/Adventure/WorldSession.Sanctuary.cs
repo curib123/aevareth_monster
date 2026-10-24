@@ -11,8 +11,7 @@ namespace Aevareth.Adventure
             foreach (var monster in GetOwnedMonsters(starterId, catalog))
                 if (monster.Id == id)
                 {
-                    if (Progress.IsResting(id)) { LastError = "Withdraw this companion from the farm before battle."; return false; }
-                    if (Progress.GetMonsterHp(monster) <= 0) { LastError = "This companion needs recovery at Lanternroot Farm."; return false; }
+                    if (Progress.GetMonsterHp(monster) <= 0) { LastError = "This companion is fainted. It is sleeping and will recover automatically."; return false; }
                     LastError = _loadError ?? string.Empty; return true;
                 }
             LastError = "Choose an owned companion from your collection."; return false;
@@ -20,11 +19,13 @@ namespace Aevareth.Adventure
         public BattleState CreateBattle(string starterId, MonsterDefinition[] catalog, int seed)
         {
             if(Encounter!=null && ReferenceEquals(Encounter,_activeBattleEncounter) && _activeBattle!=null) return _activeBattle;
+            if (!TryUpdateRecovery(starterId, catalog)) throw new InvalidOperationException(LastError);
             var monster = GetActiveMonster(starterId, catalog);
             if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))
                 throw new InvalidOperationException(LastError);
             WorldProgress assigned = Progress.Copy();
             assigned.MaterializeSkills(monster);
+            assigned.SetRecovery(monster.Id, RecoveryNow, assigned.RecoveryFraction(monster.Id), true);
             if (!TrySave(assigned)) throw new InvalidOperationException(LastError);
             Progress = assigned;
             _activeBattleEncounter=Encounter;

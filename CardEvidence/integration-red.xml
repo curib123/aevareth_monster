@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Failed(Child)" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.4972039">
+  <test-suite type="TestSuite" id="1000" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="1224" result="Failed" site="Child" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.497204" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="2384" name="Aevareth.EditModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.EditModeTests.dll" runstate="Runnable" testcasecount="1224" result="Failed" site="Child" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.443601" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33544" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="2385" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="1224" result="Failed" site="Child" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.387126" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="2386" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="1224" result="Failed" site="Child" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.348575" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="2387" name="EditMode" fullname="Aevareth.Tests.EditMode" runstate="Runnable" testcasecount="1201" result="Failed" site="Child" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:35Z" duration="6.303070" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1551" name="MonsterCardPanelTests" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:31Z" duration="2.434709" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1563" name="EachElementHasReadableIdentityAndAnActualEmblem" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:31Z" duration="2.201668" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1553" name="EachElementHasReadableIdentityAndAnActualEmblem(Grass,&quot;Land&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Grass,&quot;Land&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="2082684759" result="Passed" start-time="2026-10-23 23:14:29Z" end-time="2026-10-23 23:14:31Z" duration="1.489091" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1554" name="EachElementHasReadableIdentityAndAnActualEmblem(Water,&quot;Water&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Water,&quot;Water&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="168303351" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.063672" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1555" name="EachElementHasReadableIdentityAndAnActualEmblem(Fire,&quot;Fire&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Fire,&quot;Fire&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1826937657" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.060607" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1556" name="EachElementHasReadableIdentityAndAnActualEmblem(Air,&quot;Air&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Air,&quot;Air&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1938549451" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.079811" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1557" name="EachElementHasReadableIdentityAndAnActualEmblem(Electric,&quot;Electric&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Electric,&quot;Electric&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1112606356" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.068149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1558" name="EachElementHasReadableIdentityAndAnActualEmblem(Ice,&quot;Ice&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Ice,&quot;Ice&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="2110566275" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.109376" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1559" name="EachElementHasReadableIdentityAndAnActualEmblem(Light,&quot;Light&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Light,&quot;Light&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="390095064" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.068320" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1560" name="EachElementHasReadableIdentityAndAnActualEmblem(Dark,&quot;Dark&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Dark,&quot;Dark&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="967766243" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.062614" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1561" name="EachElementHasReadableIdentityAndAnActualEmblem(Poison,&quot;Poison&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Poison,&quot;Poison&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="740831252" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.073799" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1562" name="EachElementHasReadableIdentityAndAnActualEmblem(Psychic,&quot;Psychic&quot;)" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.EachElementHasReadableIdentityAndAnActualEmblem(Psychic,&quot;Psychic&quot;)" methodname="EachElementHasReadableIdentityAndAnActualEmblem" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="813755977" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.094729" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1566" name="OwnedCardReadsSavedHpWithoutHealingOrSavingFromPresentation" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.OwnedCardReadsSavedHpWithoutHealingOrSavingFromPresentation" methodname="OwnedCardReadsSavedHpWithoutHealingOrSavingFromPresentation" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="405186459" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.102889" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1565" name="RebindingStarterAfterUnknownRestoresArtworkAndSelection" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.RebindingStarterAfterUnknownRestoresArtworkAndSelection" methodname="RebindingStarterAfterUnknownRestoresArtworkAndSelection" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="382408728" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.054356" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1552" name="SharedCardPrefabIsAvailableForAllSelectionSurfaces" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.SharedCardPrefabIsAvailableForAllSelectionSurfaces" methodname="SharedCardPrefabIsAvailableForAllSelectionSurfaces" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1414822065" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.008330" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1564" name="UndiscoveredCodexEntryClearsSelectedHpLevelAndRecoveryState" fullname="Aevareth.Tests.EditMode.MonsterCardPanelTests.UndiscoveredCodexEntryClearsSelectedHpLevelAndRecoveryState" methodname="UndiscoveredCodexEntryClearsSelectedHpLevelAndRecoveryState" classname="Aevareth.Tests.EditMode.MonsterCardPanelTests" runstate="Runnable" seed="1778602434" result="Passed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:31Z" duration="0.034706" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1978" name="SigilGallerySceneTests" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:35Z" duration="3.724015" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1982" name="ExistingSelectionSurfaceUsesApprovedSharedCards" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:34Z" duration="2.762781" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1979" name="ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Home/Home&quot;)" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Home/Home&quot;)" methodname="ExistingSelectionSurfaceUsesApprovedSharedCards" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" seed="251039920" result="Failed" start-time="2026-10-23 23:14:31Z" end-time="2026-10-23 23:14:33Z" duration="1.093233" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: greater than 0
+  But was:  0
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards (System.String path) [0x00016] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\SigilGallerySceneTests.cs:22
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1980" name="ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Starter Selection/Starter Selection&quot;)" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Starter Selection/Starter Selection&quot;)" methodname="ExistingSelectionSurfaceUsesApprovedSharedCards" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" seed="1032338355" result="Failed" start-time="2026-10-23 23:14:33Z" end-time="2026-10-23 23:14:34Z" duration="1.458349" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: greater than 0
+  But was:  0
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards (System.String path) [0x00016] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\SigilGallerySceneTests.cs:22
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1981" name="ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Monster Codex/Monster Codex&quot;)" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards(&quot;Monster Codex/Monster Codex&quot;)" methodname="ExistingSelectionSurfaceUsesApprovedSharedCards" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" seed="318388088" result="Failed" start-time="2026-10-23 23:14:34Z" end-time="2026-10-23 23:14:34Z" duration="0.208499" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: greater than 0
+  But was:  0
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.SigilGallerySceneTests.ExistingSelectionSurfaceUsesApprovedSharedCards (System.String path) [0x00016] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\SigilGallerySceneTests.cs:22
+]]></stack-trace>
+                  </failure>
+                </test-case>
+              </test-suite>
+              <test-case id="1983" name="HomeDockUsesFourEqualDestinationsWithOnlyHomeActive" fullname="Aevareth.Tests.EditMode.SigilGallerySceneTests.HomeDockUsesFourEqualDestinationsWithOnlyHomeActive" methodname="HomeDockUsesFourEqualDestinationsWithOnlyHomeActive" classname="Aevareth.Tests.EditMode.SigilGallerySceneTests" runstate="Runnable" seed="1785471387" result="Failed" start-time="2026-10-23 23:14:34Z" end-time="2026-10-23 23:14:35Z" duration="0.942596" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The dock must distinguish current destination from action focus.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.SigilGallerySceneTests.HomeDockUsesFourEqualDestinationsWithOnlyHomeActive () [0x00065] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\SigilGallerySceneTests.cs:29
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

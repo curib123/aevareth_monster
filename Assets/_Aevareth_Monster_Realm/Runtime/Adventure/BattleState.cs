@@ -150,7 +150,7 @@ namespace Aevareth.Adventure
             }
             if(GetSkillUses(index)<=0)
             {
-                LastMessage=skill.DisplayName+" has no uses left. Recover for free at Lanternroot Farm.";
+                LastMessage=skill.DisplayName+" has no uses left. Choose another learned move.";
                 return false;
             }
             BeginTurn();

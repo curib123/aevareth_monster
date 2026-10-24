@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {
+      "issue": "legacy Farm epilogue gate",
+      "resolution": "automatic Home-visit milestone; no HP refill",
+      "status": "closed"
+    },
+    {
+      "issue": "positive ancient timestamps granted recovery",
+      "resolution": "shared 1970 UTC lower bound for accrual and ETA",
+      "status": "closed"
+    },
+    {
+      "issue": "gallery Up returned downward to dock",
+      "resolution": "separate upper/lower controls; explicit Continue entry; native test",
+      "status": "closed"
+    }
+  ],
+  "followup": "No new actionable correctness issue. Minor story copy corrected.",
+  "scope": "Read-only review; Unity tests run by primary agent."
+}

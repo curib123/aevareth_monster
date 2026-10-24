@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class MonsterRecoveryTests
+    {
+        private string _directory, _path;
+        private DateTime _now;
+        private readonly List<ScriptableObject> _assets = new List<ScriptableObject>();
+        [SetUp] public void SetUp()
+        {
+            _directory = Path.Combine(Path.GetTempPath(), "aevareth-rest-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "progress.json");
+            _now = new DateTime(2026, 10, 23, 0, 0, 0, DateTimeKind.Utc);
+        }
+        [TearDown] public void TearDown()
+        {
+            foreach (var asset in _assets) Object.DestroyImmediate(asset);
+            if (Directory.Exists(_directory)) Directory.Delete(_directory, true);
+        }
+        private MonsterDefinition Monster(string id = "leafkit")
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>(); _assets.Add(monster);
+            monster.Id = monster.DisplayName = id; monster.MaxHp = 1000; monster.Attack = 10;
+            return monster;
+        }
+        private WorldSession Session()
+        {
+            var ctor = typeof(WorldSession).GetConstructor(new[] { typeof(string), typeof(Func<DateTime>) });
+            Assert.That(ctor, Is.Not.Null, "Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.");
+            return (WorldSession)ctor.Invoke(new object[] { _path, (Func<DateTime>)(() => _now) });
+        }
+        private bool Tick(WorldSession session, params MonsterDefinition[] catalog)
+        {
+            var method = typeof(WorldSession).GetMethod("TryUpdateRecovery", new[] { typeof(string), typeof(MonsterDefinition[]) });
+            Assert.That(method, Is.Not.Null, "The world session must advance automatic recovery.");
+            return (bool)method.Invoke(session, new object[] { "leafkit", catalog });
+        }
+        private void Legacy(int hp, int level = 1)
+        {
+            File.WriteAllText(_path, "{\"version\":10,\"capturedMonsterIds\":[\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]}");
+        }
+        public static IEnumerable<int> Levels { get { for (int i = 1; i <= 100; i++) yield return i; } }
+        [TestCaseSource(nameof(Levels))] public void EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(int level)
+        {
+            Legacy(0, level); var monster = Monster(); var session = Session();
+            Assert.That(Tick(session, monster), Is.True); int maximum = session.Progress.GetMonsterStats(monster).MaxHp;
+            _now = _now.AddMinutes(1); Assert.That(Tick(session, monster), Is.True);
+            int expected = (int)Math.Floor(maximum * (level >= 67 ? .20 : .10 + level * .0015) + 1e-8);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(expected));
+        }
+        [Test] public void LegacyInjuryStartsNowAndRepeatedTimestampCannotHeal()
+        {
+            Legacy(11); var monster = Monster(); var session = Session();
+            Assert.That(Tick(session, monster), Is.True); Assert.That(Tick(session, monster), Is.True);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(11));
+        }
+        [Test] public void FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts()
+        {
+            Legacy(0); var monster = Monster(); monster.MaxHp = 10; var session = Session(); Tick(session, monster);
+            for (int i = 0; i < 120; i++)
+            {
+                _now = _now.AddSeconds(1); Assert.That(Tick(session, monster), Is.True);
+                session = Session(); Assert.That(Tick(session, monster), Is.True);
+            }
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(2));
+        }
+        [Test] public void OfflineRecoveryIsCappedAndCannotBeAppliedTwiceOnReload()
+        {
+            Legacy(25); var monster = Monster(); var session = Session(); Tick(session, monster);
+            _now = _now.AddDays(30); session = Session(); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(1000));
+            session = Session(); Tick(session, monster); Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(1000));
+        }
+        [Test] public void BackwardClockRebasesWithoutHealingThenRecoveryResumes()
+        {
+            Legacy(0); var monster = Monster(); var session = Session(); Tick(session, monster);
+            _now = _now.AddHours(-1); session = Session(); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.Zero);
+            _now = _now.AddMinutes(1); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(101));
+        }
+        [Test] public void FailedRecoverySaveDoesNotPublishHpOrConsumeElapsedTime()
+        {
+            Legacy(0); var monster = Monster(); var session = Session(); Tick(session, monster);
+            string original = File.ReadAllText(_path); File.Delete(_path); Directory.CreateDirectory(_path);
+            _now = _now.AddMinutes(1); Assert.That(Tick(session, monster), Is.False);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.Zero);
+            Directory.Delete(_path); File.WriteAllText(_path, original);
+            Assert.That(Tick(session, monster), Is.True); Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(101));
+        }
+        [Test] public void OldFarmAssignmentDoesNotPreventPartiallyHealedBattleEntry()
+        {
+            File.WriteAllText(_path, "{\"version\":10,\"farmSlots\":[\"leafkit\",\"\",\"\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":1}]}");
+            var monster = Monster(); var session = new WorldSession(_path);
+            Assert.That(session.CanBattleWith("leafkit", "leafkit", new[] { monster }), Is.True);
+        }
+        private BattleState Battle(WorldSession session, MonsterDefinition monster, MonsterDefinition reserve = null, bool decisive = false)
+        {
+            var enemy = Monster("enemy");
+            if (decisive) enemy.MaxHp = 1;
+            var map = ScriptableObject.CreateInstance<MapDefinition>(); _assets.Add(map); map.Id = "rest-test";
+            map.EncounterPool = new[] { enemy };
+            map.Nodes = new[] { new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, Level = decisive ? 9 : 1 } };
+            Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
+            return session.CreateBattle("leafkit", reserve == null ? new[] { monster } : new[] { monster, reserve }, 0);
+        }
+        [Test] public void BattleParticipantPausesButReserveRecoversAndRetreatStartsANewCheckpoint()
+        {
+            Legacy(200); var monster = Monster(); var reserve = Monster("aquafin");
+            File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"monsterHealth\":[", "\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":0},"));
+            var session = Session(); Tick(session, monster, reserve); var battle = Battle(session, monster, reserve);
+            _now = _now.AddMinutes(1); Tick(session, monster, reserve);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
+            Assert.That(session.Progress.GetMonsterHp(reserve), Is.EqualTo(101));
+            battle.Retreat(); Assert.That(session.ResolveBattle(battle), Is.True);
+            Tick(session, monster, reserve); Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
+            _now = _now.AddMinutes(1); Tick(session, monster, reserve);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(301));
+        }
+        [Test] public void RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury()
+        {
+            Legacy(200); var monster = Monster(); var session = Session(); Tick(session, monster);
+            var battle = Battle(session, monster); battle.Attack(false); int remaining = battle.PlayerHp;
+            Tick(session, monster); _now = _now.AddHours(2);
+            var loaded = Session(); Tick(loaded, monster);
+            Assert.That(loaded.Progress.GetMonsterHp(monster), Is.EqualTo(remaining));
+            _now = _now.AddMinutes(1); Tick(loaded, monster);
+            Assert.That(loaded.Progress.GetMonsterHp(monster), Is.EqualTo(remaining + 101));
+        }
+        [Test] public void ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp()
+        {
+            Legacy(0); var monster = Monster(); monster.MaxHp = 10; var session = Session(); Tick(session, monster);
+            Assert.That(session.CanBattleWith("leafkit", "leafkit", new[] { monster }), Is.False);
+            _now = _now.AddSeconds(30); Tick(session, monster);
+            Assert.That(session.CanBattleWith("leafkit", "leafkit", new[] { monster }), Is.False);
+            _now = _now.AddSeconds(30); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(1));
+            Assert.That(session.CanBattleWith("leafkit", "leafkit", new[] { monster }), Is.True);
+        }
+        [Test] public void EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease()
+        {
+            Legacy(100, 9); var monster = Monster(); monster.EvolutionFront = new Sprite[5];
+            var session = Session(); Tick(session, monster); int oldMaximum = session.Progress.GetMonsterStats(monster).MaxHp;
+            var battle = Battle(session, monster, decisive: true);
+            // A decisive actual battle crosses the first evolution threshold.
+            while (!battle.IsOver) battle.Attack(false);
+            int remaining = battle.PlayerHp;
+            Assert.That(session.ResolveBattle(battle), Is.True);
+            int newMaximum = session.Progress.GetMonsterStats(monster).MaxHp;
+            Assert.That(newMaximum, Is.GreaterThan(oldMaximum));
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo((int)Math.Floor((double)remaining * newMaximum / oldMaximum)),
+                "Evolution preserves the HP ratio, including injuries.");
+        }
+        [TestCase(0L)] [TestCase(-1L)] [TestCase(1L)] [TestCase(long.MaxValue)]
+        public void InvalidSavedTimestampCannotAwardHpAndDoesNotFreezeFutureRecovery(long ticks)
+        {
+            Legacy(0); var monster = Monster(); var session = Session(); Tick(session, monster);
+            string document = File.ReadAllText(_path);
+            document = System.Text.RegularExpressions.Regex.Replace(document, "\"utcTicks\": [0-9]+", "\"utcTicks\": " + ticks);
+            File.WriteAllText(_path, document); session = Session();
+            Assert.That(Tick(session, monster), Is.True); Assert.That(session.Progress.GetMonsterHp(monster), Is.Zero);
+            _now = _now.AddMinutes(1); Tick(session, monster);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(101));
+        }
+        [Test] public void AutomaticHomeVisitSettlesTheLegacyHomecomingWithoutManualHealing()
+        {
+            Legacy(12); File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"version\":10", "\"version\":10,\"storyFlags\":[\"lanterns-homecoming\"]"));
+            var session = Session(); var monster = Monster();
+            var method = typeof(WorldSession).GetMethod("TryRecordHomeRest");
+            Assert.That(method, Is.Not.Null, "The removed manual Farm milestone must settle automatically at Home.");
+            Assert.That(method.Invoke(session, new object[] { "leafkit", new[] { monster } }), Is.True);
+            Assert.That(session.Progress.HasStoryFlag("sanctuary-epilogue"), Is.True);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(12), "A Home visit must not manually refill HP.");
+        }
+    }
+}

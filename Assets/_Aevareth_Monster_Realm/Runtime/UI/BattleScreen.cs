@@ -271,7 +271,7 @@ namespace Aevareth.UI
                     {
                         _busy = false;
                         Refresh();
-                        SetText(_message,_world != null ? _world.LastError : "Return to the farm to recover.");
+                        SetText(_message,_world != null ? _world.LastError : "Return Home to rest automatically.");
                         if (_message != null) _message.gameObject.SetActive(true);
                         yield break;
                     }
@@ -279,6 +279,7 @@ namespace Aevareth.UI
                 case BattleAction.Capture: _battle.TryCapture(); break;
                 case BattleAction.Retreat: _battle.Retreat(); break;
             }
+            if (!_battle.IsOver) _world?.TryUpdateRecovery();
             // Resolve before yielding so disabling or unloading the view cannot skip saved battle results.
             if (_battle.IsOver) ResolveResult();
             Refresh(false);
@@ -464,8 +465,8 @@ namespace Aevareth.UI
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
-                    _battle.PlayerHp <= 0 ? "Return to Lanternroot Farm. The spring restores every companion and skill use for free." :
-                    NeedsFarmRecovery() ? "Your moves need replenishing. Return to the farm spring for a free refill." :
+                    _battle.PlayerHp <= 0 ? "Your companion is fainted. Return Home; it will sleep and recover automatically." :
+                    NeedsFarmRecovery() ? "Your moves are exhausted. Choose other learned moves in Companions." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
@@ -499,7 +500,7 @@ namespace Aevareth.UI
             if (_returnButton != null)
             {
                 Text label = _returnButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = NeedsFarmRecovery() ? "RETURN TO FARM" : "RETURN TO MAP";
+                if (label != null) label.text = NeedsFarmRecovery() ? "RETURN HOME" : "RETURN TO MAP";
             }
             if (EventSystem.current != null && _returnButton != null)
                 EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
@@ -698,7 +699,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
             SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
             SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
-            SetText(_message, "Choose one of your four skills. Uses carry between battles; refill free at the farm.");
+            SetText(_message, "Choose one of your four skills. Uses carry between battles. Injured companions rest automatically outside battle.");
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
             ResetArt();

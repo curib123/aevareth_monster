@@ -1,5 +1,12 @@
 # Unity project context
 
+## Current Home and recovery, 2026-10-24
+
+Home uses `MonsterRestCollection` directly in the RPG hub. All owned injured companions sleep and recover automatically using UTC elapsed time, including offline intervals; full HP shows Ready. Save schema 11 preserves versions 1-10 and fractional HP/checkpoints. Battle participants pause recovery, reserves continue, and actual evolutions preserve HP proportionally. Home exposes no Farm surface or manual healing controls; old farm records remain compatible. Returning Home settles the retained homecoming story milestone automatically. Skill-use counts remain finite and unchanged.
+
+Use focused `MonsterRestSceneBuilder.BuildAndRender` only in the isolated CodexValidation identity. The regular Home builder also applies the final automatic-rest upgrade. See `docs/automatic-monster-rest.md` and `Logs/MonsterRest/2026-10-24/` for current implementation and verification. Historical Farm delivery notes below describe earlier versions.
+
+
 Updated 2026-10-23. Project: `C:/Users/studi/aevareth_monster`.
 
 ## Environment and ownership

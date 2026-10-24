@@ -1,0 +1,230 @@
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class ReferenceBattleHudTests
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+
+        [TestCase(1080f, 1760f)]
+        [TestCase(1080f, 1920f)]
+        [TestCase(1080f, 2400f)]
+        [TestCase(1320f, 1760f)]
+        public void FourIllustratedMovesShareOneRowAndAllActionsFitTheContent(float width, float height)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(width, height);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
+                var cards = content.GetComponentsInChildren<BattleSkillCardView>(true).OrderBy(card => card.name).ToArray();
+                Assert.That(cards.Length, Is.EqualTo(4));
+                float row = ((RectTransform)cards[0].transform).anchoredPosition.y;
+                for (int i = 0; i < cards.Length; i++)
+                {
+                    var rect = (RectTransform)cards[i].transform;
+                    Assert.That(rect.anchoredPosition.y, Is.EqualTo(row).Within(.01f));
+                    Assert.That(rect.sizeDelta.x, Is.EqualTo(((RectTransform)cards[0].transform).sizeDelta.x).Within(.01f));
+                    AssertInside(content, rect);
+                    Assert.That(cards[i].transform.Find("Skill Rune").GetComponent<Image>().preserveAspect, Is.True);
+                }
+                AssertInside(content, (RectTransform)content.Find("BattleCaptureButton"));
+                AssertInside(content, (RectTransform)content.Find("BattleRetreatButton"));
+                Assert.That(((RectTransform)content.Find("Enemy HP Track")).anchoredPosition.x, Is.EqualTo(width * .5f).Within(.01f));
+                Assert.That(((RectTransform)content.Find("PlayerName")).anchoredPosition.x, Is.EqualTo(width * .5f).Within(.01f));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void SharedSkinCannotRestoreBattleContainersAndRepeatedApplicationIsIdempotent()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset");
+                AevarethUiSkin.Apply(screen.transform, theme);
+                AevarethUiSkin.Apply(screen.transform, theme);
+                var content = screen.transform.Find("Portrait Content");
+                foreach (string name in new[] { "Enemy Status Panel", "Player Status Panel", "Battle Control Shade",
+                    "BattleSoundButton", "BattleMotionButton", "Battle Message Panel" })
+                    Assert.That(content.Find(name).gameObject.activeSelf, Is.False, name);
+                Assert.That(content.Find("Battle Skill Panel").GetComponent<Image>().enabled, Is.False);
+                foreach (string prefix in new[] { "Enemy", "Player" })
+                    Assert.That(content.Find(prefix + " HP Track").GetComponentsInChildren<RectTransform>(true)
+                        .Count(rect => rect.name == "HP Interior"), Is.EqualTo(1));
+                Assert.That(content.Find("BattleCaptureButton").GetComponent<Button>().targetGraphic
+                    .GetComponent<Image>().sprite.name, Is.EqualTo("button_capture"));
+                Assert.That(content.Find("BattleRetreatButton").GetComponent<Button>().targetGraphic
+                    .GetComponent<Image>().sprite.name, Is.EqualTo("button_retreat"));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void EveryKnownSkillHasItsOwnPaintedBattleIcon()
+        {
+            foreach (BattleSkill skill in BattleSkills.All)
+                Assert.That(Resources.Load<Sprite>("Aevareth/BattleHud/Skills/" + skill.Id), Is.Not.Null, skill.Id);
+        }
+
+        [TestCase(1080f, 1760f, 0f, 0f, 1080f)]
+        [TestCase(1080f, 1920f, 0f, 0f, 1080f)]
+        [TestCase(1080f, 2400f, 0f, 0f, 1080f)]
+        [TestCase(1080f, 2800f, 0f, 0f, 1080f)]
+        [TestCase(1320f, 1760f, 0f, 0f, 1320f)]
+        [TestCase(1080f, 2240f, 90f, 130f, 1080f)]
+        [TestCase(1080f, 1920f, 0f, 0f, 3840f)]
+        public void VisibleFightersClearScreenEdgesAndHealthLabelsInEveryRealm(
+            float width, float height, float lowerInset, float upperInset, float displayWidth)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var canvas = stage.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                ((RectTransform)canvas.transform).sizeDelta = new Vector2(displayWidth, height + lowerInset + upperInset);
+                stage.GetComponent<PortraitFrame>().ApplyLayout();
+                var screen = stage.GetComponent<BattleScreen>();
+                var background = (Image)new SerializedObject(screen).FindProperty("_background").objectReferenceValue;
+                Assert.That(background.rectTransform.rect.width, Is.GreaterThanOrEqualTo(displayWidth - .1f));
+                Assert.That(background.rectTransform.rect.height, Is.GreaterThanOrEqualTo(height + lowerInset + upperInset - .1f));
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(width, height);
+                content.localScale = Vector3.one;
+                content.anchoredPosition = new Vector2(displayWidth * .5f, lowerInset + height * .5f);
+                var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
+                    .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+                Assert.That(maps.Length, Is.EqualTo(10));
+                foreach (var map in maps)
+                foreach (var monster in map.EncounterPool.Distinct())
+                foreach (int level in new[] { 1, 100 })
+                {
+                    stage.Configure(map, monster, monster, level, level);
+                    float lower = Bounds(content, (RectTransform)content.Find("PlayerName")).yMax;
+                    float upper = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" }
+                        .Min(name => Bounds(content, (RectTransform)content.Find(name)).yMin);
+                    foreach (string name in new[] { "Enemy Front Art", "Player Back Art" })
+                    {
+                        var art = content.GetComponentsInChildren<Image>(true).Single(image => image.name == name);
+                        // Include the complete idle-breath envelope rather than only the resting pose.
+                        art.rectTransform.localScale = new Vector3(1.003f, 1.008f, 1f);
+                        Rect visible = VisibleBounds(stage, content, art);
+                        string label = map.Id + "/" + monster.Id + "/" + level + "/" + name;
+                        Assert.That(visible.xMin, Is.GreaterThanOrEqualTo(0f), label);
+                        Assert.That(visible.xMax, Is.LessThanOrEqualTo(width), label);
+                        Assert.That(visible.yMin, Is.GreaterThan(lower), label);
+                        Assert.That(visible.yMax, Is.LessThan(upper), label);
+                        Assert.That(art.rectTransform.anchoredPosition,
+                            Is.EqualTo(name == "Enemy Front Art" ? stage.EnemyGround : stage.PlayerGround), label);
+                    }
+                    AssertImpactPoses(stage, content, lower, upper);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void AssertImpactPoses(BattleStageLayout stage, RectTransform content, float lower, float upper)
+        {
+            var arena = (RectTransform)content.Find("Battle Arena");
+            Vector2 arenaPosition = arena.anchoredPosition;
+            Vector3 arenaScale = arena.localScale;
+            var images = content.GetComponentsInChildren<Image>(true);
+            Image enemy = images.Single(image => image.name == "Enemy Front Art");
+            Image player = images.Single(image => image.name == "Player Back Art");
+            enemy.rectTransform.localScale = player.rectTransform.localScale = Vector3.one;
+            Vector2 separation = stage.VisualCenter(enemy) - stage.VisualCenter(player);
+            float distance = separation.magnitude;
+            Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
+            foreach (bool enemyCaster in new[] { false, true })
+            foreach (float cameraDirection in new[] { -1f, 1f })
+            {
+                Image caster = enemyCaster ? enemy : player;
+                Image target = enemyCaster ? player : enemy;
+                float facing = enemyCaster ? -1f : 1f;
+                caster.rectTransform.anchoredPosition += strike * facing;
+                caster.rectTransform.localScale = new Vector3(1.025f, .975f, 1f);
+                caster.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -3.5f * facing);
+                target.rectTransform.anchoredPosition += new Vector2(28f * facing, 10f);
+                target.rectTransform.localScale = new Vector3(1.035f, .955f, 1f);
+                target.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -5.2f * facing);
+                arena.localScale = arenaScale * 1.06f;
+                arena.localRotation = Quaternion.Euler(0f, 0f, .85f * cameraDirection);
+                arena.anchoredPosition = arenaPosition + new Vector2(24f * cameraDirection, 24f * cameraDirection);
+                foreach (Image art in new[] { enemy, player })
+                {
+                    Rect bounds = VisibleBounds(stage, content, art);
+                    Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(-.1f), art.name);
+                    Assert.That(bounds.xMax, Is.LessThanOrEqualTo(content.rect.width + .1f), art.name);
+                    Assert.That(bounds.yMin, Is.GreaterThan(lower), art.name);
+                    Assert.That(bounds.yMax, Is.LessThan(upper), art.name);
+                }
+                arena.anchoredPosition = arenaPosition;
+                arena.localScale = arenaScale;
+                arena.localRotation = Quaternion.identity;
+                enemy.rectTransform.anchoredPosition = stage.EnemyGround;
+                player.rectTransform.anchoredPosition = stage.PlayerGround;
+                enemy.rectTransform.localScale = player.rectTransform.localScale = Vector3.one;
+                enemy.rectTransform.localRotation = player.rectTransform.localRotation = Quaternion.identity;
+            }
+        }
+
+        private static Rect VisibleBounds(BattleStageLayout stage, RectTransform content, Image art)
+        {
+            var serialized = new SerializedObject(stage);
+            var sprites = serialized.FindProperty("_sprites");
+            Rect visible = new Rect(0f, 0f, 1f, 1f);
+            for (int i = 0; i < sprites.arraySize; i++)
+                if (sprites.GetArrayElementAtIndex(i).objectReferenceValue == art.sprite)
+                {
+                    visible = serialized.FindProperty("_visibleRects").GetArrayElementAtIndex(i).rectValue;
+                    break;
+                }
+            RectTransform rect = art.rectTransform;
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            foreach (Vector2 point in new[] { visible.min, visible.max,
+                new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
+            {
+                Vector2 projected = content.InverseTransformPoint(rect.TransformPoint(Vector2.Scale(point - rect.pivot, rect.rect.size)));
+                min = Vector2.Min(min, projected);
+                max = Vector2.Max(max, projected);
+            }
+            return Rect.MinMaxRect(min.x - content.rect.xMin, min.y - content.rect.yMin,
+                max.x - content.rect.xMin, max.y - content.rect.yMin);
+        }
+
+        private static Rect Bounds(RectTransform content, RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            Vector2 min = content.InverseTransformPoint(corners[0]);
+            Vector2 max = content.InverseTransformPoint(corners[2]);
+            return Rect.MinMaxRect(min.x - content.rect.xMin, min.y - content.rect.yMin,
+                max.x - content.rect.xMin, max.y - content.rect.yMin);
+        }
+
+        private static void AssertInside(RectTransform content, RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            foreach (Vector3 corner in corners)
+            {
+                Vector2 point = content.InverseTransformPoint(corner);
+                Assert.That(point.x, Is.InRange(content.rect.xMin - .1f, content.rect.xMax + .1f), rect.name);
+                Assert.That(point.y, Is.InRange(content.rect.yMin - .1f, content.rect.yMax + .1f), rect.name);
+            }
+        }
+    }
+}

@@ -50,7 +50,7 @@ namespace Aevareth.Tests.EditMode
             session = Session(WorldIds.Select(id => id + "/guardian").Concat(new[] { "astral-reverie/world-passage" }));
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("story complete"));
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("ten realms"));
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Lanternroot Farm"));
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Home"));
         }
 
         [Test]

@@ -14,6 +14,7 @@ namespace Aevareth.Core
         private JourneyProfile _savedProfile = new JourneyProfile();
         private JourneyProfileStore _profileStore;
         private WorldSession _world;
+        private float _nextRecoveryTick;
 
         public JourneyProfile Profile => _profile;
         public WorldSession World => _world ?? (_world = new WorldSession(
@@ -81,6 +82,17 @@ namespace Aevareth.Core
                 return false;
             }
         }
+
+        private void Update()
+        {
+            if (Time.unscaledTime < _nextRecoveryTick) return;
+            _nextRecoveryTick = Time.unscaledTime + 1f;
+            _world?.TryUpdateRecovery();
+        }
+
+        private void OnApplicationPause(bool paused) => _world?.TryUpdateRecovery();
+        private void OnApplicationFocus(bool focused) => _world?.TryUpdateRecovery();
+        private void OnApplicationQuit() => _world?.TryUpdateRecovery();
 
         private void OnDestroy()
         {

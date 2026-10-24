@@ -52,6 +52,7 @@ namespace Aevareth.UI
             int applied = 0;
             foreach (Image image in root.GetComponentsInChildren<Image>(true))
             {
+                if (image.GetComponentInParent<MonsterCardPanel>(true) != null) continue;
                 string id;
                 if (!Surfaces.TryGetValue(image.name, out id))
                 {
@@ -121,6 +122,7 @@ namespace Aevareth.UI
             }
             foreach (MonsterCodexCard card in root.GetComponentsInChildren<MonsterCodexCard>(true))
             {
+                if (card.Panel != null) continue;
                 if (card.Button == null || !(card.Button.targetGraphic is Image face)) continue;
                 Sprite sprite = theme.FindSprite("card");
                 if (sprite == null) continue;
@@ -348,6 +350,8 @@ namespace Aevareth.UI
         }
 
         private static bool IsWorldOrPortraitControl(Button button) =>
+            button.GetComponentInParent<MonsterCardPanel>(true) != null ||
+            button.GetComponentInParent<GameBottomNavigation>(true) != null ||
             button.GetComponentInParent<MapNodeView>(true) != null || button.GetComponentInParent<FieldNodeView>(true) != null ||
             button.GetComponentInParent<WorldSelectionNodeView>(true) != null || button.GetComponent<MonsterCodexCard>() != null ||
             button.name.StartsWith("CharacterChoice_", StringComparison.Ordinal) ||

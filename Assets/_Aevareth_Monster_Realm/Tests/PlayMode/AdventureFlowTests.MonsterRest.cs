@@ -1,0 +1,91 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        private static bool AdvanceAutomaticRestBy(TimeSpan duration)
+        {
+            return RecoveryTestClock.Advance(AppRoot.Instance.World, duration);
+        }
+        private static void CaptureRestFrame(string name)
+        {
+            string directory = Environment.GetEnvironmentVariable("AEVARETH_REST_CAPTURE_DIR");
+            if (string.IsNullOrEmpty(directory)) return;
+            var builder = AppDomain.CurrentDomain.GetAssemblies().Select(assembly => assembly.GetType("Aevareth.Editor.StartupSceneBuilder")).FirstOrDefault(type => type != null);
+            if (builder == null) return;
+            Directory.CreateDirectory(directory);
+            var home = Object.FindAnyObjectByType<HomeScreen>(); var canvas = home.GetComponent<Canvas>();
+            builder.GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null,
+                new object[] { canvas, canvas.worldCamera, 1080, 1920, Path.Combine(directory, name + ".png"), (Action)(() => home.GetComponent<HomeHubScreen>().ApplyLayout()) });
+        }
+        [UnityTest] public IEnumerator HomeCardsWakeAutomaticallyAndSaveTheirRecoveredHp()
+        {
+            File.WriteAllText(WorldPath, "{\"version\":10,\"capturedMonsterIds\":[\"leafkit\",\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":0},{\"monsterId\":\"leafkit\",\"hp\":5}]}");
+            DateTime now = new DateTime(2026, 10, 23, 0, 0, 0, DateTimeKind.Utc);
+            var session = new WorldSession(WorldPath, () => now);
+            var root = new GameObject("Rest test AppRoot").AddComponent<AppRoot>();
+            typeof(AppRoot).GetField("_world", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(root, session);
+            yield return LoadScene(HomePath);
+            var cards = Object.FindObjectsByType<MonsterRestCard>();
+            Assert.That(cards.Length, Is.EqualTo(3));
+            var fainted = cards.Single(card => card.Monster.Id == "flampio");
+            Assert.That(fainted.IsSleeping, Is.True);
+            var panel=fainted.GetComponent<MonsterCardPanel>();
+            Assert.That(panel.StatusLabel.text, Is.EqualTo("Sleeping"));
+            Assert.That(panel.EtaLabel.text, Does.Contain("Fainted"));
+            yield return new WaitForSecondsRealtime(.1f);
+            Assert.That(Quaternion.Angle(panel.Portrait.transform.localRotation, Quaternion.identity), Is.GreaterThan(5f));
+            CaptureRestFrame("sleeping");
+            Assert.That(Object.FindAnyObjectByType<SanctuaryScreen>(), Is.Null);
+            now = now.AddMinutes(20); Assert.That(session.TryUpdateRecovery(), Is.True);
+            yield return new WaitForSecondsRealtime(.35f);
+            Assert.That(fainted.IsSleeping, Is.False);
+            Assert.That(panel.StatusLabel.text, Is.EqualTo("Ready"));
+            Assert.That(panel.ShowsSleepEffect, Is.False);
+            CaptureRestFrame("ready");
+            var reloaded = new WorldSession(WorldPath, () => now);
+            Assert.That(reloaded.Progress.GetMonsterHp(fainted.Monster), Is.EqualTo(reloaded.Progress.GetMonsterStats(fainted.Monster).MaxHp));
+            yield return CaptureFarmIfRequested("automatic-monster-rest-ready");
+        }
+
+        [UnityTest] public IEnumerator RestCardsBlockInputDuringCollectionAndRestoreItImmediately()
+        {
+            yield return LoadScene(HomePath);
+            var card = Object.FindAnyObjectByType<MonsterRestCard>(); Assert.That(card, Is.Not.Null);
+            var home = Object.FindAnyObjectByType<HomeScreen>();
+            home.OpenCompanions();
+            Assert.That(card.GetComponent<Button>().interactable, Is.False);
+            home.CloseCompanions();
+            Assert.That(card.GetComponent<Button>().interactable, Is.True);
+            Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled, Is.True);
+        }
+        [UnityTest] public IEnumerator RestCardDirectionalNavigationCanReachUpperAndLowerHomeControls()
+        {
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadScene(HomePath);
+            var card = Object.FindAnyObjectByType<MonsterRestCard>();
+            var home = Object.FindAnyObjectByType<HomeScreen>();
+            EventSystem.current.SetSelectedGameObject(card.gameObject);
+            yield return PressCollectionKey(Key.UpArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionUpperButton.gameObject));
+            EventSystem.current.SetSelectedGameObject(card.gameObject);
+            yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionLowerButton.gameObject));
+        }
+    }
+}

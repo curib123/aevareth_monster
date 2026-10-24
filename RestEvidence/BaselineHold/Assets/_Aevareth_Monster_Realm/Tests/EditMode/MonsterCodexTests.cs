@@ -1,0 +1,62 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using System.Linq;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using Object=UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class MonsterCodexTests
+    {
+        private MonsterDefinition _land,_water,_fire;
+        private MapDefinition _map;
+        private string _path;
+        private object _index;
+        [SetUp] public void SetUp()
+        {
+            _land=Monster("leafkit","Leafkit",MapElement.Grass,5);
+            _water=Monster("aquafin","Aquafin",MapElement.Water,4);
+            _fire=Monster("flampio","Flampio",MapElement.Fire,5);
+            _map=ScriptableObject.CreateInstance<MapDefinition>();_map.Id="verdant";_map.DisplayName="Verdant Reach";_map.EncounterPool=new[]{_land,_water};
+            _path=Path.Combine(Path.GetTempPath(),"aevareth-codex-"+Guid.NewGuid().ToString("N")+".json");
+            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");
+            Type type=typeof(WorldSession).Assembly.GetType("Aevareth.Adventure.MonsterCodexIndex");
+            Assert.That(type,Is.Not.Null,"The encyclopedia needs a read-only index of the real catalog and saved discovery.");
+            _index=Activator.CreateInstance(type,new object[]{new[]{_fire,_land,_water,_land},new[]{_map},new WorldSession(_path).Progress,"leafkit"});
+        }
+        [TearDown] public void TearDown()
+        { foreach(Object asset in new Object[]{_land,_water,_fire,_map})if(asset!=null)Object.DestroyImmediate(asset);if(File.Exists(_path))File.Delete(_path); }
+        [Test] public void CatalogDeduplicatesAndIncludesEveryFamilyWithStableNumbers()
+        { var entries=Entries();Assert.That(entries.Count,Is.EqualTo(3));Assert.That(Value(entries[0],"Number"),Is.EqualTo(1));Assert.That(Value(entries[0],"Id"),Is.EqualTo("aquafin")); }
+        [Test] public void StarterIsOwnedAndDiscoveredWhileSeenSpeciesRemainUnowned()
+        { Assert.That(Value(_index,"DiscoveredCount"),Is.EqualTo(2));Assert.That(Value(_index,"OwnedCount"),Is.EqualTo(1));Assert.That(Query("",-1,"Owned").Count,Is.EqualTo(1)); }
+        [Test] public void UnknownSpeciesCannotBeFoundByTheirHiddenNameOrId()
+        { Assert.That(Query("Flampio").Count,Is.Zero);var unknown=Query("",-1,"Undiscovered");Assert.That(unknown.Count,Is.EqualTo(1));Assert.That(Value(unknown[0],"DisplayName"),Is.EqualTo("Unknown creature"));Assert.That((IList)Value(unknown[0],"Forms"),Is.Empty); }
+        [Test] public void SearchCombinesCaseInsensitiveNameElementAndDiscoveryFilters()
+        { Assert.That(Query("  AQUA ",1,"Discovered").Count,Is.EqualTo(1));Assert.That(Query("aqua",0).Count,Is.Zero);Assert.That(Query("missing").Count,Is.Zero); }
+        [Test] public void ProducedFormsAndHabitatsUseExistingDefinitions()
+        { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(5));Assert.That(Value(forms[4],"Level"),Is.EqualTo(80));Assert.That(Value(forms[4],"Stage"),Is.EqualTo(5));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
+        [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
+        { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
+        [Test] public void CanonicalEncyclopediaIncludesAllFiftyFamiliesAnd225ActualProducedForms()
+        {
+            var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",catalog.Select(m=>"\""+m.Id+"\""))+"]}");
+            var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
+            Assert.That(index.Entries.Count,Is.EqualTo(50));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(225));
+            foreach(var entry in index.Entries)foreach(var form in entry.Forms)
+            {Assert.That(form.Front,Is.Not.Null);Assert.That(form.Back,Is.Not.Null);Assert.That(form.Front,Is.SameAs(entry.Monster.GetFrontForLevel(form.Level)));}
+        }
+        private IList Entries()=>(IList)Value(_index,"Entries");
+        private IList Query(string search,int element=-1,string filter="All")
+        { Type type=_index.GetType().Assembly.GetType("Aevareth.Adventure.CodexDiscovery");return (IList)_index.GetType().GetMethod("Query").Invoke(_index,new object[]{search,element,Enum.Parse(type,filter)}); }
+        private static object Value(object target,string name)=>target.GetType().GetProperty(name).GetValue(target);
+        private static MonsterDefinition Monster(string id,string name,MapElement element,int forms)
+        {var monster=ScriptableObject.CreateInstance<MonsterDefinition>();monster.Id=id;monster.DisplayName=name;monster.Element=element;monster.EvolutionFront=new Sprite[forms];return monster;}
+    }
+}

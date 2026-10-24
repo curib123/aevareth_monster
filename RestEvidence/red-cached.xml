@@ -1,0 +1,1703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="110" result="Failed(Child)" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.6384286">
+  <test-suite type="TestSuite" id="1000" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="1184" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.638429" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="2334" name="Aevareth.EditModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.EditModeTests.dll" runstate="Runnable" testcasecount="1184" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.593294" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="30384" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="2335" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="1184" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.574504" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="2336" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="1184" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.551980" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="2337" name="EditMode" fullname="Aevareth.Tests.EditMode" runstate="Runnable" testcasecount="1161" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.524514" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1615" name="MonsterRecoveryTests" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" testcasecount="110" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.489184" total="110" passed="0" failed="110" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1720" name="BackwardClockRebasesWithoutHealingThenRecoveryResumes" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.BackwardClockRebasesWithoutHealingThenRecoveryResumes" methodname="BackwardClockRebasesWithoutHealingThenRecoveryResumes" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="428303186" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.029272" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.BackwardClockRebasesWithoutHealingThenRecoveryResumes () [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:85
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1723" name="BattleParticipantPausesButReserveRecoversAndRetreatStartsANewCheckpoint" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.BattleParticipantPausesButReserveRecoversAndRetreatStartsANewCheckpoint" methodname="BattleParticipantPausesButReserveRecoversAndRetreatStartsANewCheckpoint" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1671787722" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.004448" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.BattleParticipantPausesButReserveRecoversAndRetreatStartsANewCheckpoint () [0x00049] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:120
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1716" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" testcasecount="100" result="Failed" site="Child" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.391858" total="100" passed="0" failed="100" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1616" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(1)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(1)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1222429089" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1617" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(2)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(2)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1536390549" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002062" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1618" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(3)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(3)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="781309460" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001880" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1619" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(4)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(4)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1943364744" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002005" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1620" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(5)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(5)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="329998540" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003368" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1621" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(6)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(6)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="748452977" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002421" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1622" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(7)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(7)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1393312323" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001849" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1623" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(8)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(8)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="953419369" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001925" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1624" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(9)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(9)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="274925783" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001851" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1625" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(10)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(10)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1878367368" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001773" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1626" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(11)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(11)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1942499013" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001832" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1627" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(12)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(12)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1658609307" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002916" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1628" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(13)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(13)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1722036469" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002838" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1629" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(14)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(14)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2038769632" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002375" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1630" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(15)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(15)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="611531640" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001928" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1631" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(16)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(16)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1951561731" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001877" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1632" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(17)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(17)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="851131886" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001782" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1633" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(18)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(18)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="530387254" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001944" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1634" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(19)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(19)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1659431978" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002746" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1635" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(20)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(20)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1482657559" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002203" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1636" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(21)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(21)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1050843907" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001980" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1637" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(22)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(22)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1236882018" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001824" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1638" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(23)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(23)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1806380196" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001884" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1639" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(24)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(24)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1820686871" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1640" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(25)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(25)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="123000182" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002013" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1641" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(26)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(26)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1702753759" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002672" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1642" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(27)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(27)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2069700162" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002464" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1643" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(28)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(28)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1053666507" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002020" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1644" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(29)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(29)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="280252483" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002004" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1645" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(30)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(30)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1403809464" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001849" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1646" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(31)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(31)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1102893589" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001794" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1647" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(32)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(32)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1604111509" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002136" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1648" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(33)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(33)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="602621293" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002347" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1649" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(34)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(34)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1185558777" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1650" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(35)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(35)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1769971774" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002668" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1651" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(36)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(36)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="98686690" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1652" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(37)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(37)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1055517491" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002236" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1653" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(38)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(38)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2032048026" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002257" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1654" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(39)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(39)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1583822381" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002566" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1655" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(40)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(40)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2013778420" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003062" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1656" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(41)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(41)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1998698666" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002216" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1657" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(42)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(42)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="185600099" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002275" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1658" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(43)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(43)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="325985757" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002377" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1659" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(44)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(44)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1168264665" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002213" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1660" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(45)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(45)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1970504741" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002354" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1661" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(46)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(46)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1354833245" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003393" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1662" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(47)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(47)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1336790088" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003534" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1663" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(48)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(48)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1921626399" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1664" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(49)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(49)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1309079644" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002819" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1665" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(50)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(50)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1428698764" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002444" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1666" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(51)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(51)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1572383339" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003738" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1667" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(52)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(52)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="623629090" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003270" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1668" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(53)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(53)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="51780835" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002432" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1669" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(54)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(54)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1934627828" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001983" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1670" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(55)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(55)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="32373053" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001884" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1671" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(56)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(56)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2133030718" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1672" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(57)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(57)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1877494000" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002275" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1673" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(58)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(58)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1108106236" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002338" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1674" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(59)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(59)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1820364562" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002268" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1675" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(60)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(60)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="774728428" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002623" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1676" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(61)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(61)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="826236462" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1677" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(62)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(62)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="339645816" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001981" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1678" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(63)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(63)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="673166886" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001844" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1679" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(64)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(64)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1018599966" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003144" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1680" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(65)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(65)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="775473779" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003546" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1681" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(66)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(66)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="338387504" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002416" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1682" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(67)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(67)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1055988014" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002480" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1683" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(68)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(68)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="536477692" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002342" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1684" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(69)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(69)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="268797858" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1685" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(70)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(70)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="512844950" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002772" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1686" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(71)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(71)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="896044240" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003052" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1687" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(72)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(72)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="966567507" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002885" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1688" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(73)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(73)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1094048520" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002452" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1689" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(74)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(74)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1793137205" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002487" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1690" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(75)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(75)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1631442540" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.004673" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1691" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(76)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(76)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="865243808" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003682" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1692" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(77)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(77)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="910896261" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002960" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1693" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(78)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(78)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="638115531" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002411" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1694" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(79)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(79)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1997665777" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003415" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1695" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(80)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(80)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="915650584" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002726" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1696" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(81)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(81)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="365963671" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002311" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1697" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(82)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(82)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="148073763" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001987" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1698" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(83)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(83)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1892070510" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001881" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1699" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(84)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(84)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="999037366" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1700" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(85)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(85)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1978909772" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001837" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1701" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(86)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(86)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="479264499" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002867" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1702" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(87)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(87)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1552330674" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002786" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1703" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(88)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(88)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="815477112" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.005475" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1704" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(89)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(89)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1153185724" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1705" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(90)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(90)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1784424703" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002269" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1706" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(91)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(91)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="368676337" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002119" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1707" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(92)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(92)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="2094894902" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002658" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1708" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(93)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(93)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="211683464" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002743" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1709" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(94)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(94)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="809093953" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002554" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1710" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(95)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(95)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1187541958" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003205" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1711" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(96)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(96)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1659052850" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003592" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1712" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(97)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(97)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1659916860" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003571" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1713" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(98)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(98)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1454869438" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002594" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1714" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(99)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(99)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="392790886" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.058632" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1715" name="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(100)" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(100)" methodname="EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1632117237" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.001806" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute (System.Int32 level) [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:54
+]]></stack-trace>
+                  </failure>
+                </test-case>
+              </test-suite>
+              <test-case id="1726" name="EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease" methodname="EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1912910358" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002529" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease () [0x00022] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:152
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1721" name="FailedRecoverySaveDoesNotPublishHpOrConsumeElapsedTime" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.FailedRecoverySaveDoesNotPublishHpOrConsumeElapsedTime" methodname="FailedRecoverySaveDoesNotPublishHpOrConsumeElapsedTime" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1257558470" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002950" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.FailedRecoverySaveDoesNotPublishHpOrConsumeElapsedTime () [0x00014] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:93
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1718" name="FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts" methodname="FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="405249994" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.003393" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts () [0x0001c] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:68
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1717" name="LegacyInjuryStartsNowAndRepeatedTimestampCannotHeal" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.LegacyInjuryStartsNowAndRepeatedTimestampCannotHeal" methodname="LegacyInjuryStartsNowAndRepeatedTimestampCannotHeal" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="984503150" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002241" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.LegacyInjuryStartsNowAndRepeatedTimestampCannotHeal () [0x00015] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:62
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1719" name="OfflineRecoveryIsCappedAndCannotBeAppliedTwiceOnReload" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.OfflineRecoveryIsCappedAndCannotBeAppliedTwiceOnReload" methodname="OfflineRecoveryIsCappedAndCannotBeAppliedTwiceOnReload" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="835964657" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002249" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.OfflineRecoveryIsCappedAndCannotBeAppliedTwiceOnReload () [0x00015] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:78
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1722" name="OldFarmAssignmentDoesNotPreventPartiallyHealedBattleEntry" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.OldFarmAssignmentDoesNotPreventPartiallyHealedBattleEntry" methodname="OldFarmAssignmentDoesNotPreventPartiallyHealedBattleEntry" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="199409694" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.017755" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.OldFarmAssignmentDoesNotPreventPartiallyHealedBattleEntry () [0x00027] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:104
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1724" name="RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury" methodname="RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="5808338" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002459" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury () [0x00018] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:131
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1725" name="ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp" fullname="Aevareth.Tests.EditMode.MonsterRecoveryTests.ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp" methodname="ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp" classname="Aevareth.Tests.EditMode.MonsterRecoveryTests" runstate="Runnable" seed="1550358566" result="Failed" start-time="2026-10-23 12:47:43Z" end-time="2026-10-23 12:47:43Z" duration="0.002536" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Recovery needs an injectable UTC clock for deterministic elapsed-time calculations.
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.EditMode.MonsterRecoveryTests.Session () [0x0002f] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:37
+at Aevareth.Tests.EditMode.MonsterRecoveryTests.ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp () [0x0001c] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\MonsterRecoveryTests.cs:141
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

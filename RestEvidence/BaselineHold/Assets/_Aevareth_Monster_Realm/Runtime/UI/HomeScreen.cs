@@ -1,0 +1,266 @@
+using System;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Shows the saved party at the end of setup and provides a way back.</summary>
+    public sealed class HomeScreen : MonoBehaviour
+    {
+        [SerializeField] private Text _characterName;
+        [SerializeField] private Text _starterName;
+        [SerializeField] private Text _identityLabel;
+        [SerializeField] private Image _characterPortrait;
+        [SerializeField] private Image _starterPortrait;
+        [SerializeField] private Sprite _wandererSprite;
+        [SerializeField] private Sprite _wayfarerSprite;
+        [SerializeField] private Sprite _leafkitSprite;
+        [SerializeField] private Sprite _aquafinSprite;
+        [SerializeField] private Sprite _flampioSprite;
+        [SerializeField] private Button _editPartyButton;
+        [SerializeField] private Button _companionsButton;
+        [SerializeField] private Button _exploreButton;
+        [SerializeField] private Button _returnToTitleButton;
+        [SerializeField] private Text _errorLabel;
+        [SerializeField] private CompanionCollectionView _collectionView;
+        [SerializeField] private MonsterCodexView _codexView;
+        [SerializeField] private Button _codexButton;
+        [SerializeField] private MonsterDefinition[] _monsterCatalog = Array.Empty<MonsterDefinition>();
+        [SerializeField] private string _characterScenePath =
+            "Assets/_Aevareth_Monster_Realm/Scenes/Character Creation/Character Creation.unity";
+        [SerializeField] private string _titleScenePath =
+            "Assets/_Aevareth_Monster_Realm/Scenes/Onboarding/Onboarding.unity";
+
+        private Button _listeningEditButton;
+        private Button _listeningExploreButton;
+        private Button _listeningTitleButton;
+        private Button _listeningCompanionsButton;
+        private Button _listeningCodexButton;
+        private bool _isLoading;
+
+        public CompanionCollectionView CollectionView => _collectionView;
+        public Button CollectionLaunchButton => _companionsButton;
+        public void ReportRecoveryError(string message) => ShowError(message);
+        public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+            (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
+            (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
+        public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;
+
+        public void RefreshPresentationModalState()
+        {
+            SetControlsInteractable(!_isLoading && !IsCollectionOpen);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
+        }
+
+        private void OnEnable()
+        {
+            BindButtons();
+            RefreshParty();
+        }
+
+        private void Start()
+        {
+            BindButtons();
+            RefreshParty();
+            if (TryGetComponent<HomeHubScreen>(out _)) return;
+            if (!IsCollectionOpen && EventSystem.current != null && _editPartyButton != null)
+                EventSystem.current.SetSelectedGameObject(_editPartyButton.gameObject);
+        }
+
+        private void OnDisable()
+        {
+            CloseCompanions();
+            if (_codexView != null) _codexView.Close();
+            UnbindButtons();
+        }
+
+        public void OpenCompanions()
+        {
+            if (_isLoading || IsCollectionOpen) return;
+            if (_collectionView == null)
+            {
+                ShowError("Your companions are unavailable. Please try again.");
+                return;
+            }
+            AppRoot root = GetRoot();
+            SetControlsInteractable(false);
+            ShowError(string.Empty);
+            _collectionView.Open(root.World, root.Profile.StarterId, _monsterCatalog,
+                RefreshParty, OnCollectionClosed);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
+        }
+
+        public void CloseCompanions()
+        {
+            if (_collectionView != null) _collectionView.Close();
+        }
+
+        public void OpenCodex()
+        {
+            if (_isLoading || IsCollectionOpen || _codexView == null) return;
+            AppRoot root=GetRoot();SetControlsInteractable(false);ShowError(string.Empty);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.Scroll.StopMovement();
+            _codexView.Open(root.World,root.Profile.StarterId,()=>
+            {
+                SetControlsInteractable(!_isLoading);
+                if (TryGetComponent<SanctuaryScreen>(out var currentFarm)) currentFarm.RefreshInputState();
+                if(isActiveAndEnabled&&EventSystem.current!=null&&_codexButton!=null)
+                    EventSystem.current.SetSelectedGameObject(_codexButton.gameObject);
+            });
+            if (farm != null) farm.RefreshInputState();
+        }
+
+        private void OnCollectionClosed()
+        {
+            SetControlsInteractable(!_isLoading);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshInputState();
+            if (isActiveAndEnabled && EventSystem.current != null && _companionsButton != null)
+                EventSystem.current.SetSelectedGameObject(_companionsButton.gameObject);
+        }
+
+        public void EditParty()
+        {
+            Navigate(_characterScenePath);
+        }
+
+        public void Explore()
+        {
+            Navigate("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+        }
+
+        public void ReturnToTitle()
+        {
+            Navigate(_titleScenePath);
+        }
+
+        public void RefreshParty()
+        {
+            AppRoot root = GetRoot();
+            JourneyProfile profile = root.Profile;
+            if (!root.World.TryUpdateRecovery(profile.StarterId, _monsterCatalog)) ShowError(root.World.LastError);
+            string character = "Choose your adventurer";
+            Sprite characterSprite = null;
+            switch (profile.CharacterId)
+            {
+                case "wanderer": character = "Wanderer"; characterSprite = _wandererSprite; break;
+                case "wayfarer": character = "Wayfarer"; characterSprite = _wayfarerSprite; break;
+            }
+            string starter = "Choose your companion";
+            Sprite starterSprite = null;
+            switch (profile.StarterId)
+            {
+                case "leafkit": starter = "Leafkit"; starterSprite = _leafkitSprite; break;
+                case "aquafin": starter = "Aquafin"; starterSprite = _aquafinSprite; break;
+                case "flampio": starter = "Flampio"; starterSprite = _flampioSprite; break;
+            }
+            MonsterDefinition active = root.World.GetActiveMonster(profile.StarterId, _monsterCatalog);
+            if (active != null)
+            {
+                starter = string.IsNullOrWhiteSpace(active.DisplayName) ? active.Id : active.DisplayName;
+                if (TryGetComponent<HomeHubScreen>(out _))
+                    starterSprite = active.GetFrontForLevel(root.World.Progress.GetMonsterLevel(active.Id));
+                // The original chosen companion retains its sanctuary portrait.
+                else if (active.Id != profile.StarterId || starterSprite == null)
+                    starterSprite = active.Front;
+            }
+            if (_identityLabel != null) _identityLabel.text = profile.HasCharacterDetails
+                ? $"{character} · Age {profile.CharacterAge}" : "Your next chapter starts here.";
+            if (_characterName != null) _characterName.text = profile.HasCharacterDetails ? profile.CharacterName : character;
+            if (_starterName != null) _starterName.text = starter;
+            SetPortrait(_characterPortrait, characterSprite);
+            SetPortrait(_starterPortrait, starterSprite);
+            if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshFarm();
+            if (TryGetComponent<HomeHubScreen>(out var hub)) hub.RefreshParty(root.World, active);
+            foreach (var gallery in GetComponentsInChildren<MonsterRestCollection>(true))
+                gallery.Bind(root.World, profile.StarterId, _monsterCatalog);
+        }
+
+        private static AppRoot GetRoot()
+        {
+            return AppRoot.Instance != null
+                ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
+        }
+
+        private static void SetPortrait(Image image, Sprite sprite)
+        {
+            if (image == null) return;
+            image.sprite = sprite;
+            image.enabled = sprite != null;
+        }
+
+        private void Navigate(string path)
+        {
+            if (_isLoading || IsCollectionOpen) return;
+            if (string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
+            {
+                ShowError("This screen is unavailable. Please try again.");
+                Debug.LogError($"Journey scene is not enabled in Build Settings: {path}", this);
+                return;
+            }
+
+            _isLoading = true;
+            SetControlsInteractable(false);
+            ShowError(string.Empty);
+            try
+            {
+                if (SceneManager.LoadSceneAsync(path, LoadSceneMode.Single) == null)
+                    throw new InvalidOperationException("Unity did not start loading the journey scene.");
+            }
+            catch (Exception exception)
+            {
+                _isLoading = false;
+                SetControlsInteractable(true);
+                ShowError("This screen could not open. Please try again.");
+                Debug.LogException(exception, this);
+            }
+        }
+
+        private void SetControlsInteractable(bool interactable)
+        {
+            foreach (var gallery in GetComponentsInChildren<MonsterRestCollection>(true)) gallery.SetControlsInteractable(interactable);
+            if (TryGetComponent<HomeHubScreen>(out var hub)) hub.SetControlsInteractable(interactable);
+            if (_editPartyButton != null) _editPartyButton.interactable = interactable;
+            if (_exploreButton != null) _exploreButton.interactable = interactable;
+            if (_returnToTitleButton != null) _returnToTitleButton.interactable = interactable;
+            if (_companionsButton != null) _companionsButton.interactable = interactable;
+            if (_codexButton != null) _codexButton.interactable = interactable;
+        }
+
+        private void ShowError(string message)
+        {
+            if (_errorLabel != null) _errorLabel.text = message;
+        }
+
+        private void BindButtons()
+        {
+            UnbindButtons();
+            _listeningEditButton = _editPartyButton;
+            _listeningExploreButton = _exploreButton;
+            _listeningCompanionsButton = _companionsButton;
+            _listeningCodexButton = _codexButton;
+            if (_listeningCodexButton != null) _listeningCodexButton.onClick.AddListener(OpenCodex);
+            if (_listeningCompanionsButton != null) _listeningCompanionsButton.onClick.AddListener(OpenCompanions);
+            if (_listeningExploreButton != null) _listeningExploreButton.onClick.AddListener(Explore);
+            if (_listeningEditButton != null) _listeningEditButton.onClick.AddListener(EditParty);
+            _listeningTitleButton = _returnToTitleButton;
+            if (_listeningTitleButton != null) _listeningTitleButton.onClick.AddListener(ReturnToTitle);
+        }
+
+        private void UnbindButtons()
+        {
+            if (_listeningEditButton != null) _listeningEditButton.onClick.RemoveListener(EditParty);
+            if (_listeningExploreButton != null) _listeningExploreButton.onClick.RemoveListener(Explore);
+            if (_listeningTitleButton != null) _listeningTitleButton.onClick.RemoveListener(ReturnToTitle);
+            if (_listeningCompanionsButton != null) _listeningCompanionsButton.onClick.RemoveListener(OpenCompanions);
+            if (_listeningCodexButton != null) _listeningCodexButton.onClick.RemoveListener(OpenCodex);
+            _listeningEditButton = _listeningTitleButton = null;
+            _listeningExploreButton = null;
+            _listeningCompanionsButton = null;
+            _listeningCodexButton = null;
+        }
+    }
+}

@@ -1,0 +1,126 @@
+{
+    "version": 11,
+    "currentMapId": "",
+    "completedNodes": [],
+    "storyFlags": [],
+    "capturedMonsterIds": [
+        "aerogryph",
+        "aquafin",
+        "auram",
+        "barkskip",
+        "bramblekin",
+        "broncalf",
+        "bronzeling",
+        "coilfin"
+    ],
+    "seenMonsterIds": [
+        "aerogryph",
+        "aquafin",
+        "auram",
+        "barkskip",
+        "bramblekin",
+        "broncalf",
+        "bronzeling",
+        "coilfin"
+    ],
+    "depletedWildNodes": [],
+    "coins": 0,
+    "currentNodes": [],
+    "activeMonsterId": "",
+    "monsterExperience": [],
+    "monsterHealth": [
+        {
+            "monsterId": "aerogryph",
+            "hp": 0
+        },
+        {
+            "monsterId": "aquafin",
+            "hp": 12
+        },
+        {
+            "monsterId": "auram",
+            "hp": 66
+        },
+        {
+            "monsterId": "barkskip",
+            "hp": 72
+        },
+        {
+            "monsterId": "bramblekin",
+            "hp": 72
+        },
+        {
+            "monsterId": "broncalf",
+            "hp": 72
+        },
+        {
+            "monsterId": "bronzeling",
+            "hp": 72
+        },
+        {
+            "monsterId": "coilfin",
+            "hp": 66
+        }
+    ],
+    "farmSlots": [
+        "",
+        "",
+        ""
+    ],
+    "statAllocations": [],
+    "learnedSkills": [],
+    "equippedSkills": [],
+    "skillUses": [],
+    "skillSeed": 0,
+    "monsterSkillSeeds": [],
+    "monsterRecovery": [
+        {
+            "monsterId": "aerogryph",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "aquafin",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "auram",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "barkskip",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "bramblekin",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "broncalf",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "bronzeling",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "coilfin",
+            "utcTicks": 639283604279873630,
+            "fraction": 0.0,
+            "inBattle": false
+        }
+    ]
+}

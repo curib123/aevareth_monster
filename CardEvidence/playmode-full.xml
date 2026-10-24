@@ -1,0 +1,1305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="132" result="Failed(Child)" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.0970332">
+  <test-suite type="TestSuite" id="1150" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.097033" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1143" name="Aevareth.PlayModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.PlayModeTests.dll" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.067839" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35160" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1144" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.062757" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1145" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.058816" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1146" name="PlayMode" fullname="Aevareth.Tests.PlayMode" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:59:59Z" duration="723.053828" total="132" passed="112" failed="20" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1001" name="AdventureFlowTests" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" testcasecount="90" result="Failed" site="Child" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:57:51Z" duration="595.116346" total="90" passed="77" failed="13" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1043" name="ActualBattleDiscoversItsSpeciesAfterRetreatAndSelectorReload" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ActualBattleDiscoversItsSpeciesAfterRetreatAndSelectorReload" methodname="ActualBattleDiscoversItsSpeciesAfterRetreatAndSelectorReload" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1324851774" result="Passed" start-time="2026-10-24 00:47:56Z" end-time="2026-10-24 00:48:33Z" duration="36.869967" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="AdjacentPointerTravelAnimatesBeforeSavingArrivalAndOpeningDialogue" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.AdjacentPointerTravelAnimatesBeforeSavingArrivalAndOpeningDialogue" methodname="AdjacentPointerTravelAnimatesBeforeSavingArrivalAndOpeningDialogue" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1638222597" result="Passed" start-time="2026-10-24 00:48:33Z" end-time="2026-10-24 00:48:38Z" duration="5.744127" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="AProgressionQueueProcessesTwoEvolutionsSequentiallyWithoutAwardingPreviewExp" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.AProgressionQueueProcessesTwoEvolutionsSequentiallyWithoutAwardingPreviewExp" methodname="AProgressionQueueProcessesTwoEvolutionsSequentiallyWithoutAwardingPreviewExp" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1770569242" result="Passed" start-time="2026-10-24 00:48:38Z" end-time="2026-10-24 00:48:58Z" duration="19.994835" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillGrass" methodname="BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="125417791" result="Passed" start-time="2026-10-24 00:48:58Z" end-time="2026-10-24 00:49:03Z" duration="5.121070" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillWater" methodname="BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="892561830" result="Passed" start-time="2026-10-24 00:49:03Z" end-time="2026-10-24 00:49:11Z" duration="7.290246" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" methodname="BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1485367444" result="Failed" start-time="2026-10-24 00:49:11Z" end-time="2026-10-24 00:49:16Z" duration="5.069020" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The pointer must resolve a strike even when an enemy passive restores HP on its response.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking>d__95.MoveNext () [0x002d7] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:916
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1053" name="BattleStageGroundingAir" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingAir" methodname="BattleStageGroundingAir" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1227962124" result="Passed" start-time="2026-10-24 00:49:16Z" end-time="2026-10-24 00:49:26Z" duration="10.460680" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="BattleStageGroundingDark" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingDark" methodname="BattleStageGroundingDark" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1251999080" result="Passed" start-time="2026-10-24 00:49:26Z" end-time="2026-10-24 00:49:36Z" duration="9.463823" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="BattleStageGroundingElectric" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingElectric" methodname="BattleStageGroundingElectric" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="506669928" result="Passed" start-time="2026-10-24 00:49:36Z" end-time="2026-10-24 00:49:45Z" duration="8.740396" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="BattleStageGroundingFire" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingFire" methodname="BattleStageGroundingFire" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1556931597" result="Passed" start-time="2026-10-24 00:49:45Z" end-time="2026-10-24 00:49:53Z" duration="8.834765" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="BattleStageGroundingIce" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingIce" methodname="BattleStageGroundingIce" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1370029189" result="Passed" start-time="2026-10-24 00:49:53Z" end-time="2026-10-24 00:50:02Z" duration="8.919263" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="BattleStageGroundingLight" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingLight" methodname="BattleStageGroundingLight" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="37842706" result="Passed" start-time="2026-10-24 00:50:02Z" end-time="2026-10-24 00:50:11Z" duration="9.152305" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="BattleStageGroundingPoison" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingPoison" methodname="BattleStageGroundingPoison" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="507178043" result="Passed" start-time="2026-10-24 00:50:11Z" end-time="2026-10-24 00:50:21Z" duration="9.453778" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="BattleStageGroundingPsychic" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStageGroundingPsychic" methodname="BattleStageGroundingPsychic" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1637525514" result="Passed" start-time="2026-10-24 00:50:21Z" end-time="2026-10-24 00:50:31Z" duration="9.641837" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="BattleStrikesMoveContactShadowsAndDisablingRestoresTheGroundedPose" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.BattleStrikesMoveContactShadowsAndDisablingRestoresTheGroundedPose" methodname="BattleStrikesMoveContactShadowsAndDisablingRestoresTheGroundedPose" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="560059755" result="Passed" start-time="2026-10-24 00:50:31Z" end-time="2026-10-24 00:50:38Z" duration="7.328448" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" methodname="CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="741138155" result="Failed" start-time="2026-10-24 00:50:38Z" end-time="2026-10-24 00:50:46Z" duration="7.851945" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 15 but was 7. Strings differ at index 0.
+  Expected: "Barkskip  Lv. 2"
+  But was:  "Flampio"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<CapturedCompanionCanBeSelectedReloadedAndUsedInTheNextBattle>d__121.MoveNext () [0x004b0] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1711
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1003" name="CodexCancelRestoresExactCollectionPanAndNavigationFocus" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexCancelRestoresExactCollectionPanAndNavigationFocus" methodname="CodexCancelRestoresExactCollectionPanAndNavigationFocus" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="547456201" result="Passed" start-time="2026-10-24 00:50:46Z" end-time="2026-10-24 00:50:47Z" duration="1.189145" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="CodexDirectionalFocusStaysInsideItsPageWithoutMovingTheHiddenCollection" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexDirectionalFocusStaysInsideItsPageWithoutMovingTheHiddenCollection" methodname="CodexDirectionalFocusStaysInsideItsPageWithoutMovingTheHiddenCollection" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1275287236" result="Passed" start-time="2026-10-24 00:50:47Z" end-time="2026-10-24 00:50:47Z" duration="0.395905" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="CodexExternalDisableReleasesHomeAndCanReopenWithoutDuplicateCards" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexExternalDisableReleasesHomeAndCanReopenWithoutDuplicateCards" methodname="CodexExternalDisableReleasesHomeAndCanReopenWithoutDuplicateCards" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="992280175" result="Failed" start-time="2026-10-24 00:50:47Z" end-time="2026-10-24 00:50:48Z" duration="0.353432" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 9
+  But was:  4
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<CodexExternalDisableReleasesHomeAndCanReopenWithoutDuplicateCards>d__6.MoveNext () [0x00136] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.Codex.cs:114
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1002" name="CodexFiltersAndProducedFormPreviewsLeaveEverySaveUnchanged" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexFiltersAndProducedFormPreviewsLeaveEverySaveUnchanged" methodname="CodexFiltersAndProducedFormPreviewsLeaveEverySaveUnchanged" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1969182471" result="Passed" start-time="2026-10-24 00:50:48Z" end-time="2026-10-24 00:50:48Z" duration="0.589366" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="CodexNativeDropdownConsumesCancelAndSelectsAnElementWithoutClosingTheScreen" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexNativeDropdownConsumesCancelAndSelectsAnElementWithoutClosingTheScreen" methodname="CodexNativeDropdownConsumesCancelAndSelectsAnElementWithoutClosingTheScreen" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1053764695" result="Passed" start-time="2026-10-24 00:50:48Z" end-time="2026-10-24 00:50:49Z" duration="0.925336" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="CodexPagingReusesCardsAndUnknownNameSearchHasAnHonestEmptyState" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexPagingReusesCardsAndUnknownNameSearchHasAnHonestEmptyState" methodname="CodexPagingReusesCardsAndUnknownNameSearchHasAnHonestEmptyState" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1537247908" result="Passed" start-time="2026-10-24 00:50:49Z" end-time="2026-10-24 00:50:50Z" duration="0.431378" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="CodexReadingButtonAdvancesOneVisiblePageWithoutSkippingText" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexReadingButtonAdvancesOneVisiblePageWithoutSkippingText" methodname="CodexReadingButtonAdvancesOneVisiblePageWithoutSkippingText" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="369736573" result="Passed" start-time="2026-10-24 00:50:50Z" end-time="2026-10-24 00:50:50Z" duration="0.460026" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="CodexSearchEndEditConsumesTheSameFrameCancelBeforeTheParentPollsIt" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CodexSearchEndEditConsumesTheSameFrameCancelBeforeTheParentPollsIt" methodname="CodexSearchEndEditConsumesTheSameFrameCancelBeforeTheParentPollsIt" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="423736323" result="Passed" start-time="2026-10-24 00:50:50Z" end-time="2026-10-24 00:50:50Z" duration="0.397135" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="CollectionScrollAndKeyboardSelectionStayInsideTheModalAndCancelRestoresFocus" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CollectionScrollAndKeyboardSelectionStayInsideTheModalAndCancelRestoresFocus" methodname="CollectionScrollAndKeyboardSelectionStayInsideTheModalAndCancelRestoresFocus" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1075266466" result="Passed" start-time="2026-10-24 00:50:50Z" end-time="2026-10-24 00:50:52Z" duration="1.230775" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards" methodname="CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1407564894" result="Passed" start-time="2026-10-24 00:50:52Z" end-time="2026-10-24 00:51:08Z" duration="16.641131" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery" methodname="DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="194969574" result="Failed" start-time="2026-10-24 00:51:08Z" end-time="2026-10-24 00:51:13Z" duration="4.596149" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 0
+  But was:  1
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery>d__120.MoveNext () [0x000a8] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1656
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1049" name="DirectBattleWithoutAnEncounterOffersPointerReturnToTheMap" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DirectBattleWithoutAnEncounterOffersPointerReturnToTheMap" methodname="DirectBattleWithoutAnEncounterOffersPointerReturnToTheMap" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="920620206" result="Passed" start-time="2026-10-24 00:51:13Z" end-time="2026-10-24 00:51:14Z" duration="0.947107" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="DisabledMapControllerBlocksFieldVisitsUntilItIsReenabled" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DisabledMapControllerBlocksFieldVisitsUntilItIsReenabled" methodname="DisabledMapControllerBlocksFieldVisitsUntilItIsReenabled" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1902751680" result="Passed" start-time="2026-10-24 00:51:14Z" end-time="2026-10-24 00:51:16Z" duration="1.772090" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="DisablingTheBattleOwnerStopsProgressionAndReopensItsFinalSummary" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DisablingTheBattleOwnerStopsProgressionAndReopensItsFinalSummary" methodname="DisablingTheBattleOwnerStopsProgressionAndReopensItsFinalSummary" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="349095920" result="Passed" start-time="2026-10-24 00:51:16Z" end-time="2026-10-24 00:51:29Z" duration="13.521015" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="DockDistinguishesKeyboardFocusFromCurrentDestination" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.DockDistinguishesKeyboardFocusFromCurrentDestination" methodname="DockDistinguishesKeyboardFocusFromCurrentDestination" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1569905203" result="Passed" start-time="2026-10-24 00:51:29Z" end-time="2026-10-24 00:51:30Z" duration="0.694764" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" methodname="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1159666539" result="Failed" start-time="2026-10-24 00:51:30Z" end-time="2026-10-24 00:51:35Z" duration="4.668394" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "Leaf Dart"
+  But was:  "Equipped move 25/25"
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor>d__125.MoveNext () [0x00220] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1795
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1085" name="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" methodname="ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1432995312" result="Failed" start-time="2026-10-24 00:51:35Z" end-time="2026-10-24 00:51:42Z" duration="7.183438" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "Bubble Shot"
+  But was:  "Equipped move 25/25"
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor>d__125.MoveNext () [0x00220] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1795
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1050" name="EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesGrass" methodname="EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1009787760" result="Passed" start-time="2026-10-24 00:51:42Z" end-time="2026-10-24 00:51:47Z" duration="5.492376" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesWater" methodname="EveryBattleStageKeepsBothCompanionsGroundedAcrossDisplayShapesWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1917276772" result="Passed" start-time="2026-10-24 00:51:47Z" end-time="2026-10-24 00:51:55Z" duration="7.823524" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldGrass" methodname="EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="2105592050" result="Passed" start-time="2026-10-24 00:51:55Z" end-time="2026-10-24 00:51:57Z" duration="2.089120" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldWater" methodname="EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1924731994" result="Passed" start-time="2026-10-24 00:51:57Z" end-time="2026-10-24 00:52:01Z" duration="4.061231" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteGrass" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteGrass" methodname="EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteGrass" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="686491277" result="Passed" start-time="2026-10-24 00:52:01Z" end-time="2026-10-24 00:52:04Z" duration="3.041282" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteWater" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteWater" methodname="EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteWater" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1954569496" result="Passed" start-time="2026-10-24 00:52:04Z" end-time="2026-10-24 00:52:09Z" duration="4.902457" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard" methodname="EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="925859850" result="Failed" label="Error" start-time="2026-10-24 00:52:09Z" end-time="2026-10-24 00:52:10Z" duration="0.539851" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[  at Aevareth.Tests.PlayMode.AdventureFlowTests+<EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard>d__116.MoveNext () [0x00093] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1592 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1088" name="ExhaustedSkillsStayVisibleAndRetreatReturnsHome" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ExhaustedSkillsStayVisibleAndRetreatReturnsHome" methodname="ExhaustedSkillsStayVisibleAndRetreatReturnsHome" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="753805418" result="Failed" start-time="2026-10-24 00:52:10Z" end-time="2026-10-24 00:52:17Z" duration="6.844177" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<ExhaustedSkillsStayVisibleAndRetreatReturnsHome>d__128.MoveNext () [0x0011e] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1887
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1069" name="ExploreTabScrollsWithoutSavingAndTravelsOnTheFieldTrailBeforeCompletingDialogue" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.ExploreTabScrollsWithoutSavingAndTravelsOnTheFieldTrailBeforeCompletingDialogue" methodname="ExploreTabScrollsWithoutSavingAndTravelsOnTheFieldTrailBeforeCompletingDialogue" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1872104326" result="Passed" start-time="2026-10-24 00:52:17Z" end-time="2026-10-24 00:52:22Z" duration="5.642623" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="FailedAutomaticRecoveryKeepsInjuryVisibleAndCanBeRetried" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.FailedAutomaticRecoveryKeepsInjuryVisibleAndCanBeRetried" methodname="FailedAutomaticRecoveryKeepsInjuryVisibleAndCanBeRetried" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="61613739" result="Passed" start-time="2026-10-24 00:52:22Z" end-time="2026-10-24 00:52:23Z" duration="0.923725" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce" methodname="FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="486583397" result="Passed" start-time="2026-10-24 00:52:23Z" end-time="2026-10-24 00:52:28Z" duration="5.265323" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="FieldJournalAndGuideKeepWayfindingReadOnlyAndCurrentActionDispatchesOnce" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.FieldJournalAndGuideKeepWayfindingReadOnlyAndCurrentActionDispatchesOnce" methodname="FieldJournalAndGuideKeepWayfindingReadOnlyAndCurrentActionDispatchesOnce" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="812283950" result="Passed" start-time="2026-10-24 00:52:28Z" end-time="2026-10-24 00:52:30Z" duration="1.839922" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" methodname="FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="446517056" result="Passed" start-time="2026-10-24 00:52:30Z" end-time="2026-10-24 00:54:03Z" duration="92.949857" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="GuardianVictoryUnlocksTheNextWorldAndCompletedWorldsCanBeRevisited" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.GuardianVictoryUnlocksTheNextWorldAndCompletedWorldsCanBeRevisited" methodname="GuardianVictoryUnlocksTheNextWorldAndCompletedWorldsCanBeRevisited" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1830197901" result="Passed" start-time="2026-10-24 00:54:03Z" end-time="2026-10-24 00:54:20Z" duration="16.429239" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="HighlightedStopsStayVisibleThroughAnAutomaticWalkingJourneyWithoutManualFocus" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HighlightedStopsStayVisibleThroughAnAutomaticWalkingJourneyWithoutManualFocus" methodname="HighlightedStopsStayVisibleThroughAnAutomaticWalkingJourneyWithoutManualFocus" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1155402278" result="Passed" start-time="2026-10-24 00:54:20Z" end-time="2026-10-24 00:54:24Z" duration="4.391820" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="HomeCardsWakeAutomaticallyAndSaveTheirRecoveredHp" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeCardsWakeAutomaticallyAndSaveTheirRecoveredHp" methodname="HomeCardsWakeAutomaticallyAndSaveTheirRecoveredHp" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="787244367" result="Passed" start-time="2026-10-24 00:54:24Z" end-time="2026-10-24 00:54:26Z" duration="2.211557" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="HomeCollectionCloseImmediatelyRestoresCollectionInputBeforeTheNextFrame" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeCollectionCloseImmediatelyRestoresCollectionInputBeforeTheNextFrame" methodname="HomeCollectionCloseImmediatelyRestoresCollectionInputBeforeTheNextFrame" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1390101128" result="Passed" start-time="2026-10-24 00:54:26Z" end-time="2026-10-24 00:54:27Z" duration="0.464933" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="HomeCollectionClosesWithEscapeWithoutChangingProgress" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeCollectionClosesWithEscapeWithoutChangingProgress" methodname="HomeCollectionClosesWithEscapeWithoutChangingProgress" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1594330340" result="Passed" start-time="2026-10-24 00:54:27Z" end-time="2026-10-24 00:54:27Z" duration="0.399838" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="HomeCollectionOpensForStarterAndRestoresNavigationWhenClosed" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeCollectionOpensForStarterAndRestoresNavigationWhenClosed" methodname="HomeCollectionOpensForStarterAndRestoresNavigationWhenClosed" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="396243868" result="Passed" start-time="2026-10-24 00:54:27Z" end-time="2026-10-24 00:54:27Z" duration="0.384746" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="HomeHpRecoveryPreservesFiniteMoveUses" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeHpRecoveryPreservesFiniteMoveUses" methodname="HomeHpRecoveryPreservesFiniteMoveUses" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="405046102" result="Passed" start-time="2026-10-24 00:54:27Z" end-time="2026-10-24 00:54:28Z" duration="0.785048" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="HomeHubSettingsBlockBackgroundTabChangesAndRestoreFocus" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeHubSettingsBlockBackgroundTabChangesAndRestoreFocus" methodname="HomeHubSettingsBlockBackgroundTabChangesAndRestoreFocus" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1657755165" result="Passed" start-time="2026-10-24 00:54:28Z" end-time="2026-10-24 00:54:29Z" duration="0.429685" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress" methodname="HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="976699136" result="Passed" start-time="2026-10-24 00:54:29Z" end-time="2026-10-24 00:54:30Z" duration="0.930119" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="HomeRestCardsPreserveInjuriesAndSelectionAcrossReload" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.HomeRestCardsPreserveInjuriesAndSelectionAcrossReload" methodname="HomeRestCardsPreserveInjuriesAndSelectionAcrossReload" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="419599815" result="Passed" start-time="2026-10-24 00:54:30Z" end-time="2026-10-24 00:54:30Z" duration="0.722079" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="InlineBattleNavigationReachesAllCardsAndVisibleActions" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.InlineBattleNavigationReachesAllCardsAndVisibleActions" methodname="InlineBattleNavigationReachesAllCardsAndVisibleActions" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1948968235" result="Failed" start-time="2026-10-24 00:54:30Z" end-time="2026-10-24 00:54:35Z" duration="4.549456" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: same as <BattleMoveButton2 (UnityEngine.GameObject)>
+  But was:  <BattleMoveButton1 (UnityEngine.GameObject)>
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<InlineBattleNavigationReachesAllCardsAndVisibleActions>d__126.MoveNext () [0x000e5] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1840
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1087" name="InlineNavigationStillReachesCaptureAfterCompletingAMove" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.InlineNavigationStillReachesCaptureAfterCompletingAMove" methodname="InlineNavigationStillReachesCaptureAfterCompletingAMove" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1724041408" result="Failed" start-time="2026-10-24 00:54:35Z" end-time="2026-10-24 00:54:40Z" duration="4.822114" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Navigating the actions must not advance combat.
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<InlineNavigationStillReachesCaptureAfterCompletingAMove>d__127.MoveNext () [0x001ce] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1871
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1064" name="LockedAndNonAdjacentStopsRejectTapsWithoutMovingOrOpeningAnEvent" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.LockedAndNonAdjacentStopsRejectTapsWithoutMovingOrOpeningAnEvent" methodname="LockedAndNonAdjacentStopsRejectTapsWithoutMovingOrOpeningAnEvent" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1007549750" result="Passed" start-time="2026-10-24 00:54:40Z" end-time="2026-10-24 00:54:43Z" duration="3.613592" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="MapMonstersSelectionPersistsAndCollectionCancelPreservesTheOpenField" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.MapMonstersSelectionPersistsAndCollectionCancelPreservesTheOpenField" methodname="MapMonstersSelectionPersistsAndCollectionCancelPreservesTheOpenField" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1680506215" result="Passed" start-time="2026-10-24 00:54:43Z" end-time="2026-10-24 00:54:47Z" duration="3.304091" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="NativeVfxAllSkillsReuseSamplingBuffersWithinTheParticleBudget" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.NativeVfxAllSkillsReuseSamplingBuffersWithinTheParticleBudget" methodname="NativeVfxAllSkillsReuseSamplingBuffersWithinTheParticleBudget" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1720540393" result="Passed" start-time="2026-10-24 00:54:47Z" end-time="2026-10-24 00:54:58Z" duration="11.003675" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[NATIVE_METRICS grass-leaf-dart peak=68 bytes=0 us=193.63
+NATIVE_METRICS grass-vine-lash peak=84 bytes=0 us=220.08
+NATIVE_METRICS grass-grove-focus peak=84 bytes=0 us=236.91
+NATIVE_METRICS grass-root-aegis peak=92 bytes=0 us=270.91
+NATIVE_METRICS grass-thornbind peak=68 bytes=0 us=236.70
+NATIVE_METRICS grass-verdant-surge peak=112 bytes=0 us=282.45
+NATIVE_METRICS water-bubble-shot peak=68 bytes=0 us=193.60
+NATIVE_METRICS water-aqua-slash peak=84 bytes=0 us=243.34
+NATIVE_METRICS water-tide-focus peak=84 bytes=0 us=268.59
+NATIVE_METRICS water-aqua-wall peak=92 bytes=0 us=266.72
+NATIVE_METRICS water-undertow peak=68 bytes=0 us=195.03
+NATIVE_METRICS water-tidal-wave peak=112 bytes=0 us=301.33
+NATIVE_METRICS fire-ember-shot peak=68 bytes=0 us=202.54
+NATIVE_METRICS fire-blazing-claw peak=84 bytes=0 us=255.30
+NATIVE_METRICS fire-kindle peak=84 bytes=0 us=250.23
+NATIVE_METRICS fire-flame-ward peak=92 bytes=0 us=260.24
+NATIVE_METRICS fire-scorch peak=68 bytes=0 us=220.12
+NATIVE_METRICS fire-inferno-wave peak=112 bytes=0 us=297.25
+NATIVE_METRICS air-gale-dart peak=68 bytes=0 us=210.36
+NATIVE_METRICS air-sky-talon peak=84 bytes=0 us=249.65
+NATIVE_METRICS air-tailwind peak=84 bytes=0 us=272.45
+NATIVE_METRICS air-wind-veil peak=92 bytes=0 us=275.27
+NATIVE_METRICS air-vacuum-bind peak=68 bytes=0 us=207.37
+NATIVE_METRICS air-tempest-spiral peak=112 bytes=0 us=312.82
+NATIVE_METRICS electric-spark-bolt peak=68 bytes=0 us=202.61
+NATIVE_METRICS electric-thunder-claw peak=84 bytes=0 us=235.79
+NATIVE_METRICS electric-overcharge peak=84 bytes=0 us=242.35
+NATIVE_METRICS electric-static-barrier peak=92 bytes=0 us=269.22
+NATIVE_METRICS electric-voltage-drain peak=68 bytes=0 us=198.34
+NATIVE_METRICS electric-storm-lance peak=112 bytes=0 us=325.02
+NATIVE_METRICS ice-frost-shard peak=68 bytes=0 us=210.14
+NATIVE_METRICS ice-glacier-fang peak=84 bytes=0 us=394.36
+NATIVE_METRICS ice-rime-guard peak=84 bytes=0 us=245.60
+NATIVE_METRICS ice-ice-shield peak=92 bytes=0 us=251.53
+NATIVE_METRICS ice-cold-snap peak=68 bytes=0 us=206.05
+NATIVE_METRICS ice-frost-destruction peak=112 bytes=0 us=290.31
+NATIVE_METRICS light-radiant-ray peak=68 bytes=0 us=199.75
+NATIVE_METRICS light-dawn-strike peak=84 bytes=0 us=241.02
+NATIVE_METRICS light-beacon-focus peak=84 bytes=0 us=261.19
+NATIVE_METRICS light-halo-shield peak=92 bytes=0 us=255.73
+NATIVE_METRICS light-dazzle peak=68 bytes=0 us=219.48
+NATIVE_METRICS light-solar-chorus peak=112 bytes=0 us=293.74
+NATIVE_METRICS dark-dark-sphere peak=68 bytes=0 us=219.76
+NATIVE_METRICS dark-night-slash peak=84 bytes=0 us=263.68
+NATIVE_METRICS dark-umbral-focus peak=84 bytes=0 us=260.80
+NATIVE_METRICS dark-night-mantle peak=92 bytes=0 us=272.50
+NATIVE_METRICS dark-dread-mark peak=68 bytes=0 us=205.96
+NATIVE_METRICS dark-eclipse-collapse peak=112 bytes=0 us=327.20
+NATIVE_METRICS poison-venom-dart peak=68 bytes=0 us=211.26
+NATIVE_METRICS poison-toxic-fang peak=84 bytes=0 us=252.76
+NATIVE_METRICS poison-fungal-guard peak=84 bytes=0 us=276.05
+NATIVE_METRICS poison-spore-shield peak=92 bytes=0 us=303.17
+NATIVE_METRICS poison-virulent-bloom peak=68 bytes=0 us=211.07
+NATIVE_METRICS poison-miasma-burst peak=112 bytes=0 us=311.32
+NATIVE_METRICS psychic-mind-bolt peak=68 bytes=0 us=222.70
+NATIVE_METRICS psychic-astral-palm peak=84 bytes=0 us=260.16
+NATIVE_METRICS psychic-clairvoyance peak=84 bytes=0 us=256.14
+NATIVE_METRICS psychic-psycho-shield peak=92 bytes=0 us=287.99
+NATIVE_METRICS psychic-mind-fracture peak=68 bytes=0 us=234.71
+NATIVE_METRICS psychic-astral-singularity peak=112 bytes=0 us=335.62
+NATIVE_METRICS grass-seed-lance peak=68 bytes=0 us=233.54
+NATIVE_METRICS grass-bramble-feast peak=84 bytes=0 us=274.23
+NATIVE_METRICS grass-earthguard peak=84 bytes=0 us=259.92
+NATIVE_METRICS grass-cleansing-grove peak=92 bytes=0 us=298.04
+NATIVE_METRICS grass-eroding-roots peak=68 bytes=0 us=214.16
+NATIVE_METRICS grass-worldroot-rupture peak=112 bytes=0 us=323.16
+NATIVE_METRICS water-pressure-needle peak=68 bytes=0 us=226.77
+NATIVE_METRICS water-leeching-current peak=84 bytes=0 us=255.66
+NATIVE_METRICS water-deepwater-guard peak=84 bytes=0 us=275.24
+NATIVE_METRICS water-purifying-tide peak=92 bytes=0 us=278.14
+NATIVE_METRICS water-eroding-rain peak=68 bytes=0 us=215.71
+NATIVE_METRICS water-abyssal-rupture peak=112 bytes=0 us=319.56
+NATIVE_METRICS fire-cinder-lance peak=68 bytes=0 us=193.11
+NATIVE_METRICS fire-phoenix-fang peak=84 bytes=0 us=251.22
+NATIVE_METRICS fire-furnace-focus peak=84 bytes=0 us=260.93
+NATIVE_METRICS fire-ash-renewal peak=92 bytes=0 us=287.93
+NATIVE_METRICS fire-molten-armor peak=68 bytes=0 us=215.79
+NATIVE_METRICS fire-caldera-rupture peak=112 bytes=0 us=317.06
+NATIVE_METRICS air-vacuum-needle peak=68 bytes=0 us=220.17
+NATIVE_METRICS air-siphon-talon peak=84 bytes=0 us=249.37
+NATIVE_METRICS air-cloudguard peak=84 bytes=0 us=265.57
+NATIVE_METRICS air-clear-skies peak=92 bytes=0 us=293.30
+NATIVE_METRICS air-shearing-gust peak=68 bytes=0 us=223.97
+NATIVE_METRICS air-heavens-divide peak=112 bytes=0 us=320.64
+NATIVE_METRICS electric-arc-needle peak=68 bytes=0 us=212.67
+NATIVE_METRICS electric-battery-bite peak=84 bytes=0 us=260.38
+NATIVE_METRICS electric-circuit-guard peak=84 bytes=0 us=263.76
+NATIVE_METRICS electric-grounding-ward peak=92 bytes=0 us=269.94
+NATIVE_METRICS electric-ion-corrosion peak=68 bytes=0 us=212.31
+NATIVE_METRICS electric-thunderbreak peak=112 bytes=0 us=322.10
+NATIVE_METRICS ice-permafrost-lance peak=68 bytes=0 us=210.42
+NATIVE_METRICS ice-rime-leech peak=84 bytes=0 us=258.06
+NATIVE_METRICS ice-crystal-focus peak=84 bytes=0 us=270.10
+NATIVE_METRICS ice-thawing-ward peak=92 bytes=0 us=271.16
+NATIVE_METRICS ice-brittle-armor peak=68 bytes=0 us=230.81
+NATIVE_METRICS ice-glacial-rupture peak=112 bytes=0 us=330.97
+NATIVE_METRICS light-prismatic-needle peak=68 bytes=0 us=207.71
+NATIVE_METRICS light-dawn-renewal peak=84 bytes=0 us=262.92
+NATIVE_METRICS light-sunward-guard peak=84 bytes=0 us=250.70
+NATIVE_METRICS light-purifying-halo peak=92 bytes=0 us=279.12
+NATIVE_METRICS light-revealing-ray peak=68 bytes=0 us=211.10
+NATIVE_METRICS light-daybreak-judgment peak=112 bytes=0 us=298.07
+NATIVE_METRICS dark-shadow-needle peak=68 bytes=0 us=218.96
+NATIVE_METRICS dark-night-feast peak=84 bytes=0 us=262.94
+NATIVE_METRICS dark-veiled-guard peak=84 bytes=0 us=293.24
+NATIVE_METRICS dark-void-cleansing peak=92 bytes=0 us=271.83
+NATIVE_METRICS dark-hollow-armor peak=68 bytes=0 us=238.12
+NATIVE_METRICS dark-oblivion-rupture peak=112 bytes=0 us=347.79
+NATIVE_METRICS poison-caustic-needle peak=68 bytes=0 us=218.17
+NATIVE_METRICS poison-parasitic-fang peak=84 bytes=0 us=257.74
+NATIVE_METRICS poison-venom-focus peak=84 bytes=0 us=265.09
+NATIVE_METRICS poison-antidote-ward peak=92 bytes=0 us=278.48
+NATIVE_METRICS poison-corrosive-bloom peak=68 bytes=0 us=219.29
+NATIVE_METRICS poison-plague-rupture peak=112 bytes=0 us=323.44
+NATIVE_METRICS psychic-thought-needle peak=68 bytes=0 us=218.79
+NATIVE_METRICS psychic-essence-palm peak=84 bytes=0 us=271.65
+NATIVE_METRICS psychic-mindguard peak=84 bytes=0 us=261.76
+NATIVE_METRICS psychic-lucid-ward peak=92 bytes=0 us=292.38
+NATIVE_METRICS psychic-fractured-armor peak=68 bytes=0 us=225.72
+NATIVE_METRICS psychic-reality-break peak=112 bytes=0 us=338.65
+]]></output>
+              </test-case>
+              <test-case id="1019" name="NativeVfxAudioUsesThreeReusableIndependentVoicesAndMuteStopsThem" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.NativeVfxAudioUsesThreeReusableIndependentVoicesAndMuteStopsThem" methodname="NativeVfxAudioUsesThreeReusableIndependentVoicesAndMuteStopsThem" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="315422906" result="Passed" start-time="2026-10-24 00:54:58Z" end-time="2026-10-24 00:55:03Z" duration="5.704175" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="NativeVfxReducedMotionFreezesTheAnimatedGlyphAndClearsEveryLayerOnTargetLoss" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.NativeVfxReducedMotionFreezesTheAnimatedGlyphAndClearsEveryLayerOnTargetLoss" methodname="NativeVfxReducedMotionFreezesTheAnimatedGlyphAndClearsEveryLayerOnTargetLoss" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="309189384" result="Passed" start-time="2026-10-24 00:55:03Z" end-time="2026-10-24 00:55:09Z" duration="5.427290" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="NativeVfxUltimateUsesAStageOnlyCameraAndRestoresWithoutSaving" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.NativeVfxUltimateUsesAStageOnlyCameraAndRestoresWithoutSaving" methodname="NativeVfxUltimateUsesAStageOnlyCameraAndRestoresWithoutSaving" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1839473676" result="Passed" start-time="2026-10-24 00:55:09Z" end-time="2026-10-24 00:55:15Z" duration="6.393816" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="NativeWheelAndDragCannotMoveTheGameControlledExplorationCameraOrSavedPlayer" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.NativeWheelAndDragCannotMoveTheGameControlledExplorationCameraOrSavedPlayer" methodname="NativeWheelAndDragCannotMoveTheGameControlledExplorationCameraOrSavedPlayer" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="363554611" result="Passed" start-time="2026-10-24 00:55:15Z" end-time="2026-10-24 00:55:17Z" duration="2.170924" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="OptionalBranchAndReturnRemainTappableWithoutAnyManualCameraFocus" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.OptionalBranchAndReturnRemainTappableWithoutAnyManualCameraFocus" methodname="OptionalBranchAndReturnRemainTappableWithoutAnyManualCameraFocus" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1281376753" result="Passed" start-time="2026-10-24 00:55:17Z" end-time="2026-10-24 00:55:33Z" duration="15.603634" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" methodname="PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="254578165" result="Failed" start-time="2026-10-24 00:55:33Z" end-time="2026-10-24 00:55:38Z" duration="4.697345" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: less than 78
+  But was:  78
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture>d__76.MoveNext () [0x00294] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:507
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1074" name="PointerBossEncounterDisablesCaptureAndRetreatPreservesItsSavedLocation" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerBossEncounterDisablesCaptureAndRetreatPreservesItsSavedLocation" methodname="PointerBossEncounterDisablesCaptureAndRetreatPreservesItsSavedLocation" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="482667829" result="Passed" start-time="2026-10-24 00:55:38Z" end-time="2026-10-24 00:55:44Z" duration="6.048723" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1048" name="PointerRegionSwitchChangesArtAndFiveSpeciesPoolsAndRestoresTheSavedRegion" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerRegionSwitchChangesArtAndFiveSpeciesPoolsAndRestoresTheSavedRegion" methodname="PointerRegionSwitchChangesArtAndFiveSpeciesPoolsAndRestoresTheSavedRegion" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="655508950" result="Passed" start-time="2026-10-24 00:55:44Z" end-time="2026-10-24 00:55:53Z" duration="9.001267" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap" methodname="PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1646927904" result="Passed" start-time="2026-10-24 00:55:53Z" end-time="2026-10-24 00:56:01Z" duration="8.293668" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="PointerWildCaptureEitherSavesTheSpeciesOrRetaliatesBeforeRetreat" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.PointerWildCaptureEitherSavesTheSpeciesOrRetaliatesBeforeRetreat" methodname="PointerWildCaptureEitherSavesTheSpeciesOrRetaliatesBeforeRetreat" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1621076323" result="Passed" start-time="2026-10-24 00:56:01Z" end-time="2026-10-24 00:56:08Z" duration="7.291239" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="RestCardDirectionalNavigationCanReachUpperAndLowerHomeControls" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.RestCardDirectionalNavigationCanReachUpperAndLowerHomeControls" methodname="RestCardDirectionalNavigationCanReachUpperAndLowerHomeControls" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1049157874" result="Passed" start-time="2026-10-24 00:56:08Z" end-time="2026-10-24 00:56:09Z" duration="0.448494" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="RestCardsBlockInputDuringCollectionAndRestoreItImmediately" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.RestCardsBlockInputDuringCollectionAndRestoreItImmediately" methodname="RestCardsBlockInputDuringCollectionAndRestoreItImmediately" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="839166254" result="Passed" start-time="2026-10-24 00:56:09Z" end-time="2026-10-24 00:56:09Z" duration="0.318930" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="SharedHomeCardsSelectAndPersistTheActualCompanion" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.SharedHomeCardsSelectAndPersistTheActualCompanion" methodname="SharedHomeCardsSelectAndPersistTheActualCompanion" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="2111984610" result="Passed" start-time="2026-10-24 00:56:09Z" end-time="2026-10-24 00:56:10Z" duration="0.712441" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" methodname="SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1124914691" result="Failed" start-time="2026-10-24 00:56:10Z" end-time="2026-10-24 00:56:14Z" duration="4.660801" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 24
+  But was:  25
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<SkillKeyboardCancelAndInterruptedAnimationRestoreUsableControls>d__129.MoveNext () [0x00205] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:1916
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1024" name="SkippingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.SkippingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward" methodname="SkippingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1910358422" result="Passed" start-time="2026-10-24 00:56:14Z" end-time="2026-10-24 00:56:28Z" duration="13.336230" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="StarterSharedCardsKeepSelectionAndConfirmationInSync" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.StarterSharedCardsKeepSelectionAndConfirmationInSync" methodname="StarterSharedCardsKeepSelectionAndConfirmationInSync" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1257433254" result="Failed" start-time="2026-10-24 00:56:28Z" end-time="2026-10-24 00:56:44Z" duration="16.037444" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The requested adventure scene should become active: Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.AdventureFlowTests+<WaitFor>d__182.MoveNext () [0x0005b] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\AdventureFlowTests.cs:2637
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1090" name="VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle" methodname="VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1015871337" result="Passed" start-time="2026-10-24 00:56:44Z" end-time="2026-10-24 00:57:15Z" duration="31.312989" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="WorldAtlasCompanionsPreserveTheManuallyPannedCamera" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldAtlasCompanionsPreserveTheManuallyPannedCamera" methodname="WorldAtlasCompanionsPreserveTheManuallyPannedCamera" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="449218056" result="Passed" start-time="2026-10-24 00:57:15Z" end-time="2026-10-24 00:57:16Z" duration="0.822311" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="WorldAtlasNativeDragOverRealmAndTerrainMovesBothAxesWithoutChoosingOrSaving" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldAtlasNativeDragOverRealmAndTerrainMovesBothAxesWithoutChoosingOrSaving" methodname="WorldAtlasNativeDragOverRealmAndTerrainMovesBothAxesWithoutChoosingOrSaving" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1277080941" result="Passed" start-time="2026-10-24 00:57:16Z" end-time="2026-10-24 00:57:17Z" duration="0.569073" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="WorldAtlasPointerInspectionOfPartiallyVisibleLockedRealmNeverSnapsTheCamera" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldAtlasPointerInspectionOfPartiallyVisibleLockedRealmNeverSnapsTheCamera" methodname="WorldAtlasPointerInspectionOfPartiallyVisibleLockedRealmNeverSnapsTheCamera" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="744834702" result="Passed" start-time="2026-10-24 00:57:17Z" end-time="2026-10-24 00:57:17Z" duration="0.446993" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="WorldSelectionAnimatesBeforeCommitAndDisableRollsTheAvatarBack" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldSelectionAnimatesBeforeCommitAndDisableRollsTheAvatarBack" methodname="WorldSelectionAnimatesBeforeCommitAndDisableRollsTheAvatarBack" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="905842638" result="Passed" start-time="2026-10-24 00:57:17Z" end-time="2026-10-24 00:57:19Z" duration="1.695300" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="WorldSelectionKeyboardRevealsTheLastRealmWithoutUnlockingOrSavingIt" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldSelectionKeyboardRevealsTheLastRealmWithoutUnlockingOrSavingIt" methodname="WorldSelectionKeyboardRevealsTheLastRealmWithoutUnlockingOrSavingIt" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1185279598" result="Passed" start-time="2026-10-24 00:57:19Z" end-time="2026-10-24 00:57:19Z" duration="0.461920" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1038" name="WorldSelectionStartsWithTenWorldStatesAndReadOnlyHoverFocusPreviews" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldSelectionStartsWithTenWorldStatesAndReadOnlyHoverFocusPreviews" methodname="WorldSelectionStartsWithTenWorldStatesAndReadOnlyHoverFocusPreviews" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1785596217" result="Passed" start-time="2026-10-24 00:57:19Z" end-time="2026-10-24 00:57:20Z" duration="0.474622" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="WorldUnlockAnimatedRevealFinishesAndReturnsWithoutMovingThePlayer" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockAnimatedRevealFinishesAndReturnsWithoutMovingThePlayer" methodname="WorldUnlockAnimatedRevealFinishesAndReturnsWithoutMovingThePlayer" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1034578137" result="Passed" start-time="2026-10-24 00:57:20Z" end-time="2026-10-24 00:57:28Z" duration="7.939181" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="WorldUnlockEscapeConsumesCancelAndLeavesExplorationOpen" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockEscapeConsumesCancelAndLeavesExplorationOpen" methodname="WorldUnlockEscapeConsumesCancelAndLeavesExplorationOpen" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="759976050" result="Passed" start-time="2026-10-24 00:57:28Z" end-time="2026-10-24 00:57:31Z" duration="3.797143" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="WorldUnlockFailedAcknowledgmentStillReturnsToFieldAndKeepsTheUnlock" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockFailedAcknowledgmentStillReturnsToFieldAndKeepsTheUnlock" methodname="WorldUnlockFailedAcknowledgmentStillReturnsToFieldAndKeepsTheUnlock" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="1736210595" result="Passed" start-time="2026-10-24 00:57:31Z" end-time="2026-10-24 00:57:35Z" duration="3.733010" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="WorldUnlockInterruptedByDisableRemainsPendingAndCanBeSkippedAfterResume" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockInterruptedByDisableRemainsPendingAndCanBeSkippedAfterResume" methodname="WorldUnlockInterruptedByDisableRemainsPendingAndCanBeSkippedAfterResume" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="906652353" result="Passed" start-time="2026-10-24 00:57:35Z" end-time="2026-10-24 00:57:39Z" duration="3.844776" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="WorldUnlockReducedMotionMuteAndAutomaticFinishRespectPresentationPreferences" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockReducedMotionMuteAndAutomaticFinishRespectPresentationPreferences" methodname="WorldUnlockReducedMotionMuteAndAutomaticFinishRespectPresentationPreferences" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="820332873" result="Passed" start-time="2026-10-24 00:57:39Z" end-time="2026-10-24 00:57:47Z" duration="7.976202" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="WorldUnlockSkipReturnsToTheExactFieldWithoutReplayingTheNotice" fullname="Aevareth.Tests.PlayMode.AdventureFlowTests.WorldUnlockSkipReturnsToTheExactFieldWithoutReplayingTheNotice" methodname="WorldUnlockSkipReturnsToTheExactFieldWithoutReplayingTheNotice" classname="Aevareth.Tests.PlayMode.AdventureFlowTests" runstate="Runnable" seed="816584747" result="Passed" start-time="2026-10-24 00:57:47Z" end-time="2026-10-24 00:57:51Z" duration="3.816317" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1092" name="AevarethUiFeedbackTests" fullname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests" classname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:57:51Z" duration="0.300253" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1093" name="NativeSubmitRunsOneCommandAfterRepeatedFeedbackEnableAndConfiguration" fullname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests.NativeSubmitRunsOneCommandAfterRepeatedFeedbackEnableAndConfiguration" methodname="NativeSubmitRunsOneCommandAfterRepeatedFeedbackEnableAndConfiguration" classname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests" runstate="Runnable" seed="965987153" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:57:51Z" duration="0.053033" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="ProgressUsesUnscaledTimeAndDisableFinishesOnlyItsDisplay" fullname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests.ProgressUsesUnscaledTimeAndDisableFinishesOnlyItsDisplay" methodname="ProgressUsesUnscaledTimeAndDisableFinishesOnlyItsDisplay" classname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests" runstate="Runnable" seed="1517633004" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:57:51Z" duration="0.143860" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="SettingsSubmitAndCancelRespectOpeningFrameAndHelpDepth" fullname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests.SettingsSubmitAndCancelRespectOpeningFrameAndHelpDepth" methodname="SettingsSubmitAndCancelRespectOpeningFrameAndHelpDepth" classname="Aevareth.Tests.PlayMode.AevarethUiFeedbackTests" runstate="Runnable" seed="1300904170" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:57:51Z" duration="0.084274" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1096" name="BattleCinematicPlayerTests" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:58:00Z" duration="8.466957" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1100" name="CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime" methodname="CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="1025545741" result="Passed" start-time="2026-10-24 00:57:51Z" end-time="2026-10-24 00:57:52Z" duration="0.722210" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="CustomPrefabTimingControlsTheLiveImpactMarker" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.CustomPrefabTimingControlsTheLiveImpactMarker" methodname="CustomPrefabTimingControlsTheLiveImpactMarker" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="1532601069" result="Passed" start-time="2026-10-24 00:57:52Z" end-time="2026-10-24 00:57:53Z" duration="1.289270" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="DirectStrikeClosesTheDistanceForEitherCasterAndReturnsHome" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.DirectStrikeClosesTheDistanceForEitherCasterAndReturnsHome" methodname="DirectStrikeClosesTheDistanceForEitherCasterAndReturnsHome" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="2144414483" result="Passed" start-time="2026-10-24 00:57:53Z" end-time="2026-10-24 00:57:56Z" duration="2.568518" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="DisabledTargetClearsAnticipationAndTheCachedCastCanBeReused" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.DisabledTargetClearsAnticipationAndTheCachedCastCanBeReused" methodname="DisabledTargetClearsAnticipationAndTheCachedCastCanBeReused" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="2089841693" result="Passed" start-time="2026-10-24 00:57:56Z" end-time="2026-10-24 00:57:56Z" duration="0.247525" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="RecastingUsesTheSamePrefabInstanceAndDisableCleansIt" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.RecastingUsesTheSamePrefabInstanceAndDisableCleansIt" methodname="RecastingUsesTheSamePrefabInstanceAndDisableCleansIt" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="1344846076" result="Passed" start-time="2026-10-24 00:57:56Z" end-time="2026-10-24 00:57:56Z" duration="0.009977" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="ReducedMotionKeepsArenaAndFightersStillDuringTheCast" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.ReducedMotionKeepsArenaAndFightersStillDuringTheCast" methodname="ReducedMotionKeepsArenaAndFightersStillDuringTheCast" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="2070184709" result="Passed" start-time="2026-10-24 00:57:56Z" end-time="2026-10-24 00:58:00Z" duration="3.607998" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="ResetCancelsAnExternallyOwnedIteratorAndRestoresArenaAndFighters" fullname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests.ResetCancelsAnExternallyOwnedIteratorAndRestoresArenaAndFighters" methodname="ResetCancelsAnExternallyOwnedIteratorAndRestoresArenaAndFighters" classname="Aevareth.Tests.PlayMode.BattleCinematicPlayerTests" runstate="Runnable" seed="469639049" result="Passed" start-time="2026-10-24 00:58:00Z" end-time="2026-10-24 00:58:00Z" duration="0.010456" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1104" name="CompanionTrainingFlowTests" fullname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests" classname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-24 00:58:00Z" end-time="2026-10-24 00:58:13Z" duration="13.754537" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1105" name="HomeTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce" fullname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests.HomeTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce" methodname="HomeTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce" classname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests" runstate="Runnable" seed="1887339216" result="Failed" label="Error" start-time="2026-10-24 00:58:00Z" end-time="2026-10-24 00:58:03Z" duration="3.670251" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                  <stack-trace><![CDATA[  at Aevareth.Tests.PlayMode.CompanionTrainingFlowTests+<HomeTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce>d__19.MoveNext () [0x00876] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\CompanionTrainingFlowTests.cs:159 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1106" name="MapTrainingRevealsTheLastLockedMoveAndNestedEscapeRestoresThePausedField" fullname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests.MapTrainingRevealsTheLastLockedMoveAndNestedEscapeRestoresThePausedField" methodname="MapTrainingRevealsTheLastLockedMoveAndNestedEscapeRestoresThePausedField" classname="Aevareth.Tests.PlayMode.CompanionTrainingFlowTests" runstate="Runnable" seed="862072460" result="Passed" start-time="2026-10-24 00:58:03Z" end-time="2026-10-24 00:58:13Z" duration="10.075950" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1107" name="CompanionTrainingSearchFlowTests" fullname="Aevareth.Tests.PlayMode.CompanionTrainingSearchFlowTests" classname="Aevareth.Tests.PlayMode.CompanionTrainingSearchFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 00:58:13Z" end-time="2026-10-24 00:58:16Z" duration="2.349757" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1108" name="NativeSearchClearAndFocusedEscapeStayReadOnlyAndInsideTheTrainingModal" fullname="Aevareth.Tests.PlayMode.CompanionTrainingSearchFlowTests.NativeSearchClearAndFocusedEscapeStayReadOnlyAndInsideTheTrainingModal" methodname="NativeSearchClearAndFocusedEscapeStayReadOnlyAndInsideTheTrainingModal" classname="Aevareth.Tests.PlayMode.CompanionTrainingSearchFlowTests" runstate="Runnable" seed="1289034879" result="Passed" start-time="2026-10-24 00:58:13Z" end-time="2026-10-24 00:58:16Z" duration="2.345535" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1109" name="ExplorationAvatarTests" fullname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" classname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.066713" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1113" name="CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette" fullname="Aevareth.Tests.PlayMode.ExplorationAvatarTests.CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette" classname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.051821" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1111" name="CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette(&quot;wanderer&quot;)" fullname="Aevareth.Tests.PlayMode.ExplorationAvatarTests.CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette(&quot;wanderer&quot;)" methodname="CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette" classname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" runstate="Runnable" seed="1016423270" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.044382" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette(&quot;wayfarer&quot;)" fullname="Aevareth.Tests.PlayMode.ExplorationAvatarTests.CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette(&quot;wayfarer&quot;)" methodname="CroppedPoseMeshesUsePixelCoordinatesAndKeepTheFullGroundedSilhouette" classname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" runstate="Runnable" seed="963576533" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.004027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1110" name="UnreadableAtlasUsesBakedUiHullWithoutOverridingSpriteGeometry" fullname="Aevareth.Tests.PlayMode.ExplorationAvatarTests.UnreadableAtlasUsesBakedUiHullWithoutOverridingSpriteGeometry" methodname="UnreadableAtlasUsesBakedUiHullWithoutOverridingSpriteGeometry" classname="Aevareth.Tests.PlayMode.ExplorationAvatarTests" runstate="Runnable" seed="1757533955" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.010417" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1114" name="ExplorationCameraTests" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:19Z" duration="3.631065" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1117" name="ADisabledScrollViewCannotBeMovedByLingeringCameraEasing" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.ADisabledScrollViewCannotBeMovedByLingeringCameraEasing" methodname="ADisabledScrollViewCannotBeMovedByLingeringCameraEasing" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="87590740" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:16Z" duration="0.410384" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="ClosingAModalResumesTheInterruptedAutomaticFraming" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.ClosingAModalResumesTheInterruptedAutomaticFraming" methodname="ClosingAModalResumesTheInterruptedAutomaticFraming" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="725649208" result="Passed" start-time="2026-10-24 00:58:16Z" end-time="2026-10-24 00:58:17Z" duration="0.903742" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" methodname="CurvedTravelKeepsAvatarAndDestinationInThePortraitSafeRegion" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="1324243615" result="Failed" start-time="2026-10-24 00:58:17Z" end-time="2026-10-24 00:58:17Z" duration="0.047806" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[Unhandled log message: '[Exception] Exception: UnityTest yielded WaitForEndOfFrame, which is not evoked in batchmode.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                  <stack-trace><![CDATA[UnityEngine.TestTools.Utils.CoroutineRunner+<WrapEnumeratorForChecks>d__8.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@1405238725ab/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:68)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <ad78ec25e30a41adb27f06b0ae6b00c9>:0)
+
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Exception: UnityTest yielded WaitForEndOfFrame, which is not evoked in batchmode.
+UnityEngine.TestTools.Utils.CoroutineRunner+<WrapEnumeratorForChecks>d__8.MoveNext () (at ./Library/PackageCache/com.unity.test-framework@1405238725ab/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:68)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <ad78ec25e30a41adb27f06b0ae6b00c9>:0)
+
+]]></output>
+              </test-case>
+              <test-case id="1116" name="HorizontalWheelCannotMoveTheAutomaticCamera" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.HorizontalWheelCannotMoveTheAutomaticCamera" methodname="HorizontalWheelCannotMoveTheAutomaticCamera" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="1677174254" result="Passed" start-time="2026-10-24 00:58:17Z" end-time="2026-10-24 00:58:18Z" duration="0.607453" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="ModalPauseFreezesPositionAndZoomEvenIfAFollowRequestArrives" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.ModalPauseFreezesPositionAndZoomEvenIfAFollowRequestArrives" methodname="ModalPauseFreezesPositionAndZoomEvenIfAFollowRequestArrives" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="398370567" result="Passed" start-time="2026-10-24 00:58:18Z" end-time="2026-10-24 00:58:18Z" duration="0.407601" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="TravelStillFollowsTheAdventurerWhileManualScrollingIsLocked" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.TravelStillFollowsTheAdventurerWhileManualScrollingIsLocked" methodname="TravelStillFollowsTheAdventurerWhileManualScrollingIsLocked" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="1812220972" result="Passed" start-time="2026-10-24 00:58:18Z" end-time="2026-10-24 00:58:19Z" duration="0.605207" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1115" name="WheelAndDragCannotReleaseTheAutomaticCamera" fullname="Aevareth.Tests.PlayMode.ExplorationCameraTests.WheelAndDragCannotReleaseTheAutomaticCamera" methodname="WheelAndDragCannotReleaseTheAutomaticCamera" classname="Aevareth.Tests.PlayMode.ExplorationCameraTests" runstate="Runnable" seed="1262237069" result="Passed" start-time="2026-10-24 00:58:19Z" end-time="2026-10-24 00:58:19Z" duration="0.607837" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1122" name="RuntimeSkillRuneTests" fullname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" classname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-24 00:58:19Z" end-time="2026-10-24 00:58:19Z" duration="0.044131" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1123" name="ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" fullname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests.ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" methodname="ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer" classname="Aevareth.Tests.PlayMode.RuntimeSkillRuneTests" runstate="Runnable" seed="834906206" result="Failed" start-time="2026-10-24 00:58:19Z" end-time="2026-10-24 00:58:19Z" duration="0.011247" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 15 but was 20. Strings differ at index 0.
+  Expected: "grass-leaf-dart"
+  But was:  "rune_grass-leaf-dart"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.RuntimeSkillRuneTests.ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer () [0x00080] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\RuntimeSkillRuneTests.cs:21
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1124" name="StartupFlowTests" fullname="Aevareth.Tests.PlayMode.StartupFlowTests" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2026-10-24 00:58:19Z" end-time="2026-10-24 00:59:59Z" duration="99.291388" total="18" passed="14" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1128" name="BeginJourneyOpensCharacterSelectionOnceWithSameAppRoot" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.BeginJourneyOpensCharacterSelectionOnceWithSameAppRoot" methodname="BeginJourneyOpensCharacterSelectionOnceWithSameAppRoot" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="473014839" result="Passed" start-time="2026-10-24 00:58:19Z" end-time="2026-10-24 00:58:21Z" duration="1.309987" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="BootstrapOpensOnboardingWithPersistentAppRoot" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.BootstrapOpensOnboardingWithPersistentAppRoot" methodname="BootstrapOpensOnboardingWithPersistentAppRoot" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="390533689" result="Passed" start-time="2026-10-24 00:58:21Z" end-time="2026-10-24 00:58:21Z" duration="0.339774" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1127" name="CloningAppRootDestroysDuplicate" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.CloningAppRootDestroysDuplicate" methodname="CloningAppRootDestroysDuplicate" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1723888340" result="Passed" start-time="2026-10-24 00:58:21Z" end-time="2026-10-24 00:58:21Z" duration="0.331430" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1142" name="CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion" methodname="CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="6709117" result="Failed" start-time="2026-10-24 00:58:21Z" end-time="2026-10-24 00:58:39Z" duration="17.624365" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  StarterName should be visible.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeLabel (System.String name, System.String expectedText) [0x0004d] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:803
+at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeDestination (System.String characterName, System.String starterName) [0x000a4] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:793
+at Aevareth.Tests.PlayMode.StartupFlowTests+<CompanionDragAndWheelSnapSelectAndRestoreTheSavedCompanion>d__31.MoveNext () [0x002e9] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:669
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1133" name="ConfirmedChoicesSurviveBackNavigationAndReloadIntoVisibleHome" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.ConfirmedChoicesSurviveBackNavigationAndReloadIntoVisibleHome" methodname="ConfirmedChoicesSurviveBackNavigationAndReloadIntoVisibleHome" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1795721022" result="Failed" start-time="2026-10-24 00:58:39Z" end-time="2026-10-24 00:58:57Z" duration="17.506054" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  StarterName should be visible.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeLabel (System.String name, System.String expectedText) [0x0004d] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:803
+at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeDestination (System.String characterName, System.String starterName) [0x000a4] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:793
+at Aevareth.Tests.PlayMode.StartupFlowTests+<ConfirmedChoicesSurviveBackNavigationAndReloadIntoVisibleHome>d__22.MoveNext () [0x002f5] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:358
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1135" name="ContinueOpensCharacterSelectionForSavedProfile" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.ContinueOpensCharacterSelectionForSavedProfile" methodname="ContinueOpensCharacterSelectionForSavedProfile" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="936026984" result="Passed" start-time="2026-10-24 00:58:57Z" end-time="2026-10-24 00:58:58Z" duration="1.369181" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="DisablingAndReenablingUiInputRetainsStationaryPointer" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.DisablingAndReenablingUiInputRetainsStationaryPointer" methodname="DisablingAndReenablingUiInputRetainsStationaryPointer" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="643587695" result="Passed" start-time="2026-10-24 00:58:58Z" end-time="2026-10-24 00:58:59Z" duration="0.761088" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="HomeReturnToTitleAndContinueUsePointerWithSavedChoices" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.HomeReturnToTitleAndContinueUsePointerWithSavedChoices" methodname="HomeReturnToTitleAndContinueUsePointerWithSavedChoices" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1388462431" result="Failed" start-time="2026-10-24 00:58:59Z" end-time="2026-10-24 00:59:14Z" duration="15.778648" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  StarterName should be visible.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeLabel (System.String name, System.String expectedText) [0x0004d] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:803
+at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeDestination (System.String characterName, System.String starterName) [0x000a4] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:793
+at Aevareth.Tests.PlayMode.StartupFlowTests+<HomeReturnToTitleAndContinueUsePointerWithSavedChoices>d__27.MoveNext () [0x00214] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:518
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1139" name="InvalidCharacterDetailsBlockNavigationAndDoNotCreateASave" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.InvalidCharacterDetailsBlockNavigationAndDoNotCreateASave" methodname="InvalidCharacterDetailsBlockNavigationAndDoNotCreateASave" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1470698770" result="Passed" start-time="2026-10-24 00:59:14Z" end-time="2026-10-24 00:59:16Z" duration="1.509410" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="KeyboardNavigationSelectsWayfarerAndConfirmsCharacter" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.KeyboardNavigationSelectsWayfarerAndConfirmsCharacter" methodname="KeyboardNavigationSelectsWayfarerAndConfirmsCharacter" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="2100225636" result="Passed" start-time="2026-10-24 00:59:16Z" end-time="2026-10-24 00:59:18Z" duration="1.819260" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1129" name="KeyboardSubmitOpensCharacterSelectionWithSameAppRoot" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.KeyboardSubmitOpensCharacterSelectionWithSameAppRoot" methodname="KeyboardSubmitOpensCharacterSelectionWithSameAppRoot" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="155888021" result="Passed" start-time="2026-10-24 00:59:18Z" end-time="2026-10-24 00:59:18Z" duration="0.613434" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="LegacyContinueRepairsDetailsWithoutLosingSavedChoices" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.LegacyContinueRepairsDetailsWithoutLosingSavedChoices" methodname="LegacyContinueRepairsDetailsWithoutLosingSavedChoices" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="271346410" result="Passed" start-time="2026-10-24 00:59:18Z" end-time="2026-10-24 00:59:20Z" duration="1.402826" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="PointerClicksCompleteSelectionsWithSameAppRoot" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.PointerClicksCompleteSelectionsWithSameAppRoot" methodname="PointerClicksCompleteSelectionsWithSameAppRoot" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="20595221" result="Passed" start-time="2026-10-24 00:59:20Z" end-time="2026-10-24 00:59:35Z" duration="15.618175" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="ReopeningBootstrapPreservesAppRootInstance" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.ReopeningBootstrapPreservesAppRootInstance" methodname="ReopeningBootstrapPreservesAppRootInstance" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1878038692" result="Passed" start-time="2026-10-24 00:59:35Z" end-time="2026-10-24 00:59:37Z" duration="1.224754" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="SavedCharacterResumesAtCharacterSelection" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.SavedCharacterResumesAtCharacterSelection" methodname="SavedCharacterResumesAtCharacterSelection" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="925163043" result="Passed" start-time="2026-10-24 00:59:37Z" end-time="2026-10-24 00:59:37Z" duration="0.780308" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices" methodname="SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="1856046145" result="Failed" start-time="2026-10-24 00:59:37Z" end-time="2026-10-24 00:59:53Z" duration="15.566217" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  StarterName should be visible.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeLabel (System.String name, System.String expectedText) [0x0004d] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:803
+at Aevareth.Tests.PlayMode.StartupFlowTests.AssertHomeDestination (System.String characterName, System.String starterName) [0x000a4] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:793
+at Aevareth.Tests.PlayMode.StartupFlowTests+<SavedContinueAndEditPartyUsePointerAndDisplaySavedChoices>d__26.MoveNext () [0x00243] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\PlayMode\StartupFlowTests.cs:473
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1140" name="TypedCharacterDetailsSaveBeforeCompanionAndRestoreOnBack" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.TypedCharacterDetailsSaveBeforeCompanionAndRestoreOnBack" methodname="TypedCharacterDetailsSaveBeforeCompanionAndRestoreOnBack" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="14313626" result="Passed" start-time="2026-10-24 00:59:53Z" end-time="2026-10-24 00:59:56Z" duration="2.720066" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="UnsavedStarterDraftReturnsThroughCharacterSelectionFromOnboarding" fullname="Aevareth.Tests.PlayMode.StartupFlowTests.UnsavedStarterDraftReturnsThroughCharacterSelectionFromOnboarding" methodname="UnsavedStarterDraftReturnsThroughCharacterSelectionFromOnboarding" classname="Aevareth.Tests.PlayMode.StartupFlowTests" runstate="Runnable" seed="170598701" result="Passed" start-time="2026-10-24 00:59:56Z" end-time="2026-10-24 00:59:59Z" duration="3.000081" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

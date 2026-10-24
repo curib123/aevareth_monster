@@ -64,7 +64,8 @@ namespace Aevareth.Tests.EditMode
                 typeof(BattleScreen).GetField("_captureButton", BindingFlags.Instance | BindingFlags.NonPublic)
                     .SetValue(screenObject.GetComponent<BattleScreen>(), capture);
                 typeof(BattleScreen).GetMethod("FocusActions", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(screenObject.GetComponent<BattleScreen>(), new object[] { BattleAction.Capture });
+                    .Invoke(screenObject.GetComponent<BattleScreen>(), new object[] {
+                        System.Enum.Parse(typeof(BattleScreen).GetNestedType("BattleAction", BindingFlags.NonPublic), "Capture") });
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(captureObject));
             }
             finally

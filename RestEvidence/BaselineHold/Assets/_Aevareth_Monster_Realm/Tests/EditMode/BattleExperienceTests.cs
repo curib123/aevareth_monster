@@ -1,0 +1,178 @@
+using System.Collections.Generic;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class BattleExperienceTests
+    {
+        private readonly List<MonsterDefinition> _monsters = new List<MonsterDefinition>();
+        private const string BattlePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (MonsterDefinition monster in _monsters) Object.DestroyImmediate(monster);
+            _monsters.Clear();
+        }
+
+        [Test]
+        public void CrossElementAffinityUsesTheMoveAndNormalHitDamageIsExplicit()
+        {
+            BattleSkill water = BattleSkills.ForElement(MapElement.Water)[0];
+            BattleSkill land = BattleSkills.ForElement(MapElement.Grass)[0];
+            BattleState battle = Battle(new[] { water, land }, MapElement.Fire);
+            Assert.That(battle.PlayerElement, Is.EqualTo(MapElement.Grass));
+            Assert.That(BattleSkillCardView.AffinityHint(water, battle.EnemyElement), Does.Contain("ADVANTAGE"));
+            Assert.That(BattleSkillCardView.AffinityHint(land, battle.EnemyElement), Does.Contain("RESISTED"));
+            Assert.That(BattleSkillCardView.EffectHint(water, battle.PreviewSkillDamage(0), battle.PlayerMaxHp),
+                Does.Contain("normal hit"));
+        }
+
+        [Test]
+        public void SelfSupportCardsExplainTheirAmountsWithoutClaimingAnAttackAdvantage()
+        {
+            BattleSkill guard = BattleSkills.ForElement(MapElement.Fire)[2];
+            BattleSkill shield = BattleSkills.ForElement(MapElement.Fire)[3];
+            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("+50% defence"));
+            Assert.That(BattleSkillCardView.EffectHint(guard, 0, 200), Does.Contain("3 turns"));
+            Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("60 HP"));
+            Assert.That(BattleSkillCardView.EffectHint(shield, 0, 200), Does.Contain("30%"));
+            Assert.That(BattleSkillCardView.AffinityHint(guard, MapElement.Grass), Is.EqualTo("SELF SUPPORT"));
+            Assert.That(BattleSkillCardView.AffinityHint(shield, MapElement.Grass), Is.EqualTo("SELF SHIELD"));
+        }
+
+        [Test]
+        public void DisabledMoveReportsCooldownWhileRemainingUsesStayAvailable()
+        {
+            BattleSkill buff = BattleSkills.ForElement(MapElement.Grass)[2];
+            BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Grass)[5];
+            BattleState battle = Battle(new[] { buff, ultimate });
+            battle.TryUseSkill(0);
+            battle.TryUseSkill(1);
+            Assert.That(battle.PlayerEnergy, Is.Zero);
+            string reason = BattleSkillCardView.AvailabilityHint(battle, 0);
+            Assert.That(reason, Does.Contain("Cooldown 2 turns"));
+            Assert.That(reason, Does.Not.Contain("EP"));
+            Assert.That(battle.GetSkillUses(0),Is.EqualTo(buff.MaxUses-1));
+        }
+
+        [Test]
+        public void AuthoredIntentHasAReadableStableSurfaceAndSkillsAreThePrimaryAction()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                BattleScreen screen = InScene<BattleScreen>(scene).Single();
+                var serialized = new SerializedObject(screen);
+                Text intent = serialized.FindProperty("_enemyIntent").objectReferenceValue as Text;
+                Assert.That(intent, Is.Not.Null);
+                Assert.That(intent.fontSize, Is.GreaterThanOrEqualTo(32));
+                Assert.That(intent.resizeTextMinSize, Is.GreaterThanOrEqualTo(32));
+                Image surface = intent.GetComponentInParent<Image>();
+                Assert.That(surface, Is.Not.Null);
+                Assert.That(surface.color.r, Is.LessThan(0.2f));
+                Assert.That(surface.color.a, Is.GreaterThanOrEqualTo(0.95f));
+                Transform arena = screen.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == "Battle Arena");
+                Assert.That(intent.transform.IsChildOf(arena), Is.False);
+                Assert.That(serialized.FindProperty("_fightButton").objectReferenceValue,Is.Null);
+                Assert.That(serialized.FindProperty("_skillButton").objectReferenceValue,Is.Null);
+                Assert.That(InScene<BattleSkillPanel>(scene).Single().Inline,Is.True);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void AuthoredCardsHaveRealRunesReadableReasonsAndRefreshWithoutTakingATurn()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                BattleSkillPanel panel = InScene<BattleSkillPanel>(scene).Single();
+                BattleSkill buff = BattleSkills.ForElement(MapElement.Fire)[2];
+                BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Water)[5];
+                BattleState battle = Battle(new[] { buff, ultimate, BattleSkills.ForElement(MapElement.Water)[0], BattleSkills.ForElement(MapElement.Grass)[1] }, MapElement.Fire);
+                battle.TryUseSkill(0);
+                battle.TryUseSkill(1);
+                int hp = battle.PlayerHp, enemyHp = battle.EnemyHp, turn = battle.TurnNumber;
+                panel.Configure(battle, null, null);
+                BattleSkillCardView[] cards = panel.GetComponentsInChildren<BattleSkillCardView>(true);
+                Assert.That(cards, Has.Length.EqualTo(4));
+                Assert.That(panel.GetComponentsInChildren<Text>(true).Single(text => text.name == "BattleSkillTitle").text,
+                    Is.EqualTo("EQUIPPED SKILLS"));
+                for (int i = 0; i < 4; i++)
+                {
+                    BattleSkillCardView card = cards.Single(candidate => candidate.name == "BattleMoveButton" + i);
+                    Image rune = card.GetComponentsInChildren<Image>(true).Single(image => image.name == "Skill Rune");
+                    Assert.That(rune.sprite, Is.Not.Null, "Every equipped move needs its existing catalog rune.");
+                    string aggregate = string.Join(" ", card.GetComponentsInChildren<Text>(true).Select(text => text.text));
+                    Assert.That(aggregate, Does.Contain(battle.Skills[i].DisplayName));
+                    Assert.That(aggregate, Does.Contain(battle.GetSkillUses(i) + "/" + battle.Skills[i].MaxUses));
+                    Text availability = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "SkillAvailability");
+                    Assert.That(availability.color.a, Is.GreaterThanOrEqualTo(0.95f));
+                    Assert.That(card.GetComponent<Button>().interactable, Is.EqualTo(battle.CanUseSkill(i)));
+                }
+                Assert.That(battle.PlayerHp, Is.EqualTo(hp));
+                Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
+                Assert.That(battle.TurnNumber, Is.EqualTo(turn));
+                Assert.That(battle.PlayerEnergy, Is.Zero);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void AuthoredInlineCardsNavigateOneRowAndVisibleActions()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                BattleSkillPanel panel = InScene<BattleSkillPanel>(scene).Single();
+                panel.Configure(Battle(BattleSkills.ForElement(MapElement.Grass)), null, null);
+                Button[] slots = panel.GetComponentsInChildren<Button>(true)
+                    .Where(button => button.name.StartsWith("BattleMoveButton")).OrderBy(button => button.name).ToArray();
+                Button close = InScene<Button>(scene).Single(button => button.name == "BattleRetreatButton");
+                Button capture = InScene<Button>(scene).Single(button => button.name == "BattleCaptureButton");
+                Button sound = InScene<Button>(scene).Single(button => button.name == "BattleSoundButton");
+                Button motion = InScene<Button>(scene).Single(button => button.name == "BattleMotionButton");
+                Assert.That(slots, Has.Length.EqualTo(4));
+                Assert.That(slots[0].navigation.selectOnRight, Is.SameAs(slots[1]));
+                Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(capture));
+                Assert.That(slots[2].navigation.selectOnUp, Is.Null);
+                Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
+                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[2]));
+                Assert.That(close.navigation.selectOnDown, Is.Null);
+                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[1]));
+                Assert.That(sound.gameObject.activeSelf, Is.False); Assert.That(motion.gameObject.activeSelf, Is.False);
+                Assert.That(slots[0].navigation.selectOnUp, Is.Null);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private BattleState Battle(IReadOnlyList<BattleSkill> equipped, MapElement enemy = MapElement.Grass) =>
+            new BattleState(Monster(MapElement.Grass), Monster(enemy), false, 0, 40, 1, null,
+                new MonsterStats(20000, 8, 0, 0f), equipped);
+
+        private MonsterDefinition Monster(MapElement element)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id = monster.DisplayName = element.ToString();
+            monster.Element = element;
+            monster.MaxHp = 200000;
+            monster.Attack = 1;
+            monster.Defence = monster.CritPercent = 0;
+            monster.Passive = PassiveKind.None;
+            _monsters.Add(monster);
+            return monster;
+        }
+
+        private static IEnumerable<T> InScene<T>(Scene scene) where T : Component =>
+            scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true));
+    }
+}

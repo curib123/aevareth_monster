@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.4601541">
+  <test-suite type="TestSuite" id="1000" name="AevarethExplorationValidated" fullname="AevarethExplorationValidated" runstate="Runnable" testcasecount="1206" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.460154" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="2362" name="Aevareth.EditModeTests.dll" fullname="C:/Users/studi/AppData/Local/Temp/am-sync-cad287bc/Library/ScriptAssemblies/Aevareth.EditModeTests.dll" runstate="Runnable" testcasecount="1206" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.421512" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5800" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="2363" name="Aevareth" fullname="Aevareth" runstate="Runnable" testcasecount="1206" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.407026" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="2364" name="Tests" fullname="Aevareth.Tests" runstate="Runnable" testcasecount="1206" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.390840" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="2365" name="EditMode" fullname="Aevareth.Tests.EditMode" runstate="Runnable" testcasecount="1183" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.343782" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1430" name="HomeHubSceneTests" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:55Z" duration="3.305642" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1432" name="HomeReplacesTheOldHiddenPartyComposition" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HomeReplacesTheOldHiddenPartyComposition" methodname="HomeReplacesTheOldHiddenPartyComposition" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="1785341592" result="Passed" start-time="2026-10-23 13:49:51Z" end-time="2026-10-23 13:49:52Z" duration="0.670651" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1431" name="HomeStartsWithTheInlineMonsterCollectionWithoutLoadingAProfile" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HomeStartsWithTheInlineMonsterCollectionWithoutLoadingAProfile" methodname="HomeStartsWithTheInlineMonsterCollectionWithoutLoadingAProfile" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="1604671079" result="Passed" start-time="2026-10-23 13:49:52Z" end-time="2026-10-23 13:49:53Z" duration="0.482561" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1437" name="HubControlsStayInsideTheSafePortraitAndDoNotOverlap" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-23 13:49:53Z" end-time="2026-10-23 13:49:55Z" duration="2.130464" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1433" name="HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1080,1920)" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1080,1920)" methodname="HubControlsStayInsideTheSafePortraitAndDoNotOverlap" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="213043834" result="Passed" start-time="2026-10-23 13:49:53Z" end-time="2026-10-23 13:49:53Z" duration="0.681935" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1434" name="HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1080,2400)" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1080,2400)" methodname="HubControlsStayInsideTheSafePortraitAndDoNotOverlap" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="1458497084" result="Passed" start-time="2026-10-23 13:49:53Z" end-time="2026-10-23 13:49:54Z" duration="0.529867" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1435" name="HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1536,2048)" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1536,2048)" methodname="HubControlsStayInsideTheSafePortraitAndDoNotOverlap" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="118365100" result="Failed" start-time="2026-10-23 13:49:54Z" end-time="2026-10-23 13:49:54Z" duration="0.468702" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  The HP plaque must remain clear of the collection heading on compact hosts.
+  Expected: False
+  But was:  True
+]]></message>
+                    <stack-trace><![CDATA[at Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap (System.Int32 width, System.Int32 height) [0x001d3] in C:\Users\studi\AppData\Local\Temp\am-sync-cad287bc\Assets\_Aevareth_Monster_Realm\Tests\EditMode\HomeHubSceneTests.cs:85
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1436" name="HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1920,1080)" fullname="Aevareth.Tests.EditMode.HomeHubSceneTests.HubControlsStayInsideTheSafePortraitAndDoNotOverlap(1920,1080)" methodname="HubControlsStayInsideTheSafePortraitAndDoNotOverlap" classname="Aevareth.Tests.EditMode.HomeHubSceneTests" runstate="Runnable" seed="440953829" result="Passed" start-time="2026-10-23 13:49:54Z" end-time="2026-10-23 13:49:55Z" duration="0.436890" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/studi/AppData/LocalLow/CodexValidation/AevarethExplorationValidated\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

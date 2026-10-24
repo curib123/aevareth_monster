@@ -140,7 +140,7 @@ namespace Aevareth.UI
                 int index=_page*_cards.Length+i;bool visible=index<_results.Count;_cards[i].gameObject.SetActive(visible);
                 if(!visible)continue;
                 MonsterCodexEntry entry=_results[index];_cards[i].Bind(entry,OpenEntry);
-                Art(_cards[i].Art,entry.Monster.GetFrontForLevel(1),new Vector2(150,80),new Vector2(210,166));
+                if (_cards[i].Panel == null) Art(_cards[i].Art,entry.Monster.GetFrontForLevel(1),new Vector2(150,80),new Vector2(210,166));
                 if(!entry.Discovered)_cards[i].Art.color=Color.black;
             }
             _empty.gameObject.SetActive(_results.Count==0);
@@ -199,6 +199,11 @@ namespace Aevareth.UI
             RectTransform root = (RectTransform)_library.transform;
             PortraitResponsiveLayout.Stretch(root);
             float width = size.x, height = size.y, inner = width - 120f;
+            if (_cards.Length > 0 && _cards[0].Panel != null)
+            {
+                LayoutSharedCards(root, width, height, inner);
+                return;
+            }
             CodexPlace(root, "CodexEyebrow", 64f + (width - 490f) * .5f, height - 90f, width - 490f, 54f);
             CodexPlace(root, "CodexTitle", width * .5f, height - 200f, inner, 100f);
             CodexPlace(root, "CodexProgress", width * .5f, height - 290f, inner, 55f);
@@ -233,6 +238,34 @@ namespace Aevareth.UI
             CodexPlace(root, "CodexPage", width * .5f, 252f, width - 760f, 80f);
             CodexPlace(root, "CodexHint", width * .5f, 105f, inner, 110f);
             CodexPlace(_frame, "CodexCloseButton", width - 205f, height - 90f, 290f, 132f);
+        }
+
+        private void LayoutSharedCards(RectTransform root, float width, float height, float inner)
+        {
+            CodexPlace(root,"CodexEyebrow",width*.5f,height-70,inner-240,44);
+            CodexPlace(root,"CodexTitle",width*.5f,height-155,inner,90);
+            CodexPlace(root,"CodexProgress",width*.5f,height-235,inner,48);
+            CodexPlace(root,"Discovery Track",width*.5f,height-280,inner,8);
+            CodexPlace(root,"CodexSearch",60+(inner-200)*.5f,height-360,inner-200,104);
+            CodexPlace(root,"CodexClearSearch",width-150,height-360,180,104);
+            float filter=(inner-24)*.5f;
+            CodexPlace(root,"CodexElementFilter",60+filter*.5f,height-485,filter,104);
+            CodexPlace(root,"CodexDiscoveryFilter",width-60-filter*.5f,height-485,filter,104);
+            CodexPlace(root,"CodexResults",width*.5f,height-560,inner,44);
+            float cardHeight=Mathf.Min((height-610-330-24)*.5f,(inner-24)*.5f*1.25f);
+            float cardWidth=cardHeight*.8f;
+            for(int i=0;i<_cards.Length;i++)
+            {
+                var card=(RectTransform)_cards[i].transform;
+                PortraitResponsiveLayout.Place(card,width*(i%2==0?.27f:.73f),height-610-cardHeight*.5f-(i/2)*(cardHeight+24),cardWidth,cardHeight);
+                _cards[i].Panel.FitPortrait();
+            }
+            CodexPlace(root,"CodexEmptyState",width*.5f,(height-610+330)*.5f,inner,220);
+            CodexPlace(root,"CodexPreviousPage",215,235,310,120);
+            CodexPlace(root,"CodexNextPage",width-215,235,310,120);
+            CodexPlace(root,"CodexPage",width*.5f,235,width-760,80);
+            CodexPlace(root,"CodexHint",width*.5f,95,inner,100);
+            CodexPlace(_frame,"CodexCloseButton",width-205,height-70,290,104);
         }
 
         private void LayoutDetails(Vector2 size)

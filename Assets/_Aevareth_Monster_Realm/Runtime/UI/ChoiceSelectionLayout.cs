@@ -111,6 +111,8 @@ namespace Aevareth.UI
             float scrollPosition = carousel != null && carousel.content != null
                 ? Mathf.Clamp01(carousel.horizontalNormalizedPosition) : 0f;
             float companionCardWidth = contentWidth * 0.76f;
+            bool sharedCards = !_isCharacterSelection && _cards.Length > 0 && _cards[0].GetComponent<MonsterCardPanel>() != null;
+            if (sharedCards) companionCardWidth = Mathf.Min(companionCardWidth, cardAreaHeight * .94f * .8f);
             float viewportWidth = width;
             float contentPadding = (viewportWidth - companionCardWidth) * 0.5f;
             if (!_isCharacterSelection)
@@ -157,8 +159,10 @@ namespace Aevareth.UI
                 {
                     cardWidth = companionCardWidth;
                     cardHeight = cardAreaHeight * 0.94f;
+                    if (sharedCards) cardHeight = cardWidth * 1.25f;
                     Place(_cards[i], contentPadding + cardWidth * 0.5f + i * (cardWidth + gap),
                         cardAreaHeight * 0.5f, cardWidth, cardHeight);
+                    if (sharedCards) { _cards[i].GetComponent<MonsterCardPanel>().FitPortrait(); continue; }
 
                     float portraitHeight = Mathf.Max(1f, cardHeight - 260f);
                     PlaceAt(_portraits, i, cardWidth * 0.5f, 240f + portraitHeight * .5f,

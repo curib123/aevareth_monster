@@ -1,0 +1,519 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>Seeded, complete turn resolution. Effects and views only observe its snapshots.</summary>
+    public sealed class BattleState
+    {
+        private const int MaximumEnergy = 60;
+        private readonly Fighter _player;
+        private readonly Fighter _enemy;
+        private readonly bool _isTrainer;
+        private readonly Random _random;
+        private readonly Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly IReadOnlyList<BattleSkill> _enemySkills;
+        private readonly Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
+        private readonly Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
+
+        public int PlayerHp => _player.Hp;
+        public int EnemyHp => _enemy.Hp;
+        public int PlayerMaxHp => _player.Stats.MaxHp;
+        public int EnemyMaxHp => _enemy.Stats.MaxHp;
+        public int PlayerLevel { get; }
+        public int EnemyLevel { get; }
+        public int EnemySkillSeed { get; }
+        public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
+        public int PlayerAttack => _player.Stats.Offence;
+        public int EnemyAttack => _enemy.Stats.Offence;
+        public int PlayerDefence => Defence(_player);
+        public int EnemyDefence => Defence(_enemy);
+        public float PlayerCriticalChance => CriticalChance(_player);
+        public float EnemyCriticalChance => CriticalChance(_enemy);
+        public IReadOnlyList<BattleSkill> Skills { get; }
+        public MapElement PlayerElement => _player.Element;
+        public MapElement EnemyElement => _enemy.Element;
+        public int PlayerEnergy => _player.Energy;
+        public int EnemyEnergy => _enemy.Energy;
+        public int PlayerMaxEnergy => MaximumEnergy;
+        public int EnemyMaxEnergy => MaximumEnergy;
+        public int PlayerShield => _player.Shield;
+        public int EnemyShield => _enemy.Shield;
+        public int PlayerShieldTurns => _player.ShieldTurns;
+        public int EnemyShieldTurns => _enemy.ShieldTurns;
+        public string PlayerStatusSummary => StatusSummary(_player);
+        public string EnemyStatusSummary => StatusSummary(_enemy);
+        public float SkillEffectiveness => Elements.EffectivenessPercent(PlayerElement, EnemyElement) / 100f;
+        public double CaptureChance => _isTrainer || IsOver ? 0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
+        public bool IsOver { get; private set; }
+        public bool Victory { get; private set; }
+        public bool Captured { get; private set; }
+        public string LastMessage { get; private set; }
+        public int TurnNumber { get; private set; }
+        public string EnemyIntent { get; private set; }
+        public BattleSkill EnemyIntentSkill { get; private set; }
+        public BattleSkill LastPlayerSkill { get; private set; }
+        public BattleSkill LastEnemySkill { get; private set; }
+        public bool LastEnemyActed { get; private set; }
+        public bool LastPlayerCritical { get; private set; }
+        public bool LastEnemyCritical { get; private set; }
+        public int LastPlayerDamage { get; private set; }
+        public int LastEnemyDamage { get; private set; }
+        public int LastPlayerShieldAbsorbed { get; private set; }
+        public int LastEnemyShieldAbsorbed { get; private set; }
+        public int LastPlayerHealing { get; private set; }
+        public int LastEnemyHealing { get; private set; }
+        public int LastPlayerPoisonDamage { get; private set; }
+        public int LastEnemyPoisonDamage { get; private set; }
+        public int PlayerHpAfterPlayerAction { get; private set; }
+        public int EnemyHpAfterPlayerAction { get; private set; }
+
+        public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed)
+            : this(player, enemy, isTrainer, seed, 1, 1) { }
+
+        public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed,
+            int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
+            IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null)
+        {
+            ValidateMonster(player, nameof(player));
+            ValidateMonster(enemy, nameof(enemy));
+            _isTrainer = isTrainer;
+            _random = new Random(seed);
+            PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
+            EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
+            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel));
+            _enemy = new Fighter(enemy, MonsterStats.For(enemy, EnemyLevel));
+            if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
+                throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
+            if (currentHp.HasValue)
+            {
+                if (currentHp.Value <= 0 || currentHp.Value > PlayerMaxHp)
+                    throw new ArgumentOutOfRangeException(nameof(currentHp), "A battle companion needs positive current HP.");
+                _player.Hp = currentHp.Value;
+            }
+            Skills = equippedSkills == null ? BattleSkills.ForElement(PlayerElement) : ValidateEquipment(equippedSkills, PlayerLevel, player, _player.Stats);
+            var enemySkills = new List<BattleSkill>();
+            EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
+            IReadOnlyList<BattleSkill> available = enemySkillSeed.HasValue ?
+                SkillLearning.Generate(enemy, EnemyLevel, _enemy.Stats, EnemySkillSeed) : BattleSkills.NativeLearnset(EnemyElement);
+            for (int i = 0; i < available.Count && (enemySkillSeed.HasValue || i < 6); i++)
+                if (SkillLearning.Eligible(available[i], enemy, EnemyLevel, _enemy.Stats, true)) enemySkills.Add(available[i]);
+            _enemySkills = enemySkills.AsReadOnly();
+            foreach (BattleSkill skill in Skills)
+            {
+                _playerCooldowns.Add(skill.Id,0);
+                int uses=remainingUses!=null && remainingUses.TryGetValue(skill.Id,out int saved) ? saved : skill.MaxUses;
+                if(uses<0 || uses>skill.MaxUses) throw new ArgumentOutOfRangeException(nameof(remainingUses));
+                _playerUses.Add(skill.Id,uses);
+            }
+            foreach (BattleSkill skill in _enemySkills) { _enemyCooldowns.Add(skill.Id,0); _enemyUses.Add(skill.Id,skill.MaxUses); }
+            SnapshotPlayerPhase();
+            LastMessage = _enemy.Name + " is ready!";
+            PlanEnemyIntent();
+        }
+
+        public void Attack(bool special)
+        {
+            if (special) { TryUseSkill(1); return; }
+            if (IsOver) return;
+            BeginTurn();
+            _player.Energy = Math.Min(MaximumEnergy, _player.Energy + 15);
+            LastMessage = _player.Name + " attacked!";
+            ResolveMove(_player, _enemy, null, true);
+            CompleteTurn();
+        }
+
+        public bool CanUseSkill(int index) => !IsOver && index >= 0 && index < Skills.Count &&
+            GetSkillUses(index) > 0 && GetSkillCooldown(index) == 0;
+
+        public int GetSkillUses(int index) => index>=0 && index<Skills.Count ? _playerUses[Skills[index].Id] : 0;
+
+        public int GetSkillCooldown(int index) => index >= 0 && index < Skills.Count &&
+            _playerCooldowns.TryGetValue(Skills[index].Id, out int turns) ? turns : 0;
+
+        public int GetStatusTurns(bool enemy, StatusKind status)
+        {
+            Fighter fighter = enemy ? _enemy : _player;
+            return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusTurns.Length ?
+                0 : fighter.StatusTurns[(int)status];
+        }
+
+        public bool TryUseSkill(int index)
+        {
+            if (IsOver || index < 0 || index >= Skills.Count) return false;
+            BattleSkill skill = Skills[index];
+            if (GetSkillCooldown(index) > 0)
+            {
+                LastMessage = skill.DisplayName + " is cooling down for " + GetSkillCooldown(index) + " turn(s).";
+                return false;
+            }
+            if(GetSkillUses(index)<=0)
+            {
+                LastMessage=skill.DisplayName+" has no uses left. Choose another learned move.";
+                return false;
+            }
+            BeginTurn();
+            LastPlayerSkill = skill;
+            _playerUses[skill.Id]--;
+            _player.Energy = Math.Max(0,_player.Energy-skill.EnergyCost);
+            _playerCooldowns[skill.Id] = skill.CooldownTurns + 1;
+            LastMessage = _player.Name + " used " + skill.DisplayName + ".";
+            ResolveMove(_player, _enemy, skill, true);
+            CompleteTurn();
+            return true;
+        }
+
+        public int PreviewSkillDamage(int index) => index >= 0 && index < Skills.Count &&
+            IsDamaging(Skills[index]) ? Damage(_player, _enemy, Skills[index], false) : 0;
+
+        public bool TryCapture()
+        {
+            if (IsOver) return false;
+            if (_isTrainer)
+            {
+                LastMessage = "A trainer's companion cannot be captured.";
+                return false;
+            }
+            double chance = CaptureChance;
+            BeginTurn();
+            if (_random.NextDouble() < chance)
+            {
+                Captured = Victory = true;
+                LastMessage = _enemy.Name + " joined your collection!";
+                SnapshotPlayerPhase();
+                FinishBattle();
+                return true;
+            }
+            LastMessage = _enemy.Name + " escaped the capture!";
+            CompleteTurn();
+            return false;
+        }
+
+        public void Retreat()
+        {
+            if (IsOver) return;
+            ClearLastTurn();
+            LastMessage = "You retreated safely.";
+            SnapshotPlayerPhase();
+            FinishBattle();
+        }
+
+        private void BeginTurn()
+        {
+            ClearLastTurn();
+            TurnNumber++;
+        }
+
+        private void ClearLastTurn()
+        {
+            LastPlayerSkill = LastEnemySkill = null;
+            LastEnemyActed = LastPlayerCritical = LastEnemyCritical = false;
+            LastPlayerDamage = LastEnemyDamage = LastPlayerShieldAbsorbed = LastEnemyShieldAbsorbed = 0;
+            LastPlayerHealing = LastEnemyHealing = LastPlayerPoisonDamage = LastEnemyPoisonDamage = 0;
+        }
+
+        private void CompleteTurn()
+        {
+            if (_enemy.Hp > 0) LastPlayerPoisonDamage = ApplyPoison(_enemy);
+            SnapshotPlayerPhase();
+            if (CheckKnockout()) return;
+            LastEnemyActed = true;
+            BattleSkill move = EnemyIntentSkill;
+            if (move != null && CanEnemyUse(move))
+            {
+                LastEnemySkill = move;
+                _enemyUses[move.Id]--;
+                _enemy.Energy = Math.Max(0,_enemy.Energy-move.EnergyCost);
+                _enemyCooldowns[move.Id] = move.CooldownTurns + 1;
+                LastMessage += " " + _enemy.Name + " used " + move.DisplayName + ".";
+            }
+            else
+            {
+                move = null;
+                _enemy.Energy = Math.Min(MaximumEnergy, _enemy.Energy + 15);
+                LastMessage += " " + _enemy.Name + " attacked.";
+            }
+            ResolveMove(_enemy, _player, move, false);
+            if (CheckKnockout()) return;
+            LastEnemyPoisonDamage = ApplyPoison(_player);
+            if (CheckKnockout()) return;
+            Decay(_player);
+            Decay(_enemy);
+            TickCooldowns(_playerCooldowns, Skills);
+            TickCooldowns(_enemyCooldowns, _enemySkills);
+            PlanEnemyIntent();
+        }
+
+        private void SnapshotPlayerPhase()
+        {
+            PlayerHpAfterPlayerAction = PlayerHp;
+            EnemyHpAfterPlayerAction = EnemyHp;
+        }
+
+        private void ResolveMove(Fighter caster, Fighter target, BattleSkill skill, bool player)
+        {
+            if (skill == null || IsDamaging(skill))
+            {
+                float chance = CriticalChance(caster);
+                bool critical = chance > 0f && _random.NextDouble() < chance;
+                if (skill != null && skill.Behavior == SkillBehavior.Shatter) target.Shield = target.ShieldTurns = 0;
+                int damage = AbsorbAndHurt(target, Damage(caster, target, skill, critical), out int absorbed);
+                int healing = ApplyHitPassive(caster, damage);
+                if (skill != null && skill.Behavior == SkillBehavior.Drain)
+                {
+                    int drained = Math.Min(caster.Stats.MaxHp - caster.Hp, damage / 5);
+                    caster.Hp += drained;
+                    healing += drained;
+                }
+                if (player)
+                {
+                    LastPlayerDamage = damage;
+                    LastPlayerShieldAbsorbed = absorbed;
+                    LastPlayerCritical = critical;
+                    LastPlayerHealing = healing;
+                }
+                else
+                {
+                    LastEnemyDamage = damage;
+                    LastEnemyShieldAbsorbed = absorbed;
+                    LastEnemyCritical = critical;
+                    LastEnemyHealing = healing;
+                }
+                LastMessage += absorbed > 0 ? " Shield absorbed " + absorbed + "; " + damage + " damage." :
+                    " " + damage + " damage.";
+                if (critical) LastMessage += " Critical hit!";
+                if (healing > 0) LastMessage += " " + caster.Name + " recovered " + healing + " HP.";
+                if (skill != null)
+                {
+                    int effectiveness = Elements.EffectivenessPercent(skill.Element, target.Element);
+                    LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
+                }
+                if (skill == null || skill.Kind != SkillKind.Debuff) return;
+            }
+            int duration = Math.Max(1, Math.Min(5, skill.DurationTurns));
+            if (skill.Kind == SkillKind.Shield)
+            {
+                bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
+                if (cleansing)
+                {
+                    caster.StatusTurns[(int)StatusKind.Poison] = 0;
+                    caster.StatusTurns[(int)StatusKind.Weaken] = 0;
+                    caster.StatusTurns[(int)StatusKind.Sunder] = 0;
+                }
+                caster.Shield = Saturate(Math.Max(1L, (long)caster.Stats.MaxHp * (cleansing ? 20 : 30) / 100));
+                caster.ShieldTurns = duration;
+                LastMessage += " A shield protects " + caster.Name + " for " + duration + " turns.";
+            }
+            else
+            {
+                Fighter receiver = skill.Kind == SkillKind.Buff ? caster : target;
+                if (skill.Status != StatusKind.None)
+                    receiver.StatusTurns[(int)skill.Status] = duration;
+                LastMessage += " " + receiver.Name + " gained " + skill.Status + " for " + duration + " turns.";
+            }
+        }
+
+        private static int Damage(Fighter caster, Fighter target, BattleSkill skill, bool critical)
+        {
+            int power = skill != null ? Math.Max(0, skill.PowerPercent) : 100;
+            int effectiveness = skill != null ? Elements.EffectivenessPercent(skill.Element, target.Element) : 100;
+            long raw = (long)Offence(caster) * power * effectiveness;
+            long defence = Defence(target);
+            if (skill != null && skill.Behavior == SkillBehavior.Piercing) defence /= 2;
+            long damage = Math.Max(1L, (raw + 5000L) / 10000L - defence / 2L);
+            if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
+            if (critical) damage = (damage * 3L + 1L) / 2L;
+            return Saturate(damage);
+        }
+
+        private static int AbsorbAndHurt(Fighter target, int damage, out int absorbed)
+        {
+            absorbed = Math.Min(target.Shield, damage);
+            target.Shield -= absorbed;
+            if (target.Shield == 0) target.ShieldTurns = 0;
+            int dealt = Math.Min(target.Hp, damage - absorbed);
+            target.Hp -= dealt;
+            return dealt;
+        }
+
+        private static int ApplyHitPassive(Fighter caster, int damage)
+        {
+            if (damage <= 0) return 0;
+
+            int healing = caster.Passive == PassiveKind.Renewal ?
+                Math.Min(30, Saturate((long)caster.Stats.MaxHp * 15L / 100L)) :
+                caster.Passive == PassiveKind.Siphon ? Saturate(((long)damage + 2L) / 5L) : 0;
+            healing = Math.Min(caster.Stats.MaxHp - caster.Hp, healing);
+            caster.Hp += healing;
+            return healing;
+        }
+
+        private int ApplyPoison(Fighter target)
+        {
+            if (target.StatusTurns[(int)StatusKind.Poison] <= 0 || target.Hp <= 0) return 0;
+            int damage = Math.Max(1, target.Stats.MaxHp / 20);
+            if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1, Saturate(((long)damage * 90L + 50L) / 100L));
+            int dealt = AbsorbAndHurt(target, damage, out int absorbed);
+            LastMessage += " Poison dealt " + dealt + (absorbed > 0 ? " (" + absorbed + " shielded)." : ".");
+            return dealt;
+        }
+
+        private bool CheckKnockout()
+        {
+            if (EnemyHp <= 0)
+            {
+                Victory = true;
+                LastMessage += " Victory! " + _enemy.Name + " was defeated.";
+                FinishBattle();
+                return true;
+            }
+            if (PlayerHp > 0) return false;
+            LastMessage += " Your companion needs to rest. Return to Lanternroot Farm for recovery.";
+            FinishBattle();
+            return true;
+        }
+
+        private void FinishBattle()
+        {
+            IsOver = true;
+            _player.ClearStatuses();
+            _enemy.ClearStatuses();
+            EnemyIntentSkill = null;
+            EnemyIntent = "Encounter complete";
+        }
+
+        private bool CanEnemyUse(BattleSkill skill) => _enemyUses[skill.Id] > 0 &&
+            _enemyCooldowns.TryGetValue(skill.Id, out int turns) && turns == 0;
+
+        private void PlanEnemyIntent()
+        {
+            BattleSkill best = null;
+            int bestScore = 0;
+            foreach (BattleSkill skill in _enemySkills)
+            {
+                if (!CanEnemyUse(skill)) continue;
+                int score;
+                if (skill.Kind == SkillKind.Shield)
+                    score = _enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45 ? 1000 : -1;
+                else if (skill.Kind == SkillKind.Buff)
+                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 1 ? 500 : -1;
+                else if (skill.Kind == SkillKind.Debuff)
+                    score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
+                else
+                    score = Math.Min(300, Damage(_enemy, _player, skill, false)) + (skill.UnlockLevel >= 40 ? 40 : 0);
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = skill;
+            }
+            EnemyIntentSkill = best;
+            EnemyIntent = best != null ? best.DisplayName + " / " + _enemyUses[best.Id] + "/" + best.MaxUses + " uses" : "Quick strike";
+        }
+
+        private static int Offence(Fighter fighter)
+        {
+            long offence = fighter.Stats.Offence;
+            if(fighter.Passive == PassiveKind.Momentum && (long)fighter.Hp*2>fighter.Stats.MaxHp) offence=(offence*110L+50L)/100L;
+            if (fighter.StatusTurns[(int)StatusKind.Empower] > 0) offence = (offence * 130L + 50L) / 100L;
+            if (fighter.StatusTurns[(int)StatusKind.Weaken] > 0) offence = Math.Max(1L, (offence * 75L + 50L) / 100L);
+            if (fighter.Passive == PassiveKind.LastStand && (long)fighter.Hp * 100L < (long)fighter.Stats.MaxHp * 35L)
+                offence = (offence * 120L + 50L) / 100L;
+            return Saturate(offence);
+        }
+
+        private static int Defence(Fighter fighter)
+        {
+            long defence = fighter.Stats.Defence;
+            if (fighter.StatusTurns[(int)StatusKind.Guard] > 0) defence = (defence * 150L + 50L) / 100L;
+            if (fighter.StatusTurns[(int)StatusKind.Sunder] > 0) defence = (defence * 75L + 50L) / 100L;
+            return Saturate(defence);
+        }
+
+        private static float CriticalChance(Fighter fighter) => Math.Min(0.75f, Math.Max(0f, fighter.Stats.CriticalChance +
+            (fighter.Passive == PassiveKind.Precision ? 0.1f : 0f) +
+            (fighter.StatusTurns[(int)StatusKind.Focus] > 0 ? 0.15f : 0f)));
+
+        private static void Decay(Fighter fighter)
+        {
+            for (int i = 1; i < fighter.StatusTurns.Length; i++)
+                if (fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
+            if (fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = 0;
+        }
+
+        private static void TickCooldowns(Dictionary<string, int> cooldowns, IReadOnlyList<BattleSkill> skills)
+        {
+            for (int i = 0; i < skills.Count; i++)
+            {
+                string id = skills[i].Id;
+                if (cooldowns[id] > 0) cooldowns[id]--;
+            }
+        }
+
+        private static string StatusSummary(Fighter fighter)
+        {
+            string summary = fighter.Shield > 0 ? "SHIELD " + fighter.Shield + " (" + fighter.ShieldTurns + "t)" : string.Empty;
+            for (int i = 1; i < fighter.StatusTurns.Length; i++)
+            {
+                if (fighter.StatusTurns[i] <= 0) continue;
+                summary += (summary.Length > 0 ? "  ·  " : string.Empty) + ((StatusKind)i).ToString().ToUpperInvariant() +
+                    " " + fighter.StatusTurns[i] + "t";
+            }
+            return summary;
+        }
+
+        private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level, MonsterDefinition monster, MonsterStats stats)
+        {
+            if (equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four known moves.", nameof(equipped));
+            var copy = new BattleSkill[equipped.Count];
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < copy.Length; i++)
+            {
+                BattleSkill skill = equipped[i];
+                if (!SkillLearning.Eligible(skill, monster, level, stats) || !ids.Add(skill.Id))
+                    throw new ArgumentException("Equipment contains a locked, duplicate or unknown move.", nameof(equipped));
+                copy[i] = skill;
+            }
+            return Array.AsReadOnly(copy);
+        }
+
+        private static bool IsDamaging(BattleSkill skill) => skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
+            skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
+        private static int Saturate(long value) => (int)Math.Max(0L, Math.Min(int.MaxValue, value));
+
+        private static void ValidateMonster(MonsterDefinition monster, string parameter)
+        {
+            if (monster == null) throw new ArgumentNullException(parameter);
+            if (monster.MaxHp <= 0 || monster.Attack <= 0)
+                throw new ArgumentException("Battle monsters need positive health and attack.", parameter);
+            Elements.EffectivenessPercent(monster.Element, monster.Element);
+        }
+
+        private sealed class Fighter
+        {
+            internal readonly string Name;
+            internal readonly MapElement Element;
+            internal readonly MonsterStats Stats;
+            internal readonly PassiveKind Passive;
+            internal readonly int[] StatusTurns = new int[Enum.GetValues(typeof(StatusKind)).Length];
+            internal int Hp;
+            internal int Energy = MaximumEnergy;
+            internal int Shield;
+            internal int ShieldTurns;
+
+            internal Fighter(MonsterDefinition definition, MonsterStats stats)
+            {
+                Name = definition.DisplayName;
+                Element = definition.Element;
+                Passive = definition.Passive;
+                Stats = stats;
+                Hp = stats.MaxHp;
+            }
+
+            internal void ClearStatuses()
+            {
+                Array.Clear(StatusTurns, 0, StatusTurns.Length);
+                Shield = ShieldTurns = 0;
+            }
+        }
+    }
+}

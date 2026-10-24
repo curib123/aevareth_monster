@@ -81,7 +81,9 @@ namespace Aevareth.Editor
             Set(serialized,"_monsterArt",monsterArt);Set(serialized,"_detailTitle",detailTitle);Set(serialized,"_detailElement",detailElement);Set(serialized,"_formLabel",formLabel);Set(serialized,"_detailBody",body);Set(serialized,"_detailScroll",scroll);Set(serialized,"_runes",runes);
             Sprite[] sprites=catalog.SelectMany(m=>new[]{m.Front,m.Back}.Concat(m.EvolutionFront).Concat(m.EvolutionBack)).Where(s=>s!=null).Distinct().ToArray();
             Array(serialized,"_sprites",sprites);var bounds=serialized.FindProperty("_visibleRects");bounds.arraySize=sprites.Length;for(int i=0;i<sprites.Length;i++)bounds.GetArrayElementAtIndex(i).rectValue=FantasyUiStyle.VisibleRect(sprites[i]);
-            serialized.ApplyModifiedPropertiesWithoutUndo();detail.gameObject.SetActive(false);return view;
+            serialized.ApplyModifiedPropertiesWithoutUndo();detail.gameObject.SetActive(false);
+            if(SigilGallerySceneBuilder.Available)SigilGallerySceneBuilder.UpgradeCodex(view);
+            return view;
         }
         private static InputField Search(RectTransform parent)
         {

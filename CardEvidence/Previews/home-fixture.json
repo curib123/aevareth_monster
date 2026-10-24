@@ -1,0 +1,64 @@
+{
+    "version": 11,
+    "currentMapId": "",
+    "completedNodes": [],
+    "storyFlags": [],
+    "capturedMonsterIds": [
+        "leafkit",
+        "aquafin"
+    ],
+    "seenMonsterIds": [
+        "leafkit",
+        "aquafin"
+    ],
+    "depletedWildNodes": [],
+    "coins": 0,
+    "currentNodes": [],
+    "activeMonsterId": "",
+    "monsterExperience": [],
+    "monsterHealth": [
+        {
+            "monsterId": "leafkit",
+            "hp": 36
+        },
+        {
+            "monsterId": "flampio",
+            "hp": 72
+        },
+        {
+            "monsterId": "aquafin",
+            "hp": 72
+        }
+    ],
+    "farmSlots": [
+        "",
+        "",
+        ""
+    ],
+    "statAllocations": [],
+    "learnedSkills": [],
+    "equippedSkills": [],
+    "skillUses": [],
+    "skillSeed": 0,
+    "monsterSkillSeeds": [],
+    "monsterRecovery": [
+        {
+            "monsterId": "flampio",
+            "utcTicks": 639283994527443014,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "leafkit",
+            "utcTicks": 639283994527443014,
+            "fraction": 0.0,
+            "inBattle": false
+        },
+        {
+            "monsterId": "aquafin",
+            "utcTicks": 639283994527443014,
+            "fraction": 0.0,
+            "inBattle": false
+        }
+    ]
+}

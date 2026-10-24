@@ -452,6 +452,7 @@ namespace Aevareth.Editor
             events.firstSelectedGameObject = buttons[0].gameObject;
             Canvas.ForceUpdateCanvases();
             canvasObject.GetComponent<ChoiceSelectionLayout>().ApplyLayout();
+            if(!character&&SigilGallerySceneBuilder.Available)SigilGallerySceneBuilder.UpgradeStarter(canvasObject.GetComponent<Canvas>());
             Canvas.ForceUpdateCanvases();
             FantasyUiStyle.ApplyToScene(scene);
             EditorSceneManager.SaveScene(scene, character ? CharacterPath : StarterPath);

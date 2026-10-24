@@ -31,6 +31,7 @@ namespace Aevareth.Adventure
             public SkillUseData[] skillUses;
             public int skillSeed;
             public SkillSeedData[] monsterSkillSeeds;
+            public RecoveryData[] monsterRecovery;
         }
 
         [Serializable]
@@ -74,8 +75,11 @@ namespace Aevareth.Adventure
             return requested;
         }
 
-        public WorldSession(string savePath)
+        public WorldSession(string savePath) : this(savePath, () => DateTime.UtcNow) { }
+
+        public WorldSession(string savePath, Func<DateTime> utcNow)
         {
+            _utcNow = utcNow ?? throw new ArgumentNullException(nameof(utcNow));
             if (string.IsNullOrWhiteSpace(savePath))
                 throw new ArgumentException("A world progress file path is required.", nameof(savePath));
 
@@ -86,7 +90,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 10 ||
+                if (data == null || data.version < 1 || data.version > 11 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -99,7 +103,8 @@ namespace Aevareth.Adventure
                     (data.version >= 8 && (!ValidAllocations(data.statAllocations) ||
                         !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))) ||
                     (data.version >= 9 && !ValidSkillUses(data.skillUses)) ||
-                    (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))))
+                    (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
+                    (data.version >= 11 && !ValidRecovery(data.monsterRecovery)))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -126,7 +131,8 @@ namespace Aevareth.Adventure
                     data.version >= 8 ? ReadLearnedSkills(data.learnedSkills) : null,
                     data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null,
                     data.version >= 9 ? ReadSkillUses(data.skillUses) : null,
-                    data.version >= 10 ? data.skillSeed : 0, data.version >= 10 ? ReadSkillSeeds(data.monsterSkillSeeds) : null);
+                    data.version >= 10 ? data.skillSeed : 0, data.version >= 10 ? ReadSkillSeeds(data.monsterSkillSeeds) : null,
+                    data.version >= 11 ? ReadRecovery(data.monsterRecovery) : null);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -686,8 +692,12 @@ namespace Aevareth.Adventure
                     updated.SetSkillSpent(participant.Id,skill,Math.Max(skill.MaxUses-updated.GetSkillUses(participant.Id,skill),skill.MaxUses-battle.GetSkillUses(slot)));
                 }
                 int maximum = updated.GetMonsterStats(participant).MaxHp;
-                updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
+                bool evolved = participant.GetEvolutionStage(updated.GetMonsterLevel(participant.Id)) !=
+                    participant.GetEvolutionStage(Progress.GetMonsterLevel(participant.Id));
+                if (evolved) updated.PreserveEvolvedHealth(participant, battle.PlayerHp, battle.PlayerMaxHp, RecoveryNow);
+                else updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
                     (long)battle.PlayerHp + Math.Max(0, maximum - battle.PlayerMaxHp)));
+                ResumeRecovery(updated, participant);
             }
             // Derive presentation before committing, then publish only when the existing atomic save succeeds.
             // Capture initialization and reserve companions are not battle EXP participants.
@@ -763,6 +773,16 @@ namespace Aevareth.Adventure
 
         public void CancelEncounter()
         {
+            // Preserve injuries when an encounter view is interrupted before a final result.
+            if (Encounter?.CompanionDefinition != null && IsMonsterInBattle(Encounter.CompanionId))
+            {
+                var updated = Progress.Copy();
+                updated.SetMonsterHp(Encounter.CompanionId, _activeBattle.PlayerHp);
+                ResumeRecovery(updated, Encounter.CompanionDefinition);
+                if (!TrySave(updated)) return;
+                Progress = updated;
+                RecoveryRevision++;
+            }
             Encounter = null;
             LastError = _loadError ?? string.Empty;
         }
@@ -772,7 +792,7 @@ namespace Aevareth.Adventure
             return TrySave(Progress);
         }
 
-        private bool TrySave(WorldProgress progress)
+        private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false)
         {
             if (!string.IsNullOrEmpty(_loadError))
             {
@@ -793,7 +813,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 10,
+                    version = 11,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -811,7 +831,8 @@ namespace Aevareth.Adventure
                     skillUses = ToSkillUses(progress),
                     equippedSkills = ToEquippedSkills(progress),
                     skillSeed = progress.SkillSeed,
-                    monsterSkillSeeds = ToSkillSeeds(progress)
+                    monsterSkillSeeds = ToSkillSeeds(progress),
+                    monsterRecovery = ToRecovery(progress)
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))
@@ -826,7 +847,8 @@ namespace Aevareth.Adventure
 
                 if (File.Exists(_savePath))
                 {
-                    File.Copy(_savePath, _savePath + ".backup-" + Guid.NewGuid().ToString("N"));
+                    File.Copy(_savePath, recoveryCheckpoint ? _savePath + ".recovery-backup" :
+                        _savePath + ".backup-" + Guid.NewGuid().ToString("N"), recoveryCheckpoint);
                     try { File.Replace(temporaryPath, _savePath, null); }
                     catch (PlatformNotSupportedException) { File.Copy(temporaryPath, _savePath, true); }
                 }

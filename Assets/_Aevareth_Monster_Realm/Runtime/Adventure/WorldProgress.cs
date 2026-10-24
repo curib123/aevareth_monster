@@ -41,10 +41,12 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string, List<string>>> learnedSkills = null,
             IEnumerable<KeyValuePair<string, string[]>> equippedSkills = null,
             IEnumerable<SkillUseRecord> skillUses = null, int skillSeed = 0,
-            IEnumerable<KeyValuePair<string, int>> monsterSkillSeeds = null)
+            IEnumerable<KeyValuePair<string, int>> monsterSkillSeeds = null,
+            IEnumerable<MonsterRecoveryRecord> monsterRecovery = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
+            if (monsterRecovery != null) foreach (var record in monsterRecovery) _monsterRecovery.Add(record.MonsterId, record);
             InitializeTraining(statAllocations, learnedSkills, equippedSkills);
             InitializeSkillUses(skillUses);
             _skillSeed = skillSeed;
@@ -144,7 +146,7 @@ namespace Aevareth.Adventure
         {
             return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
-                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds);
+                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values);
         }
 
         internal void AddMonsterExperience(string monsterId, int experience)
