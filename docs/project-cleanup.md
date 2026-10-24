@@ -4,8 +4,11 @@ The repository was clean on `main` at `e664fd923834044c6f7b6e7c9af8bc5803b759cc`
 Tracked-file name and credential-pattern checks found no sensitive-file matches.
 `git fetch`, `git push origin main`, and the remote SHA check succeeded before
 cleanup. No existing changes needed a commit. The local and remote recovery branch
-`backup/pre-maintenance-2026-10-24` preserve that exact original state. No history
-was rewritten.
+`backup/pre-maintenance-2026-10-24` preserved that exact original state. No history
+was rewritten. The user's subsequent main-only development request removed all
+non-main branches after verifying a complete local recovery bundle at
+`Logs/BranchCleanup/2026-10-24/before-main-only.bundle`. Former linked worktree
+folders remain intact as detached historical copies; future development uses `main`.
 
 ## Applied scope
 
@@ -96,7 +99,8 @@ Play Mode or used for tests; its scene setup and actual player saves were preser
 Exact local inventory, hashes, removed-file backups, relocation receipt, scene
 snapshot, commands/scripts, test output, and Unity XML/logs are under ignored
 `Logs/RepositoryMaintenance/2026-10-24/`. The original state is also recoverable
-from the pushed backup branch.
+from the verified local recovery bundle described above; the former pushed backup
+branch was removed at the user's subsequent request.
 
 ## Historical bulk-cleanup audit, 2026-10-23
 
