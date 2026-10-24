@@ -1,0 +1,146 @@
+using System.Linq;
+using System;
+using System.IO;
+using System.Reflection;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class GildedSigilAcceptanceTests
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm";
+        private SceneSetup[] _previous;
+        [SetUp] public void SetUp() => _previous = EditorSceneManager.GetSceneManagerSetup();
+        [TearDown] public void TearDown()
+        {
+            if (_previous.Any(s => s.isLoaded && s.isActive)) EditorSceneManager.RestoreSceneManagerSetup(_previous);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
+
+        [Test]
+        public void HomeAndCodexExposeOnlyTheThreeApprovedDestinations()
+        {
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/Home/Home.unity");
+            var docks = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<CelestialNavigation>(true)).ToArray();
+            Assert.That(docks.Length, Is.GreaterThanOrEqualTo(2));
+            foreach (var dock in docks)
+            {
+                var buttons = new SerializedObject(dock).FindProperty("_buttons");
+                Assert.That(buttons.arraySize, Is.EqualTo(3), dock.name);
+                var captions = dock.GetComponentsInChildren<Text>(true).Select(t => t.text).ToArray();
+                Assert.That(captions, Does.Contain("Home"));
+                Assert.That(captions, Does.Contain("Adventure"));
+                Assert.That(captions, Does.Contain("Codex"));
+                Assert.That(captions, Does.Not.Contain("Companions"));
+            }
+        }
+
+        [Test]
+        public void CharacterSelectionRetainsIdentityFieldsAndApprovedAction()
+        {
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/Character Creation/Character Creation.unity");
+            var inputs = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<InputField>(true)).ToArray();
+            Assert.That(inputs.Length, Is.EqualTo(2));
+            var captions = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Text>(true)).Select(t => t.text).ToArray();
+            Assert.That(captions, Does.Contain("Your adventurer"));
+            Assert.That(captions, Does.Contain("Save & continue"));
+        }
+
+        [Test]
+        public void AtlasRetainsTenWorldsWithoutDedicatedCompanionsLauncher()
+        {
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/World Map/World Map.unity");
+            var nodes = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<WorldSelectionNodeView>(true)).ToArray();
+            Assert.That(nodes.Length, Is.EqualTo(10));
+            var buttons = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Button>(true)).ToArray();
+            Assert.That(buttons.Where(b => b.name == "WorldSelectionCompanionsButton").Any(), Is.False);
+            Assert.That(buttons.Single(b=>b.name=="FieldCodexButton").gameObject.activeSelf,Is.True,"The replacement must be enabled inside its initially closed field.");
+        }
+
+        [Test]
+        public void LoadingPresentationIsReusableWithoutAddingAScene()
+        {
+            Assert.That(AssetDatabase.LoadAssetAtPath<GameObject>(Root + "/Resources/Aevareth/UI/GildedLoading.prefab"), Is.Not.Null);
+            Assert.That(EditorBuildSettings.scenes.Count(s => s.enabled), Is.EqualTo(7));
+        }
+
+        [TestCase(1080,1920)]
+        [TestCase(1080,2400)]
+        [TestCase(1920,1080)]
+        public void LoadingFirstRenderFillsThePortraitAtEveryHostSize(int width,int height)
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Resources/Aevareth/UI/GildedLoading.prefab");
+            var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            var cameraRoot=new GameObject("Loading first-frame camera",typeof(Camera));
+            string path=Path.Combine(Path.GetTempPath(),"gilded-loading-"+Guid.NewGuid().ToString("N")+".png");
+            Texture2D readback=null;
+            try
+            {
+                var camera=cameraRoot.GetComponent<Camera>();camera.orthographic=true;camera.cullingMask=1<<5;camera.transform.position=new Vector3(0,0,-10);
+                var canvas=instance.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
+                var builder=Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor");
+                var method=builder.GetMethod("RenderPreview",BindingFlags.Static|BindingFlags.NonPublic);
+                method.Invoke(null,new object[]{canvas,camera,width,height,path,new Action(instance.GetComponent<GildedLayout>().ApplyLayout)});
+                readback=new Texture2D(2,2);Assert.That(readback.LoadImage(File.ReadAllBytes(path)),Is.True);
+                float portraitWidth=Mathf.Min(width,height*941f/1672f);
+                Color sample=readback.GetPixel(Mathf.RoundToInt(width*.5f+portraitWidth*.28f),Mathf.RoundToInt(height*.94f));
+                Assert.That(sample.r,Is.GreaterThan(.65f),"The first loading frame must show the parchment portrait instead of a tiny tile on teal.");
+                Assert.That(sample.g,Is.GreaterThan(.55f));
+            }
+            finally{if(readback!=null)UnityEngine.Object.DestroyImmediate(readback);UnityEngine.Object.DestroyImmediate(instance);UnityEngine.Object.DestroyImmediate(cameraRoot);if(File.Exists(path))File.Delete(path);}
+        }
+
+        [Test]
+        public void UndiscoveredGildedCodexSigilsStayConcealedAfterResize()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");
+            var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+            var session=new Aevareth.Adventure.WorldSession(Path.Combine(Path.GetTempPath(),"gilded-empty-"+Guid.NewGuid().ToString("N")+".json"));
+            view.Open(session,"leafkit",null);view.SetFilter(string.Empty,-1,Aevareth.Adventure.CodexDiscovery.Undiscovered);
+            var panel=view.GetComponentsInChildren<MonsterCardPanel>().First();
+            ((RectTransform)panel.transform).sizeDelta=new Vector2(740,230);panel.FitPortrait();
+            Assert.That(panel.GetComponentsInChildren<Image>(true).Where(i=>i.name=="Constellation Glyph"&&i.enabled).Any(),Is.False,"Undiscovered monsters must not reveal their element via the large sigil.");
+            Assert.That(panel.GetComponentsInChildren<Text>().Any(t=>t.text=="?"),Is.True);
+            view.Close();
+        }
+
+        [Test]
+        public void GildedLayoutReactsWhenOnlyItsParentCanvasSizeChanges()
+        {
+            var root=new GameObject("Resize canvas",typeof(RectTransform),typeof(Canvas));
+            var frame=new GameObject("Resize portrait",typeof(RectTransform));frame.transform.SetParent(root.transform,false);
+            try
+            {
+                var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
+                var canvasRect=(RectTransform)root.transform;canvasRect.sizeDelta=new Vector2(1080,1920);
+                var layout=root.AddComponent<GildedLayout>();var fields=new SerializedObject(layout);
+                fields.FindProperty("_root").objectReferenceValue=frame.transform;fields.FindProperty("_canvas").objectReferenceValue=canvas;fields.ApplyModifiedPropertiesWithoutUndo();
+                layout.ApplyLayout();Assert.That(frame.transform.localScale.x,Is.EqualTo(1).Within(.001));
+                canvasRect.sizeDelta=new Vector2(540,960);layout.SendMessage("LateUpdate");
+                Assert.That(frame.transform.localScale.x,Is.EqualTo(.5f).Within(.001),"The portrait's logical size stays constant while its display scale must respond to the parent.");
+            }
+            finally{UnityEngine.Object.DestroyImmediate(root);}
+        }
+
+        [Test]
+        public void GildedAtlasDockAndSettingsAreReachableFromWorldSelection()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
+            var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+            var selector=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+            var first=selector.GetComponentsInChildren<WorldSelectionNodeView>(true).First();owner.PreviewWorldSelection(first.Map);
+            foreach(var name in new[]{"HomeButton","AdventureDockButton","MonsterCodexButton","PresentationSettingsButton"})
+            {
+                var target=selector.GetComponentsInChildren<Button>().Single(b=>b.name==name);
+                var queue=new System.Collections.Generic.Queue<Selectable>();var seen=new System.Collections.Generic.HashSet<Selectable>();queue.Enqueue(first.Button);
+                while(queue.Count>0){var current=queue.Dequeue();if(current==null||!current.isActiveAndEnabled||!seen.Add(current))continue;var nav=current.navigation;foreach(var next in new[]{nav.selectOnUp,nav.selectOnDown,nav.selectOnLeft,nav.selectOnRight})if(next!=null)queue.Enqueue(next);}
+                Assert.That(seen.Contains(target),Is.True,name+" must be reachable with the directional navigation graph.");
+            }
+        }
+    }
+}

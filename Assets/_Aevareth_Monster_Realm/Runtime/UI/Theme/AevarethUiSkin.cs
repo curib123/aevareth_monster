@@ -429,6 +429,7 @@ namespace Aevareth.UI
         }
         public static string ElementFrameId(string element) => "skill_frame_" + ElementKey(element);
         private static bool IsCelestialSurface(Transform item) =>
+            item.GetComponentInParent<GildedLayout>(true) != null ||
             item.GetComponentInParent<MonsterCodexView>(true) != null ||
             item.GetComponentInParent<MonsterCardPanel>(true) != null ||
             item.GetComponentInParent<SkillCardPanel>(true) != null ||

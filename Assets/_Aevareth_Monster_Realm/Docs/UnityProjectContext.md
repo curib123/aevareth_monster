@@ -1,5 +1,46 @@
 # Unity project context
 
+## Gilded Sigil presentation, 2026-10-24
+
+The seven approved screens in `docs/ui/sigil-review-2026-10-24/` supersede the
+visible Celestial Crest composition below. Onboarding, character/starter setup,
+loading, Home, Codex and the Adventure atlas use ivory parchment, ink teal,
+antique brass and native shared components. Header and three-tab dock are shared:
+Home, Adventure and Codex. Currency remains display-only zero and bag is inert.
+
+The dedicated Companions destination has no visible launchers. Home collection
+card bodies select the active monster; their artwork and the active nameplate
+open retained training directly. Training an owned non-active monster does not
+select it. Existing training/collection APIs, all monster assets, evolution,
+recovery, skills, world IDs and save rules remain authoritative. Settings retains
+return-to-title navigation. Unknown Codex entries conceal their elemental sigils,
+forms and values; discovered detail/front/back/form/skill inspection is retained.
+
+Adventure Codex opens locally and restores atlas camera/inspection or field focus
+without visiting Home. Native navigation/gating covers the new header/dock/field
+controls. The loading Resources prefab wraps existing async scene transitions
+without adding scenes or delays. `GildedLayout` owns editable reference placements
+and safe portrait fitting; `GildedArtBuilder` and `GildedChromeBuilder` centralize
+surfaces and chrome. Live values, text and canonical creature art are independent.
+
+Use explicit `GildedSceneBuilder.BuildAndRender` only in the disposable
+CodexValidation/AevarethExplorationValidated project, with previews/fixture saves
+outside Assets. The builder authors five existing scenes, preserving all seven
+scene indices and original metadata, and refuses modified loaded scenes. It does
+not execute on import. Main Editor active/unsaved scene and player saves are not
+validation targets. See `docs/gilded-sigil-ui.md`, `docs/art/gilded-sigil.md`, and
+the exact render/test/application receipts in `Logs/Sigil/2026-10-24/`.
+
+Final isolated validation on 25 October: 1,228/1,239 EditMode passed, with exactly
+11 established ReferenceBattleHud baseline failures and zero skips; all ten new
+acceptance checks passed. Thirty-five affected native journeys are verified
+across final runs, including 9/9 rechecked after the final layout fixes. Explicit
+authoring exited 0, with 36 responsive screen/state renders and no C# compiler
+errors. Independent bounded review has no remaining actionable finding. Main
+Editor post-copy compilation, a release player build and physical devices remain
+unverified. See the delivery record for exact filters, retained failed evidence
+and protected-input/application receipts.
+
 ## Celestial Crest presentation, 2026-10-24
 
 The user approved the third displayed Celestial Crest direction. `MonsterCardPanel`

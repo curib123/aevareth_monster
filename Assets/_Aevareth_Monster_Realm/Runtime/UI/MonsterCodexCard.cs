@@ -13,10 +13,12 @@ namespace Aevareth.UI
         [SerializeField] private Text _number, _name, _state;
         [SerializeField] private MonsterCardPanel _panel;
         private UnityAction _clicked;
+        private bool _owned;
         public Button Button=>_button;
         public Image Art=>_art;
         public void Bind(MonsterCodexEntry entry,Action<MonsterCodexEntry> selected)
         {
+            _owned=entry.Owned;
             if(_clicked!=null)_button.onClick.RemoveListener(_clicked);
             gameObject.name="CodexEntry_"+entry.Id;
             string state=entry.Owned?"BONDED · Lv. "+entry.CompanionLevel:entry.Discovered?"DISCOVERED":"UNDISCOVERED";
@@ -34,7 +36,7 @@ namespace Aevareth.UI
             }
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
-        public void SetSelected(bool selected){if(_panel!=null)_panel.SetSelected(selected);}
+        public void SetSelected(bool selected){if(_panel!=null)_panel.SetSelected(selected||(_panel.IsGilded&&_owned));}
         public void FitPortrait(){if(_panel!=null)_panel.FitPortrait();}
         public void Unbind(int poolSlot)
         {

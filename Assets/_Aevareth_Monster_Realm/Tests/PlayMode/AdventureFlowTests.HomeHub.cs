@@ -28,12 +28,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Celestial Coin Balance").text, Is.EqualTo("0"), "The approved currency components are display-only placeholders.");
             Assert.That(FindText("Celestial Crystal Balance").text, Is.EqualTo("0"));
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
-            yield return Click(FindButton("CompanionsButton"));
-            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
-            yield return UiAuditRecorder.Capture("home-collection-open");
-            yield return Click(FindButton("CloseCompanionsButton"));
+            yield return Click(FindButton("Companion Nameplate"));
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>().CollectionView.TrainingView.IsOpen, Is.True);
+            yield return UiAuditRecorder.Capture("home-direct-training-open");
+            yield return Click(FindButton("CloseCompanionTrainingButton"));
             Assert.That(hub.IsSanctuary, Is.False);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion Nameplate").gameObject));
             yield return Click(FindButton("HomeButton"));
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(137));

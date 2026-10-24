@@ -48,6 +48,7 @@ namespace Aevareth.UI
         private Vector2 _libraryOffset;
         private GameObject _lastFocus;
         private bool _back,_popupWasOpen,_filtersOpen;
+        [SerializeField] private bool _gilded;
         private Vector2 _lastSize;
         private Rect _lastSafe;
         private Vector2 _lastDisplay;
@@ -95,7 +96,7 @@ namespace Aevareth.UI
             gameObject.SetActive(true);_library.SetActive(true);_detail.SetActive(false);
             _filtersOpen=false;if(_filterPanel!=null)_filterPanel.SetActive(false);
             _search.SetTextWithoutNotify(string.Empty);_element.SetValueWithoutNotify(0);_discovery.SetValueWithoutNotify(0);
-            _progress.text=_index.DiscoveredCount+" / "+_index.Entries.Count+" discovered   ·   "+_index.OwnedCount+" bonded";
+            _progress.text=_index.DiscoveredCount+" / "+_index.Entries.Count+" discovered" + (_gilded ? string.Empty : "   ·   "+_index.OwnedCount+" bonded");
             _progressFill.anchorMax=new Vector2(_index.Entries.Count==0?0:(float)_index.DiscoveredCount/_index.Entries.Count,1);
             RefreshResults();ApplyLayout();FocusFirst();if(Application.isPlaying)StartCoroutine(Reveal());else if(_surface!=null)_surface.alpha=1;
         }
@@ -235,6 +236,7 @@ namespace Aevareth.UI
             if(_library==null)return;
             RectTransform root=(RectTransform)_library.transform;PortraitResponsiveLayout.Stretch(root);
             float width=size.x,height=size.y,inner=width-96f;
+            if (_gilded) { LayoutGildedLibrary(size); return; }
             // The fixed app header and dock belong to the library, outside both clipped lists.
             CodexPlace(root,"CodexTitle",width*.5f-85f,height-215f,inner-170f,90f);
             CodexPlace(root,"CodexCloseButton",width-116f,height-225f,136f,132f);

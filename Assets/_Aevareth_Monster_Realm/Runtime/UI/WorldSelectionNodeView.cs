@@ -15,6 +15,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _title;
         [SerializeField] private Text _status;
         [SerializeField] private Text _lock;
+        [SerializeField] private bool _gilded;
+        [SerializeField] private GameObject _gildedLock;
         private WorldSelectionView _owner;
         [SerializeField] private MapDefinition _map;
         private bool _hovered, _focused, _inspected;
@@ -41,6 +43,7 @@ namespace Aevareth.UI
             if (_title != null) _title.text = map.DisplayName;
             if (_status != null) { _status.text = status; _status.color = locked ? new Color(0.69f, 0.75f, 0.83f) : new Color(1f, 0.89f, 0.62f); }
             if (_lock != null) _lock.gameObject.SetActive(locked);
+            if (_gildedLock != null) _gildedLock.SetActive(locked);
             if (_terrain != null)
             {
                 Sprite art = map.MapArt;

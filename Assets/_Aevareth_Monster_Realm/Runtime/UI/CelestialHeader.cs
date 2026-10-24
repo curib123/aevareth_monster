@@ -9,6 +9,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private Image _avatarSource;
         [SerializeField] private Sprite _fallbackAvatar;
+        [SerializeField] private Sprite _wayfarerAvatar;
         [SerializeField] private RawImage _avatar;
         [SerializeField] private Text _coinBalance, _crystalBalance;
         [SerializeField] private Button _settingsButton, _avatarButton;
@@ -39,8 +40,14 @@ namespace Aevareth.UI
         }
         private void LateUpdate()
         {
-            Sprite source = _avatarSource != null && _avatarSource.sprite != null ? _avatarSource.sprite : _fallbackAvatar;
+            Sprite source = ResolveAvatar();
             if (source != _lastAvatar) RefreshAvatar();
+        }
+        private Sprite ResolveAvatar()
+        {
+            if (_avatarSource != null && _avatarSource.sprite != null) return _avatarSource.sprite;
+            if (_wayfarerAvatar != null && Aevareth.Core.AppRoot.Instance != null && Aevareth.Core.AppRoot.Instance.Profile.CharacterId == "wayfarer") return _wayfarerAvatar;
+            return _fallbackAvatar;
         }
         private void OnRectTransformDimensionsChange() => FitAvatar();
         private void FitAvatar()
@@ -61,7 +68,7 @@ namespace Aevareth.UI
         {
             if (_avatar == null) return;
             FitAvatar();
-            Sprite sprite = _avatarSource != null && _avatarSource.sprite != null ? _avatarSource.sprite : _fallbackAvatar;
+            Sprite sprite = ResolveAvatar();
             _lastAvatar = sprite; _avatar.enabled = sprite != null;
             if (sprite == null) return;
             _avatar.texture = sprite.texture;

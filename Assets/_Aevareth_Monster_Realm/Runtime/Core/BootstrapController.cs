@@ -1,3 +1,4 @@
+using Aevareth.UI;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -47,7 +48,7 @@ namespace Aevareth.Core
             AsyncOperation loadOperation = null;
             try
             {
-                loadOperation = SceneManager.LoadSceneAsync(sceneIndex, LoadSceneMode.Single);
+                loadOperation = GildedLoadingScreen.LoadSceneAsync(sceneIndex, LoadSceneMode.Single);
             }
             catch (Exception exception)
             {

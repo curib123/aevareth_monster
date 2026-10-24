@@ -23,6 +23,7 @@ namespace Aevareth.UI
         private Button _help;
         private Button _helpBack;
         private Button _close;
+        private Button _returnTitle;
         private Toggle _mute;
         private Toggle _motion;
         private Toggle _flash;
@@ -174,6 +175,7 @@ namespace Aevareth.UI
             _eyebrow.text = _showingHelp ? "FIELD GUIDE" : "PREFERENCES";
             AevarethUiSkin.ApplyStatusLabel(_eyebrow, _showingHelp ? "nav_journal" : "nav_settings", _theme);
             if (_showingHelp) SetNavigation(_helpBack, _close);
+            else if(_returnTitle!=null)SetNavigation(_mute,_volume,_motion,_flash,_help,_returnTitle,_close);
             else SetNavigation(_mute, _volume, _motion, _flash, _help, _close);
         }
 
@@ -241,11 +243,17 @@ namespace Aevareth.UI
             if (_flash != null) AevarethUiSkin.ApplyStatusLabel(_flash.GetComponentInChildren<Text>(true), "state_alert", _theme);
         }
 
+        private void ReturnToTitle()
+        {
+            if(!IsOpen||_home==null)return;
+            Close();_home.ReturnToTitle();
+        }
         private void Bind()
         {
             Unbind();
             if (_launch != null) _launch.onClick.AddListener(Open);
             if (_close != null) _close.onClick.AddListener(Close);
+            if (_returnTitle != null) _returnTitle.onClick.AddListener(ReturnToTitle);
             if (_help != null) _help.onClick.AddListener(OpenHelp);
             if (_helpBack != null) _helpBack.onClick.AddListener(BackToSettings);
             if (_mute != null) _mute.onValueChanged.AddListener(SetMuted);
@@ -258,6 +266,7 @@ namespace Aevareth.UI
         {
             if (_launch != null) _launch.onClick.RemoveListener(Open);
             if (_close != null) _close.onClick.RemoveListener(Close);
+            if (_returnTitle != null) _returnTitle.onClick.RemoveListener(ReturnToTitle);
             if (_help != null) _help.onClick.RemoveListener(OpenHelp);
             if (_helpBack != null) _helpBack.onClick.RemoveListener(BackToSettings);
             if (_mute != null) _mute.onValueChanged.RemoveListener(SetMuted);
@@ -334,6 +343,12 @@ namespace Aevareth.UI
             Label("Flash Scope", _settingsPage.transform, "UI celebrations and battle hit tint.",
                 CaptionSize, MutedColor, 0.10f, 0.235f, 0.90f, 0.265f);
             _help = MakeButton("SettingsHelpButton", _settingsPage.transform, "HOW TO PLAY", 0.08f, 0.13f, 0.92f, 0.22f, false);
+            bool gilded=_home.GetComponent<GildedLayout>()!=null;
+            if(gilded)
+            {
+                ((RectTransform)_help.transform).anchorMax=new Vector2(.49f,.22f);
+                _returnTitle=MakeButton("SettingsReturnToTitleButton",_settingsPage.transform,"TITLE SCREEN",.51f,.13f,.92f,.22f,false);
+            }
             Text helpText = Label("Help Instructions", _helpPage.transform,
                 "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\n" +
                 "AT THE FARM\nDrag to look around. COMPANIONS opens your party and training. The spring restores HP and move uses.\n\n" +
@@ -342,6 +357,7 @@ namespace Aevareth.UI
                 "Reduced UI flashes softens UI celebrations and battle hit tint.",
                 BodySize, TextColor, 0.10f, 0.25f, 0.90f, 0.81f);
             helpText.alignment = TextAnchor.UpperLeft;
+            if(gilded)helpText.text="EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nOwned monsters rest automatically. Tap a collection card to select it, or its artwork to train and manage skills.\n\nIN BATTLE\nChoose an equipped move. Capture wild monsters or retreat when available.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.";
             helpText.lineSpacing = 1.05f;
             _helpBack = MakeButton("SettingsHelpBackButton", _helpPage.transform, "BACK TO SETTINGS", 0.08f, 0.13f, 0.92f, 0.22f, false);
             _close = MakeButton("SettingsCloseButton", panel, "CLOSE", 0.08f, 0.035f, 0.92f, 0.11f, true);
@@ -504,6 +520,7 @@ namespace Aevareth.UI
             _overlay = _safeRoot = _frame = null;
             _modal = null;
             _launch = null;
+            _returnTitle = null;
             _ownsLaunch = false;
         }
 

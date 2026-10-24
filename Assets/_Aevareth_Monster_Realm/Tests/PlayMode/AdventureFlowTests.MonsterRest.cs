@@ -46,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
             var fainted = cards.Single(card => card.Monster.Id == "flampio");
             Assert.That(fainted.IsSleeping, Is.True);
             Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Sleeping").And.Contain("Lv. 1"));
-            Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("Fainted"));
+            Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("0 / 72 HP"));
             yield return new WaitForSecondsRealtime(.1f);
             Assert.That(Quaternion.Angle(fainted.transform.Find("Rest Portrait").localRotation, Quaternion.identity), Is.GreaterThan(5f));
             CaptureRestFrame("sleeping");
@@ -83,6 +83,8 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.UpArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionUpperButton.gameObject));
             EventSystem.current.SetSelectedGameObject(card.gameObject);
+            yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(card.DetailsButton.gameObject));
             yield return PressCollectionKey(Key.DownArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionLowerButton.gameObject));
         }

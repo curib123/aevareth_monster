@@ -72,7 +72,7 @@ namespace Aevareth.Editor
             BuildNavigation(dock, home, view, null, true, 3);
         }
 
-        private static CelestialHeader BuildHeader(Transform parent, HomeScreen home, MonsterCodexView codex, Image source,
+        internal static CelestialHeader BuildHeader(Transform parent, HomeScreen home, MonsterCodexView codex, Image source,
             Button avatarButton, Button settingsButton, bool ownActions, out RectTransform settingsSlot, out Button bag)
         {
             var root = CreateRect("Celestial Header", parent); AnchorTop(root, 160);

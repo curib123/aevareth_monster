@@ -23,7 +23,7 @@ namespace Aevareth.UI
         public void SetControlsInteractable(bool allowed)
         {
             _allowed = allowed; _scroll.enabled = allowed;
-            foreach (var card in _cards) card.GetComponent<Button>().interactable = allowed;
+            foreach (var card in _cards) {card.GetComponent<Button>().interactable = allowed;if(card.DetailsButton!=null)card.DetailsButton.interactable=allowed;}
             if (!allowed) _scroll.StopMovement();
         }
 
@@ -54,7 +54,9 @@ namespace Aevareth.UI
                     button.navigation = new Navigation { mode = Navigation.Mode.Explicit,
                         selectOnLeft = i > 0 ? _cards[i - 1].GetComponent<Button>() : null,
                         selectOnRight = i + 1 < _cards.Count ? _cards[i + 1].GetComponent<Button>() : null,
-                        selectOnDown = _home.CollectionLowerButton, selectOnUp = _home.CollectionUpperButton };
+                        selectOnDown = _cards[i].DetailsButton!=null?_cards[i].DetailsButton:_home.CollectionLowerButton, selectOnUp = _home.CollectionUpperButton };
+                    if(_cards[i].DetailsButton!=null)_cards[i].DetailsButton.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnUp=button,selectOnDown=_home.CollectionLowerButton,
+                        selectOnLeft=i>0?_cards[i-1].DetailsButton:null,selectOnRight=i+1<_cards.Count?_cards[i+1].DetailsButton:null};
                 }
             }
             MonsterDefinition active = session.GetActiveMonster(starter, catalog);
@@ -86,7 +88,7 @@ namespace Aevareth.UI
             GameObject focus = EventSystem.current.currentSelectedGameObject;
             if (focus == _lastFocus) return;
             _lastFocus = focus;
-            foreach (var card in _cards) if (focus == card.gameObject) { Reveal((RectTransform)card.transform); break; }
+            foreach (var card in _cards) if (focus != null && (focus == card.gameObject || focus.transform.IsChildOf(card.transform))) { Reveal((RectTransform)card.transform); break; }
         }
         private void Reveal(RectTransform card)
         {

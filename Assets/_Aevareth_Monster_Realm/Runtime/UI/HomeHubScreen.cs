@@ -9,7 +9,7 @@ namespace Aevareth.UI
 {
     /// <summary>Read-only Home presentation and tab state. WorldSession owns progression.</summary>
     [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Canvas))]
-    public sealed class HomeHubScreen : MonoBehaviour
+    public sealed partial class HomeHubScreen : MonoBehaviour
     {
         [SerializeField] private HomeScreen _home;
         [SerializeField] private SanctuaryScreen _farm;
@@ -141,11 +141,13 @@ namespace Aevareth.UI
                     if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;
                 }
             }
+            RefreshGildedMetadata(world, active);
             ApplyHeroLayout();
         }
 
         public void ApplyLayout()
         {
+            if (_gildedLayout != null) { ApplyGildedLayout(); return; }
             if (_safeRoot == null) return;
             if (_canvas == null) _canvas = GetComponent<Canvas>();
             PortraitResponsiveLayout.GetDisplayBounds(_canvas, out Vector2 display, out Rect safe);
@@ -187,6 +189,7 @@ namespace Aevareth.UI
             Rect visible = new Rect(0, 0, 1, 1);
             for (int i = 0; i < Mathf.Min(_sprites.Length, _visibleRects.Length); i++)
                 if (_sprites[i] == sprite) { visible = _visibleRects[i]; break; }
+            if (_gildedLayout != null) { FitGildedHero(visible); return; }
             // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
             float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;
             float height = _collection != null ? Mathf.Clamp(Mathf.Min(h - 330f, h * .815f - 48f) - feet, 160f, 430f) : 530f;

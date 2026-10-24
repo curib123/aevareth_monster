@@ -28,6 +28,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _worldButton;
         [SerializeField] private Button _exploreButton;
         [SerializeField] private Button _companionsButton;
+        [SerializeField] private Button _codexButton;
         [SerializeField] private Button _objectiveButton;
         [SerializeField] private Text _objectiveLabel;
         [SerializeField] private Button _guideButton;
@@ -140,6 +141,7 @@ namespace Aevareth.UI
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
             if (_exploreButton != null) _exploreButton.onClick.RemoveListener(ResumeExploration);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(OpenCompanions);
+            if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
             if (_objectiveButton != null) _objectiveButton.onClick.RemoveListener(OpenJournal);
             if (_guideButton != null) _guideButton.onClick.RemoveListener(ShowNextStop);
             for (int i = 0; i < _stopButtons.Length && i < _stopActions.Length; i++)
@@ -290,6 +292,7 @@ namespace Aevareth.UI
             if (_worldButton != null) _worldButton.interactable = available;
             if (_exploreButton != null) _exploreButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
+            if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
             if (_guideButton != null) _guideButton.interactable = available && ExplorationGuidance.NextStep(_session, _map) != null;
             for (int i = 0; i < _stopButtons.Length; i++)
@@ -312,6 +315,7 @@ namespace Aevareth.UI
             Bind(_worldButton, OpenWorlds);
             Bind(_exploreButton, ResumeExploration);
             Bind(_companionsButton, OpenCompanions);
+            Bind(_codexButton,OpenCodex);
             Bind(_objectiveButton, OpenJournal);
             Bind(_guideButton, ShowNextStop);
             Array.Resize(ref _stopActions, _stopButtons.Length);
@@ -340,6 +344,7 @@ namespace Aevareth.UI
             else _owner.ResumeExploration();
         }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
+        private void OpenCodex() {if(CanInteract())_owner.OpenCodex();}
         private void OpenJournal() { if (CanInteract()) _owner.ShowMapDetails(); }
 
         public void ShowNextStop()
@@ -666,7 +671,7 @@ namespace Aevareth.UI
                 selectOnLeft = _returnButton, selectOnRight = _guideButton, selectOnDown = current, selectOnUp = _guideButton };
             if (_guideButton != null) _guideButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
                 selectOnLeft = _objectiveButton, selectOnRight = _returnButton, selectOnDown = current, selectOnUp = _objectiveButton };
-            Button[] footer = { _worldButton, _exploreButton, _companionsButton };
+            Button[] footer = { _worldButton, _exploreButton, _codexButton!=null?_codexButton:_companionsButton };
             for (int i = 0; i < footer.Length; i++)
                 if (footer[i] != null) footer[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnLeft = footer[(i + 2) % 3], selectOnRight = footer[(i + 1) % 3],

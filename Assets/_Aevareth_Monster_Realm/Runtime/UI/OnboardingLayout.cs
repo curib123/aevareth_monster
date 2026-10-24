@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _tagline;
         [SerializeField] private RectTransform _beginButton;
 
+        [SerializeField] private GildedLayout _gildedLayout;
         private Canvas _canvas;
         private RectTransform _canvasRect;
         private Vector2 _lastCanvasSize;
@@ -31,6 +32,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            if(_gildedLayout!=null)return;
             CacheCanvas();
             if (_canvasRect == null)
                 return;
@@ -45,6 +47,7 @@ namespace Aevareth.UI
 
         public void ApplyLayout()
         {
+            if (_gildedLayout != null) { _gildedLayout.ApplyLayout(); return; }
             CacheCanvas();
             if (_canvasRect == null || _background == null || _safeArea == null ||
                 _emblem == null || _tagline == null || _beginButton == null)

@@ -12,6 +12,10 @@ namespace Aevareth.UI
     {
         [SerializeField] private CelestialPanelShape _shape;
         [SerializeField] private MapElement _element;
+        [SerializeField] private bool _gilded;
+        private bool _neutral;
+        public bool Neutral {get=>_neutral;set{if(_neutral==value)return;_neutral=value;SetVerticesDirty();}}
+        public bool Gilded { get => _gilded; set { _gilded = value; SetVerticesDirty(); } }
         private static readonly Color Gold = new Color(.88f, .74f, .45f);
         public CelestialPanelShape Shape { get => _shape; set { _shape = value; SetVerticesDirty(); } }
         public MapElement Element { get => _element; set { if (_element == value) return; _element = value; SetVerticesDirty(); } }
@@ -21,7 +25,7 @@ namespace Aevareth.UI
             mesh.Clear();
             Rect rect = GetPixelAdjustedRect();
             if (rect.width <= 0 || rect.height <= 0) return;
-            Color accent = MapElementGraphic.ElementColor(_element);
+            Color accent = _neutral?new Color(.32f,.35f,.34f):MapElementGraphic.ElementColor(_element);
             switch (_shape)
             {
                 case CelestialPanelShape.Sigil: Sigil(mesh, rect, accent); break;
@@ -41,11 +45,12 @@ namespace Aevareth.UI
                 return;
             }
             int start = mesh.currentVertCount;
-            mesh.AddVert(rect.center, new Color(.025f, .065f, .13f) * color, Vector2.zero);
+            mesh.AddVert(rect.center, (_gilded ? new Color(.969f, .94f, .86f) : new Color(.025f, .065f, .13f)) * color, Vector2.zero);
             foreach (Vector2 point in edge)
             {
                 float t = Mathf.InverseLerp(rect.yMin, rect.yMax, point.y);
                 Color face = Color.Lerp(new Color(.014f, .028f, .065f), new Color(.055f, .10f, .18f), t);
+                if (_gilded) face = new Color(.969f, .94f, .86f);
                 mesh.AddVert(point, face * color, Vector2.zero);
             }
             for (int i = 0; i < edge.Length; i++) mesh.AddTriangle(start, start + 1 + i, start + 1 + (i + 1) % edge.Length);
@@ -66,7 +71,14 @@ namespace Aevareth.UI
             Vector2 center = rect.center;
             float radius = Mathf.Min(rect.width, rect.height) * .39f;
             Color glow = accent; glow.a = .08f;
-            Disc(mesh, center, radius * 1.23f, glow);
+            if (_gilded)
+            {
+                Color solid = Color.Lerp(new Color(.025f,.15f,.17f), accent, .32f);
+                int start = mesh.currentVertCount; mesh.AddVert(center, solid * color, Vector2.zero);
+                for (int i=0;i<64;i++) mesh.AddVert(center + Direction(i*Mathf.PI/32)*radius*.94f, solid * color, Vector2.zero);
+                for (int i=0;i<64;i++) mesh.AddTriangle(start,start+1+i,start+1+(i+1)%64);
+            }
+            else Disc(mesh, center, radius * 1.23f, glow);
             Color fine = accent; fine.a = .65f;
             Ring(mesh, center, radius, 1.1f, fine);
             Color gold = Gold; gold.a = .75f;
@@ -78,7 +90,7 @@ namespace Aevareth.UI
                 Diamond(mesh, p, i % 3 == 0 ? 4 : 2, gold);
                 if (i % 3 == 0) Line(mesh, p, center + Direction(angle) * radius * 1.21f, .6f, fine);
             }
-            for (int side = -1; side <= 1; side += 2)
+            for (int side = -1; !_gilded && side <= 1; side += 2)
             {
                 Vector2 a = center + new Vector2(side * radius * 1.12f, radius * .16f);
                 Vector2 b = center + new Vector2(side * radius * 1.62f, -radius * .12f);

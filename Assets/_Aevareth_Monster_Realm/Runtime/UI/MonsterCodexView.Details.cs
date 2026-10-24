@@ -13,13 +13,14 @@ namespace Aevareth.UI
             if(_entry==null)return;
             _detailTitle.text=_entry.DisplayName;
             _detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+(_entry.Owned?"Bonded \u00b7 Lv. "+_entry.CompanionLevel:_entry.Discovered?"Discovered":"Undiscovered");
+            if(_gilded&&!_entry.Discovered)_detailElement.text="No. "+_entry.Number.ToString("000")+" · Undiscovered";
             for(int i=0;i<_forms.Length;i++)
             {
-                bool available=i<_entry.Forms.Count;_forms[i].gameObject.SetActive(available);
+                bool available=i<_entry.Forms.Count&&(!_gilded||_entry.Discovered);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
                 var label=_forms[i].GetComponentInChildren<Text>();
                 label.text=(_entry.Forms[i].Stage==5?"ESSENCE":"STAGE "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
-                label.color=i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f);
+                label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
             }
             _backArt.gameObject.SetActive(_entry.Discovered);

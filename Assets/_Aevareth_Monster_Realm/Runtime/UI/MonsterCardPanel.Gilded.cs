@@ -1,0 +1,67 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    public sealed partial class MonsterCardPanel
+    {
+        [SerializeField] private bool _gilded, _compactGilded;
+        [SerializeField] private Text _gildedUnknownSigil;
+        private bool _gildedDiscovered = true;
+        public bool IsGilded => _gilded;
+        private void FitGilded(Vector2 size)
+        {
+            if (size.x <= 0 || size.y <= 0) return;
+            _shell.Gilded = _sigil.Gilded = true;
+            _shell.Neutral=_sigil.Neutral=!_gildedDiscovered;
+            _sigilGlyph.enabled=_gildedDiscovered&&_sigilGlyph.sprite!=null;
+            if(_gildedUnknownSigil!=null)_gildedUnknownSigil.gameObject.SetActive(!_gildedDiscovered);
+            Color ink = new Color(.063f, .173f, .188f);
+            _name.color = _elementLabel.color = _healthLabel.color = ink;
+            _sigilGlyph.color = Color.white;
+            _elementGlyph.gameObject.SetActive(false);
+            if (_compactGilded)
+            {
+                Region(_sigil.rectTransform, .02f, .57f, .20f, .97f);
+                Region(_sigilGlyph.rectTransform, .061f, .68f, .161f, .87f);
+                Region(_name.rectTransform, .21f, .64f, .66f, .86f);
+                Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
+                Region(_condition.rectTransform, .21f, .35f, .63f, .54f);
+                _name.fontSize = _name.resizeTextMaxSize = 25;
+                _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
+                _condition.fontSize = _condition.resizeTextMaxSize = 21;
+                _elementLabel.gameObject.SetActive(false);
+                Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
+                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 22;
+                _condition.color = ink;
+            }
+            else
+            {
+                Region(_sigil.rectTransform, .02f, .10f, .28f, .90f);
+                Region(_sigilGlyph.rectTransform, .095f, .32f, .205f, .68f);
+                Region(_name.rectTransform, .28f, .48f, .64f, .72f);
+                Region(_elementLabel.rectTransform, .28f, .28f, .61f, .46f);
+                _name.fontSize = _name.resizeTextMaxSize = 37;
+                _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 25;
+                _elementLabel.gameObject.SetActive(true);
+                _condition.gameObject.SetActive(false);
+            }
+            _name.resizeTextMinSize = 19; _elementLabel.resizeTextMinSize = 18;
+            _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;
+            if (_portrait == null || _portrait.sprite == null) return;
+            Rect bounds = new Rect(0, 0, 1, 1);
+            for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
+                if (_sprites[i] == _portrait.sprite) { bounds = _visibleRects[i]; break; }
+            MonsterSilhouetteLayout.Fit(_portrait, _portrait.sprite, bounds,
+                new Vector2(size.x * (_compactGilded ? .75f : .80f), size.y * (_compactGilded ? .27f : .055f)),
+                new Vector2(size.x * (_compactGilded ? .46f : .40f), size.y * (_compactGilded ? .65f : .88f)));
+            // The Home art button deliberately shares this image with the portrait fitter.
+            if(_portrait.GetComponent<Button>()!=null)_portrait.raycastTarget=true;
+        }
+        private static void Region(RectTransform rect, float left, float bottom, float right, float top)
+        {
+            rect.anchorMin = new Vector2(left, bottom); rect.anchorMax = new Vector2(right, top);
+            rect.offsetMin = rect.offsetMax = Vector2.zero; rect.localScale = Vector3.one;
+        }
+    }
+}

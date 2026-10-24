@@ -37,6 +37,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform[] _states;
         [SerializeField] private RectTransform[] _cardRules;
 
+        [SerializeField] private GildedLayout _gildedLayout;
         private Canvas _canvas;
         private RectTransform _canvasRect;
         private Vector2 _lastSize;
@@ -54,6 +55,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            if(_gildedLayout!=null)return;
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
@@ -64,6 +66,7 @@ namespace Aevareth.UI
 
         public void ApplyLayout()
         {
+            if (_gildedLayout != null) { _gildedLayout.ApplyLayout(); return; }
             CacheCanvas();
             if (_canvasRect == null || _background == null || _safeArea == null || _cards == null)
                 return;

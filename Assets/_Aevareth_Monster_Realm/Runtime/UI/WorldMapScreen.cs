@@ -76,7 +76,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -675,7 +675,7 @@ namespace Aevareth.UI
             SetTravelControls(false);
             try
             {
-                if (SceneManager.LoadSceneAsync(path, LoadSceneMode.Single) == null)
+                if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the scene.");
             }
             catch (Exception exception)

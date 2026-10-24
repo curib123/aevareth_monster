@@ -71,7 +71,7 @@ namespace Aevareth.UI
 
             try
             {
-                if (SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
+                if (GildedLoadingScreen.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
                     throw new System.InvalidOperationException("Unity did not start loading the journey scene.");
             }
             catch (System.Exception exception)

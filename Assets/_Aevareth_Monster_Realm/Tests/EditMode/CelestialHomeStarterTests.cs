@@ -53,9 +53,9 @@ namespace Aevareth.Tests.EditMode
             var events = Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>();
             Assert.That(events, Is.Not.Null, "The authored scene retains its native EventSystem.");
             events.SetSelectedGameObject(home.gameObject);
-            navigation.GetType().GetMethod("SetActiveDestination").Invoke(navigation, new object[] { 3 });
+            navigation.GetType().GetMethod("SetActiveDestination").Invoke(navigation, new object[] { 2 });
             Assert.That(events.currentSelectedGameObject, Is.SameAs(home.gameObject), "Active destination is separate from keyboard focus.");
-            Assert.That((int)navigation.GetType().GetProperty("ActiveDestination").GetValue(navigation), Is.EqualTo(3));
+            Assert.That((int)navigation.GetType().GetProperty("ActiveDestination").GetValue(navigation), Is.EqualTo(2));
         }
         [Test] public void StarterChoicePanelsKeepThreeExistingChoiceButtonsAndConfirm()
         {

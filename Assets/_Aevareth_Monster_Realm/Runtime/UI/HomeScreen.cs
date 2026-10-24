@@ -41,13 +41,14 @@ namespace Aevareth.UI
         private Button _listeningCompanionsButton;
         private Button _listeningCodexButton;
         private bool _isLoading;
+        private bool _directTrainingOpen;
 
         public CompanionCollectionView CollectionView => _collectionView;
-        public Button CollectionLaunchButton => _companionsButton;
-        public Button CollectionUpperButton => _returnToTitleButton;
+        public Button CollectionLaunchButton => _companionsButton != null && _companionsButton.gameObject.activeInHierarchy ? _companionsButton : _codexButton;
+        public Button CollectionUpperButton => _returnToTitleButton != null && _returnToTitleButton.gameObject.activeInHierarchy ? _returnToTitleButton : _editPartyButton;
         public Button CollectionLowerButton => _exploreButton;
         public void ReportRecoveryError(string message) => ShowError(message);
-        public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+        public bool IsCollectionOpen => _directTrainingOpen || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
         public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;
@@ -75,6 +76,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if (_directTrainingOpen && _collectionView != null) _collectionView.TrainingView?.Close();
             CloseCompanions();
             if (_codexView != null) _codexView.Close();
             UnbindButtons();
@@ -114,6 +116,28 @@ namespace Aevareth.UI
                     EventSystem.current.SetSelectedGameObject(_codexButton.gameObject);
             });
             if (farm != null) farm.RefreshInputState();
+        }
+
+        public void OpenActiveMonsterDetails()
+        {
+            AppRoot root = GetRoot();
+            var monster = root.World.GetActiveMonster(root.Profile.StarterId, _monsterCatalog);
+            if (monster != null) OpenMonsterDetails(monster.Id);
+        }
+        public void OpenMonsterDetails(string monsterId)
+        {
+            if (_isLoading || IsCollectionOpen || _collectionView == null || _collectionView.TrainingView == null) return;
+            AppRoot root=GetRoot();
+            bool owned=false;foreach(var monster in root.World.GetOwnedMonsters(root.Profile.StarterId,_monsterCatalog))if(monster.Id==monsterId){owned=true;break;}
+            if(!owned)return;
+            GameObject returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
+            _directTrainingOpen = true; SetControlsInteractable(false);
+            _collectionView.TrainingView.Open(root.World, root.Profile.StarterId, _monsterCatalog, monsterId, RefreshParty, () =>
+            {
+                _directTrainingOpen = false; SetControlsInteractable(!_isLoading && !IsCollectionOpen);
+                if (isActiveAndEnabled && EventSystem.current != null)
+                    EventSystem.current.SetSelectedGameObject(returnFocus!=null&&returnFocus.activeInHierarchy?returnFocus:_exploreButton!=null?_exploreButton.gameObject:null);
+            });
         }
 
         private void OnCollectionClosed()
@@ -209,7 +233,7 @@ namespace Aevareth.UI
             ShowError(string.Empty);
             try
             {
-                if (SceneManager.LoadSceneAsync(path, LoadSceneMode.Single) == null)
+                if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the journey scene.");
             }
             catch (Exception exception)

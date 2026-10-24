@@ -47,6 +47,8 @@ namespace Aevareth.UI
         private Button _listeningConfirmButton;
         private Button _listeningBackButton;
         private string _selectedId;
+        [SerializeField] private bool _gilded;
+        [SerializeField] private GameObject[] _gildedChecks = Array.Empty<GameObject>();
         private bool _isLoading;
         private Coroutine _portraitAnimation;
 
@@ -240,7 +242,7 @@ namespace Aevareth.UI
                     _choiceBorders[i].color = selected ? _selectedColor : _idleColor;
                 SetImageColor(_choicePanels, i, selected ? _selectedPanelColor : _idlePanelColor);
                 ApplyThemeToChoice(i, selected);
-                SetImageColor(_choicePortraits, i, selected
+                SetImageColor(_choicePortraits, i, _gilded || selected
                     ? Color.white : new Color(0.89f, 0.92f, 0.98f, 0.86f));
                 SetImageColor(_choiceOrnaments, i, new Color(1f, 1f, 1f, selected ? 0.96f : 0.48f));
                 Color accent = _choiceAccentColors != null && i < _choiceAccentColors.Length
@@ -251,6 +253,7 @@ namespace Aevareth.UI
                     _choiceStateLabels[i] != null)
                 {
                     _choiceStateLabels[i].text = selected ? "SELECTED" : "SELECT";
+                    if (i < _gildedChecks.Length && _gildedChecks[i] != null) _gildedChecks[i].SetActive(selected);
                     _choiceStateLabels[i].color = selected
                         ? _selectedColor : new Color(0.68f, 0.74f, 0.83f);
                 }
@@ -264,7 +267,7 @@ namespace Aevareth.UI
             if (_detailDescription != null)
                 _detailDescription.text = description;
             if (_confirmLabel != null)
-                _confirmLabel.text = _isCharacterSelection ? "SAVE & CONTINUE" : "BEGIN TOGETHER";
+                _confirmLabel.text = _gilded ? (_isCharacterSelection ? "Save & continue" : "Begin together") : _isCharacterSelection ? "SAVE & CONTINUE" : "BEGIN TOGETHER";
             if (_confirmButton != null)
                 _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
             int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
@@ -274,6 +277,7 @@ namespace Aevareth.UI
 
         private void ApplyThemeToChoice(int index, bool selected)
         {
+            if (_gilded) return;
             AevarethUiTheme theme = AevarethUiRuntime.Theme;
             if (theme == null || _choicePanels == null || index >= _choicePanels.Length || _choicePanels[index] == null) return;
             Sprite sprite = theme.FindSprite("card");
@@ -418,7 +422,7 @@ namespace Aevareth.UI
 
         private static void LoadScene(string path)
         {
-            if (SceneManager.LoadSceneAsync(path, LoadSceneMode.Single) == null)
+            if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
                 throw new InvalidOperationException("Unity did not start loading the journey scene.");
         }
 

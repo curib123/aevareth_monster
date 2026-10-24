@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Read-only world discovery; its owner commits a destination after the avatar arrives.</summary>
-    public sealed class WorldSelectionView : MonoBehaviour
+    public sealed partial class WorldSelectionView : MonoBehaviour
     {
         [SerializeField] private WorldSelectionNodeView[] _nodes = Array.Empty<WorldSelectionNodeView>();
         [SerializeField] private CanvasGroup _controls;
@@ -29,6 +29,9 @@ namespace Aevareth.UI
         [SerializeField] private Button _recenterButton;
         [SerializeField] private RectTransform _chromeHeader;
         [SerializeField] private UnityEngine.UI.Image _chromeGuide;
+        [SerializeField] private bool _gilded;
+        [SerializeField] private GildedLayout _gildedLayout;
+        [SerializeField] private RectTransform _gildedDock;
         private WorldMapScreen _owner;
         private WorldSession _session;
         private MapDefinition _current, _inspected;
@@ -78,6 +81,7 @@ namespace Aevareth.UI
                 PlaceNamed(_chromeHeader, "World Selection Heading", width * .5f, height - 122f, width - 64f, 70f);
                 PlaceNamed(_chromeHeader, "World Selection Invitation", width * .5f, height - 185f, width - 80f, 54f);
             }
+            if (_gilded) { ApplyGildedAtlasLayout(size, preserveCenter, inspectedPoint); return; }
             const float viewportBottom = 738f;
             float viewportHeight = height - viewportBottom - 230f;
             if (_worldScroll != null && _worldScroll.viewport != null)
@@ -171,13 +175,15 @@ namespace Aevareth.UI
             ConfigureNavigation();
             RevealMap(inspected != null ? inspected : current);
             FocusRealm(inspected != null ? inspected : current);
-            ShowFeedback("Swipe to explore the atlas. Select an open realm to travel.");
+            ShowFeedback(_gilded?string.Empty:"Swipe to explore the atlas. Select an open realm to travel.");
         }
 
         public void Inspect(MapDefinition map)
         {
             if (map == null || !_available || (_owner != null && _owner.IsSelectingWorld)) return;
             _inspected = map;
+            if (_gildedGuideGlyph != null && _gildedElements != null && (int)map.Element < _gildedElements.Length)
+            { _gildedGuideGlyph.sprite = _gildedElements[(int)map.Element]; _gildedGuideGlyph.color = MapElementGraphic.ElementColor(map.Element); }
             if (_title != null) _title.text = map.DisplayName;
             if (_description != null) _description.text = string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
             bool unlocked = IsUnlocked(map);
@@ -204,6 +210,8 @@ namespace Aevareth.UI
                 if (i < _names.Length && _names[i] != null) _names[i].text = seen ? monster.DisplayName : "???";
             }
             if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF 5 DISCOVERED";
+            FitGildedGuidePortraits();
+            ConfigureGildedNavigation();
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInspected(node.Map == map);
 
         }
@@ -226,6 +234,7 @@ namespace Aevareth.UI
             if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected);
             if (_recenterButton != null) _recenterButton.interactable=available;
             if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
+            ConfigureGildedNavigation();
         }
         public void ShowFeedback(string message) { if (_feedback != null) _feedback.text = message ?? string.Empty; }
         public void SetAvatarPosition(Vector2 position)
@@ -309,11 +318,13 @@ namespace Aevareth.UI
         public WorldSelectionNodeView GetNode(MapDefinition map)
         { foreach(var node in _nodes) if(node!=null && node.Map==map) return node; return null; }
         public void FocusRealm(MapDefinition map)
-        { Inspect(map); var node=GetNode(map); if(node!=null) CenterCamera(node.Position); }
+        { Inspect(map); var node=GetNode(map); if(node!=null) CenterCamera(node.Position+(_gilded?new Vector2(290,0):Vector2.zero)); }
         public void RevealFocusedRealm(MapDefinition map) { Inspect(map); RevealMap(map); }
         public void RestoreCamera(Vector2 offset) => SetCameraOffset(offset);
         public void SetCinematic(bool active)
         {
+            if(_gildedHeader!=null)_gildedHeader.gameObject.SetActive(!active);
+            if(_gildedDock!=null)_gildedDock.gameObject.SetActive(!active);
             if(_recenterButton!=null) _recenterButton.gameObject.SetActive(!active);
             if(_chromeHeader!=null) _chromeHeader.gameObject.SetActive(!active);
             if(_chromeGuide!=null) _chromeGuide.gameObject.SetActive(!active);
@@ -408,6 +419,7 @@ namespace Aevareth.UI
                 nav.selectOnRight = footer[(i + 1) % footer.Length];
                 footer[i].navigation = nav;
             }
+            ConfigureGildedNavigation();
         }
     }
 }

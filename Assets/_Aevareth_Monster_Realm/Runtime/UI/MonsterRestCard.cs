@@ -11,6 +11,11 @@ namespace Aevareth.UI
         [SerializeField] private Image _portrait, _hpFill, _glow;
         [SerializeField] private Text _name, _hp, _condition, _eta, _zzz;
         [SerializeField] private MonsterCardPanel _panel;
+        [SerializeField] private HomeScreen _home;
+        [SerializeField] private Button _detailsButton;
+        public Button DetailsButton=>_detailsButton;
+        private void OnEnable(){if(_detailsButton!=null)_detailsButton.onClick.AddListener(OpenDetails);}
+        private void OpenDetails(){if(_monster!=null&&_home!=null)_home.OpenMonsterDetails(_monster.Id);}
         private WorldSession _session;
         private MonsterDefinition _monster;
         private Vector3 _baseScale;
@@ -52,6 +57,7 @@ namespace Aevareth.UI
             {
                 _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + _condition.text);
                 _panel.SetHealth(hp, maximum, eta);
+                _baseScale = _portrait.rectTransform.localScale;
             }
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
             _zzz.enabled = _sleeping;
@@ -76,6 +82,7 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
+            if(_detailsButton!=null)_detailsButton.onClick.RemoveListener(OpenDetails);
             if (_session == null || _portrait == null) return;
             _portrait.rectTransform.localScale = _baseScale;
             _portrait.rectTransform.localRotation = _baseRotation;

@@ -1,0 +1,45 @@
+using Aevareth.Core;
+using UnityEngine;
+
+namespace Aevareth.UI
+{
+    public sealed partial class WorldMapScreen
+    {
+        [SerializeField] private MonsterCodexView _gildedCodex;
+        [SerializeField] private GildedSettingsView _gildedSettings;
+        private int _gildedReturnFrame = -1;
+        private bool IsGildedModalOpen => (_gildedCodex != null && _gildedCodex.IsOpen) ||
+            (_gildedSettings != null && _gildedSettings.IsOpen) || _gildedReturnFrame == Time.frameCount;
+        public void OpenCodex()
+        {
+            if (_isLoading || IsTravelling || IsModalOpen || _session == null || _gildedCodex == null) return;
+            Vector2 offset = _worldSelection.Scroll.content.anchoredPosition;
+            var inspected = _worldSelection.InspectedMap;
+            bool fromField=IsFieldOpen;
+            SetTravelControls(false);
+            _gildedCodex.Open(_session, AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : string.Empty, () =>
+            {
+                if (!isActiveAndEnabled) return;
+                _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
+                if(fromField&&_fieldView!=null&&_fieldView.IsOpen)_fieldView.RestoreFocus();
+                else{_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}
+            });
+        }
+        public void OpenGildedSettings()
+        {
+            if (_gildedCodex != null && _gildedCodex.IsOpen) { _gildedCodex.Close(); _gildedReturnFrame = -1; }
+            if (_isLoading || IsTravelling || IsModalOpen || _gildedSettings == null) return;
+            SetTravelControls(false); _gildedSettings.Open();
+        }
+        public void GoHomeFromGildedUi()
+        {
+            if (_gildedCodex != null && _gildedCodex.IsOpen) { _gildedCodex.Close(); _gildedReturnFrame = -1; }
+            GoHome();
+        }
+        public void GildedSettingsClosed()
+        {
+            if (!isActiveAndEnabled) return;
+            _gildedReturnFrame = Time.frameCount; SetTravelControls(true); _worldSelection?.RestoreFocus();
+        }
+    }
+}

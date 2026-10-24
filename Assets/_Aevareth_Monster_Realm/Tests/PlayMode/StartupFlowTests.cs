@@ -517,7 +517,8 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForHomeViaMap();
                 AssertHomeDestination("Aelia", "Flampio");
 
-                yield return ClickButton(mouse, FindButton("ReturnToTitleButton"));
+                yield return ClickButton(mouse, FindButton("PresentationSettingsButton"));
+                yield return ClickButton(mouse, FindButton("SettingsReturnToTitleButton"));
                 yield return WaitForScene(OnboardingPath);
                 var begin = FindButton("BeginJourneyButton");
                 Assert.That(begin.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
@@ -749,7 +750,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(avatar.texture.name.ToLowerInvariant(), Does.Contain(AppRoot.Instance.Profile.CharacterId));
             AssertHomeLabel("StarterName", starterName);
             Assert.That(FindButton("EditPartyButton").isActiveAndEnabled, Is.True);
-            Assert.That(FindButton("ReturnToTitleButton").isActiveAndEnabled, Is.True);
+            Assert.That(FindButton("PresentationSettingsButton").isActiveAndEnabled, Is.True);
         }
 
         private static void AssertHomeLabel(string name, string expectedText, bool requireVisible = true)

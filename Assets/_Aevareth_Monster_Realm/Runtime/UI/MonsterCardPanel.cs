@@ -7,7 +7,8 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Shared, presentation-only creature card. Its parent owns placement and actions.</summary>
-    public sealed class MonsterCardPanel : MonoBehaviour, ISelectHandler, IDeselectHandler
+    [ExecuteAlways]
+    public sealed partial class MonsterCardPanel : MonoBehaviour, ISelectHandler, IDeselectHandler
     {
         [SerializeField] private Button _button;
         [SerializeField] private Image _portrait, _elementGlyph, _sigilGlyph;
@@ -27,9 +28,10 @@ namespace Aevareth.UI
         public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null)
         {
             bool visible = discovered && monster != null;
+            _gildedDiscovered=visible;
             _element = monster != null ? monster.Element : MapElement.Grass;
-            _name.text = visible ? monster.DisplayName : "Unknown creature";
-            _elementLabel.text = monster != null ? Elements.DisplayName(_element) : "Undiscovered";
+            _name.text = visible ? monster.DisplayName : _gilded ? "???" : "Unknown creature";
+            _elementLabel.text = _gilded && !visible ? "???" : monster != null ? Elements.DisplayName(_element) : "Undiscovered";
             _condition.text = visible ? condition ?? string.Empty : "UNDISCOVERED";
             _condition.gameObject.SetActive(!string.IsNullOrEmpty(_condition.text));
             _shell.Element = _sigil.Element = _element;
@@ -51,7 +53,7 @@ namespace Aevareth.UI
         {
             maximum = Mathf.Max(1, maximum);
             current = Mathf.Clamp(current, 0, maximum);
-            _healthLabel.text = current + " / " + maximum + " HP" + (string.IsNullOrEmpty(eta) ? string.Empty : "  ·  " + eta);
+            _healthLabel.text = current + " / " + maximum + " HP" + (_gilded || string.IsNullOrEmpty(eta) ? string.Empty : "  ·  " + eta);
             _healthFill.anchorMax = new Vector2(current / (float)maximum, 1);
             _healthRoot.SetActive(true);
             FitPortrait();
@@ -67,6 +69,7 @@ namespace Aevareth.UI
         {
             if (_rect == null) _rect = (RectTransform)transform;
             Vector2 size = _rect.rect.size;
+            if (_gilded) { FitGilded(size); return; }
             FitTypography(size);
             if (_portrait == null || _portrait.sprite == null) return;
             Rect visible = new Rect(0, 0, 1, 1);

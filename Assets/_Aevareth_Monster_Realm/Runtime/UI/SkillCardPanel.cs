@@ -34,6 +34,11 @@ namespace Aevareth.UI
             _shell.Element = _socket.Element = element;
             _icon.color = locked ? new Color(.72f, .78f, .88f, .68f) : Color.white;
             _state.color = locked ? new Color(.64f, .73f, .85f) : new Color(.44f, .95f, .76f);
+            if (_shell.Gilded)
+            {
+                _title.color = _role.color = _effect.color = _uses.color = new Color(.063f,.173f,.188f);
+                _state.color = locked ? new Color(.40f,.43f,.41f) : new Color(.10f,.39f,.24f);
+            }
             _effect.gameObject.SetActive(!compact && skill != null);
             Layout(compact);
         }

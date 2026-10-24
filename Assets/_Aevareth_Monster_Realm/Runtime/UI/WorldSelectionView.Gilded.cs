@@ -1,0 +1,87 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    public sealed partial class WorldSelectionView
+    {
+        [SerializeField] private UnityEngine.UI.Image _gildedGuideGlyph;
+        [SerializeField] private Sprite[] _gildedElements;
+        [SerializeField] private Sprite[] _gildedGuideSprites;
+        [SerializeField] private Rect[] _gildedGuideRects;
+        [SerializeField] private Button[] _gildedDestinations=System.Array.Empty<Button>();
+        [SerializeField] private Button _gildedProfileButton,_gildedSettingsButton;
+        [SerializeField] private RectTransform _gildedHeader;
+        private static void GildedLink(Button button,Selectable left,Selectable right,Selectable up,Selectable down)
+        {if(button!=null)button.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnLeft=left,selectOnRight=right,selectOnUp=up,selectOnDown=down};}
+        private void ConfigureGildedNavigation()
+        {
+            if(!_gilded||_gildedDestinations.Length!=3)return;
+            Button first=GetNode(_inspected!=null?_inspected:_current)?.Button;
+            if(first==null&&_nodes.Length>0)first=_nodes[0].Button;
+            foreach(var node in _nodes)
+            {
+                if(node==null||node.Button==null)continue;var nav=node.Button.navigation;nav.mode=Navigation.Mode.Explicit;
+                if(nav.selectOnLeft==null)nav.selectOnLeft=_gildedDestinations[0];
+                if(nav.selectOnRight==null)nav.selectOnRight=_gildedDestinations[2];
+                if(nav.selectOnDown==_enterButton||nav.selectOnDown==null)nav.selectOnDown=_gildedDestinations[1];
+                if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton;node.Button.navigation=nav;
+            }
+            Selectable upper=_enterButton!=null&&_enterButton.IsInteractable()?_enterButton:first;
+            for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
+            GildedLink(_enterButton,_gildedDestinations[0],_gildedDestinations[2],first,_gildedDestinations[1]);
+            GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
+            GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedSettingsButton,_gildedDestinations[0],first);
+            GildedLink(_gildedSettingsButton,_gildedProfileButton,_recenterButton,_gildedDestinations[2],first);
+        }
+        private void FitGildedGuidePortraits()
+        {
+            if(!_gilded)return;
+            foreach(var image in _portraits)
+            {
+                if(image==null||image.sprite==null)continue;
+                Rect bounds=new Rect(0,0,1,1);
+                if(_gildedGuideSprites!=null&&_gildedGuideRects!=null)
+                    for(int i=0;i<Mathf.Min(_gildedGuideSprites.Length,_gildedGuideRects.Length);i++)if(_gildedGuideSprites[i]==image.sprite){bounds=_gildedGuideRects[i];break;}
+                var well=(RectTransform)image.transform.parent;Vector2 size=well.rect.size;
+                MonsterSilhouetteLayout.Fit(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.13f),new Vector2(size.x*.72f,size.y*.72f));
+            }
+        }
+        private void ApplyGildedAtlasLayout(Vector2 size, bool preserveCenter, Vector2 inspectedPoint)
+        {
+            _gildedLayout?.ApplyLayout();
+            if (_chromeHeader != null)
+            {
+                PlaceNamed(_chromeHeader, "World Selection Heading", size.x * .5f, size.y * (1 - 190f / 1672f), size.x * .72f, 74);
+            }
+            float bottom = size.y * (1 - 1165f / 1672f), top = size.y * (1 - 240f / 1672f);
+            if (_worldScroll != null)
+            {
+                PortraitResponsiveLayout.Place((RectTransform)_worldScroll.transform, size.x * .5f, (bottom + top) * .5f, size.x, top - bottom);
+                var terrain = _worldScroll.content.rect.size;
+                _worldScroll.content.localScale = Vector3.one * Mathf.Max(.75f, Mathf.Max(size.x / terrain.x, (top - bottom) / terrain.y));
+            }
+            if (_chromeGuide != null)
+            {
+                var guide = _chromeGuide.rectTransform;
+                GildedLayout.Place(guide, new Rect(25, 1165, 891, 305), size);
+                float w = guide.rect.width, h = guide.rect.height;
+                PortraitResponsiveLayout.Place(_title.rectTransform, w * .58f, h * .79f, w * .72f, h * .20f);
+                for (int i = 0; i < _portraits.Length; i++)
+                    if (_portraits[i] != null) PortraitResponsiveLayout.Place((RectTransform)_portraits[i].transform.parent,
+                        w * (.30f + i * .145f), h * .50f, w * .125f, h * .30f);
+            }
+            GildedLayout.Place(_enterButton != null ? (RectTransform)_enterButton.transform : null, new Rect(62, 1366, 817, 94), size);
+            GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(828, 174, 80, 80), size);
+            if (_gildedDock != null) GildedLayout.Place(_gildedDock, new Rect(0, 1504, 941, 168), size);
+            if (_feedback != null) GildedLayout.Place(_feedback.rectTransform, new Rect(65, 1470, 810, 30), size);
+            _lastLayoutSize = size;
+            FitGildedGuidePortraits();
+            if (_worldScroll != null && _worldScroll.content != null && _worldScroll.viewport != null)
+            {
+                _worldScroll.viewport.ForceUpdateRectTransforms();
+                SetCameraOffset(preserveCenter ? _worldScroll.viewport.rect.size * .5f - inspectedPoint * _worldScroll.content.localScale.x : _worldScroll.content.anchoredPosition);
+            }
+        }
+    }
+}
