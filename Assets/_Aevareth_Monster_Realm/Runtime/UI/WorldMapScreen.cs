@@ -100,6 +100,7 @@ namespace Aevareth.UI
             BindButtons();
             AppRoot root = AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
             _session = root.World;
+            _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
             if (_maps == null || _maps.Length == 0)
             {
                 ShowFeedback("No regions are configured. Return Home to continue.");
@@ -297,7 +298,7 @@ namespace Aevareth.UI
             if (_isLoading || IsTravelling || IsModalOpen || _currentMap == null) return;
             SetModal(CampaignJournal.Title, CampaignJournal.Objective(_session?.Progress) + "\n\n" +
                 CampaignJournal.Story + "\n\nWild companions can be captured; trainers' partners already have a home. " +
-                "Bring injured companions to a farm paddock and rest at the spring for free.", null, false);
+                "Injured companions sleep and recover automatically outside battle, even while you are away. Check their HP and recovery time in Home's Monster Collection.", null, false);
             if (_modalContinueButton != null) _modalContinueButton.gameObject.SetActive(false);
             if (EventSystem.current != null && _modalLaterButton != null)
                 EventSystem.current.SetSelectedGameObject(_modalLaterButton.gameObject);

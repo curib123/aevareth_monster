@@ -43,6 +43,10 @@ namespace Aevareth.UI
         private bool _isLoading;
 
         public CompanionCollectionView CollectionView => _collectionView;
+        public Button CollectionLaunchButton => _companionsButton;
+        public Button CollectionUpperButton => _returnToTitleButton;
+        public Button CollectionLowerButton => _exploreButton;
+        public void ReportRecoveryError(string message) => ShowError(message);
         public bool IsCollectionOpen => (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
@@ -139,6 +143,7 @@ namespace Aevareth.UI
         {
             AppRoot root = GetRoot();
             JourneyProfile profile = root.Profile;
+            if (!root.World.TryRecordHomeRest(profile.StarterId, _monsterCatalog)) ShowError(root.World.LastError);
             string character = "Choose your adventurer";
             Sprite characterSprite = null;
             switch (profile.CharacterId)
@@ -172,6 +177,8 @@ namespace Aevareth.UI
             SetPortrait(_starterPortrait, starterSprite);
             if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshFarm();
             if (TryGetComponent<HomeHubScreen>(out var hub)) hub.RefreshParty(root.World, active);
+            foreach (var gallery in GetComponentsInChildren<MonsterRestCollection>(true))
+                gallery.Bind(root.World, profile.StarterId, _monsterCatalog);
         }
 
         private static AppRoot GetRoot()
@@ -216,6 +223,7 @@ namespace Aevareth.UI
 
         private void SetControlsInteractable(bool interactable)
         {
+            foreach (var gallery in GetComponentsInChildren<MonsterRestCollection>(true)) gallery.SetControlsInteractable(interactable);
             if (TryGetComponent<HomeHubScreen>(out var hub)) hub.SetControlsInteractable(interactable);
             if (_editPartyButton != null) _editPartyButton.interactable = interactable;
             if (_exploreButton != null) _exploreButton.interactable = interactable;

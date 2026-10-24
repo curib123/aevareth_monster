@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    public sealed partial class WorldSession
+    {
+        [Serializable] private sealed class RecoveryData
+        { public string monsterId; public long utcTicks; public double fraction; public bool inBattle; }
+        private readonly Func<DateTime> _utcNow = () => DateTime.UtcNow;
+        private string _recoveryStarter;
+        private MonsterDefinition[] _recoveryCatalog;
+        public int RecoveryRevision { get; private set; }
+
+        private long RecoveryNow => _utcNow().ToUniversalTime().Ticks;
+        public bool IsMonsterInBattle(string id) => Encounter != null && ReferenceEquals(Encounter, _activeBattleEncounter) &&
+            _activeBattle != null && Encounter.CompanionId == id;
+
+        /// <summary>Registers scene definitions, then settles elapsed UTC time in one atomic transaction.</summary>
+        public bool TryUpdateRecovery(string starterId, MonsterDefinition[] catalog)
+        {
+            _recoveryStarter = starterId;
+            _recoveryCatalog = catalog;
+            return TryUpdateRecovery();
+        }
+
+        public bool TryUpdateRecovery()
+        {
+            if (_recoveryCatalog == null) return true;
+            if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }
+            long now = RecoveryNow;
+            var updated = Progress.Copy();
+            bool changed = false;
+            foreach (var monster in GetOwnedMonsters(_recoveryStarter, _recoveryCatalog))
+            {
+                bool inBattle = IsMonsterInBattle(monster.Id);
+                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)_activeBattle.PlayerHp : null);
+            }
+            if (!changed) return true;
+            if (!TrySave(updated, true)) return false;
+            Progress = updated;
+            RecoveryRevision++;
+            return true;
+        }
+
+        /// <summary>Settles the retained story milestone automatically when returning Home.</summary>
+        public bool TryRecordHomeRest(string starterId, MonsterDefinition[] catalog)
+        {
+            if (!TryUpdateRecovery(starterId, catalog)) return false;
+            if (Encounter != null || !Progress.HasStoryFlag("lanterns-homecoming") ||
+                Progress.HasStoryFlag("sanctuary-epilogue") || GetOwnedMonsters(starterId, catalog).Count == 0) return true;
+            var updated = Progress.Copy();
+            updated.GrantStoryFlag("sanctuary-first-rest");
+            updated.GrantStoryFlag("sanctuary-epilogue");
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
+        public double RecoverySecondsRemaining(MonsterDefinition monster)
+        {
+            if (monster == null) return 0;
+            int maximum = Progress.GetMonsterStats(monster).MaxHp;
+            int missing = maximum - Progress.GetMonsterHp(monster);
+            if (missing <= 0) return 0;
+            double seconds = (missing - Progress.RecoveryFraction(monster.Id)) * 60 /
+                WorldProgress.HpRegenPerMinute(maximum, Progress.GetMonsterLevel(monster.Id));
+            if (IsMonsterInBattle(monster.Id)) return seconds;
+            foreach (var record in Progress.MonsterRecovery)
+                if (record.MonsterId == monster.Id && !record.InBattle && record.UtcTicks >= WorldProgress.EarliestRecoveryUtcTicks && record.UtcTicks <= RecoveryNow)
+                    return Math.Max(0, seconds - (RecoveryNow - record.UtcTicks) / (double)TimeSpan.TicksPerSecond);
+            return Math.Max(0, seconds);
+        }
+
+        private void ResumeRecovery(WorldProgress progress, MonsterDefinition monster)
+        {
+            double fraction = progress.GetMonsterHp(monster) >= progress.GetMonsterStats(monster).MaxHp ? 0 : progress.RecoveryFraction(monster.Id);
+            progress.SetRecovery(monster.Id, RecoveryNow, fraction, false);
+        }
+        private static bool ValidRecovery(RecoveryData[] records)
+        {
+            if (records == null) return true;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var record in records)
+                if (record == null || !ValidMonsterId(record.monsterId) || !ids.Add(record.monsterId) ||
+                    double.IsNaN(record.fraction) || double.IsInfinity(record.fraction) || record.fraction < 0 || record.fraction >= 1) return false;
+            return true;
+        }
+        private static IEnumerable<MonsterRecoveryRecord> ReadRecovery(RecoveryData[] records)
+        {
+            if (records != null) foreach (var record in records)
+                yield return new MonsterRecoveryRecord(record.monsterId, record.utcTicks, record.fraction, record.inBattle);
+        }
+        private static RecoveryData[] ToRecovery(WorldProgress progress)
+        {
+            var records = new List<RecoveryData>();
+            foreach (var record in progress.MonsterRecovery)
+                records.Add(new RecoveryData { monsterId = record.MonsterId, utcTicks = record.UtcTicks, fraction = record.Fraction, inBattle = record.InBattle });
+            return records.ToArray();
+        }
+    }
+}

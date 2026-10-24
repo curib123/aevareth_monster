@@ -14,16 +14,18 @@ namespace Aevareth.Adventure
         {
             if(battle==null || !ReferenceEquals(battle,_activeBattle) || Encounter==null ||
                 !ReferenceEquals(Encounter,_activeBattleEncounter) || Encounter.CompanionDefinition==null || !battle.CanUseSkill(slot))
-            { LastError="This move is unavailable. Choose a ready move or retreat to recover at the farm."; return false; }
+            { LastError="This move is unavailable. Choose a ready move or retreat to Home."; return false; }
             string monsterId=Encounter.CompanionId; BattleSkill skill=battle.Skills[slot];
             int remaining=Progress.GetSkillUses(monsterId,skill);
             if(remaining!=battle.GetSkillUses(slot) || remaining<=0)
-            { LastError="The companion's saved move uses changed. Return to the farm before continuing."; return false; }
+            { LastError="The companion's saved move uses changed. Return Home before continuing."; return false; }
             WorldProgress updated=Progress.Copy(); updated.SetSkillSpent(monsterId,skill,skill.MaxUses-remaining+1);
             if(!TrySave(updated)) return false;
             Progress=updated;
             // The validated battle is synchronous and cannot change between the check and this call.
-            return battle.TryUseSkill(slot);
+            bool used = battle.TryUseSkill(slot);
+            if (used) TryUpdateRecovery();
+            return used;
         }
 
         /// <summary>The free spring recovers travellers as well as paddock residents.</summary>

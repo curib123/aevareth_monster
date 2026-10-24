@@ -242,7 +242,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.HasNodeEvent(forest, lira), Is.True, "The restored beacon unlocks Lira's optional homecoming phase.");
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Lira"));
             Assert.That(session.CompleteNode(forest, lira), Is.True);
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Farm"));
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Home"));
             MonsterDefinition companion = forest.EncounterPool[0];
             Assert.That(session.TryAssignFarm(0,companion.Id,companion.Id,new[]{companion}), Is.True);
             Assert.That(session.TryRestFarm(companion.Id,new[]{companion}), Is.True);

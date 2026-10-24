@@ -89,7 +89,7 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return LoadScene(HomePath);
             HomeScreen home = SceneComponent<HomeScreen>();
-            SanctuaryScreen farm = SceneComponent<SanctuaryScreen>();
+            ScrollRect farm = Find<ScrollRect>("Monster Collection");
             CompanionCollectionView collection = home.CollectionView;
             MonsterDefinition trainee = Definition(TraineeId);
             WorldSession session = AppRoot.Instance.World;
@@ -100,8 +100,8 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(Find<Button>("CompanionsButton"));
             Assert.That(home.IsCollectionOpen && collection.IsOpen, Is.True);
             // Native mouse-up opens the collection during Update; the farm applies its pause in LateUpdate.
-            yield return WaitFor(() => !farm.Scroll.enabled, "The farm must suspend browsing after the collection opens.");
-            Assert.That(farm.Scroll.enabled, Is.False);
+            yield return WaitFor(() => !farm.enabled, "The farm must suspend browsing after the collection opens.");
+            Assert.That(farm.enabled, Is.False);
             yield return OpenTrainingWithPointer(collection);
             Assert.That(collection.TrainingView.IsOpen, Is.True);
             Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId), "Train must not also select the companion row.");
@@ -123,12 +123,12 @@ namespace Aevareth.Tests.PlayMode
             yield return Press(Key.Escape);
             Assert.That(collection.TrainingView.IsOpen, Is.False);
             Assert.That(collection.IsOpen && home.IsCollectionOpen, Is.True);
-            Assert.That(farm.Scroll.enabled, Is.False, "Closing training must leave the collection's farm pause intact.");
+            Assert.That(farm.enabled, Is.False, "Closing training must leave the collection's farm pause intact.");
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(TrainingButton(collection).gameObject));
             yield return Press(Key.Escape);
             Assert.That(collection.IsOpen || home.IsCollectionOpen, Is.False);
-            yield return WaitFor(() => farm.Scroll.enabled, "The farm must resume browsing after the collection closes.");
-            Assert.That(farm.Scroll.enabled, Is.True);
+            yield return WaitFor(() => farm.enabled, "The farm must resume browsing after the collection closes.");
+            Assert.That(farm.enabled, Is.True);
             Assert.That(Find<Button>("ExploreButton").interactable, Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(Find<Button>("CompanionsButton").gameObject));
 
@@ -145,43 +145,22 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Assert.That(collection.TrainingView.IsOpen, Is.False, "Real PlayMode disable dispatch must release the training overlay.");
             Assert.That(collection.IsOpen && home.IsCollectionOpen, Is.True);
-            Assert.That(farm.Scroll.enabled, Is.False);
+            Assert.That(farm.enabled, Is.False);
             Assert.That(Find<ScrollRect>("CompanionCollectionScroll").enabled, Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(TrainingButton(collection).gameObject));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeDisable));
             yield return Press(Key.Escape);
-            yield return WaitFor(() => farm.Scroll.enabled, "The farm must resume after externally disabled training and collection closure.");
-            Assert.That(farm.Scroll.enabled, Is.True);
+            yield return WaitFor(() => farm.enabled, "The farm must resume after externally disabled training and collection closure.");
+            Assert.That(farm.enabled, Is.True);
 
             int trainedMaximum = session.Progress.GetMonsterStats(trainee).MaxHp;
             int coinsBeforeCare = session.Progress.Coins;
-            yield return FocusAndClick(Find<Button>("SanctuaryButton"));
-            Button paddock = Find<Button>("FarmPaddock_0");
-            yield return FocusAndClick(paddock);
-            Assert.That(farm.IsAssignmentOpen, Is.True);
-            Button assignment = Find<Button>("FarmAssign_" + TraineeId);
-            Assert.That(assignment.GetComponentInChildren<Text>(true).text, Does.Contain("HP 12/" + trainedMaximum),
-                "The farm choice must show the trained maximum while preserving the existing injury.");
-            yield return FocusAndClick(assignment);
-            Assert.That(farm.IsAssignmentOpen, Is.False);
-            Assert.That(session.Progress.GetFarmMonster(0), Is.EqualTo(TraineeId));
-            Assert.That(session.Progress.GetMonsterHp(trainee), Is.EqualTo(12), "Assignment itself cannot heal an injury.");
-            Assert.That(paddock.GetComponentsInChildren<Text>().Single(text => text.name == "Paddock Name").text,
-                Does.Contain("12/" + trainedMaximum + " HP"));
-            yield return WaitFor(() => farm.Scroll.enabled, "The farm must resume after assigning its resident.");
-            yield return FocusAndClick(paddock);
-            Assert.That(farm.IsAssignmentOpen, Is.True);
-            Assert.That(Find<Text>("Farm Resident Health").text, Does.Contain("HP 12/" + trainedMaximum),
-                "The resident card must use the same trained maximum as the assignment row.");
-            yield return Click(Find<Button>("FarmModalRestButton"));
+            var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == TraineeId);
+            Assert.That(card.transform.Find("Rest HP").GetComponent<Text>().text, Does.Contain("12 / " + trainedMaximum));
+            Assert.That(RecoveryTestClock.Advance(session, TimeSpan.FromMinutes(20)), Is.True);
+            yield return new WaitForSecondsRealtime(.35f);
+            Assert.That(card.IsSleeping, Is.False);
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(trainee), Is.EqualTo(trainedMaximum));
-            Assert.That(Find<Text>("Farm Resident Health").text, Does.Contain("HP " + trainedMaximum + "/" + trainedMaximum));
-            Assert.That(paddock.GetComponentsInChildren<Text>().Single(text => text.name == "Paddock Name").text,
-                Does.Contain(trainedMaximum + "/" + trainedMaximum + " HP"));
-            yield return Click(Find<Button>("FarmWithdrawButton"));
-            Assert.That(farm.IsAssignmentOpen, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.GetFarmMonster(0), Is.Empty);
-            yield return WaitFor(() => farm.Scroll.enabled, "Withdrawing the resident must restore farm browsing.");
             Assert.That(session.Progress.Coins, Is.EqualTo(coinsBeforeCare), "Resident recovery is free.");
             Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId));
             Assert.That(Time.timeScale, Is.EqualTo(timeScale));
@@ -340,6 +319,7 @@ namespace Aevareth.Tests.PlayMode
                 group.gameObject.scene == SceneManager.GetActiveScene() && group.isActiveAndEnabled && group.GetComponent<Canvas>() != null)
                 .All(group => group.alpha >= .99f), "The authored scene entrance must finish before clicking.");
             yield return null;
+            RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
         private static IEnumerator WaitFor(Func<bool> condition, string message)
         {

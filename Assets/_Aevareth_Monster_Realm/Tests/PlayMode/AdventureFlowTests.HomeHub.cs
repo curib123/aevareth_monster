@@ -15,7 +15,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator HomeHubShowsTheSavedActiveEvolutionAndTabsPreserveProgress()
+        public IEnumerator HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress()
         {
             File.WriteAllText(WorldPath, "{\"version\":10,\"coins\":137,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(40) + "}],\"monsterHealth\":[{\"monsterId\":\"bramblekin\",\"hp\":5}]}");
@@ -27,16 +27,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Companion Condition").text, Does.Contain("Lv. 40").And.Contain("HP 5/"));
             Assert.That(FindText("Coin Balance").text, Is.EqualTo("137"));
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            Assert.That(hub.IsSanctuary, Is.True);
             yield return Click(FindButton("CompanionsButton"));
             Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
             yield return Click(FindButton("CloseCompanionsButton"));
-            Assert.That(hub.IsSanctuary, Is.True);
+            Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
             yield return Click(FindButton("HomeButton"));
             Assert.That(hub.IsSanctuary, Is.False);
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(worldBefore));
+            Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(137));
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterLevel("bramblekin"), Is.EqualTo(40));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
             yield return CaptureFarmIfRequested("rpg-home-native");
         }
@@ -52,11 +51,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(settings.IsOpen, Is.True);
             hub.ShowSanctuary();
             Assert.That(hub.IsSanctuary, Is.False);
-            Assert.That(FindButton("SanctuaryButton", false).interactable, Is.False);
+            Assert.That(FindButton("Rest_flampio", false).interactable, Is.False);
             yield return Click(FindButton("SettingsCloseButton"));
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(launch.gameObject));
-            yield return Click(FindButton("SanctuaryButton"));
-            Assert.That(hub.IsSanctuary, Is.True);
             yield return CaptureFarmIfRequested("rpg-sanctuary-native");
         }
     }

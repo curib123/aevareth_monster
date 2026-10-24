@@ -58,14 +58,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(s.TrySetActiveMonster(a.Id, m.Id, new[] { m, a }), Is.True);
             Assert.That(Call<int>(new WorldSession(_path).Progress, "GetMonsterHp", m), Is.EqualTo(8));
         }
-        [Test] public void AssignedCompanionsRestForFreeAndCanBeWithdrawn()
+        [Test] public void LegacyAssignmentsRemainCompatibleWithoutBlockingRecoveredCompanions()
         {
             Save(0); var s = new WorldSession(_path); var m = Monster("leafkit"); var catalog = new[] { m };
             Assert.That(Call<bool>(s, "CanBattleWith", m.Id, m.Id, catalog), Is.False);
             Assert.That(Call<bool>(s, "TryAssignFarm", 0, m.Id, m.Id, catalog), Is.True);
             Assert.That(Call<bool>(s, "TryRestFarm", m.Id, catalog), Is.True);
             Assert.That(Call<int>(new WorldSession(_path).Progress, "GetMonsterHp", m), Is.EqualTo(60));
-            Assert.That(Call<bool>(s, "CanBattleWith", m.Id, m.Id, catalog), Is.False);
+            Assert.That(Call<bool>(s, "CanBattleWith", m.Id, m.Id, catalog), Is.True);
             Assert.That(Call<bool>(s, "TryWithdrawFarm", 0), Is.True);
             Assert.That(Call<bool>(s, "CanBattleWith", m.Id, m.Id, catalog), Is.True);
             Assert.That(s.Progress.Coins, Is.Zero);

@@ -367,7 +367,7 @@ namespace Aevareth.Tests.PlayMode
                     }
                     Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
                     // Drain can preserve HP while finite move uses still need recovery.
-                    yield return RecoverAtFarm(map.Id);
+                    yield return RecoverAutomaticallyAtHome(map.Id);
                 }
                 Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id), Is.True, node.Id);
                 AdventureFieldView field = SceneComponent<AdventureFieldView>();
@@ -1554,96 +1554,49 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator FarmPlacesRecoversAndWithdrawsAnInjuredCompanionThroughNativeButtons()
+        public IEnumerator HomeRestCardsPreserveInjuriesAndSelectionAcrossReload()
         {
             File.WriteAllText(WorldPath, "{\"version\":7,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}");
             yield return LoadScene(HomePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            SanctuaryScreen farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            Assert.That(farm, Is.Not.Null);
-            Button paddock = FindButton("FarmPaddock_0", false);
-            ScrollRect scroll = farm.Scroll;
-            Canvas.ForceUpdateCanvases();
-            Vector2 offset = scroll.viewport.rect.center - (Vector2)scroll.viewport.InverseTransformPoint(paddock.transform.position);
-            scroll.content.anchoredPosition += offset;
-            Canvas.ForceUpdateCanvases();
-            yield return null;
-            Canvas canvas = paddock.GetComponentInParent<Canvas>();
-            Vector2 targetPoint = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,paddock.transform.position);
-            var hits = new List<RaycastResult>();
-            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = targetPoint },hits);
-            Assert.That(hits.Any(h=>h.gameObject == paddock.gameObject || h.gameObject.transform.IsChildOf(paddock.transform)), Is.True,
-                "Paddock must receive input at its visible center. Hits: " + string.Join(", ",hits.Select(h=>h.gameObject.name)));
-            yield return Click(paddock);
-            Assert.That(farm.IsAssignmentOpen, Is.True);
-            yield return Click(FindButton("FarmAssign_flampio"));
-            Assert.That(farm.IsAssignmentOpen, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.GetFarmMonster(0), Is.EqualTo("flampio"));
-            Assert.That(paddock.transform.Find("Resident").GetComponent<Image>().enabled, Is.True);
-            farm.OpenPaddock(0);
-            yield return null;
-            yield return Click(FindButton("FarmModalRestButton"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("Recovered 1 companion"));
-            MonsterDefinition healed = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(m=>m.Id == "flampio");
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(healed), Is.EqualTo(healed.MaxHp));
-            yield return Click(FindButton("FarmWithdrawButton"));
-            var saved = new WorldSession(WorldPath);
-            Assert.That(saved.Progress.GetFarmMonster(0), Is.Empty);
-            Assert.That(saved.Progress.HasStoryFlag("sanctuary-first-rest"), Is.True);
-            yield return DestroyAppRoots();
-            yield return LoadScene(HomePath);
-            Assert.That(Object.FindFirstObjectByType<SanctuaryScreen>().IsAssignmentOpen, Is.False);
+            var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "flampio");
+            Assert.That(card.IsSleeping, Is.True);
+            yield return Click(card.GetComponent<Button>());
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(card.Monster), Is.LessThan(card.Monster.MaxHp));
+            yield return DestroyAppRoots(); yield return LoadScene(HomePath);
+            card = Object.FindAnyObjectByType<MonsterRestCard>();
+            Assert.That(card.IsSleeping, Is.True);
+            Assert.That(Object.FindAnyObjectByType<SanctuaryScreen>(), Is.Null);
         }
 
         [UnityTest]
-        public IEnumerator FarmShowsDepletedUsesAndReportsTheNativeSpringRecovery()
+        public IEnumerator HomeHpRecoveryPreservesFiniteMoveUses()
         {
             BattleSkill move = BattleSkills.ForElement(MapElement.Fire)[0];
-            File.WriteAllText(WorldPath,"{\"version\":9,\"skillUses\":[{\"monsterId\":\"flampio\",\"skillId\":\""+move.Id+"\",\"spent\":3}]}");
+            File.WriteAllText(WorldPath, "{\"version\":9,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}],\"skillUses\":[{\"monsterId\":\"flampio\",\"skillId\":\"" + move.Id + "\",\"spent\":3}]}");
             yield return LoadScene(HomePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("3 move uses"),
-                "The farm must expose depleted moves even when HP is full.");
-            Assert.That(FindButton("FarmRestButton").GetComponentInChildren<Text>().text, Does.Contain("1"));
-            var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            farm.OpenPaddock(0); yield return null;
-            yield return Click(FindButton("FarmAssign_flampio"));
-            farm.OpenPaddock(0); yield return null;
-            Assert.That(FindText("Farm Resident Health").text, Does.Contain("Uses 57/60"));
-            Assert.That(FindButton("FarmModalRestButton").GetComponentInChildren<Text>().text, Does.Contain("1"));
-            yield return CaptureFarmIfRequested("resident-before-recovery");
-            int coins = AppRoot.Instance.World.Progress.Coins;
-            yield return Click(FindButton("FarmModalRestButton"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("Recovered 1 companion"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("3 move uses"));
-            Assert.That(FindText("Farm Resident Health").text, Does.Contain("Uses 60/60"));
-            Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("flampio", move), Is.EqualTo(move.MaxUses));
+            var card = Object.FindAnyObjectByType<MonsterRestCard>(); int coins = AppRoot.Instance.World.Progress.Coins;
+            Assert.That(AppRoot.Instance.World.Progress.GetSkillUses("flampio", move), Is.EqualTo(move.MaxUses - 3));
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            yield return new WaitForSecondsRealtime(.35f);
+            Assert.That(card.IsSleeping, Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("flampio", move), Is.EqualTo(move.MaxUses - 3));
             Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(coins));
-            yield return CaptureFarmIfRequested("resident-after-recovery");
-            yield return Click(FindButton("FarmModalRestButton"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("fully recovered"));
         }
 
         [UnityTest]
-        public IEnumerator FarmLongResidentLabelsKeepHealthAndUsesInsideTheirPlaques()
+        public IEnumerator EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard()
         {
-            File.WriteAllText(WorldPath, "{\"version\":9,\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":"+
-                MonsterGrowth.ExperienceForLevel(40)+"}]}");
+            File.WriteAllText(WorldPath, "{\"version\":9,\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return LoadScene(HomePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            Button paddock = FindButton("FarmPaddock_0",false);
-            Text label = paddock.GetComponentsInChildren<Text>().Single();
-            Assert.That(label.text, Does.Contain("Bramblekin"));
-            Assert.That(label.text, Does.Contain("Uses 75/75"));
+            var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "bramblekin");
+            Text label = card.transform.Find("Rest Name").GetComponent<Text>();
+            Assert.That(label.text, Does.Contain("Bramblekin").And.Contain("40"));
             var settings = label.GetGenerationSettings(label.rectTransform.rect.size);
             settings.resizeTextForBestFit = false; settings.fontSize = label.resizeTextMinSize;
-            float needed = label.cachedTextGeneratorForLayout.GetPreferredHeight(label.text,settings) / label.pixelsPerUnit;
-            Assert.That(needed, Is.LessThanOrEqualTo(label.rectTransform.rect.height + 1f),
-                "The full habitat, evolved resident's HP and move uses must fit without truncation.");
-            farm.Scroll.content.anchoredPosition += farm.Scroll.viewport.rect.center -
-                (Vector2)farm.Scroll.viewport.InverseTransformPoint(paddock.transform.position);
-            yield return CaptureFarmIfRequested("farm-evolved-resident");
+            float needed = label.cachedTextGeneratorForLayout.GetPreferredHeight(label.text, settings) / label.pixelsPerUnit;
+            Assert.That(needed, Is.LessThanOrEqualTo(label.rectTransform.rect.height + 1f));
+            Assert.That(card.transform.Find("Rest HP").GetComponent<Text>().text, Does.Contain("HP"));
+            yield return CaptureFarmIfRequested("home-evolved-rest-card");
         }
 
         private static IEnumerator CaptureFarmIfRequested(string name)
@@ -1660,62 +1613,55 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator FailedFarmRecoveryKeepsDepletionVisibleAndCanBeRetried()
+        public IEnumerator FailedAutomaticRecoveryKeepsInjuryVisibleAndCanBeRetried()
         {
-            BattleSkill move = BattleSkills.ForElement(MapElement.Fire)[0];
-            string original="{\"version\":9,\"skillUses\":[{\"monsterId\":\"flampio\",\"skillId\":\""+move.Id+"\",\"spent\":3}]}";
+            string original = "{\"version\":9,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":5}]}";
             File.WriteAllText(WorldPath, original); yield return LoadScene(HomePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            _restoreBlockedWorldPath=() =>
-            { if(Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath,original); };
+            var card = Object.FindAnyObjectByType<MonsterRestCard>();
+            _restoreBlockedWorldPath = () => { if (Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath, original); };
             File.Delete(WorldPath); Directory.CreateDirectory(WorldPath);
             try
             {
-                yield return Click(FindButton("FarmRestButton"));
-                Assert.That(FindText("Farm Status").text, Does.Contain("could not be saved"));
-                Assert.That(FindText("Farm Status").text, Does.Not.Contain("Recovered"));
-                Assert.That(AppRoot.Instance.World.Progress.GetSkillUses("flampio",move), Is.EqualTo(move.MaxUses-3));
-                Assert.That(FindButton("FarmRestButton").GetComponentInChildren<Text>().text, Does.Contain("1"));
+                Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.False);
+                Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
+                Assert.That(FindText("Error").text, Does.Contain("could not be saved"));
+                Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(card.Monster), Is.EqualTo(5));
             }
             finally { RestoreBlockedWorldPath(); }
-            yield return Click(FindButton("FarmRestButton"));
-            Assert.That(FindText("Farm Status").text, Does.Contain("Recovered 1 companion"));
-            Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("flampio",move), Is.EqualTo(move.MaxUses));
+            Assert.That(AppRoot.Instance.World.TryUpdateRecovery(), Is.True);
+            yield return new WaitForSecondsRealtime(.35f);
+            Assert.That(card.IsSleeping, Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(card.Monster), Is.EqualTo(card.Monster.MaxHp));
         }
 
         [UnityTest]
-        public IEnumerator FarmModalClosesWithEscapeWithoutChangingProgress()
+        public IEnumerator HomeCollectionClosesWithEscapeWithoutChangingProgress()
         {
-            _keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return LoadScene(HomePath);
-            yield return Click(FindButton("SanctuaryButton"));
-            SanctuaryScreen farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            farm.OpenPaddock(1); yield return null;
-            Assert.That(farm.IsAssignmentOpen, Is.True);
+            _keyboard = InputSystem.AddDevice<Keyboard>(); yield return LoadScene(HomePath);
+            string saved = File.ReadAllText(WorldPath);
+            yield return Click(FindButton("CompanionsButton"));
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen, Is.True);
             yield return PressCollectionKey(Key.Escape);
-            Assert.That(farm.IsAssignmentOpen, Is.False);
-            Assert.That(AppRoot.Instance.World.Progress.GetFarmMonster(1), Is.Empty);
-            Assert.That(Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary, Is.True, "Closing a resident modal must not also leave Sanctuary.");
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            Assert.That(Object.FindAnyObjectByType<HomeHubScreen>().IsSanctuary, Is.False);
         }
 
         [UnityTest]
-        public IEnumerator DefeatSavesZeroHpAndReturnsDirectlyToTheFarmForFreeRecovery()
+        public IEnumerator DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery()
         {
-            File.WriteAllText(WorldPath,"{\"version\":7,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}]}");
+            File.WriteAllText(WorldPath, "{\"version\":7,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
-            Assert.That(CurrentBattleScreen().State.PlayerHp,Is.Zero);
-            Assert.That(CurrentBattleScreen().State.Victory,Is.False);
-            Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text,Is.EqualTo("RETURN TO FARM"));
+            Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
+            Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("RETURN HOME"));
+            int coins = AppRoot.Instance.World.Progress.Coins;
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
-            var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            Assert.That(Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary, Is.True, "Defeated companions go directly to recovery.");
-            farm.OpenPaddock(0); yield return null;
-            yield return Click(FindButton("FarmAssign_flampio"));
-            yield return Click(FindButton("FarmRestButton"));
-            Assert.That(FindText("Farm Status").text,Does.Contain("Recovered 1 companion"));
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(ActiveDefinition()),Is.EqualTo(AppRoot.Instance.World.Progress.GetMonsterStats(ActiveDefinition()).MaxHp));
-            Assert.That(new WorldSession(WorldPath).Progress.Coins, Is.EqualTo(AppRoot.Instance.World.Progress.Coins));
+            Assert.That(Object.FindAnyObjectByType<MonsterRestCard>().IsSleeping, Is.True);
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            yield return new WaitForSecondsRealtime(.35f);
+            Assert.That(Object.FindAnyObjectByType<MonsterRestCard>().IsSleeping, Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.Coins, Is.EqualTo(coins));
         }
 
         [UnityTest]
@@ -1926,7 +1872,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ExhaustedSkillsStayVisibleAndRetreatLeadsToFreeFarmRecovery()
+        public IEnumerator ExhaustedSkillsStayVisibleAndRetreatReturnsHome()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer","aquafin","Aelia",21));
             string records=string.Join(",",BattleSkills.ForElement(MapElement.Water).Select(skill =>
@@ -1944,15 +1890,8 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.Zero);
             yield return Click(FindButton("BattleRetreatButton")); yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
-            var spring=FindButton("FarmSpringButton");
-            EventSystem.current.SetSelectedGameObject(spring.gameObject);
-            yield return null;
-            Canvas.ForceUpdateCanvases();
-            Vector2 springPoint=RectTransformUtility.WorldToScreenPoint(spring.GetComponentInParent<Canvas>().worldCamera,spring.transform.position);
-            Assert.That(springPoint.x,Is.InRange(0,Screen.width)); Assert.That(springPoint.y,Is.InRange(0,Screen.height),"Keyboard focus must reveal the spring on small screens.");
-            yield return Click(spring);
-            foreach(var skill in BattleSkills.ForElement(MapElement.Water))
-                Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("aquafin",skill),Is.EqualTo(skill.MaxUses));
+            foreach (var skill in BattleSkills.ForElement(MapElement.Water))
+                Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("aquafin", skill), Is.Zero);
             Assert.That(AppRoot.Instance.World.Encounter,Is.Null);
         }
 
@@ -2042,10 +1981,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("Companion_flampio").transform.Find("Name").GetComponent<Text>().text,
                 Does.Contain("Lv. " + newLevel));
             yield return Click(FindButton("CloseCompanionsButton"));
-            yield return Click(FindButton("SanctuaryButton"));
-            EventSystem.current.SetSelectedGameObject(FindButton("FarmSpringButton").gameObject);
-            yield return null;
-            yield return Click(FindButton("FarmSpringButton"));
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
             yield return OpenWildBattle(MapElement.Grass);
             BattleState replay = CurrentBattleScreen().State;
             Assert.That(replay.PlayerLevel, Is.EqualTo(newLevel));
@@ -2129,18 +2066,22 @@ namespace Aevareth.Tests.PlayMode
             return root.World.GetActiveMonster(root.Profile.StarterId,catalog);
         }
 
-        private IEnumerator RecoverAtFarm(string worldId)
+        private IEnumerator RecoverAutomaticallyAtHome(string worldId)
         {
             CurrentMapScreen().GoHome(); yield return WaitForScene(HomePath);
-            if (!Object.FindFirstObjectByType<HomeHubScreen>().IsSanctuary) yield return Click(FindButton("SanctuaryButton"));
-            var farm = Object.FindFirstObjectByType<SanctuaryScreen>();
-            farm.OpenPaddock(0); yield return null;
-            yield return Click(FindButton("FarmAssign_" + AppRoot.Instance.Profile.StarterId));
-            yield return Click(FindButton("FarmRestButton"));
-            farm.OpenPaddock(0); yield return null;
-            yield return Click(FindButton("FarmWithdrawButton"));
-            yield return Click(FindButton("AdventureDockButton")); yield return WaitForScene(MapPath);
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
+            // This journey checks navigation, not move-use attrition. Provision only its finite-use fixture after HP has recovered naturally.
+            var session = AppRoot.Instance.World;
+            var catalog = Resources.FindObjectsOfTypeAll<MonsterDefinition>();
+            var active = session.GetActiveMonster(AppRoot.Instance.Profile.StarterId, catalog);
+            Assert.That(session.Progress.GetMonsterHp(active), Is.EqualTo(session.Progress.GetMonsterStats(active).MaxHp));
+            var restoreUses = typeof(WorldProgress).GetMethod("RestoreSkillUses", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            foreach (var owned in session.GetOwnedMonsters(AppRoot.Instance.Profile.StarterId, catalog)) restoreUses.Invoke(session.Progress, new object[] { owned.Id });
+            Assert.That(session.Save(), Is.True);
+            yield return Click(FindButton("ExploreButton")); yield return WaitForScene(MapPath);
             yield return EnterWorld(worldId);
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(worldId));
         }
 
         private IEnumerator PressCollectionKey(Key key)
@@ -2586,6 +2527,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(loading, Is.Not.Null);
             yield return loading;
             yield return WaitForScene(path);
+            RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
 
         private static IEnumerator WaitForScene(string path)

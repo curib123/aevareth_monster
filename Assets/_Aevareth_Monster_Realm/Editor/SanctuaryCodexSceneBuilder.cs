@@ -23,18 +23,9 @@ namespace Aevareth.Editor
             {
                 var scene=EditorSceneManager.OpenScene(AdventureUiBuilder.Root+"/Scenes/Home/Home.unity",OpenSceneMode.Single);
                 var canvas=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<Canvas>()).Single();
-                var farm=canvas.GetComponent<SanctuaryScreen>();
-                var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{AdventureUiBuilder.Root+"/Data/Adventure/Monsters"}).Select(g=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).OrderBy(m=>m.Id,StringComparer.Ordinal).ToArray();
-                string[] ids={"leafkit","aquafin","flampio"};
-                var farmFields=new SerializedObject(farm);
-                string[] habitats={"WILDFLOWER MEADOW","PEARLWATER POND","SUNWARM STABLE"};
-                for(int i=0;i<3;i++)
-                {
-                    var monster=catalog.Single(m=>m.Id==ids[i]);int level=i==1?10:1;farm.PlaceResident(i,monster.GetFrontForLevel(level));
-                    ((Text)farmFields.FindProperty("_paddockLabels").GetArrayElementAtIndex(i).objectReferenceValue).text=habitats[i]+"\n"+monster.DisplayName+" · Lv. "+level+"\nFully recovered";
-                }
+                var hub=canvas.GetComponent<HomeHubScreen>();
                 foreach(var size in new[]{new Vector2Int(540,960),new Vector2Int(540,1200),new Vector2Int(768,1024),new Vector2Int(1280,720)})
-                    RenderPreview(canvas,canvas.worldCamera,size.x,size.y,Path.Combine(output,"sanctuary-"+size.x+"x"+size.y+".png"));
+                    RenderPreview(canvas,canvas.worldCamera,size.x,size.y,Path.Combine(output,"home-"+size.x+"x"+size.y+".png"),hub.ApplyLayout);
                 var view=canvas.GetComponentInChildren<MonsterCodexView>(true);
                 var session=new WorldSession();
                 view.Open(session,"flampio",null);

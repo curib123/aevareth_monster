@@ -25,6 +25,7 @@ namespace Aevareth.Adventure
                 case MonsterStat.Hp: allocation.Hp++; break;
                 case MonsterStat.Critical: allocation.Critical++; break;
             }
+            if (_recoveryCatalog != null && !TryUpdateRecovery()) return false;
             WorldProgress updated = Progress.Copy();
             updated.SetAllocation(monsterId, allocation);
             updated.MaterializeSkills(monster);
@@ -35,6 +36,7 @@ namespace Aevareth.Adventure
                 updated.SetMonsterHp(monsterId, (int)Math.Min(newMaximum,
                     (long)Progress.GetMonsterHp(monster) + Math.Max(0, newMaximum - oldMaximum)));
             }
+            if (stat == MonsterStat.Hp && _recoveryCatalog != null) ResumeRecovery(updated, monster);
             return CommitTraining(updated);
         }
 

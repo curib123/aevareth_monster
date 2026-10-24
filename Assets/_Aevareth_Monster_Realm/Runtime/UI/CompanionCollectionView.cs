@@ -45,6 +45,7 @@ namespace Aevareth.UI
         private GameObject _lastFocus;
         private string _trainingMonsterId;
         private int _trainingClosedFrame = -1;
+        private float _nextRecoveryRefresh;
 
         public bool IsOpen { get; private set; }
         public CompanionTrainingView TrainingView => _trainingView;
@@ -111,6 +112,8 @@ namespace Aevareth.UI
             _trainingClosedFrame = Time.frameCount;
             if (_scroll != null) _scroll.enabled = true;
             if (!IsOpen || EventSystem.current == null) return;
+            if (Time.unscaledTime >= _nextRecoveryRefresh)
+            { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
             foreach (Row row in _rows)
                 if (row.Monster.Id == _trainingMonsterId && row.TrainingButton != null)
                 {
@@ -162,6 +165,8 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!IsOpen || EventSystem.current == null) return;
+            if (Time.unscaledTime >= _nextRecoveryRefresh)
+            { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
             if ((_trainingView != null && _trainingView.IsOpen) || _trainingClosedFrame == Time.frameCount) return;
             // The UI module sends Cancel to the focused Button rather than bubbling it to this view.
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
@@ -262,13 +267,11 @@ namespace Aevareth.UI
                 if (row.Border != null) row.Border.color = selected ? Gold : MutedGold;
                 if (row.Indicator != null)
                 {
-                    row.Indicator.text = _session.Progress.IsResting(row.Monster.Id) ? "AT THE FARM" :
-                        _session.Progress.GetMonsterHp(row.Monster) <= 0 ? "NEEDS RECOVERY" :
-                        selected ? "ACTIVE COMPANION" : "SELECT COMPANION";
+                    row.Indicator.text = _session.Progress.GetMonsterHp(row.Monster) < _session.Progress.GetMonsterStats(row.Monster).MaxHp ? "Sleeping" : "Ready";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
                 AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,
-                    _session.Progress.IsResting(row.Monster.Id), _session.Progress.GetMonsterHp(row.Monster) <= 0);
+                    false, _session.Progress.GetMonsterHp(row.Monster) <= 0);
             }
         }
 
