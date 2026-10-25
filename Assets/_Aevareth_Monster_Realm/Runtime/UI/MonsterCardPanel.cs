@@ -42,7 +42,8 @@ namespace Aevareth.UI
             Color accent = MapElementGraphic.ElementColor(_element);
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;
-            _portrait.sprite = visible ? monster.GetFrontForLevel(Mathf.Max(1, level)) : null;
+            _portrait.sprite = monster != null ? (visible ? monster.GetFrontForLevel(Mathf.Max(1, level)) : monster.Front) : null;
+            _portrait.color = visible ? Color.white : Color.black;
             _portrait.enabled = _portrait.sprite != null;
             SetSelected(selected && visible);
             HideHealth();
@@ -76,8 +77,8 @@ namespace Aevareth.UI
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { visible = _visibleRects[i]; break; }
             float ground = _healthRoot != null && _healthRoot.activeSelf ? .39f : .23f;
-            MonsterSilhouetteLayout.Fit(_portrait, _portrait.sprite, visible,
-                new Vector2(size.x * .60f, size.y * ground), new Vector2(size.x * .73f, size.y * (.97f - ground)));
+            MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
+                new Vector2(size.x * .60f, size.y * ground), new Vector2(size.x * .73f, size.y * (.97f - ground)), _gildedDiscovered ? Color.white : Color.black);
         }
 
         private void FitTypography(Vector2 size)

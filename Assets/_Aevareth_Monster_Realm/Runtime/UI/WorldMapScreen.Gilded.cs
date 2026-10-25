@@ -39,7 +39,8 @@ namespace Aevareth.UI
         public void GildedSettingsClosed()
         {
             if (!isActiveAndEnabled) return;
-            _gildedReturnFrame = Time.frameCount; SetTravelControls(true); _worldSelection?.RestoreFocus();
+            _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
+            if(IsFieldOpen&&_fieldView!=null)_fieldView.RestoreFocus();else _worldSelection?.RestoreFocus();
         }
     }
 }

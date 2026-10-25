@@ -82,7 +82,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("CodexCloseButton"));yield return null;
             Assert.That(codex.IsOpen,Is.False);
             Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));
-            yield return Click(FindButton("PresentationSettingsButton"));
+            yield return Click(VisibleGildedSettingsButton());
             var settings=SceneComponent<GildedSettingsView>();Assert.That(settings.IsOpen&&screen.IsModalOpen,Is.True);
             yield return UiAuditRecorder.Capture("gilded-atlas-settings");
             yield return PressCollectionKey(Key.Escape);yield return null;
@@ -113,7 +113,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("FieldCodexButton",false).gameObject.activeInHierarchy,Is.False);
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(codex.IsOpen,Is.False);
-            yield return NavigateGildedTo(FindButton("PresentationSettingsButton"));
+            yield return NavigateGildedTo(VisibleGildedSettingsButton());
             yield return PressCollectionKey(Key.Enter);
             Assert.That(SceneComponent<GildedSettingsView>().IsOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);yield return null;
@@ -135,6 +135,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+
+        private static Button VisibleGildedSettingsButton() => Resources.FindObjectsOfTypeAll<Button>().Single(button =>
+            button.name == "PresentationSettingsButton" && button.isActiveAndEnabled &&
+            button.gameObject.scene == UnityEngine.SceneManagement.SceneManager.GetActiveScene());
 
         private IEnumerator NavigateGildedTo(Selectable target)
         {

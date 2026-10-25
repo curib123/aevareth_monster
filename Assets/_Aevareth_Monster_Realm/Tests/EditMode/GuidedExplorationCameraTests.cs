@@ -36,6 +36,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_scroll.scrollSensitivity, Is.Zero);
         }
 
+        [Test] public void ExplicitFocusCentersTheSubjectsInsideTheUnobscuredViewport()
+        {
+            var point=new Vector2(1600,2500);_camera.Focus(point,true);
+            Vector2 projected=_scroll.content.anchoredPosition+(point+Vector2.up*30f)*_scroll.content.localScale.x;
+            Assert.That(projected.x,Is.EqualTo(540f).Within(.01f));Assert.That(projected.y,Is.EqualTo(965f).Within(.01f));
+        }
+
         [TestCase("verdant-reach")][TestCase("tideglass-coast")][TestCase("emberfall-peaks")]
         [TestCase("zephyr-heights")][TestCase("stormforge-reach")][TestCase("frostveil-expanse")]
         [TestCase("dawnspire-sanctuary")][TestCase("umbral-hollow")]

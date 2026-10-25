@@ -75,6 +75,7 @@ namespace Aevareth.UI
                 Button button = card.GetComponent<Button>();
                 if (button != null) ApplyCard(button, null);
             }
+            screen.GetComponent<GildedBattleView>()?.Apply();
         }
 
         public static void ApplyCard(Button button, BattleSkill skill)

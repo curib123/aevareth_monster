@@ -12,7 +12,7 @@ namespace Aevareth.UI
         private float _targetScale = 1f, _scaleVelocity;
         private bool _following, _travelFollow, _paused;
         private Rect _safeArea;
-        private Vector2 _player;
+        private Vector2 _player, _destination;
 
         public void Configure(ScrollRect scroll) { _scroll = scroll; LockManualInput(); }
         private void OnEnable() => LockManualInput();
@@ -33,7 +33,9 @@ namespace Aevareth.UI
             if (_scroll != null) _scroll.StopMovement();
         }
         // Single-point focus remains available for editor terrain previews.
-        public void Focus(Vector2 worldPoint, bool immediate = false) => FocusPair(worldPoint, worldPoint, immediate);
+        public void Focus(Vector2 worldPoint, bool immediate = false) => RecenterPair(worldPoint, worldPoint, immediate);
+        public void RecenterPair(Vector2 player,Vector2 destination,bool immediate=true)
+        {_travelFollow=false;Frame(player,destination,immediate,false,true);}
         public void FocusPair(Vector2 player, Vector2 destination, bool immediate = false)
         {
             _travelFollow = false;
@@ -48,11 +50,12 @@ namespace Aevareth.UI
             FollowPair(worldPoint, worldPoint + direction.normalized * 175f);
         private Rect SafeArea(Vector2 viewport) => _safeArea.width > 0f && _safeArea.height > 0f ? _safeArea :
             new Rect(45f, 300f, Mathf.Max(1f, viewport.x - 90f), Mathf.Max(1f, viewport.y - 590f));
-        private void Frame(Vector2 player, Vector2 destination, bool immediate, bool keepZoom)
+        private void Frame(Vector2 player, Vector2 destination, bool immediate, bool keepZoom, bool center=false)
         {
             if (_paused || _scroll == null || _scroll.content == null || _scroll.viewport == null) return;
             LockManualInput();
             _player = player;
+            _destination = destination;
             RectTransform content = _scroll.content;
             Vector2 viewport = _scroll.viewport.rect.size;
             Rect safe = SafeArea(viewport);
@@ -64,6 +67,7 @@ namespace Aevareth.UI
             // Do not pump the zoom as the remaining walking distance gets shorter.
             _targetScale = keepZoom ? Mathf.Min(_targetScale, scale) : scale;
             Vector2 position = content.anchoredPosition + player * (content.localScale.x - _targetScale);
+            if(center)position=safe.center-(lower+upper)*(.5f*_targetScale);
             _target = Fit(position, lower, upper, _targetScale, safe, viewport, content.rect.size);
             _following = !immediate;
             if (!immediate) return;
@@ -94,8 +98,16 @@ namespace Aevareth.UI
                 ref _velocity, _easeTime, Mathf.Infinity, Time.unscaledDeltaTime);
             // Keep the avatar inside the unobscured view even during a long curved walk.
             if (_travelFollow)
-                position = Fit(position, _player - new Vector2(50f, 70f), _player + new Vector2(50f, 145f),
-                    scale, SafeArea(_scroll.viewport.rect.size), _scroll.viewport.rect.size, content.rect.size);
+            {
+                Rect safe=SafeArea(_scroll.viewport.rect.size);
+                Vector2 lower=Vector2.Min(_player,_destination)-new Vector2(90f,100f);
+                Vector2 upper=Vector2.Max(_player,_destination)+new Vector2(90f,160f);
+                Vector2 span=upper-lower;
+                // Zoom easing may lag a widening curve. Keep both subjects in the usable
+                // region now; ease the return to a closer view after arrival.
+                scale=Mathf.Min(scale,safe.width/Mathf.Max(1f,span.x),safe.height/Mathf.Max(1f,span.y));
+                position=Fit(position,lower,upper,scale,safe,_scroll.viewport.rect.size,content.rect.size);
+            }
             content.localScale = Vector3.one * scale;
             content.anchoredPosition = position;
             if ((position - _target).sqrMagnitude < 0.01f && Mathf.Abs(scale - _targetScale) < 0.0001f)
@@ -108,7 +120,7 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
-            _following = _travelFollow = false;
+            // A temporary view disable pauses framing; its saved target resumes on enable.
             _velocity = Vector2.zero; _scaleVelocity = 0f;
             if (_scroll != null) _scroll.StopMovement();
         }

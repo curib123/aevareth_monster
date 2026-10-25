@@ -82,7 +82,8 @@ namespace Aevareth.Editor
             var ring=Read<Image>(node,"_ring");AdventureUiBuilder.Place(ring.rectTransform,0,0,180,180);
             var face=CreateImage("Gilded Realm Medallion",visual,AdventureUiBuilder.Circle);AdventureUiBuilder.Place(face.rectTransform,0,0,170,170);face.color=GildedArtBuilder.Ink;
             var element=CreateImage("Gilded Realm Element",face.transform,FantasyUiStyle.Sprite("Elements/element_"+(node.Map.Element==MapElement.Grass?"land":node.Map.Element.ToString().ToLowerInvariant())+".png"));Stretch(element.rectTransform);element.rectTransform.offsetMin=Vector2.one*40;element.rectTransform.offsetMax=Vector2.one*-40;element.preserveAspect=true;element.color=MapElementGraphic.ElementColor(node.Map.Element);element.raycastTarget=false;
-            var locked=CreateImage("Gilded Realm Lock",visual,FantasyUiStyle.Sprite("Icons/States/state_lock.png"));AdventureUiBuilder.Place(locked.rectTransform,0,-101,45,45);locked.color=GildedArtBuilder.Gold;locked.preserveAspect=true;Set(node,"_gildedLock",locked.gameObject);
+            Set(node,"_gildedElement",element);Set(node,"_gildedFace",face);
+            var locked=CreateImage("Gilded Realm Lock",visual,FantasyUiStyle.Sprite("Icons/States/state_lock.png"));AdventureUiBuilder.Place(locked.rectTransform,0,0,70,70);locked.color=GildedArtBuilder.Gold;locked.preserveAspect=true;Set(node,"_gildedLock",locked.gameObject);
             Read<Text>(node,"_lock").enabled=false;Hide(Read<Text>(node,"_status"));
             var nameplate=visual.Find("World Island Nameplate").GetComponent<Image>();GildedArtBuilder.StyleSurface(nameplate,"ButtonBorder",true);
             AdventureUiBuilder.Place(nameplate.rectTransform,0,-130,300,60);

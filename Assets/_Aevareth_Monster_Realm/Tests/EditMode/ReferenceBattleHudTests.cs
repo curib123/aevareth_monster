@@ -23,6 +23,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage,width,height);
                 var content = (RectTransform)stage.transform.Find("Portrait Content");
                 AssertStageBindings(stage, content);
                 content.sizeDelta = new Vector2(width, height);
@@ -66,9 +67,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(content.Find(prefix + " HP Track").GetComponentsInChildren<RectTransform>(true)
                         .Count(rect => rect.name == "HP Interior"), Is.EqualTo(1));
                 Assert.That(content.Find("BattleCaptureButton").GetComponent<Button>().targetGraphic
-                    .GetComponent<Image>().sprite.name, Is.EqualTo("button_capture"));
+                    .GetComponent<Image>().sprite.name, Is.EqualTo("CleanButton"));
                 Assert.That(content.Find("BattleRetreatButton").GetComponent<Button>().targetGraphic
-                    .GetComponent<Image>().sprite.name, Is.EqualTo("button_retreat"));
+                    .GetComponent<Image>().sprite.name, Is.EqualTo("CleanButton"));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -94,6 +95,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage,displayWidth,height+lowerInset+upperInset);
                 var canvas = stage.GetComponent<Canvas>();
                 canvas.renderMode = RenderMode.WorldSpace;
                 ((RectTransform)canvas.transform).sizeDelta = new Vector2(displayWidth, height + lowerInset + upperInset);
@@ -205,6 +207,14 @@ namespace Aevareth.Tests.EditMode
             }
             return Rect.MinMaxRect(min.x - content.rect.xMin, min.y - content.rect.yMin,
                 max.x - content.rect.xMin, max.y - content.rect.yMin);
+        }
+
+        private static void PreparePreviewCanvas(BattleStageLayout stage,float width,float height)
+        {
+            // Screen-space canvases serialize a driven zero-scale transform. A preview scene
+            // never activates that driver; geometry assertions need a non-singular world canvas.
+            var canvas=stage.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
+            var rect=(RectTransform)canvas.transform;rect.localScale=Vector3.one;rect.localPosition=Vector3.zero;rect.sizeDelta=new Vector2(width,height);
         }
 
         private static void AssertStageBindings(BattleStageLayout stage, RectTransform content)

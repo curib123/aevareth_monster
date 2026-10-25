@@ -214,10 +214,10 @@ namespace Aevareth.UI
             Place(root, "EnemyName", center, height - 302f * scale, 760f * scale, 54f * scale);
             Place(root, "Enemy HP Track", center, height - 353f * scale, 680f * scale, 44f * scale);
             Place(root, "EnemyHp", center + 270f * scale, height - 399f * scale, 150f * scale, 40f * scale);
-            Place(root, "PlayerName", center, 610f * scale, 760f * scale, 54f * scale);
+            Place(root, "PlayerName", center, 645f * scale, 760f * scale, 54f * scale);
             // Bar and its adjacent count form one centered group, as in the supplied reference.
-            Place(root, "Player HP Track", center - 67f * scale, 557f * scale, 550f * scale, 44f * scale);
-            Place(root, "PlayerHp", center + 270f * scale, 557f * scale, 150f * scale, 40f * scale);
+            Place(root, "Player HP Track", center - 67f * scale, 592f * scale, 550f * scale, 44f * scale);
+            Place(root, "PlayerHp", center + 270f * scale, 592f * scale, 150f * scale, 40f * scale);
             PlaceButton(root, "BattleCaptureButton", center - 252f * scale, 140f * scale, 474f * scale, 132f * scale);
             PlaceButton(root, "BattleRetreatButton", center + 252f * scale, 140f * scale, 474f * scale, 132f * scale);
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;

@@ -52,9 +52,9 @@ namespace Aevareth.UI
             Rect bounds = new Rect(0, 0, 1, 1);
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { bounds = _visibleRects[i]; break; }
-            MonsterSilhouetteLayout.Fit(_portrait, _portrait.sprite, bounds,
+            MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, bounds,
                 new Vector2(size.x * (_compactGilded ? .75f : .80f), size.y * (_compactGilded ? .27f : .055f)),
-                new Vector2(size.x * (_compactGilded ? .46f : .40f), size.y * (_compactGilded ? .65f : .88f)));
+                new Vector2(size.x * (_compactGilded ? .46f : .40f), size.y * (_compactGilded ? .65f : .88f)), _gildedDiscovered ? Color.white : Color.black);
             // The Home art button deliberately shares this image with the portrait fitter.
             if(_portrait.GetComponent<Button>()!=null)_portrait.raycastTarget=true;
         }

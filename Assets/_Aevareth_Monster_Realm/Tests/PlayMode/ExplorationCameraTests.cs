@@ -134,7 +134,7 @@ namespace Aevareth.Tests.PlayMode
                 float t = Mathf.Clamp01(elapsed / 1.2f);
                 Vector2 player = Vector2.Lerp(start, destination, t) + Vector2.left * (Mathf.Sin(t * Mathf.PI) * 180f);
                 _camera.FollowPair(player, destination);
-                yield return new WaitForEndOfFrame();
+                yield return null;
                 foreach (Vector2 point in new[] {player, destination})
                 {
                     Vector2 visible = _scroll.content.anchoredPosition + point * _scroll.content.localScale.x;

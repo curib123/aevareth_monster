@@ -6,7 +6,10 @@ namespace Aevareth.UI
     /// <summary>Fits the visible artwork; the padded texture never determines its feet.</summary>
     public static class MonsterSilhouetteLayout
     {
-        public static void Fit(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum)
+        public static void Fit(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum) =>
+            FitTinted(image,sprite,visible,ground,maximum,Color.white);
+
+        public static void FitTinted(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum, Color tint)
         {
             image.sprite = sprite; image.enabled = sprite != null; image.raycastTarget = false;
             if (sprite == null) return;
@@ -17,7 +20,7 @@ namespace Aevareth.UI
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             rect.pivot = new Vector2(visible.center.x, visible.yMin);
             rect.anchoredPosition = ground; rect.sizeDelta = pixels * scale; rect.localScale = Vector3.one;
-            image.type = Image.Type.Simple; image.preserveAspect = true; image.color = Color.white;
+            image.type = Image.Type.Simple; image.preserveAspect = true; image.color = tint;
         }
     }
 }

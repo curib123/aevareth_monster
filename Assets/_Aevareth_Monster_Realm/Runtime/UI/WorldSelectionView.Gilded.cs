@@ -44,7 +44,7 @@ namespace Aevareth.UI
                 if(_gildedGuideSprites!=null&&_gildedGuideRects!=null)
                     for(int i=0;i<Mathf.Min(_gildedGuideSprites.Length,_gildedGuideRects.Length);i++)if(_gildedGuideSprites[i]==image.sprite){bounds=_gildedGuideRects[i];break;}
                 var well=(RectTransform)image.transform.parent;Vector2 size=well.rect.size;
-                MonsterSilhouetteLayout.Fit(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.13f),new Vector2(size.x*.72f,size.y*.72f));
+                MonsterSilhouetteLayout.FitTinted(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.13f),new Vector2(size.x*.72f,size.y*.72f),image.color);
             }
         }
         private void ApplyGildedAtlasLayout(Vector2 size, bool preserveCenter, Vector2 inspectedPoint)

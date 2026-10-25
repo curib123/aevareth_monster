@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Permanent exploration locations over the selected world's painted terrain.</summary>
-    public sealed class AdventureFieldView : MonoBehaviour
+    public sealed partial class AdventureFieldView : MonoBehaviour
     {
         private const float FieldWidth = 3200f;
         private static readonly float[] CaptionOffsets = { 197f, 245f, 300f, -197f, -245f, -300f };
@@ -249,6 +249,7 @@ namespace Aevareth.UI
         public void EndTravel()
         {
             _travelling = false;
+            if(_session!=null&&_map!=null)_current=_session.GetCurrentNode(_map);
             if (_avatar != null)
             {
                 _avatar.SetWalking(false);
@@ -295,6 +296,7 @@ namespace Aevareth.UI
             if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
             if (_guideButton != null) _guideButton.interactable = available && ExplorationGuidance.NextStep(_session, _map) != null;
+            SetGildedInteraction(available);
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
                     _stopButtons[i].interactable = available && i < _displayedNodes.Length && CanVisitStop(_displayedNodes[i]);
@@ -501,7 +503,7 @@ namespace Aevareth.UI
                 label.text = node.Title;
                 label.fontSize = 22;
                 SetRect(label.rectTransform, new Vector2(captionX, -37f), new Vector2(250f, 31f));
-                label.color = current ? new Color(0.65f, 0.96f, 1f) : Color.white;
+                label.color = _gilded ? new Color(.063f,.173f,.188f) : current ? new Color(0.65f, 0.96f, 1f) : Color.white;
             }
             if (root.Find("Field Location Nameplate") is RectTransform plate)
                 SetRect(plate, new Vector2(captionX, -49f), new Vector2(290f, 80f));
@@ -551,7 +553,9 @@ namespace Aevareth.UI
                     : node.Trigger == NodeTrigger.Wild ? new Vector2(112f, 112f) : new Vector2(96f, 128f);
                 SetGroundedPortrait(portrait, NodePortrait(node), Vector2.zero, size);
                 portrait.enabled = portrait.sprite != null && !current && hasEvent;
-                portrait.color = unlocked ? Color.white : new Color(0.65f, 0.69f, 0.71f, 0.9f);
+                MonsterDefinition creature=node.Trigger==NodeTrigger.Wild?WildModel(node):node.Trigger==NodeTrigger.Boss?node.TrainerMonster:null;
+                portrait.color = creature!=null&&_session!=null&&!_session.Progress.HasSeenMonster(creature.Id)?Color.black:
+                    unlocked ? Color.white : new Color(0.65f, 0.69f, 0.71f, 0.9f);
             }
             if (_stopTypes[index] == null && label != null)
             {
@@ -564,7 +568,7 @@ namespace Aevareth.UI
                     : current ? "YOU ARE HERE" : !unlocked && !completed ? "LOCKED"
                     : completed ? "COMPLETED" : !CanVisitStop(node) ? "UNREACHED" : NodeType(node);
                 SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -63f), new Vector2(250f, 25f));
-                _stopTypes[index].color = current ? new Color(0.6f, 0.95f, 1f) : new Color(0.92f, 0.83f, 0.61f);
+                _stopTypes[index].color = _gilded ? new Color(.20f,.36f,.34f) : current ? new Color(0.6f, 0.95f, 1f) : new Color(0.92f, 0.83f, 0.61f);
             }
         }
 
@@ -676,6 +680,7 @@ namespace Aevareth.UI
                 if (footer[i] != null) footer[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnLeft = footer[(i + 2) % 3], selectOnRight = footer[(i + 1) % 3],
                     selectOnUp = current, selectOnDown = _objectiveButton != null ? _objectiveButton : _returnButton };
+            ConfigureGildedFieldNavigation(current);
         }
 
         private void EnsureFieldFocus()
@@ -740,7 +745,8 @@ namespace Aevareth.UI
                     lower = Vector2.Min(lower, point);
                     upper = Vector2.Max(upper, point);
                 }
-            _camera.FocusPair(lower, upper, immediate || !Application.isPlaying);
+            if(immediate||!Application.isPlaying)_camera.RecenterPair(lower,upper,true);
+            else _camera.FocusPair(lower,upper);
         }
 
         private void PulseNextStop()
@@ -829,14 +835,15 @@ namespace Aevareth.UI
                 MapNodeDefinition node = _displayedNodes[i];
                 Image portrait = _stopPortraits[i];
                 if (node == null || node.Trigger != NodeTrigger.Wild || portrait == null || !portrait.enabled ||
-                    !portrait.gameObject.activeInHierarchy || _reportedWild.Contains(node.Id)) continue;
+                    !portrait.gameObject.activeInHierarchy) continue;
                 MonsterDefinition monster = WildModel(node);
                 if (monster == null) continue;
-                if (_session.Progress.HasSeenMonster(monster.Id)) { _reportedWild.Add(node.Id); continue; }
+                if (_session.Progress.HasSeenMonster(monster.Id)) { portrait.color=Color.white;_reportedWild.Add(node.Id);continue; }
+                portrait.color=Color.black;
                 Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, portrait.rectTransform);
                 if (!_scroll.viewport.rect.Overlaps(Rect.MinMaxRect(bounds.min.x, bounds.min.y, bounds.max.x, bounds.max.y))) continue;
                 _owner.RecordVisibleWildMonster(node);
-                if (_session.Progress.HasSeenMonster(monster.Id)) _reportedWild.Add(node.Id);
+                if (_session.Progress.HasSeenMonster(monster.Id)) {portrait.color=Color.white;_reportedWild.Add(node.Id);}
             }
         }
 
@@ -1016,6 +1023,7 @@ namespace Aevareth.UI
         private void ApplyOverlayLayout()
         {
             RectTransform root = transform as RectTransform;
+            if(_gilded&&root!=null){ApplyGildedOverlayLayout(root.rect.size);return;}
             if (root == null || Screen.width <= 0 || Screen.height <= 0) return;
             Rect safe = Screen.safeArea;
             bool portraitParent = transform.parent != null && transform.parent.parent != null &&

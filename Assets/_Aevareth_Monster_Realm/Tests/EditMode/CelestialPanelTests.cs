@@ -50,12 +50,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Property<Button>(card, "Button").interactable, Is.True);
         }
 
-        [Test] public void UndiscoveredMonsterRebindClearsCanonicalArtAndPrivateName()
+        [Test] public void UndiscoveredMonsterRebindKeepsABlackBaseSilhouetteAndClearsPrivateName()
         {
             Component card = MonsterCard();
             Invoke(card, "Show", _monster, 10, true, false, null);
             Invoke(card, "Show", _monster, 10, false, false, null);
-            Assert.That(Property<Image>(card, "Portrait").sprite, Is.Null);
+            Assert.That(Property<Image>(card, "Portrait").sprite, Is.SameAs(_first));
+            Assert.That(Property<Image>(card, "Portrait").color, Is.EqualTo(Color.black));
             Assert.That(Texts(card), Does.Not.Contain("Secret Test Companion"));
             Assert.That(Texts(card), Does.Contain("Unknown"));
         }

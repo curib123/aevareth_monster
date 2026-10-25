@@ -302,3 +302,30 @@ subjective audio, release-package launch and FPS/memory benchmarks remain untest
 ## Native skill presentation continuation (2026-10-23)
 
 All 120 original skill prefabs now include four bounded native Particle Systems, two Trail Renderers, a ground Line Renderer and an animated rune accent, with a named recipe for every element/role/behavior. Three shared unlit URP materials and procedural textures avoid additional packages. The original prefab objects/GUIDs, rules, damage, Data, scenes and canonical monster library remain intact. Six hundred unique mono phase textures extend the preserved 100 original cues. BattleCinematicPlayer owns three reused independent audio voices and stage-only camera/actor accents; exact contact, mute, reduced motion and pooled cleanup are retained. Direct target ribbons are gated to contact. Native sampling observed a peak112 particles under budget192 and zero managed allocations after warm-up across every skill; desktop sampling excludes GPU/uGUI costs and physical-phone validation remains open. Explicit NativeSkillVfxSceneBuilder upgrades existing prefabs only in the isolated validation identity; the full elemental asset builder invokes it too. See docs/skill-vfx.md and Logs/SkillVfx/2026-10-23 for individual audits, render/gallery/movie evidence, regression suites, build receipts and the MCP launcher restriction.
+
+## Gilded gameplay enhancement delivery, 2026-10-25
+
+Onboarding commit `95a9935` was synchronized first. Unknown Adventure/Codex art
+now uses black base-form silhouettes; only locked world medallions are black,
+with a gold lock and a visible-glyph unlock reveal. Available worlds retain
+elemental colors. Existing discovery/access/save authority remains unchanged.
+
+Exploration reuses the shared header and Home/Adventure/Codex dock. Camera framing
+keeps both travel subjects visible during outward curves and zoom easing, retains
+its target across disable/re-enable, centers explicit initial focus and refreshes
+arrival from the committed node. Settings restores field focus/input. Battle
+health/actions/feedback/results use reusable Gilded presentation; turn feedback
+remains visible and result overlays preserve contrast/order. Combat, progression,
+VFX/SFX and all monster production content remain unchanged.
+
+Final isolated verification: **1267/1267 EditMode tests**, **33/33 final native gameplay checks**, **11/11 native camera/guided-travel checks**, and the focused battle-feedback regression **1/1**, all zero failures/skips and Unity exit 0. There are **44 distinct native test cases** across those runs; the focused feedback test is also included in the final gameplay run.
+The explicit `GildedSceneBuilder.EnhanceGameplayAndRender` authors only World Map
+and Battle in the disposable validation identity; do not run it in the active
+main project. It captures six states in four responsive shapes. The guarded
+39-file application preserves original GUIDs, all 1,278 monster files, data,
+other scenes, settings/packages, seven build indices and main scene setup.
+Player saves were not used.
+See `docs/gameplay-sigil-enhancements.md`, `docs/ui/gameplay-sigil-2026-10-25/`
+and local `Logs/GameplayEnhancement/2026-10-25/` for evidence and limits.
+Main Editor post-copy compilation, a new release build and physical-device
+validation were not performed for this delivery.

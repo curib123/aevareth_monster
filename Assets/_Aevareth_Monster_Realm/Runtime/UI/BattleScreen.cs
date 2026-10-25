@@ -262,7 +262,7 @@ namespace Aevareth.UI
         private IEnumerator PerformAction(BattleAction action, int skillIndex = -1)
         {
             _busy = true;
-            if (_message != null) _message.gameObject.SetActive(false);
+            if (_message != null) _message.gameObject.SetActive(GetComponent<GildedBattleView>() != null);
             switch (action)
             {
                 case BattleAction.Attack: _battle.Attack(false); break;
@@ -699,7 +699,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
             SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
             SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
-            SetText(_message, "Choose one of your four skills. Uses carry between battles. Injured companions rest automatically outside battle.");
+            SetText(_message, "Choose a skill. Move uses carry between battles; Home restores them for free.");
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
             ResetArt();

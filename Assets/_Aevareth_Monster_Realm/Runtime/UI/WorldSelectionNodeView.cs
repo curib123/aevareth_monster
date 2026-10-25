@@ -17,10 +17,13 @@ namespace Aevareth.UI
         [SerializeField] private Text _lock;
         [SerializeField] private bool _gilded;
         [SerializeField] private GameObject _gildedLock;
+        [SerializeField] private Image _gildedElement, _gildedFace;
         private WorldSelectionView _owner;
         [SerializeField] private MapDefinition _map;
         private bool _hovered, _focused, _inspected;
         private Color _accent;
+        private Color _elementAccent;
+        private bool _locked;
 
         public Button Button => _button;
         public MapDefinition Map => _map;
@@ -38,6 +41,8 @@ namespace Aevareth.UI
         {
             _owner = owner;
             _map = map;
+            _locked = locked;
+            _elementAccent = MapElementGraphic.ElementColor(map.Element);
             _accent = locked ? new Color(0.47f, 0.52f, 0.60f) : MapElementGraphic.ElementColor(map.Element);
             if (_button != null) _button.name = "WorldNode_" + map.Id;
             if (_title != null) _title.text = map.DisplayName;
@@ -53,6 +58,7 @@ namespace Aevareth.UI
                 float fraction = art != null ? Mathf.Min(1f, art.rect.width / art.rect.height) : 1f;
                 _terrain.uvRect = new Rect(0f, 0.46f - fraction * 0.5f, 1f, fraction);
             }
+            RestoreAppearance();
             ApplyHighlight(true);
         }
 
@@ -66,9 +72,14 @@ namespace Aevareth.UI
         public void OnSelect(BaseEventData eventData)
         { _focused=true; Preview(); if(!(eventData is PointerEventData) && _owner!=null) _owner.RevealFocusedRealm(_map); }
         public void SetUnlockProgress(float amount)
-        { if(_terrain!=null) _terrain.color=Color.Lerp(Color.black,Color.white,Mathf.Clamp01(amount)); }
+        {
+            float light=Mathf.Clamp01(amount);
+            if(_terrain!=null)_terrain.color=Color.Lerp(Color.black,Color.white,light);
+            if(_gildedElement!=null)_gildedElement.color=Color.Lerp(Color.black,_elementAccent,light);
+            if(_gildedFace!=null)_gildedFace.color=Color.Lerp(Color.black,new Color(.063f,.173f,.188f),light);
+        }
         public void RestoreAppearance()
-        { if(_terrain!=null) _terrain.color=_lock!=null && _lock.gameObject.activeSelf ? Color.black : Color.white; }
+        { SetUnlockProgress(_locked?0:1); }
         public void OnDeselect(BaseEventData eventData) { _focused = false; }
 
         private void Preview()
