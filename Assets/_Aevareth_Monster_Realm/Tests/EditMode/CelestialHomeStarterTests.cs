@@ -98,7 +98,7 @@ namespace Aevareth.Tests.EditMode
             {
                 canvas.worldCamera.targetTexture = target;
                 Canvas.ForceUpdateCanvases(); canvas.GetComponent<HomeHubScreen>().ApplyLayout(); Canvas.ForceUpdateCanvases();
-                var avatar = canvas.GetComponentsInChildren<Image>(true).Single(i => i.name == "Celestial Avatar Mask");
+                var avatar = canvas.GetComponentsInChildren<Image>(true).Single(i => i.name == "Celestial Avatar Mask" && i.gameObject.activeInHierarchy);
                 Assert.That(avatar.rectTransform.rect.width, Is.EqualTo(avatar.rectTransform.rect.height).Within(1), "The avatar crop must stay circular when the safe portrait becomes wider.");
             }
             finally { canvas.worldCamera.targetTexture = null; Object.DestroyImmediate(target); }

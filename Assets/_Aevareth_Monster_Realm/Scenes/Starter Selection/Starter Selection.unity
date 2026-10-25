@@ -527,6 +527,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
   _gilded: 1
   _compactGilded: 0
+  _commerceCodexGrid: 0
   _gildedUnknownSigil: {fileID: 2032206030}
   _button: {fileID: 59247558}
   _portrait: {fileID: 742474281}
@@ -1920,7 +1921,7 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 1364082418}
+    m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 1404121266}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -5825,7 +5826,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1364082417
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6115,6 +6116,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
   _gilded: 1
   _compactGilded: 0
+  _commerceCodexGrid: 0
   _gildedUnknownSigil: {fileID: 629884472}
   _button: {fileID: 1404121266}
   _portrait: {fileID: 1014039768}
@@ -8247,6 +8249,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterCardPanel
   _gilded: 1
   _compactGilded: 0
+  _commerceCodexGrid: 0
   _gildedUnknownSigil: {fileID: 680419657}
   _button: {fileID: 1665447004}
   _portrait: {fileID: 1682015948}
@@ -10787,7 +10790,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 1665447004}
-    m_SelectOnDown: {fileID: 1364082418}
+    m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1

@@ -6,6 +6,7 @@ namespace Aevareth.UI
     public sealed partial class MonsterCardPanel
     {
         [SerializeField] private bool _gilded, _compactGilded;
+        [SerializeField] private bool _commerceCodexGrid;
         [SerializeField] private Text _gildedUnknownSigil;
         private bool _gildedDiscovered = true;
         public bool IsGilded => _gilded;
@@ -45,6 +46,21 @@ namespace Aevareth.UI
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 25;
                 _elementLabel.gameObject.SetActive(true);
                 _condition.gameObject.SetActive(false);
+            }
+            if (_commerceCodexGrid)
+            {
+                _sigil.gameObject.SetActive(false);_sigilGlyph.gameObject.SetActive(false);
+                if(_gildedUnknownSigil!=null)_gildedUnknownSigil.gameObject.SetActive(false);
+                _elementLabel.gameObject.SetActive(false);_condition.gameObject.SetActive(false);
+                _name.alignment=TextAnchor.MiddleCenter;Region(_name.rectTransform,.05f,.075f,.95f,.235f);
+                _name.fontSize=_name.resizeTextMaxSize=32;_name.resizeTextMinSize=22;
+                if(_portrait!=null&&_portrait.sprite!=null)
+                {
+                    Rect visible=new Rect(0,0,1,1);
+                    for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
+                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,new Vector2(size.x*.5f,size.y*.24f),new Vector2(size.x*.86f,size.y*.70f),_gildedDiscovered?Color.white:Color.black);
+                }
+                return;
             }
             _name.resizeTextMinSize = 19; _elementLabel.resizeTextMinSize = 18;
             _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;

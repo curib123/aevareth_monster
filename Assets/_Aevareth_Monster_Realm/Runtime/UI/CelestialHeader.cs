@@ -16,23 +16,30 @@ namespace Aevareth.UI
         [SerializeField] private HomeScreen _home;
         [SerializeField] private MonsterCodexView _codex;
         [SerializeField] private bool _ownsSettingsAction;
+        [SerializeField] private CommerceHost _commerceHost;
+        [SerializeField] private Button _bagButton;
+        private int _lastCoinBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
         private void OnDisable() => Unbind();
         private void Bind()
         {
             Unbind();
-            if (_ownsSettingsAction && _settingsButton != null) _settingsButton.onClick.AddListener(OpenSettings);
-            if (_ownsSettingsAction && _avatarButton != null) _avatarButton.onClick.AddListener(EditAdventurer);
+            if ((_ownsSettingsAction || (_commerceHost != null && _home == null)) && _settingsButton != null) _settingsButton.onClick.AddListener(OpenSettings);
+            if ((_ownsSettingsAction || _commerceHost != null) && _avatarButton != null) _avatarButton.onClick.AddListener(EditAdventurer);
+            if (_commerceHost != null && _bagButton != null) _bagButton.onClick.AddListener(OpenInventory);
         }
         private void Unbind()
         {
             if (_settingsButton != null) _settingsButton.onClick.RemoveListener(OpenSettings);
             if (_avatarButton != null) _avatarButton.onClick.RemoveListener(EditAdventurer);
+            if (_bagButton != null) _bagButton.onClick.RemoveListener(OpenInventory);
         }
-        private void EditAdventurer() { if (_codex != null && _codex.IsOpen) _codex.Close(); _home?.EditParty(); }
+        private void OpenInventory() => _commerceHost?.OpenInventory();
+        private void EditAdventurer() { if (_commerceHost != null) { _commerceHost.OpenIdentity(); return; } if (_codex != null && _codex.IsOpen) _codex.Close(); _home?.EditParty(); }
         private void OpenSettings()
         {
+            if (_commerceHost != null) { _commerceHost.OpenSettings(); return; }
             if (_home == null) return;
             // Home remains the authority for settings modal arbitration.
             if (_codex != null && _codex.IsOpen) _codex.Close();
@@ -42,6 +49,8 @@ namespace Aevareth.UI
         {
             Sprite source = ResolveAvatar();
             if (source != _lastAvatar) RefreshAvatar();
+            int balance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
+            if (balance != _lastCoinBalance) RefreshBalances();
         }
         private Sprite ResolveAvatar()
         {
@@ -61,8 +70,9 @@ namespace Aevareth.UI
         }
         public void RefreshBalances()
         {
-            if (_coinBalance != null) _coinBalance.text = "0";
-            if (_crystalBalance != null) _crystalBalance.text = "0";
+            _lastCoinBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
+            if (_coinBalance != null) _coinBalance.text = _lastCoinBalance.ToString();
+            if (_crystalBalance != null) _crystalBalance.transform.parent.gameObject.SetActive(false);
         }
         public void RefreshAvatar()
         {

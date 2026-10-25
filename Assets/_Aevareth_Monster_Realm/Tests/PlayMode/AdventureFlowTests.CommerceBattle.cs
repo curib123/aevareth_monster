@@ -1,0 +1,51 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest] public IEnumerator CommerceBattleCancelThenUsePersistsAndResumesExactlyOnce()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");
+            var seed=new WorldSession(WorldPath);var catalog=CommerceCatalog.Load();Assert.That(seed.TryPurchaseItem(catalog,ItemIds.WeakeningVial,2,"native-battle-seed"),Is.True,seed.LastError);
+            yield return OpenWildBattle(MapElement.Grass);var world=AppRoot.Instance.World;
+            var screen=CurrentBattleScreen();var drawer=SceneComponent<BattleItemView>();int turn=screen.State.TurnNumber;
+            string saved=File.ReadAllText(WorldPath);
+            yield return Click(ActiveCommerceButton("BattleItemsButton"));Assert.That(drawer.IsOpen,Is.True);
+            for(int i=0;i<4;i++)Assert.That(FindButton("BattleMoveButton"+i,false).interactable,Is.False);
+            yield return Click(ActiveCommerceButton("Close Battle Items"));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));
+            yield return Click(ActiveCommerceButton("BattleItemsButton"));yield return Click(ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningVial));
+            yield return UiAuditRecorder.Capture("commerce-battle-target-before-use");
+            yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();
+            Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));Assert.That(screen.State.TurnNumber,Is.EqualTo(turn+1));Assert.That(world.HasPendingItemBattle,Is.True);
+            int hp=screen.State.PlayerHp,enemyHp=screen.State.EnemyHp,savedTurn=screen.State.TurnNumber;
+            yield return DestroyAppRoots();yield return SceneManager.LoadSceneAsync(MapPath);yield return WaitForScene(BattlePath);
+            world=AppRoot.Instance.World;screen=CurrentBattleScreen();Assert.That(screen.State.TurnNumber,Is.EqualTo(savedTurn));Assert.That(screen.State.PlayerHp,Is.EqualTo(hp));Assert.That(screen.State.EnemyHp,Is.EqualTo(enemyHp));Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));
+            yield return Click(ActiveCommerceButton("BattleRetreatButton"));yield return WaitForBattleAction();Assert.That(world.HasPendingItemBattle,Is.False);
+        }
+        [UnityTest] public IEnumerator CommerceBattleFailedSaveConsumesNothingAndAllowsRetry()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");var seed=new WorldSession(WorldPath);var catalog=CommerceCatalog.Load();Assert.That(seed.TryPurchaseItem(catalog,ItemIds.WeakeningVial,1,"native-fault-seed"),Is.True);yield return OpenWildBattle(MapElement.Grass);
+            var world=AppRoot.Instance.World;
+            var screen=CurrentBattleScreen();int turn=screen.State.TurnNumber,hp=screen.State.PlayerHp;string original=File.ReadAllText(WorldPath);
+            _restoreBlockedWorldPath=()=>{if(Directory.Exists(WorldPath))Directory.Delete(WorldPath);File.WriteAllText(WorldPath,original);};File.Delete(WorldPath);Directory.CreateDirectory(WorldPath);
+            try
+            {
+                yield return Click(ActiveCommerceButton("BattleItemsButton"));yield return Click(ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningVial));yield return Click(ActiveCommerceButton("Use Battle Item"));yield return null;
+                Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(screen.State.PlayerHp,Is.EqualTo(hp));Assert.That(world.HasPendingItemBattle,Is.False);Assert.That(ActiveCommerceButton("BattleItemsButton").interactable,Is.True);Assert.That(world.LastError,Is.Not.Empty);
+            }
+            finally{RestoreBlockedWorldPath();}
+            yield return Click(ActiveCommerceButton("BattleItemsButton"));yield return Click(ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningVial));yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.Zero);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn+1));
+        }
+    }
+}
+

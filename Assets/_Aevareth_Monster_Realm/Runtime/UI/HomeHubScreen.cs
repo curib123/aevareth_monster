@@ -119,7 +119,7 @@ namespace Aevareth.UI
         {
             if (world == null) return;
             _world = world; _active = active;
-            if (_coins != null) _coins.text = "0";
+            if (_coins != null) _coins.text = world != null ? world.Progress.Coins.ToString() : "0";
             if (_objective != null) _objective.text = CampaignJournal.Objective(world.Progress);
             if (_heroMeta != null)
             {

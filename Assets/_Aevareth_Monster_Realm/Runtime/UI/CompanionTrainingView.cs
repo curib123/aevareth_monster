@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Companion growth and move preparation. Only WorldSession changes saved training.</summary>
-    public sealed class CompanionTrainingView : MonoBehaviour, ICancelHandler
+    public sealed partial class CompanionTrainingView : MonoBehaviour, ICancelHandler
     {
         [SerializeField] private RectTransform _panel, _header, _tabs, _equipment, _filters, _footer;
         [SerializeField] private ScrollRect _scroll;
@@ -104,9 +104,9 @@ namespace Aevareth.UI
                 Bind(_slotButtons[i], () => Equip(slot));
             }
             BuildRows(); Refresh(); ShowTab(false);
-            SetStatus(_monster != null ? "Each level earns a point. Each new form earns five more." :
+            SetStatus(_monster != null ? (_commercePresentation ? "" : "Each level earns a point. Each new form earns five more.") :
                 "This companion is unavailable. Return to your collection.", _monster == null);
-            ApplyLayout(); Focus(_close);
+            ApplyCommerceTraining(); ApplyLayout(); Focus(_close);
         }
 
         public void Close()
@@ -132,6 +132,7 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!IsOpen) return;
+            if (CommerceCovered) return;
             PortraitResponsiveLayout.GetDisplayBounds(GetComponentInParent<Canvas>(), out Vector2 display, out Rect safe);
             if (((RectTransform)transform).rect.size != _lastSize || safe != _lastSafe || display != _lastDisplay) ApplyLayout();
             if (EventSystem.current == null) return;
@@ -162,6 +163,7 @@ namespace Aevareth.UI
                 : PortraitResponsiveLayout.Calculate(size, display, safe);
             if (metrics.LogicalSize.x <= 0f || metrics.LogicalSize.y <= 0f) return;
             PortraitResponsiveLayout.ApplyRoot(_panel, metrics);
+            if (_commercePresentation) { LayoutCommerceTraining(metrics); _lastSize=size; _lastSafe=safe; _lastDisplay=display; return; }
             _panel.sizeDelta = Vector2.Max(Vector2.one, metrics.LogicalSize - Vector2.one * 48f);
             Top(_header, 18f, 116f); Top(_tabs, 144f, 88f);
             Top(_equipment, 244f, 260f); Top(_filters, 516f, 260f);
@@ -193,9 +195,10 @@ namespace Aevareth.UI
             _skillsTab.GetComponent<Image>().color = skills ? Gold : Muted;
             AevarethUiSkin.ApplyTab(_growthTab, !skills);
             AevarethUiSkin.ApplyTab(_skillsTab, skills);
+            if (_commercePresentation) ApplyCommerceTraining();
             ApplyLayout(); _scroll.StopMovement(); _scroll.verticalNormalizedPosition = 1f;
             ConfigureNavigation();
-            if (skills) SetStatus("Learn any unlocked move, then choose a slot to equip it. Browsing never changes training.", false);
+            if (skills) SetStatus(_commercePresentation ? "" : "Learn any unlocked move, then choose a slot to equip it. Browsing never changes training.", false);
         }
 
         private void Allocate(MonsterStat stat)
@@ -275,6 +278,7 @@ namespace Aevareth.UI
                 "  ·  FORM " + _monster.GetEvolutionStage(level);
             AevarethUiSkin.ApplyElementLabel(_identity, _monster.Element.ToString());
             _portrait.sprite = _monster.GetFrontForLevel(level); _portrait.enabled = _portrait.sprite != null;
+            RefreshCommerceTraining();
             _points.text = free + (free == 1 ? " POINT AVAILABLE" : " POINTS AVAILABLE");
             string[] values = {
                 stats.Offence + "  ·  " + allocation.Offence + " invested",
@@ -314,7 +318,7 @@ namespace Aevareth.UI
                     if (equipped[i] != null && equipped[i].Id == skill.Id) { equippedSlot = i; break; }
                 bool selected = pending != null && pending.Id == skill.Id;
                 row.Name.text = skill.DisplayName;
-                row.Name.color = selected ? Gold : Ivory;
+                row.Name.color = _commercePresentation ? CommerceUi.Ink : selected ? Gold : Ivory;
                 row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Role + " · " + skill.Tier + " · " + _session.Progress.GetSkillUses(_monster.Id,skill) + "/" + skill.MaxUses + " uses · " +
                     (skill.CooldownTurns == 0 ? "No cooldown" : skill.CooldownTurns + (skill.CooldownTurns == 1 ? " turn cooldown" : " turns cooldown"));
                 row.Details.text = skill.Description;
@@ -322,13 +326,14 @@ namespace Aevareth.UI
                 row.State.text = equippedSlot >= 0 ? "LEARNED · EQUIPPED IN SLOT " + (equippedSlot + 1) :
                     selected ? "SELECTED · CHOOSE A SLOT ABOVE" : learned ? "LEARNED · READY TO EQUIP" : unlocked ? "AVAILABLE TO LEARN · LV. " + skill.UnlockLevel :
                     "LOCKED · " + skill.Requirements.ToUpperInvariant();
-                row.State.color = learned ? Gold : unlocked ? Ivory : Muted;
+                row.State.color = _commercePresentation ? CommerceUi.Ink : learned ? Gold : unlocked ? Ivory : Muted;
                 row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + skill.UnlockLevel;
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
                 AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, learned, unlocked);
             }
             ApplyFilters();
+            if (_commercePresentation) ApplyCommerceTraining();
         }
 
         private static string EvolutionSummary(MonsterDefinition monster, int level)
@@ -420,7 +425,9 @@ namespace Aevareth.UI
         private void ConfigureNavigation()
         {
             var controls = new List<Selectable>();
-            AddControl(controls, _close); AddControl(controls, _growthTab); AddControl(controls, _skillsTab);
+            AddControl(controls, _close);
+            if(_commercePresentation)foreach(var chrome in new[]{_commerceHeader,_commerceDock})if(chrome!=null)foreach(var control in chrome.GetComponentsInChildren<Selectable>())AddControl(controls,control);
+            AddControl(controls, _growthTab); AddControl(controls, _skillsTab);
             if (_showSkills)
             {
                 foreach (Button button in _slotButtons) AddControl(controls, button);
@@ -470,7 +477,7 @@ namespace Aevareth.UI
         }
         private void SetStatus(string value, bool error)
         {
-            _status.text = value; _status.color = error ? new Color(1f, .73f, .63f) : Ivory;
+            _status.text = value; _status.color = _commercePresentation ? (error ? new Color(.55f,.16f,.10f) : CommerceUi.Ink) : error ? new Color(1f, .73f, .63f) : Ivory;
             AevarethUiSkin.ApplyStatusLabel(_status, error ? "state_alert" : "state_notification");
             if (error) AevarethUiRuntime.PlayCue("ui_error");
         }

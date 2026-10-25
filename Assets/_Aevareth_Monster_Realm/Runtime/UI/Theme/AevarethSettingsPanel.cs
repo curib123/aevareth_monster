@@ -59,6 +59,7 @@ namespace Aevareth.UI
 
         public void Open()
         {
+            if (TryGetComponent<CommerceHost>(out var commerce)) { commerce.OpenSettings(); return; }
             if (!isActiveAndEnabled || _home == null || !_home.CanOpenPresentationSettings || _modal == null) return;
             RefreshPreferences();
             _showingHelp = false;

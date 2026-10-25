@@ -13,6 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private Graphic[] _labels = Array.Empty<Graphic>();
         [SerializeField] private Graphic[] _icons = Array.Empty<Graphic>();
         [SerializeField] private HomeScreen _home;
+        [SerializeField] private CompanionTrainingView _training;
         [SerializeField] private MonsterCodexView _codex;
         [SerializeField] private CompanionCollectionView _collection;
         [SerializeField] private WorldMapScreen _worldMap;
@@ -38,10 +39,11 @@ namespace Aevareth.UI
             if (_buttons.Length == 4 && _buttons[2] != null) _buttons[2].onClick.RemoveListener(Companions);
             if (_buttons[_buttons.Length - 1] != null) _buttons[_buttons.Length - 1].onClick.RemoveListener(Codex);
         }
-        private void Home() { if (_worldMap != null) { _worldMap.GoHomeFromGildedUi(); return; } _codex?.Close(); _home?.CloseCompanions(); _home?.GetComponent<HomeHubScreen>()?.ShowHome(); }
-        private void Adventure() { if (_worldMap != null) { _codex?.Close(); return; } _codex?.Close(); _home?.Explore(); }
+        private void CloseTraining(){ if(_training==null)return;_training.Close();_collection?.Close(); }
+        private void Home() { CloseTraining(); if (_worldMap != null) { _worldMap.GoHomeFromGildedUi(); return; } _codex?.Close(); _home?.CloseCompanions(); _home?.GetComponent<HomeHubScreen>()?.ShowHome(); }
+        private void Adventure() { CloseTraining(); if (_worldMap != null) { _codex?.Close(); return; } _codex?.Close(); _home?.Explore(); }
         private void Companions() { _codex?.Close(); _home?.OpenCompanions(); }
-        private void Codex() { if (_worldMap != null) { _worldMap.OpenCodex(); return; } if (_codex == null || !_codex.IsOpen) _home?.OpenCodex(); }
+        private void Codex() { CloseTraining(); if (_worldMap != null) { _worldMap.OpenCodex(); return; } if (_codex == null || !_codex.IsOpen) _home?.OpenCodex(); }
         private void LateUpdate()
         {
             if (!Application.isPlaying) return;

@@ -105,7 +105,7 @@ namespace Aevareth.Tests.EditMode
             var panel=view.GetComponentsInChildren<MonsterCardPanel>().First();
             ((RectTransform)panel.transform).sizeDelta=new Vector2(740,230);panel.FitPortrait();
             Assert.That(panel.GetComponentsInChildren<Image>(true).Where(i=>i.name=="Constellation Glyph"&&i.enabled).Any(),Is.False,"Undiscovered monsters must not reveal their element via the large sigil.");
-            Assert.That(panel.GetComponentsInChildren<Text>().Any(t=>t.text=="?"),Is.True);
+            Assert.That(panel.GetComponentsInChildren<Text>().Any(t=>t.text=="???"),Is.True);
             view.Close();
         }
 

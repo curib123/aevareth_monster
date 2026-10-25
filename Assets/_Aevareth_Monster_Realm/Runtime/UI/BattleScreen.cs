@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>Presents one encounter; all battle rules and saved progression belong to the adventure model.</summary>
-    public sealed class BattleScreen : MonoBehaviour
+    public sealed partial class BattleScreen : MonoBehaviour
     {
         [SerializeField] private MonsterDefinition[] _monsters = Array.Empty<MonsterDefinition>();
         [SerializeField] private Image _background;
@@ -97,6 +97,9 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            GetComponent<BattleItemView>()?.Close();
+            _itemMenuOpen = false;
+            if (_itemPulse != null) _itemPulse.gameObject.SetActive(false);
             if (_progressionController != null) _progressionController.Hide();
             UnbindButtons();
             if (_skillPanel != null) _skillPanel.Close(false);
@@ -240,7 +243,7 @@ namespace Aevareth.UI
         public void Retreat() => BeginAction(BattleAction.Retreat);
 
         private bool CanAct() => isActiveAndEnabled && _initialized && _battle != null &&
-            !_battle.IsOver && !_busy && !_loading;
+            !_battle.IsOver && !_busy && !_loading && !_itemMenuOpen;
 
         public void ChooseSkill(int index)
         {
@@ -263,29 +266,30 @@ namespace Aevareth.UI
         {
             _busy = true;
             if (_message != null) _message.gameObject.SetActive(GetComponent<GildedBattleView>() != null);
-            switch (action)
+            bool accepted = _world != null;
+            if (accepted)
             {
-                case BattleAction.Attack: _battle.Attack(false); break;
-                case BattleAction.Skill:
-                    if (_world == null || !_world.TryUseBattleSkill(_battle, skillIndex))
-                    {
-                        _busy = false;
-                        Refresh();
-                        SetText(_message,_world != null ? _world.LastError : "Return Home to rest automatically.");
-                        if (_message != null) _message.gameObject.SetActive(true);
-                        yield break;
-                    }
-                    break;
-                case BattleAction.Capture: _battle.TryCapture(); break;
-                case BattleAction.Retreat: _battle.Retreat(); break;
+                switch (action)
+                {
+                    case BattleAction.Attack: accepted = _world.TryBattleAttack(_battle); break;
+                    case BattleAction.Skill: accepted = _world.TryUseBattleSkill(_battle, skillIndex); break;
+                    case BattleAction.Capture: accepted = _world.TryBattleCapture(_battle); break;
+                    case BattleAction.Retreat: accepted = _world.TryBattleRetreat(_battle); break;
+                }
             }
+            if (!accepted) { RejectItemOrAction(); yield break; }
+            yield return PresentResolvedAction(action, skillIndex);
+        }
+
+        private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null)
+        {
             if (!_battle.IsOver) _world?.TryUpdateRecovery();
             // Resolve before yielding so disabling or unloading the view cannot skip saved battle results.
             if (_battle.IsOver) ResolveResult();
             Refresh(false);
             SetControls(false);
             SetText(_message, _battle.LastMessage);
-            if (action == BattleAction.Capture)
+            if (action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture))
             {
                 yield return AnimateCapture();
             }
@@ -295,6 +299,10 @@ namespace Aevareth.UI
                 yield return AnimateResolvedSkill(_battle.Skills[skillIndex], _playerArt, _enemyArt,
                     false, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
                     _battle.PlayerHpAfterPlayerAction, _battle.EnemyHpAfterPlayerAction);
+            }
+            else if (action == BattleAction.Item)
+            {
+                yield return AnimateItem(item);
             }
             else if (action != BattleAction.Retreat)
             {
@@ -606,6 +614,8 @@ namespace Aevareth.UI
 
         private void SetControls(bool enabled)
         {
+            enabled &= !_itemMenuOpen;
+            if (_itemButton != null) _itemButton.interactable = enabled;
             bool panelOpen = _skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline;
             if (_fightButton != null) _fightButton.interactable = enabled && !panelOpen;
             if (_skillButton != null) _skillButton.interactable = enabled;
@@ -618,6 +628,8 @@ namespace Aevareth.UI
         private void FocusActions(BattleAction? previousAction = null)
         {
             if (EventSystem.current == null) return;
+            if (previousAction == BattleAction.Item && _itemButton != null && _itemButton.IsActive() && _itemButton.IsInteractable())
+            { EventSystem.current.SetSelectedGameObject(_itemButton.gameObject); return; }
             // A failed capture must return controller focus to Capture, not the first
             // skill card. The player can try another orb without traversing the HUD.
             if (previousAction == BattleAction.Capture && _captureButton != null &&
@@ -818,6 +830,6 @@ namespace Aevareth.UI
             if (target != null) target.anchorMax = new Vector2(max > 0 ? Mathf.Clamp01((float)hp / max) : 0f, 1f);
         }
 
-        private enum BattleAction { Attack, Skill, Capture, Retreat }
+        private enum BattleAction { Attack, Skill, Capture, Retreat, Item }
     }
 }

@@ -1,0 +1,64 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        private static Button ActiveCommerceButton(string name)
+        {var button=Resources.FindObjectsOfTypeAll<Button>().Single(b=>b.gameObject.activeInHierarchy&&b.name==name);Assert.That(button.interactable,Is.True,name+" is ready.");return button;}
+        [UnityTest] public IEnumerator CommerceHomeBagPurchasesThenReopensSavedInventoryWithoutChangingIdentity()
+        {
+            _keyboard=InputSystem.AddDevice<Keyboard>();File.WriteAllText(WorldPath,"{\"version\":11,\"coins\":200}");yield return LoadScene(HomePath);
+            var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);var bag=Object.FindObjectsByType<CelestialHeader>().SelectMany(header=>header.GetComponentsInChildren<Button>()).Single(button=>button.name.EndsWith("Celestial Inventory Bag"));
+            yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.True);
+            yield return Click(ActiveCommerceButton("Inventory Shop Switch"));var item=CommerceCatalog.Load().Items.First();yield return Click(ActiveCommerceButton("CommerceItem_"+item.Id));yield return Click(ActiveCommerceButton("Increase Quantity"));
+            int before=AppRoot.Instance.World.Progress.Coins;yield return Click(ActiveCommerceButton("Confirm Purchase"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before));yield return Click(ActiveCommerceButton("Confirm Purchase"));
+            Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before-item.Price*2));Assert.That(AppRoot.Instance.World.Progress.GetItemCount(item.Id),Is.EqualTo(2));
+            yield return UiAuditRecorder.Capture("commerce-home-confirmed-purchase");host.Close();yield return null;Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);Assert.That(ActiveCommerceButton("ExploreButton").interactable,Is.True);
+            yield return Click(bag);Assert.That(ActiveCommerceButton("CommerceItem_"+item.Id),Is.Not.Null);host.Close();yield return null;Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+        [UnityTest] public IEnumerator CommerceIdentityAndSharedSettingsRestoreHomeFocusAndNeverRewriteProfile()
+        {
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);
+            var header=Object.FindObjectsByType<CelestialHeader>().Single();var avatar=header.GetComponentsInChildren<RawImage>().Single().GetComponentInParent<Button>();yield return Click(avatar);
+            Assert.That(host.IsOpen,Is.True);Assert.That(FindText("Saved Name").text,Is.EqualTo("Aelia"));Assert.That(FindText("First Bond Name").text.ToLowerInvariant(),Is.EqualTo("flampio"));
+            yield return UiAuditRecorder.Capture("commerce-read-only-identity");yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(avatar.gameObject));
+            host.OpenSettings();yield return null;Assert.That(host.IsOpen,Is.True);yield return Click(ActiveCommerceButton("How to Play"));Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("How to Play"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("Settings"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+        [UnityTest] public IEnumerator CommerceFieldHealingAndMonsterPurchaseKeepPermanentFirstBondAndActiveSelection()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":1000,\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
+            var seed=new WorldSession(WorldPath);Assert.That(seed.TryPurchaseItem(CommerceCatalog.Load(),ItemIds.VitalDraught,1,"native-heal-seed"),Is.True);yield return LoadScene(MapPath);
+            var host=SceneComponent<CommerceHost>();var world=AppRoot.Instance.World;string profile=File.ReadAllText(ProfilePath);host.OpenInventory();yield return null;
+            yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));yield return Click(ActiveCommerceButton("Choose Item Target"));yield return Click(ActiveCommerceButton("HealTarget_flampio"));
+            var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(28));
+            Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.Zero);
+            yield return Click(ActiveCommerceButton("Inventory Shop Switch"));yield return Click(ActiveCommerceButton("Shop Monsters Tab"));
+            host.InventoryView.SelectMonster(Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="aquafin"));yield return null;
+            int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
+            Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("aquafin"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="aquafin"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+        [UnityTest] public IEnumerator CommerceAtlasAndCodexBagRestoreAtlasCameraAndReadOnlyCollection()
+        {
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);var screen=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();var host=SceneComponent<CommerceHost>();Vector2 camera=atlas.Scroll.content.anchoredPosition;
+            screen.OpenCodex();yield return null;var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.ResultCount,Is.EqualTo(50));string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
+            var bag=codex.GetComponentsInChildren<Button>().Single(button=>button.name.EndsWith("Celestial Inventory Bag"));yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(screen.IsModalOpen,Is.True);Assert.That(codex.IsOpen,Is.True);
+            yield return UiAuditRecorder.Capture("commerce-codex-bag");host.Close();yield return null;Assert.That(codex.IsOpen,Is.True);codex.Close();yield return null;
+            Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+    }
+}
+
+
+

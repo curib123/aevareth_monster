@@ -79,11 +79,11 @@ namespace Aevareth.Tests.PlayMode
             var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.IsOpen&&screen.IsModalOpen,Is.True);
             Assert.That(atlas.IsOpen,Is.True);
             yield return UiAuditRecorder.Capture("gilded-atlas-codex");
-            yield return Click(FindButton("CodexCloseButton"));yield return null;
+            yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(codex.IsOpen,Is.False);
             Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));
             yield return Click(VisibleGildedSettingsButton());
-            var settings=SceneComponent<GildedSettingsView>();Assert.That(settings.IsOpen&&screen.IsModalOpen,Is.True);
+            var settings=SceneComponent<CommerceHost>();Assert.That(settings.IsOpen&&screen.IsModalOpen,Is.True);
             yield return UiAuditRecorder.Capture("gilded-atlas-settings");
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(settings.IsOpen||screen.IsModalOpen,Is.False);
@@ -115,7 +115,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(codex.IsOpen,Is.False);
             yield return NavigateGildedTo(VisibleGildedSettingsButton());
             yield return PressCollectionKey(Key.Enter);
-            Assert.That(SceneComponent<GildedSettingsView>().IsOpen,Is.True);
+            Assert.That(SceneComponent<CommerceHost>().IsOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(screen.IsModalOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));

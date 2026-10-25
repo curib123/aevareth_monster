@@ -8,7 +8,12 @@ namespace Aevareth.UI
         [SerializeField] private MonsterCodexView _gildedCodex;
         [SerializeField] private GildedSettingsView _gildedSettings;
         private int _gildedReturnFrame = -1;
-        private bool IsGildedModalOpen => (_gildedCodex != null && _gildedCodex.IsOpen) ||
+        [SerializeField] private CommerceHost _commerceHost;
+        public bool CanOpenCommerce => !_isLoading && !IsTravelling && !IsFirstJourneyBlocking && !IsWorldUnlockOpen && (_modalRoot == null || !_modalRoot.activeSelf) && (_collectionView == null || !_collectionView.IsOpen || (_collectionView.TrainingView != null && _collectionView.TrainingView.IsOpen));
+        public void CommerceNavigationReady() { _gildedReturnFrame = -1; }
+        public void CommerceOpened() { CancelFocus(); SetTravelControls(false); }
+        public void CommerceClosed() { _gildedReturnFrame = Time.frameCount; SetTravelControls(true); if (IsFieldOpen) _fieldView?.RestoreFocus(); else _worldSelection?.RestoreFocus(); }
+        private bool IsGildedModalOpen => (_commerceHost != null && _commerceHost.CoversInput) || (_gildedCodex != null && _gildedCodex.IsOpen) ||
             (_gildedSettings != null && _gildedSettings.IsOpen) || _gildedReturnFrame == Time.frameCount;
         public void OpenCodex()
         {
@@ -27,6 +32,7 @@ namespace Aevareth.UI
         }
         public void OpenGildedSettings()
         {
+            if (_commerceHost != null) { _commerceHost.OpenSettings(); return; }
             if (_gildedCodex != null && _gildedCodex.IsOpen) { _gildedCodex.Close(); _gildedReturnFrame = -1; }
             if (_isLoading || IsTravelling || IsModalOpen || _gildedSettings == null) return;
             SetTravelControls(false); _gildedSettings.Open();

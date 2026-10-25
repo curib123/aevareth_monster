@@ -42,13 +42,15 @@ namespace Aevareth.UI
         private Button _listeningCodexButton;
         private bool _isLoading;
         private bool _directTrainingOpen;
+        [SerializeField] private CommerceHost _commerceHost;
+        public bool CanOpenCommerce => !_isLoading && ((_commerceHost != null && _commerceHost.IsOpen) || !IsCollectionOpen || (_codexView != null && _codexView.IsOpen) || _directTrainingOpen);
 
         public CompanionCollectionView CollectionView => _collectionView;
         public Button CollectionLaunchButton => _companionsButton != null && _companionsButton.gameObject.activeInHierarchy ? _companionsButton : _codexButton;
         public Button CollectionUpperButton => _returnToTitleButton != null && _returnToTitleButton.gameObject.activeInHierarchy ? _returnToTitleButton : _editPartyButton;
         public Button CollectionLowerButton => _exploreButton;
         public void ReportRecoveryError(string message) => ShowError(message);
-        public bool IsCollectionOpen => _directTrainingOpen || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+        public bool IsCollectionOpen => (_commerceHost != null && _commerceHost.IsOpen) || _directTrainingOpen || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
         public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;
@@ -152,6 +154,7 @@ namespace Aevareth.UI
         {
             if(GetRoot().SavedProfile.HasCharacter)
             {
+                if (_commerceHost != null) { _commerceHost.OpenIdentity(); return; }
                 if(TryGetComponent<AevarethSettingsPanel>(out var settings))settings.Open();
                 else ShowError("Your adventurer and first bond are permanently saved for this journey.");
                 return;

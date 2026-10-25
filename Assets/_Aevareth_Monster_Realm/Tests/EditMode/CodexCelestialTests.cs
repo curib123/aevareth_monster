@@ -67,21 +67,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(_view.GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("CodexForm_",StringComparison.Ordinal)),Is.False);
         }
-        [Test] public void CompactFiltersStartClosedAndToggleWithoutOverlappingOrResettingTheList()
+        [Test] public void RetiredFiltersStayHiddenAndCannotOverlapOrResetTheList()
         {
             _view.Open(new WorldSession(_path),"leafkit",null);
             // EditMode does not run MonoBehaviour enable callbacks. Native PlayMode coverage exercises them normally.
             InvokeLifecycle(_view,"OnEnable");
             var toggle=Find("CodexFilterToggle");
-            Assert.That(toggle,Is.Not.Null,"Search needs a compact filter control instead of permanently visible filter rows.");
+            Assert.That(toggle.gameObject.activeInHierarchy,Is.False,"The approved art-led Codex removes search/filter launchers.");
             var element=Find("CodexElementFilter");var discovery=Find("CodexDiscoveryFilter");
             Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
             var scroll=Find("Codex Monster Scroll").GetComponent<ScrollRect>();
             float closedTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
             scroll.content.anchoredPosition=new Vector2(0,500);toggle.GetComponent<Button>().onClick.Invoke();
-            Assert.That(element.gameObject.activeInHierarchy&&discovery.gameObject.activeInHierarchy,Is.True);
+            Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
             float openTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
-            Assert.That(closedTop-openTop,Is.InRange(110f,130f));
+            Assert.That(closedTop-openTop,Is.EqualTo(0).Within(.1f));
             Assert.That(scroll.content.anchoredPosition.y,Is.EqualTo(500).Within(.1f));
             Assert.That(_view.ResultCount,Is.EqualTo(50));
             toggle.GetComponent<Button>().onClick.Invoke();

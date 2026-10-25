@@ -28,7 +28,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(capture.interactable, Is.True);
                 Assert.That(retreat.interactable, Is.True);
                 Assert.That(first.navigation.selectOnDown, Is.SameAs(capture));
-                Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(capture));
+                var items=buttons.Single(button=>button.name=="BattleItemsButton");
+                Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(items));
+                Assert.That(items.navigation.selectOnLeft, Is.SameAs(capture));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

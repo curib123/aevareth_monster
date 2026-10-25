@@ -36,6 +36,7 @@ namespace Aevareth.Tests.PlayMode
         private Keyboard _keyboard;
         private Action<InputEventPtr, InputDevice> _ignoreHostState;
         private Action _restoreBlockedWorldPath;
+        private Action _restoreMotionPreference;
 
         private static string ProfilePath => Path.Combine(Application.persistentDataPath, "journey-profile.json");
         private static string WorldPath => Path.Combine(Application.persistentDataPath, "world-progress.json");
@@ -46,6 +47,9 @@ namespace Aevareth.Tests.PlayMode
             yield return DestroyAppRoots();
             try
             {
+                // VFX scenarios need a reproducible preference, scoped to this validation identity.
+                bool hadMotion=PlayerPrefs.HasKey(AevarethUiPreferences.ReducedMotionKey);int motion=PlayerPrefs.GetInt(AevarethUiPreferences.ReducedMotionKey,0);
+                _restoreMotionPreference=()=>{if(hadMotion)PlayerPrefs.SetInt(AevarethUiPreferences.ReducedMotionKey,motion);else PlayerPrefs.DeleteKey(AevarethUiPreferences.ReducedMotionKey);PlayerPrefs.Save();};AevarethUiPreferences.ReducedMotion=false;
                 // Each scope preserves the original document and existing store backups independently.
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
@@ -1853,6 +1857,8 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.DownArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));
             yield return PressCollectionKey(Key.LeftArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
+            yield return PressCollectionKey(Key.LeftArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
             yield return PressCollectionKey(Key.UpArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
@@ -1869,13 +1875,17 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             Assert.That(state.IsOver, Is.False, "The first wild encounter must survive this opening move.");
             Assert.That(FindButton("BattleCaptureButton").interactable, Is.True);
-            EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
-            yield return PressCollectionKey(Key.DownArrow);
+            var ready=Enumerable.Range(0,4).Select(i=>FindButton("BattleMoveButton"+i,false)).First(button=>button.interactable);EventSystem.current.SetSelectedGameObject(ready.gameObject);
+            yield return NavigateGildedTo(FindButton("BattleCaptureButton"));
             Assert.That(EventSystem.current.currentSelectedGameObject,
                 Is.SameAs(FindButton("BattleCaptureButton").gameObject));
             yield return PressCollectionKey(Key.RightArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,
                 Is.SameAs(FindButton("BattleRetreatButton").gameObject));
+            yield return PressCollectionKey(Key.LeftArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
             yield return PressCollectionKey(Key.LeftArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,
                 Is.SameAs(FindButton("BattleCaptureButton").gameObject));
@@ -2663,6 +2673,7 @@ namespace Aevareth.Tests.PlayMode
 
         private void DisposeFixture()
         {
+            _restoreMotionPreference?.Invoke();_restoreMotionPreference=null;
             RestoreBlockedWorldPath();
             if (_ignoreHostState != null) InputSystem.onEvent -= _ignoreHostState;
             _ignoreHostState = null;

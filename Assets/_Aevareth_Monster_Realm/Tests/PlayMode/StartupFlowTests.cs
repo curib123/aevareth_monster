@@ -84,7 +84,7 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator BackAndTitleContinueNeverReopenCompletedCharacterSelection()
         {
-            yield return Launch();yield return SaveCharacter();yield return Click(FindButton("StarterChoice_aquafin"));yield return Click(FindButton("BackButton"));yield return WaitScene(JourneyStartup.TitleScene);
+            yield return Launch();yield return SaveCharacter();yield return Click(FindButton("StarterChoice_aquafin"));Assert.That(FindButton("BackButton").gameObject.activeInHierarchy,Is.False);Object.FindAnyObjectByType<ChoiceSelectionScreen>().GoBack();yield return null;Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));yield return LoadSceneReady(JourneyStartup.TitleScene);
             yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.StarterScene);Assert.That(AppRoot.Instance.SavedProfile.CharacterId,Is.EqualTo("wayfarer"));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty);
             yield return DestroyRoots();yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));Assert.That(AppRoot.Instance.Profile.StarterId,Is.Empty,"An unconfirmed draft is not a saved starter.");
         }
@@ -112,13 +112,13 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator AvatarOpensReadOnlySavedProfileInsteadOfRepeatingSelection()
         {
             SaveFixture(JourneyOnboardingStage.Complete);yield return LoadSceneReady("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");var saved=File.ReadAllText(ProfilePath);
-            yield return Click(FindButton("EditPartyButton"));Assert.That(Object.FindAnyObjectByType<AevarethSettingsPanel>().IsOpen,Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Null);
+            yield return Click(Object.FindAnyObjectByType<CelestialHeader>().GetComponentsInChildren<RawImage>().Single().GetComponentInParent<Button>());Assert.That(Object.FindAnyObjectByType<CommerceHost>().IsOpen,Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Null);
         }
 
         [UnityTest] public IEnumerator ReturnToTitleAndContinueResumeTheSavedAdventureWithoutSelections()
         {
             SaveFixture(JourneyOnboardingStage.Complete);File.WriteAllText(WorldPath,"{\"version\":11,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137}");
-            yield return LoadSceneReady("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");yield return Click(FindButton("PresentationSettingsButton"));yield return Click(FindButton("SettingsReturnToTitleButton"));yield return WaitScene(JourneyStartup.TitleScene);
+            yield return LoadSceneReady("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");yield return Click(Resources.FindObjectsOfTypeAll<Button>().Single(b=>b.name=="PresentationSettingsButton"&&b.gameObject.activeInHierarchy&&b.interactable));yield return Click(FindButton("Title Screen"));yield return WaitScene(JourneyStartup.TitleScene);
             yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.WorldScene);Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsFieldOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);
         }
 

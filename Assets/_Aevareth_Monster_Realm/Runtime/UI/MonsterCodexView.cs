@@ -53,6 +53,7 @@ namespace Aevareth.UI
         private Rect _lastSafe;
         private Vector2 _lastDisplay;
         private Canvas _layoutCanvas;
+        private CommerceHost _commerceHost;
         private Vector2 _detailArtGround = new Vector2(540f, 1115f);
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }
@@ -194,7 +195,7 @@ namespace Aevareth.UI
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
             ConfigureNavigation();
             if(_monsterScroll!=null){Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();_monsterScroll.content.anchoredPosition=_libraryOffset;}
-            var target=_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_close;
+            var target=_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_cards.Length>0?_cards[0].Button:_close;
             Select(target);_lastFocus=target!=null?target.gameObject:null;
         }
         private void Art(Image image,Sprite sprite,Vector2 ground,Vector2 maximum)
@@ -310,6 +311,8 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if(!IsOpen)return;
+            if (_commerceHost == null) _commerceHost = GetComponentInParent<CommerceHost>();
+            if (_commerceHost != null && _commerceHost.CoversInput) return;
             if (_layoutCanvas == null) _layoutCanvas = GetComponentInParent<Canvas>();
             PortraitResponsiveLayout.GetDisplayBounds(_layoutCanvas, out Vector2 display, out Rect safe);
             if(((RectTransform)transform).rect.size!=_lastSize||safe!=_lastSafe||display!=_lastDisplay)ApplyLayout();

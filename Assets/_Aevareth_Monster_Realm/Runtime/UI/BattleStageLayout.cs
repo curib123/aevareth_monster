@@ -57,6 +57,8 @@ namespace Aevareth.UI
         }
 
         /// <summary>Called only between battle animations, so a resize never resets an active strike.</summary>
+        public void RefreshItemDrawerLayout() { _lastLayoutSize=Vector2.zero; ApplyResponsiveLayout(); }
+
         public void ApplyResponsiveLayout()
         {
             RectTransform arena = _stageBackground != null ? _stageBackground.transform.parent as RectTransform : null;
@@ -93,6 +95,8 @@ namespace Aevareth.UI
                 (playerGround + Vector2.up * playerVisible.y * .5f);
             float distance = separation.magnitude;
             Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
+            bool drawerOpen=content.Find("Battle Items Drawer") is RectTransform drawer && drawer.gameObject.activeSelf;
+            if(drawerOpen)strike=Vector2.zero;
             Rect enemyBounds = FighterPresentationBounds(enemyGround, enemyVisible, -strike);
             Rect playerBounds = FighterPresentationBounds(playerGround, playerVisible, strike);
             Rect fighters = Rect.MinMaxRect(Mathf.Min(enemyBounds.xMin, playerBounds.xMin),
@@ -100,6 +104,7 @@ namespace Aevareth.UI
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
             FitPresentation(arena, content, size, displayBounds, fighters);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
+            _stageBackground.enabled=!drawerOpen&&_stageBackground.sprite!=null;
             EnemyGround = enemyGround;
             PlayerGround = playerGround;
             if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, playerGround);
@@ -211,21 +216,26 @@ namespace Aevareth.UI
             float width = size.x, height = size.y, center = width * .5f;
             float hudWidth = Mathf.Min(width, height * 1080f / 1760f);
             float scale = hudWidth / 1080f;
+            var drawer=root.Find("Battle Items Drawer");
+            bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
+            foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
             Place(root, "EnemyName", center, height - 302f * scale, 760f * scale, 54f * scale);
             Place(root, "Enemy HP Track", center, height - 353f * scale, 680f * scale, 44f * scale);
             Place(root, "EnemyHp", center + 270f * scale, height - 399f * scale, 150f * scale, 40f * scale);
-            Place(root, "PlayerName", center, 645f * scale, 760f * scale, 54f * scale);
+            Place(root, "PlayerName", center, 645f * scale+itemLift, 760f * scale, 54f * scale);
             // Bar and its adjacent count form one centered group, as in the supplied reference.
-            Place(root, "Player HP Track", center - 67f * scale, 592f * scale, 550f * scale, 44f * scale);
-            Place(root, "PlayerHp", center + 270f * scale, 592f * scale, 150f * scale, 40f * scale);
-            PlaceButton(root, "BattleCaptureButton", center - 252f * scale, 140f * scale, 474f * scale, 132f * scale);
-            PlaceButton(root, "BattleRetreatButton", center + 252f * scale, 140f * scale, 474f * scale, 132f * scale);
+            Place(root, "Player HP Track", center - 67f * scale, 592f * scale+itemLift, 550f * scale, 44f * scale);
+            Place(root, "PlayerHp", center + 270f * scale, 592f * scale+itemLift, 150f * scale, 40f * scale);
+            bool hasItems=root.Find("BattleItemsButton")!=null;
+            PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
+            PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);
+            PlaceButton(root,"BattleRetreatButton",center+(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {
                 float panelWidth = 984f * scale, gap = 18f * scale;
                 float cardWidth = (panelWidth - gap * 3f) / 4f, cardHeight = 232f * scale;
-                PortraitResponsiveLayout.Place(skills, center, 376f * scale, panelWidth, cardHeight);
+                PortraitResponsiveLayout.Place(skills, center, 376f * scale+itemLift, panelWidth, cardHeight);
                 for (int i = 0; i < 4; i++)
                 {
                     string name = "BattleMoveButton" + i;

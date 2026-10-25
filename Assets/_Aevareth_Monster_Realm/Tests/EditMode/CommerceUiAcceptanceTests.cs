@@ -1,0 +1,118 @@
+using System;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using Object=UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class CommerceUiAcceptanceTests
+    {
+        private const string Root="Assets/_Aevareth_Monster_Realm";
+        private SceneSetup[] _scenes;
+        private string _folder,_path;
+        private GameObject _viewRoot;
+        private CommerceCatalog _catalog;
+        private CommerceUiTheme _theme;
+        private WorldSession _session;
+        private InventoryShopView _view;
+        [SetUp] public void SetUp()
+        {
+            _scenes=EditorSceneManager.GetSceneManagerSetup();_folder=Path.Combine(Path.GetTempPath(),"aevareth-commerce-ui-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(_folder);_path=Path.Combine(_folder,"world.json");
+            File.WriteAllText(_path,"{\"version\":11,\"coins\":200}");_session=new WorldSession(_path);_catalog=CommerceCatalog.CreateDefaults();_theme=ScriptableObject.CreateInstance<CommerceUiTheme>();
+        }
+        [TearDown] public void TearDown()
+        {
+            if(_viewRoot!=null)Object.DestroyImmediate(_viewRoot);if(_catalog!=null)Object.DestroyImmediate(_catalog);if(_theme!=null)Object.DestroyImmediate(_theme);
+            if(_scenes.Any(scene=>scene.isLoaded&&scene.isActive))EditorSceneManager.RestoreSceneManagerSetup(_scenes);else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            if(Directory.Exists(_folder))Directory.Delete(_folder,true);
+        }
+        private InventoryShopView View()
+        {
+            _viewRoot=new GameObject("Native Inventory Test",typeof(RectTransform));((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(941,1672);
+            _view=_viewRoot.AddComponent<InventoryShopView>();_view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);return _view;
+        }
+        [Test] public void EmptyBagHasNoPlaceholderProductsAndOpeningNeverWrites()
+        {
+            string before=File.ReadAllText(_path);View();Assert.That(_viewRoot.GetComponentsInChildren<Button>().Any(button=>button.name.StartsWith("CommerceItem_")),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
+        [Test] public void InspectQuantityAndCancelNeverChargesOrGrants()
+        {
+            var view=View();string before=File.ReadAllText(_path);view.ShowShop(true);view.SelectItem(_catalog.Items[0]);view.ChangeQuantity(2);view.ConfirmPurchase();Assert.That(view.CancelSelection(),Is.True);
+            Assert.That(_session.Progress.Coins,Is.EqualTo(200));Assert.That(_session.Progress.GetItemCount(_catalog.Items[0].Id),Is.Zero);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
+        [Test] public void ExplicitConfirmedPurchaseRefreshesFromSavedAuthorityAndRepeatedEventDoesNotChargeAgain()
+        {
+            var view=View();var item=_catalog.Items[0];view.ShowShop(true);view.SelectItem(item);view.ChangeQuantity(1);view.ConfirmPurchase();view.ConfirmPurchase();view.ConfirmPurchase();
+            Assert.That(_session.Progress.Coins,Is.EqualTo(200-item.Price*2));Assert.That(_session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(new WorldSession(_path).Progress.GetItemCount(item.Id),Is.EqualTo(2));
+        }
+        [Test] public void UnaffordableConfirmationDoesNotWrite()
+        {
+            var view=View();string before=File.ReadAllText(_path);view.ShowShop(true);view.SelectItem(_catalog.Items[0]);view.ChangeQuantity(98);view.ConfirmPurchase();view.ConfirmPurchase();Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
+        [Test] public void ConfiguredHighPriceCannotOverflowIntoAnAffordableNegativeTotal()
+        {
+            _catalog.Items[0].Price=int.MaxValue;var view=View();view.ShowShop(true);view.SelectItem(_catalog.Items[0]);view.ChangeQuantity(1);
+            var button=_viewRoot.GetComponentsInChildren<Button>().Single(control=>control.name=="Confirm Purchase");
+            Assert.That(button.interactable,Is.False,"A configured large price times quantity must remain unaffordable, never wrap negative.");
+            var total=_viewRoot.GetComponentsInChildren<Text>().Single(text=>text.name=="Purchase Total");Assert.That(total.text,Does.Contain("4294967294"));
+        }
+        [Test] public void AffordableQuantityClearsThePriorInsufficientFundsMessageWithoutWriting()
+        {
+            File.WriteAllText(_path,"{\"version\":12,\"coins\":40}");_session=new WorldSession(_path);var view=View();string saved=File.ReadAllText(_path);
+            view.ShowShop(true);view.SelectItem(_catalog.Items.First());view.ChangeQuantity(2);Assert.That(_viewRoot.GetComponentsInChildren<Text>().Single(t=>t.name=="Commerce Status").text,Does.Contain("Not enough"));view.ChangeQuantity(-1);
+            Assert.That(_viewRoot.GetComponentsInChildren<Button>().Single(b=>b.name=="Confirm Purchase").interactable,Is.True);Assert.That(_viewRoot.GetComponentsInChildren<Text>().Single(t=>t.name=="Commerce Status").text,Does.Not.Contain("Not enough"));Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+        [Test] public void QuantityButtonsStayWithinPositiveBoundedRange()
+        {
+            var view=View();view.ShowShop(true);view.SelectItem(_catalog.Items[0]);view.ChangeQuantity(int.MaxValue-1);Assert.That(view.Quantity,Is.EqualTo(99));view.ChangeQuantity(-999);Assert.That(view.Quantity,Is.EqualTo(1));
+        }
+        [Test] public void EveryAuthoredItemCanBePurchasedWithItsConfiguredMetadataAndReloaded()
+        {
+            File.WriteAllText(_path,"{\"version\":12,\"coins\":1000}");var session=new WorldSession(_path);var catalog=CommerceCatalog.Load();Assert.That(catalog.IsValid,Is.True);
+            foreach(var item in catalog.Items){Assert.That(session.TryPurchaseItem(catalog,item.Id,2,"authored-"+item.Id),Is.True,item.Id+": "+session.LastError);Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));}
+            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(760));
+        }
+        [Test] public void AllTenIndependentBackgroundsAreConfigured()
+        {
+            var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);Assert.That(theme.Elements.Length,Is.EqualTo(10));Assert.That(theme.Elements.All(sprite=>sprite!=null),Is.True);Assert.That(theme.Elements.Distinct().Count(),Is.EqualTo(10));
+        }
+        [Test] public void TrainingHealthBarShowsTheActualInjuredFractionWithoutASprite()
+        {
+            File.WriteAllText(_path,"{\"version\":11,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");_session=new WorldSession(_path);
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var home=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<HomeScreen>(true)).Single();
+            var monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            var training=home.CollectionView.TrainingView;training.Open(_session,"leafkit",monsters,"leafkit",null,null);
+            var fill=training.GetComponentsInChildren<Image>(true).Single(image=>image.name=="Current HP");
+            Assert.That(fill.rectTransform.anchorMax.x-fill.rectTransform.anchorMin.x,Is.EqualTo(.90f*10f/72f).Within(.001f),"The painted HP bar must not look full while the label shows10/72.");training.Close();
+        }
+        [TestCase("Home/Home")][TestCase("World Map/World Map")]
+        public void EachSceneHeaderHasOneRealWalletAndFunctionalBagAndIdentityBindings(string path)
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/"+path+".unity");var host=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CommerceHost>(true)).Single();
+            foreach(var header in scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CelestialHeader>(true)))
+            {
+                var fields=new SerializedObject(header);Assert.That(fields.FindProperty("_commerceHost").objectReferenceValue,Is.SameAs(host));Assert.That(fields.FindProperty("_bagButton").objectReferenceValue,Is.Not.Null);
+                var crystal=(Text)fields.FindProperty("_crystalBalance").objectReferenceValue;Assert.That(crystal==null||!crystal.transform.parent.gameObject.activeSelf,Is.True);
+            }
+        }
+        [Test] public void StarterHasNoVisibleBackControl()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Starter Selection/Starter Selection.unity");var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<ChoiceSelectionScreen>(true)).Single();var back=(Button)new SerializedObject(screen).FindProperty("_backButton").objectReferenceValue;Assert.That(back==null||!back.gameObject.activeSelf,Is.True);
+        }
+        [Test] public void CodexKeepsAllEntriesInTwoColumnsWithMainSearchFilterAndBackHidden()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var codex=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();codex.Open(_session,"leafkit",null);codex.ApplyLayout();
+            Assert.That(codex.ResultCount,Is.EqualTo(50));var cards=codex.GetComponentsInChildren<MonsterCodexCard>().ToArray();Assert.That(cards.Length,Is.EqualTo(50));
+            var first=(RectTransform)cards[0].transform;var second=(RectTransform)cards[1].transform;var third=(RectTransform)cards[2].transform;
+            Assert.That(second.anchoredPosition.x,Is.GreaterThan(first.anchoredPosition.x));Assert.That(second.anchoredPosition.y,Is.EqualTo(first.anchoredPosition.y));Assert.That(third.anchoredPosition.y,Is.LessThan(first.anchoredPosition.y));
+            foreach(string field in new[]{"_close","_search","_clear","_filterToggle","_element","_discovery"})Assert.That(((Component)new SerializedObject(codex).FindProperty(field).objectReferenceValue).gameObject.activeSelf,Is.False,field);codex.Close();
+        }
+    }
+}

@@ -103,6 +103,21 @@ namespace Aevareth.UI
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Introduction)
             {GildedLoadingScreen.LoadSceneAsync(JourneyStartup.SceneFor(root.SavedProfile));return;}
             _session = root.World;
+            if (root.SavedProfile.OnboardingStage >= JourneyOnboardingStage.Complete && _session.HasPendingItemBattle)
+            {
+                SetTravelControls(false);
+                if (!_session.TryResumeItemBattle(_maps, _monsterCatalog, root.Profile.StarterId))
+                { ShowFeedback(_session.LastError); return; }
+                try
+                {
+                    _isLoading = true;
+                    if (GildedLoadingScreen.LoadSceneAsync(_battleScenePath, LoadSceneMode.Single) == null)
+                        throw new InvalidOperationException("The pending battle could not reopen.");
+                }
+                catch (Exception exception)
+                { _isLoading = false; ShowFeedback("Your item battle remains saved. Restart to retry. " + exception.Message); }
+                return;
+            }
             _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
             if (_maps == null || _maps.Length == 0)
             {

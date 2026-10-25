@@ -168,6 +168,7 @@ namespace Aevareth.UI
 
         public void GoBack()
         {
+            if (!_isCharacterSelection) return; // The first bond has no back/reselection route.
             string destination=_isCharacterSelection?_backScenePath:JourneyStartup.TitleScene;
             if (_isLoading || !CanLoadScene(destination))
                 return;

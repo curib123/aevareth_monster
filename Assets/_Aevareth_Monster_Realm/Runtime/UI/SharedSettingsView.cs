@@ -1,0 +1,57 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>The same four real preferences and contextual Help/Title actions in every commerce host.</summary>
+    public sealed class SharedSettingsView : MonoBehaviour
+    {
+        private CommerceUiTheme _theme;
+        private RectTransform _page;
+        private Action _close,_title;
+        private bool _help;
+        public bool IsHelpOpen => _help;
+        public void Open(CommerceUiTheme theme,Action close,Action title)
+        { _theme=theme;_close=close;_title=title;_help=false;Build(); }
+        private void Build()
+        {
+            CommerceUi.Clear(transform);_page=CommerceUi.Rect("Shared Settings Page",transform);
+            var face=CommerceUi.Surface("Shared Settings Panel",_page,_theme,.045f,.135f,.955f,.84f);
+            CommerceUi.Text("Settings Title",face.transform,_help?"How to Play":"Settings",_theme,.10f,.84f,.9f,.98f,52,true);
+            CommerceUi.Button("Close Settings",face.transform,"×",_theme,.88f,.90f,.98f,.985f,_close,false,40);
+            if(_help)
+            {
+                var text=CommerceUi.Text("Actual Journey Help",face.transform,
+                    "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nOwned monsters rest automatically. Select a collection card, or open its artwork to train and manage all 120 skills.\n\nINVENTORY & SHOP\nThe bag opens owned items. Shop purchases spend your saved coins after confirmation. Vital Draught targets an eligible owned companion.\n\nIN BATTLE\nChoose one of four equipped moves. Items use one turn. Free Capture remains available for wild monsters. Canceling an item spends nothing.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.",_theme,.08f,.17f,.92f,.83f,27);
+                text.alignment=TextAnchor.UpperLeft;
+                CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,()=>{_help=false;Build();});
+            }
+            else
+            {
+                Toggle(face.transform,"Mute all sound",.64f,.80f,AevarethUiPreferences.Muted,value=>AevarethUiPreferences.Muted=value);
+                var volume=CommerceUi.Surface("UI Volume Row",face.transform,_theme,.05f,.47f,.95f,.63f);
+                var label=CommerceUi.Text("UI Volume Value",volume.transform,"UI Volume · "+Mathf.RoundToInt(AevarethUiPreferences.UiVolume*100)+"%",_theme,.06f,.52f,.94f,.92f,32,true);
+                var sliderRect=CommerceUi.Rect("UI Volume Slider",volume.transform,.08f,.10f,.92f,.47f);var slider=sliderRect.gameObject.AddComponent<Slider>();slider.minValue=0;slider.maxValue=1;
+                var track=CommerceUi.Art("Volume Track",sliderRect,_theme.Circle,0,.36f,1,.64f);track.preserveAspect=false;track.color=CommerceUi.Ink;
+                var fill=CommerceUi.Rect("Volume Fill",track.transform);var fi=fill.gameObject.AddComponent<Image>();fi.color=CommerceUi.Gold;slider.fillRect=fill;
+                var area=CommerceUi.Rect("Volume Handle Area",sliderRect,.025f,0,.975f,1);var handle=CommerceUi.Art("Volume Handle",area,_theme.Circle,0,0,0,1);handle.color=CommerceUi.Gold;handle.raycastTarget=true;handle.rectTransform.sizeDelta=new Vector2(45,0);slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
+                slider.SetValueWithoutNotify(AevarethUiPreferences.UiVolume);slider.onValueChanged.AddListener(value=>{AevarethUiPreferences.UiVolume=value;label.text="UI Volume · "+Mathf.RoundToInt(value*100)+"%";});
+                Toggle(face.transform,"Reduce motion",.30f,.46f,AevarethUiPreferences.ReducedMotion,value=>AevarethUiPreferences.ReducedMotion=value);
+                Toggle(face.transform,"Reduce flashes",.13f,.29f,AevarethUiPreferences.ReducedFlash,value=>AevarethUiPreferences.ReducedFlash=value);
+                CommerceUi.Button("How to Play",face.transform,"How to Play",_theme,.05f,.025f,.49f,.115f,()=>{_help=true;Build();},true,28);
+                CommerceUi.Button("Title Screen",face.transform,"Title Screen",_theme,.51f,.025f,.95f,.115f,_title,true,28);
+            }
+            CommerceUi.Navigate(transform);CommerceUi.Focus(face.GetComponentInChildren<Button>());
+        }
+        private void Toggle(Transform parent,string caption,float bottom,float top,bool value,Action<bool> changed)
+        {
+            var row=CommerceUi.Surface(caption,parent,_theme,.05f,bottom,.95f,top);CommerceUi.Text("Preference Label",row.transform,caption,_theme,.06f,.15f,.76f,.85f,32,true);
+            var toggle=row.gameObject.AddComponent<Toggle>();toggle.targetGraphic=row;
+            var track=CommerceUi.Art("Preference Track",row.transform,_theme.Circle,.79f,.31f,.96f,.69f);track.preserveAspect=false;
+            var thumb=CommerceUi.Art("Preference On",track.transform,_theme.Circle,0,0,1,1);thumb.color=CommerceUi.Paper;toggle.graphic=null;
+            Action<bool> display=v=>{track.color=v?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,v?.52f:.05f,.12f,v?.95f:.48f,.88f);};display(value);toggle.SetIsOnWithoutNotify(value);toggle.onValueChanged.AddListener(v=>{display(v);changed(v);});
+        }
+        public bool Back(){if(!_help)return false;_help=false;Build();return true;}
+    }
+}
