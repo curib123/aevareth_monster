@@ -86,15 +86,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.GetComponentsInChildren<Button>(true).Where(b => b.name.StartsWith("TrainingSlot")).All(b => !b.interactable), Is.True);
             string original = File.ReadAllText(_path);
             Button card = Button("TrainSkill_" + move.Id);
-            Image frame = card.transform.Find("Aevareth State Frame").GetComponent<Image>();
-            Sprite normal = frame.sprite;
-            Sprite selected = AevarethUiRuntime.ResolveTheme().FindSprite("frame_selected");
-            Assert.That(selected, Is.Not.Null);
+            var shared=card.GetComponent<SkillCardPanel>();Assert.That(shared,Is.Not.Null);
+            var state=card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State");
+            Assert.That(state.text,Does.Not.Contain("SELECTED"));
             card.onClick.Invoke();
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain(move.DisplayName));
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain("slot"));
-            Assert.That(frame.sprite, Is.SameAs(selected));
-            Assert.That(frame.sprite, Is.Not.SameAs(normal));
+            Assert.That(state.gameObject.activeInHierarchy,Is.True);
+            Assert.That(state.text,Does.Contain("SELECTED").And.Contain("SLOT"));
+            Assert.That(state.color.a,Is.EqualTo(1f));
             Assert.That(Button("TrainingSlot2").interactable, Is.True);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original), "Choosing an already learned move is read-only.");
             string equippedBefore = _session.Progress.GetEquippedSkills(_monster)[2].Id;
@@ -103,14 +103,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(equippedBefore));
             Assert.That(Text("TrainingStatus").text, Is.EqualTo(_session.LastError));
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain(move.DisplayName));
-            Assert.That(frame.sprite, Is.SameAs(selected), "A failed save retains the selected card for retry.");
+            Assert.That(state.text,Does.Contain("SELECTED"),"A failed save retains visible selected feedback for retry.");
             Assert.That(Button("TrainingSlot2").interactable, Is.True);
             Assert.That(_changes, Is.Zero);
             Directory.Delete(_path);
             Button("TrainingSlot2").onClick.Invoke();
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(move.Id));
             Assert.That(_changes, Is.EqualTo(1));
-            Assert.That(frame.sprite, Is.SameAs(AevarethUiRuntime.ResolveTheme().FindSprite("frame_equipped")));
+            Assert.That(state.text,Does.Contain("EQUIPPED IN SLOT 3"));
+            Assert.That(Button("TrainingSlot2").GetComponent<SkillCardPanel>().Skill.Id,Is.EqualTo(move.Id));
             Assert.That(_view.GetComponentsInChildren<Button>(true).Where(b => b.name.StartsWith("TrainingSlot")).All(b => !b.interactable), Is.True);
         }
 
@@ -127,26 +128,34 @@ namespace Aevareth.Tests.EditMode
             Assert.That(rune, Is.Not.Null);
             Assert.That(dependencies.OfType<Sprite>(), Does.Contain(rune),
                 "The original rune artwork remains available without battle presentation dependencies.");
-            Assert.That(Button("TrainSkill_" + BattleSkills.All[0].Id).transform.Find("Rune").GetComponent<Image>().sprite,
-                Is.SameAs(rune), "The retained rune must also be displayed on the skill card.");
+            var actual=Button("TrainSkill_"+BattleSkills.All[0].Id).GetComponent<SkillCardPanel>().Icon;
+            Assert.That(actual.sprite,Is.SameAs(rune));Assert.That(actual.isActiveAndEnabled,Is.True);
+            Assert.That(actual.GetComponentInParent<SkillArtworkView>(),Is.Not.Null);
+
         }
 
         [Test]
-        public void CompactCardsHaveRuneIdentityReadableTimingAndFourPortraitRowsFit()
+        public void SharedCardsHaveRuneIdentityReadableTimingAndThreePortraitRowsWithScrollableRemainder()
         {
             Canvas.ForceUpdateCanvases(); _view.ApplyLayout(); Canvas.ForceUpdateCanvases();
             Button card = Button("TrainSkill_" + BattleSkills.All[0].Id);
             float height = card.GetComponent<LayoutElement>().preferredHeight;
-            Assert.That(height, Is.LessThanOrEqualTo(180));
+            Assert.That(height, Is.GreaterThanOrEqualTo(AevarethUiRuntime.ResolveTheme().MinTouchTarget));
+            Assert.That(card.targetGraphic.raycastTarget,Is.True);
+            Assert.That(card.GetComponent<SkillCardPanel>(),Is.Not.Null);
             ScrollRect scroll = _view.GetComponentInChildren<ScrollRect>();
-            Assert.That(scroll.viewport.rect.height, Is.GreaterThanOrEqualTo(4 * height + 30));
-            Assert.That(card.transform.Find("Meta").GetComponent<Text>().text, Does.Contain("No cooldown"));
-            Assert.That(card.transform.Find("Details").GetComponent<Text>().text, Does.Not.Contain("0 turns"));
+            Assert.That(scroll.viewport.rect.height, Is.GreaterThanOrEqualTo(3 * height + 20),"The shared readable cards must retain several visible rows.");
+            Assert.That(scroll.vertical&&!scroll.horizontal,Is.True);
+            Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
+            Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text, Does.Contain("No cooldown"));
+            Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text, Does.Not.Contain("0 turns"));
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
             Assert.That(catalog, Is.Not.Null);
-            Assert.That(card.transform.Find("Rune").GetComponent<Image>().sprite, Is.SameAs(catalog.Find(BattleSkills.All[0].Id).Artwork));
+            Assert.That(card.GetComponent<SkillCardPanel>().Icon.sprite, Is.SameAs(catalog.Find(BattleSkills.All[0].Id).Artwork));
+            var artwork=card.GetComponent<SkillCardPanel>().Icon;Assert.That(artwork.isActiveAndEnabled&&artwork.preserveAspect,Is.True);
+            foreach(var label in card.GetComponentsInChildren<Text>())if(!string.IsNullOrEmpty(label.text))Assert.That(label.resizeTextMinSize,Is.GreaterThanOrEqualTo(22),label.name);
             BattleSkill buff = BattleSkills.All.First(skill => skill.Kind == SkillKind.Buff);
-            Assert.That(Button("TrainSkill_" + buff.Id).transform.Find("Details").GetComponent<Text>().text,
+            Assert.That(Button("TrainSkill_" + buff.Id).GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text,
                 Does.Contain(buff.DurationTurns + " turns"));
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1920, 1080);
             Canvas.ForceUpdateCanvases(); _view.ApplyLayout(); Canvas.ForceUpdateCanvases();

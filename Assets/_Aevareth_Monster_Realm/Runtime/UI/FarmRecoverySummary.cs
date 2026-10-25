@@ -44,10 +44,10 @@ namespace Aevareth.UI
             return new FarmRecoverySummary(count, needing, hp, uses, maximum);
         }
 
-        public string Hint => Companions == 0 ? "Choose your first companion to settle into the farm." :
-            NeedingRecovery == 0 ? "All companions are fully recovered. Explore, train, or choose a paddock." :
+        public string Hint => Companions == 0 ? "Choose your first companion before resting." :
+            NeedingRecovery == 0 ? "All companions are fully recovered. Explore or train." :
             NeedingRecovery + (NeedingRecovery == 1 ? " companion needs" : " companions need") +
-            " recovery: " + MissingHp + " HP + " + MissingUses + " move uses. Spring is free.";
+            " recovery: " + MissingHp + " HP + " + MissingUses + " move uses. Rest at Home or camp is free.";
 
         public string RecoveryMessage => NeedingRecovery == 0 ?
             "All companions are fully recovered. HP and move uses are full. Progress saved." :

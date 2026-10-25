@@ -17,7 +17,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
         [TestCase(1320f, 1760f)]
-        public void FourIllustratedMovesShareOneRowAndAllActionsFitTheContent(float width, float height)
+        public void FourCircularMovesFormTwoRowsAndAllActionsFitTheContent(float width, float height)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -35,7 +35,8 @@ namespace Aevareth.Tests.EditMode
                 for (int i = 0; i < cards.Length; i++)
                 {
                     var rect = (RectTransform)cards[i].transform;
-                    Assert.That(rect.anchoredPosition.y, Is.EqualTo(row).Within(.01f));
+                    Assert.That(rect.anchoredPosition.y, Is.EqualTo(i<2?row:((RectTransform)cards[2].transform).anchoredPosition.y).Within(.01f));
+                    if(i>=2)Assert.That(rect.anchoredPosition.y,Is.LessThan(row));
                     Assert.That(rect.sizeDelta.x, Is.EqualTo(((RectTransform)cards[0].transform).sizeDelta.x).Within(.01f));
                     AssertInside(content, rect);
                     Assert.That(cards[i].transform.Find("Skill Rune").GetComponent<Image>().preserveAspect, Is.True);

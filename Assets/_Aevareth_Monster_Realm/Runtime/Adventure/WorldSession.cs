@@ -62,6 +62,8 @@ namespace Aevareth.Adventure
 
         public WorldProgress Progress { get; private set; } = new WorldProgress();
         public EncounterContext Encounter { get; private set; }
+        public int LoadedSaveVersion { get; private set; }
+        public bool HasPendingBattle=>HasPendingItemBattle;
         public string LastError { get; private set; } = string.Empty;
         public bool IsTravelling => _travelMap != null && TravelTarget != null;
         public MapNodeDefinition TravelTarget { get; private set; }
@@ -95,7 +97,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 12 ||
+                if (data == null || data.version < 1 || data.version > 13 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -115,6 +117,7 @@ namespace Aevareth.Adventure
 
                 var positions = new List<KeyValuePair<string, string>>();
                 var facings = new List<KeyValuePair<string, NodeFacing>>();
+                LoadedSaveVersion=data.version;
                 if (data.version >= 2 && data.currentNodes != null)
                     foreach (PositionData position in data.currentNodes)
                     {
@@ -143,6 +146,7 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? ReadCommerceTransactions(data.commerceTransactions) : null,
                     data.version >= 12 ? data.commerceClaims : null,
                     data.version >= 12 ? ReadPendingItemBattle(data) : null);
+                if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -180,7 +184,7 @@ namespace Aevareth.Adventure
 
         public bool TrySetActiveMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {
-            if (IsTravelling || Encounter != null)
+            if (IsTravelling || Encounter != null || HasPendingBattle)
             {
                 LastError = "Finish or cancel the current journey before changing companions.";
                 return false;
@@ -248,7 +252,7 @@ namespace Aevareth.Adventure
                 LastError = GetWorldLockedReason(map);
                 return;
             }
-            if (IsTravelling || Encounter != null)
+            if (IsTravelling || Encounter != null || HasPendingBattle)
             {
                 LastError = "Finish or cancel the current journey before changing regions.";
                 return;
@@ -277,7 +281,7 @@ namespace Aevareth.Adventure
             foreach (MapDefinition map in activeMaps)
                 if (map != null && map.Id == Progress.CurrentMapId) return true;
             if (string.IsNullOrEmpty(Progress.CurrentMapId)) return true;
-            if (IsTravelling || Encounter != null)
+            if (IsTravelling || Encounter != null || HasPendingBattle)
             { LastError = "Finish the current encounter before changing worlds."; return false; }
             WorldProgress updated = Progress.Copy();
             updated.ClearWildDepletion(updated.CurrentMapId);
@@ -350,11 +354,17 @@ namespace Aevareth.Adventure
         public string GetNodeDialogue(MapDefinition map, MapNodeDefinition node) =>
             GetActiveStoryPhase(map, node)?.Dialogue ?? node.Dialogue;
 
-        public string GetQuestObjective() => CampaignJournal.Objective(Progress);
+        public string GetQuestObjective() => AdventureObjective();
 
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            // Repair only this already-earned treasure's own missing milestone.
+            // Complete applies its flag outside the first-reward block.
+            if (node.Trigger == NodeTrigger.Treasure && !node.AllowReplay &&
+                Progress.HasCompleted(map.Id, node.Id) &&
+                !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) &&
+                !Progress.HasStoryFlag(node.GrantedStoryFlag)) return true;
             if (node.Trigger == NodeTrigger.Wild) return !Progress.IsWildDepleted(map.Id, node.Id) &&
                 (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay);
             if (node.StoryPhases != null && node.StoryPhases.Length > 0) return GetActiveStoryPhase(map, node) != null;
@@ -413,6 +423,7 @@ namespace Aevareth.Adventure
             foreach (string completed in Progress.CompletedNodes)
                 if (completed.StartsWith(prefix, StringComparison.Ordinal))
                     return string.Empty;
+            string adventureWorldReason=AdventureWorldLockedReason(map);if(adventureWorldReason.Length>0)return adventureWorldReason;
             string requiredNode = string.IsNullOrWhiteSpace(map.RequiredWorldNodeId)
                 ? "guardian" : map.RequiredWorldNodeId;
             if (Progress.HasCompleted(map.RequiredWorldId, requiredNode))
@@ -436,6 +447,7 @@ namespace Aevareth.Adventure
         public string GetLockedReason(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            string adventureReason=AdventureNodeLockedReason(map,node);if(adventureReason.Length>0)return adventureReason;
             string worldReason = GetWorldLockedReason(map);
             if (!string.IsNullOrEmpty(worldReason)) return worldReason;
             var requirements = new List<string>();
@@ -485,7 +497,7 @@ namespace Aevareth.Adventure
                 reason = GetWorldLockedReason(map);
             else if (IsTravelling)
                 reason = "Wait until your companion reaches the current destination.";
-            else if (Encounter != null)
+            else if (Encounter != null || HasPendingBattle)
                 reason = "Finish or cancel the current encounter before travelling.";
             else if (!Progress.HasCompleted(map.Id, node.Id) && !IsUnlocked(map, node))
                 reason = GetLockedReason(map, node);
@@ -642,7 +654,7 @@ namespace Aevareth.Adventure
         }
 
         public bool ResolveEncounter(bool victory, bool captured)
-            => ResolveEncounterCore(victory, captured, null);
+            => HasPendingBattle || _activeBattle!=null && ReferenceEquals(Encounter,_activeBattleEncounter) ? CommerceFail("Resolve the authoritative battle result instead.") : ResolveEncounterCore(victory, captured, null);
 
         private bool ResolveEncounterCore(bool victory, bool captured, BattleState battle, WorldProgress prepared = null)
         {
@@ -671,6 +683,7 @@ namespace Aevareth.Adventure
             {
                 if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
                 bool firstVictory=!Progress.HasCompleted(Encounter.Map.Id,Encounter.Node.Id);
+                if(!firstVictory)updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss));
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 updated.Complete(Encounter.Map, Encounter.Node);
                 if(firstVictory && Encounter.Node.Trigger==NodeTrigger.Boss)
@@ -682,7 +695,7 @@ namespace Aevareth.Adventure
                 if (!string.IsNullOrEmpty(Encounter.CompanionId))
                     updated.AddMonsterExperience(Encounter.CompanionId,
                         MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
-                            Encounter.Node.Trigger == NodeTrigger.Boss));
+                            Encounter.Node.Trigger == NodeTrigger.Boss,Progress.GetMonsterLevel(Encounter.CompanionId)));
             }
             if (captured)
             {
@@ -696,6 +709,8 @@ namespace Aevareth.Adventure
             {
                 updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
                 updated.MaterializeSkills(Encounter.Enemy);
+                if(battle!=null&&battle.EnemySkills.Count==4)
+                    for(int slot=0;slot<4;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
             }
             updated.MaterializeSkills(Encounter.CompanionDefinition);
             if (battle != null && Encounter.CompanionDefinition != null)
@@ -719,7 +734,8 @@ namespace Aevareth.Adventure
             var progression = new List<MonsterProgressionRecord>();
             if (victory && Encounter.CompanionDefinition != null)
                 progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
-            if (!TrySave(updated))
+            if(!ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
+            if (!TrySave(updated, battleCheckpoint: battle != null))
                 return false;
 
             Progress = updated;
@@ -791,7 +807,7 @@ namespace Aevareth.Adventure
             if(HasPendingItemBattle)
             {
                 Encounter=null;_activeBattle=null;_activeBattleEncounter=null;
-                LastError="Your item battle is saved and will resume with your adventure.";return;
+                LastError="Your battle is saved and will resume with your adventure.";return;
             }
             // Preserve injuries when an encounter view is interrupted before a final result.
             if (Encounter?.CompanionDefinition != null && IsMonsterInBattle(Encounter.CompanionId))
@@ -812,7 +828,7 @@ namespace Aevareth.Adventure
             return TrySave(Progress);
         }
 
-        private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false)
+        private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false, bool battleCheckpoint = false)
         {
             if(!string.IsNullOrEmpty(progress.CommerceError))
             { LastError=progress.CommerceError;return false; }
@@ -835,7 +851,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 12,
+                    version = 13,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -874,8 +890,9 @@ namespace Aevareth.Adventure
 
                 if (File.Exists(_savePath))
                 {
-                    File.Copy(_savePath, recoveryCheckpoint ? _savePath + ".recovery-backup" :
-                        _savePath + ".backup-" + Guid.NewGuid().ToString("N"), recoveryCheckpoint);
+                    File.Copy(_savePath, battleCheckpoint ? _savePath + ".battle-backup" :
+                        recoveryCheckpoint ? _savePath + ".recovery-backup" :
+                        _savePath + ".backup-" + Guid.NewGuid().ToString("N"), recoveryCheckpoint || battleCheckpoint);
                     try { File.Replace(temporaryPath, _savePath, null); }
                     catch (PlatformNotSupportedException) { File.Copy(temporaryPath, _savePath, true); }
                 }

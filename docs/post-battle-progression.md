@@ -1,5 +1,7 @@
 # Post-battle monster progression
 
+Current implementation: [ten-realm adventure](realm-adventure.md), [balance and Prisms](realm-balance-and-prisms.md), and [verification](realm-adventure-verification.md) supersede older capture, EXP, layout and navigation details in this recorded snapshot.
+
 Victory now opens an integrated portrait progression panel: floating earned EXP,
 an animated bar across every level boundary, per-level stats/manual point notices,
 newly learned skills, and dedicated elemental evolutions through every actual

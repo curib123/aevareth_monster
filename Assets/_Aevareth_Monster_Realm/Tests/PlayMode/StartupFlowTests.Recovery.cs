@@ -16,6 +16,35 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class StartupFlowTests
     {
+        [UnityTest] public IEnumerator ReturningJourneyCanRetryBlockedPrismConversionWithoutReplayingOnboarding()
+        {
+            SaveFixture(JourneyOnboardingStage.Complete);string profile=File.ReadAllText(ProfilePath);
+            string directory=Path.Combine(Path.GetTempPath(),"aevareth-returning-world-block-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
+            string blocked=Path.Combine(directory,"world.json");
+            string original="{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137,\"inventory\":[{\"itemId\":\"capture-sigil\",\"count\":2}]}";
+            File.WriteAllText(blocked,original);var session=new WorldSession(blocked);File.Delete(blocked);Directory.CreateDirectory(blocked);
+            var root=new GameObject("Isolated returning-world AppRoot").AddComponent<AppRoot>();var field=typeof(AppRoot).GetField("_world",BindingFlags.Instance|BindingFlags.NonPublic);field.SetValue(root,session);
+            try
+            {
+                yield return Launch();
+                yield return WaitFor(()=>Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene.IsValid()&&b.name=="Retry Journey Save"&&b.gameObject.activeInHierarchy),"A returning journey also needs a usable retry when conversion cannot commit.",4);
+                Assert.That(root.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
+                Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.EqualTo(2));Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.Zero);
+                Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+                Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+                Directory.Delete(blocked);File.WriteAllText(blocked,original);yield return Click(FindButton("Retry Journey Save"));
+                yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>() is WorldMapScreen map&&(map.IsFieldOpen||map.IsWorldSelectionOpen)&&!map.IsModalOpen,"Retry must restore the completed journey's usable map, without onboarding.",4);
+                Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.Zero);Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(2));
+                Assert.That(session.Progress.Coins,Is.EqualTo(137));Assert.That(session.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
+                Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+            }
+            finally
+            {
+                if(root!=null)field.SetValue(root,null);
+                if(Directory.Exists(blocked))Directory.Delete(blocked);
+                foreach(var file in Directory.GetFiles(directory))File.Delete(file);Directory.Delete(directory);
+            }
+        }
         [UnityTest] public IEnumerator BlockedInitialWorldSaveShowsRecoveryAndCanRetryWithoutRepeatingSelections()
         {
             SaveFixture(JourneyOnboardingStage.Introduction);string profile=File.ReadAllText(ProfilePath);
@@ -26,9 +55,14 @@ namespace Aevareth.Tests.PlayMode
                 yield return Launch();
                 yield return WaitFor(()=>Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene.IsValid()&&b.name=="Retry Journey Save"&&b.gameObject.activeInHierarchy),"An initial world-write failure needs an accessible recovery action.",4);
                 Assert.That(root.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Introduction));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+                Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False,"Uncommitted first-world initialization must remain on recovery, not start the story.");
                 Directory.Delete(blocked);yield return Click(FindButton("Retry Journey Save"));
                 yield return WaitFor(()=>Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying==true,"Restored storage must resume the full pending story.",4);
                 Assert.That(File.Exists(blocked),Is.True);Assert.That(root.SavedProfile.StarterId,Is.EqualTo("aquafin"));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+                var commerce=CommerceCatalog.Load();var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>();
+                Assert.That(root.World.Progress.GetItemCount(ItemIds.Prism(MapElement.Water)),Is.EqualTo(GameBalance.Current.FreePrismFloor));
+                Assert.That(root.World.TryInitializeAdventure(RealmAdventureCatalog.Load(),commerce,"aquafin",catalog),Is.True,root.World.LastError);
+                Assert.That(root.World.Progress.GetItemCount(ItemIds.Prism(MapElement.Water)),Is.EqualTo(GameBalance.Current.FreePrismFloor),"Retrying initialization must not duplicate its first-bond kit.");
             }
             finally
             {

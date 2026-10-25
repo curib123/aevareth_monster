@@ -136,7 +136,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave), "Inspecting or choosing a locked world must not change initialized companion progress.");
         }
 
-        [UnityTest]
+        // This isolated cold-start case observed 194 seconds of scene activation before input.
+        // Keep normal 12-second interaction waits; only the framework's total case budget changes.
+        [UnityTest, Timeout(240000)]
         public IEnumerator FieldJournalAndGuideKeepWayfindingReadOnlyAndCurrentActionDispatchesOnce()
         {
             yield return OpenMap();
@@ -166,8 +168,8 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => !field.Scroll.enabled, "Journal must pause field browsing.");
             Assert.That(field.Scroll.enabled, Is.False);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
-            yield return Click(FindButton("MapMaybeLaterButton"));
-            yield return null;
+            yield return Click(VisibleLegacyRouteRealmCloseButton());
+            yield return WaitFor(() => !screen.IsModalOpen, "The Journey Journal must release the original field after native Close.");
             Assert.That(screen.IsModalOpen, Is.False);
             yield return Click(FindButton("FieldExplorationButton"));
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id,entry.Id), Is.True);
@@ -217,8 +219,18 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsFieldOpen, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
-            Assert.That(FindButton("WorldSelectionHomeButton", false).interactable, Is.False);
-            Assert.That(FindButton("WorldSelectionCompanionsButton", false).interactable, Is.False);
+            Assert.That(FindButton("WorldNode_" + first.Id, false).IsInteractable(), Is.False);
+            Assert.That(FindButton("WorldSelectionExploreButton", false).IsInteractable(), Is.False);
+            Assert.That(FindButton("Realm Journal Button", false).IsInteractable(), Is.False);
+            Assert.That(selection.Scroll.enabled, Is.False);
+            Assert.That(screen.CanOpenCommerce, Is.False);
+            Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button => button.gameObject.scene == SceneManager.GetActiveScene() &&
+                (button.name == "WorldSelectionHomeButton" || button.name == "WorldSelectionCompanionsButton") && button.gameObject.activeInHierarchy), Is.False,
+                "Retired footer scaffolding is not a visible travel control.");
+            screen.GoHome(); screen.OpenCodex();
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(MapPath));
+            Assert.That(screen.IsSelectingWorld, Is.True); Assert.That(screen.IsModalOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
             screen.enabled = false;
             yield return null;
             Assert.That(screen.IsSelectingWorld, Is.False);
@@ -236,7 +248,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator GuardianVictoryUnlocksTheNextWorldAndCompletedWorldsCanBeRevisited()
         {
-            yield return OpenMap();
+            // This fixture proves native unlock/revisit behavior, not a level-one boss balance claim.
+            const int veteranLevel = 40;
+            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
+            yield return OpenMap(legacyRoute: true);
             MapDefinition grass = CurrentMapScreen().CurrentMap;
             MapDefinition water = WorldMaps().Single(map => map.Element == MapElement.Water);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.False);
@@ -247,6 +262,8 @@ namespace Aevareth.Tests.PlayMode
             yield return ClickNodeAndWait(guardian);
             yield return Click(FindButton("MapBattleButton"));
             yield return WaitForScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(veteranLevel));
+            Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(guardian.Level));
             yield return WinCurrentBattle();
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
@@ -339,14 +356,16 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: true);
             MapDefinition map = CurrentMapScreen().CurrentMap;
             Assert.That(map.Nodes, Has.Length.GreaterThan(22));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(24));
-            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && !node.Legendary), Is.EqualTo(3));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && node.Legendary), Is.EqualTo(1));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && node.Id.Contains("-act-")), Is.EqualTo(6));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.EqualTo(2));
-            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.EqualTo(2));
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory && !node.Id.StartsWith("adv-", StringComparison.Ordinal)), Is.EqualTo(2));
             var positions = map.Nodes.ToDictionary(node => node.Id,
                 node => SceneComponent<AdventureFieldView>().GetNodePosition(node.Id));
             string[] mainIds = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
@@ -414,7 +433,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: true);
             AppRoot root = AppRoot.Instance;
             MapDefinition map = CurrentMapScreen().CurrentMap;
             MapNodeDefinition entry = EntryNode(map);
@@ -499,12 +518,18 @@ namespace Aevareth.Tests.PlayMode
             BattleState state = CurrentBattleScreen().State;
             Assert.That(state, Is.Not.Null);
             Assert.That(FindButton("BattleCaptureButton", false).interactable, Is.False);
+            var captureItems=CommerceCatalog.Load().Items.Where(item=>item.IsPrism).ToArray();
+            var captureStock=captureItems.Select(item=>AppRoot.Instance.World.Progress.GetItemCount(item.Id)).ToArray();
+            int captureTurn=state.TurnNumber;
             int initialPlayerHp = state.PlayerHp;
             int initialEnemyHp = state.EnemyHp;
             yield return Click(FindButton("BattleCaptureButton", false), false);
             Assert.That(state.PlayerHp, Is.EqualTo(initialPlayerHp));
             Assert.That(state.EnemyHp, Is.EqualTo(initialEnemyHp));
             Assert.That(state.Captured, Is.False);
+            Assert.That(SceneComponent<BattleItemView>().IsOpen,Is.False);
+            Assert.That(captureItems.Select(item=>AppRoot.Instance.World.Progress.GetItemCount(item.Id)),Is.EqualTo(captureStock));
+            Assert.That(state.TurnNumber,Is.EqualTo(captureTurn));
 
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitForBattleAction();
@@ -550,58 +575,59 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator PointerWildCaptureEitherSavesTheSpeciesOrRetaliatesBeforeRetreat()
         {
-            yield return OpenMap();
-            MapDefinition map = CurrentMapScreen().CurrentMap;
-            MapNodeDefinition wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
-            CompleteRequirements(map, wild, new HashSet<string>());
-            MoveFixtureToNode(map, wild);
-            yield return ReloadExploration();
-            yield return ClickNodeAndWait(wild);
-            EncounterContext encounter = AppRoot.Instance.World.Encounter;
-            yield return Click(FindButton("MapBattleButton"));
-            yield return WaitForScene(BattlePath);
-            BattleState state = CurrentBattleScreen().State;
-            int playerHp = state.PlayerHp;
-            int enemyHp = state.EnemyHp;
-            yield return Click(FindButton("BattleCaptureButton"));
-            yield return WaitForBattleAction();
-
-            // Capture has a random outcome in the live view. Both outcomes must preserve their rules;
-            // deterministic successful and failed captures are covered separately in EditMode.
-            Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
-            if (state.Captured)
+            yield return OpenWildBattle(MapElement.Grass);
+            WorldSession world=AppRoot.Instance.World;EncounterContext encounter=world.Encounter;
+            string mapId=encounter.Map.Id,nodeId=encounter.Node.Id,enemyId=encounter.Enemy.Id;
+            BattleState state=CurrentBattleScreen().State;var catalog=CommerceCatalog.Load();
+            var prism=catalog.Items.First(item=>item.IsPrism&&world.Progress.GetItemCount(item.Id)>0);
+            int quantity=world.Progress.GetItemCount(prism.Id),turn=state.TurnNumber,enemyHp=state.EnemyHp;
+            Assert.That(CurrentBattleScreen().PrismCaptureChance(prism),Is.GreaterThan(0));
+            yield return Click(FindButton("BattleCaptureButton"));Assert.That(SceneComponent<BattleItemView>().IsPrismSelection,Is.True);
+            yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
+            Assert.That(SceneComponent<BattleItemView>().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("% capture chance")),Is.True);
+            yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();
+            Assert.That(state.TurnNumber,Is.EqualTo(turn+1));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
+            Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
+            Assert.That(FindText("BattleMessage").text,Is.EqualTo(state.LastMessage));Assert.That(state.LastMessage,Is.Not.Empty);
+            Assert.That(state.EnemyHp,Is.EqualTo(enemyHp),"A Prism attempt does not damage the wild monster.");
+            bool captured=state.Captured;
+            yield return UiAuditRecorder.Capture(captured?"realm-prism-attempt-success":"realm-prism-attempt-failure");
+            if(captured)
             {
-                Assert.That(state.Victory && state.IsOver, Is.True);
-                WorldProgress saved = new WorldSession(WorldPath).Progress;
-                Assert.That(saved.CapturedMonsterIds, Does.Contain(encounter.Enemy.Id));
-                Assert.That(saved.HasCompleted(map.Id, wild.Id), Is.True);
+                Assert.That(state.Victory&&state.IsOver,Is.True);var saved=new WorldSession(WorldPath).Progress;
+                Assert.That(saved.CapturedMonsterIds,Does.Contain(enemyId));Assert.That(saved.HasCompleted(mapId,nodeId),Is.True);
             }
             else
             {
-                Assert.That(state.PlayerHp, Is.EqualTo(Math.Max(0, playerHp - state.LastEnemyDamage - state.LastEnemyPoisonDamage)));
-                Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
-                if (!state.IsOver)
+                Assert.That(state.LastEnemyActed,Is.True);Assert.That(world.Progress.HasCompleted(mapId,nodeId),Is.False);
+                if(!state.IsOver)
                 {
-                    Assert.That(AppRoot.Instance.World.Encounter, Is.SameAs(encounter));
-                    yield return Click(FindButton("BattleRetreatButton"));
-                    yield return WaitForBattleAction();
+                    int hp=state.PlayerHp,remainingEnemyHp=state.EnemyHp,savedTurn=state.TurnNumber;
+                    yield return DestroyAppRoots();yield return SceneManager.LoadSceneAsync(MapPath);yield return WaitForScene(BattlePath);
+                    world=AppRoot.Instance.World;state=CurrentBattleScreen().State;
+                    Assert.That(state.PlayerHp,Is.EqualTo(hp));Assert.That(state.EnemyHp,Is.EqualTo(remainingEnemyHp));Assert.That(state.TurnNumber,Is.EqualTo(savedTurn));
+                    Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));Assert.That(world.Encounter.Node.Id,Is.EqualTo(nodeId));
+                    yield return Click(FindButton("BattleRetreatButton"));yield return WaitForBattleAction();
                 }
             }
             yield return Click(FindButton("BattleReturnButton"));
-            yield return WaitForScene(MapPath);
-            if (CurrentMapScreen().IsWorldUnlockOpen)
+            if(captured)
             {
-                yield return Click(FindButton("WorldUnlockSkipButton"));
-                yield return null;
+                yield return WaitForScene(MapPath);yield return DestroyAppRoots();yield return LoadScene(HomePath);
+                Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(card=>card.Monster!=null&&card.Monster.Id==enemyId),Is.EqualTo(1),"A real accepted capture survives reload without duplicate species cards.");
+                Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             }
-            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(map.Id));
-            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            else
+            {
+                yield return WaitForScene(state.PlayerHp<=0?HomePath:MapPath);
+                Assert.That(AppRoot.Instance.World.Encounter,Is.Null);Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
+            }
         }
 
         [UnityTest]
         public IEnumerator PointerRegionSwitchChangesArtAndFiveSpeciesPoolsAndRestoresTheSavedRegion()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: true);
             var maps = new List<MapDefinition>();
             foreach (MapElement element in VerticalMapElements)
             {
@@ -1106,7 +1132,7 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteFor(MapElement element)
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: element != MapElement.Grass);
             yield return EnterElementWorld(element);
             WorldMapScreen screen = CurrentMapScreen();
             AdventureFieldView field = SceneComponent<AdventureFieldView>();
@@ -1334,7 +1360,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator EveryExplorationBiomeKeepsTerrainStopsAndAvatarInOneUndistortedGuidedFieldFor(MapElement element)
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: element != MapElement.Grass);
             yield return EnterElementWorld(element);
             WorldMapScreen screen = CurrentMapScreen();
             MapDefinition map = screen.CurrentMap;
@@ -1391,65 +1417,18 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator MapMonstersSelectionPersistsAndCollectionCancelPreservesTheOpenField()
+        public IEnumerator MapReturnsHomeForInlineCompanionSelectionAndPreservesTheSavedFieldLocation()
         {
-            File.WriteAllText(WorldPath, "{\"version\":2,\"capturedMonsterIds\":[\"aquafin\"]}");
-            _keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return OpenMap();
-            WorldMapScreen screen = CurrentMapScreen();
-            MapDefinition map = screen.CurrentMap;
-            WorldSession session = AppRoot.Instance.World;
-            MapNodeDefinition entry = session.GetCurrentNode(map);
-            string profileBefore = File.ReadAllText(ProfilePath);
-            int coinsBefore = session.Progress.Coins;
-            yield return OpenWorldCompanions();
-            Assert.That(screen.IsModalOpen, Is.True);
-            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
-            Assert.That(FindButton("WorldSelectionExploreButton", false).interactable, Is.False);
-            Sprite starterArt = FindButton("Companion_flampio").transform.Find("Portrait").GetComponent<Image>().sprite;
-            Sprite capturedArt = FindButton("Companion_aquafin").transform.Find("Portrait").GetComponent<Image>().sprite;
-            Assert.That(capturedArt, Is.Not.Null, "The map collection must include an owned companion from another biome.");
-            yield return Click(FindButton("Companion_aquafin"));
-            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
-            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
-            Assert.That(session.Progress.Coins, Is.EqualTo(coinsBefore));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
-            yield return Click(FindButton("CloseCompanionsButton"));
-            Assert.That(screen.IsModalOpen || screen.IsFieldOpen, Is.False);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldNode_" + map.Id).gameObject));
-
-            yield return Click(FindButton("WorldSelectionExploreButton"));
-            yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "The selected world must open exploration.");
-            AdventureFieldView field = SceneComponent<AdventureFieldView>();
-            Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId, Is.EqualTo("aquafin"));
-            ScrollRect scroll = FindComponent<ScrollRect>("Exploration Field Viewport");
-            yield return ScrollAt(scroll, 120f);
-            RectTransform hero = FindComponent<RectTransform>("Field Player");
-            Vector2 heroBeforeCollection = hero.anchoredPosition;
-            Vector2 fieldScrollBeforeCollection = scroll.content.anchoredPosition;
-            // This same presenter is also callable while exploration is open; its map tab is behind the field.
-            screen.OpenCompanions();
-            yield return null;
-            Assert.That(screen.IsFieldOpen && screen.IsModalOpen, Is.True);
-            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
-            yield return Click(FindButton("Companion_flampio"));
-            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("flampio"));
-            yield return PressCollectionKey(Key.Escape);
-            Assert.That(screen.IsModalOpen, Is.False);
-            Assert.That(screen.IsFieldOpen, Is.True,
-                "The collection's cancel input must close its own modal and preserve exploration.");
-            Assert.That(screen.CurrentMap, Is.SameAs(map));
-            Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
-            Assert.That(Vector2.Distance(hero.anchoredPosition, heroBeforeCollection), Is.LessThan(0.001f));
-            Assert.That(Vector2.Distance(scroll.content.anchoredPosition, fieldScrollBeforeCollection), Is.LessThan(0.01f));
-            Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId, Is.EqualTo("flampio"));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
-            AssertFieldOwnsFocus(field);
-            screen.OpenCompanions();
-            yield return null;
-            SceneComponent<CompanionCollectionView>().Close();
-            AssertFieldOwnsFocus(field);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            File.WriteAllText(WorldPath,"{\"version\":2,\"capturedMonsterIds\":[\"aquafin\"]}");yield return OpenMap();
+            var map=CurrentMapScreen().CurrentMap;string mapId=map.Id,nodeId=AppRoot.Instance.World.Progress.GetCurrentNodeId(map.Id),profile=File.ReadAllText(ProfilePath);int coins=AppRoot.Instance.World.Progress.Coins;
+            AssertRetiredUiUnavailable("FieldCompanionsButton","WorldSelectionCompanionsButton");
+            yield return Click(CurrentVisibleUi<Button>(CurrentMapScreen().IsFieldOpen?"FieldHomeButton":"WorldSelectionHomeButton"));yield return WaitForScene(HomePath);
+            AssertRetiredUiUnavailable("CompanionsButton");yield return RevealCurrentHomeCard("aquafin");yield return SelectCurrentHomeCardWithPointer("aquafin");
+            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo("aquafin"));
+            yield return Click(FindButton("ExploreButton"));yield return WaitForScene(MapPath);yield return EnterWorld(mapId);
+            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId(mapId),Is.EqualTo(nodeId));
+            Assert.That(AppRoot.Instance.World.Progress.ActiveMonsterId,Is.EqualTo("aquafin"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(coins));
+            Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));AssertFieldOwnsFocus(SceneComponent<AdventureFieldView>());
         }
 
         private static IEnumerator RevealFieldNode(MapNodeDefinition node)
@@ -1500,7 +1479,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator PointerBossEncounterDisablesCaptureAndRetreatPreservesItsSavedLocation()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: true);
             MapDefinition map = CurrentMapScreen().CurrentMap;
             MapNodeDefinition boss = map.Nodes.First(node => node.Trigger == NodeTrigger.Boss);
             CompleteRequirements(map, boss, new HashSet<string>());
@@ -1538,23 +1517,20 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator HomeCollectionOpensForStarterAndRestoresNavigationWhenClosed()
+        public IEnumerator HomeInlineCollectionOpensGrowthAndRestoresNavigationWhenClosed()
         {
-            yield return LoadScene(HomePath);
-            string profileBefore = File.ReadAllText(ProfilePath);
-            yield return Click(FindButton("CompanionsButton"));
-
-            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.True);
-            Assert.That(FindButton("Companion_flampio", false).isActiveAndEnabled, Is.True);
-            Assert.That(FindButton("ExploreButton", false).interactable, Is.False,
-                "Opening the collection must block navigation behind the modal.");
-            yield return Click(FindButton("CloseCompanionsButton"));
-
-            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.False);
-            Assert.That(FindButton("ExploreButton").interactable, Is.True);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore),
-                "Browsing companions must leave the original starter and identity unchanged.");
+            yield return LoadScene(HomePath);string profile=File.ReadAllText(ProfilePath),saved=File.ReadAllText(WorldPath);
+            AssertRetiredUiUnavailable("CompanionsButton");var home=SceneComponent<HomeScreen>();
+            Assert.That(CurrentHomeCard("flampio").gameObject.activeInHierarchy,Is.True);
+            yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
+            Assert.That(home.CollectionView.TrainingView.IsOpen&&home.IsCollectionOpen,Is.True);
+            Assert.That(home.CollectionView.IsOpen,Is.False,"The supported detail route opens Growth directly above the inline collection.");
+            Assert.That(FindButton("ExploreButton",false).interactable,Is.False);
+            Assert.That(CurrentHomeCard("flampio").GetComponent<Button>().interactable,Is.False);
+            yield return Click(FindButton("CloseCompanionTrainingButton"));
+            Assert.That(home.IsCollectionOpen,Is.False);Assert.That(FindButton("ExploreButton").interactable,Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CurrentVisibleUi<Button>("Companion Nameplate").gameObject));
+            Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
 
         [UnityTest]
@@ -1599,7 +1575,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(label.text, Is.EqualTo("Bramblekin"));
             Assert.That(condition.text, Does.Contain("Lv. 40").And.Contain("Ready"));
             int maximum = AppRoot.Instance.World.Progress.GetMonsterStats(card.Monster).MaxHp;
-            Assert.That(health.text, Does.Contain(maximum + " / " + maximum + " HP").And.Contain("Fully recovered"));
+            Assert.That(health.text, Is.EqualTo(maximum + " / " + maximum + " HP"));
             foreach (Text text in new[] { label, condition, health })
             {
                 Assert.That(text.isActiveAndEnabled, Is.True);
@@ -1647,16 +1623,14 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator HomeCollectionClosesWithEscapeWithoutChangingProgress()
+        public IEnumerator HomeGrowthClosesWithEscapeWithoutChangingProgress()
         {
-            _keyboard = InputSystem.AddDevice<Keyboard>(); yield return LoadScene(HomePath);
-            string saved = File.ReadAllText(WorldPath);
-            yield return Click(FindButton("CompanionsButton"));
-            Assert.That(Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen, Is.True);
-            yield return PressCollectionKey(Key.Escape);
-            Assert.That(Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen, Is.False);
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
-            Assert.That(Object.FindAnyObjectByType<HomeHubScreen>().IsSanctuary, Is.False);
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath);
+            AssertRetiredUiUnavailable("CompanionsButton");yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
+            Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
+            yield return PressCollectionKey(Key.Escape);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CurrentVisibleUi<Button>("Companion Nameplate").gameObject));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(SceneComponent<HomeHubScreen>().IsSanctuary,Is.False);
         }
 
         [UnityTest]
@@ -1694,13 +1668,12 @@ namespace Aevareth.Tests.PlayMode
             string profileBefore = File.ReadAllText(ProfilePath);
 
             yield return LoadScene(HomePath);
-            yield return Click(FindButton("CompanionsButton"));
-            yield return Click(FindButton("Companion_" + captured.Id));
+            AssertRetiredUiUnavailable("CompanionsButton");
+            yield return RevealCurrentHomeCard(captured.Id);yield return SelectCurrentHomeCardWithPointer(captured.Id);
             Assert.That(FindText("StarterName").text, Is.EqualTo(captured.DisplayName));
             Assert.That(FindImage("Starter Portrait").sprite, Is.SameAs(captured.Front));
             Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(captured.Id));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
-            yield return Click(FindButton("CloseCompanionsButton"));
 
             yield return DestroyAppRoots();
             yield return LoadScene(HomePath);
@@ -1719,7 +1692,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("MapBattleButton"));
             yield return WaitForScene(BattlePath);
 
-            int capturedLevel = MonsterGrowth.ClampLevel(wild.Level);
+            int capturedLevel = AppRoot.Instance.World.Progress.GetMonsterLevel(captured.Id);
             Assert.That(CurrentBattleScreen().State, Is.Not.Null,
                 "The selected companion must enter a live battle. Result: " + FindText("ResultTitle").text +
                 " / " + FindText("ResultDescription").text);
@@ -1728,7 +1701,7 @@ namespace Aevareth.Tests.PlayMode
                 Is.SameAs(captured.GetBackForLevel(capturedLevel)));
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(capturedLevel));
             Assert.That(CurrentBattleScreen().State.PlayerMaxHp,
-                Is.EqualTo(MonsterGrowth.ScaleMaxHp(captured.MaxHp, capturedLevel)));
+                Is.EqualTo(AppRoot.Instance.World.Progress.GetMonsterStats(captured).MaxHp));
             int enemyHp = CurrentBattleScreen().State.EnemyHp;
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitForBattleAction();
@@ -1742,42 +1715,38 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator CollectionScrollAndKeyboardSelectionStayInsideTheModalAndCancelRestoresFocus()
+        public IEnumerator InlineCollectionScrollAndKeyboardSelectionRevealEveryOwnedCompanionAndGrowthRestoresFocus()
         {
-            File.WriteAllText(WorldPath, "{\"version\":2,\"capturedMonsterIds\":[" +
-                "\"aquafin\",\"barkskip\",\"bramblekin\",\"broncalf\",\"emberlyn\",\"glovik\"," +
-                "\"leafkit\",\"mantarill\",\"mosshellet\",\"pyrekit\",\"rillkit\",\"ringcoil\"," +
-                "\"tideclaw\",\"tuskroot\"]}");
-            _keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return LoadScene(HomePath);
-            yield return Click(FindButton("CompanionsButton"));
-            ScrollRect scroll = FindComponent<ScrollRect>("CompanionCollectionScroll");
-            Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height));
-            Vector2 before = scroll.content.anchoredPosition;
-            yield return ScrollAt(scroll, -1200f);
-            Assert.That((scroll.content.anchoredPosition - before).sqrMagnitude, Is.GreaterThan(1f),
-                "Wheel input must scroll the collection even over its interactive rows.");
-
-            // Walk every row through the actual UI navigation bindings; the last row starts offscreen.
-            EventSystem.current.SetSelectedGameObject(FindButton("Companion_flampio").gameObject);
-            yield return null;
-            for (int index = 0; index < 14; index++)
-                yield return PressCollectionKey(Key.DownArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion_tuskroot").gameObject));
-            var row = (RectTransform)FindButton("Companion_tuskroot").transform;
-            Vector3 centerInViewport = scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
-            Assert.That(scroll.viewport.rect.Contains(centerInViewport), Is.True,
-                "Keyboard focus must reveal an offscreen companion.");
-            yield return PressCollectionKey(Key.Enter);
-            Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo("tuskroot"));
-            yield return PressCollectionKey(Key.Escape);
-            Assert.That(FindObject("CompanionCollectionModal").activeInHierarchy, Is.False);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("CompanionsButton").gameObject));
-
-            yield return Click(FindButton("CompanionsButton"));
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion_tuskroot").gameObject));
-            yield return Click(FindButton("CloseCompanionsButton"));
-            Assert.That(FindButton("ExploreButton").interactable, Is.True);
+            File.WriteAllText(WorldPath,"{\"version\":2,\"capturedMonsterIds\":[\"aquafin\",\"barkskip\",\"bramblekin\",\"broncalf\",\"emberlyn\",\"glovik\",\"leafkit\",\"mantarill\",\"mosshellet\",\"pyrekit\",\"rillkit\",\"ringcoil\",\"tideclaw\",\"tuskroot\"]}");
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);AssertRetiredUiUnavailable("CompanionsButton");
+            var scroll=CurrentVisibleUi<ScrollRect>("Monster Collection");Assert.That(scroll.horizontal,Is.True);Assert.That(scroll.content.rect.width,Is.GreaterThan(scroll.viewport.rect.width));
+            // A middle UI offset leaves room in both wheel directions; no game/save state is changed.
+            scroll.StopMovement();scroll.horizontalNormalizedPosition=.5f;Canvas.ForceUpdateCanvases();yield return null;scroll.StopMovement();
+            var canvas=scroll.GetComponentInParent<Canvas>();Vector2 wheelPoint=Vector2.zero;bool hasWheelTarget=false;string hitName=string.Empty;
+            foreach(var fraction in new[]{new Vector2(.5f,.5f),new Vector2(.25f,.25f),new Vector2(.75f,.25f),new Vector2(.25f,.75f),new Vector2(.75f,.75f)})
+            {
+                var rect=scroll.viewport.rect;Vector2 candidate=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,scroll.viewport.TransformPoint(new Vector3(rect.xMin+rect.width*fraction.x,rect.yMin+rect.height*fraction.y,0)));
+                var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=candidate},hits);
+                if(hits.Count==0||ExecuteEvents.GetEventHandler<IScrollHandler>(hits[0].gameObject)!=scroll.gameObject)continue;
+                wheelPoint=candidate;hitName=hits[0].gameObject.name;hasWheelTarget=true;break;
+            }
+            Assert.That(hasWheelTarget,Is.True,"The actual inline viewport must expose a native ScrollRect wheel handler.");
+            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint});yield return null;
+            Vector2 before=scroll.content.anchoredPosition;string wheelSave=File.ReadAllText(WorldPath);
+            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint,scroll=new Vector2(0,120f)});yield return null;
+            InputSystem.QueueStateEvent(_mouse,new MouseState{position=wheelPoint});yield return null;scroll.StopMovement();yield return null;
+            TestContext.WriteLine("INLINE_WHEEL hit="+hitName+" before="+before+" after="+scroll.content.anchoredPosition+" enabled="+scroll.enabled+" sensitivity="+scroll.scrollSensitivity);
+            Assert.That((scroll.content.anchoredPosition-before).sqrMagnitude,Is.GreaterThan(1),"Native wheel input browses the horizontal inline collection.");
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(wheelSave),"Native collection wheel browsing is read-only.");
+            var cards=scroll.content.GetComponentsInChildren<MonsterRestCard>();Assert.That(cards.Length,Is.EqualTo(15));
+            EventSystem.current.SetSelectedGameObject(cards[0].gameObject);yield return null;
+            for(int i=1;i<cards.Length;i++){yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cards[i].gameObject));}
+            var last=cards.Last();var row=(RectTransform)last.transform;Vector3 center=scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
+            Assert.That(scroll.viewport.rect.Contains(center),Is.True,"Directional focus reveals the last owned companion.");
+            yield return PressCollectionKey(Key.Enter);Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo(last.Monster.Id));
+            yield return Click(last.DetailsButton);Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
+            yield return PressCollectionKey(Key.Escape);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.DetailsButton.gameObject));Assert.That(FindButton("ExploreButton").interactable,Is.True);
         }
 
         [UnityTest]
@@ -1808,9 +1777,9 @@ namespace Aevareth.Tests.PlayMode
                 string label = string.Join(" ", FindButton("BattleMoveButton" + index)
                     .GetComponentsInChildren<Text>().Select(text => text.text));
                 Assert.That(label, Does.Contain(state.Skills[index].DisplayName));
-                Assert.That(label, Does.Contain(state.Skills[index].MaxUses + "/" + state.Skills[index].MaxUses));
-                Assert.That(FindButton("BattleMoveButton" + index).GetComponentsInChildren<Text>()
-                    .Count(text => !string.IsNullOrEmpty(text.text)), Is.EqualTo(2), "Cards show only name and live uses while ready.");
+                var card=FindButton("BattleMoveButton"+index).GetComponent<SkillCardPanel>();Assert.That(card,Is.Not.Null);Assert.That(card.Skill,Is.SameAs(state.Skills[index]));
+                Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo(state.GetSkillUses(index)+" / "+state.Skills[index].MaxUses+" uses"));
+                Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Ready"));Assert.That(card.Icon.enabled,Is.True);
             }
             int damage = state.PreviewSkillDamage(1);
             yield return Click(FindButton("BattleMoveButton1"));
@@ -1842,26 +1811,18 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator InlineBattleNavigationReachesAllCardsAndVisibleActions()
+        public IEnumerator InlineBattleNavigationReachesAllTwoByTwoCardsAndVisibleActions()
         {
-            _keyboard=InputSystem.AddDevice<Keyboard>();
-            yield return OpenWildBattle(MapElement.Grass);
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return OpenWildBattle(MapElement.Grass);
             EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
-            yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
-            for (int i=1;i<4;i++)
-            {
-                yield return PressCollectionKey(Key.RightArrow);
-                Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton"+i).gameObject));
-            }
-            yield return PressCollectionKey(Key.DownArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));
-            yield return PressCollectionKey(Key.LeftArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
-            yield return PressCollectionKey(Key.LeftArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
-            yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
+            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton1").gameObject));
+            yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton3").gameObject));
+            yield return PressCollectionKey(Key.LeftArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton2").gameObject));
+            yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
+            yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));
+            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton3").gameObject));
             Assert.That(CurrentBattleScreen().State.TurnNumber,Is.Zero);
         }
 
@@ -1906,7 +1867,8 @@ namespace Aevareth.Tests.PlayMode
             {
                 var button=FindButton("BattleMoveButton"+i,false);
                 Assert.That(button.gameObject.activeInHierarchy,Is.True); Assert.That(button.interactable,Is.False);
-                Assert.That(button.GetComponentsInChildren<Text>().Single(t=>t.name=="SkillAvailability").text,Does.Contain("EMPTY"));
+                Assert.That(button.GetComponent<SkillCardPanel>().GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Depleted").And.Contain("Rest"));
+                Assert.That(button.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo("0 / "+state.Skills[i].MaxUses+" uses"));
             }
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.Zero);
             yield return Click(FindButton("BattleRetreatButton")); yield return WaitForBattleAction();
@@ -1951,6 +1913,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle()
         {
+            int initialExperience=MonsterGrowth.ExperienceForLevel(2)-1;
+            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]}");
             yield return OpenWildBattle(MapElement.Grass);
             BattleScreen screen = CurrentBattleScreen();
             BattleState firstBattle = screen.State;
@@ -1959,29 +1923,30 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1));
             Assert.That(firstBattle.EnemyLevel, Is.EqualTo(MonsterGrowth.ClampLevel(encounter.Level)));
             Assert.That(firstBattle.EnemyMaxHp,
-                Is.EqualTo(MonsterGrowth.ScaleMaxHp(encounter.Enemy.MaxHp, encounter.Level)));
-            int reward = MonsterGrowth.RewardExperience(encounter.Level, false, false);
+                Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Enemy,encounter.Level,encounter.Node.Strategy,encounter.Node.DifficultyTier).MaxHp));
+            int reward = MonsterGrowth.RewardExperience(encounter.Level, false, false,firstBattle.PlayerLevel);
+            int afterFirst=initialExperience+reward;
             int coinsBefore = AppRoot.Instance.World.Progress.Coins;
             string profileBefore = File.ReadAllText(ProfilePath);
             yield return WinCurrentBattle();
             Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1), "A battle keeps its starting stat snapshot.");
             WorldProgress saved = new WorldSession(WorldPath).Progress;
-            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(reward));
-            int newLevel = MonsterGrowth.LevelFromExperience(reward);
+            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst));
+            int newLevel = MonsterGrowth.LevelFromExperience(afterFirst);
             Assert.That(newLevel, Is.GreaterThan(1));
             Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("+" + reward + " XP"));
             Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("LEVEL UP!"));
             yield return WaitFor(() => FindText("BattleGrowthProgress").text.StartsWith("XP "), "Committed XP must finish filling across the level boundary.");
             Assert.That(FindText("BattleGrowthProgress").text,
-                Is.EqualTo("XP " + MonsterGrowth.ExperienceIntoLevel(reward) + " / " + MonsterGrowth.ExperienceToNextLevel(reward)));
+                Is.EqualTo("XP " + MonsterGrowth.ExperienceIntoLevel(afterFirst) + " / " + MonsterGrowth.ExperienceToNextLevel(afterFirst)));
             RectTransform fill = FindComponent<RectTransform>("Battle XP Fill");
-            Assert.That(fill.anchorMax.x, Is.EqualTo((float)MonsterGrowth.ExperienceIntoLevel(reward) /
-                MonsterGrowth.ExperienceToNextLevel(reward)).Within(0.001f));
+            Assert.That(fill.anchorMax.x, Is.EqualTo((float)MonsterGrowth.ExperienceIntoLevel(afterFirst) /
+                MonsterGrowth.ExperienceToNextLevel(afterFirst)).Within(0.001f));
             screen.enabled = false;
             yield return null;
             screen.enabled = true;
             yield return null;
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(reward));
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst));
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
@@ -1989,37 +1954,35 @@ namespace Aevareth.Tests.PlayMode
                 yield return Click(FindButton("WorldUnlockSkipButton"));
                 yield return null;
             }
-            yield return OpenWorldCompanions();
-            Button row = FindButton("Companion_flampio");
-            Assert.That(row.transform.Find("Name").GetComponent<Text>().text, Does.Contain("Lv. " + newLevel));
-            Assert.That(row.transform.Find("Stats").GetComponent<Text>().text, Does.Contain("XP "));
-            yield return Click(FindButton("CloseCompanionsButton"));
+            yield return Click(CurrentVisibleUi<Button>(CurrentMapScreen().IsFieldOpen?"FieldHomeButton":"WorldSelectionHomeButton"));yield return WaitForScene(HomePath);
+            AssertRetiredUiUnavailable("CompanionsButton");var row=CurrentHomeCard("flampio");
+            Assert.That(string.Join(" ",row.GetComponentsInChildren<Text>().Select(t=>t.text)),Does.Contain("Lv. "+newLevel));
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"),Is.EqualTo(afterFirst));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
 
             yield return DestroyAppRoots();
             yield return LoadScene(HomePath);
-            yield return Click(FindButton("CompanionsButton"));
-            Assert.That(FindButton("Companion_flampio").transform.Find("Name").GetComponent<Text>().text,
-                Does.Contain("Lv. " + newLevel));
-            yield return Click(FindButton("CloseCompanionsButton"));
+            AssertRetiredUiUnavailable("CompanionsButton");
+            Assert.That(string.Join(" ",CurrentHomeCard("flampio").GetComponentsInChildren<Text>().Select(t=>t.text)),Does.Contain("Lv. "+newLevel));
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
             Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
             yield return OpenWildBattle(MapElement.Grass);
             BattleState replay = CurrentBattleScreen().State;
             Assert.That(replay.PlayerLevel, Is.EqualTo(newLevel));
             Assert.That(replay.PlayerMaxHp, Is.GreaterThan(firstBattle.PlayerMaxHp));
+            int repeatReward=MonsterGrowth.RewardExperience(replay.EnemyLevel,false,false,replay.PlayerLevel);
             yield return WinCurrentBattle();
             saved = new WorldSession(WorldPath).Progress;
-            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(reward * 2));
-            Assert.That(saved.Coins, Is.EqualTo(coinsBefore + encounter.Node.RewardCoins),
-                "Training replays award XP while one-time location coins stay one-time.");
+            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst+repeatReward));
+            Assert.That(saved.Coins, Is.EqualTo(coinsBefore + encounter.Node.RewardCoins + GameBalance.Current.RepeatCoins(false,false)),
+                "Replays grant configured repeat coins/participant EXP while authored location rewards remain once-only.");
         }
 
         [UnityTest]
         public IEnumerator FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce()
         {
             yield return OpenWildBattle(MapElement.Grass);
-            int reward = MonsterGrowth.RewardExperience(AppRoot.Instance.World.Encounter.Level, false, false);
+            int reward = MonsterGrowth.RewardExperience(AppRoot.Instance.World.Encounter.Level, false, false,AppRoot.Instance.World.Progress.GetMonsterLevel("flampio"));
             BattleScreen screen=CurrentBattleScreen(); BattleState state=screen.State;
             screen.enabled=false;
             // Prepare a terminal domain snapshot without the presenter committing it immediately.
@@ -2149,6 +2112,9 @@ namespace Aevareth.Tests.PlayMode
         {
             if (AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id)) return;
             CompleteRequirements(map, node, visiting);
+            if (node.Id == "guardian")
+                Assert.That(PostgameRules.IsLegacy(AppRoot.Instance.World.Progress), Is.True,
+                    "Legacy presentation helpers must not bypass a fresh guardian's authored investigations.");
             Assert.That(AppRoot.Instance.World.CompleteNode(map, node), Is.True,
                 "The test route fixture must save each prerequisite successfully.");
         }
@@ -2166,7 +2132,7 @@ namespace Aevareth.Tests.PlayMode
                 foreach (string id in current.NeighborNodeIds)
                 {
                     MapNodeDefinition next = map.Nodes.Single(candidate => candidate.Id == id);
-                    if (!next.NeighborNodeIds.Contains(current.Id) || previous.ContainsKey(next.Id)) continue;
+                    if (next.Id.StartsWith("adv-", StringComparison.Ordinal) || !next.NeighborNodeIds.Contains(current.Id) || previous.ContainsKey(next.Id)) continue;
                     previous.Add(next.Id, current);
                     queue.Enqueue(next);
                 }
@@ -2199,7 +2165,7 @@ namespace Aevareth.Tests.PlayMode
                 foreach (string id in current.NeighborNodeIds)
                 {
                     MapNodeDefinition next = map.Nodes.Single(candidate => candidate.Id == id);
-                    if (previous.ContainsKey(id) || (next.Trigger != NodeTrigger.None && id != node.Id)) continue;
+                    if (next.Id.StartsWith("adv-", StringComparison.Ordinal) || previous.ContainsKey(id) || (next.Trigger != NodeTrigger.None && id != node.Id)) continue;
                     previous.Add(id, current);
                     queue.Enqueue(next);
                 }
@@ -2217,6 +2183,8 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(AppRoot.Instance.World.GetCurrentNode(map), Is.SameAs(next),
                     "Expected " + next.Id + ", current " + AppRoot.Instance.World.GetCurrentNode(map).Id +
                     "; " + FindText("Field Status").text);
+                if (next != node && next.Trigger == NodeTrigger.None && !string.IsNullOrEmpty(next.AdventureId))
+                    yield return DeclineAuthoredTransitActivity(next);
             }
             if (node.Trigger == NodeTrigger.Boss && !AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id))
                 Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null,
@@ -2284,7 +2252,7 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator OpenWildBattle(MapElement element)
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: element != MapElement.Grass);
             yield return EnterElementWorld(element);
             MapDefinition map = CurrentMapScreen().CurrentMap;
             Assert.That(map.Element, Is.EqualTo(element));
@@ -2486,8 +2454,9 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
-        private IEnumerator OpenMap()
+        private IEnumerator OpenMap(bool legacyRoute = false)
         {
+            if (legacyRoute) SeedLegacyRouteWorld();
             yield return LoadScene(MapPath);
             Assert.That(AppRoot.Instance, Is.Not.Null);
             Assert.That(CurrentMapScreen().CurrentMap, Is.Not.Null);

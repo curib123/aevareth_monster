@@ -40,7 +40,7 @@ namespace Aevareth.UI
         [SerializeField] private GildedLayout _gildedLayout;
         private Canvas _canvas;
         private RectTransform _canvasRect;
-        private Vector2 _lastSize;
+        private Vector2 _lastSize,_lastCarouselSize;
         private Vector2 _lastDisplay;
         private Rect _lastSafeArea;
         private bool _hasApplied;
@@ -55,7 +55,7 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
-            if(_gildedLayout!=null)return;
+            if(_gildedLayout!=null){if(_carouselViewport!=null&&_carouselViewport.rect.size!=_lastCarouselSize)ApplyHorizontalCards();return;}
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
@@ -66,7 +66,7 @@ namespace Aevareth.UI
 
         public void ApplyLayout()
         {
-            if (_gildedLayout != null) { _gildedLayout.ApplyLayout(); return; }
+            if (_gildedLayout != null) { _gildedLayout.ApplyLayout(); if(!_isCharacterSelection&&_carouselViewport!=null)ApplyHorizontalCards(); return; }
             CacheCanvas();
             if (_canvasRect == null || _background == null || _safeArea == null || _cards == null)
                 return;
@@ -230,6 +230,22 @@ namespace Aevareth.UI
             _lastSafeArea = safeArea;
             _lastCoverSprite = cover != null ? cover.sprite : null;
             _hasApplied = true;
+        }
+
+        private void ApplyHorizontalCards()
+        {
+            if(_carouselContent==null||_cards==null||_cards.Length==0)return;
+            float width=_carouselViewport.rect.width,height=_carouselViewport.rect.height;_lastCarouselSize=_carouselViewport.rect.size;
+            float cardWidth=width*.80f,gap=width*.045f;
+            var scroll=_carouselViewport.GetComponent<ScrollRect>();float position=scroll!=null?Mathf.Clamp01(scroll.horizontalNormalizedPosition):0;
+            _carouselContent.anchorMin=_carouselContent.anchorMax=new Vector2(0,.5f);_carouselContent.pivot=new Vector2(0,.5f);
+            _carouselContent.sizeDelta=new Vector2(width+(_cards.Length-1)*(cardWidth+gap),height);
+            for(int i=0;i<_cards.Length;i++)
+            {
+                Place(_cards[i],width*.5f+i*(cardWidth+gap),height*.5f,cardWidth,height*.94f);
+                _cards[i].GetComponent<MonsterCardPanel>()?.FitPortrait();
+            }
+            if(scroll!=null){scroll.horizontal=true;scroll.vertical=false;scroll.StopMovement();scroll.horizontalNormalizedPosition=position;}
         }
 
         private void CacheCanvas()

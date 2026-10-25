@@ -20,8 +20,8 @@ namespace Aevareth.UI
             _guide.sprite=guide;_guide.enabled=guide!=null;_step.text=(page+1)+" / "+JourneyProfile.TutorialPageCount;
             string[] pages={player+", welcome to Verdant Reach. Your bond with "+starter+" is the first light of a new journey.",
                 "Follow the lantern road. Select a connected stop and confirm to walk there. The glowing NEXT stop shows the way.",
-                "Meet wild monsters, choose equipped moves in battle, and capture new friends when capture is available. Your progress and move uses are saved.",
-                "At Home, injured monsters rest automatically. Select a collection card to choose your active monster, or its artwork to train. The Codex records your discoveries. Your adventure begins."};
+                "Choose one of four equipped moves in battle. Open Prisms to select any elemental Prism for a wild monster; each accepted attempt uses one Prism and your turn. Progress and move uses are saved.",
+                "At Home, Rest restores HP and skill uses for free. Select collection cards to choose your active monster, or their artwork to train. Camps also restore and resupply Prisms. The Codex records discoveries."};
             _body.text=pages[Mathf.Clamp(page,0,pages.Length-1)];_continueLabel.text=page==JourneyProfile.TutorialPageCount-1?"Begin adventure":"Continue";
             _continue.interactable=true;if(EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_continue.gameObject);
         }

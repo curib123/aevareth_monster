@@ -115,20 +115,25 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 enemy.Id = enemy.DisplayName = "aquafin"; enemy.Element = MapElement.Water;
-                enemy.MaxHp = 60; enemy.Attack = 1; enemy.CritPercent = 0;
+                enemy.MaxHp = 60; enemy.Attack = 12; enemy.CritPercent = 0;
                 _monster.MaxHp = 100000;
                 map.Id = "test-world"; map.EncounterPool = new[] { enemy };
-                map.Nodes = new[] { new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild } };
+                map.Nodes = new[] { new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild,Level=80 } };
+                File.WriteAllText(_path,"{\"version\":13,\"skillSeed\":12345,\"inventory\":[{\"itemId\":\"prism-water\",\"count\":100}]}");
                 var session = new WorldSession(_path);
                 Assert.That(session.VisitNode(map, "wild", 7), Is.EqualTo(NodeVisitResult.Battle));
                 var battle = session.CreateBattle(_monster.Id, new[] { _monster, enemy }, 7);
                 string[] expected = battle.EnemySkills.Select(s => s.Id).ToArray();
-                for (int i = 0; i < 100 && !battle.IsOver; i++) battle.TryCapture();
+                string[] learned=SkillLearning.Generate(enemy,battle.EnemyLevel,MonsterStats.For(enemy,battle.EnemyLevel),battle.EnemySkillSeed).Select(s=>s.Id).ToArray();
+                var products=CommerceCatalog.CreateDefaults();
+                try{for(int i=0;i<100&&!battle.IsOver;i++)Assert.That(session.TryUseBattleItem(battle,products.PrismFor(MapElement.Water),"capture-"+i),Is.True,session.LastError);}
+                finally{Object.DestroyImmediate(products);}
                 Assert.That(battle.Captured, Is.True);
                 Assert.That(session.ResolveBattle(battle), Is.True);
                 var reloaded = new WorldSession(_path);
-                Assert.That(reloaded.Progress.GetKnownSkillIds(enemy), Is.EquivalentTo(expected));
+                Assert.That(reloaded.Progress.GetKnownSkillIds(enemy), Is.EquivalentTo(learned));
                 Assert.That(reloaded.Progress.GetEquippedSkills(enemy).Select(s => s.Id), Is.EquivalentTo(expected));
+                Assert.That(reloaded.Progress.GetItemCount("prism-water"),Is.EqualTo(100-battle.TurnNumber));
             }
             finally { Object.DestroyImmediate(enemy); Object.DestroyImmediate(map); }
         }

@@ -71,11 +71,6 @@ namespace Aevareth.UI
             }
             LayoutDetails(_frame.rect.size);ConfigureNavigation();
         }
-        private Sprite Rune(BattleSkill skill)
-        {
-            if(skill==null)return null;
-            Sprite sprite=AevarethUiRuntime.ResolveTheme()?.FindSprite("rune_"+skill.Id);
-            return sprite!=null?sprite:_runeLibrary!=null?_runeLibrary.Find(skill.Id):null;
-        }
+        private Sprite Rune(BattleSkill skill)=>SkillArtworkView.Resolve(skill);
     }
 }

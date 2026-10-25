@@ -1,5 +1,7 @@
 # Monster skill redesign
 
+Current implementation: [ten-realm adventure](realm-adventure.md), [balance and Prisms](realm-balance-and-prisms.md), and [verification](realm-adventure-verification.md) supersede older capture, EXP, layout and navigation details in this recorded snapshot.
+
 Implementation and validation receipt, October 22, 2026. Validated changes are applied to the main project.
 
 The catalog now contains **120 immutable skills and 120 independent presentation prefabs**, twelve per element. Each of Land/legacy Grass, Water, Fire, Air, Electric, Ice, Light, Dark, Poison and Psychic has two ranged attacks, direct attacks, buffs, shields, debuffs and ultimates. All sixty original IDs, their catalog positions, element enum values and original prefab GUIDs are retained.

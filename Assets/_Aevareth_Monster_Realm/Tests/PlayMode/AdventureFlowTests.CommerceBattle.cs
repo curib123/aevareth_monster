@@ -37,14 +37,17 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");var seed=new WorldSession(WorldPath);var catalog=CommerceCatalog.Load();Assert.That(seed.TryPurchaseItem(catalog,ItemIds.WeakeningVial,1,"native-fault-seed"),Is.True);yield return OpenWildBattle(MapElement.Grass);
             var world=AppRoot.Instance.World;
             var screen=CurrentBattleScreen();int turn=screen.State.TurnNumber,hp=screen.State.PlayerHp;string original=File.ReadAllText(WorldPath);
+            Assert.That(world.HasPendingBattle,Is.True,"Battle creation is already checkpointed before an item is attempted.");
             _restoreBlockedWorldPath=()=>{if(Directory.Exists(WorldPath))Directory.Delete(WorldPath);File.WriteAllText(WorldPath,original);};File.Delete(WorldPath);Directory.CreateDirectory(WorldPath);
             try
             {
                 yield return Click(ActiveCommerceButton("BattleItemsButton"));yield return Click(ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningVial));yield return Click(ActiveCommerceButton("Use Battle Item"));yield return null;
-                Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(screen.State.PlayerHp,Is.EqualTo(hp));Assert.That(world.HasPendingItemBattle,Is.False);Assert.That(ActiveCommerceButton("BattleItemsButton").interactable,Is.True);Assert.That(world.LastError,Is.Not.Empty);
+                Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(screen.State.PlayerHp,Is.EqualTo(hp));Assert.That(world.HasPendingBattle,Is.True,"A failed item save must preserve the existing battle checkpoint.");Assert.That(SceneComponent<BattleItemView>().IsOpen,Is.True,"A failed item command deliberately reopens its retry drawer.");Assert.That(ActiveCommerceButton("Use Battle Item").interactable,Is.True);Assert.That(world.LastError,Is.Not.Empty);
             }
             finally{RestoreBlockedWorldPath();}
-            yield return Click(ActiveCommerceButton("BattleItemsButton"));yield return Click(ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningVial));yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.Zero);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn+1));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(original),"Storage repair restores the exact unconsumed checkpoint before retry.");
+            // The failed command already reopened the selected item; retry through its visible real action.
+            yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.Zero);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn+1));
         }
     }
 }

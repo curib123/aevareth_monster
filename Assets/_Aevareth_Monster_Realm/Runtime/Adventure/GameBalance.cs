@@ -1,0 +1,83 @@
+using System;
+using UnityEngine;
+
+namespace Aevareth.Adventure
+{
+    public enum EnemyStrategy { Balanced, Aggressive, Guardian, Controller, Adaptive }
+
+    [CreateAssetMenu(menuName="Aevareth/Game Balance")]
+    public sealed class GameBalance : ScriptableObject
+    {
+        public const string ResourcePath="Aevareth/Adventure/GameBalance";
+        private static GameBalance _current;
+        public static GameBalance Current
+        {
+            get
+            {
+                if(_current==null){_current=Resources.Load<GameBalance>(ResourcePath);if(_current==null)_current=CreateInstance<GameBalance>();}
+                if(!_current.IsValid)throw new InvalidOperationException("GameBalance contains invalid rules.");
+                return _current;
+            }
+        }
+        public int HpGrowthPercent=4,AttackGrowthPercent=3;
+        public float AllocationSoftCap=20,MaximumAllocationBonus=.65f,MaximumCriticalBonus=.20f;
+        public float EnemyTrainingFraction=.85f;
+        public int StrongPercent=125,WeakPercent=75,NeutralPercent=100,CriticalPercent=150;
+        public int DamageDefencePercent=50,MinimumDamage=1;
+        public float TrainerExperienceMultiplier=1.5f,BossExperienceMultiplier=2.5f;
+        public float BattleExperienceScale=.5f,QuestExperienceScale=.08f;
+        public bool EarnedCatchUpEnabled=true;
+        public int CatchUpLevelOffset=2;
+        public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
+        public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
+        public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
+        public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
+        public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
+        public double CaptureMinimum=.05,CaptureMaximum=.95;
+        public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=8,RepeatTrainerCoins=15,RepeatBossCoins=25;
+        public int EvolutionTwo=10,EvolutionThree=20,EvolutionFour=40,EvolutionFive=80;
+        public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
+            Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
+            Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
+            StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
+            Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&Finite(QuestExperienceScale)&&QuestExperienceScale>=0&&QuestExperienceScale<=1&&
+            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&ValidCampaignRanges()&&RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
+            Finite(TrainerExperienceMultiplier)&&TrainerExperienceMultiplier>=1&&TrainerExperienceMultiplier<=5&&Finite(BossExperienceMultiplier)&&BossExperienceMultiplier>=1&&BossExperienceMultiplier<=10&&
+            Finite(MinimumExperienceRatio)&&Finite(MaximumExperienceRatio)&&MinimumExperienceRatio>0&&MaximumExperienceRatio>=MinimumExperienceRatio&&MaximumExperienceRatio<=3&&
+            Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
+            Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&Finite(CaptureRarityPenalty)&&CaptureRarityPenalty>=0&&CaptureRarityPenalty<=1&&
+            Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
+            FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=0&&RepeatBossCoins>=0&&
+            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;
+        public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
+        public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
+        public int CatchUpLevel(int world)=>!EarnedCatchUpEnabled||world<=0?1:Math.Max(1,Math.Min(CampaignMaximum(world)-1,CampaignMinimum(world)+CatchUpLevelOffset));
+        private bool ValidCampaignRanges()
+        {
+            if(CampaignMinimumLevels==null||CampaignMaximumLevels==null||CampaignMinimumLevels.Length!=10||CampaignMaximumLevels.Length!=10||CampaignMinimumLevels[0]!=1)return false;
+            for(int i=0;i<10;i++)if(CampaignMinimumLevels[i]<1||CampaignMaximumLevels[i]<CampaignMinimumLevels[i]||CampaignMaximumLevels[i]>100||i>0&&(CampaignMinimumLevels[i]<CampaignMinimumLevels[i-1]||CampaignMaximumLevels[i]<CampaignMaximumLevels[i-1]))return false;
+            return true;
+        }
+        private static bool Finite(double value)=>!double.IsNaN(value)&&!double.IsInfinity(value);
+        public int AllocationBonus(int scaled,int points)
+        {
+            if(scaled<=0||points<=0)return 0;
+            double maximum=(double)scaled*MaximumAllocationBonus;
+            int cap=(int)Math.Min(int.MaxValue,Math.Floor(maximum));
+            // A positive configured budget admits a useful first point. Later gains
+            // remain integer-quantized; the UI quotes the actual next-point delta.
+            if(cap<=0)return 0;
+            int curved=(int)Math.Min(int.MaxValue,Math.Round(maximum*points/(points+(double)AllocationSoftCap),MidpointRounding.AwayFromZero));
+            return Math.Min(cap,Math.Max(1,curved));
+        }
+        public int RepeatCoins(bool trainer,bool boss)=>boss?RepeatBossCoins:trainer?RepeatTrainerCoins:RepeatWildCoins;
+        public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier)
+        {
+            int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));
+            float offence=strategy==EnemyStrategy.Aggressive?.55f:strategy==EnemyStrategy.Guardian?.20f:.35f;
+            float defence=strategy==EnemyStrategy.Guardian?.45f:.25f;
+            int attack=(int)(budget*offence),guard=(int)(budget*defence),critical=budget/10;
+            return MonsterStats.For(monster,level,new StatAllocation{Offence=attack,Defence=guard,Critical=critical,Hp=Math.Max(0,budget-attack-guard-critical)});
+        }
+    }
+}

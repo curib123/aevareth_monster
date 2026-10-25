@@ -57,6 +57,7 @@ namespace Aevareth.UI
             "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
 
         private WorldSession _session;
+        private RealmAdventureCatalog _realmCatalog;
         private MapDefinition _currentMap;
         private MapNodeDefinition _pendingNode;
         private int _mapIndex;
@@ -76,7 +77,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -103,7 +104,7 @@ namespace Aevareth.UI
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Introduction)
             {GildedLoadingScreen.LoadSceneAsync(JourneyStartup.SceneFor(root.SavedProfile));return;}
             _session = root.World;
-            if (root.SavedProfile.OnboardingStage >= JourneyOnboardingStage.Complete && _session.HasPendingItemBattle)
+            if (root.SavedProfile.OnboardingStage >= JourneyOnboardingStage.Complete && _session.HasPendingBattle)
             {
                 SetTravelControls(false);
                 if (!_session.TryResumeItemBattle(_maps, _monsterCatalog, root.Profile.StarterId))
@@ -115,16 +116,18 @@ namespace Aevareth.UI
                         throw new InvalidOperationException("The pending battle could not reopen.");
                 }
                 catch (Exception exception)
-                { _isLoading = false; ShowFeedback("Your item battle remains saved. Restart to retry. " + exception.Message); }
+                { _isLoading = false; ShowFeedback("Your battle remains saved. Restart to retry. " + exception.Message); }
                 return;
             }
-            _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
+            var adventureCatalog=RealmAdventureCatalog.Load();_realmCatalog=adventureCatalog;var commerceCatalog=CommerceCatalog.Load();
             if (_maps == null || _maps.Length == 0)
             {
                 ShowFeedback("No regions are configured. Return Home to continue.");
                 return;
             }
             HideLegacyMap();
+            // Establish the existing recovery owner before first-world writes can fail.
+            // It retries initialization before playing any unfinished onboarding stage.
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete)
             {
                 _mapIndex=0;
@@ -133,6 +136,14 @@ namespace Aevareth.UI
                 if(_firstJourney==null)ShowFeedback("The introduction is unavailable. Restart after restoring its presentation resource; your choices remain saved.");
                 return;
             }
+            if(adventureCatalog==null||commerceCatalog==null||!_session.TryInitializeAdventure(adventureCatalog,commerceCatalog,root.Profile.StarterId,_monsterCatalog))
+            {
+                SetTravelControls(false);
+                ShowFeedback(!string.IsNullOrEmpty(_session.LastError)?_session.LastError:"The adventure catalog is unavailable. Your save is preserved.");
+                _firstJourney=FirstJourneyFlow.CreateWorldRecovery(this,root,Start);
+                return;
+            }
+            _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
             if (!_session.InitializeCompanionSkills(root.Profile.StarterId, _monsterCatalog))
             {
                 ShowFeedback(_session.LastError);
@@ -321,13 +332,19 @@ namespace Aevareth.UI
 
         public void ShowMapDetails()
         {
-            if (_isLoading || IsTravelling || IsModalOpen || _currentMap == null) return;
-            SetModal(CampaignJournal.Title, CampaignJournal.Objective(_session?.Progress) + "\n\n" +
-                CampaignJournal.Story + "\n\nWild companions can be captured; trainers' partners already have a home. " +
-                "Injured companions sleep and recover automatically outside battle, even while you are away. Check their HP and recovery time in Home's Monster Collection.", null, false);
-            if (_modalContinueButton != null) _modalContinueButton.gameObject.SetActive(false);
-            if (EventSystem.current != null && _modalLaterButton != null)
-                EventSystem.current.SetSelectedGameObject(_modalLaterButton.gameObject);
+            if(_isLoading||IsTravelling||IsModalOpen)return;
+            GetComponent<RealmAdventureHost>()?.OpenJournal();
+        }
+        public void RealmModalChanged(bool open)
+        {
+            if(open){CaptureRealmAtlasModalState();CancelFocus();SetTravelControls(false);}
+            else{_gildedReturnFrame=Time.frameCount;SetTravelControls(true);if(IsFieldOpen)_fieldView?.RestoreFocus();else if(!RestoreRealmAtlasModalState())_worldSelection?.RestoreFocus();}
+        }
+        public void RefreshAdventurePresentation()=>RefreshPresentation();
+        public void BeginAdventureBattle()
+        {
+            _gildedReturnFrame=-1;
+            if(_session?.Encounter!=null)Navigate(_battleScenePath);
         }
 
         private Sprite CharacterSprite()
@@ -544,6 +561,13 @@ namespace Aevareth.UI
         {
             try
             {
+                var activity=_session.GetAdventureActivity(_currentMap,node);
+                if(activity!=null)
+                {
+                    var host=GetComponent<RealmAdventureHost>();
+                    if(host!=null&&host.OpenActivity(activity)){if(_fieldView!=null)_fieldView.PlayInteraction();return;}
+                    ShowFeedback("This activity could not open. Please try again.");return;
+                }
                 NodeVisitResult result = _session.VisitNode(_currentMap, node.Id, GetEncounterSeed(node.Id));
                 switch (result)
                 {
@@ -685,7 +709,7 @@ namespace Aevareth.UI
 
         public void GoHome()
         {
-            if (_isLoading || IsTravelling || IsFirstJourneyBlocking) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
             Navigate(_homeScenePath);
         }
@@ -949,7 +973,14 @@ namespace Aevareth.UI
                 string.IsNullOrWhiteSpace(node.RequiredStoryFlag);
         }
 
-        private bool IsCompleted(MapNodeDefinition node) => _session != null && _session.Progress.HasCompleted(_currentMap.Id, node.Id);
+        private bool IsCompleted(MapNodeDefinition node)
+        {
+            if(_session==null||_currentMap==null||node==null)return false;
+            if(_session.Progress.HasCompleted(_currentMap.Id,node.Id))return true;
+            if(_realmCatalog==null)_realmCatalog=RealmAdventureCatalog.Load();
+            var activity=_realmCatalog!=null?_realmCatalog.FindAt(_currentMap.Id,node.Id):null;
+            return activity!=null&&_session.IsAdventureComplete(activity.Id);
+        }
 
         private MapNodeDefinition FindNode(string id)
         {

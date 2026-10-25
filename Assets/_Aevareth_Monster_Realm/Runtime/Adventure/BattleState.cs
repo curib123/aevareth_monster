@@ -10,6 +10,8 @@ namespace Aevareth.Adventure
         private Fighter _player;
         private Fighter _enemy;
         private readonly bool _isTrainer;
+        private readonly bool _inventoryCaptureOnly;
+        private readonly CombatRuleSnapshot _rules;
         private BattleRandom _random;
         private Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -24,6 +26,12 @@ namespace Aevareth.Adventure
         public int PlayerLevel { get; }
         public int EnemyLevel { get; }
         public int EnemySkillSeed { get; }
+        public EnemyStrategy Strategy { get; }
+        public int DifficultyTier { get; }
+        public int EnemyRarity { get; private set; }
+        public float CaptureResistance { get; }
+        public bool Legendary { get; }
+        public double PrismChance(MapElement prism)=>_isTrainer||IsOver?0:PrismRules.Evaluate(prism,EnemyElement,EnemyHp,EnemyMaxHp,EnemyRarity,CaptureResistance,Legendary,_rules);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => _player.Stats.Offence;
         public int EnemyAttack => _enemy.Stats.Offence;
@@ -44,7 +52,7 @@ namespace Aevareth.Adventure
         public int EnemyShieldTurns => _enemy.ShieldTurns;
         public string PlayerStatusSummary => StatusSummary(_player);
         public string EnemyStatusSummary => StatusSummary(_enemy);
-        public float SkillEffectiveness => Elements.EffectivenessPercent(PlayerElement, EnemyElement) / 100f;
+        public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
         public double CaptureChance => _isTrainer || IsOver ? 0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
@@ -74,16 +82,25 @@ namespace Aevareth.Adventure
 
         public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed,
             int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
-            IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null)
+            IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null,
+            MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,bool legendary=false,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null)
+            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,legendary,combatRules,inventoryCaptureOnly,enemyEquipment,false) { }
+
+        private BattleState(MonsterDefinition player,MonsterDefinition enemy,bool isTrainer,int seed,int playerLevel,int enemyLevel,
+            int? currentHp,MonsterStats? playerStats,IReadOnlyList<BattleSkill> equippedSkills,IReadOnlyDictionary<string,int> remainingUses,int? enemySkillSeed,
+            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint)
         {
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
-            _isTrainer = isTrainer;
+            _isTrainer = isTrainer;_inventoryCaptureOnly=inventoryCaptureOnly;
+            _rules=(combatRules??CombatRuleSnapshot.From(GameBalance.Current)).Copy();if(!_rules.IsValid)throw new ArgumentException("Battle rules are invalid.",nameof(combatRules));
             _random = new BattleRandom(seed);
             PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
-            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel));
-            _enemy = new Fighter(enemy, MonsterStats.For(enemy, EnemyLevel));
+            _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules);
+            Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));EnemyRarity=Math.Max(0,Math.Min(2,enemy.Rarity));
+            CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));Legendary=legendary;
+            _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel),_rules);
             if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
                 throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
             if (currentHp.HasValue)
@@ -92,13 +109,16 @@ namespace Aevareth.Adventure
                     throw new ArgumentOutOfRangeException(nameof(currentHp), "A battle companion needs positive current HP.");
                 _player.Hp = currentHp.Value;
             }
-            Skills = equippedSkills == null ? BattleSkills.ForElement(PlayerElement) : ValidateEquipment(equippedSkills, PlayerLevel, player, _player.Stats);
+            Skills = equippedSkills == null ? BattleSkills.ForElement(PlayerElement) : trustedCheckpoint?ValidateSavedEquipment(equippedSkills):ValidateEquipment(equippedSkills, PlayerLevel, player, _player.Stats);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
-            IReadOnlyList<BattleSkill> available = enemySkillSeed.HasValue ?
-                SkillLearning.Generate(enemy, EnemyLevel, _enemy.Stats, EnemySkillSeed) : BattleSkills.NativeLearnset(EnemyElement);
-            for (int i = 0; i < available.Count && (enemySkillSeed.HasValue || i < 6); i++)
-                if (SkillLearning.Eligible(available[i], enemy, EnemyLevel, _enemy.Stats, true)) enemySkills.Add(available[i]);
+            IReadOnlyList<BattleSkill> available=enemyEquipment??EnemyLoadouts.For(enemy,EnemyLevel,_enemy.Stats,EnemySkillSeed,Strategy);
+            var enemyIds=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var move in available)
+            {
+                if(move==null||BattleSkills.Find(move.Id)!=move||move.Element!=EnemyElement||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains unknown or duplicate moves.",nameof(enemyEquipment));
+                enemySkills.Add(move);
+            }
             _enemySkills = enemySkills.AsReadOnly();
             foreach (BattleSkill skill in Skills)
             {
@@ -169,6 +189,7 @@ namespace Aevareth.Adventure
 
         public bool TryCapture()
         {
+            if(_inventoryCaptureOnly){LastMessage="Choose an elemental Prism from your inventory.";return false;}
             if (IsOver) return false;
             if (_isTrainer)
             {
@@ -291,7 +312,7 @@ namespace Aevareth.Adventure
                 if (healing > 0) LastMessage += " " + caster.Name + " recovered " + healing + " HP.";
                 if (skill != null)
                 {
-                    int effectiveness = Elements.EffectivenessPercent(skill.Element, target.Element);
+                    int effectiveness = caster.Rules.Effectiveness(skill.Element, target.Element);
                     LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
                 }
                 if (skill == null || skill.Kind != SkillKind.Debuff) return;
@@ -322,13 +343,13 @@ namespace Aevareth.Adventure
         private static int Damage(Fighter caster, Fighter target, BattleSkill skill, bool critical)
         {
             int power = skill != null ? Math.Max(0, skill.PowerPercent) : 100;
-            int effectiveness = skill != null ? Elements.EffectivenessPercent(skill.Element, target.Element) : 100;
+            int effectiveness = skill != null ? caster.Rules.Effectiveness(skill.Element, target.Element) : 100;
             long raw = (long)Offence(caster) * power * effectiveness;
             long defence = Defence(target);
             if (skill != null && skill.Behavior == SkillBehavior.Piercing) defence /= 2;
-            long damage = Math.Max(1L, (raw + 5000L) / 10000L - defence / 2L);
+            long damage = Math.Max(caster.Rules.minimumDamage, (raw + 5000L) / 10000L - defence * caster.Rules.defencePercent/100L);
             if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
-            if (critical) damage = (damage * 3L + 1L) / 2L;
+            if (critical) damage = (damage * caster.Rules.criticalPercent + 50L) / 100L;
             return Saturate(damage);
         }
 
@@ -347,8 +368,9 @@ namespace Aevareth.Adventure
             if (damage <= 0) return 0;
 
             int healing = caster.Passive == PassiveKind.Renewal ?
-                Math.Min(30, Saturate((long)caster.Stats.MaxHp * 15L / 100L)) :
+                Math.Min(caster.Rules.version==1?30:caster.Rules.renewalMaximumHeal, Saturate((long)caster.Stats.MaxHp * (caster.Rules.version==1?15:caster.Rules.renewalMaxHpPercent) / 100L)) :
                 caster.Passive == PassiveKind.Siphon ? Saturate(((long)damage + 2L) / 5L) : 0;
+            if(caster.Passive==PassiveKind.Renewal&&caster.Rules.version>=2)healing=Math.Min(healing,Saturate((long)damage*caster.Rules.renewalDamagePercent/100));
             healing = Math.Min(caster.Stats.MaxHp - caster.Hp, healing);
             caster.Hp += healing;
             return healing;
@@ -392,6 +414,42 @@ namespace Aevareth.Adventure
             _enemyCooldowns.TryGetValue(skill.Id, out int turns) && turns == 0;
 
         private void PlanEnemyIntent()
+        {
+            if(_rules.version==1){PlanLegacyEnemyIntent();return;}
+            BattleSkill best = null;
+            int bestScore = 0;
+            foreach (BattleSkill skill in _enemySkills)
+            {
+                if (!CanEnemyUse(skill)) continue;
+                int score;
+                if (skill.Kind == SkillKind.Shield)
+                    score = _enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45 ? 1000 : -1;
+                else if (skill.Kind == SkillKind.Buff)
+                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 1 ? 500 : -1;
+                else if (skill.Kind == SkillKind.Debuff)
+                    score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
+                else
+                    score = Math.Min(600, Damage(_enemy, _player, skill, false)) + (skill.UnlockLevel >= 40 ? 20 : 0);
+                int hit=IsDamaging(skill)?Damage(_enemy,_player,skill,false):0;
+                if(hit>=_player.Hp+_player.Shield)score=2000+Math.Min(hit,500);
+                else if(Strategy==EnemyStrategy.Aggressive&&IsDamaging(skill))score+=180;
+                else if(Strategy==EnemyStrategy.Guardian&&skill.Kind==SkillKind.Shield&&_enemy.Shield==0&&_enemy.Hp<EnemyMaxHp*3/4)score+=550;
+                else if(Strategy==EnemyStrategy.Controller&&skill.Kind==SkillKind.Debuff&&skill.Status!=StatusKind.None&&_player.StatusTurns[(int)skill.Status]==0)score+=400;
+                else if(Strategy==EnemyStrategy.Adaptive)
+                {
+                    if(skill.Behavior==SkillBehavior.Shatter&&_player.Shield>0)score+=500;
+                    if(skill.Behavior==SkillBehavior.Cleanse&&(_enemy.StatusTurns[(int)StatusKind.Poison]>0||_enemy.StatusTurns[(int)StatusKind.Weaken]>0))score+=900;
+                    if(skill.Behavior==SkillBehavior.Drain&&_enemy.Hp<EnemyMaxHp/2)score+=150;
+                }
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = skill;
+            }
+            EnemyIntentSkill = best;
+            EnemyIntent = best != null ? best.DisplayName + " / " + _enemyUses[best.Id] + "/" + best.MaxUses + " uses" : "Quick strike";
+        }
+
+        private void PlanLegacyEnemyIntent()
         {
             BattleSkill best = null;
             int bestScore = 0;
@@ -466,6 +524,18 @@ namespace Aevareth.Adventure
             return summary;
         }
 
+        private static IReadOnlyList<BattleSkill> ValidateSavedEquipment(IReadOnlyList<BattleSkill> saved)
+        {
+            if(saved.Count==0||saved.Count>4)throw new ArgumentException("A saved battle needs one to four equipped moves.",nameof(saved));
+            var copy=new BattleSkill[saved.Count];var ids=new HashSet<string>(StringComparer.Ordinal);
+            for(int i=0;i<saved.Count;i++)
+            {
+                var skill=saved[i];if(skill==null||BattleSkills.Find(skill.Id)!=skill||!ids.Add(skill.Id))throw new ArgumentException("Saved battle equipment contains unknown or duplicate moves.",nameof(saved));
+                copy[i]=skill;
+            }
+            return Array.AsReadOnly(copy);
+        }
+
         private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level, MonsterDefinition monster, MonsterStats stats)
         {
             if (equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four known moves.", nameof(equipped));
@@ -499,14 +569,16 @@ namespace Aevareth.Adventure
             internal readonly MapElement Element;
             internal readonly MonsterStats Stats;
             internal readonly PassiveKind Passive;
+            internal readonly CombatRuleSnapshot Rules;
             internal readonly int[] StatusTurns = new int[Enum.GetValues(typeof(StatusKind)).Length];
             internal int Hp;
             internal int Energy = MaximumEnergy;
             internal int Shield;
             internal int ShieldTurns;
 
-            internal Fighter(MonsterDefinition definition, MonsterStats stats)
+            internal Fighter(MonsterDefinition definition, MonsterStats stats,CombatRuleSnapshot rules)
             {
+                Rules=rules;
                 Name = definition.DisplayName;
                 Element = definition.Element;
                 Passive = definition.Passive;
@@ -516,7 +588,7 @@ namespace Aevareth.Adventure
 
             internal Fighter(Fighter source)
             {
-                Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;
+                Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
             }
 

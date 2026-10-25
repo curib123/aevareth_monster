@@ -119,14 +119,16 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, 100);
             player.Passive = PassiveKind.Renewal;
-            var injured = new BattleState(player, Monster(MapElement.Grass, 1, 1), false, 0, 1, 1, 100);
+            var injured = new BattleState(player, Monster(MapElement.Grass, 100, 1), false, 0, 1, 1, 100);
             injured.Attack(false);
             Assert.That(injured.LastPlayerHealing, Is.EqualTo(30));
             Assert.That(injured.PlayerHp, Is.EqualTo(130));
-            var nearlyFull = new BattleState(player, Monster(MapElement.Grass, 1, 1), false, 0, 1, 1, 995);
+            var nearlyFull = new BattleState(player, Monster(MapElement.Grass, 100, 1), false, 0, 1, 1, 995);
             nearlyFull.Attack(false);
             Assert.That(nearlyFull.LastPlayerHealing, Is.EqualTo(5));
             Assert.That(nearlyFull.PlayerHp, Is.EqualTo(1000));
+            var overkill=new BattleState(player,Monster(MapElement.Grass,1,1),false,0,1,1,100);overkill.Attack(false);
+            Assert.That(overkill.LastPlayerDamage,Is.EqualTo(1));Assert.That(overkill.LastPlayerHealing,Is.Zero);
         }
 
         [Test]

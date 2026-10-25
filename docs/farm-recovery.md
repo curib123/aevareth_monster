@@ -1,5 +1,7 @@
 # Farm recovery update, October 22, 2026
 
+Current implementation: [ten-realm adventure](realm-adventure.md), [balance and Prisms](realm-balance-and-prisms.md), and [verification](realm-adventure-verification.md) supersede older capture, EXP, layout and navigation details in this recorded snapshot.
+
 The farm now exposes depleted move uses before entering battle. Recovery buttons show how many owned companions need healing or move refills, including travellers outside paddocks. Habitat plaques, resident details and the assignment list show remaining/maximum learned move uses. These totals include known unequipped and cross-element skills; unknown future records remain preserved.
 
 The free spring reports the affected companion count and actual restored HP/use totals only after the save succeeds. Failed writes retain the depleted values and offer the same recovery action for retry. Repeated recovery reports that companions are fully recovered. Existing free recovery, story flags, coins, save schema and battle rules are unchanged.

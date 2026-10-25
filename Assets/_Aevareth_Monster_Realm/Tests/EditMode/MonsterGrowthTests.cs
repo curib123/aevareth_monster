@@ -65,12 +65,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.ScaleAttack(baseAttack, level), Is.EqualTo(expectedAttack));
         }
 
-        [TestCase(5, false, false, 120)]
-        [TestCase(5, true, false, 180)]
-        [TestCase(5, true, true, 300)]
-        [TestCase(5, false, true, 300)]
-        [TestCase(int.MinValue, false, false, 40)]
-        [TestCase(int.MaxValue, true, true, 5050)]
+        [TestCase(5, false, false, 60)]
+        [TestCase(5, true, false, 90)]
+        [TestCase(5, true, true, 150)]
+        [TestCase(5, false, true, 150)]
+        [TestCase(int.MinValue, false, false, 20)]
+        [TestCase(int.MaxValue, true, true, 2525)]
         public void ExperienceRewardsIncludeOnlyTheApplicableEncounterBonus(int level, bool trainer,
             bool boss, int expectedReward)
         {
@@ -131,11 +131,13 @@ namespace Aevareth.Tests.EditMode
             var highLevel = new BattleState(Monster(1000, 80), Monster(100, 1), false, 13, 1, 20);
             lowLevel.Attack(false);
             highLevel.Attack(false);
+            int hpBeforeFailedCapture=highLevel.PlayerHp;
 
             Assert.That(lowLevel.TryCapture(), Is.True);
             Assert.That(highLevel.TryCapture(), Is.False);
             Assert.That(highLevel.EnemyHp, Is.EqualTo(96));
-            Assert.That(highLevel.PlayerHp, Is.EqualTo(996));
+            Assert.That(highLevel.LastEnemyActed,Is.True);
+            Assert.That(highLevel.PlayerHp, Is.EqualTo(hpBeforeFailedCapture-highLevel.LastEnemyDamage));
         }
 
         [Test]

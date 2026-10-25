@@ -10,7 +10,7 @@ namespace Aevareth.Adventure
         public bool InitializeCompanionSkills(string starterId, MonsterDefinition[] catalog)
         {
             if (!string.IsNullOrEmpty(_loadError)) return TrainingError(_loadError);
-            if (IsTravelling || Encounter != null) return true;
+            if (IsTravelling || Encounter != null || HasPendingBattle) return true;
             WorldProgress updated = Progress.Copy();
             bool changed = false;
             foreach (MonsterDefinition monster in GetOwnedMonsters(starterId, catalog))

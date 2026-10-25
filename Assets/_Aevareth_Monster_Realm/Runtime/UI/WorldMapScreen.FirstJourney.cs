@@ -1,4 +1,5 @@
 using Aevareth.Core;
+using Aevareth.Adventure;
 using UnityEngine;
 
 namespace Aevareth.UI
@@ -12,7 +13,11 @@ namespace Aevareth.UI
         {CancelFocus();HideLegacyMap();_worldSelection?.Close();if(_fieldView!=null)_fieldView.gameObject.SetActive(false);_hud?.SetExplorationActive(false);}
         internal bool TryInitializeFirstJourneyWorld()
         {
-            if(_session==null||AppRoot.Instance==null||!_session.InitializeCompanionSkills(AppRoot.Instance.SavedProfile.StarterId,_monsterCatalog))return false;
+            if(_session==null||AppRoot.Instance==null)return false;
+            var starter=AppRoot.Instance.SavedProfile.StarterId;
+            _realmCatalog=RealmAdventureCatalog.Load();
+            if(!_session.TryInitializeAdventure(_realmCatalog,CommerceCatalog.Load(),starter,_monsterCatalog))return false;
+            if(!_session.TryUpdateRecovery(starter,_monsterCatalog)||!_session.InitializeCompanionSkills(starter,_monsterCatalog))return false;
             if(!_session.EnsurePlayableWorld(_maps))return false;
             _fieldView?.ConfigureSession(_session);return true;
         }

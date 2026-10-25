@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Kael's Cold Hearth
     Position: {x: 0.51660156, y: 0.14767249}
@@ -77,7 +83,21 @@ MonoBehaviour:
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
     GrantedStoryFlag: emberfall-peaks-welcomed
-    StoryPhases: []
+    StoryPhases:
+    - Id: restored-road
+      RequiredStoryFlags:
+      - lanterns-beacon-restored
+      GrantedStoryFlag: emberfall-peaks-welcomed
+      Dialogue: Root and tide are singing again. Our caldera's refuges still need
+        a shared hearth. Study the kiln maker's evidence, choose whom to warm first,
+        and carry that care to the guardian.
+    - Id: older-road
+      RequiredStoryFlags: []
+      GrantedStoryFlag: emberfall-peaks-welcomed
+      Dialogue: Welcome back to the mountain road. Our caldera's refuges need a shared
+        hearth. Lira and Mira still keep their lantern promises along the road behind
+        you; here, study the kiln maker's evidence and help our communities share
+        their warmth.
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
@@ -88,6 +108,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Cinder Switchback
     Position: {x: 0.426496, y: 0.22503139}
@@ -101,6 +127,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-kiln-crew-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/path-brook
@@ -116,6 +143,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Sparksong Caldera
     Position: {x: 0.32152456, y: 0.322866}
@@ -145,7 +178,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
-    Level: 10
+    Level: 23
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Obsidian Bridge
     Position: {x: 0.40103492, y: 0.38764498}
@@ -173,6 +212,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Ashflower Terrace
     Position: {x: 0.28140852, y: 0.459633}
@@ -186,6 +231,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-treasure-cache-1
+    - adv-kiln-crew-resolution
+    - adv-shared-furnace-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: emberfall-peaks/wild-canopy
@@ -202,7 +249,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
-    Level: 12
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Hearthkeepers' Vow
     Position: {x: 0.16632165, y: 0.53274155}
@@ -216,6 +269,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: emberfall-peaks/lorekeeper
@@ -233,6 +288,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Kiln of First Flame
     Position: {x: 0.32783654, y: 0.6175783}
@@ -262,7 +323,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
-    Level: 14
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 2
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Lavafall Stair
     Position: {x: 0.4546095, y: 0.671583}
@@ -275,6 +342,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
+    - adv-shared-furnace-resolution
+    - adv-ash-relic-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/path-rise
@@ -290,6 +359,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Flameward Sentinel
     Position: {x: 0.3581953, y: 0.7462167}
@@ -317,7 +392,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     WildPool: []
-    Level: 16
+    Level: 31
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Ember Altar
     Position: {x: 0.40494135, y: 0.8245689}
@@ -330,6 +411,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-ash-relic-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/shrine
@@ -345,6 +427,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Caldera Crown Guardian
     Position: {x: 0.5078125, y: 0.90690106}
@@ -357,6 +445,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-03-camp
+    - adv-concord-tower-13-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: emberfall-peaks/guardian
@@ -372,9 +467,50 @@ MonoBehaviour:
       flame can travel with a patient heart.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     WildPool: []
-    Level: 18
+    Level: 32
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-main-1
+    - adventure-complete-emberfall-peaks-act-mine-breath-witness
+    - adventure-complete-emberfall-peaks-act-mine-breath-record
+    - adventure-complete-emberfall-peaks-act-mine-breath-approach
+    - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
+    - adventure-complete-emberfall-peaks-act-mine-breath-dispute
+    - adventure-complete-emberfall-peaks-act-mine-breath-action
+    - adventure-complete-emberfall-peaks-act-mine-breath-balance
+    - adventure-complete-emberfall-peaks-act-mine-breath-extension-1
+    - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
+    - adventure-complete-emberfall-peaks-act-mine-breath-conclusion
+    - adventure-complete-emberfall-peaks-main-2
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-witness
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-record
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-approach
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-dispute
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-action
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-1
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-2
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-conclusion
+    - adventure-complete-emberfall-peaks-main-3
+    - adventure-complete-emberfall-peaks-act-public-flue-witness
+    - adventure-complete-emberfall-peaks-act-public-flue-record
+    - adventure-complete-emberfall-peaks-act-public-flue-approach
+    - adventure-complete-emberfall-peaks-act-public-flue-mechanism
+    - adventure-complete-emberfall-peaks-act-public-flue-dispute
+    - adventure-complete-emberfall-peaks-act-public-flue-action
+    - adventure-complete-emberfall-peaks-act-public-flue-balance
+    - adventure-complete-emberfall-peaks-act-public-flue-extension-1
+    - adventure-complete-emberfall-peaks-act-public-flue-extension-2
+    - adventure-complete-emberfall-peaks-act-public-flue-conclusion
+    - adventure-complete-emberfall-peaks-main-4
+    - adventure-complete-emberfall-peaks-main-5
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Basalt Steps
+    Title: 'A Hearth for Every Refuge: The Evidence'
     Position: {x: 0.49587402, y: 0.17756993}
     FieldPosition: {x: 0.49587402, y: 0.17756993}
     Trigger: 0
@@ -384,6 +520,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-emberfall-peaks-act-mine-breath-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/trail-keeper-path-brook-1
@@ -399,8 +536,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Warmstone Trail
+    Title: 'A Hearth for Every Refuge: The First Road'
     Position: {x: 0.4657817, y: 0.20405927}
     FieldPosition: {x: 0.4657817, y: 0.20405927}
     Trigger: 0
@@ -410,6 +553,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-emberfall-peaks-act-mine-breath-conclusion
+    - adv-emberfall-peaks-act-nursery-cradle-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/trail-keeper-path-brook-2
@@ -425,8 +572,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Basalt Steps
+    Title: Shelter before wild meadow
     Position: {x: 0.35566714, y: 0.26515743}
     FieldPosition: {x: 0.35566714, y: 0.26515743}
     Trigger: 0
@@ -436,7 +589,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: emberfall-peaks/trail-path-brook-wild-meadow-1
     QuestId: emberfall-peaks-sigil
@@ -451,8 +604,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Basalt Steps
+    Title: 'A Hearth for Every Refuge: The Mechanism'
     Position: {x: 0.33400932, y: 0.34942013}
     FieldPosition: {x: 0.33400932, y: 0.34942013}
     Trigger: 0
@@ -462,6 +621,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-emberfall-peaks-act-nursery-cradle-conclusion
+    - adv-emberfall-peaks-act-public-flue-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/trail-wild-meadow-path-bridge-1
@@ -477,6 +638,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Warmstone Trail
     Position: {x: 0.36754343, y: 0.36851594}
@@ -503,8 +670,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Basalt Steps
+    Title: Shelter before wild canopy
     Position: {x: 0.36805323, y: 0.43447873}
     FieldPosition: {x: 0.36805323, y: 0.43447873}
     Trigger: 0
@@ -514,7 +687,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: emberfall-peaks/trail-path-bridge-wild-canopy-1
     QuestId: emberfall-peaks-sigil
@@ -529,8 +702,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Basalt Steps
+    Title: 'A Hearth for Every Refuge: The Shared Resolution'
     Position: {x: 0.25052705, y: 0.46913946}
     FieldPosition: {x: 0.25052705, y: 0.46913946}
     Trigger: 0
@@ -540,6 +719,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-1
@@ -555,6 +735,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Warmstone Trail
     Position: {x: 0.2199783, y: 0.47912267}
@@ -581,6 +767,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Cinder Walk
     Position: {x: 0.19355617, y: 0.49319664}
@@ -607,6 +799,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Kilnside Turn
     Position: {x: 0.174498, y: 0.51087487}
@@ -633,6 +831,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Basalt Steps
     Position: {x: 0.1967927, y: 0.5516045}
@@ -659,6 +863,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Warmstone Trail
     Position: {x: 0.23108386, y: 0.56698066}
@@ -685,6 +895,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Cinder Walk
     Position: {x: 0.26574954, y: 0.5818805}
@@ -711,8 +927,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Kilnside Turn
+    Title: Shelter before wild ruins
     Position: {x: 0.29337513, y: 0.6025997}
     FieldPosition: {x: 0.29337513, y: 0.6025997}
     Trigger: 0
@@ -722,7 +944,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-4
     QuestId: emberfall-peaks-sigil
@@ -737,8 +959,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Basalt Steps
+    Title: 'A Hearth for Every Refuge: The Last Promise'
     Position: {x: 0.36907345, y: 0.6366829}
     FieldPosition: {x: 0.36907345, y: 0.6366829}
     Trigger: 0
@@ -763,6 +991,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Warmstone Trail
     Position: {x: 0.41201478, y: 0.65393984}
@@ -789,8 +1023,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Basalt Steps
+    Title: Shelter before sentinel
     Position: {x: 0.4264187, y: 0.710661}
     FieldPosition: {x: 0.4264187, y: 0.710661}
     Trigger: 0
@@ -800,7 +1040,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: emberfall-peaks/trail-path-rise-sentinel-1
     QuestId: emberfall-peaks-sigil
@@ -815,6 +1055,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Basalt Steps
     Position: {x: 0.317558, y: 0.77368855}
@@ -841,6 +1087,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Warmstone Trail
     Position: {x: 0.36218834, y: 0.79782933}
@@ -867,8 +1119,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Basalt Steps
+    Title: Shelter before guardian
     Position: {x: 0.49151996, y: 0.8483951}
     FieldPosition: {x: 0.49151996, y: 0.8483951}
     Trigger: 0
@@ -878,7 +1136,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: emberfall-peaks/trail-shrine-guardian-1
     QuestId: emberfall-peaks-sigil
@@ -893,6 +1151,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: emberfall-peaks-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.35248888, y: 0.26931036}
@@ -921,6 +1185,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 13
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Basalt Steps
     Position: {x: 0.32299533, y: 0.31161326}
@@ -947,6 +1217,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Warmstone Trail
     Position: {x: 0.32993385, y: 0.30090117}
@@ -973,6 +1249,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Cinder Walk
     Position: {x: 0.3368724, y: 0.29018903}
@@ -999,6 +1281,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Kilnside Turn
     Position: {x: 0.34453464, y: 0.27970392}
@@ -1025,6 +1313,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.20808499, y: 0.48455787}
@@ -1051,6 +1345,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 13
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Basalt Steps
     Position: {x: 0.26629183, y: 0.46407405}
@@ -1077,6 +1377,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Warmstone Trail
     Position: {x: 0.25140956, y: 0.46885106}
@@ -1103,6 +1409,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Cinder Walk
     Position: {x: 0.23657642, y: 0.47369847}
@@ -1129,6 +1441,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Kilnside Turn
     Position: {x: 0.2217433, y: 0.47854587}
@@ -1155,6 +1473,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.24573818, y: 0.5724871}
@@ -1167,6 +1491,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: emberfall-peaks/sparring
@@ -1182,7 +1507,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     WildPool: []
-    Level: 13
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Basalt Steps
     Position: {x: 0.18097545, y: 0.5418129}
@@ -1209,6 +1540,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Warmstone Trail
     Position: {x: 0.19562925, y: 0.5508843}
@@ -1235,6 +1572,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Cinder Walk
     Position: {x: 0.21089703, y: 0.55939525}
@@ -1261,6 +1604,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Kilnside Turn
     Position: {x: 0.2283176, y: 0.5659412}
@@ -1287,6 +1636,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Basalt Steps
     Position: {x: 0.36171445, y: 0.2572556}
@@ -1313,6 +1668,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Warmstone Trail
     Position: {x: 0.3769429, y: 0.24863052}
@@ -1339,6 +1700,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Cinder Walk
     Position: {x: 0.39339933, y: 0.24070705}
@@ -1365,6 +1732,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Kilnside Turn
     Position: {x: 0.40993103, y: 0.23285374}
@@ -1391,6 +1764,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Basalt Steps
     Position: {x: 0.26363993, y: 0.5802983}
@@ -1417,6 +1796,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Warmstone Trail
     Position: {x: 0.2779801, y: 0.5910535}
@@ -1443,6 +1828,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Cinder Walk
     Position: {x: 0.2923203, y: 0.6018086}
@@ -1469,6 +1860,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Kilnside Turn
     Position: {x: 0.30887157, y: 0.610707}
@@ -1495,6 +1892,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.5588327, y: 0.09929699}
@@ -1520,6 +1923,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.506697, y: 0.8884566}
@@ -1546,6 +1955,2261 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.13903515, y: 0.5059301}
+    FieldPosition: {x: 0.13903515, y: 0.5059301}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Warm the miners' refuge
+    Position: {x: 0.39799017, y: 0.13564417}
+    FieldPosition: {x: 0.39799017, y: 0.13564417}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-emberfall-peaks-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Warm the upper nursery
+    Position: {x: 0.5266051, y: 0.24168354}
+    FieldPosition: {x: 0.5266051, y: 0.24168354}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-emberfall-peaks-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-witness
+    Title: 'Act I: The Mine That Must Breathe: Hear the Witness'
+    Position: {x: 0.44888535, y: 0.17909126}
+    FieldPosition: {x: 0.44888535, y: 0.17909126}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-emberfall-peaks-act-mine-breath-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-witness
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-record
+    Title: 'Act I: The Mine That Must Breathe: Inspect the Independent Record'
+    Position: {x: 0.41676903, y: 0.17297934}
+    FieldPosition: {x: 0.41676903, y: 0.17297934}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-witness
+    - adv-emberfall-peaks-act-mine-breath-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-record
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-approach
+    Title: 'Act I: The Mine That Must Breathe: Choose Your Investigation'
+    Position: {x: 0.3588881, y: 0.22139709}
+    FieldPosition: {x: 0.3588881, y: 0.22139709}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-record
+    - adv-emberfall-peaks-act-mine-breath-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-approach
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-mechanism
+    Title: 'Act I: The Mine That Must Breathe: Restore the Working Mechanism'
+    Position: {x: 0.28639272, y: 0.25145593}
+    FieldPosition: {x: 0.28639272, y: 0.25145593}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-approach
+    - adv-emberfall-peaks-act-mine-breath-dispute
+    - adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-dispute
+    Title: 'Act I: The Mine That Must Breathe: Test the Contradiction'
+    Position: {x: 0.20350951, y: 0.24157475}
+    FieldPosition: {x: 0.20350951, y: 0.24157475}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-mechanism
+    - adv-emberfall-peaks-act-mine-breath-action
+    - adv-emberfall-peaks-act-mine-breath-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
+    - adventure-complete-emberfall-peaks-act-mine-breath-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-action
+    Title: 'Act I: The Mine That Must Breathe: Act on the Finding'
+    Position: {x: 0.1600243, y: 0.21682578}
+    FieldPosition: {x: 0.1600243, y: 0.21682578}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-dispute
+    - adv-emberfall-peaks-act-mine-breath-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-action
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-balance
+    Title: 'Act I: The Mine That Must Breathe: Protect the Next Traveler'
+    Position: {x: 0.1143541, y: 0.17325406}
+    FieldPosition: {x: 0.1143541, y: 0.17325406}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-action
+    - adv-emberfall-peaks-act-mine-breath-extension-1
+    - adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-balance
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-extension-1
+    Title: 'Act I: The Mine That Must Breathe: The Overlooked Margin'
+    Position: {x: 0.06717181, y: 0.12689921}
+    FieldPosition: {x: 0.06717181, y: 0.12689921}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-balance
+    - adv-emberfall-peaks-act-mine-breath-extension-2
+    - adv-emberfall-peaks-act-mine-breath-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-balance
+    - adventure-complete-emberfall-peaks-act-mine-breath-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-extension-2
+    Title: 'Act I: The Mine That Must Breathe: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.10168215}
+    FieldPosition: {x: 0.025, y: 0.10168215}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-extension-1
+    - adv-emberfall-peaks-act-mine-breath-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-conclusion
+    Title: 'Act I: The Mine That Must Breathe: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.1366364}
+    FieldPosition: {x: 0.025, y: 0.1366364}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-extension-2
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
+    Position: {x: 0.24539283, y: 0.22114487}
+    FieldPosition: {x: 0.24539283, y: 0.22114487}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-mechanism
+    - adv-emberfall-peaks-act-mine-breath-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-trial-a
+    Title: 'Act I: The Mine That Must Breathe: The Mechanism Keeper''s Trial'
+    Position: {x: 0.29085514, y: 0.17747279}
+    FieldPosition: {x: 0.29085514, y: 0.17747279}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    - adv-emberfall-peaks-act-mine-breath-dispute
+    AllowReplay: 0
+    RewardCoins: 63
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-mine-breath-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    WildPool: []
+    Level: 24
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
+    Position: {x: 0.061038334, y: 0.2262357}
+    FieldPosition: {x: 0.061038334, y: 0.2262357}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-balance
+    - adv-emberfall-peaks-act-mine-breath-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-mine-breath-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-mine-breath-trial-b
+    Title: 'Act I: The Mine That Must Breathe: The Neighbor''s Changed Pattern'
+    Position: {x: 0.13489062, y: 0.21653749}
+    FieldPosition: {x: 0.13489062, y: 0.21653749}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    - adv-emberfall-peaks-act-mine-breath-extension-1
+    AllowReplay: 0
+    RewardCoins: 63
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-mine-breath-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    WildPool: []
+    Level: 25
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-mine-breath-balance
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-witness
+    Title: 'Act II: The Ashflower Cradle: Hear the Witness'
+    Position: {x: 0.5028656, y: 0.23852745}
+    FieldPosition: {x: 0.5028656, y: 0.23852745}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-emberfall-peaks-act-nursery-cradle-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-witness
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-record
+    Title: 'Act II: The Ashflower Cradle: Inspect the Independent Record'
+    Position: {x: 0.5414178, y: 0.2777318}
+    FieldPosition: {x: 0.5414178, y: 0.2777318}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-witness
+    - adv-emberfall-peaks-act-nursery-cradle-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-record
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-approach
+    Title: 'Act II: The Ashflower Cradle: Choose Your Investigation'
+    Position: {x: 0.58363223, y: 0.30096516}
+    FieldPosition: {x: 0.58363223, y: 0.30096516}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-record
+    - adv-emberfall-peaks-act-nursery-cradle-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-approach
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    Title: 'Act II: The Ashflower Cradle: Restore the Working Mechanism'
+    Position: {x: 0.63385266, y: 0.2891358}
+    FieldPosition: {x: 0.63385266, y: 0.2891358}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-approach
+    - adv-emberfall-peaks-act-nursery-cradle-dispute
+    - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-dispute
+    Title: 'Act II: The Ashflower Cradle: Test the Contradiction'
+    Position: {x: 0.69682306, y: 0.23637266}
+    FieldPosition: {x: 0.69682306, y: 0.23637266}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-mechanism
+    - adv-emberfall-peaks-act-nursery-cradle-action
+    - adv-emberfall-peaks-act-nursery-cradle-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-action
+    Title: 'Act II: The Ashflower Cradle: Act on the Finding'
+    Position: {x: 0.73077726, y: 0.20150582}
+    FieldPosition: {x: 0.73077726, y: 0.20150582}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-dispute
+    - adv-emberfall-peaks-act-nursery-cradle-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-action
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-balance
+    Title: 'Act II: The Ashflower Cradle: Protect the Next Traveler'
+    Position: {x: 0.78113616, y: 0.16419142}
+    FieldPosition: {x: 0.78113616, y: 0.16419142}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-action
+    - adv-emberfall-peaks-act-nursery-cradle-extension-1
+    - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-balance
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    Title: 'Act II: The Ashflower Cradle: The Overlooked Margin'
+    Position: {x: 0.8453391, y: 0.14519785}
+    FieldPosition: {x: 0.8453391, y: 0.14519785}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-balance
+    - adv-emberfall-peaks-act-nursery-cradle-extension-2
+    - adv-emberfall-peaks-act-nursery-cradle-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-extension-2
+    Title: 'Act II: The Ashflower Cradle: Read the Margin''s Requirement'
+    Position: {x: 0.9188742, y: 0.16228792}
+    FieldPosition: {x: 0.9188742, y: 0.16228792}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-extension-1
+    - adv-emberfall-peaks-act-nursery-cradle-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-conclusion
+    Title: 'Act II: The Ashflower Cradle: The Lasting Resolution'
+    Position: {x: 0.975, y: 0.2189906}
+    FieldPosition: {x: 0.975, y: 0.2189906}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-extension-2
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    Title: 'Act II: The Ashflower Cradle: Trial Shelter'
+    Position: {x: 0.57344806, y: 0.32246777}
+    FieldPosition: {x: 0.57344806, y: 0.32246777}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-mechanism
+    - adv-emberfall-peaks-act-nursery-cradle-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    Title: 'Act II: The Ashflower Cradle: The Mechanism Keeper''s Trial'
+    Position: {x: 0.61351943, y: 0.3541886}
+    FieldPosition: {x: 0.61351943, y: 0.3541886}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    - adv-emberfall-peaks-act-nursery-cradle-dispute
+    AllowReplay: 0
+    RewardCoins: 73
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-nursery-cradle-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildPool: []
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    Title: 'Act II: The Ashflower Cradle: Trial Shelter'
+    Position: {x: 0.7310472, y: 0.12627642}
+    FieldPosition: {x: 0.7310472, y: 0.12627642}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-balance
+    - adv-emberfall-peaks-act-nursery-cradle-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-nursery-cradle-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b
+    Title: 'Act II: The Ashflower Cradle: The Neighbor''s Changed Pattern'
+    Position: {x: 0.7854072, y: 0.07361788}
+    FieldPosition: {x: 0.7854072, y: 0.07361788}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    - adv-emberfall-peaks-act-nursery-cradle-extension-1
+    AllowReplay: 0
+    RewardCoins: 73
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-nursery-cradle-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    WildPool: []
+    Level: 27
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-witness
+    Title: 'Act III: The Caldera''s Public Flue: Hear the Witness'
+    Position: {x: 0.2930095, y: 0.3797313}
+    FieldPosition: {x: 0.2930095, y: 0.3797313}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-emberfall-peaks-act-public-flue-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-witness
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-record
+    Title: 'Act III: The Caldera''s Public Flue: Inspect the Independent Record'
+    Position: {x: 0.23796345, y: 0.3969237}
+    FieldPosition: {x: 0.23796345, y: 0.3969237}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-witness
+    - adv-emberfall-peaks-act-public-flue-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-record
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-approach
+    Title: 'Act III: The Caldera''s Public Flue: Choose Your Investigation'
+    Position: {x: 0.17331992, y: 0.38410157}
+    FieldPosition: {x: 0.17331992, y: 0.38410157}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-record
+    - adv-emberfall-peaks-act-public-flue-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-approach
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-mechanism
+    Title: 'Act III: The Caldera''s Public Flue: Restore the Working Mechanism'
+    Position: {x: 0.10376794, y: 0.33591908}
+    FieldPosition: {x: 0.10376794, y: 0.33591908}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-approach
+    - adv-emberfall-peaks-act-public-flue-dispute
+    - adv-emberfall-peaks-act-public-flue-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-dispute
+    Title: 'Act III: The Caldera''s Public Flue: Test the Contradiction'
+    Position: {x: 0.032349102, y: 0.26496235}
+    FieldPosition: {x: 0.032349102, y: 0.26496235}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-mechanism
+    - adv-emberfall-peaks-act-public-flue-action
+    - adv-emberfall-peaks-act-public-flue-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-mechanism
+    - adventure-complete-emberfall-peaks-act-public-flue-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-action
+    Title: 'Act III: The Caldera''s Public Flue: Act on the Finding'
+    Position: {x: 0.025, y: 0.23629215}
+    FieldPosition: {x: 0.025, y: 0.23629215}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-dispute
+    - adv-emberfall-peaks-act-public-flue-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-action
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-balance
+    Title: 'Act III: The Caldera''s Public Flue: Protect the Next Traveler'
+    Position: {x: 0.025, y: 0.19341701}
+    FieldPosition: {x: 0.025, y: 0.19341701}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-action
+    - adv-emberfall-peaks-act-public-flue-extension-1
+    - adv-emberfall-peaks-act-public-flue-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-balance
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-extension-1
+    Title: 'Act III: The Caldera''s Public Flue: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.21454425}
+    FieldPosition: {x: 0.025, y: 0.21454425}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-balance
+    - adv-emberfall-peaks-act-public-flue-extension-2
+    - adv-emberfall-peaks-act-public-flue-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-balance
+    - adventure-complete-emberfall-peaks-act-public-flue-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-extension-2
+    Title: 'Act III: The Caldera''s Public Flue: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.15789056}
+    FieldPosition: {x: 0.025, y: 0.15789056}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-extension-1
+    - adv-emberfall-peaks-act-public-flue-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-conclusion
+    Title: 'Act III: The Caldera''s Public Flue: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.07489566}
+    FieldPosition: {x: 0.025, y: 0.07489566}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-extension-2
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-trial-a-camp
+    Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
+    Position: {x: 0.029797168, y: 0.34024373}
+    FieldPosition: {x: 0.029797168, y: 0.34024373}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-mechanism
+    - adv-emberfall-peaks-act-public-flue-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-trial-a
+    Title: 'Act III: The Caldera''s Public Flue: The Mechanism Keeper''s Trial'
+    Position: {x: 0.090733014, y: 0.3015753}
+    FieldPosition: {x: 0.090733014, y: 0.3015753}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-trial-a-camp
+    - adv-emberfall-peaks-act-public-flue-dispute
+    AllowReplay: 0
+    RewardCoins: 83
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-public-flue-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    WildPool: []
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-mechanism
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-trial-b-camp
+    Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
+    Position: {x: 0.025, y: 0.28841108}
+    FieldPosition: {x: 0.025, y: 0.28841108}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-balance
+    - adv-emberfall-peaks-act-public-flue-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-act-public-flue-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-emberfall-peaks-act-public-flue-trial-b
+    Title: 'Act III: The Caldera''s Public Flue: The Neighbor''s Changed Pattern'
+    Position: {x: 0.07250852, y: 0.24633375}
+    FieldPosition: {x: 0.07250852, y: 0.24633375}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-emberfall-peaks-act-public-flue-trial-b-camp
+    - adv-emberfall-peaks-act-public-flue-extension-1
+    AllowReplay: 0
+    RewardCoins: 83
+    EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-emberfall-peaks-act-public-flue-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    WildPool: []
+    Level: 30
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-act-public-flue-balance
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-kiln-crew-evidence
+    Title: 'Footprints in the Warm Ash: Evidence'
+    Position: {x: 0.3799049, y: 0.21597274}
+    FieldPosition: {x: 0.3799049, y: 0.21597274}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-kiln-crew-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-kiln-crew-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-kiln-crew-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-kiln-crew-mechanism
+    Title: 'Footprints in the Warm Ash: Test the Evidence'
+    Position: {x: 0.32851696, y: 0.18130027}
+    FieldPosition: {x: 0.32851696, y: 0.18130027}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-kiln-crew-evidence
+    - adv-kiln-crew-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-kiln-crew-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-kiln-crew-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-kiln-crew-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-kiln-crew-resolution
+    Title: 'Footprints in the Warm Ash: Your Resolution'
+    Position: {x: 0.27530754, y: 0.12830834}
+    FieldPosition: {x: 0.27530754, y: 0.12830834}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-kiln-crew-mechanism
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-kiln-crew-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-kiln-crew-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-kiln-crew-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shared-furnace-evidence
+    Title: 'The Furnace with Two Doors: Evidence'
+    Position: {x: 0.3463166, y: 0.52080363}
+    FieldPosition: {x: 0.3463166, y: 0.52080363}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - adv-shared-furnace-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-shared-furnace-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-shared-furnace-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shared-furnace-mechanism
+    Title: 'The Furnace with Two Doors: Test the Evidence'
+    Position: {x: 0.3925929, y: 0.5327743}
+    FieldPosition: {x: 0.3925929, y: 0.5327743}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-shared-furnace-evidence
+    - adv-shared-furnace-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-shared-furnace-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-shared-furnace-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-shared-furnace-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shared-furnace-resolution
+    Title: 'The Furnace with Two Doors: Your Resolution'
+    Position: {x: 0.4431286, y: 0.5696758}
+    FieldPosition: {x: 0.4431286, y: 0.5696758}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-shared-furnace-mechanism
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-shared-furnace-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-shared-furnace-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-shared-furnace-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-ash-relic-evidence
+    Title: 'The Clay That Carries Fire: Evidence'
+    Position: {x: 0.3847368, y: 0.718375}
+    FieldPosition: {x: 0.3847368, y: 0.718375}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - adv-ash-relic-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-ash-relic-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-ash-relic-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-ash-relic-mechanism
+    Title: 'The Clay That Carries Fire: Test the Evidence'
+    Position: {x: 0.30199903, y: 0.7331368}
+    FieldPosition: {x: 0.30199903, y: 0.7331368}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-ash-relic-evidence
+    - adv-ash-relic-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-ash-relic-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-ash-relic-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-ash-relic-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-ash-relic-resolution
+    Title: 'The Clay That Carries Fire: Your Resolution'
+    Position: {x: 0.25612333, y: 0.71834517}
+    FieldPosition: {x: 0.25612333, y: 0.71834517}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-ash-relic-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-ash-relic-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-ash-relic-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-ash-relic-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Emberfall Peaks
+    Position: {x: 0.4466496, y: 0.96875}
+    FieldPosition: {x: 0.4466496, y: 0.96875}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.08878599, y: 0.5922872}
+    FieldPosition: {x: 0.08878599, y: 0.5922872}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-emberfall-peaks-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.46153617, y: 0.9188717}
+    FieldPosition: {x: 0.46153617, y: 0.9188717}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-emberfall-peaks-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.44955206, y: 0.85926497}
+    FieldPosition: {x: 0.44955206, y: 0.85926497}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Emberfall Peaks: Champion''s Accord'
+    Position: {x: 0.5138417, y: 0.79840404}
+    FieldPosition: {x: 0.5138417, y: 0.79840404}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: emberfall-peaks/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Kael invites a stronger, fair rematch built around An aggressive challenger
+      commits damage early. Survive its opening and answer while its strongest option
+      cools down. The original guardian blessing and its first reward remain unchanged.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildPool: []
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.42959338, y: 0.8501861}
+    FieldPosition: {x: 0.42959338, y: 0.8501861}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Emberfall Peaks: The Hidden Trial'
+    Position: {x: 0.46459675, y: 0.8151861}
+    FieldPosition: {x: 0.46459675, y: 0.8151861}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: emberfall-peaks/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of A Hearth for Every Refuge.
+      A durable challenger invites overcommitment. Let its defensive window pass
+      before using your largest attack. This encounter is never required to finish
+      the regional story.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildPool: []
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-emberfall-peaks-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.4710369, y: 0.8717684}
+    FieldPosition: {x: 0.4710369, y: 0.8717684}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: emberfall-peaks-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Emberfall Peaks
+    Position: {x: 0.5283373, y: 0.9212482}
+    FieldPosition: {x: 0.5283373, y: 0.9212482}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: emberfall-peaks/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-emberfall-peaks-legendary-trace
+    - adventure-complete-emberfall-peaks-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-03-camp
+    Title: Tower 3 Rest Landing
+    Position: {x: 0.42692202, y: 0.9471077}
+    FieldPosition: {x: 0.42692202, y: 0.9471077}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-03
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-concord-tower-03-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-03-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-03
+    Title: 'Concord Tower 3: Break the Setup'
+    Position: {x: 0.4704073, y: 0.9718564}
+    FieldPosition: {x: 0.4704073, y: 0.9718564}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-03-camp
+    AllowReplay: 1
+    RewardCoins: 120
+    EventId: emberfall-peaks/adv-concord-tower-03
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. An aggressive challenger commits damage early. Survive
+      its opening and answer while its strongest option cools down. Free rest is
+      available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    WildPool: []
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-02
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-13-camp
+    Title: Tower 13 Rest Landing
+    Position: {x: 0.44740784, y: 0.94023377}
+    FieldPosition: {x: 0.44740784, y: 0.94023377}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-13
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: emberfall-peaks/adv-concord-tower-13-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-13-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-13
+    Title: 'Concord Tower 13: Break the Setup'
+    Position: {x: 0.49368528, y: 0.92827195}
+    FieldPosition: {x: 0.49368528, y: 0.92827195}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-13-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: emberfall-peaks/adv-concord-tower-13
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. An aggressive challenger commits damage early. Survive
+      its opening and answer while its strongest option cools down. Free rest is
+      available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    WildPool: []
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-12
+    Strategy: 2
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1891,6 +4555,406 @@ MonoBehaviour:
     - {x: 0.5078125, y: 0.90690106}
     - {x: 0.5078125, y: 0.89192706}
     - {x: 0.506697, y: 0.8884566}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.13903515, y: 0.5059301}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.24573818, y: 0.5724871}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.39799017, y: 0.13564417}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.5266051, y: 0.24168354}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-witness
+    Waypoints:
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.44888535, y: 0.17909126}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-witness
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-record
+    Waypoints:
+    - {x: 0.44888535, y: 0.17909126}
+    - {x: 0.41676903, y: 0.17297934}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-record
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-approach
+    Waypoints:
+    - {x: 0.41676903, y: 0.17297934}
+    - {x: 0.3588881, y: 0.22139709}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-approach
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    Waypoints:
+    - {x: 0.3588881, y: 0.22139709}
+    - {x: 0.28639272, y: 0.25145593}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    Waypoints:
+    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.20350951, y: 0.24157475}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-action
+    Waypoints:
+    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.1600243, y: 0.21682578}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-action
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    Waypoints:
+    - {x: 0.1600243, y: 0.21682578}
+    - {x: 0.1143541, y: 0.17325406}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    Waypoints:
+    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.06717181, y: 0.12689921}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
+    Waypoints:
+    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.025, y: 0.10168215}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.10168215}
+    - {x: 0.025, y: 0.1366364}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.1366364}
+    - {x: 0.4657817, y: 0.20405927}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    Waypoints:
+    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.24539283, y: 0.22114487}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
+    Waypoints:
+    - {x: 0.24539283, y: 0.22114487}
+    - {x: 0.29085514, y: 0.17747279}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    Waypoints:
+    - {x: 0.29085514, y: 0.17747279}
+    - {x: 0.20350951, y: 0.24157475}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    Waypoints:
+    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.061038334, y: 0.2262357}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
+    Waypoints:
+    - {x: 0.061038334, y: 0.2262357}
+    - {x: 0.13489062, y: 0.21653749}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    Waypoints:
+    - {x: 0.13489062, y: 0.21653749}
+    - {x: 0.06717181, y: 0.12689921}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.5028656, y: 0.23852745}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-record
+    Waypoints:
+    - {x: 0.5028656, y: 0.23852745}
+    - {x: 0.5414178, y: 0.2777318}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-record
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
+    Waypoints:
+    - {x: 0.5414178, y: 0.2777318}
+    - {x: 0.58363223, y: 0.30096516}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    Waypoints:
+    - {x: 0.58363223, y: 0.30096516}
+    - {x: 0.63385266, y: 0.2891358}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    Waypoints:
+    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.69682306, y: 0.23637266}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-action
+    Waypoints:
+    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.73077726, y: 0.20150582}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-action
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    Waypoints:
+    - {x: 0.73077726, y: 0.20150582}
+    - {x: 0.78113616, y: 0.16419142}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    Waypoints:
+    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.8453391, y: 0.14519785}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
+    Waypoints:
+    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.9188742, y: 0.16228792}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
+    Waypoints:
+    - {x: 0.9188742, y: 0.16228792}
+    - {x: 0.975, y: 0.2189906}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.2189906}
+    - {x: 0.33400932, y: 0.34942013}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    Waypoints:
+    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.57344806, y: 0.32246777}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    Waypoints:
+    - {x: 0.57344806, y: 0.32246777}
+    - {x: 0.61351943, y: 0.3541886}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    Waypoints:
+    - {x: 0.61351943, y: 0.3541886}
+    - {x: 0.69682306, y: 0.23637266}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    Waypoints:
+    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.7310472, y: 0.12627642}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
+    Waypoints:
+    - {x: 0.7310472, y: 0.12627642}
+    - {x: 0.7854072, y: 0.07361788}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    Waypoints:
+    - {x: 0.7854072, y: 0.07361788}
+    - {x: 0.8453391, y: 0.14519785}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-emberfall-peaks-act-public-flue-witness
+    Waypoints:
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.2930095, y: 0.3797313}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-witness
+    ToNodeId: adv-emberfall-peaks-act-public-flue-record
+    Waypoints:
+    - {x: 0.2930095, y: 0.3797313}
+    - {x: 0.23796345, y: 0.3969237}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-record
+    ToNodeId: adv-emberfall-peaks-act-public-flue-approach
+    Waypoints:
+    - {x: 0.23796345, y: 0.3969237}
+    - {x: 0.17331992, y: 0.38410157}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-approach
+    ToNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    Waypoints:
+    - {x: 0.17331992, y: 0.38410157}
+    - {x: 0.10376794, y: 0.33591908}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    Waypoints:
+    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.032349102, y: 0.26496235}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    ToNodeId: adv-emberfall-peaks-act-public-flue-action
+    Waypoints:
+    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.025, y: 0.23629215}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-action
+    ToNodeId: adv-emberfall-peaks-act-public-flue-balance
+    Waypoints:
+    - {x: 0.025, y: 0.23629215}
+    - {x: 0.025, y: 0.19341701}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.19341701}
+    - {x: 0.025, y: 0.21454425}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.21454425}
+    - {x: 0.025, y: 0.15789056}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-2
+    ToNodeId: adv-emberfall-peaks-act-public-flue-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.15789056}
+    - {x: 0.025, y: 0.07489566}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.07489566}
+    - {x: 0.25052705, y: 0.46913946}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
+    Waypoints:
+    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.029797168, y: 0.34024373}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a
+    Waypoints:
+    - {x: 0.029797168, y: 0.34024373}
+    - {x: 0.090733014, y: 0.3015753}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a
+    ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    Waypoints:
+    - {x: 0.090733014, y: 0.3015753}
+    - {x: 0.032349102, y: 0.26496235}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.19341701}
+    - {x: 0.025, y: 0.28841108}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.28841108}
+    - {x: 0.07250852, y: 0.24633375}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    Waypoints:
+    - {x: 0.07250852, y: 0.24633375}
+    - {x: 0.025, y: 0.21454425}
+  - FromNodeId: path-brook
+    ToNodeId: adv-kiln-crew-evidence
+    Waypoints:
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.3799049, y: 0.21597274}
+  - FromNodeId: adv-kiln-crew-evidence
+    ToNodeId: adv-kiln-crew-mechanism
+    Waypoints:
+    - {x: 0.3799049, y: 0.21597274}
+    - {x: 0.32851696, y: 0.18130027}
+  - FromNodeId: adv-kiln-crew-mechanism
+    ToNodeId: adv-kiln-crew-resolution
+    Waypoints:
+    - {x: 0.32851696, y: 0.18130027}
+    - {x: 0.27530754, y: 0.12830834}
+  - FromNodeId: adv-kiln-crew-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.28140852, y: 0.459633}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-shared-furnace-evidence
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.3463166, y: 0.52080363}
+  - FromNodeId: adv-shared-furnace-evidence
+    ToNodeId: adv-shared-furnace-mechanism
+    Waypoints:
+    - {x: 0.3463166, y: 0.52080363}
+    - {x: 0.3925929, y: 0.5327743}
+  - FromNodeId: adv-shared-furnace-mechanism
+    ToNodeId: adv-shared-furnace-resolution
+    Waypoints:
+    - {x: 0.3925929, y: 0.5327743}
+    - {x: 0.4431286, y: 0.5696758}
+  - FromNodeId: adv-shared-furnace-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.4546095, y: 0.671583}
+  - FromNodeId: path-rise
+    ToNodeId: adv-ash-relic-evidence
+    Waypoints:
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.3847368, y: 0.718375}
+  - FromNodeId: adv-ash-relic-evidence
+    ToNodeId: adv-ash-relic-mechanism
+    Waypoints:
+    - {x: 0.3847368, y: 0.718375}
+    - {x: 0.30199903, y: 0.7331368}
+  - FromNodeId: adv-ash-relic-mechanism
+    ToNodeId: adv-ash-relic-resolution
+    Waypoints:
+    - {x: 0.30199903, y: 0.7331368}
+    - {x: 0.25612333, y: 0.71834517}
+  - FromNodeId: adv-ash-relic-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.40494135, y: 0.8245689}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.4466496, y: 0.96875}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.08878599, y: 0.5922872}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.46153617, y: 0.9188717}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.44955206, y: 0.85926497}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.44955206, y: 0.85926497}
+    - {x: 0.5138417, y: 0.79840404}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.42959338, y: 0.8501861}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.42959338, y: 0.8501861}
+    - {x: 0.46459675, y: 0.8151861}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.4710369, y: 0.8717684}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.4710369, y: 0.8717684}
+    - {x: 0.5283373, y: 0.9212482}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-03-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.42692202, y: 0.9471077}
+  - FromNodeId: adv-concord-tower-03-camp
+    ToNodeId: adv-concord-tower-03
+    Waypoints:
+    - {x: 0.42692202, y: 0.9471077}
+    - {x: 0.4704073, y: 0.9718564}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-13-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.44740784, y: 0.94023377}
+  - FromNodeId: adv-concord-tower-13-camp
+    ToNodeId: adv-concord-tower-13
+    Waypoints:
+    - {x: 0.44740784, y: 0.94023377}
+    - {x: 0.49368528, y: 0.92827195}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2236,3 +5300,406 @@ MonoBehaviour:
     - {x: 0.5078125, y: 0.90690106}
     - {x: 0.5078125, y: 0.89192706}
     - {x: 0.506697, y: 0.8884566}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.13903515, y: 0.5059301}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.24573818, y: 0.5724871}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.39799017, y: 0.13564417}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.5266051, y: 0.24168354}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-witness
+    Waypoints:
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.44888535, y: 0.17909126}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-witness
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-record
+    Waypoints:
+    - {x: 0.44888535, y: 0.17909126}
+    - {x: 0.41676903, y: 0.17297934}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-record
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-approach
+    Waypoints:
+    - {x: 0.41676903, y: 0.17297934}
+    - {x: 0.3588881, y: 0.22139709}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-approach
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    Waypoints:
+    - {x: 0.3588881, y: 0.22139709}
+    - {x: 0.28639272, y: 0.25145593}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    Waypoints:
+    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.20350951, y: 0.24157475}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-action
+    Waypoints:
+    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.1600243, y: 0.21682578}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-action
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    Waypoints:
+    - {x: 0.1600243, y: 0.21682578}
+    - {x: 0.1143541, y: 0.17325406}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    Waypoints:
+    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.06717181, y: 0.12689921}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
+    Waypoints:
+    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.025, y: 0.10168215}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.10168215}
+    - {x: 0.025, y: 0.1366364}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.1366364}
+    - {x: 0.4657817, y: 0.20405927}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    Waypoints:
+    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.24539283, y: 0.22114487}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
+    Waypoints:
+    - {x: 0.24539283, y: 0.22114487}
+    - {x: 0.29085514, y: 0.17747279}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
+    Waypoints:
+    - {x: 0.29085514, y: 0.17747279}
+    - {x: 0.20350951, y: 0.24157475}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    Waypoints:
+    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.061038334, y: 0.2262357}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
+    Waypoints:
+    - {x: 0.061038334, y: 0.2262357}
+    - {x: 0.13489062, y: 0.21653749}
+  - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
+    ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
+    Waypoints:
+    - {x: 0.13489062, y: 0.21653749}
+    - {x: 0.06717181, y: 0.12689921}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
+    Waypoints:
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.5028656, y: 0.23852745}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-record
+    Waypoints:
+    - {x: 0.5028656, y: 0.23852745}
+    - {x: 0.5414178, y: 0.2777318}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-record
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
+    Waypoints:
+    - {x: 0.5414178, y: 0.2777318}
+    - {x: 0.58363223, y: 0.30096516}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    Waypoints:
+    - {x: 0.58363223, y: 0.30096516}
+    - {x: 0.63385266, y: 0.2891358}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    Waypoints:
+    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.69682306, y: 0.23637266}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-action
+    Waypoints:
+    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.73077726, y: 0.20150582}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-action
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    Waypoints:
+    - {x: 0.73077726, y: 0.20150582}
+    - {x: 0.78113616, y: 0.16419142}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    Waypoints:
+    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.8453391, y: 0.14519785}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
+    Waypoints:
+    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.9188742, y: 0.16228792}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
+    Waypoints:
+    - {x: 0.9188742, y: 0.16228792}
+    - {x: 0.975, y: 0.2189906}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.2189906}
+    - {x: 0.33400932, y: 0.34942013}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    Waypoints:
+    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.57344806, y: 0.32246777}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    Waypoints:
+    - {x: 0.57344806, y: 0.32246777}
+    - {x: 0.61351943, y: 0.3541886}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
+    Waypoints:
+    - {x: 0.61351943, y: 0.3541886}
+    - {x: 0.69682306, y: 0.23637266}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    Waypoints:
+    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.7310472, y: 0.12627642}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
+    Waypoints:
+    - {x: 0.7310472, y: 0.12627642}
+    - {x: 0.7854072, y: 0.07361788}
+  - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
+    ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
+    Waypoints:
+    - {x: 0.7854072, y: 0.07361788}
+    - {x: 0.8453391, y: 0.14519785}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-emberfall-peaks-act-public-flue-witness
+    Waypoints:
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.2930095, y: 0.3797313}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-witness
+    ToNodeId: adv-emberfall-peaks-act-public-flue-record
+    Waypoints:
+    - {x: 0.2930095, y: 0.3797313}
+    - {x: 0.23796345, y: 0.3969237}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-record
+    ToNodeId: adv-emberfall-peaks-act-public-flue-approach
+    Waypoints:
+    - {x: 0.23796345, y: 0.3969237}
+    - {x: 0.17331992, y: 0.38410157}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-approach
+    ToNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    Waypoints:
+    - {x: 0.17331992, y: 0.38410157}
+    - {x: 0.10376794, y: 0.33591908}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    Waypoints:
+    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.032349102, y: 0.26496235}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    ToNodeId: adv-emberfall-peaks-act-public-flue-action
+    Waypoints:
+    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.025, y: 0.23629215}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-action
+    ToNodeId: adv-emberfall-peaks-act-public-flue-balance
+    Waypoints:
+    - {x: 0.025, y: 0.23629215}
+    - {x: 0.025, y: 0.19341701}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.19341701}
+    - {x: 0.025, y: 0.21454425}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.21454425}
+    - {x: 0.025, y: 0.15789056}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-2
+    ToNodeId: adv-emberfall-peaks-act-public-flue-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.15789056}
+    - {x: 0.025, y: 0.07489566}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.07489566}
+    - {x: 0.25052705, y: 0.46913946}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
+    Waypoints:
+    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.029797168, y: 0.34024373}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a
+    Waypoints:
+    - {x: 0.029797168, y: 0.34024373}
+    - {x: 0.090733014, y: 0.3015753}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a
+    ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
+    Waypoints:
+    - {x: 0.090733014, y: 0.3015753}
+    - {x: 0.032349102, y: 0.26496235}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.19341701}
+    - {x: 0.025, y: 0.28841108}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
+    ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.28841108}
+    - {x: 0.07250852, y: 0.24633375}
+  - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b
+    ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    Waypoints:
+    - {x: 0.07250852, y: 0.24633375}
+    - {x: 0.025, y: 0.21454425}
+  - FromNodeId: path-brook
+    ToNodeId: adv-kiln-crew-evidence
+    Waypoints:
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.3799049, y: 0.21597274}
+  - FromNodeId: adv-kiln-crew-evidence
+    ToNodeId: adv-kiln-crew-mechanism
+    Waypoints:
+    - {x: 0.3799049, y: 0.21597274}
+    - {x: 0.32851696, y: 0.18130027}
+  - FromNodeId: adv-kiln-crew-mechanism
+    ToNodeId: adv-kiln-crew-resolution
+    Waypoints:
+    - {x: 0.32851696, y: 0.18130027}
+    - {x: 0.27530754, y: 0.12830834}
+  - FromNodeId: adv-kiln-crew-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.28140852, y: 0.459633}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-shared-furnace-evidence
+    Waypoints:
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.3463166, y: 0.52080363}
+  - FromNodeId: adv-shared-furnace-evidence
+    ToNodeId: adv-shared-furnace-mechanism
+    Waypoints:
+    - {x: 0.3463166, y: 0.52080363}
+    - {x: 0.3925929, y: 0.5327743}
+  - FromNodeId: adv-shared-furnace-mechanism
+    ToNodeId: adv-shared-furnace-resolution
+    Waypoints:
+    - {x: 0.3925929, y: 0.5327743}
+    - {x: 0.4431286, y: 0.5696758}
+  - FromNodeId: adv-shared-furnace-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.4546095, y: 0.671583}
+  - FromNodeId: path-rise
+    ToNodeId: adv-ash-relic-evidence
+    Waypoints:
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.3847368, y: 0.718375}
+  - FromNodeId: adv-ash-relic-evidence
+    ToNodeId: adv-ash-relic-mechanism
+    Waypoints:
+    - {x: 0.3847368, y: 0.718375}
+    - {x: 0.30199903, y: 0.7331368}
+  - FromNodeId: adv-ash-relic-mechanism
+    ToNodeId: adv-ash-relic-resolution
+    Waypoints:
+    - {x: 0.30199903, y: 0.7331368}
+    - {x: 0.25612333, y: 0.71834517}
+  - FromNodeId: adv-ash-relic-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.40494135, y: 0.8245689}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.4466496, y: 0.96875}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.08878599, y: 0.5922872}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.46153617, y: 0.9188717}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.44955206, y: 0.85926497}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.44955206, y: 0.85926497}
+    - {x: 0.5138417, y: 0.79840404}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.42959338, y: 0.8501861}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.42959338, y: 0.8501861}
+    - {x: 0.46459675, y: 0.8151861}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.4710369, y: 0.8717684}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.4710369, y: 0.8717684}
+    - {x: 0.5283373, y: 0.9212482}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-03-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.42692202, y: 0.9471077}
+  - FromNodeId: adv-concord-tower-03-camp
+    ToNodeId: adv-concord-tower-03
+    Waypoints:
+    - {x: 0.42692202, y: 0.9471077}
+    - {x: 0.4704073, y: 0.9718564}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-13-camp
+    Waypoints:
+    - {x: 0.5078125, y: 0.90690106}
+    - {x: 0.44740784, y: 0.94023377}
+  - FromNodeId: adv-concord-tower-13-camp
+    ToNodeId: adv-concord-tower-13
+    Waypoints:
+    - {x: 0.44740784, y: 0.94023377}
+    - {x: 0.49368528, y: 0.92827195}
+  AdventureChapter: A Hearth for Every Refuge
+  EstimatedMinHours: 5
+  EstimatedMaxHours: 7

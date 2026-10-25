@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Lira's Fading Lantern
     Position: {x: 0.48884165, y: 0.17165072}
@@ -71,6 +77,7 @@ MonoBehaviour:
     - arrival
     - trail-keeper-path-brook-1
     - traveler
+    - adv-concord-epilogue
     AllowReplay: 0
     RewardCoins: 20
     EventId: verdant-reach/keeper
@@ -114,6 +121,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Emerald Falls
     Position: {x: 0.5069075, y: 0.33492824}
@@ -127,6 +140,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-brook-1
     - trail-wild-meadow-path-bridge-1
     - sparring
+    - adv-camp-sparring
     AllowReplay: 1
     RewardCoins: 40
     EventId: verdant-reach/wild-meadow
@@ -144,6 +158,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     Level: 2
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: Wanderer's Rest
     Position: {x: 0.7970244, y: 0.34210527}
@@ -172,6 +192,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: Forest Clearing
     Position: {x: 0.2869288, y: 0.42822966}
@@ -184,6 +210,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - path-bridge
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: verdant-reach/sparring
@@ -198,7 +225,13 @@ MonoBehaviour:
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     WildPool: []
-    Level: 3
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Ancient Grove
     Position: {x: 0.50478214, y: 0.6883971}
@@ -229,7 +262,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
-    Level: 4
+    Level: 9
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Verdant Shrine
     Position: {x: 0.21360256, y: 0.79066986}
@@ -243,6 +282,7 @@ MonoBehaviour:
     - trail-sentinel-path-rise-1
     - trail-sentinel-shrine-1
     - rival
+    - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
     EventId: verdant-reach/sentinel
@@ -258,7 +298,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     WildPool: []
-    Level: 5
+    Level: 10
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: Skyward Chapel
     Position: {x: 0.23591924, y: 0.8385168}
@@ -272,6 +318,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
     - rival
+    - adv-grove-boundary-resolution
     AllowReplay: 0
     RewardCoins: 10
     EventId: verdant-reach/shrine
@@ -287,6 +334,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Crown Sanctuary
     Position: {x: 0.19447397, y: 0.8863636}
@@ -299,6 +352,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-01-camp
+    - adv-concord-tower-11-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: verdant-reach/guardian
@@ -314,7 +374,42 @@ MonoBehaviour:
       your bond.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     WildPool: []
-    Level: 6
+    Level: 12
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-main-1
+    - adventure-complete-verdant-reach-act-ranger-network-witness
+    - adventure-complete-verdant-reach-act-ranger-network-record
+    - adventure-complete-verdant-reach-act-ranger-network-approach
+    - adventure-complete-verdant-reach-act-ranger-network-mechanism
+    - adventure-complete-verdant-reach-act-ranger-network-dispute
+    - adventure-complete-verdant-reach-act-ranger-network-action
+    - adventure-complete-verdant-reach-act-ranger-network-balance
+    - adventure-complete-verdant-reach-act-ranger-network-conclusion
+    - adventure-complete-verdant-reach-main-2
+    - adventure-complete-verdant-reach-act-willow-refuge-witness
+    - adventure-complete-verdant-reach-act-willow-refuge-record
+    - adventure-complete-verdant-reach-act-willow-refuge-approach
+    - adventure-complete-verdant-reach-act-willow-refuge-mechanism
+    - adventure-complete-verdant-reach-act-willow-refuge-dispute
+    - adventure-complete-verdant-reach-act-willow-refuge-action
+    - adventure-complete-verdant-reach-act-willow-refuge-balance
+    - adventure-complete-verdant-reach-act-willow-refuge-conclusion
+    - adventure-complete-verdant-reach-main-3
+    - adventure-complete-verdant-reach-act-hollow-witness-witness
+    - adventure-complete-verdant-reach-act-hollow-witness-record
+    - adventure-complete-verdant-reach-act-hollow-witness-approach
+    - adventure-complete-verdant-reach-act-hollow-witness-mechanism
+    - adventure-complete-verdant-reach-act-hollow-witness-dispute
+    - adventure-complete-verdant-reach-act-hollow-witness-action
+    - adventure-complete-verdant-reach-act-hollow-witness-balance
+    - adventure-complete-verdant-reach-act-hollow-witness-conclusion
+    - adventure-complete-verdant-reach-main-4
+    - adventure-complete-verdant-reach-main-5
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Fernbrook Path
     Position: {x: 0.5069075, y: 0.24940191}
@@ -328,6 +423,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-wild-meadow-path-brook-1
     - crossroads
+    - adv-lost-cartographer-evidence
     AllowReplay: 0
     RewardCoins: 10
     EventId: verdant-reach/path-brook
@@ -343,6 +439,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Willow Bridge
     Position: {x: 0.50371945, y: 0.41267943}
@@ -371,6 +473,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Canopy Hollow
     Position: {x: 0.50371945, y: 0.47069377}
@@ -399,7 +507,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
-    Level: 3
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: Grovekeeper's Promise
     Position: {x: 0.522848, y: 0.5771531}
@@ -413,6 +527,9 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-4
     - trail-wild-canopy-lorekeeper-4
     - villager
+    - adv-lost-cartographer-resolution
+    - adv-grove-boundary-evidence
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: verdant-reach/lorekeeper
@@ -430,6 +547,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Mossy Rise
     Position: {x: 0.18916047, y: 0.7200957}
@@ -457,6 +580,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: villager
     Title: Birchside Neighbor
     Position: {x: 0.76620615, y: 0.63098085}
@@ -485,6 +614,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: rival
     Title: Ranger's Challenge
     Position: {x: 0.47290117, y: 0.80083734}
@@ -497,6 +632,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - sentinel
     - shrine
+    - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
     EventId: verdant-reach/rival
@@ -512,7 +648,13 @@ MonoBehaviour:
       together?
     TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     WildPool: []
-    Level: 4
+    Level: 8
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: crossroads
     Title: Foxglove Crossroads
     Position: {x: 0.805526, y: 0.3881579}
@@ -540,6 +682,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-hollow
     Title: Foxfire Cache
     Position: {x: 0.78852284, y: 0.46889952}
@@ -565,6 +713,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: heart-tree
     Title: The Hollow Heart
     Position: {x: 0.5302869, y: 0.8863636}
@@ -576,6 +730,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     - root-warden
+    - adv-camp-root-warden
     AllowReplay: 0
     RewardCoins: 10
     EventId: verdant-reach/heart-tree
@@ -591,6 +746,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: root-warden
     Title: Warden of the Hidden Root
     Position: {x: 0.34962806, y: 0.8199761}
@@ -603,6 +764,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - heart-tree
     - hidden-root
+    - adv-camp-root-warden
     AllowReplay: 0
     RewardCoins: 100
     EventId: verdant-reach/root-warden
@@ -618,7 +780,13 @@ MonoBehaviour:
       Show me that your bond can endure.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
     WildPool: []
-    Level: 9
+    Level: 18
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: hidden-root
     Title: Lanternroot Sanctuary
     Position: {x: 0.16790648, y: 0.9222488}
@@ -646,6 +814,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: Passage to Tideglass
     Position: {x: 0.90541977, y: 0.86423445}
@@ -672,8 +846,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Fern Walk
+    Title: 'The Refuge Beneath the Roots: The Evidence'
     Position: {x: 0.5068567, y: 0.19620422}
     FieldPosition: {x: 0.5068567, y: 0.19620422}
     Trigger: 0
@@ -683,6 +863,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-verdant-reach-act-ranger-network-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: verdant-reach/trail-keeper-path-brook-1
@@ -698,8 +879,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Mossy Trail
+    Title: 'The Refuge Beneath the Roots: The First Road'
     Position: {x: 0.5048526, y: 0.22280194}
     FieldPosition: {x: 0.5048526, y: 0.22280194}
     Trigger: 0
@@ -709,6 +896,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-verdant-reach-act-ranger-network-conclusion
+    - adv-verdant-reach-act-willow-refuge-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: verdant-reach/trail-keeper-path-brook-2
@@ -724,8 +915,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-brook-1
-    Title: Fern Walk
+    Title: Shelter before wild meadow
     Position: {x: 0.5047033, y: 0.29214022}
     FieldPosition: {x: 0.5047033, y: 0.29214022}
     Trigger: 0
@@ -735,7 +932,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - path-brook
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: verdant-reach/trail-wild-meadow-path-brook-1
     QuestId: 
@@ -750,8 +947,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Fern Walk
+    Title: 'The Refuge Beneath the Roots: The Mechanism'
     Position: {x: 0.49489272, y: 0.36028764}
     FieldPosition: {x: 0.49489272, y: 0.36028764}
     Trigger: 0
@@ -761,6 +964,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-verdant-reach-act-willow-refuge-conclusion
+    - adv-verdant-reach-act-hollow-witness-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: verdant-reach/trail-wild-meadow-path-bridge-1
@@ -776,6 +981,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Mossy Trail
     Position: {x: 0.50430113, y: 0.38623336}
@@ -802,8 +1013,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-1
-    Title: Fern Walk
+    Title: Shelter before wild ruins
     Position: {x: 0.49468285, y: 0.66623}
     FieldPosition: {x: 0.49468285, y: 0.66623}
     Trigger: 0
@@ -813,7 +1030,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     - trail-wild-ruins-lorekeeper-2
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-1
     QuestId: 
@@ -828,6 +1045,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-2
     Title: Mossy Trail
     Position: {x: 0.5049801, y: 0.64425653}
@@ -854,6 +1077,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-3
     Title: Rootway
     Position: {x: 0.51650965, y: 0.6223116}
@@ -880,6 +1109,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-4
     Title: Woodland Clearing
     Position: {x: 0.52362984, y: 0.60003304}
@@ -906,8 +1141,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Fern Walk
+    Title: 'The Refuge Beneath the Roots: The Last Promise'
     Position: {x: 0.38917476, y: 0.6767393}
     FieldPosition: {x: 0.38917476, y: 0.6767393}
     Trigger: 0
@@ -932,6 +1173,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Mossy Trail
     Position: {x: 0.27119136, y: 0.67755735}
@@ -958,8 +1205,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-path-rise-1
-    Title: Fern Walk
+    Title: Shelter before sentinel
     Position: {x: 0.16813277, y: 0.7577652}
     FieldPosition: {x: 0.16813277, y: 0.7577652}
     Trigger: 0
@@ -969,7 +1222,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - sentinel
     - path-rise
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: verdant-reach/trail-sentinel-path-rise-1
     QuestId: 
@@ -984,6 +1237,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Fern Walk
     Position: {x: 0.21439148, y: 0.80721086}
@@ -1010,6 +1269,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Mossy Trail
     Position: {x: 0.22931364, y: 0.8217874}
@@ -1036,8 +1301,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Fern Walk
+    Title: Shelter before guardian
     Position: {x: 0.22002567, y: 0.86327684}
     FieldPosition: {x: 0.22002567, y: 0.86327684}
     Trigger: 0
@@ -1047,7 +1318,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: verdant-reach/trail-shrine-guardian-1
     QuestId: 
@@ -1062,8 +1333,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Fern Walk
+    Title: Shelter before wild canopy
     Position: {x: 0.503564, y: 0.44167915}
     FieldPosition: {x: 0.503564, y: 0.44167915}
     Trigger: 0
@@ -1073,7 +1350,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: verdant-reach/trail-path-bridge-wild-canopy-1
     QuestId: 
@@ -1088,8 +1365,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Fern Walk
+    Title: 'The Refuge Beneath the Roots: The Shared Resolution'
     Position: {x: 0.50461566, y: 0.4949048}
     FieldPosition: {x: 0.50461566, y: 0.4949048}
     Trigger: 0
@@ -1099,6 +1382,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-verdant-reach-act-hollow-witness-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-1
@@ -1114,6 +1398,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: verdant-reach-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Mossy Trail
     Position: {x: 0.49476868, y: 0.5182976}
@@ -1140,6 +1430,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Rootway
     Position: {x: 0.48393697, y: 0.54170483}
@@ -1166,6 +1462,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Woodland Clearing
     Position: {x: 0.48822853, y: 0.5627722}
@@ -1192,6 +1494,2061 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.47962102, y: 0.3081168}
+    FieldPosition: {x: 0.47962102, y: 0.3081168}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-rival
+    Title: Shelter before rival
+    Position: {x: 0.181295, y: 0.78077203}
+    FieldPosition: {x: 0.181295, y: 0.78077203}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - rival
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-camp-rival
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-camp-rival
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-root-warden
+    Title: Shelter before root warden
+    Position: {x: 0.48824948, y: 0.9079205}
+    FieldPosition: {x: 0.48824948, y: 0.9079205}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - heart-tree
+    - root-warden
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-camp-root-warden
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-camp-root-warden
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Reach Fern Refuge first
+    Position: {x: 0.45516023, y: 0.27374882}
+    FieldPosition: {x: 0.45516023, y: 0.27374882}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-verdant-reach-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Stabilize Willow Bridge first
+    Position: {x: 0.56116027, y: 0.27374882}
+    FieldPosition: {x: 0.56116027, y: 0.27374882}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-verdant-reach-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-witness
+    Title: 'Act I: The Rangers'' Broken Circle: Hear the Witness'
+    Position: {x: 0.48104933, y: 0.21870142}
+    FieldPosition: {x: 0.48104933, y: 0.21870142}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-verdant-reach-act-ranger-network-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-witness
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-record
+    Title: 'Act I: The Rangers'' Broken Circle: Inspect the Independent Record'
+    Position: {x: 0.4271607, y: 0.19377473}
+    FieldPosition: {x: 0.4271607, y: 0.19377473}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-witness
+    - adv-verdant-reach-act-ranger-network-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-record
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-approach
+    Title: 'Act I: The Rangers'' Broken Circle: Choose Your Investigation'
+    Position: {x: 0.36927977, y: 0.24219248}
+    FieldPosition: {x: 0.36927977, y: 0.24219248}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-record
+    - adv-verdant-reach-act-ranger-network-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-approach
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-mechanism
+    Title: 'Act I: The Rangers'' Broken Circle: Restore the Working Mechanism'
+    Position: {x: 0.2967844, y: 0.27225134}
+    FieldPosition: {x: 0.2967844, y: 0.27225134}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-approach
+    - adv-verdant-reach-act-ranger-network-dispute
+    - adv-verdant-reach-act-ranger-network-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-dispute
+    Title: 'Act I: The Rangers'' Broken Circle: Test the Contradiction'
+    Position: {x: 0.21390119, y: 0.26237014}
+    FieldPosition: {x: 0.21390119, y: 0.26237014}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-mechanism
+    - adv-verdant-reach-act-ranger-network-action
+    - adv-verdant-reach-act-ranger-network-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-mechanism
+    - adventure-complete-verdant-reach-act-ranger-network-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-action
+    Title: 'Act I: The Rangers'' Broken Circle: Act on the Finding'
+    Position: {x: 0.17041598, y: 0.23762117}
+    FieldPosition: {x: 0.17041598, y: 0.23762117}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-dispute
+    - adv-verdant-reach-act-ranger-network-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-action
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-balance
+    Title: 'Act I: The Rangers'' Broken Circle: Protect the Next Traveler'
+    Position: {x: 0.12474578, y: 0.19404945}
+    FieldPosition: {x: 0.12474578, y: 0.19404945}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-action
+    - adv-verdant-reach-act-ranger-network-conclusion
+    - adv-verdant-reach-act-ranger-network-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-balance
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-conclusion
+    Title: 'Act I: The Rangers'' Broken Circle: The Lasting Resolution'
+    Position: {x: 0.077563494, y: 0.1476946}
+    FieldPosition: {x: 0.077563494, y: 0.1476946}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-balance
+    - trail-keeper-path-brook-2
+    - adv-verdant-reach-act-ranger-network-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-balance
+    - adventure-complete-verdant-reach-act-ranger-network-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-trial-a-camp
+    Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
+    Position: {x: 0.2557845, y: 0.24194027}
+    FieldPosition: {x: 0.2557845, y: 0.24194027}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-mechanism
+    - adv-verdant-reach-act-ranger-network-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-trial-a
+    Title: 'Act I: The Rangers'' Broken Circle: The Mechanism Keeper''s Trial'
+    Position: {x: 0.30124682, y: 0.19826819}
+    FieldPosition: {x: 0.30124682, y: 0.19826819}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-trial-a-camp
+    - adv-verdant-reach-act-ranger-network-dispute
+    AllowReplay: 0
+    RewardCoins: 45
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-ranger-network-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    WildPool: []
+    Level: 3
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-mechanism
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-trial-b-camp
+    Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
+    Position: {x: 0.07143001, y: 0.2470311}
+    FieldPosition: {x: 0.07143001, y: 0.2470311}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-balance
+    - adv-verdant-reach-act-ranger-network-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-ranger-network-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-ranger-network-trial-b
+    Title: 'Act I: The Rangers'' Broken Circle: The Neighbor''s Changed Pattern'
+    Position: {x: 0.1452823, y: 0.23733288}
+    FieldPosition: {x: 0.1452823, y: 0.23733288}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-ranger-network-trial-b-camp
+    - adv-verdant-reach-act-ranger-network-conclusion
+    AllowReplay: 0
+    RewardCoins: 45
+    EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-ranger-network-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    WildPool: []
+    Level: 4
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-ranger-network-balance
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-witness
+    Title: 'Act II: The Willow Refuge Hearing: Hear the Witness'
+    Position: {x: 0.5419365, y: 0.25727013}
+    FieldPosition: {x: 0.5419365, y: 0.25727013}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-verdant-reach-act-willow-refuge-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-witness
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-record
+    Title: 'Act II: The Willow Refuge Hearing: Inspect the Independent Record'
+    Position: {x: 0.5804887, y: 0.2964745}
+    FieldPosition: {x: 0.5804887, y: 0.2964745}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-witness
+    - adv-verdant-reach-act-willow-refuge-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-record
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-approach
+    Title: 'Act II: The Willow Refuge Hearing: Choose Your Investigation'
+    Position: {x: 0.62270314, y: 0.31970784}
+    FieldPosition: {x: 0.62270314, y: 0.31970784}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-record
+    - adv-verdant-reach-act-willow-refuge-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-approach
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-mechanism
+    Title: 'Act II: The Willow Refuge Hearing: Restore the Working Mechanism'
+    Position: {x: 0.67292356, y: 0.3078785}
+    FieldPosition: {x: 0.67292356, y: 0.3078785}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-approach
+    - adv-verdant-reach-act-willow-refuge-dispute
+    - adv-verdant-reach-act-willow-refuge-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-dispute
+    Title: 'Act II: The Willow Refuge Hearing: Test the Contradiction'
+    Position: {x: 0.73589396, y: 0.25511536}
+    FieldPosition: {x: 0.73589396, y: 0.25511536}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-mechanism
+    - adv-verdant-reach-act-willow-refuge-action
+    - adv-verdant-reach-act-willow-refuge-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-mechanism
+    - adventure-complete-verdant-reach-act-willow-refuge-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-action
+    Title: 'Act II: The Willow Refuge Hearing: Act on the Finding'
+    Position: {x: 0.76984817, y: 0.22024852}
+    FieldPosition: {x: 0.76984817, y: 0.22024852}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-dispute
+    - adv-verdant-reach-act-willow-refuge-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-action
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-balance
+    Title: 'Act II: The Willow Refuge Hearing: Protect the Next Traveler'
+    Position: {x: 0.82020706, y: 0.18293412}
+    FieldPosition: {x: 0.82020706, y: 0.18293412}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-action
+    - adv-verdant-reach-act-willow-refuge-conclusion
+    - adv-verdant-reach-act-willow-refuge-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-balance
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-conclusion
+    Title: 'Act II: The Willow Refuge Hearing: The Lasting Resolution'
+    Position: {x: 0.88441, y: 0.16394055}
+    FieldPosition: {x: 0.88441, y: 0.16394055}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-balance
+    - trail-wild-meadow-path-bridge-1
+    - adv-verdant-reach-act-willow-refuge-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-balance
+    - adventure-complete-verdant-reach-act-willow-refuge-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
+    Position: {x: 0.61251897, y: 0.34121045}
+    FieldPosition: {x: 0.61251897, y: 0.34121045}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-mechanism
+    - adv-verdant-reach-act-willow-refuge-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-trial-a
+    Title: 'Act II: The Willow Refuge Hearing: The Mechanism Keeper''s Trial'
+    Position: {x: 0.65259033, y: 0.37293127}
+    FieldPosition: {x: 0.65259033, y: 0.37293127}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-trial-a-camp
+    - adv-verdant-reach-act-willow-refuge-dispute
+    AllowReplay: 0
+    RewardCoins: 55
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-willow-refuge-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-mechanism
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
+    Position: {x: 0.7701181, y: 0.14501911}
+    FieldPosition: {x: 0.7701181, y: 0.14501911}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-balance
+    - adv-verdant-reach-act-willow-refuge-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-willow-refuge-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-willow-refuge-trial-b
+    Title: 'Act II: The Willow Refuge Hearing: The Neighbor''s Changed Pattern'
+    Position: {x: 0.8244781, y: 0.09236058}
+    FieldPosition: {x: 0.8244781, y: 0.09236058}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-willow-refuge-trial-b-camp
+    - adv-verdant-reach-act-willow-refuge-conclusion
+    AllowReplay: 0
+    RewardCoins: 55
+    EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-willow-refuge-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildPool: []
+    Level: 7
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-willow-refuge-balance
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-witness
+    Title: 'Act III: The Hollow Heart''s Witness: Hear the Witness'
+    Position: {x: 0.4538929, y: 0.3905988}
+    FieldPosition: {x: 0.4538929, y: 0.3905988}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-verdant-reach-act-hollow-witness-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-witness
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-record
+    Title: 'Act III: The Hollow Heart''s Witness: Inspect the Independent Record'
+    Position: {x: 0.39884686, y: 0.4077912}
+    FieldPosition: {x: 0.39884686, y: 0.4077912}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-witness
+    - adv-verdant-reach-act-hollow-witness-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-record
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-approach
+    Title: 'Act III: The Hollow Heart''s Witness: Choose Your Investigation'
+    Position: {x: 0.33420333, y: 0.39496908}
+    FieldPosition: {x: 0.33420333, y: 0.39496908}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-record
+    - adv-verdant-reach-act-hollow-witness-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-approach
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-mechanism
+    Title: 'Act III: The Hollow Heart''s Witness: Restore the Working Mechanism'
+    Position: {x: 0.26465136, y: 0.3467866}
+    FieldPosition: {x: 0.26465136, y: 0.3467866}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-approach
+    - adv-verdant-reach-act-hollow-witness-dispute
+    - adv-verdant-reach-act-hollow-witness-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-dispute
+    Title: 'Act III: The Hollow Heart''s Witness: Test the Contradiction'
+    Position: {x: 0.19323252, y: 0.27582985}
+    FieldPosition: {x: 0.19323252, y: 0.27582985}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-mechanism
+    - adv-verdant-reach-act-hollow-witness-action
+    - adv-verdant-reach-act-hollow-witness-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-mechanism
+    - adventure-complete-verdant-reach-act-hollow-witness-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-action
+    Title: 'Act III: The Hollow Heart''s Witness: Act on the Finding'
+    Position: {x: 0.15979715, y: 0.31053108}
+    FieldPosition: {x: 0.15979715, y: 0.31053108}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-dispute
+    - adv-verdant-reach-act-hollow-witness-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-action
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-balance
+    Title: 'Act III: The Hollow Heart''s Witness: Protect the Next Traveler'
+    Position: {x: 0.12720978, y: 0.29693377}
+    FieldPosition: {x: 0.12720978, y: 0.29693377}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-action
+    - adv-verdant-reach-act-hollow-witness-conclusion
+    - adv-verdant-reach-act-hollow-witness-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-balance
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-conclusion
+    Title: 'Act III: The Hollow Heart''s Witness: The Lasting Resolution'
+    Position: {x: 0.085556015, y: 0.31418875}
+    FieldPosition: {x: 0.085556015, y: 0.31418875}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-balance
+    - trail-wild-canopy-lorekeeper-1
+    - adv-verdant-reach-act-hollow-witness-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-balance
+    - adventure-complete-verdant-reach-act-hollow-witness-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
+    Position: {x: 0.1906806, y: 0.35111123}
+    FieldPosition: {x: 0.1906806, y: 0.35111123}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-mechanism
+    - adv-verdant-reach-act-hollow-witness-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-trial-a
+    Title: 'Act III: The Hollow Heart''s Witness: The Mechanism Keeper''s Trial'
+    Position: {x: 0.25161645, y: 0.3124428}
+    FieldPosition: {x: 0.25161645, y: 0.3124428}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-trial-a-camp
+    - adv-verdant-reach-act-hollow-witness-dispute
+    AllowReplay: 0
+    RewardCoins: 65
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-hollow-witness-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    WildPool: []
+    Level: 8
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-mechanism
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
+    Position: {x: 0.088105485, y: 0.26404458}
+    FieldPosition: {x: 0.088105485, y: 0.26404458}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-balance
+    - adv-verdant-reach-act-hollow-witness-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-act-hollow-witness-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-verdant-reach-act-hollow-witness-trial-b
+    Title: 'Act III: The Hollow Heart''s Witness: The Neighbor''s Changed Pattern'
+    Position: {x: 0.12098052, y: 0.2475506}
+    FieldPosition: {x: 0.12098052, y: 0.2475506}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-verdant-reach-act-hollow-witness-trial-b-camp
+    - adv-verdant-reach-act-hollow-witness-conclusion
+    AllowReplay: 0
+    RewardCoins: 65
+    EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-verdant-reach-act-hollow-witness-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    WildPool: []
+    Level: 9
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-act-hollow-witness-balance
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-cartographer-evidence
+    Title: 'The Map Beneath the Moss: Evidence'
+    Position: {x: 0.46031642, y: 0.24034326}
+    FieldPosition: {x: 0.46031642, y: 0.24034326}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-lost-cartographer-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-lost-cartographer-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-lost-cartographer-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-cartographer-mechanism
+    Title: 'The Map Beneath the Moss: Test the Evidence'
+    Position: {x: 0.40892848, y: 0.20567079}
+    FieldPosition: {x: 0.40892848, y: 0.20567079}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lost-cartographer-evidence
+    - adv-lost-cartographer-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-lost-cartographer-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-lost-cartographer-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-lost-cartographer-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-cartographer-resolution
+    Title: 'The Map Beneath the Moss: Your Resolution'
+    Position: {x: 0.35571906, y: 0.15267886}
+    FieldPosition: {x: 0.35571906, y: 0.15267886}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lost-cartographer-mechanism
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-lost-cartographer-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-lost-cartographer-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-lost-cartographer-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-grove-boundary-evidence
+    Title: 'A Line Through the Grove: Evidence'
+    Position: {x: 0.6053237, y: 0.5563947}
+    FieldPosition: {x: 0.6053237, y: 0.5563947}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - adv-grove-boundary-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-grove-boundary-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-grove-boundary-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-grove-boundary-mechanism
+    Title: 'A Line Through the Grove: Test the Evidence'
+    Position: {x: 0.6516, y: 0.5683654}
+    FieldPosition: {x: 0.6516, y: 0.5683654}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-grove-boundary-evidence
+    - adv-grove-boundary-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-grove-boundary-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-grove-boundary-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-grove-boundary-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-grove-boundary-resolution
+    Title: 'A Line Through the Grove: Your Resolution'
+    Position: {x: 0.7021357, y: 0.60526687}
+    FieldPosition: {x: 0.7021357, y: 0.60526687}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-grove-boundary-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-grove-boundary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-grove-boundary-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-grove-boundary-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Verdant Reach
+    Position: {x: 0.14169772, y: 0.9163716}
+    FieldPosition: {x: 0.14169772, y: 0.9163716}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.45791376, y: 0.582693}
+    FieldPosition: {x: 0.45791376, y: 0.582693}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-verdant-reach-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.12218795, y: 0.8544314}
+    FieldPosition: {x: 0.12218795, y: 0.8544314}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-verdant-reach-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.16501641, y: 0.85532045}
+    FieldPosition: {x: 0.16501641, y: 0.85532045}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Verdant Reach: Champion''s Accord'
+    Position: {x: 0.19754075, y: 0.8424562}
+    FieldPosition: {x: 0.19754075, y: 0.8424562}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: verdant-reach/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Lira invites a stronger, fair rematch built around A balanced opponent
+      alternates pressure and recovery. Observe its first move before spending a
+      scarce skill use. The original guardian blessing and its first reward remain
+      unchanged.
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildPool: []
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.15323274, y: 0.8969372}
+    FieldPosition: {x: 0.15323274, y: 0.8969372}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Verdant Reach: The Hidden Trial'
+    Position: {x: 0.22318293, y: 0.94337815}
+    FieldPosition: {x: 0.22318293, y: 0.94337815}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: verdant-reach/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of The Refuge Beneath the Roots.
+      A controller taxes repeated attacks. Vary your actions and preserve enough
+      uses to finish after the disruption. This encounter is never required to finish
+      the regional story.
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildPool: []
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-verdant-reach-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.13086191, y: 0.83041483}
+    FieldPosition: {x: 0.13086191, y: 0.83041483}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: verdant-reach-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Verdant Reach
+    Position: {x: 0.17745303, y: 0.82135624}
+    FieldPosition: {x: 0.17745303, y: 0.82135624}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: verdant-reach/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-verdant-reach-legendary-trace
+    - adventure-complete-verdant-reach-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-01-camp
+    Title: Tower 1 Rest Landing
+    Position: {x: 0.17146263, y: 0.884842}
+    FieldPosition: {x: 0.17146263, y: 0.884842}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-01
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-concord-tower-01-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-01-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-01
+    Title: 'Concord Tower 1: Read the Opening'
+    Position: {x: 0.2253512, y: 0.9097689}
+    FieldPosition: {x: 0.2253512, y: 0.9097689}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-01-camp
+    AllowReplay: 1
+    RewardCoins: 100
+    EventId: verdant-reach/adv-concord-tower-01
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A balanced opponent alternates pressure and recovery.
+      Observe its first move before spending a scarce skill use. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    WildPool: []
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-11-camp
+    Title: Tower 11 Rest Landing
+    Position: {x: 0.14883372, y: 0.87018067}
+    FieldPosition: {x: 0.14883372, y: 0.87018067}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-11
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: verdant-reach/adv-concord-tower-11-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-11-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-11
+    Title: 'Concord Tower 11: Read the Opening'
+    Position: {x: 0.1998008, y: 0.90600526}
+    FieldPosition: {x: 0.1998008, y: 0.90600526}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-11-camp
+    AllowReplay: 1
+    RewardCoins: 200
+    EventId: verdant-reach/adv-concord-tower-11
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A balanced opponent alternates pressure and recovery.
+      Observe its first move before spending a scarce skill use. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    WildPool: []
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-10
+    Strategy: 0
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-epilogue
+    Title: The Concord Comes Home
+    Position: {x: 0.4559255, y: 0.13718249}
+    FieldPosition: {x: 0.4559255, y: 0.13718249}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - keeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: verdant-reach/adv-concord-epilogue
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-epilogue
+    AdventureRequiredFlags:
+    - lanterns-beacon-restored
+    - lanterns-homecoming
+    - concord-homecoming
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1519,6 +3876,381 @@ MonoBehaviour:
     - {x: 0.19447397, y: 0.8863636}
     - {x: 0.17640808, y: 0.90610045}
     - {x: 0.16790648, y: 0.9222488}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.47962102, y: 0.3081168}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.2869288, y: 0.42822966}
+  - FromNodeId: sentinel
+    ToNodeId: adv-camp-rival
+    Waypoints:
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.181295, y: 0.78077203}
+  - FromNodeId: adv-camp-rival
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.47290117, y: 0.80083734}
+  - FromNodeId: heart-tree
+    ToNodeId: adv-camp-root-warden
+    Waypoints:
+    - {x: 0.5302869, y: 0.8863636}
+    - {x: 0.48824948, y: 0.9079205}
+  - FromNodeId: adv-camp-root-warden
+    ToNodeId: root-warden
+    Waypoints:
+    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.34962806, y: 0.8199761}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.45516023, y: 0.27374882}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.56116027, y: 0.27374882}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-verdant-reach-act-ranger-network-witness
+    Waypoints:
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.48104933, y: 0.21870142}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-witness
+    ToNodeId: adv-verdant-reach-act-ranger-network-record
+    Waypoints:
+    - {x: 0.48104933, y: 0.21870142}
+    - {x: 0.4271607, y: 0.19377473}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-record
+    ToNodeId: adv-verdant-reach-act-ranger-network-approach
+    Waypoints:
+    - {x: 0.4271607, y: 0.19377473}
+    - {x: 0.36927977, y: 0.24219248}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-approach
+    ToNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    Waypoints:
+    - {x: 0.36927977, y: 0.24219248}
+    - {x: 0.2967844, y: 0.27225134}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    ToNodeId: adv-verdant-reach-act-ranger-network-dispute
+    Waypoints:
+    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.21390119, y: 0.26237014}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-dispute
+    ToNodeId: adv-verdant-reach-act-ranger-network-action
+    Waypoints:
+    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.17041598, y: 0.23762117}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-action
+    ToNodeId: adv-verdant-reach-act-ranger-network-balance
+    Waypoints:
+    - {x: 0.17041598, y: 0.23762117}
+    - {x: 0.12474578, y: 0.19404945}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-balance
+    ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    Waypoints:
+    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.077563494, y: 0.1476946}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.5048526, y: 0.22280194}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
+    Waypoints:
+    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.2557845, y: 0.24194027}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-a
+    Waypoints:
+    - {x: 0.2557845, y: 0.24194027}
+    - {x: 0.30124682, y: 0.19826819}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a
+    ToNodeId: adv-verdant-reach-act-ranger-network-dispute
+    Waypoints:
+    - {x: 0.30124682, y: 0.19826819}
+    - {x: 0.21390119, y: 0.26237014}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-balance
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
+    Waypoints:
+    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.07143001, y: 0.2470311}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-b
+    Waypoints:
+    - {x: 0.07143001, y: 0.2470311}
+    - {x: 0.1452823, y: 0.23733288}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b
+    ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    Waypoints:
+    - {x: 0.1452823, y: 0.23733288}
+    - {x: 0.077563494, y: 0.1476946}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-verdant-reach-act-willow-refuge-witness
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5419365, y: 0.25727013}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-witness
+    ToNodeId: adv-verdant-reach-act-willow-refuge-record
+    Waypoints:
+    - {x: 0.5419365, y: 0.25727013}
+    - {x: 0.5804887, y: 0.2964745}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-record
+    ToNodeId: adv-verdant-reach-act-willow-refuge-approach
+    Waypoints:
+    - {x: 0.5804887, y: 0.2964745}
+    - {x: 0.62270314, y: 0.31970784}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-approach
+    ToNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    Waypoints:
+    - {x: 0.62270314, y: 0.31970784}
+    - {x: 0.67292356, y: 0.3078785}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    Waypoints:
+    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.73589396, y: 0.25511536}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    ToNodeId: adv-verdant-reach-act-willow-refuge-action
+    Waypoints:
+    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.76984817, y: 0.22024852}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-action
+    ToNodeId: adv-verdant-reach-act-willow-refuge-balance
+    Waypoints:
+    - {x: 0.76984817, y: 0.22024852}
+    - {x: 0.82020706, y: 0.18293412}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
+    ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    Waypoints:
+    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.88441, y: 0.16394055}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.49489272, y: 0.36028764}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    Waypoints:
+    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.61251897, y: 0.34121045}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a
+    Waypoints:
+    - {x: 0.61251897, y: 0.34121045}
+    - {x: 0.65259033, y: 0.37293127}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a
+    ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    Waypoints:
+    - {x: 0.65259033, y: 0.37293127}
+    - {x: 0.73589396, y: 0.25511536}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    Waypoints:
+    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.7701181, y: 0.14501911}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b
+    Waypoints:
+    - {x: 0.7701181, y: 0.14501911}
+    - {x: 0.8244781, y: 0.09236058}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b
+    ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    Waypoints:
+    - {x: 0.8244781, y: 0.09236058}
+    - {x: 0.88441, y: 0.16394055}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-verdant-reach-act-hollow-witness-witness
+    Waypoints:
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.4538929, y: 0.3905988}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-witness
+    ToNodeId: adv-verdant-reach-act-hollow-witness-record
+    Waypoints:
+    - {x: 0.4538929, y: 0.3905988}
+    - {x: 0.39884686, y: 0.4077912}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-record
+    ToNodeId: adv-verdant-reach-act-hollow-witness-approach
+    Waypoints:
+    - {x: 0.39884686, y: 0.4077912}
+    - {x: 0.33420333, y: 0.39496908}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-approach
+    ToNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    Waypoints:
+    - {x: 0.33420333, y: 0.39496908}
+    - {x: 0.26465136, y: 0.3467866}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    Waypoints:
+    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.19323252, y: 0.27582985}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    ToNodeId: adv-verdant-reach-act-hollow-witness-action
+    Waypoints:
+    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.15979715, y: 0.31053108}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-action
+    ToNodeId: adv-verdant-reach-act-hollow-witness-balance
+    Waypoints:
+    - {x: 0.15979715, y: 0.31053108}
+    - {x: 0.12720978, y: 0.29693377}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
+    ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    Waypoints:
+    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.085556015, y: 0.31418875}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.50461566, y: 0.4949048}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    Waypoints:
+    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.1906806, y: 0.35111123}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a
+    Waypoints:
+    - {x: 0.1906806, y: 0.35111123}
+    - {x: 0.25161645, y: 0.3124428}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a
+    ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    Waypoints:
+    - {x: 0.25161645, y: 0.3124428}
+    - {x: 0.19323252, y: 0.27582985}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    Waypoints:
+    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.088105485, y: 0.26404458}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b
+    Waypoints:
+    - {x: 0.088105485, y: 0.26404458}
+    - {x: 0.12098052, y: 0.2475506}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b
+    ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    Waypoints:
+    - {x: 0.12098052, y: 0.2475506}
+    - {x: 0.085556015, y: 0.31418875}
+  - FromNodeId: path-brook
+    ToNodeId: adv-lost-cartographer-evidence
+    Waypoints:
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.46031642, y: 0.24034326}
+  - FromNodeId: adv-lost-cartographer-evidence
+    ToNodeId: adv-lost-cartographer-mechanism
+    Waypoints:
+    - {x: 0.46031642, y: 0.24034326}
+    - {x: 0.40892848, y: 0.20567079}
+  - FromNodeId: adv-lost-cartographer-mechanism
+    ToNodeId: adv-lost-cartographer-resolution
+    Waypoints:
+    - {x: 0.40892848, y: 0.20567079}
+    - {x: 0.35571906, y: 0.15267886}
+  - FromNodeId: adv-lost-cartographer-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.522848, y: 0.5771531}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-grove-boundary-evidence
+    Waypoints:
+    - {x: 0.522848, y: 0.5771531}
+    - {x: 0.6053237, y: 0.5563947}
+  - FromNodeId: adv-grove-boundary-evidence
+    ToNodeId: adv-grove-boundary-mechanism
+    Waypoints:
+    - {x: 0.6053237, y: 0.5563947}
+    - {x: 0.6516, y: 0.5683654}
+  - FromNodeId: adv-grove-boundary-mechanism
+    ToNodeId: adv-grove-boundary-resolution
+    Waypoints:
+    - {x: 0.6516, y: 0.5683654}
+    - {x: 0.7021357, y: 0.60526687}
+  - FromNodeId: adv-grove-boundary-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.23591924, y: 0.8385168}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.14169772, y: 0.9163716}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.522848, y: 0.5771531}
+    - {x: 0.45791376, y: 0.582693}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.12218795, y: 0.8544314}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.16501641, y: 0.85532045}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.16501641, y: 0.85532045}
+    - {x: 0.19754075, y: 0.8424562}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.15323274, y: 0.8969372}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.15323274, y: 0.8969372}
+    - {x: 0.22318293, y: 0.94337815}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.13086191, y: 0.83041483}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.13086191, y: 0.83041483}
+    - {x: 0.17745303, y: 0.82135624}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-01-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.17146263, y: 0.884842}
+  - FromNodeId: adv-concord-tower-01-camp
+    ToNodeId: adv-concord-tower-01
+    Waypoints:
+    - {x: 0.17146263, y: 0.884842}
+    - {x: 0.2253512, y: 0.9097689}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-11-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.14883372, y: 0.87018067}
+  - FromNodeId: adv-concord-tower-11-camp
+    ToNodeId: adv-concord-tower-11
+    Waypoints:
+    - {x: 0.14883372, y: 0.87018067}
+    - {x: 0.1998008, y: 0.90600526}
+  - FromNodeId: keeper
+    ToNodeId: adv-concord-epilogue
+    Waypoints:
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.4559255, y: 0.13718249}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1846,3 +4578,381 @@ MonoBehaviour:
     - {x: 0.19447397, y: 0.8863636}
     - {x: 0.17640808, y: 0.90610045}
     - {x: 0.16790648, y: 0.9222488}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.47962102, y: 0.3081168}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.2869288, y: 0.42822966}
+  - FromNodeId: sentinel
+    ToNodeId: adv-camp-rival
+    Waypoints:
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.181295, y: 0.78077203}
+  - FromNodeId: adv-camp-rival
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.47290117, y: 0.80083734}
+  - FromNodeId: heart-tree
+    ToNodeId: adv-camp-root-warden
+    Waypoints:
+    - {x: 0.5302869, y: 0.8863636}
+    - {x: 0.48824948, y: 0.9079205}
+  - FromNodeId: adv-camp-root-warden
+    ToNodeId: root-warden
+    Waypoints:
+    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.34962806, y: 0.8199761}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.45516023, y: 0.27374882}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.56116027, y: 0.27374882}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-verdant-reach-act-ranger-network-witness
+    Waypoints:
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.48104933, y: 0.21870142}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-witness
+    ToNodeId: adv-verdant-reach-act-ranger-network-record
+    Waypoints:
+    - {x: 0.48104933, y: 0.21870142}
+    - {x: 0.4271607, y: 0.19377473}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-record
+    ToNodeId: adv-verdant-reach-act-ranger-network-approach
+    Waypoints:
+    - {x: 0.4271607, y: 0.19377473}
+    - {x: 0.36927977, y: 0.24219248}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-approach
+    ToNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    Waypoints:
+    - {x: 0.36927977, y: 0.24219248}
+    - {x: 0.2967844, y: 0.27225134}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    ToNodeId: adv-verdant-reach-act-ranger-network-dispute
+    Waypoints:
+    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.21390119, y: 0.26237014}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-dispute
+    ToNodeId: adv-verdant-reach-act-ranger-network-action
+    Waypoints:
+    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.17041598, y: 0.23762117}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-action
+    ToNodeId: adv-verdant-reach-act-ranger-network-balance
+    Waypoints:
+    - {x: 0.17041598, y: 0.23762117}
+    - {x: 0.12474578, y: 0.19404945}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-balance
+    ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    Waypoints:
+    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.077563494, y: 0.1476946}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.5048526, y: 0.22280194}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
+    Waypoints:
+    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.2557845, y: 0.24194027}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-a
+    Waypoints:
+    - {x: 0.2557845, y: 0.24194027}
+    - {x: 0.30124682, y: 0.19826819}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a
+    ToNodeId: adv-verdant-reach-act-ranger-network-dispute
+    Waypoints:
+    - {x: 0.30124682, y: 0.19826819}
+    - {x: 0.21390119, y: 0.26237014}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-balance
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
+    Waypoints:
+    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.07143001, y: 0.2470311}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-ranger-network-trial-b
+    Waypoints:
+    - {x: 0.07143001, y: 0.2470311}
+    - {x: 0.1452823, y: 0.23733288}
+  - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b
+    ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
+    Waypoints:
+    - {x: 0.1452823, y: 0.23733288}
+    - {x: 0.077563494, y: 0.1476946}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-verdant-reach-act-willow-refuge-witness
+    Waypoints:
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5419365, y: 0.25727013}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-witness
+    ToNodeId: adv-verdant-reach-act-willow-refuge-record
+    Waypoints:
+    - {x: 0.5419365, y: 0.25727013}
+    - {x: 0.5804887, y: 0.2964745}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-record
+    ToNodeId: adv-verdant-reach-act-willow-refuge-approach
+    Waypoints:
+    - {x: 0.5804887, y: 0.2964745}
+    - {x: 0.62270314, y: 0.31970784}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-approach
+    ToNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    Waypoints:
+    - {x: 0.62270314, y: 0.31970784}
+    - {x: 0.67292356, y: 0.3078785}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    Waypoints:
+    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.73589396, y: 0.25511536}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    ToNodeId: adv-verdant-reach-act-willow-refuge-action
+    Waypoints:
+    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.76984817, y: 0.22024852}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-action
+    ToNodeId: adv-verdant-reach-act-willow-refuge-balance
+    Waypoints:
+    - {x: 0.76984817, y: 0.22024852}
+    - {x: 0.82020706, y: 0.18293412}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
+    ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    Waypoints:
+    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.88441, y: 0.16394055}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.49489272, y: 0.36028764}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    Waypoints:
+    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.61251897, y: 0.34121045}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a
+    Waypoints:
+    - {x: 0.61251897, y: 0.34121045}
+    - {x: 0.65259033, y: 0.37293127}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a
+    ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
+    Waypoints:
+    - {x: 0.65259033, y: 0.37293127}
+    - {x: 0.73589396, y: 0.25511536}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    Waypoints:
+    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.7701181, y: 0.14501911}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b
+    Waypoints:
+    - {x: 0.7701181, y: 0.14501911}
+    - {x: 0.8244781, y: 0.09236058}
+  - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b
+    ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
+    Waypoints:
+    - {x: 0.8244781, y: 0.09236058}
+    - {x: 0.88441, y: 0.16394055}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-verdant-reach-act-hollow-witness-witness
+    Waypoints:
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.4538929, y: 0.3905988}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-witness
+    ToNodeId: adv-verdant-reach-act-hollow-witness-record
+    Waypoints:
+    - {x: 0.4538929, y: 0.3905988}
+    - {x: 0.39884686, y: 0.4077912}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-record
+    ToNodeId: adv-verdant-reach-act-hollow-witness-approach
+    Waypoints:
+    - {x: 0.39884686, y: 0.4077912}
+    - {x: 0.33420333, y: 0.39496908}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-approach
+    ToNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    Waypoints:
+    - {x: 0.33420333, y: 0.39496908}
+    - {x: 0.26465136, y: 0.3467866}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    Waypoints:
+    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.19323252, y: 0.27582985}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    ToNodeId: adv-verdant-reach-act-hollow-witness-action
+    Waypoints:
+    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.15979715, y: 0.31053108}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-action
+    ToNodeId: adv-verdant-reach-act-hollow-witness-balance
+    Waypoints:
+    - {x: 0.15979715, y: 0.31053108}
+    - {x: 0.12720978, y: 0.29693377}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
+    ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    Waypoints:
+    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.085556015, y: 0.31418875}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.50461566, y: 0.4949048}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    Waypoints:
+    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.1906806, y: 0.35111123}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a
+    Waypoints:
+    - {x: 0.1906806, y: 0.35111123}
+    - {x: 0.25161645, y: 0.3124428}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a
+    ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
+    Waypoints:
+    - {x: 0.25161645, y: 0.3124428}
+    - {x: 0.19323252, y: 0.27582985}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    Waypoints:
+    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.088105485, y: 0.26404458}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b
+    Waypoints:
+    - {x: 0.088105485, y: 0.26404458}
+    - {x: 0.12098052, y: 0.2475506}
+  - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b
+    ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
+    Waypoints:
+    - {x: 0.12098052, y: 0.2475506}
+    - {x: 0.085556015, y: 0.31418875}
+  - FromNodeId: path-brook
+    ToNodeId: adv-lost-cartographer-evidence
+    Waypoints:
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.46031642, y: 0.24034326}
+  - FromNodeId: adv-lost-cartographer-evidence
+    ToNodeId: adv-lost-cartographer-mechanism
+    Waypoints:
+    - {x: 0.46031642, y: 0.24034326}
+    - {x: 0.40892848, y: 0.20567079}
+  - FromNodeId: adv-lost-cartographer-mechanism
+    ToNodeId: adv-lost-cartographer-resolution
+    Waypoints:
+    - {x: 0.40892848, y: 0.20567079}
+    - {x: 0.35571906, y: 0.15267886}
+  - FromNodeId: adv-lost-cartographer-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.522848, y: 0.5771531}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-grove-boundary-evidence
+    Waypoints:
+    - {x: 0.522848, y: 0.5771531}
+    - {x: 0.6053237, y: 0.5563947}
+  - FromNodeId: adv-grove-boundary-evidence
+    ToNodeId: adv-grove-boundary-mechanism
+    Waypoints:
+    - {x: 0.6053237, y: 0.5563947}
+    - {x: 0.6516, y: 0.5683654}
+  - FromNodeId: adv-grove-boundary-mechanism
+    ToNodeId: adv-grove-boundary-resolution
+    Waypoints:
+    - {x: 0.6516, y: 0.5683654}
+    - {x: 0.7021357, y: 0.60526687}
+  - FromNodeId: adv-grove-boundary-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.23591924, y: 0.8385168}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.14169772, y: 0.9163716}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.522848, y: 0.5771531}
+    - {x: 0.45791376, y: 0.582693}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.12218795, y: 0.8544314}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.16501641, y: 0.85532045}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.16501641, y: 0.85532045}
+    - {x: 0.19754075, y: 0.8424562}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.15323274, y: 0.8969372}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.15323274, y: 0.8969372}
+    - {x: 0.22318293, y: 0.94337815}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.13086191, y: 0.83041483}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.13086191, y: 0.83041483}
+    - {x: 0.17745303, y: 0.82135624}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-01-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.17146263, y: 0.884842}
+  - FromNodeId: adv-concord-tower-01-camp
+    ToNodeId: adv-concord-tower-01
+    Waypoints:
+    - {x: 0.17146263, y: 0.884842}
+    - {x: 0.2253512, y: 0.9097689}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-11-camp
+    Waypoints:
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.14883372, y: 0.87018067}
+  - FromNodeId: adv-concord-tower-11-camp
+    ToNodeId: adv-concord-tower-11
+    Waypoints:
+    - {x: 0.14883372, y: 0.87018067}
+    - {x: 0.1998008, y: 0.90600526}
+  - FromNodeId: keeper
+    ToNodeId: adv-concord-epilogue
+    Waypoints:
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.4559255, y: 0.13718249}
+  AdventureChapter: The Refuge Beneath the Roots
+  EstimatedMinHours: 4
+  EstimatedMaxHours: 5

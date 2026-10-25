@@ -17,7 +17,7 @@ namespace Aevareth.Tests.PlayMode
         public JourneyProfileFileScope(string profilePath)
         {
             _profilePath = Path.GetFullPath(profilePath);
-            _protectedPaths = new[] { _profilePath, _profilePath + ".bak" };
+            _protectedPaths = new[] { _profilePath, _profilePath + ".bak", _profilePath + ".recovery-backup", _profilePath + ".battle-backup" };
             _existingStoreBackups = new HashSet<string>(StoreBackups(), StringComparer.OrdinalIgnoreCase);
             _backupDirectory = Path.Combine(Path.GetTempPath(), "aevareth-profile-test-backup-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_backupDirectory);

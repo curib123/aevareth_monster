@@ -41,7 +41,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
             var loaded = new WorldSession(_path);
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(12));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(13));
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("retired-future-world"));
             Assert.That(loaded.Progress.CapturedMonsterIds, Does.Contain("future-monster"));
             Assert.That(loaded.Progress.HasStoryFlag("kept-story"), Is.True);
@@ -56,11 +56,11 @@ namespace Aevareth.Tests.EditMode
             foreach (MonsterStat stat in Enum.GetValues(typeof(MonsterStat)))
                 Assert.That(session.TryAllocateStat(_monster.Id, stat, _monster.Id, new[] { _monster }), Is.True);
             var after = session.Progress.GetMonsterStats(_monster);
-            Assert.That(after.Offence, Is.EqualTo(before.Offence + 2));
-            Assert.That(after.Defence, Is.EqualTo(before.Defence + 2));
-            Assert.That(after.MaxHp, Is.EqualTo(before.MaxHp + 5));
-            Assert.That(after.CriticalChance, Is.EqualTo(before.CriticalChance + .005f).Within(.00001f));
-            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
+            Assert.That(after.Offence, Is.EqualTo(before.Offence + 1));
+            Assert.That(after.Defence, Is.EqualTo(before.Defence + 1));
+            Assert.That(after.MaxHp, Is.EqualTo(before.MaxHp + 3));
+            Assert.That(after.CriticalChance, Is.EqualTo(.05952381f).Within(.00001f));
+            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(10));
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(budget - 4));
             Assert.That(new WorldSession(_path).Progress.GetAllocation(_monster.Id).Total, Is.EqualTo(4));
             StatAllocation detached = session.Progress.GetAllocation(_monster.Id); detached.Hp = 999;
@@ -79,7 +79,7 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_path);
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Hp, _monster.Id, new[] { _monster }), Is.True);
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(free - 1));
-            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
+            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(10));
         }
         [TestCase(1, 0)] [TestCase(9, 8)] [TestCase(10, 14)] [TestCase(20, 24)] [TestCase(40, 44)] [TestCase(80, 84)] [TestCase(100, 104)]
         public void UnproducedStagesNeverAwardEvolutionPoints(int level, int expected)
@@ -182,7 +182,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void FailedEvolutionVictoryCannotGrantOrConsumeItsDerivedPointsBeforeTheSuccessfulRetry()
         {
-            var session = Session(9); var map = Map(); map.Nodes[0].Level = 10;
+            var session = Session(9,MonsterGrowth.ExperienceForLevel(10)-1); var map = Map(); map.Nodes[0].Level = 10;
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
             WorldProgress before = session.Progress; EncounterContext pending = session.Encounter;
@@ -228,10 +228,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryEquipSkill(_monster.Id, BattleSkills.ForElement(MapElement.Grass)[0].Id, 0, _monster.Id, catalog), Is.False);
             Assert.That(session.Encounter, Is.SameAs(pending));
         }
-        private WorldSession Session(int level)
+        private WorldSession Session(int level,int? experienceOverride=null)
         {
             File.WriteAllText(_path, "{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(level) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
+                (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
             return new WorldSession(_path);
         }
         private MonsterDefinition Monster(string id)

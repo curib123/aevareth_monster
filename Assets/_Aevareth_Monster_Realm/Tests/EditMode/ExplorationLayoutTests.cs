@@ -122,7 +122,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("umbral-hollow")]
         [TestCase("venomfen-marsh")]
         [TestCase("astral-reverie")]
-        public void MainEncountersHaveThreeToFiveQuietStopsBetweenThem(string id)
+        public void OriginalMainRoadRetainsItsNonCombatSpacingWhileAuthoredBranchesAreAdded(string id)
         {
             MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + id + ".asset");
             string[] events = { "keeper", "wild-meadow", "wild-canopy", "lorekeeper", "wild-ruins", "sentinel", "guardian" };
@@ -135,7 +135,10 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.None));
                 Assert.That(node.RewardCoins, Is.Zero, "Walking must not create a coin farm.");
-                Assert.That(node.NeighborNodeIds.Length, Is.EqualTo(2));
+                Assert.That(node.NeighborNodeIds.Count(neighbor=>!neighbor.StartsWith("adv-",StringComparison.Ordinal)), Is.EqualTo(2),
+                    "Both original road edges must survive; new authored districts may add reciprocal junctions.");
+                if(node.NeighborNodeIds.Any(neighbor=>neighbor.StartsWith("adv-",StringComparison.Ordinal)))
+                    Assert.That(node.AdventureId, Is.Not.Empty, "A new branch on an original trail landing must belong to its authored interaction.");
                 foreach (string neighbor in node.NeighborNodeIds)
                     Assert.That(map.Nodes.Single(other => other.Id == neighbor).NeighborNodeIds, Does.Contain(node.Id));
             }
@@ -166,7 +169,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     if (id == end) return item.quiet;
                     MapNodeDefinition next = map.Nodes.Single(node => node.Id == id);
-                    if (next.Trigger == NodeTrigger.None && visited.Add(id)) queue.Enqueue((id, item.quiet + 1));
+                    if (!next.Id.StartsWith("adv-",StringComparison.Ordinal) && next.Trigger == NodeTrigger.None && visited.Add(id)) queue.Enqueue((id, item.quiet + 1));
                 }
             }
             Assert.Fail("No quiet trail connects " + start + " to " + end);

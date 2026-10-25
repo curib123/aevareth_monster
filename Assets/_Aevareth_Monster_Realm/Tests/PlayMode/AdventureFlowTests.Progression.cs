@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     {
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
             "{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
-            (MonsterGrowth.ExperienceForLevel(10)-20)+"}]}");
+            (MonsterGrowth.ExperienceForLevel(10)-1)+"}]}");
 
         [UnityTest]
         public IEnumerator CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards()
@@ -25,7 +25,7 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenWildBattle(MapElement.Grass);
             WorldSession session=AppRoot.Instance.World;
             int before=session.Progress.GetMonsterExperience("flampio");
-            int reward=MonsterGrowth.RewardExperience(session.Encounter.Level,false,false);
+            int reward=MonsterGrowth.RewardExperience(session.Encounter.Level,false,false,session.Progress.GetMonsterLevel("flampio"));
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             Assert.That(session.LastBattleProgression,Has.Count.EqualTo(1));
@@ -53,8 +53,12 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"Continue must return to the saved progression summary.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(view.DisplayedExperience,Is.EqualTo(before+reward));
-            Assert.That(session.ResolveBattle(CurrentBattleScreen().State),Is.False,"A finished result cannot award again.");
+            int committedExperience=session.Progress.GetMonsterExperience("flampio"),committedCoins=session.Progress.Coins;
+            Assert.That(session.ResolveBattle(CurrentBattleScreen().State),Is.True,"Acknowledging an existing committed receipt is idempotent success.");
+            Assert.That(session.Progress.GetMonsterExperience("flampio"),Is.EqualTo(committedExperience),"Replayed acknowledgement must not grant another EXP reward.");
+            Assert.That(session.Progress.Coins,Is.EqualTo(committedCoins),"Replayed acknowledgement must not grant coins again.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"),Is.EqualTo(committedExperience));
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"),Is.EqualTo(before+reward));

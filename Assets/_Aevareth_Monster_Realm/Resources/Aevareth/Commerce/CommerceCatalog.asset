@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00ea946f658f3904c92224da266c482e, type: 3}
-  m_Name: CommerceCatalog
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.CommerceCatalog
   _items:
   - Id: vital-draught
@@ -21,14 +21,8 @@ MonoBehaviour:
     Percent: 25
     DurationTurns: 0
     Icon: {fileID: 21300000, guid: b0b4e25449d9f5247a2fbb771bccd4a4, type: 3}
-  - Id: capture-sigil
-    DisplayName: Capture Sigil
-    Description: Add 10 percentage points to wild capture chance, up to 95%.
-    Price: 40
-    Effect: 1
-    Percent: 10
-    DurationTurns: 0
-    Icon: {fileID: 21300000, guid: e0cbec8e21d310f4b8217eb922260d3b, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   - Id: empower-tonic
     DisplayName: Empower Tonic
     Description: Gain 30% offence for 3 turns.
@@ -37,6 +31,8 @@ MonoBehaviour:
     Percent: 30
     DurationTurns: 3
     Icon: {fileID: 21300000, guid: 1fc3ed34a05d23d4fae31b1dfa11131d, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   - Id: weakening-vial
     DisplayName: Weakening Vial
     Description: Lower enemy offence by 25% for 3 turns.
@@ -45,4 +41,116 @@ MonoBehaviour:
     Percent: 25
     DurationTurns: 3
     Icon: {fileID: 21300000, guid: 818e9c59abcf6254aba69323c2101d48, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: prism-land
+    DisplayName: Land Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 0
+  - Id: prism-water
+    DisplayName: Water Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 1
+  - Id: prism-fire
+    DisplayName: Fire Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 2
+  - Id: prism-air
+    DisplayName: Air Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 3
+  - Id: prism-electric
+    DisplayName: Electric Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 4
+  - Id: prism-ice
+    DisplayName: Ice Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 5
+  - Id: prism-light
+    DisplayName: Light Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 6
+  - Id: prism-dark
+    DisplayName: Dark Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 7
+  - Id: prism-poison
+    DisplayName: Poison Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 8
+  - Id: prism-psychic
+    DisplayName: Psychic Prism
+    Description: Capture any wild companion. A matching element improves the chance;
+      weakening the target helps.
+    Price: 30
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 0}
+    IsPrism: 1
+    PrismElement: 9
   _monsterPrice: 250

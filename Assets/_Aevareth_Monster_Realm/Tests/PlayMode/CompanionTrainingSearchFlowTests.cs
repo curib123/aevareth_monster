@@ -75,10 +75,10 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => EventSystem.current != null && EventSystem.current.currentInputModule != null &&
                 Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group => group.gameObject.scene == SceneManager.GetActiveScene() &&
                     group.isActiveAndEnabled && group.GetComponent<Canvas>() != null).All(group => group.alpha >= .99f));
-            yield return Click(Find<Button>("CompanionsButton"));
-            Button row = Find<Button>("Companion_leafkit");
-            yield return Click(row.transform.Find("TrainButton").GetComponent<Button>());
-            CompanionCollectionView collection = Find<CompanionCollectionView>("CompanionCollectionModal");
+            Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name=="CompanionsButton"&&b.isActiveAndEnabled),Is.False);
+            var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id=="leafkit");
+            yield return Click(card.DetailsButton);var home=Object.FindAnyObjectByType<HomeScreen>();var collection=home.CollectionView;
+            Assert.That(collection.IsOpen,Is.False,"Growth/Skills opens directly above the inline collection.");
             yield return Click(Find<Button>("CompanionTrainingSkillsTab"));
             InputField search = Find<InputField>("TrainingSearchInput");
             string profile = File.ReadAllText(ProfilePath), world = File.ReadAllText(WorldPath);
@@ -104,10 +104,10 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(search); yield return Type(search, "bubble");
             yield return PressEscape();
             Assert.That(collection.TrainingView.IsOpen, Is.False);
-            Assert.That(collection.IsOpen, Is.True, "Search Escape must close only the training overlay.");
+            Assert.That(collection.IsOpen||home.IsCollectionOpen,Is.False,"Search Escape closes the direct training page and returns to the inline collection.");
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
-            yield return PressEscape();
             Assert.That(collection.IsOpen, Is.False);
             Assert.That(Find<Button>("ExploreButton").interactable, Is.True);
         }

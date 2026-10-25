@@ -81,15 +81,10 @@ namespace Aevareth.UI
         public static void ApplyCard(Button button, BattleSkill skill)
         {
             if (button == null) return;
-            string frame = skill == null ? null : skill.Behavior == SkillBehavior.Cleanse ? "cleanse" :
-                skill.Kind == SkillKind.Buff ? "focus" : skill.Element == MapElement.Grass ? "land" : skill.Element.ToString().ToLowerInvariant();
-            // A repeated shared-theme pass preserves the presenter's current element/role frame.
-            Image face = button.GetComponent<Image>();
-            Sprite sprite = frame != null ? Sprite("card_" + frame) : face != null ? face.sprite : null;
-            if (sprite == null || !sprite.name.StartsWith("card_")) sprite = Sprite("card_land");
-            ButtonFace(button, sprite);
-            foreach (Image image in button.GetComponentsInChildren<Image>(true))
-                if (image != face && image.name != "Skill Rune") image.enabled = false;
+            var shared=button.GetComponent<SkillCardPanel>();
+            if(shared!=null){shared.EnsureVisuals();return;}
+            var theme=CommerceUiTheme.Load();
+            if(theme!=null)ButtonFace(button,theme.Paper);
         }
 
         private static void ApplyAction(Button button, string action)

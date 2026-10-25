@@ -77,7 +77,7 @@ namespace Aevareth.UI
                 {
                     if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
                     ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
-                    CommerceUi.Art("Item Artwork",button.transform,item.Icon,.08f,.20f,.92f,.97f);
+                    if(item.IsPrism)PrismIconGraphic.Create(button.transform,item,.08f,.20f,.92f,.97f);else CommerceUi.Art("Item Artwork",button.transform,item.Icon,.08f,.20f,.92f,.97f);
                     CommerceUi.Text("Item Name",button.transform,item.DisplayName,_theme,.03f,.10f,.97f,.26f,30,true);
                     CommerceUi.Text("Item Quantity or Price",button.transform,_shop?item.Price+" coins":"×"+count,_theme,.06f,.015f,.94f,.11f,28);
                 }
@@ -97,7 +97,7 @@ namespace Aevareth.UI
             var face=CommerceUi.Surface("Commerce Detail",_detail,_theme);var parent=face.transform;
             CommerceUi.Button("Close Selection",parent,"×",_theme,.90f,.82f,.985f,.98f,()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);},false,40);
             Sprite sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(1);
-            var artwork=CommerceUi.Art("Detail Artwork",parent,sprite,.02f,.13f,.38f,.94f);
+            var artwork=CommerceUi.Art("Detail Artwork",parent,sprite,.02f,.13f,.38f,.94f);if(_item!=null&&_item.IsPrism){artwork.enabled=false;PrismIconGraphic.Create(parent,_item,.02f,.13f,.38f,.94f);}
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id);if(!seen)artwork.color=Color.black;
             CommerceUi.Text("Detail Name",parent,_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???",_theme,.39f,.70f,.89f,.95f,38,true);
             string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. 1\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps) is string error&&error.Length>0?error:"Habitat unlocked"):"Discover this species in an unlocked habitat.";

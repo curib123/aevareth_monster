@@ -11,6 +11,7 @@ namespace Aevareth.Adventure
         [SerializeField] private int _monsterPrice = 250;
         public IReadOnlyList<ItemDefinition> Items => _items;
         public int MonsterPrice => _monsterPrice;
+        public ItemDefinition PrismFor(MapElement element)=>FindItem(ItemIds.Prism(element));
         public static CommerceCatalog Load() => Resources.Load<CommerceCatalog>(ResourcePath);
         public ItemDefinition FindItem(string id)
         {
@@ -33,10 +34,13 @@ namespace Aevareth.Adventure
             catalog._items = new[]
             {
                 new ItemDefinition { Id=ItemIds.VitalDraught, DisplayName="Vital Draught", Description="Restore 25% max HP. Cannot revive a fainted monster.", Price=20, Effect=ItemEffect.Heal, Percent=25 },
-                new ItemDefinition { Id=ItemIds.CaptureSigil, DisplayName="Capture Sigil", Description="Add 10 percentage points to wild capture chance, up to 95%.", Price=40, Effect=ItemEffect.Capture, Percent=10 },
+
                 new ItemDefinition { Id=ItemIds.EmpowerTonic, DisplayName="Empower Tonic", Description="Gain 30% offence for 3 turns.", Price=30, Effect=ItemEffect.Empower, Percent=30, DurationTurns=3 },
                 new ItemDefinition { Id=ItemIds.WeakeningVial, DisplayName="Weakening Vial", Description="Lower enemy offence by 25% for 3 turns.", Price=30, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=3 }
             };
+            var products=new List<ItemDefinition>(catalog._items);
+            foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Capture any wild companion. A matching element improves the chance; weakening the target helps.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
+            catalog._items=products.ToArray();
             return catalog;
         }
     }

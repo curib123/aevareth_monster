@@ -77,7 +77,7 @@ namespace Aevareth.Tests.EditMode
         {
             File.WriteAllText(_path,"{\"version\":12,\"coins\":1000}");var session=new WorldSession(_path);var catalog=CommerceCatalog.Load();Assert.That(catalog.IsValid,Is.True);
             foreach(var item in catalog.Items){Assert.That(session.TryPurchaseItem(catalog,item.Id,2,"authored-"+item.Id),Is.True,item.Id+": "+session.LastError);Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));}
-            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(760));
+            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(1000-catalog.Items.Sum(item=>item.Price*2)));
         }
         [Test] public void AllTenIndependentBackgroundsAreConfigured()
         {

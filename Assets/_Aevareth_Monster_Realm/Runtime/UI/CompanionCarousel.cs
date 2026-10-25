@@ -80,7 +80,7 @@ namespace Aevareth.UI
 
             _pendingFocus = false;
             float target = _cards.Length > 1 ? (float)index / (_cards.Length - 1) : 0f;
-            if (immediate)
+            if (immediate || AevarethUiPreferences.ReducedMotion)
             {
                 _scrollRect.horizontalNormalizedPosition = target;
                 _snapping = false;
@@ -174,6 +174,7 @@ namespace Aevareth.UI
             for (int i = 0; i < _cards.Length; i++)
             {
                 if (_cards[i] == null || _cards[i].gameObject != focused) continue;
+                if(_selectionScreen!=null)_selectionScreen.SelectChoice(i);
                 FocusChoice(i);
                 break;
             }
@@ -186,9 +187,9 @@ namespace Aevareth.UI
             for (int i = 0; i < _cards.Length; i++)
             {
                 float emphasis = Mathf.Clamp01(1f - Mathf.Abs(i - center));
-                float scale = 0.91f + emphasis * (0.09f + Mathf.Sin(_motionTime * 1.4f) * 0.003f);
+                float scale = 0.91f + emphasis * (0.09f + (AevarethUiPreferences.ReducedMotion?0:Mathf.Sin(_motionTime * 1.4f) * 0.003f));
                 if (_cards[i] != null)
-                    _cards[i].localScale = Vector3.LerpUnclamped(_cards[i].localScale, _cardScales[i] * scale, blend);
+                    _cards[i].localScale = AevarethUiPreferences.ReducedMotion?_cardScales[i]*scale:Vector3.LerpUnclamped(_cards[i].localScale, _cardScales[i] * scale, blend);
 
                 if (i >= _portraitPositions.Length || _portraits[i] == null) continue;
                 RectTransform portrait = _portraits[i];
@@ -196,7 +197,7 @@ namespace Aevareth.UI
                 // Layout owns the base position and may replace it after a display resize.
                 if ((portrait.anchoredPosition - expected).sqrMagnitude > 0.0001f)
                     _portraitPositions[i] = portrait.anchoredPosition;
-                _portraitOffsets[i] = Mathf.Sin(_motionTime * 1.35f + i * 0.87f) * (2f + emphasis * 1.5f);
+                _portraitOffsets[i] = AevarethUiPreferences.ReducedMotion?0:Mathf.Sin(_motionTime * 1.35f + i * 0.87f) * (2f + emphasis * 1.5f);
                 portrait.anchoredPosition = _portraitPositions[i] + Vector2.up * _portraitOffsets[i];
             }
         }

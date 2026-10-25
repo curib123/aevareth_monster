@@ -222,10 +222,10 @@ namespace Aevareth.UI
             Place(root, "EnemyName", center, height - 302f * scale, 760f * scale, 54f * scale);
             Place(root, "Enemy HP Track", center, height - 353f * scale, 680f * scale, 44f * scale);
             Place(root, "EnemyHp", center + 270f * scale, height - 399f * scale, 150f * scale, 40f * scale);
-            Place(root, "PlayerName", center, 645f * scale+itemLift, 760f * scale, 54f * scale);
+            Place(root, "PlayerName", center, 685f * scale+itemLift, 760f * scale, 54f * scale);
             // Bar and its adjacent count form one centered group, as in the supplied reference.
-            Place(root, "Player HP Track", center - 67f * scale, 592f * scale+itemLift, 550f * scale, 44f * scale);
-            Place(root, "PlayerHp", center + 270f * scale, 592f * scale+itemLift, 150f * scale, 40f * scale);
+            Place(root, "Player HP Track", center - 67f * scale, 632f * scale+itemLift, 550f * scale, 44f * scale);
+            Place(root, "PlayerHp", center + 270f * scale, 632f * scale+itemLift, 150f * scale, 40f * scale);
             bool hasItems=root.Find("BattleItemsButton")!=null;
             PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
             PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);
@@ -233,19 +233,13 @@ namespace Aevareth.UI
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {
-                float panelWidth = 984f * scale, gap = 18f * scale;
-                float cardWidth = (panelWidth - gap * 3f) / 4f, cardHeight = 232f * scale;
-                PortraitResponsiveLayout.Place(skills, center, 376f * scale+itemLift, panelWidth, cardHeight);
-                for (int i = 0; i < 4; i++)
+                float panelWidth=984f*scale,gap=18f*scale;
+                float cardWidth=(panelWidth-gap)/2f,cardHeight=158f*scale;
+                PortraitResponsiveLayout.Place(skills,center,390f*scale+itemLift,panelWidth,cardHeight*2+gap);
+                for(int i=0;i<4;i++)
                 {
-                    string name = "BattleMoveButton" + i;
-                    Place(skills, name, cardWidth * .5f + i * (cardWidth + gap), cardHeight * .5f, cardWidth, cardHeight);
-                    RectTransform card = skills.Find(name) as RectTransform;
-                    if (card == null) continue;
-                    Place(card, "Skill Rune", cardWidth * .5f, 147f * scale, 178f * scale, 154f * scale);
-                    Place(card, "BattleMoveLabel" + i, cardWidth * .5f, 62f * scale, cardWidth - 14f * scale, 40f * scale);
-                    Place(card, "SkillCost", cardWidth * .5f, 29f * scale, cardWidth - 20f * scale, 33f * scale);
-                    Place(card, "SkillAvailability", cardWidth * .5f, 204f * scale, cardWidth - 24f * scale, 26f * scale);
+                    string name="BattleMoveButton"+i;
+                    Place(skills,name,cardWidth*.5f+(i%2)*(cardWidth+gap),cardHeight*.5f+(1-i/2)*(cardHeight+gap),cardWidth,cardHeight);
                 }
             }
             BattleHudStyle.Apply(root.parent);

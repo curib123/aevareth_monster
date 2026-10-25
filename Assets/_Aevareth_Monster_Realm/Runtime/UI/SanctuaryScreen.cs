@@ -269,7 +269,7 @@ namespace Aevareth.UI
             _residentPreview.gameObject.SetActive(occupied); _residentInfo.gameObject.SetActive(occupied);
             RefreshResident();
             _assignmentTitle.text = occupied ? "A companion at home" : "Choose a companion";
-            _assignmentStatus.text = occupied ? "The free spring restores HP and move uses. Withdraw this companion to travel." : "Choose any owned companion. The spring restores every owned companion for free.";
+            _assignmentStatus.text = occupied ? "Rest at Home or camp restores HP and move uses for free. Withdraw this companion to travel." : "Choose any owned companion. Rest at Home or camp restores every owned companion for free.";
             if (!occupied)
             {
                 foreach (var monster in Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog))
@@ -310,7 +310,7 @@ namespace Aevareth.UI
         {
             if (Root == null || !IsAssignmentOpen) return;
             if (!Root.World.TryWithdrawFarm(_selectedSlot)) { _assignmentStatus.text = Root.World.LastError; return; }
-            ClosePaddock(); RefreshFarm(); SetStatus("Your companion is ready to travel. Select it in Companions.");
+            ClosePaddock(); RefreshFarm(); SetStatus("Your companion is ready to travel. Select it in the Home collection.");
         }
         public void Rest()
         {

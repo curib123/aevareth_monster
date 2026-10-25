@@ -19,6 +19,7 @@ namespace Aevareth.Adventure
         public int Defence = 6;
         public int CritPercent = 5;
         public PassiveKind Passive;
+        [Range(0,2)] public int Rarity;
         public int GetEvolutionStage(int level) => MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
         public Sprite GetFrontForLevel(int level)
         {

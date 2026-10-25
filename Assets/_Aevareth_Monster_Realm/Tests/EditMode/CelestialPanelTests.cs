@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
@@ -79,7 +80,7 @@ namespace Aevareth.Tests.EditMode
             BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[0];
             Invoke(card, "Show", skill, _first, 999, "Equipped", false, false);
             Assert.That(Property<BattleSkill>(card, "Skill"), Is.SameAs(skill));
-            Assert.That(Property<Image>(card, "Icon").sprite, Is.SameAs(_first));
+            Assert.That(Property<Image>(card, "Icon").sprite, Is.SameAs(SkillArtworkView.Resolve(skill)));
             Assert.That(Texts(card), Does.Contain(skill.DisplayName));
             Assert.That(Texts(card), Does.Contain("25 / 25"));
             Assert.That(Texts(card), Does.Contain("Equipped"));

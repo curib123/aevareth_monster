@@ -43,7 +43,7 @@ namespace Aevareth.Tests.EditMode
             _session.SelectMap(_map);Assert.That(_session.VisitNode(_map,"start",1),Is.EqualTo(NodeVisitResult.Battle),_session.LastError);
             return _session.CreateBattle("hero",Monsters,seed);
         }
-        [TestCase(ItemIds.VitalDraught,20,25)] [TestCase(ItemIds.CaptureSigil,40,10)]
+        [TestCase(ItemIds.VitalDraught,20,25)] [TestCase("prism-land",30,1)]
         [TestCase(ItemIds.EmpowerTonic,30,30)] [TestCase(ItemIds.WeakeningVial,30,25)]
         public void ApprovedCatalogValuesAreConfigured(string id,int price,int percent)
         {Assert.That(_catalog.IsValid,Is.True);var item=_catalog.FindItem(id);Assert.That(item.Price,Is.EqualTo(price));Assert.That(item.Percent,Is.EqualTo(percent));Assert.That(_catalog.MonsterPrice,Is.EqualTo(250));}
@@ -69,7 +69,7 @@ namespace Aevareth.Tests.EditMode
             string before=File.ReadAllText(_path);Assert.That(_session.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
         [Test] public void UnsupportedFutureSaveCannotBeOverwritten()
-        {Load(version:13);string before=File.ReadAllText(_path);Assert.That(_session.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));}
+        {Load(version:14);string before=File.ReadAllText(_path);Assert.That(_session.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));}
         [Test] public void PurchaseSaveFailureDoesNotDeductOrGrant()
         {
             File.Delete(_path);Directory.CreateDirectory(_path);
@@ -130,22 +130,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(turns,Is.InRange(1,3));Assert.That(_session.TryUseBattleItem(battle,item,"stack"),Is.False);Assert.That(battle.TurnNumber,Is.EqualTo(1));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
             Assert.That(_session.TryUseBattleItem(battle,item,"first"),Is.True);Assert.That(_session.Progress.GetItemCount(item.Id),Is.EqualTo(1));
         }
-        [Test] public void ValidFailedCaptureUsesOneSigilAndOneTurn()
+        [Test] public void ValidFailedCaptureUsesOnePrismAndOneTurn()
         {
-            Buy(ItemIds.CaptureSigil);var battle=Battle(0);Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.CaptureSigil),"attempt"),Is.True,_session.LastError);
-            Assert.That(battle.Captured,Is.False);Assert.That(battle.LastEnemyActed,Is.True);Assert.That(battle.TurnNumber,Is.EqualTo(1));Assert.That(_session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.Zero);
+            Buy(ItemIds.Prism(MapElement.Grass));var battle=Battle(0);Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.Prism(MapElement.Grass)),"attempt"),Is.True,_session.LastError);
+            Assert.That(battle.Captured,Is.False);Assert.That(battle.LastEnemyActed,Is.True);Assert.That(battle.TurnNumber,Is.EqualTo(1));Assert.That(_session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.Zero);
         }
-        [Test] public void SuccessfulSigilCaptureCommitsSpeciesAndRewardsBeforePresentationAndCannotRepeat()
+        [Test] public void SuccessfulPrismCaptureCommitsSpeciesAndRewardsBeforePresentationAndCannotRepeat()
         {
-            Buy(ItemIds.CaptureSigil);var battle=Battle(1);Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.CaptureSigil),"attempt"),Is.True,_session.LastError);
+            Buy(ItemIds.Prism(MapElement.Grass));var battle=Battle(1);Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.Prism(MapElement.Grass)),"attempt"),Is.True,_session.LastError);
             Assert.That(battle.Captured,Is.True);Assert.That(_session.Progress.CapturedMonsterIds,Contains.Item("enemy"));Assert.That(_session.HasPendingItemBattle,Is.False);
             int coins=_session.Progress.Coins,experience=_session.Progress.GetMonsterExperience("hero");Assert.That(_session.ResolveBattle(battle),Is.True);Assert.That(_session.ResolveBattle(battle),Is.True);
             Assert.That(_session.Progress.Coins,Is.EqualTo(coins));Assert.That(_session.Progress.GetMonsterExperience("hero"),Is.EqualTo(experience));Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds,Contains.Item("enemy"));
         }
         [Test] public void TrainerCaptureRejectsWithoutTurnConsumptionOrSave()
         {
-            Buy(ItemIds.CaptureSigil);var battle=Battle(trainer:true);string before=File.ReadAllText(_path);
-            Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.CaptureSigil),"no"),Is.False);Assert.That(battle.TurnNumber,Is.Zero);Assert.That(_session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.EqualTo(1));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+            Buy(ItemIds.Prism(MapElement.Grass));var battle=Battle(trainer:true);string before=File.ReadAllText(_path);
+            Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.Prism(MapElement.Grass)),"no"),Is.False);Assert.That(battle.TurnNumber,Is.Zero);Assert.That(_session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(1));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
         [Test] public void SaveFailurePreservesBattleRngTurnInventoryAndHealth()
         {
@@ -153,7 +153,7 @@ namespace Aevareth.Tests.EditMode
             File.Delete(_path);Directory.CreateDirectory(_path);Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.WeakeningVial),"failed"),Is.False);
             Assert.That(battle.TurnNumber,Is.Zero);Assert.That(battle.PlayerHp,Is.EqualTo(36));Assert.That(_session.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));Assert.That(battle.GetStatusTurns(true,StatusKind.Weaken),Is.Zero);
             Directory.Delete(_path);File.WriteAllText(_path,before);
-            var control=new WorldSession(controlPath);control.SelectMap(_map);control.VisitNode(_map,"start",1);var expected=control.CreateBattle("hero",Monsters,0);
+            var control=new WorldSession(controlPath);Assert.That(control.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,control.LastError);var expected=control.CreateBattle("hero",Monsters,0);
             Assert.That(_session.TryUseBattleItem(battle,_catalog.FindItem(ItemIds.WeakeningVial),"retry"),Is.True,_session.LastError);Assert.That(control.TryUseBattleItem(expected,_catalog.FindItem(ItemIds.WeakeningVial),"retry"),Is.True,control.LastError);
             Assert.That(battle.PlayerHp,Is.EqualTo(expected.PlayerHp));Assert.That(battle.LastEnemyDamage,Is.EqualTo(expected.LastEnemyDamage));Assert.That(battle.LastEnemyCritical,Is.EqualTo(expected.LastEnemyCritical));Assert.That(battle.LastMessage,Is.EqualTo(expected.LastMessage));
         }

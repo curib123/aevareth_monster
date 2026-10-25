@@ -29,6 +29,9 @@ namespace Aevareth.Adventure
             if(count<0 || count>int.MaxValue) return false;
             _inventory[id]=(int)count;return true;
         }
+        internal void AddCoins(int amount){Coins=(int)Math.Min(int.MaxValue,(long)Coins+Math.Max(0,amount));}
+        internal bool ClaimCommerce(string claim){return _commerceClaims.Add(claim);}
+        internal bool HasCommerceClaim(string claim)=>_commerceClaims.Contains(claim);
         internal bool SpendCoins(long price)
         {
             if(price<=0 || price>Coins) return false;
@@ -42,21 +45,42 @@ namespace Aevareth.Adventure
         internal void GrantNodeCommerceReward(MapDefinition map,MapNodeDefinition node)
         {
             if(node.Trigger==NodeTrigger.Treasure) GrantCommerceReward("treasure:"+NodeKey(map.Id,node.Id),ItemIds.VitalDraught);
-            else if(node.Trigger==NodeTrigger.Boss) GrantCommerceReward("guardian:"+NodeKey(map.Id,node.Id),ItemIds.CaptureSigil);
+            else if(node.Trigger==NodeTrigger.Boss) GrantCommerceReward("guardian:"+NodeKey(map.Id,node.Id),ItemIds.Prism(map.Element));
         }
         private void GrantCommerceReward(string source,string item)
         {
             if(_commerceClaims.Contains(source)) return;
-            if(!ChangeItem(item,1)) { CommerceError="Make room for this item before collecting the reward.";return; }
+            GrantRewardItem(item,1);
             _commerceClaims.Add(source);
+        }
+        /// <summary>Positive rewards never strand committed gameplay when a stack is full.</summary>
+        internal void GrantRewardItem(string item,int quantity)
+        {
+            if(string.IsNullOrWhiteSpace(item))throw new ArgumentException("A reward needs an item identity.",nameof(item));
+            if(quantity<=0)return;
+            int accepted=Math.Min(quantity,int.MaxValue-GetItemCount(item));
+            if(accepted>0)ChangeItem(item,accepted);
+            int overflow=quantity-accepted;
+            if(overflow>0)AddCoins((int)Math.Min(int.MaxValue,(long)overflow*RewardCoinValue(item)));
+        }
+        private static int RewardCoinValue(string item)
+        {
+            var catalog=CommerceCatalog.Load();
+            var configured=catalog!=null&&catalog.IsValid?catalog.FindItem(item):null;
+            if(configured!=null&&configured.IsValid)return configured.Price;
+            // These retained rewards also work before the updated resource is authored.
+            if(item==ItemIds.VitalDraught)return 20;
+            if(item==ItemIds.EmpowerTonic||item==ItemIds.WeakeningVial)return 30;
+            foreach(var element in Elements.All)if(item==ItemIds.Prism(element))return GameBalance.Current.PrismPrice;
+            return 0;
         }
         private void GrantCommerceStoryReward(string flag)
         {
             if(flag!="lanterns-beacon-restored" || HasStoryFlag(flag)) return;
             const string source="quest:lanterns-beacon-restored";
             if(_commerceClaims.Contains(source)) return;
-            if(!ChangeItem(ItemIds.EmpowerTonic,1) || !ChangeItem(ItemIds.WeakeningVial,1))
-            { CommerceError="Make room for these items before collecting the reward.";return; }
+            GrantRewardItem(ItemIds.EmpowerTonic,1);
+            GrantRewardItem(ItemIds.WeakeningVial,1);
             _commerceClaims.Add(source);
         }
     }

@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Tavi's Quiet Apothecary
     Position: {x: 0.48860526, y: 0.19067334}
@@ -88,6 +94,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Stiltwood Boardwalk
     Position: {x: 0.43717635, y: 0.27178556}
@@ -101,6 +113,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-apothecary-case-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/path-brook
@@ -116,6 +129,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Glowcap Wetlands
     Position: {x: 0.67585313, y: 0.349195}
@@ -129,6 +148,8 @@ MonoBehaviour:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
     - trail-wild-meadow-traveler-1
+    - adv-apothecary-case-resolution
+    - adv-medicine-caravan-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: venomfen-marsh/wild-meadow
@@ -145,7 +166,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
-    Level: 70
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Reedlace Bridge
     Position: {x: 0.5886292, y: 0.39855078}
@@ -173,6 +200,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Sporekeeper Pools
     Position: {x: 0.72393, y: 0.47377095}
@@ -186,6 +219,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-treasure-cache-1
+    - adv-medicine-caravan-resolution
+    - adv-fungal-partners-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: venomfen-marsh/wild-canopy
@@ -202,7 +237,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    Level: 72
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Apothecaries' Balance
     Position: {x: 0.52265954, y: 0.5464426}
@@ -216,6 +257,10 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-fungal-partners-resolution
+    - adv-research-station-evidence
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: venomfen-marsh/lorekeeper
@@ -233,6 +278,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Mushroomheart Village
     Position: {x: 0.46263927, y: 0.6342758}
@@ -262,7 +313,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    Level: 74
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Mangrove Rise
     Position: {x: 0.642753, y: 0.6962081}
@@ -275,6 +332,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
+    - adv-research-station-resolution
+    - adv-apex-evidence-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/path-rise
@@ -290,6 +349,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Fenward Sentinel
     Position: {x: 0.6233153, y: 0.7840037}
@@ -302,6 +367,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
+    - adv-apex-evidence-resolution
+    - adv-reed-village-evidence
     AllowReplay: 0
     RewardCoins: 75
     EventId: venomfen-marsh/sentinel
@@ -317,7 +384,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     WildPool: []
-    Level: 76
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Mire Spring
     Position: {x: 0.6071434, y: 0.84374183}
@@ -330,6 +403,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-reed-village-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/shrine
@@ -345,6 +419,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 70
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Sporecrown Guardian
     Position: {x: 0.7183847, y: 0.91566986}
@@ -357,6 +437,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-09-camp
+    - adv-concord-tower-19-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: venomfen-marsh/guardian
@@ -372,9 +459,68 @@ MonoBehaviour:
       turn venom toward healing.
     TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     WildPool: []
-    Level: 78
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-main-1
+    - adventure-complete-venomfen-marsh-act-clinic-samples-witness
+    - adventure-complete-venomfen-marsh-act-clinic-samples-record
+    - adventure-complete-venomfen-marsh-act-clinic-samples-approach
+    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
+    - adventure-complete-venomfen-marsh-act-clinic-samples-dispute
+    - adventure-complete-venomfen-marsh-act-clinic-samples-action
+    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-1
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-2
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-3
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-4
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-6
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-7
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-8
+    - adventure-complete-venomfen-marsh-act-clinic-samples-conclusion
+    - adventure-complete-venomfen-marsh-main-2
+    - adventure-complete-venomfen-marsh-act-research-drain-witness
+    - adventure-complete-venomfen-marsh-act-research-drain-record
+    - adventure-complete-venomfen-marsh-act-research-drain-approach
+    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
+    - adventure-complete-venomfen-marsh-act-research-drain-dispute
+    - adventure-complete-venomfen-marsh-act-research-drain-action
+    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-1
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-2
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-3
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-4
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-5
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-6
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-7
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-8
+    - adventure-complete-venomfen-marsh-act-research-drain-conclusion
+    - adventure-complete-venomfen-marsh-main-3
+    - adventure-complete-venomfen-marsh-act-spore-foundation-witness
+    - adventure-complete-venomfen-marsh-act-spore-foundation-record
+    - adventure-complete-venomfen-marsh-act-spore-foundation-approach
+    - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
+    - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
+    - adventure-complete-venomfen-marsh-act-spore-foundation-action
+    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-1
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-2
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-3
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-4
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-5
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-6
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-7
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-8
+    - adventure-complete-venomfen-marsh-act-spore-foundation-conclusion
+    - adventure-complete-venomfen-marsh-main-4
+    - adventure-complete-venomfen-marsh-main-5
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Reed Boardwalk
+    Title: 'Medicine in the Living Fen: The Evidence'
     Position: {x: 0.419872, y: 0.21004257}
     FieldPosition: {x: 0.419872, y: 0.21004257}
     Trigger: 0
@@ -384,6 +530,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-venomfen-marsh-act-clinic-samples-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/trail-keeper-path-brook-1
@@ -399,8 +546,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Glowcap Steps
+    Title: 'Medicine in the Living Fen: The First Road'
     Position: {x: 0.38044634, y: 0.24294852}
     FieldPosition: {x: 0.38044634, y: 0.24294852}
     Trigger: 0
@@ -410,6 +563,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-venomfen-marsh-act-clinic-samples-conclusion
+    - adv-venomfen-marsh-act-research-drain-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/trail-keeper-path-brook-2
@@ -425,8 +582,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Reed Boardwalk
+    Title: Shelter before wild meadow
     Position: {x: 0.5396352, y: 0.3215522}
     FieldPosition: {x: 0.5396352, y: 0.3215522}
     Trigger: 0
@@ -436,7 +599,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: venomfen-marsh/trail-path-brook-wild-meadow-1
     QuestId: venomfen-marsh-sigil
@@ -451,8 +614,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Reed Boardwalk
+    Title: 'Medicine in the Living Fen: The Mechanism'
     Position: {x: 0.712553, y: 0.3711805}
     FieldPosition: {x: 0.712553, y: 0.3711805}
     Trigger: 0
@@ -462,6 +631,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-venomfen-marsh-act-research-drain-conclusion
+    - adv-venomfen-marsh-act-spore-foundation-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/trail-wild-meadow-path-bridge-1
@@ -477,6 +648,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Glowcap Steps
     Position: {x: 0.65153944, y: 0.38470787}
@@ -503,8 +680,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Reed Boardwalk
+    Title: Shelter before wild canopy
     Position: {x: 0.5929332, y: 0.44353023}
     FieldPosition: {x: 0.5929332, y: 0.44353023}
     Trigger: 0
@@ -514,7 +697,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: venomfen-marsh/trail-path-bridge-wild-canopy-1
     QuestId: venomfen-marsh-sigil
@@ -529,8 +712,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Reed Boardwalk
+    Title: 'Medicine in the Living Fen: The Shared Resolution'
     Position: {x: 0.69240457, y: 0.49161348}
     FieldPosition: {x: 0.69240457, y: 0.49161348}
     Trigger: 0
@@ -540,6 +729,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-venomfen-marsh-act-spore-foundation-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-1
@@ -555,6 +745,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Glowcap Steps
     Position: {x: 0.6431028, y: 0.49982306}
@@ -581,6 +777,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Mangrove Path
     Position: {x: 0.6040997, y: 0.5188376}
@@ -607,6 +809,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Stiltwood Turn
     Position: {x: 0.57312846, y: 0.5391215}
@@ -633,6 +841,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Reed Boardwalk
     Position: {x: 0.48419243, y: 0.5631859}
@@ -659,6 +873,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Glowcap Steps
     Position: {x: 0.54389834, y: 0.57554245}
@@ -685,6 +905,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Mangrove Path
     Position: {x: 0.57061744, y: 0.60009927}
@@ -711,8 +937,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Stiltwood Turn
+    Title: Shelter before wild ruins
     Position: {x: 0.51261544, y: 0.6142915}
     FieldPosition: {x: 0.51261544, y: 0.6142915}
     Trigger: 0
@@ -722,7 +954,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-4
     QuestId: venomfen-marsh-sigil
@@ -737,8 +969,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Reed Boardwalk
+    Title: 'Medicine in the Living Fen: The Last Promise'
     Position: {x: 0.52376753, y: 0.655052}
     FieldPosition: {x: 0.52376753, y: 0.655052}
     Trigger: 0
@@ -763,6 +1001,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Glowcap Steps
     Position: {x: 0.5972405, y: 0.66846156}
@@ -789,8 +1033,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Reed Boardwalk
+    Title: Shelter before sentinel
     Position: {x: 0.7362304, y: 0.74015516}
     FieldPosition: {x: 0.7362304, y: 0.74015516}
     Trigger: 0
@@ -800,7 +1050,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: venomfen-marsh/trail-path-rise-sentinel-1
     QuestId: venomfen-marsh-sigil
@@ -815,6 +1065,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Reed Boardwalk
     Position: {x: 0.52998304, y: 0.79750794}
@@ -841,6 +1097,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Glowcap Steps
     Position: {x: 0.5155083, y: 0.82696426}
@@ -867,8 +1129,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Reed Boardwalk
+    Title: Shelter before guardian
     Position: {x: 0.58488834, y: 0.88743335}
     FieldPosition: {x: 0.58488834, y: 0.88743335}
     Trigger: 0
@@ -878,7 +1146,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: venomfen-marsh/trail-shrine-guardian-1
     QuestId: venomfen-marsh-sigil
@@ -893,6 +1161,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: venomfen-marsh-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.5497795, y: 0.3234985}
@@ -921,6 +1195,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 73
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Reed Boardwalk
     Position: {x: 0.6508819, y: 0.3436837}
@@ -947,6 +1227,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Glowcap Steps
     Position: {x: 0.62584853, y: 0.33826682}
@@ -973,6 +1259,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Mangrove Path
     Position: {x: 0.60051453, y: 0.33330753}
@@ -999,6 +1291,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Stiltwood Turn
     Position: {x: 0.5751675, y: 0.32836953}
@@ -1025,6 +1323,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.624169, y: 0.50641304}
@@ -1051,6 +1355,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 73
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Reed Boardwalk
     Position: {x: 0.7164648, y: 0.4852701}
@@ -1077,6 +1387,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Glowcap Steps
     Position: {x: 0.6938871, y: 0.49146372}
@@ -1103,6 +1419,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Mangrove Path
     Position: {x: 0.66896874, y: 0.49398085}
@@ -1129,6 +1451,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Stiltwood Turn
     Position: {x: 0.645686, y: 0.49895075}
@@ -1155,6 +1483,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.5657174, y: 0.58305377}
@@ -1167,6 +1501,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: venomfen-marsh/sparring
@@ -1182,7 +1517,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     WildPool: []
-    Level: 73
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Reed Boardwalk
     Position: {x: 0.49350798, y: 0.55176365}
@@ -1209,6 +1550,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Glowcap Steps
     Position: {x: 0.4819975, y: 0.56259507}
@@ -1235,6 +1582,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Mangrove Path
     Position: {x: 0.5101356, y: 0.5693463}
@@ -1261,6 +1614,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Stiltwood Turn
     Position: {x: 0.539272, y: 0.57469344}
@@ -1287,6 +1646,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Reed Boardwalk
     Position: {x: 0.5205821, y: 0.317469}
@@ -1313,6 +1678,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Glowcap Steps
     Position: {x: 0.49165124, y: 0.31103182}
@@ -1339,6 +1710,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Mangrove Path
     Position: {x: 0.46583053, y: 0.30134127}
@@ -1365,6 +1742,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Stiltwood Turn
     Position: {x: 0.45282394, y: 0.28667173}
@@ -1391,6 +1774,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Reed Boardwalk
     Position: {x: 0.57466626, y: 0.5985802}
@@ -1417,6 +1806,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Glowcap Steps
     Position: {x: 0.54622805, y: 0.6078547}
@@ -1443,6 +1838,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Mangrove Path
     Position: {x: 0.51486135, y: 0.6137649}
@@ -1469,6 +1870,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Stiltwood Turn
     Position: {x: 0.48432645, y: 0.62092525}
@@ -1495,6 +1902,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.4289375, y: 0.14361139}
@@ -1520,6 +1933,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.6833377, y: 0.90296793}
@@ -1546,6 +1965,3150 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.49537304, y: 0.5196312}
+    FieldPosition: {x: 0.49537304, y: 0.5196312}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Inspect the clinic's water records
+    Position: {x: 0.35726404, y: 0.24902621}
+    FieldPosition: {x: 0.35726404, y: 0.24902621}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-venomfen-marsh-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Trace the farmers' research channel
+    Position: {x: 0.42726403, y: 0.24902621}
+    FieldPosition: {x: 0.42726403, y: 0.24902621}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-venomfen-marsh-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-witness
+    Title: 'Act I: The Clinic''s Broken Chain: Hear the Witness'
+    Position: {x: 0.37288332, y: 0.2115639}
+    FieldPosition: {x: 0.37288332, y: 0.2115639}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-venomfen-marsh-act-clinic-samples-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-witness
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-record
+    Title: 'Act I: The Clinic''s Broken Chain: Inspect the Independent Record'
+    Position: {x: 0.33158275, y: 0.25443617}
+    FieldPosition: {x: 0.33158275, y: 0.25443617}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-witness
+    - adv-venomfen-marsh-act-clinic-samples-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-record
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-approach
+    Title: 'Act I: The Clinic''s Broken Chain: Choose Your Investigation'
+    Position: {x: 0.27370182, y: 0.3028539}
+    FieldPosition: {x: 0.27370182, y: 0.3028539}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-record
+    - adv-venomfen-marsh-act-clinic-samples-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-approach
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-mechanism
+    Title: 'Act I: The Clinic''s Broken Chain: Restore the Working Mechanism'
+    Position: {x: 0.20120645, y: 0.33291277}
+    FieldPosition: {x: 0.20120645, y: 0.33291277}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-approach
+    - adv-venomfen-marsh-act-clinic-samples-dispute
+    - adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-dispute
+    Title: 'Act I: The Clinic''s Broken Chain: Test the Contradiction'
+    Position: {x: 0.11832323, y: 0.32303157}
+    FieldPosition: {x: 0.11832323, y: 0.32303157}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-mechanism
+    - adv-venomfen-marsh-act-clinic-samples-action
+    - adv-venomfen-marsh-act-clinic-samples-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
+    - adventure-complete-venomfen-marsh-act-clinic-samples-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-action
+    Title: 'Act I: The Clinic''s Broken Chain: Act on the Finding'
+    Position: {x: 0.07483803, y: 0.2982826}
+    FieldPosition: {x: 0.07483803, y: 0.2982826}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-dispute
+    - adv-venomfen-marsh-act-clinic-samples-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-action
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-balance
+    Title: 'Act I: The Clinic''s Broken Chain: Protect the Next Traveler'
+    Position: {x: 0.029167823, y: 0.25471085}
+    FieldPosition: {x: 0.029167823, y: 0.25471085}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-action
+    - adv-venomfen-marsh-act-clinic-samples-extension-1
+    - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-balance
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-1
+    Title: 'Act I: The Clinic''s Broken Chain: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.20835601}
+    FieldPosition: {x: 0.025, y: 0.20835601}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-balance
+    - adv-venomfen-marsh-act-clinic-samples-extension-2
+    - adv-venomfen-marsh-act-clinic-samples-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    - adventure-complete-venomfen-marsh-act-clinic-samples-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-2
+    Title: 'Act I: The Clinic''s Broken Chain: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.18313894}
+    FieldPosition: {x: 0.025, y: 0.18313894}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-1
+    - adv-venomfen-marsh-act-clinic-samples-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-3
+    Title: 'Act I: The Clinic''s Broken Chain: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.11561968}
+    FieldPosition: {x: 0.025, y: 0.11561968}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-2
+    - adv-venomfen-marsh-act-clinic-samples-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-4
+    Title: 'Independent Inspection: clinic samples'
+    Position: {x: 0.025, y: 0.14243127}
+    FieldPosition: {x: 0.025, y: 0.14243127}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-3
+    - adv-venomfen-marsh-act-clinic-samples-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-5
+    Title: 'Act I: The Clinic''s Broken Chain: Care During the Repair'
+    Position: {x: 0.025, y: 0.08667647}
+    FieldPosition: {x: 0.025, y: 0.08667647}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-4
+    - adv-venomfen-marsh-act-clinic-samples-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-6
+    Title: 'Independent Inspection: clinic samples'
+    Position: {x: 0.025, y: 0.034257628}
+    FieldPosition: {x: 0.025, y: 0.034257628}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-5
+    - adv-venomfen-marsh-act-clinic-samples-extension-7
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-7
+    Title: 'Act I: The Clinic''s Broken Chain: Preserve an Honest Disagreement'
+    Position: {x: 0.025, y: 0.054442685}
+    FieldPosition: {x: 0.025, y: 0.054442685}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-6
+    - adv-venomfen-marsh-act-clinic-samples-extension-8
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-7
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-7
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-extension-8
+    Title: 'Independent Inspection: clinic samples'
+    Position: {x: 0.025, y: 0.23157047}
+    FieldPosition: {x: 0.025, y: 0.23157047}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-7
+    - adv-venomfen-marsh-act-clinic-samples-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-8
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-extension-8
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-7
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-conclusion
+    Title: 'Act I: The Clinic''s Broken Chain: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.27693477}
+    FieldPosition: {x: 0.025, y: 0.27693477}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-extension-8
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-8
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
+    Position: {x: 0.16020656, y: 0.3026017}
+    FieldPosition: {x: 0.16020656, y: 0.3026017}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-mechanism
+    - adv-venomfen-marsh-act-clinic-samples-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-trial-a
+    Title: 'Act I: The Clinic''s Broken Chain: The Mechanism Keeper''s Trial'
+    Position: {x: 0.20566888, y: 0.2589296}
+    FieldPosition: {x: 0.20566888, y: 0.2589296}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    - adv-venomfen-marsh-act-clinic-samples-dispute
+    AllowReplay: 0
+    RewardCoins: 117
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-clinic-samples-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    WildPool: []
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
+    Position: {x: 0.025, y: 0.3076925}
+    FieldPosition: {x: 0.025, y: 0.3076925}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-balance
+    - adv-venomfen-marsh-act-clinic-samples-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-clinic-samples-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-clinic-samples-trial-b
+    Title: 'Act I: The Clinic''s Broken Chain: The Neighbor''s Changed Pattern'
+    Position: {x: 0.098852284, y: 0.2979943}
+    FieldPosition: {x: 0.098852284, y: 0.2979943}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    - adv-venomfen-marsh-act-clinic-samples-extension-1
+    AllowReplay: 0
+    RewardCoins: 117
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-clinic-samples-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    WildPool: []
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-witness
+    Title: 'Act II: The Research Channel''s Return: Hear the Witness'
+    Position: {x: 0.4175303, y: 0.2774167}
+    FieldPosition: {x: 0.4175303, y: 0.2774167}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-venomfen-marsh-act-research-drain-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-witness
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-record
+    Title: 'Act II: The Research Channel''s Return: Inspect the Independent Record'
+    Position: {x: 0.45832497, y: 0.23501542}
+    FieldPosition: {x: 0.45832497, y: 0.23501542}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-witness
+    - adv-venomfen-marsh-act-research-drain-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-record
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-approach
+    Title: 'Act II: The Research Channel''s Return: Choose Your Investigation'
+    Position: {x: 0.5005394, y: 0.25824878}
+    FieldPosition: {x: 0.5005394, y: 0.25824878}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-record
+    - adv-venomfen-marsh-act-research-drain-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-approach
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-mechanism
+    Title: 'Act II: The Research Channel''s Return: Restore the Working Mechanism'
+    Position: {x: 0.55075985, y: 0.24641943}
+    FieldPosition: {x: 0.55075985, y: 0.24641943}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-approach
+    - adv-venomfen-marsh-act-research-drain-dispute
+    - adv-venomfen-marsh-act-research-drain-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-dispute
+    Title: 'Act II: The Research Channel''s Return: Test the Contradiction'
+    Position: {x: 0.61373025, y: 0.19365628}
+    FieldPosition: {x: 0.61373025, y: 0.19365628}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-mechanism
+    - adv-venomfen-marsh-act-research-drain-action
+    - adv-venomfen-marsh-act-research-drain-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
+    - adventure-complete-venomfen-marsh-act-research-drain-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-action
+    Title: 'Act II: The Research Channel''s Return: Act on the Finding'
+    Position: {x: 0.64768445, y: 0.15878944}
+    FieldPosition: {x: 0.64768445, y: 0.15878944}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-dispute
+    - adv-venomfen-marsh-act-research-drain-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-action
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-balance
+    Title: 'Act II: The Research Channel''s Return: Protect the Next Traveler'
+    Position: {x: 0.69804335, y: 0.12147504}
+    FieldPosition: {x: 0.69804335, y: 0.12147504}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-action
+    - adv-venomfen-marsh-act-research-drain-extension-1
+    - adv-venomfen-marsh-act-research-drain-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-balance
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-1
+    Title: 'Act II: The Research Channel''s Return: The Overlooked Margin'
+    Position: {x: 0.7622463, y: 0.10248148}
+    FieldPosition: {x: 0.7622463, y: 0.10248148}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-balance
+    - adv-venomfen-marsh-act-research-drain-extension-2
+    - adv-venomfen-marsh-act-research-drain-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    - adventure-complete-venomfen-marsh-act-research-drain-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-2
+    Title: 'Act II: The Research Channel''s Return: Read the Margin''s Requirement'
+    Position: {x: 0.8357814, y: 0.11957155}
+    FieldPosition: {x: 0.8357814, y: 0.11957155}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-1
+    - adv-venomfen-marsh-act-research-drain-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-3
+    Title: 'Act II: The Research Channel''s Return: Who Can Verify the Correction?'
+    Position: {x: 0.91400325, y: 0.17627423}
+    FieldPosition: {x: 0.91400325, y: 0.17627423}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-2
+    - adv-venomfen-marsh-act-research-drain-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-4
+    Title: 'Independent Inspection: research drain'
+    Position: {x: 0.9490033, y: 0.21127422}
+    FieldPosition: {x: 0.9490033, y: 0.21127422}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-3
+    - adv-venomfen-marsh-act-research-drain-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-5
+    Title: 'Act II: The Research Channel''s Return: Care During the Repair'
+    Position: {x: 0.975, y: 0.2464139}
+    FieldPosition: {x: 0.975, y: 0.2464139}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-4
+    - adv-venomfen-marsh-act-research-drain-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-6
+    Title: 'Independent Inspection: research drain'
+    Position: {x: 0.975, y: 0.20122747}
+    FieldPosition: {x: 0.975, y: 0.20122747}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-5
+    - adv-venomfen-marsh-act-research-drain-extension-7
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-7
+    Title: 'Act II: The Research Channel''s Return: Preserve an Honest Disagreement'
+    Position: {x: 0.975, y: 0.17900857}
+    FieldPosition: {x: 0.975, y: 0.17900857}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-6
+    - adv-venomfen-marsh-act-research-drain-extension-8
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-7
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-7
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-extension-8
+    Title: 'Independent Inspection: research drain'
+    Position: {x: 0.975, y: 0.118796706}
+    FieldPosition: {x: 0.975, y: 0.118796706}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-7
+    - adv-venomfen-marsh-act-research-drain-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-8
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-extension-8
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-7
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-conclusion
+    Title: 'Act II: The Research Channel''s Return: The Lasting Resolution'
+    Position: {x: 0.975, y: 0.08392987}
+    FieldPosition: {x: 0.975, y: 0.08392987}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-extension-8
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-extension-8
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-trial-a-camp
+    Title: 'Act II: The Research Channel''s Return: Trial Shelter'
+    Position: {x: 0.49035528, y: 0.2797514}
+    FieldPosition: {x: 0.49035528, y: 0.2797514}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-mechanism
+    - adv-venomfen-marsh-act-research-drain-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-trial-a
+    Title: 'Act II: The Research Channel''s Return: The Mechanism Keeper''s Trial'
+    Position: {x: 0.5366327, y: 0.2677897}
+    FieldPosition: {x: 0.5366327, y: 0.2677897}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-trial-a-camp
+    - adv-venomfen-marsh-act-research-drain-dispute
+    AllowReplay: 0
+    RewardCoins: 127
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-research-drain-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    WildPool: []
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-trial-b-camp
+    Title: 'Act II: The Research Channel''s Return: Trial Shelter'
+    Position: {x: 0.6479544, y: 0.083560035}
+    FieldPosition: {x: 0.6479544, y: 0.083560035}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-balance
+    - adv-venomfen-marsh-act-research-drain-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-research-drain-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-research-drain-trial-b
+    Title: 'Act II: The Research Channel''s Return: The Neighbor''s Changed Pattern'
+    Position: {x: 0.7023144, y: 0.0309015}
+    FieldPosition: {x: 0.7023144, y: 0.0309015}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-research-drain-trial-b-camp
+    - adv-venomfen-marsh-act-research-drain-extension-1
+    AllowReplay: 0
+    RewardCoins: 127
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-research-drain-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    WildPool: []
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-witness
+    Title: 'Act III: The Village That Bends: Hear the Witness'
+    Position: {x: 0.6715532, y: 0.40149167}
+    FieldPosition: {x: 0.6715532, y: 0.40149167}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-venomfen-marsh-act-spore-foundation-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-witness
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-record
+    Title: 'Act III: The Village That Bends: Inspect the Independent Record'
+    Position: {x: 0.6165072, y: 0.41868407}
+    FieldPosition: {x: 0.6165072, y: 0.41868407}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-witness
+    - adv-venomfen-marsh-act-spore-foundation-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-record
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-approach
+    Title: 'Act III: The Village That Bends: Choose Your Investigation'
+    Position: {x: 0.5518636, y: 0.40586194}
+    FieldPosition: {x: 0.5518636, y: 0.40586194}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-record
+    - adv-venomfen-marsh-act-spore-foundation-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-approach
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-mechanism
+    Title: 'Act III: The Village That Bends: Restore the Working Mechanism'
+    Position: {x: 0.48231164, y: 0.35767946}
+    FieldPosition: {x: 0.48231164, y: 0.35767946}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-approach
+    - adv-venomfen-marsh-act-spore-foundation-dispute
+    - adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-dispute
+    Title: 'Act III: The Village That Bends: Test the Contradiction'
+    Position: {x: 0.41972142, y: 0.40832677}
+    FieldPosition: {x: 0.41972142, y: 0.40832677}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-mechanism
+    - adv-venomfen-marsh-act-spore-foundation-action
+    - adv-venomfen-marsh-act-spore-foundation-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
+    - adventure-complete-venomfen-marsh-act-spore-foundation-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-action
+    Title: 'Act III: The Village That Bends: Act on the Finding'
+    Position: {x: 0.3916044, y: 0.37965658}
+    FieldPosition: {x: 0.3916044, y: 0.37965658}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-dispute
+    - adv-venomfen-marsh-act-spore-foundation-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-action
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-balance
+    Title: 'Act III: The Village That Bends: Protect the Next Traveler'
+    Position: {x: 0.359017, y: 0.36605927}
+    FieldPosition: {x: 0.359017, y: 0.36605927}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-action
+    - adv-venomfen-marsh-act-spore-foundation-extension-1
+    - adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-balance
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-1
+    Title: 'Act III: The Village That Bends: The Overlooked Margin'
+    Position: {x: 0.31736326, y: 0.38331425}
+    FieldPosition: {x: 0.31736326, y: 0.38331425}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-balance
+    - adv-venomfen-marsh-act-spore-foundation-extension-2
+    - adv-venomfen-marsh-act-spore-foundation-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    - adventure-complete-venomfen-marsh-act-spore-foundation-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-2
+    Title: 'Act III: The Village That Bends: Read the Margin''s Requirement'
+    Position: {x: 0.2620735, y: 0.43471485}
+    FieldPosition: {x: 0.2620735, y: 0.43471485}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-1
+    - adv-venomfen-marsh-act-spore-foundation-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-3
+    Title: 'Act III: The Village That Bends: Who Can Verify the Correction?'
+    Position: {x: 0.1904456, y: 0.5056176}
+    FieldPosition: {x: 0.1904456, y: 0.5056176}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-2
+    - adv-venomfen-marsh-act-spore-foundation-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-4
+    Title: 'Independent Inspection: spore foundation'
+    Position: {x: 0.14773217, y: 0.5324292}
+    FieldPosition: {x: 0.14773217, y: 0.5324292}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-3
+    - adv-venomfen-marsh-act-spore-foundation-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-5
+    Title: 'Act III: The Village That Bends: Care During the Repair'
+    Position: {x: 0.092039704, y: 0.5423267}
+    FieldPosition: {x: 0.092039704, y: 0.5423267}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-4
+    - adv-venomfen-marsh-act-spore-foundation-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-6
+    Title: 'Independent Inspection: spore foundation'
+    Position: {x: 0.028077109, y: 0.52077013}
+    FieldPosition: {x: 0.028077109, y: 0.52077013}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-5
+    - adv-venomfen-marsh-act-spore-foundation-extension-7
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-7
+    Title: 'Act III: The Village That Bends: Preserve an Honest Disagreement'
+    Position: {x: 0.025, y: 0.4665437}
+    FieldPosition: {x: 0.025, y: 0.4665437}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-6
+    - adv-venomfen-marsh-act-spore-foundation-extension-8
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-7
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-7
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-extension-8
+    Title: 'Independent Inspection: spore foundation'
+    Position: {x: 0.025, y: 0.39623478}
+    FieldPosition: {x: 0.025, y: 0.39623478}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-7
+    - adv-venomfen-marsh-act-spore-foundation-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-8
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-extension-8
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-7
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-conclusion
+    Title: 'Act III: The Village That Bends: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.37148583}
+    FieldPosition: {x: 0.025, y: 0.37148583}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-extension-8
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-8
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    Title: 'Act III: The Village That Bends: Trial Shelter'
+    Position: {x: 0.40834087, y: 0.3620041}
+    FieldPosition: {x: 0.40834087, y: 0.3620041}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-mechanism
+    - adv-venomfen-marsh-act-spore-foundation-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-trial-a
+    Title: 'Act III: The Village That Bends: The Mechanism Keeper''s Trial'
+    Position: {x: 0.46927673, y: 0.32333568}
+    FieldPosition: {x: 0.46927673, y: 0.32333568}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    - adv-venomfen-marsh-act-spore-foundation-dispute
+    AllowReplay: 0
+    RewardCoins: 137
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-spore-foundation-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    WildPool: []
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    Title: 'Act III: The Village That Bends: Trial Shelter'
+    Position: {x: 0.3199127, y: 0.3331701}
+    FieldPosition: {x: 0.3199127, y: 0.3331701}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-balance
+    - adv-venomfen-marsh-act-spore-foundation-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-act-spore-foundation-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-venomfen-marsh-act-spore-foundation-trial-b
+    Title: 'Act III: The Village That Bends: The Neighbor''s Changed Pattern'
+    Position: {x: 0.3674212, y: 0.29109275}
+    FieldPosition: {x: 0.3674212, y: 0.29109275}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    - adv-venomfen-marsh-act-spore-foundation-extension-1
+    AllowReplay: 0
+    RewardCoins: 137
+    EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-venomfen-marsh-act-spore-foundation-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    WildPool: []
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apothecary-case-evidence
+    Title: 'The Accused Apothecary: Evidence'
+    Position: {x: 0.39058524, y: 0.2627269}
+    FieldPosition: {x: 0.39058524, y: 0.2627269}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-apothecary-case-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apothecary-case-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apothecary-case-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apothecary-case-mechanism
+    Title: 'The Accused Apothecary: Test the Evidence'
+    Position: {x: 0.3391973, y: 0.22805443}
+    FieldPosition: {x: 0.3391973, y: 0.22805443}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-apothecary-case-evidence
+    - adv-apothecary-case-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apothecary-case-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apothecary-case-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-apothecary-case-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apothecary-case-resolution
+    Title: 'The Accused Apothecary: Your Resolution'
+    Position: {x: 0.28598788, y: 0.1750625}
+    FieldPosition: {x: 0.28598788, y: 0.1750625}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-apothecary-case-mechanism
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apothecary-case-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apothecary-case-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-apothecary-case-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-medicine-caravan-evidence
+    Title: 'The Caravan''s Bitter Cargo: Evidence'
+    Position: {x: 0.7583288, y: 0.3284366}
+    FieldPosition: {x: 0.7583288, y: 0.3284366}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - adv-medicine-caravan-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-medicine-caravan-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-medicine-caravan-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-medicine-caravan-mechanism
+    Title: 'The Caravan''s Bitter Cargo: Test the Evidence'
+    Position: {x: 0.8046051, y: 0.34040734}
+    FieldPosition: {x: 0.8046051, y: 0.34040734}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-medicine-caravan-evidence
+    - adv-medicine-caravan-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-medicine-caravan-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-medicine-caravan-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-medicine-caravan-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-medicine-caravan-resolution
+    Title: 'The Caravan''s Bitter Cargo: Your Resolution'
+    Position: {x: 0.8551408, y: 0.37730885}
+    FieldPosition: {x: 0.8551408, y: 0.37730885}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-medicine-caravan-mechanism
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-medicine-caravan-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-medicine-caravan-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-medicine-caravan-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-fungal-partners-evidence
+    Title: 'The Root and the Glowcap: Evidence'
+    Position: {x: 0.6540573, y: 0.52056295}
+    FieldPosition: {x: 0.6540573, y: 0.52056295}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - adv-fungal-partners-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-fungal-partners-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-fungal-partners-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-fungal-partners-mechanism
+    Title: 'The Root and the Glowcap: Test the Evidence'
+    Position: {x: 0.57393575, y: 0.47442955}
+    FieldPosition: {x: 0.57393575, y: 0.47442955}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-fungal-partners-evidence
+    - adv-fungal-partners-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-fungal-partners-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-fungal-partners-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-fungal-partners-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-fungal-partners-resolution
+    Title: 'The Root and the Glowcap: Your Resolution'
+    Position: {x: 0.5280601, y: 0.45963794}
+    FieldPosition: {x: 0.5280601, y: 0.45963794}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-fungal-partners-mechanism
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-fungal-partners-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-fungal-partners-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-fungal-partners-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-research-station-evidence
+    Title: 'The Closed Research Ledger: Evidence'
+    Position: {x: 0.5708822, y: 0.49782372}
+    FieldPosition: {x: 0.5708822, y: 0.49782372}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - adv-research-station-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-research-station-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-research-station-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-research-station-mechanism
+    Title: 'The Closed Research Ledger: Test the Evidence'
+    Position: {x: 0.6415143, y: 0.45475492}
+    FieldPosition: {x: 0.6415143, y: 0.45475492}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-research-station-evidence
+    - adv-research-station-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-research-station-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-research-station-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-research-station-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-research-station-resolution
+    Title: 'The Closed Research Ledger: Your Resolution'
+    Position: {x: 0.72442484, y: 0.44610217}
+    FieldPosition: {x: 0.72442484, y: 0.44610217}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-research-station-mechanism
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-research-station-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-research-station-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-research-station-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apex-evidence-evidence
+    Title: 'The Hunter''s Empty Net: Evidence'
+    Position: {x: 0.6034418, y: 0.7367103}
+    FieldPosition: {x: 0.6034418, y: 0.7367103}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - adv-apex-evidence-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apex-evidence-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apex-evidence-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apex-evidence-mechanism
+    Title: 'The Hunter''s Empty Net: Test the Evidence'
+    Position: {x: 0.5447173, y: 0.6901295}
+    FieldPosition: {x: 0.5447173, y: 0.6901295}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-apex-evidence-evidence
+    - adv-apex-evidence-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apex-evidence-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apex-evidence-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-apex-evidence-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-apex-evidence-resolution
+    Title: 'The Hunter''s Empty Net: Your Resolution'
+    Position: {x: 0.47339156, y: 0.7291474}
+    FieldPosition: {x: 0.47339156, y: 0.7291474}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-apex-evidence-mechanism
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-apex-evidence-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-apex-evidence-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-apex-evidence-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-reed-village-evidence
+    Title: 'The Village Above the Water: Evidence'
+    Position: {x: 0.6484855, y: 0.7639285}
+    FieldPosition: {x: 0.6484855, y: 0.7639285}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - adv-reed-village-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-reed-village-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-reed-village-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-reed-village-mechanism
+    Title: 'The Village Above the Water: Test the Evidence'
+    Position: {x: 0.68877727, y: 0.72208196}
+    FieldPosition: {x: 0.68877727, y: 0.72208196}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-reed-village-evidence
+    - adv-reed-village-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-reed-village-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-reed-village-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-reed-village-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-reed-village-resolution
+    Title: 'The Village Above the Water: Your Resolution'
+    Position: {x: 0.7456841, y: 0.6719695}
+    FieldPosition: {x: 0.7456841, y: 0.6719695}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-reed-village-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-reed-village-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-reed-village-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-reed-village-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Venomfen Marsh
+    Position: {x: 0.6686924, y: 0.96661663}
+    FieldPosition: {x: 0.6686924, y: 0.96661663}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.4563591, y: 0.6043245}
+    FieldPosition: {x: 0.4563591, y: 0.6043245}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-venomfen-marsh-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.6372081, y: 0.9532941}
+    FieldPosition: {x: 0.6372081, y: 0.9532941}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-venomfen-marsh-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.6571189, y: 0.85378605}
+    FieldPosition: {x: 0.6571189, y: 0.85378605}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Venomfen Marsh: Champion''s Accord'
+    Position: {x: 0.71620834, y: 0.862439}
+    FieldPosition: {x: 0.71620834, y: 0.862439}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: venomfen-marsh/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Tavi invites a stronger, fair rematch built around A mixed tactical
+      pattern changes priorities after healing. Reassess the enemy state instead
+      of repeating an opening script. The original guardian blessing and its first
+      reward remain unchanged.
+    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    WildPool: []
+    Level: 93
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.676499, y: 0.94433457}
+    FieldPosition: {x: 0.676499, y: 0.94433457}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Venomfen Marsh: The Hidden Trial'
+    Position: {x: 0.73141783, y: 0.96258664}
+    FieldPosition: {x: 0.73141783, y: 0.96258664}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: venomfen-marsh/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of Medicine in the Living Fen.
+      A guardian protects a heal with a defensive setup. Decide whether to interrupt
+      the setup or prepare your own recovery. This encounter is never required to
+      finish the regional story.
+    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    WildPool: []
+    Level: 93
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-venomfen-marsh-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.65403956, y: 0.8984004}
+    FieldPosition: {x: 0.65403956, y: 0.8984004}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: venomfen-marsh-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Venomfen Marsh
+    Position: {x: 0.7198552, y: 0.8396182}
+    FieldPosition: {x: 0.7198552, y: 0.8396182}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: venomfen-marsh/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Level: 93
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-venomfen-marsh-legendary-trace
+    - adventure-complete-venomfen-marsh-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-09-camp
+    Title: Tower 9 Rest Landing
+    Position: {x: 0.6665925, y: 0.8822083}
+    FieldPosition: {x: 0.6665925, y: 0.8822083}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-09
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-concord-tower-09-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-09-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-09
+    Title: 'Concord Tower 9: Adapt the Pattern'
+    Position: {x: 0.7075967, y: 0.88079906}
+    FieldPosition: {x: 0.7075967, y: 0.88079906}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-09-camp
+    AllowReplay: 1
+    RewardCoins: 180
+    EventId: venomfen-marsh/adv-concord-tower-09
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A mixed tactical pattern changes priorities after
+      healing. Reassess the enemy state instead of repeating an opening script. Free
+      rest is available before this floor. A clear is saved once; leaving preserves
+      every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    WildPool: []
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-08
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-19-camp
+    Title: Tower 19 Rest Landing
+    Position: {x: 0.6628198, y: 0.92741066}
+    FieldPosition: {x: 0.6628198, y: 0.92741066}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-19
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: venomfen-marsh/adv-concord-tower-19-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-19-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-19
+    Title: 'Concord Tower 19: Adapt the Pattern'
+    Position: {x: 0.70553374, y: 0.95470744}
+    FieldPosition: {x: 0.70553374, y: 0.95470744}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-19-camp
+    AllowReplay: 1
+    RewardCoins: 280
+    EventId: venomfen-marsh/adv-concord-tower-19
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A mixed tactical pattern changes priorities after healing.
+      Reassess the enemy state instead of repeating an opening script. Free rest
+      is available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    WildPool: []
+    Level: 93
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-18
+    Strategy: 3
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1940,6 +5503,556 @@ MonoBehaviour:
     - {x: 0.7183847, y: 0.91566986}
     - {x: 0.696068, y: 0.90490437}
     - {x: 0.6833377, y: 0.90296793}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49537304, y: 0.5196312}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.49537304, y: 0.5196312}
+    - {x: 0.5657174, y: 0.58305377}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.35726404, y: 0.24902621}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.42726403, y: 0.24902621}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-witness
+    Waypoints:
+    - {x: 0.419872, y: 0.21004257}
+    - {x: 0.37288332, y: 0.2115639}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-witness
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-record
+    Waypoints:
+    - {x: 0.37288332, y: 0.2115639}
+    - {x: 0.33158275, y: 0.25443617}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-record
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-approach
+    Waypoints:
+    - {x: 0.33158275, y: 0.25443617}
+    - {x: 0.27370182, y: 0.3028539}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-approach
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    Waypoints:
+    - {x: 0.27370182, y: 0.3028539}
+    - {x: 0.20120645, y: 0.33291277}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    Waypoints:
+    - {x: 0.20120645, y: 0.33291277}
+    - {x: 0.11832323, y: 0.32303157}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-action
+    Waypoints:
+    - {x: 0.11832323, y: 0.32303157}
+    - {x: 0.07483803, y: 0.2982826}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-action
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    Waypoints:
+    - {x: 0.07483803, y: 0.2982826}
+    - {x: 0.029167823, y: 0.25471085}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    Waypoints:
+    - {x: 0.029167823, y: 0.25471085}
+    - {x: 0.025, y: 0.20835601}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.20835601}
+    - {x: 0.025, y: 0.18313894}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.18313894}
+    - {x: 0.025, y: 0.11561968}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.11561968}
+    - {x: 0.025, y: 0.14243127}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.14243127}
+    - {x: 0.025, y: 0.08667647}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.08667647}
+    - {x: 0.025, y: 0.034257628}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
+    Waypoints:
+    - {x: 0.025, y: 0.034257628}
+    - {x: 0.025, y: 0.054442685}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
+    Waypoints:
+    - {x: 0.025, y: 0.054442685}
+    - {x: 0.025, y: 0.23157047}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.23157047}
+    - {x: 0.025, y: 0.27693477}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.27693477}
+    - {x: 0.38044634, y: 0.24294852}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    Waypoints:
+    - {x: 0.20120645, y: 0.33291277}
+    - {x: 0.16020656, y: 0.3026017}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a
+    Waypoints:
+    - {x: 0.16020656, y: 0.3026017}
+    - {x: 0.20566888, y: 0.2589296}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    Waypoints:
+    - {x: 0.20566888, y: 0.2589296}
+    - {x: 0.11832323, y: 0.32303157}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    Waypoints:
+    - {x: 0.029167823, y: 0.25471085}
+    - {x: 0.025, y: 0.3076925}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.3076925}
+    - {x: 0.098852284, y: 0.2979943}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.2979943}
+    - {x: 0.025, y: 0.20835601}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-venomfen-marsh-act-research-drain-witness
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.4175303, y: 0.2774167}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-witness
+    ToNodeId: adv-venomfen-marsh-act-research-drain-record
+    Waypoints:
+    - {x: 0.4175303, y: 0.2774167}
+    - {x: 0.45832497, y: 0.23501542}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-record
+    ToNodeId: adv-venomfen-marsh-act-research-drain-approach
+    Waypoints:
+    - {x: 0.45832497, y: 0.23501542}
+    - {x: 0.5005394, y: 0.25824878}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-approach
+    ToNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    Waypoints:
+    - {x: 0.5005394, y: 0.25824878}
+    - {x: 0.55075985, y: 0.24641943}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    ToNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    Waypoints:
+    - {x: 0.55075985, y: 0.24641943}
+    - {x: 0.61373025, y: 0.19365628}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    ToNodeId: adv-venomfen-marsh-act-research-drain-action
+    Waypoints:
+    - {x: 0.61373025, y: 0.19365628}
+    - {x: 0.64768445, y: 0.15878944}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-action
+    ToNodeId: adv-venomfen-marsh-act-research-drain-balance
+    Waypoints:
+    - {x: 0.64768445, y: 0.15878944}
+    - {x: 0.69804335, y: 0.12147504}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-balance
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    Waypoints:
+    - {x: 0.69804335, y: 0.12147504}
+    - {x: 0.7622463, y: 0.10248148}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-2
+    Waypoints:
+    - {x: 0.7622463, y: 0.10248148}
+    - {x: 0.8357814, y: 0.11957155}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-2
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-3
+    Waypoints:
+    - {x: 0.8357814, y: 0.11957155}
+    - {x: 0.91400325, y: 0.17627423}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-3
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-4
+    Waypoints:
+    - {x: 0.91400325, y: 0.17627423}
+    - {x: 0.9490033, y: 0.21127422}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-4
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-5
+    Waypoints:
+    - {x: 0.9490033, y: 0.21127422}
+    - {x: 0.975, y: 0.2464139}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-5
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-6
+    Waypoints:
+    - {x: 0.975, y: 0.2464139}
+    - {x: 0.975, y: 0.20122747}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-6
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-7
+    Waypoints:
+    - {x: 0.975, y: 0.20122747}
+    - {x: 0.975, y: 0.17900857}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-7
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-8
+    Waypoints:
+    - {x: 0.975, y: 0.17900857}
+    - {x: 0.975, y: 0.118796706}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-8
+    ToNodeId: adv-venomfen-marsh-act-research-drain-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.118796706}
+    - {x: 0.975, y: 0.08392987}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.08392987}
+    - {x: 0.712553, y: 0.3711805}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
+    Waypoints:
+    - {x: 0.55075985, y: 0.24641943}
+    - {x: 0.49035528, y: 0.2797514}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-a
+    Waypoints:
+    - {x: 0.49035528, y: 0.2797514}
+    - {x: 0.5366327, y: 0.2677897}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-a
+    ToNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    Waypoints:
+    - {x: 0.5366327, y: 0.2677897}
+    - {x: 0.61373025, y: 0.19365628}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-balance
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
+    Waypoints:
+    - {x: 0.69804335, y: 0.12147504}
+    - {x: 0.6479544, y: 0.083560035}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-b
+    Waypoints:
+    - {x: 0.6479544, y: 0.083560035}
+    - {x: 0.7023144, y: 0.0309015}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-b
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    Waypoints:
+    - {x: 0.7023144, y: 0.0309015}
+    - {x: 0.7622463, y: 0.10248148}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-witness
+    Waypoints:
+    - {x: 0.712553, y: 0.3711805}
+    - {x: 0.6715532, y: 0.40149167}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-witness
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-record
+    Waypoints:
+    - {x: 0.6715532, y: 0.40149167}
+    - {x: 0.6165072, y: 0.41868407}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-record
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-approach
+    Waypoints:
+    - {x: 0.6165072, y: 0.41868407}
+    - {x: 0.5518636, y: 0.40586194}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-approach
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    Waypoints:
+    - {x: 0.5518636, y: 0.40586194}
+    - {x: 0.48231164, y: 0.35767946}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    Waypoints:
+    - {x: 0.48231164, y: 0.35767946}
+    - {x: 0.41972142, y: 0.40832677}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-action
+    Waypoints:
+    - {x: 0.41972142, y: 0.40832677}
+    - {x: 0.3916044, y: 0.37965658}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-action
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    Waypoints:
+    - {x: 0.3916044, y: 0.37965658}
+    - {x: 0.359017, y: 0.36605927}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    Waypoints:
+    - {x: 0.359017, y: 0.36605927}
+    - {x: 0.31736326, y: 0.38331425}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
+    Waypoints:
+    - {x: 0.31736326, y: 0.38331425}
+    - {x: 0.2620735, y: 0.43471485}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
+    Waypoints:
+    - {x: 0.2620735, y: 0.43471485}
+    - {x: 0.1904456, y: 0.5056176}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
+    Waypoints:
+    - {x: 0.1904456, y: 0.5056176}
+    - {x: 0.14773217, y: 0.5324292}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
+    Waypoints:
+    - {x: 0.14773217, y: 0.5324292}
+    - {x: 0.092039704, y: 0.5423267}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
+    Waypoints:
+    - {x: 0.092039704, y: 0.5423267}
+    - {x: 0.028077109, y: 0.52077013}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
+    Waypoints:
+    - {x: 0.028077109, y: 0.52077013}
+    - {x: 0.025, y: 0.4665437}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
+    Waypoints:
+    - {x: 0.025, y: 0.4665437}
+    - {x: 0.025, y: 0.39623478}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.39623478}
+    - {x: 0.025, y: 0.37148583}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.37148583}
+    - {x: 0.69240457, y: 0.49161348}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    Waypoints:
+    - {x: 0.48231164, y: 0.35767946}
+    - {x: 0.40834087, y: 0.3620041}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a
+    Waypoints:
+    - {x: 0.40834087, y: 0.3620041}
+    - {x: 0.46927673, y: 0.32333568}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    Waypoints:
+    - {x: 0.46927673, y: 0.32333568}
+    - {x: 0.41972142, y: 0.40832677}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    Waypoints:
+    - {x: 0.359017, y: 0.36605927}
+    - {x: 0.3199127, y: 0.3331701}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b
+    Waypoints:
+    - {x: 0.3199127, y: 0.3331701}
+    - {x: 0.3674212, y: 0.29109275}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    Waypoints:
+    - {x: 0.3674212, y: 0.29109275}
+    - {x: 0.31736326, y: 0.38331425}
+  - FromNodeId: path-brook
+    ToNodeId: adv-apothecary-case-evidence
+    Waypoints:
+    - {x: 0.43717635, y: 0.27178556}
+    - {x: 0.39058524, y: 0.2627269}
+  - FromNodeId: adv-apothecary-case-evidence
+    ToNodeId: adv-apothecary-case-mechanism
+    Waypoints:
+    - {x: 0.39058524, y: 0.2627269}
+    - {x: 0.3391973, y: 0.22805443}
+  - FromNodeId: adv-apothecary-case-mechanism
+    ToNodeId: adv-apothecary-case-resolution
+    Waypoints:
+    - {x: 0.3391973, y: 0.22805443}
+    - {x: 0.28598788, y: 0.1750625}
+  - FromNodeId: adv-apothecary-case-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.28598788, y: 0.1750625}
+    - {x: 0.67585313, y: 0.349195}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-medicine-caravan-evidence
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.7583288, y: 0.3284366}
+  - FromNodeId: adv-medicine-caravan-evidence
+    ToNodeId: adv-medicine-caravan-mechanism
+    Waypoints:
+    - {x: 0.7583288, y: 0.3284366}
+    - {x: 0.8046051, y: 0.34040734}
+  - FromNodeId: adv-medicine-caravan-mechanism
+    ToNodeId: adv-medicine-caravan-resolution
+    Waypoints:
+    - {x: 0.8046051, y: 0.34040734}
+    - {x: 0.8551408, y: 0.37730885}
+  - FromNodeId: adv-medicine-caravan-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.8551408, y: 0.37730885}
+    - {x: 0.72393, y: 0.47377095}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-fungal-partners-evidence
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.6540573, y: 0.52056295}
+  - FromNodeId: adv-fungal-partners-evidence
+    ToNodeId: adv-fungal-partners-mechanism
+    Waypoints:
+    - {x: 0.6540573, y: 0.52056295}
+    - {x: 0.57393575, y: 0.47442955}
+  - FromNodeId: adv-fungal-partners-mechanism
+    ToNodeId: adv-fungal-partners-resolution
+    Waypoints:
+    - {x: 0.57393575, y: 0.47442955}
+    - {x: 0.5280601, y: 0.45963794}
+  - FromNodeId: adv-fungal-partners-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5280601, y: 0.45963794}
+    - {x: 0.52265954, y: 0.5464426}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-research-station-evidence
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.5708822, y: 0.49782372}
+  - FromNodeId: adv-research-station-evidence
+    ToNodeId: adv-research-station-mechanism
+    Waypoints:
+    - {x: 0.5708822, y: 0.49782372}
+    - {x: 0.6415143, y: 0.45475492}
+  - FromNodeId: adv-research-station-mechanism
+    ToNodeId: adv-research-station-resolution
+    Waypoints:
+    - {x: 0.6415143, y: 0.45475492}
+    - {x: 0.72442484, y: 0.44610217}
+  - FromNodeId: adv-research-station-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.72442484, y: 0.44610217}
+    - {x: 0.642753, y: 0.6962081}
+  - FromNodeId: path-rise
+    ToNodeId: adv-apex-evidence-evidence
+    Waypoints:
+    - {x: 0.642753, y: 0.6962081}
+    - {x: 0.6034418, y: 0.7367103}
+  - FromNodeId: adv-apex-evidence-evidence
+    ToNodeId: adv-apex-evidence-mechanism
+    Waypoints:
+    - {x: 0.6034418, y: 0.7367103}
+    - {x: 0.5447173, y: 0.6901295}
+  - FromNodeId: adv-apex-evidence-mechanism
+    ToNodeId: adv-apex-evidence-resolution
+    Waypoints:
+    - {x: 0.5447173, y: 0.6901295}
+    - {x: 0.47339156, y: 0.7291474}
+  - FromNodeId: adv-apex-evidence-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.47339156, y: 0.7291474}
+    - {x: 0.6233153, y: 0.7840037}
+  - FromNodeId: sentinel
+    ToNodeId: adv-reed-village-evidence
+    Waypoints:
+    - {x: 0.6233153, y: 0.7840037}
+    - {x: 0.6484855, y: 0.7639285}
+  - FromNodeId: adv-reed-village-evidence
+    ToNodeId: adv-reed-village-mechanism
+    Waypoints:
+    - {x: 0.6484855, y: 0.7639285}
+    - {x: 0.68877727, y: 0.72208196}
+  - FromNodeId: adv-reed-village-mechanism
+    ToNodeId: adv-reed-village-resolution
+    Waypoints:
+    - {x: 0.68877727, y: 0.72208196}
+    - {x: 0.7456841, y: 0.6719695}
+  - FromNodeId: adv-reed-village-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7456841, y: 0.6719695}
+    - {x: 0.6071434, y: 0.84374183}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6686924, y: 0.96661663}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.4563591, y: 0.6043245}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6372081, y: 0.9532941}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6571189, y: 0.85378605}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.6571189, y: 0.85378605}
+    - {x: 0.71620834, y: 0.862439}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.676499, y: 0.94433457}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.676499, y: 0.94433457}
+    - {x: 0.73141783, y: 0.96258664}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.65403956, y: 0.8984004}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.65403956, y: 0.8984004}
+    - {x: 0.7198552, y: 0.8396182}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-09-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6665925, y: 0.8822083}
+  - FromNodeId: adv-concord-tower-09-camp
+    ToNodeId: adv-concord-tower-09
+    Waypoints:
+    - {x: 0.6665925, y: 0.8822083}
+    - {x: 0.7075967, y: 0.88079906}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-19-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6628198, y: 0.92741066}
+  - FromNodeId: adv-concord-tower-19-camp
+    ToNodeId: adv-concord-tower-19
+    Waypoints:
+    - {x: 0.6628198, y: 0.92741066}
+    - {x: 0.70553374, y: 0.95470744}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2334,3 +6447,556 @@ MonoBehaviour:
     - {x: 0.7183847, y: 0.91566986}
     - {x: 0.696068, y: 0.90490437}
     - {x: 0.6833377, y: 0.90296793}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.49537304, y: 0.5196312}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.49537304, y: 0.5196312}
+    - {x: 0.5657174, y: 0.58305377}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.35726404, y: 0.24902621}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.42726403, y: 0.24902621}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-witness
+    Waypoints:
+    - {x: 0.419872, y: 0.21004257}
+    - {x: 0.37288332, y: 0.2115639}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-witness
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-record
+    Waypoints:
+    - {x: 0.37288332, y: 0.2115639}
+    - {x: 0.33158275, y: 0.25443617}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-record
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-approach
+    Waypoints:
+    - {x: 0.33158275, y: 0.25443617}
+    - {x: 0.27370182, y: 0.3028539}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-approach
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    Waypoints:
+    - {x: 0.27370182, y: 0.3028539}
+    - {x: 0.20120645, y: 0.33291277}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    Waypoints:
+    - {x: 0.20120645, y: 0.33291277}
+    - {x: 0.11832323, y: 0.32303157}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-action
+    Waypoints:
+    - {x: 0.11832323, y: 0.32303157}
+    - {x: 0.07483803, y: 0.2982826}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-action
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    Waypoints:
+    - {x: 0.07483803, y: 0.2982826}
+    - {x: 0.029167823, y: 0.25471085}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    Waypoints:
+    - {x: 0.029167823, y: 0.25471085}
+    - {x: 0.025, y: 0.20835601}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.20835601}
+    - {x: 0.025, y: 0.18313894}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.18313894}
+    - {x: 0.025, y: 0.11561968}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.11561968}
+    - {x: 0.025, y: 0.14243127}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.14243127}
+    - {x: 0.025, y: 0.08667647}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.08667647}
+    - {x: 0.025, y: 0.034257628}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
+    Waypoints:
+    - {x: 0.025, y: 0.034257628}
+    - {x: 0.025, y: 0.054442685}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
+    Waypoints:
+    - {x: 0.025, y: 0.054442685}
+    - {x: 0.025, y: 0.23157047}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.23157047}
+    - {x: 0.025, y: 0.27693477}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.27693477}
+    - {x: 0.38044634, y: 0.24294852}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    Waypoints:
+    - {x: 0.20120645, y: 0.33291277}
+    - {x: 0.16020656, y: 0.3026017}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a
+    Waypoints:
+    - {x: 0.16020656, y: 0.3026017}
+    - {x: 0.20566888, y: 0.2589296}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-a
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-dispute
+    Waypoints:
+    - {x: 0.20566888, y: 0.2589296}
+    - {x: 0.11832323, y: 0.32303157}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-balance
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    Waypoints:
+    - {x: 0.029167823, y: 0.25471085}
+    - {x: 0.025, y: 0.3076925}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.3076925}
+    - {x: 0.098852284, y: 0.2979943}
+  - FromNodeId: adv-venomfen-marsh-act-clinic-samples-trial-b
+    ToNodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.2979943}
+    - {x: 0.025, y: 0.20835601}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-venomfen-marsh-act-research-drain-witness
+    Waypoints:
+    - {x: 0.38044634, y: 0.24294852}
+    - {x: 0.4175303, y: 0.2774167}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-witness
+    ToNodeId: adv-venomfen-marsh-act-research-drain-record
+    Waypoints:
+    - {x: 0.4175303, y: 0.2774167}
+    - {x: 0.45832497, y: 0.23501542}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-record
+    ToNodeId: adv-venomfen-marsh-act-research-drain-approach
+    Waypoints:
+    - {x: 0.45832497, y: 0.23501542}
+    - {x: 0.5005394, y: 0.25824878}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-approach
+    ToNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    Waypoints:
+    - {x: 0.5005394, y: 0.25824878}
+    - {x: 0.55075985, y: 0.24641943}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    ToNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    Waypoints:
+    - {x: 0.55075985, y: 0.24641943}
+    - {x: 0.61373025, y: 0.19365628}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    ToNodeId: adv-venomfen-marsh-act-research-drain-action
+    Waypoints:
+    - {x: 0.61373025, y: 0.19365628}
+    - {x: 0.64768445, y: 0.15878944}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-action
+    ToNodeId: adv-venomfen-marsh-act-research-drain-balance
+    Waypoints:
+    - {x: 0.64768445, y: 0.15878944}
+    - {x: 0.69804335, y: 0.12147504}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-balance
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    Waypoints:
+    - {x: 0.69804335, y: 0.12147504}
+    - {x: 0.7622463, y: 0.10248148}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-2
+    Waypoints:
+    - {x: 0.7622463, y: 0.10248148}
+    - {x: 0.8357814, y: 0.11957155}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-2
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-3
+    Waypoints:
+    - {x: 0.8357814, y: 0.11957155}
+    - {x: 0.91400325, y: 0.17627423}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-3
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-4
+    Waypoints:
+    - {x: 0.91400325, y: 0.17627423}
+    - {x: 0.9490033, y: 0.21127422}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-4
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-5
+    Waypoints:
+    - {x: 0.9490033, y: 0.21127422}
+    - {x: 0.975, y: 0.2464139}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-5
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-6
+    Waypoints:
+    - {x: 0.975, y: 0.2464139}
+    - {x: 0.975, y: 0.20122747}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-6
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-7
+    Waypoints:
+    - {x: 0.975, y: 0.20122747}
+    - {x: 0.975, y: 0.17900857}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-7
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-8
+    Waypoints:
+    - {x: 0.975, y: 0.17900857}
+    - {x: 0.975, y: 0.118796706}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-extension-8
+    ToNodeId: adv-venomfen-marsh-act-research-drain-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.118796706}
+    - {x: 0.975, y: 0.08392987}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.08392987}
+    - {x: 0.712553, y: 0.3711805}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-mechanism
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
+    Waypoints:
+    - {x: 0.55075985, y: 0.24641943}
+    - {x: 0.49035528, y: 0.2797514}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-a
+    Waypoints:
+    - {x: 0.49035528, y: 0.2797514}
+    - {x: 0.5366327, y: 0.2677897}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-a
+    ToNodeId: adv-venomfen-marsh-act-research-drain-dispute
+    Waypoints:
+    - {x: 0.5366327, y: 0.2677897}
+    - {x: 0.61373025, y: 0.19365628}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-balance
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
+    Waypoints:
+    - {x: 0.69804335, y: 0.12147504}
+    - {x: 0.6479544, y: 0.083560035}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-research-drain-trial-b
+    Waypoints:
+    - {x: 0.6479544, y: 0.083560035}
+    - {x: 0.7023144, y: 0.0309015}
+  - FromNodeId: adv-venomfen-marsh-act-research-drain-trial-b
+    ToNodeId: adv-venomfen-marsh-act-research-drain-extension-1
+    Waypoints:
+    - {x: 0.7023144, y: 0.0309015}
+    - {x: 0.7622463, y: 0.10248148}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-witness
+    Waypoints:
+    - {x: 0.712553, y: 0.3711805}
+    - {x: 0.6715532, y: 0.40149167}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-witness
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-record
+    Waypoints:
+    - {x: 0.6715532, y: 0.40149167}
+    - {x: 0.6165072, y: 0.41868407}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-record
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-approach
+    Waypoints:
+    - {x: 0.6165072, y: 0.41868407}
+    - {x: 0.5518636, y: 0.40586194}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-approach
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    Waypoints:
+    - {x: 0.5518636, y: 0.40586194}
+    - {x: 0.48231164, y: 0.35767946}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    Waypoints:
+    - {x: 0.48231164, y: 0.35767946}
+    - {x: 0.41972142, y: 0.40832677}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-action
+    Waypoints:
+    - {x: 0.41972142, y: 0.40832677}
+    - {x: 0.3916044, y: 0.37965658}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-action
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    Waypoints:
+    - {x: 0.3916044, y: 0.37965658}
+    - {x: 0.359017, y: 0.36605927}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    Waypoints:
+    - {x: 0.359017, y: 0.36605927}
+    - {x: 0.31736326, y: 0.38331425}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
+    Waypoints:
+    - {x: 0.31736326, y: 0.38331425}
+    - {x: 0.2620735, y: 0.43471485}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
+    Waypoints:
+    - {x: 0.2620735, y: 0.43471485}
+    - {x: 0.1904456, y: 0.5056176}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
+    Waypoints:
+    - {x: 0.1904456, y: 0.5056176}
+    - {x: 0.14773217, y: 0.5324292}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
+    Waypoints:
+    - {x: 0.14773217, y: 0.5324292}
+    - {x: 0.092039704, y: 0.5423267}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
+    Waypoints:
+    - {x: 0.092039704, y: 0.5423267}
+    - {x: 0.028077109, y: 0.52077013}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
+    Waypoints:
+    - {x: 0.028077109, y: 0.52077013}
+    - {x: 0.025, y: 0.4665437}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
+    Waypoints:
+    - {x: 0.025, y: 0.4665437}
+    - {x: 0.025, y: 0.39623478}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.39623478}
+    - {x: 0.025, y: 0.37148583}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.37148583}
+    - {x: 0.69240457, y: 0.49161348}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    Waypoints:
+    - {x: 0.48231164, y: 0.35767946}
+    - {x: 0.40834087, y: 0.3620041}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a
+    Waypoints:
+    - {x: 0.40834087, y: 0.3620041}
+    - {x: 0.46927673, y: 0.32333568}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-a
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-dispute
+    Waypoints:
+    - {x: 0.46927673, y: 0.32333568}
+    - {x: 0.41972142, y: 0.40832677}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-balance
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    Waypoints:
+    - {x: 0.359017, y: 0.36605927}
+    - {x: 0.3199127, y: 0.3331701}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b
+    Waypoints:
+    - {x: 0.3199127, y: 0.3331701}
+    - {x: 0.3674212, y: 0.29109275}
+  - FromNodeId: adv-venomfen-marsh-act-spore-foundation-trial-b
+    ToNodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
+    Waypoints:
+    - {x: 0.3674212, y: 0.29109275}
+    - {x: 0.31736326, y: 0.38331425}
+  - FromNodeId: path-brook
+    ToNodeId: adv-apothecary-case-evidence
+    Waypoints:
+    - {x: 0.43717635, y: 0.27178556}
+    - {x: 0.39058524, y: 0.2627269}
+  - FromNodeId: adv-apothecary-case-evidence
+    ToNodeId: adv-apothecary-case-mechanism
+    Waypoints:
+    - {x: 0.39058524, y: 0.2627269}
+    - {x: 0.3391973, y: 0.22805443}
+  - FromNodeId: adv-apothecary-case-mechanism
+    ToNodeId: adv-apothecary-case-resolution
+    Waypoints:
+    - {x: 0.3391973, y: 0.22805443}
+    - {x: 0.28598788, y: 0.1750625}
+  - FromNodeId: adv-apothecary-case-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.28598788, y: 0.1750625}
+    - {x: 0.67585313, y: 0.349195}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-medicine-caravan-evidence
+    Waypoints:
+    - {x: 0.67585313, y: 0.349195}
+    - {x: 0.7583288, y: 0.3284366}
+  - FromNodeId: adv-medicine-caravan-evidence
+    ToNodeId: adv-medicine-caravan-mechanism
+    Waypoints:
+    - {x: 0.7583288, y: 0.3284366}
+    - {x: 0.8046051, y: 0.34040734}
+  - FromNodeId: adv-medicine-caravan-mechanism
+    ToNodeId: adv-medicine-caravan-resolution
+    Waypoints:
+    - {x: 0.8046051, y: 0.34040734}
+    - {x: 0.8551408, y: 0.37730885}
+  - FromNodeId: adv-medicine-caravan-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.8551408, y: 0.37730885}
+    - {x: 0.72393, y: 0.47377095}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-fungal-partners-evidence
+    Waypoints:
+    - {x: 0.72393, y: 0.47377095}
+    - {x: 0.6540573, y: 0.52056295}
+  - FromNodeId: adv-fungal-partners-evidence
+    ToNodeId: adv-fungal-partners-mechanism
+    Waypoints:
+    - {x: 0.6540573, y: 0.52056295}
+    - {x: 0.57393575, y: 0.47442955}
+  - FromNodeId: adv-fungal-partners-mechanism
+    ToNodeId: adv-fungal-partners-resolution
+    Waypoints:
+    - {x: 0.57393575, y: 0.47442955}
+    - {x: 0.5280601, y: 0.45963794}
+  - FromNodeId: adv-fungal-partners-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.5280601, y: 0.45963794}
+    - {x: 0.52265954, y: 0.5464426}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-research-station-evidence
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.5708822, y: 0.49782372}
+  - FromNodeId: adv-research-station-evidence
+    ToNodeId: adv-research-station-mechanism
+    Waypoints:
+    - {x: 0.5708822, y: 0.49782372}
+    - {x: 0.6415143, y: 0.45475492}
+  - FromNodeId: adv-research-station-mechanism
+    ToNodeId: adv-research-station-resolution
+    Waypoints:
+    - {x: 0.6415143, y: 0.45475492}
+    - {x: 0.72442484, y: 0.44610217}
+  - FromNodeId: adv-research-station-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.72442484, y: 0.44610217}
+    - {x: 0.642753, y: 0.6962081}
+  - FromNodeId: path-rise
+    ToNodeId: adv-apex-evidence-evidence
+    Waypoints:
+    - {x: 0.642753, y: 0.6962081}
+    - {x: 0.6034418, y: 0.7367103}
+  - FromNodeId: adv-apex-evidence-evidence
+    ToNodeId: adv-apex-evidence-mechanism
+    Waypoints:
+    - {x: 0.6034418, y: 0.7367103}
+    - {x: 0.5447173, y: 0.6901295}
+  - FromNodeId: adv-apex-evidence-mechanism
+    ToNodeId: adv-apex-evidence-resolution
+    Waypoints:
+    - {x: 0.5447173, y: 0.6901295}
+    - {x: 0.47339156, y: 0.7291474}
+  - FromNodeId: adv-apex-evidence-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.47339156, y: 0.7291474}
+    - {x: 0.6233153, y: 0.7840037}
+  - FromNodeId: sentinel
+    ToNodeId: adv-reed-village-evidence
+    Waypoints:
+    - {x: 0.6233153, y: 0.7840037}
+    - {x: 0.6484855, y: 0.7639285}
+  - FromNodeId: adv-reed-village-evidence
+    ToNodeId: adv-reed-village-mechanism
+    Waypoints:
+    - {x: 0.6484855, y: 0.7639285}
+    - {x: 0.68877727, y: 0.72208196}
+  - FromNodeId: adv-reed-village-mechanism
+    ToNodeId: adv-reed-village-resolution
+    Waypoints:
+    - {x: 0.68877727, y: 0.72208196}
+    - {x: 0.7456841, y: 0.6719695}
+  - FromNodeId: adv-reed-village-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.7456841, y: 0.6719695}
+    - {x: 0.6071434, y: 0.84374183}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6686924, y: 0.96661663}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.52265954, y: 0.5464426}
+    - {x: 0.4563591, y: 0.6043245}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6372081, y: 0.9532941}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6571189, y: 0.85378605}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.6571189, y: 0.85378605}
+    - {x: 0.71620834, y: 0.862439}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.676499, y: 0.94433457}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.676499, y: 0.94433457}
+    - {x: 0.73141783, y: 0.96258664}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.65403956, y: 0.8984004}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.65403956, y: 0.8984004}
+    - {x: 0.7198552, y: 0.8396182}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-09-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6665925, y: 0.8822083}
+  - FromNodeId: adv-concord-tower-09-camp
+    ToNodeId: adv-concord-tower-09
+    Waypoints:
+    - {x: 0.6665925, y: 0.8822083}
+    - {x: 0.7075967, y: 0.88079906}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-19-camp
+    Waypoints:
+    - {x: 0.7183847, y: 0.91566986}
+    - {x: 0.6628198, y: 0.92741066}
+  - FromNodeId: adv-concord-tower-19-camp
+    ToNodeId: adv-concord-tower-19
+    Waypoints:
+    - {x: 0.6628198, y: 0.92741066}
+    - {x: 0.70553374, y: 0.95470744}
+  AdventureChapter: Medicine in the Living Fen
+  EstimatedMinHours: 8
+  EstimatedMaxHours: 11

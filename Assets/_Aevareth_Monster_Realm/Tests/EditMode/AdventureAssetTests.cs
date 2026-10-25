@@ -18,6 +18,30 @@ namespace Aevareth.Tests.EditMode
         private static readonly string[] WorldIds = { "verdant-reach", "tideglass-coast", "emberfall-peaks", "zephyr-heights",
             "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
 
+        private readonly List<string> _legacyRouteFolders = new List<string>();
+        private WorldSession LegacyRouteSession()
+        {
+            string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "aevareth-legacy-route-" + System.Guid.NewGuid().ToString("N"));
+            System.IO.Directory.CreateDirectory(folder);_legacyRouteFolders.Add(folder);
+            string path = System.IO.Path.Combine(folder,"world.json");
+            System.IO.File.WriteAllText(path,"{\"version\":12,\"coins\":0,\"completedNodes\":[],\"storyFlags\":[]}");
+            var session = new WorldSession(path);
+            Assert.That(session.Progress.HasStoryFlag("realm-expansion-legacy-cohort"), Is.True);
+            return session;
+        }
+        [TearDown] public void RemoveLegacyRouteFixtures()
+        {
+            string temporaryRoot=System.IO.Path.GetFullPath(System.IO.Path.GetTempPath()).TrimEnd(System.IO.Path.DirectorySeparatorChar)+System.IO.Path.DirectorySeparatorChar;
+            foreach(string folder in _legacyRouteFolders)
+            {
+                string resolved=System.IO.Path.GetFullPath(folder);
+                Assert.That(resolved.StartsWith(temporaryRoot,System.StringComparison.OrdinalIgnoreCase),Is.True);
+                Assert.That(System.IO.Path.GetFileName(resolved).StartsWith("aevareth-legacy-route-",System.StringComparison.Ordinal),Is.True);
+                if(System.IO.Directory.Exists(resolved))System.IO.Directory.Delete(resolved,true);
+            }
+            _legacyRouteFolders.Clear();
+        }
+
         [Test]
         public void SampleRegionsHaveFiveDistinctMatchingSpeciesAndBothEnvironments()
         {
@@ -39,7 +63,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(AssetDatabase.GetAssetPath(map.BattleArt), Is.EqualTo(ElementalWorldContent.BattleArtPath(map.Id)),
                     "Every realm must retain its own arena painting.");
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
-                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild), Is.EqualTo(3));
+                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && !node.Legendary), Is.EqualTo(3), "Retain the three ordinary native habitats.");
+                var legendary = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary).ToArray();
+                Assert.That(legendary, Has.Length.EqualTo(1), "Each realm adds one separate postgame capture investigation.");
+                Assert.That(legendary[0].WildPool, Has.Length.EqualTo(1));
+                Assert.That(map.EncounterPool, Does.Contain(legendary[0].WildPool[0]));
+                Assert.That(legendary[0].CaptureResistance, Is.GreaterThan(1f));
+                Assert.That(legendary[0].AdventureRequiredFlags, Does.Contain(AdventureFlags.EpilogueDone));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
                 bool lanternRealm = map.Element == MapElement.Grass || map.Element == MapElement.Water;
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.GreaterThanOrEqualTo(lanternRealm ? 2 : 1));
@@ -149,10 +179,10 @@ namespace Aevareth.Tests.EditMode
         [TestCase("umbral-hollow")]
         [TestCase("venomfen-marsh")]
         [TestCase("astral-reverie")]
-        public void StoryRouteReachesTheGuardianWithoutRequiringOptionalBranches(string id)
+        public void LegacyStoryRouteReachesTheGuardianWithoutRetrospectiveAdventureRequirements(string id)
         {
             MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
-            var session = new WorldSession();
+            var session = LegacyRouteSession();
             string[] worldIds = WorldIds;
             string[] mainIds = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
             foreach (string previous in worldIds.TakeWhile(worldId => worldId != id))
@@ -195,7 +225,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (string id in current.NeighborNodeIds)
                 {
                     MapNodeDefinition next = map.Nodes.Single(node => node.Id == id);
-                    if (previous.ContainsKey(id) || (next.Trigger != NodeTrigger.None && next != end)) continue;
+                    if (previous.ContainsKey(id) || next.Id.StartsWith("adv-", System.StringComparison.Ordinal) || (next.Trigger != NodeTrigger.None && next != end)) continue;
                     previous.Add(id, current);
                     queue.Enqueue(next);
                 }
@@ -207,11 +237,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void LanternQuestReturnsAcrossBothWorldsAndOnlyOpensTheRootAfterRecoveringThePearl()
+        public void LegacyLanternQuestReturnsAcrossBothWorldsAndOnlyOpensTheRootAfterRecoveringThePearl()
         {
             MapDefinition forest = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/verdant-reach.asset");
             MapDefinition coast = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/tideglass-coast.asset");
-            var session = new WorldSession();
+            var session = LegacyRouteSession();
             MapNodeDefinition lira = forest.Nodes.Single(node => node.Id == "keeper");
             MapNodeDefinition mira = coast.Nodes.Single(node => node.Id == "keeper");
             MapNodeDefinition hidden = forest.Nodes.Single(node => node.Id == "hidden-root");
@@ -264,7 +294,8 @@ namespace Aevareth.Tests.EditMode
         public void WildHabitatsCoverEveryNativeSpeciesAndRiseInDifficulty(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
-            var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild).ToArray();
+            var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild && !n.Legendary).ToArray();
+            Assert.That(habitats.Select(n=>n.Id), Is.EquivalentTo(new[]{"wild-meadow","wild-canopy","wild-ruins"}));
             Assert.That(habitats.SelectMany(n=>n.WildPool).Distinct(), Is.EquivalentTo(map.EncounterPool));
             Assert.That(habitats.All(n=>n.WildPool.Length >= 2), Is.True);
             int first = map.Nodes.Single(n=>n.Id == "wild-meadow").Level;

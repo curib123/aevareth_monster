@@ -297,7 +297,7 @@ namespace Aevareth.UI
             CodexPlace(root,"CodexReferenceHint",width*.5f,35f,inner,42f);
             if(_detailScroll!=null&&_detailScroll.content!=null)
             {
-                const float rowHeight=196f,gap=18f;float rowWidth=inner-26f;
+                const float rowHeight=220f,gap=18f;float rowWidth=inner-26f;
                 SetContentSize(_detailScroll.content,_skillPanels.Length*(rowHeight+gap)-gap);
                 for(int i=0;i<_skillPanels.Length;i++)if(_skillPanels[i]!=null)PlaceTop((RectTransform)_skillPanels[i].transform,rowWidth*.5f,i*(rowHeight+gap),rowWidth,rowHeight);
             }

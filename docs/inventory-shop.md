@@ -1,5 +1,7 @@
 # Inventory, Shop and Gilded UI delivery
 
+Current implementation: [ten-realm adventure](realm-adventure.md), [balance and Prisms](realm-balance-and-prisms.md), and [verification](realm-adventure-verification.md) supersede older capture, EXP, layout and navigation details in this recorded snapshot.
+
 The approved [design and economy](inventory-shop-design-review.md) are implemented
 through the existing `WorldSession` and `WorldProgress` save authority. This
 delivery adds native Inventory, item and monster shopping, consumable battle turns,

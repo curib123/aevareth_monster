@@ -1,5 +1,7 @@
 # Atlas of the Elements
 
+Current implementation: [ten-realm adventure](realm-adventure.md), [balance and Prisms](realm-balance-and-prisms.md), and [verification](realm-adventure-verification.md) supersede older capture, EXP, layout and navigation details in this recorded snapshot.
+
 The world chooser is one original painted medieval fantasy atlas with ten geographically placed circular realm entrances. **The screen always keeps its portrait composition**, including on tall phones, tablets and wide hosts. The painting inside it is wide and pans in both axes. Desktop and Web defaults are 540 by 960; mobile landscape rotations remain disabled. Drag or swipe across the terrain or a realm in any direction. Dragging a realm does not enter it. Keyboard and controller focus follow the geography and reveal offscreen entrances in both axes. **My Realm** recenters the current world; **Explore World** enters the inspected unlocked realm. Closing Companions restores the inspected realm and exact manual pan.
 
 Locked entrances use black silhouettes, a question mark and a locked nameplate. Their guide explains the guardian prerequisite. Browsing, dragging, hovering and selecting a locked entrance do not change progression, discoveries, location or saves. The realm guide retains five native companion portraits and the shared navy, cyan and gold fantasy panels.

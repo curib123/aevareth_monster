@@ -1,0 +1,71 @@
+using System;
+using System.IO;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object=UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class RealmRewardCapacityTests
+    {
+        private string _folder,_path;
+        private MonsterDefinition _hero,_enemy;
+        private MapDefinition _map;
+        private WorldSession _world;
+        [SetUp] public void SetUp()
+        {
+            _folder=Path.Combine(Path.GetTempPath(),"AevarethRewardCapacity",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(_folder);_path=Path.Combine(_folder,"world.json");
+            _hero=ScriptableObject.CreateInstance<MonsterDefinition>();_hero.Id="hero";_hero.DisplayName="Hero";_hero.MaxHp=72;_hero.Attack=12;
+            _enemy=ScriptableObject.CreateInstance<MonsterDefinition>();_enemy.Id="enemy";_enemy.DisplayName="Enemy";_enemy.MaxHp=1;_enemy.Attack=1;_enemy.Defence=0;
+            _map=ScriptableObject.CreateInstance<MapDefinition>();_map.Id="capacity-realm";_map.DisplayName="Capacity Realm";_map.Element=MapElement.Grass;_map.EncounterPool=new[]{_enemy};
+            _map.Nodes=new[]{new MapNodeDefinition{Id="guardian",Trigger=NodeTrigger.Boss,Level=1,TrainerMonster=_enemy,RewardCoins=250}};
+        }
+        [TearDown] public void TearDown()
+        {
+            Object.DestroyImmediate(_hero);Object.DestroyImmediate(_enemy);Object.DestroyImmediate(_map);
+            string allowed=Path.GetFullPath(Path.Combine(Path.GetTempPath(),"AevarethRewardCapacity"))+Path.DirectorySeparatorChar;
+            Assert.That(Path.GetFullPath(_folder).StartsWith(allowed,StringComparison.OrdinalIgnoreCase),Is.True);
+            if(Directory.Exists(_folder))Directory.Delete(_folder,true);
+        }
+        private void Load(string inventory,int coins=100)
+        {
+            File.WriteAllText(_path,"{\"version\":12,\"coins\":"+coins+",\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"inventory\":"+inventory+"}");_world=new WorldSession(_path);
+        }
+        [Test] public void TerminalGuardianWinCommitsAtPrismCapacityAndPaysCompensationOnce()
+        {
+            Load("[{\"itemId\":\"prism-land\",\"count\":2147483647}]");
+            _world.SelectMap(_map);Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle),_world.LastError);
+            var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);
+            Assert.That(_world.TryBattleAttack(battle),Is.True,"A completed checkpointed battle must not be stranded by reward capacity: "+_world.LastError);
+            Assert.That(battle.IsOver&&battle.Victory,Is.True);Assert.That(_world.HasPendingBattle,Is.False);
+            Assert.That(_world.Progress.GetItemCount("prism-land"),Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.Coins,Is.EqualTo(380));
+            Assert.That(_world.ResolveBattle(battle),Is.True);Assert.That(_world.ResolveBattle(battle),Is.True);
+            var reopened=new WorldSession(_path);Assert.That(reopened.Progress.HasCompleted(_map.Id,"guardian"),Is.True);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
+            Assert.That(reopened.CompleteNode(_map,_map.Nodes[0]),Is.True,reopened.LastError);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
+        }
+        [Test] public void TreasureAtPotionCapacityCommitsWithoutDroppingExistingStack()
+        {
+            Load("[{\"itemId\":\"vital-draught\",\"count\":2147483647}]");_map.Nodes[0].Trigger=NodeTrigger.Treasure;_map.Nodes[0].RewardCoins=0;
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True,_world.LastError);
+            Assert.That(_world.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.Coins,Is.EqualTo(120));
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True);Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(120));
+        }
+        [Test] public void StoryBundleOverflowsIndependentlyAndNeverPartiallyBlocksCompletion()
+        {
+            Load("[{\"itemId\":\"empower-tonic\",\"count\":2147483647},{\"itemId\":\"weakening-vial\",\"count\":2147483646}]");
+            _map.Nodes[0].Trigger=NodeTrigger.None;_map.Nodes[0].RewardCoins=0;_map.Nodes[0].GrantedStoryFlag="lanterns-beacon-restored";
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True,_world.LastError);
+            Assert.That(_world.Progress.GetItemCount(ItemIds.EmpowerTonic),Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(int.MaxValue));
+            Assert.That(_world.Progress.Coins,Is.EqualTo(130));Assert.That(_world.Progress.HasStoryFlag("lanterns-beacon-restored"),Is.True);
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True);Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(130));
+        }
+        [Test] public void FullWalletAndPrismStackStillAllowGuardianCompletion()
+        {
+            Load("[{\"itemId\":\"prism-land\",\"count\":2147483647}]",int.MaxValue);
+            _world.SelectMap(_map);Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+            var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);Assert.That(_world.TryBattleAttack(battle),Is.True,_world.LastError);
+            Assert.That(_world.Progress.Coins,Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.GetItemCount("prism-land"),Is.EqualTo(int.MaxValue));Assert.That(_world.HasPendingBattle,Is.False);
+        }
+    }
+}

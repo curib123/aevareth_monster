@@ -9,25 +9,9 @@ namespace Aevareth.Adventure
         private BattleState _activeBattle;
         private EncounterContext _activeBattleEncounter;
 
-        /// <summary>Commit the use before the deterministic turn, so interrupted presentation cannot refill it.</summary>
+        /// <summary>Commit the complete deterministic turn before publishing health, move uses or presentation.</summary>
         public bool TryUseBattleSkill(BattleState battle,int slot)
-        {
-            if(HasPendingItemBattle) return TryCheckpointedSkill(battle,slot);
-            if(battle==null || !ReferenceEquals(battle,_activeBattle) || Encounter==null ||
-                !ReferenceEquals(Encounter,_activeBattleEncounter) || Encounter.CompanionDefinition==null || !battle.CanUseSkill(slot))
-            { LastError="This move is unavailable. Choose a ready move or retreat to Home."; return false; }
-            string monsterId=Encounter.CompanionId; BattleSkill skill=battle.Skills[slot];
-            int remaining=Progress.GetSkillUses(monsterId,skill);
-            if(remaining!=battle.GetSkillUses(slot) || remaining<=0)
-            { LastError="The companion's saved move uses changed. Return Home before continuing."; return false; }
-            WorldProgress updated=Progress.Copy(); updated.SetSkillSpent(monsterId,skill,skill.MaxUses-remaining+1);
-            if(!TrySave(updated)) return false;
-            Progress=updated;
-            // The validated battle is synchronous and cannot change between the check and this call.
-            bool used = battle.TryUseSkill(slot);
-            if (used) TryUpdateRecovery();
-            return used;
-        }
+        { return TryCheckpointedSkill(battle,slot); }
 
         /// <summary>The free spring recovers travellers as well as paddock residents.</summary>
         public bool TryRecoverCompanions(string starterId,MonsterDefinition[] catalog)
@@ -36,8 +20,9 @@ namespace Aevareth.Adventure
             var owned=GetOwnedMonsters(starterId,catalog);
             if(owned.Count==0) return FarmError("Choose your first companion before visiting the spring.");
             WorldProgress updated=Progress.Copy();
+            ApplyEarnedCatchUp(updated,starterId,catalog);
             foreach(var monster in owned)
-            { updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp); updated.RestoreSkillUses(monster.Id); }
+            { updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp); updated.RestoreSkillUses(monster.Id); updated.SetRecovery(monster.Id,RecoveryNow,0,false); }
             updated.GrantStoryFlag("sanctuary-first-rest");
             if(updated.HasStoryFlag("lanterns-homecoming")) updated.GrantStoryFlag("sanctuary-epilogue");
             return CommitSanctuary(updated);

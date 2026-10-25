@@ -12,6 +12,7 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _gildedDestinations=System.Array.Empty<Button>();
         [SerializeField] private Button _gildedProfileButton,_gildedSettingsButton;
         [SerializeField] private Button _gildedBagButton;
+        [SerializeField] private Button _realmJournalButton;
         [SerializeField] private RectTransform _gildedHeader;
         private static void GildedLink(Button button,Selectable left,Selectable right,Selectable up,Selectable down)
         {if(button!=null)button.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnLeft=left,selectOnRight=right,selectOnUp=up,selectOnDown=down};}
@@ -35,6 +36,12 @@ namespace Aevareth.UI
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_recenterButton,_gildedDestinations[2],first);
+            if(_realmJournalButton!=null)
+            {
+                GildedLink(_realmJournalButton,_recenterButton,_enterButton,_gildedSettingsButton,_gildedDestinations[1]);
+                var nav=_gildedSettingsButton.navigation;nav.selectOnDown=_realmJournalButton;_gildedSettingsButton.navigation=nav;
+                nav=_enterButton.navigation;nav.selectOnRight=_realmJournalButton;_enterButton.navigation=nav;
+            }
         }
         private void FitGildedGuidePortraits()
         {

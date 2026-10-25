@@ -35,6 +35,19 @@ namespace Aevareth.UI
         private Sprite _lastSprite;
         public bool IsSanctuary => _isSanctuary;
         public RectTransform SettingsSlot => _settingsSlot;
+        /// <summary>Current visible header action for the inline collection's upper focus edge.</summary>
+        public Button HeaderNavigationButton
+        {
+            get
+            {
+                if(_header==null)return null;
+                foreach(var button in _chrome)
+                    if(button!=null&&button.isActiveAndEnabled&&button.IsInteractable()&&button.transform.IsChildOf(_header))return button;
+                foreach(var button in _header.GetComponentsInChildren<Button>())
+                    if(button.isActiveAndEnabled&&button.IsInteractable())return button;
+                return null;
+            }
+        }
         public bool OwnsControl(Button button) => Array.IndexOf(_chrome, button) >= 0;
 
         private void OnEnable()

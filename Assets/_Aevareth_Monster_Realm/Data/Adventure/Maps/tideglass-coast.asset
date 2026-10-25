@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Mira's Silent Beacon
     Position: {x: 0.5079703, y: 0.24820574}
@@ -106,6 +112,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Pearlwater Shoals
     Position: {x: 0.50478214, y: 0.36124402}
@@ -119,6 +131,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-brook-1
     - trail-wild-meadow-path-bridge-1
     - sparring
+    - adv-camp-sparring
     AllowReplay: 1
     RewardCoins: 40
     EventId: tideglass-coast/wild-meadow
@@ -135,7 +148,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    Level: 5
+    Level: 13
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: Driftwood Rest
     Position: {x: 0.34006375, y: 0.2751196}
@@ -164,6 +183,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: Moonlit Reef
     Position: {x: 0.75982994, y: 0.40669855}
@@ -176,6 +201,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - path-bridge
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/sparring
@@ -190,7 +216,13 @@ MonoBehaviour:
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     WildPool: []
-    Level: 6
+    Level: 16
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Sunken Ruins
     Position: {x: 0.79489905, y: 0.68241626}
@@ -221,7 +253,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-    Level: 7
+    Level: 19
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Tidal Causeway
     Position: {x: 0.78639746, y: 0.79066986}
@@ -235,6 +273,7 @@ MonoBehaviour:
     - trail-sentinel-path-rise-1
     - trail-sentinel-shrine-1
     - rival
+    - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/sentinel
@@ -250,7 +289,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     WildPool: []
-    Level: 8
+    Level: 21
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: Azure Shrine
     Position: {x: 0.879915, y: 0.8570574}
@@ -264,6 +309,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
     - rival
+    - adv-convoy-current-resolution
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/shrine
@@ -279,6 +325,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Tidekeeper's Crown
     Position: {x: 0.8831031, y: 0.8995215}
@@ -291,6 +343,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - sigil-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-02-camp
+    - adv-concord-tower-12-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: tideglass-coast/guardian
@@ -306,7 +365,45 @@ MonoBehaviour:
       your bond.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     WildPool: []
-    Level: 9
+    Level: 22
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-main-1
+    - adventure-complete-tideglass-coast-act-harbor-ledger-witness
+    - adventure-complete-tideglass-coast-act-harbor-ledger-record
+    - adventure-complete-tideglass-coast-act-harbor-ledger-approach
+    - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
+    - adventure-complete-tideglass-coast-act-harbor-ledger-dispute
+    - adventure-complete-tideglass-coast-act-harbor-ledger-action
+    - adventure-complete-tideglass-coast-act-harbor-ledger-balance
+    - adventure-complete-tideglass-coast-act-harbor-ledger-extension-1
+    - adventure-complete-tideglass-coast-act-harbor-ledger-conclusion
+    - adventure-complete-tideglass-coast-main-2
+    - adventure-complete-tideglass-coast-act-reef-air-witness
+    - adventure-complete-tideglass-coast-act-reef-air-record
+    - adventure-complete-tideglass-coast-act-reef-air-approach
+    - adventure-complete-tideglass-coast-act-reef-air-mechanism
+    - adventure-complete-tideglass-coast-act-reef-air-dispute
+    - adventure-complete-tideglass-coast-act-reef-air-action
+    - adventure-complete-tideglass-coast-act-reef-air-balance
+    - adventure-complete-tideglass-coast-act-reef-air-extension-1
+    - adventure-complete-tideglass-coast-act-reef-air-conclusion
+    - adventure-complete-tideglass-coast-main-3
+    - adventure-complete-tideglass-coast-act-wreck-voices-witness
+    - adventure-complete-tideglass-coast-act-wreck-voices-record
+    - adventure-complete-tideglass-coast-act-wreck-voices-approach
+    - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
+    - adventure-complete-tideglass-coast-act-wreck-voices-dispute
+    - adventure-complete-tideglass-coast-act-wreck-voices-action
+    - adventure-complete-tideglass-coast-act-wreck-voices-balance
+    - adventure-complete-tideglass-coast-act-wreck-voices-extension-1
+    - adventure-complete-tideglass-coast-act-wreck-voices-conclusion
+    - adventure-complete-tideglass-coast-main-4
+    - adventure-complete-tideglass-coast-main-5
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Seabreeze Path
     Position: {x: 0.50478214, y: 0.3199761}
@@ -320,6 +417,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-wild-meadow-path-brook-1
     - crossroads
+    - adv-diver-salvage-evidence
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/path-brook
@@ -335,6 +433,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Pearlwater Bridge
     Position: {x: 0.5079703, y: 0.41267943}
@@ -363,6 +467,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Foamveil Cove
     Position: {x: 0.51009566, y: 0.55921054}
@@ -375,6 +485,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
+    - adv-diver-salvage-resolution
+    - adv-lens-keeper-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: tideglass-coast/wild-canopy
@@ -391,7 +503,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-    Level: 6
+    Level: 16
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Tidebound Promise
     Position: {x: 0.5069075, y: 0.6566986}
@@ -405,6 +523,7 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-4
     - trail-wild-canopy-lorekeeper-4
     - villager
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: tideglass-coast/lorekeeper
@@ -422,6 +541,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Coral Rise
     Position: {x: 0.8278427, y: 0.7380383}
@@ -434,6 +559,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-sentinel-path-rise-1
+    - adv-lens-keeper-resolution
+    - adv-convoy-current-evidence
     AllowReplay: 0
     RewardCoins: 10
     EventId: tideglass-coast/path-rise
@@ -449,6 +576,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: villager
     Title: Harbor Neighbor
     Position: {x: 0.90648246, y: 0.67882776}
@@ -477,6 +610,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: rival
     Title: Surfer's Challenge
     Position: {x: 0.5717322, y: 0.7805024}
@@ -489,6 +628,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - sentinel
     - shrine
+    - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
     EventId: tideglass-coast/rival
@@ -504,7 +644,13 @@ MonoBehaviour:
       together?
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     WildPool: []
-    Level: 7
+    Level: 18
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: crossroads
     Title: Shellwind Junction
     Position: {x: 0.26354942, y: 0.41507176}
@@ -533,6 +679,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cove
     Title: Smuggler's Sea Chest
     Position: {x: 0.11795962, y: 0.46232057}
@@ -558,6 +710,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: beacon
     Title: The Unlit Sea Beacon
     Position: {x: 0.7396387, y: 0.25358853}
@@ -586,6 +744,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: echo-pearl
     Title: The Pearl Beneath the Tide
     Position: {x: 0.90860784, y: 0.3839713}
@@ -614,6 +778,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: beacon-vault
     Title: The Keeper's Gratitude
     Position: {x: 0.84697133, y: 0.22727273}
@@ -641,6 +811,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: Passage to Verdant
     Position: {x: 0.12221041, y: 0.8983254}
@@ -667,8 +843,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Shell Path
+    Title: 'The Harbor That Remembers: The Evidence'
     Position: {x: 0.5067701, y: 0.27218527}
     FieldPosition: {x: 0.5067701, y: 0.27218527}
     Trigger: 0
@@ -678,6 +860,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-tideglass-coast-act-harbor-ledger-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: tideglass-coast/trail-keeper-path-brook-1
@@ -693,8 +876,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Saltwind Walk
+    Title: 'The Harbor That Remembers: The First Road'
     Position: {x: 0.5019424, y: 0.2960029}
     FieldPosition: {x: 0.5019424, y: 0.2960029}
     Trigger: 0
@@ -704,6 +893,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-tideglass-coast-act-harbor-ledger-conclusion
+    - adv-tideglass-coast-act-reef-air-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: tideglass-coast/trail-keeper-path-brook-2
@@ -719,8 +912,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-brook-1
-    Title: Shell Path
+    Title: Shelter before wild meadow
     Position: {x: 0.50669074, y: 0.34060296}
     FieldPosition: {x: 0.50669074, y: 0.34060296}
     Trigger: 0
@@ -730,7 +929,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - path-brook
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: tideglass-coast/trail-wild-meadow-path-brook-1
     QuestId: 
@@ -745,8 +944,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Shell Path
+    Title: 'The Harbor That Remembers: The Mechanism'
     Position: {x: 0.5012021, y: 0.3788739}
     FieldPosition: {x: 0.5012021, y: 0.3788739}
     Trigger: 0
@@ -756,6 +961,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-tideglass-coast-act-reef-air-conclusion
+    - adv-tideglass-coast-act-wreck-voices-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: tideglass-coast/trail-wild-meadow-path-bridge-1
@@ -771,6 +978,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Saltwind Walk
     Position: {x: 0.49690783, y: 0.39645213}
@@ -797,8 +1010,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-1
-    Title: Shell Path
+    Title: Shelter before wild ruins
     Position: {x: 0.7351434, y: 0.6812566}
     FieldPosition: {x: 0.7351434, y: 0.6812566}
     Trigger: 0
@@ -808,7 +1027,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     - trail-wild-ruins-lorekeeper-2
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: tideglass-coast/trail-wild-ruins-lorekeeper-1
     QuestId: 
@@ -823,6 +1042,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-2
     Title: Saltwind Walk
     Position: {x: 0.67543066, y: 0.6795366}
@@ -849,6 +1074,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-3
     Title: Tide Steps
     Position: {x: 0.61568034, y: 0.6790566}
@@ -875,6 +1106,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-lorekeeper-4
     Title: Coral Crossing
     Position: {x: 0.55624366, y: 0.6753979}
@@ -901,8 +1138,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Shell Path
+    Title: 'The Harbor That Remembers: The Last Promise'
     Position: {x: 0.83971196, y: 0.6952206}
     FieldPosition: {x: 0.83971196, y: 0.6952206}
     Trigger: 0
@@ -927,6 +1170,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Saltwind Walk
     Position: {x: 0.85211694, y: 0.7132755}
@@ -953,8 +1202,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-path-rise-1
-    Title: Shell Path
+    Title: Shelter before sentinel
     Position: {x: 0.8025818, y: 0.763225}
     FieldPosition: {x: 0.8025818, y: 0.763225}
     Trigger: 0
@@ -964,7 +1219,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - sentinel
     - path-rise
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: tideglass-coast/trail-sentinel-path-rise-1
     QuestId: 
@@ -979,6 +1234,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Shell Path
     Position: {x: 0.8239904, y: 0.8140824}
@@ -1005,6 +1266,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Saltwind Walk
     Position: {x: 0.8671594, y: 0.8343287}
@@ -1031,8 +1298,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Shell Path
+    Title: Shelter before guardian
     Position: {x: 0.8933337, y: 0.87688017}
     FieldPosition: {x: 0.8933337, y: 0.87688017}
     Trigger: 0
@@ -1042,7 +1315,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: tideglass-coast/trail-shrine-guardian-1
     QuestId: 
@@ -1057,8 +1330,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Shell Path
+    Title: Shelter before wild canopy
     Position: {x: 0.55068076, y: 0.486358}
     FieldPosition: {x: 0.55068076, y: 0.486358}
     Trigger: 0
@@ -1068,7 +1347,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: tideglass-coast/trail-path-bridge-wild-canopy-1
     QuestId: 
@@ -1083,8 +1362,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Shell Path
+    Title: 'The Harbor That Remembers: The Shared Resolution'
     Position: {x: 0.5058348, y: 0.57887405}
     FieldPosition: {x: 0.5058348, y: 0.57887405}
     Trigger: 0
@@ -1094,6 +1379,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-tideglass-coast-act-wreck-voices-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: tideglass-coast/trail-wild-canopy-lorekeeper-1
@@ -1109,6 +1395,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: tideglass-coast-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Saltwind Walk
     Position: {x: 0.49909997, y: 0.5983004}
@@ -1135,6 +1427,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Tide Steps
     Position: {x: 0.49927628, y: 0.6175975}
@@ -1161,6 +1459,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Coral Crossing
     Position: {x: 0.5069075, y: 0.6368894}
@@ -1187,6 +1491,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sigil-passage
     Title: The Road to Emberfall
     Position: {x: 0.76310307, y: 0.87452155}
@@ -1215,6 +1525,2196 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags:
+    - lanterns-beacon-restored
+    - lanterns-homecoming
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.47749564, y: 0.33443257}
+    FieldPosition: {x: 0.47749564, y: 0.33443257}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-rival
+    Title: Shelter before rival
+    Position: {x: 0.7540899, y: 0.78077203}
+    FieldPosition: {x: 0.7540899, y: 0.78077203}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - rival
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-camp-rival
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-camp-rival
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Explore the diver's reef path
+    Position: {x: 0.43564197, y: 0.35388488}
+    FieldPosition: {x: 0.43564197, y: 0.35388488}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-tideglass-coast-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Survey the pilot's causeway
+    Position: {x: 0.55964196, y: 0.35388488}
+    FieldPosition: {x: 0.55964196, y: 0.35388488}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-tideglass-coast-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-witness
+    Title: 'Act I: The Harbor''s Two Ledgers: Hear the Witness'
+    Position: {x: 0.48096272, y: 0.29468247}
+    FieldPosition: {x: 0.48096272, y: 0.29468247}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-tideglass-coast-act-harbor-ledger-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-witness
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-record
+    Title: 'Act I: The Harbor''s Two Ledgers: Inspect the Independent Record'
+    Position: {x: 0.4270741, y: 0.26975578}
+    FieldPosition: {x: 0.4270741, y: 0.26975578}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-witness
+    - adv-tideglass-coast-act-harbor-ledger-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-record
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-approach
+    Title: 'Act I: The Harbor''s Two Ledgers: Choose Your Investigation'
+    Position: {x: 0.36919317, y: 0.31817353}
+    FieldPosition: {x: 0.36919317, y: 0.31817353}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-record
+    - adv-tideglass-coast-act-harbor-ledger-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-approach
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-mechanism
+    Title: 'Act I: The Harbor''s Two Ledgers: Restore the Working Mechanism'
+    Position: {x: 0.2966978, y: 0.3482324}
+    FieldPosition: {x: 0.2966978, y: 0.3482324}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-approach
+    - adv-tideglass-coast-act-harbor-ledger-dispute
+    - adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-dispute
+    Title: 'Act I: The Harbor''s Two Ledgers: Test the Contradiction'
+    Position: {x: 0.21381459, y: 0.3383512}
+    FieldPosition: {x: 0.21381459, y: 0.3383512}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-mechanism
+    - adv-tideglass-coast-act-harbor-ledger-action
+    - adv-tideglass-coast-act-harbor-ledger-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
+    - adventure-complete-tideglass-coast-act-harbor-ledger-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-action
+    Title: 'Act I: The Harbor''s Two Ledgers: Act on the Finding'
+    Position: {x: 0.17032938, y: 0.3136022}
+    FieldPosition: {x: 0.17032938, y: 0.3136022}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-dispute
+    - adv-tideglass-coast-act-harbor-ledger-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-action
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-balance
+    Title: 'Act I: The Harbor''s Two Ledgers: Protect the Next Traveler'
+    Position: {x: 0.12465917, y: 0.27003047}
+    FieldPosition: {x: 0.12465917, y: 0.27003047}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-action
+    - adv-tideglass-coast-act-harbor-ledger-extension-1
+    - adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-balance
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-extension-1
+    Title: 'Act I: The Harbor''s Two Ledgers: The Overlooked Margin'
+    Position: {x: 0.07747689, y: 0.22367562}
+    FieldPosition: {x: 0.07747689, y: 0.22367562}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-balance
+    - adv-tideglass-coast-act-harbor-ledger-conclusion
+    - adv-tideglass-coast-act-harbor-ledger-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-balance
+    - adventure-complete-tideglass-coast-act-harbor-ledger-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-conclusion
+    Title: 'Act I: The Harbor''s Two Ledgers: The Lasting Resolution'
+    Position: {x: 0.026439488, y: 0.19845855}
+    FieldPosition: {x: 0.026439488, y: 0.19845855}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-extension-1
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
+    Position: {x: 0.2556979, y: 0.3179213}
+    FieldPosition: {x: 0.2556979, y: 0.3179213}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-mechanism
+    - adv-tideglass-coast-act-harbor-ledger-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-trial-a
+    Title: 'Act I: The Harbor''s Two Ledgers: The Mechanism Keeper''s Trial'
+    Position: {x: 0.30116022, y: 0.27424923}
+    FieldPosition: {x: 0.30116022, y: 0.27424923}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    - adv-tideglass-coast-act-harbor-ledger-dispute
+    AllowReplay: 0
+    RewardCoins: 54
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-harbor-ledger-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    WildPool: []
+    Level: 14
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
+    Position: {x: 0.07134341, y: 0.3230121}
+    FieldPosition: {x: 0.07134341, y: 0.3230121}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-balance
+    - adv-tideglass-coast-act-harbor-ledger-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-harbor-ledger-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-harbor-ledger-trial-b
+    Title: 'Act I: The Harbor''s Two Ledgers: The Neighbor''s Changed Pattern'
+    Position: {x: 0.1451957, y: 0.3133139}
+    FieldPosition: {x: 0.1451957, y: 0.3133139}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    - adv-tideglass-coast-act-harbor-ledger-extension-1
+    AllowReplay: 0
+    RewardCoins: 54
+    EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-harbor-ledger-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    WildPool: []
+    Level: 15
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-harbor-ledger-balance
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-witness
+    Title: 'Act II: The Reef''s Breathing Stair: Hear the Witness'
+    Position: {x: 0.5390263, y: 0.33047107}
+    FieldPosition: {x: 0.5390263, y: 0.33047107}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-tideglass-coast-act-reef-air-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-witness
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-record
+    Title: 'Act II: The Reef''s Breathing Stair: Inspect the Independent Record'
+    Position: {x: 0.5775785, y: 0.36967543}
+    FieldPosition: {x: 0.5775785, y: 0.36967543}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-witness
+    - adv-tideglass-coast-act-reef-air-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-record
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-approach
+    Title: 'Act II: The Reef''s Breathing Stair: Choose Your Investigation'
+    Position: {x: 0.61979294, y: 0.39290878}
+    FieldPosition: {x: 0.61979294, y: 0.39290878}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-record
+    - adv-tideglass-coast-act-reef-air-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-approach
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-mechanism
+    Title: 'Act II: The Reef''s Breathing Stair: Restore the Working Mechanism'
+    Position: {x: 0.67001337, y: 0.38107944}
+    FieldPosition: {x: 0.67001337, y: 0.38107944}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-approach
+    - adv-tideglass-coast-act-reef-air-dispute
+    - adv-tideglass-coast-act-reef-air-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-dispute
+    Title: 'Act II: The Reef''s Breathing Stair: Test the Contradiction'
+    Position: {x: 0.73298377, y: 0.3283163}
+    FieldPosition: {x: 0.73298377, y: 0.3283163}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-mechanism
+    - adv-tideglass-coast-act-reef-air-action
+    - adv-tideglass-coast-act-reef-air-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-mechanism
+    - adventure-complete-tideglass-coast-act-reef-air-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-action
+    Title: 'Act II: The Reef''s Breathing Stair: Act on the Finding'
+    Position: {x: 0.766938, y: 0.29344946}
+    FieldPosition: {x: 0.766938, y: 0.29344946}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-dispute
+    - adv-tideglass-coast-act-reef-air-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-action
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-balance
+    Title: 'Act II: The Reef''s Breathing Stair: Protect the Next Traveler'
+    Position: {x: 0.81729686, y: 0.25613508}
+    FieldPosition: {x: 0.81729686, y: 0.25613508}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-action
+    - adv-tideglass-coast-act-reef-air-extension-1
+    - adv-tideglass-coast-act-reef-air-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-balance
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-extension-1
+    Title: 'Act II: The Reef''s Breathing Stair: The Overlooked Margin'
+    Position: {x: 0.8814998, y: 0.2371415}
+    FieldPosition: {x: 0.8814998, y: 0.2371415}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-balance
+    - adv-tideglass-coast-act-reef-air-conclusion
+    - adv-tideglass-coast-act-reef-air-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-balance
+    - adventure-complete-tideglass-coast-act-reef-air-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-conclusion
+    Title: 'Act II: The Reef''s Breathing Stair: The Lasting Resolution'
+    Position: {x: 0.9550349, y: 0.25423157}
+    FieldPosition: {x: 0.9550349, y: 0.25423157}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-extension-1
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-trial-a-camp
+    Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
+    Position: {x: 0.60960877, y: 0.4144114}
+    FieldPosition: {x: 0.60960877, y: 0.4144114}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-mechanism
+    - adv-tideglass-coast-act-reef-air-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-trial-a
+    Title: 'Act II: The Reef''s Breathing Stair: The Mechanism Keeper''s Trial'
+    Position: {x: 0.64968014, y: 0.4461322}
+    FieldPosition: {x: 0.64968014, y: 0.4461322}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-trial-a-camp
+    - adv-tideglass-coast-act-reef-air-dispute
+    AllowReplay: 0
+    RewardCoins: 64
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-reef-air-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    WildPool: []
+    Level: 16
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-mechanism
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-trial-b-camp
+    Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
+    Position: {x: 0.7672079, y: 0.21822007}
+    FieldPosition: {x: 0.7672079, y: 0.21822007}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-balance
+    - adv-tideglass-coast-act-reef-air-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-reef-air-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-reef-air-trial-b
+    Title: 'Act II: The Reef''s Breathing Stair: The Neighbor''s Changed Pattern'
+    Position: {x: 0.8215679, y: 0.16556154}
+    FieldPosition: {x: 0.8215679, y: 0.16556154}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-reef-air-trial-b-camp
+    - adv-tideglass-coast-act-reef-air-extension-1
+    AllowReplay: 0
+    RewardCoins: 64
+    EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-reef-air-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    WildPool: []
+    Level: 17
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-reef-air-balance
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-witness
+    Title: 'Act III: The Wreck''s Unheard Crew: Hear the Witness'
+    Position: {x: 0.46020228, y: 0.40918508}
+    FieldPosition: {x: 0.46020228, y: 0.40918508}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-tideglass-coast-act-wreck-voices-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-witness
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-record
+    Title: 'Act III: The Wreck''s Unheard Crew: Inspect the Independent Record'
+    Position: {x: 0.40515625, y: 0.42637748}
+    FieldPosition: {x: 0.40515625, y: 0.42637748}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-witness
+    - adv-tideglass-coast-act-wreck-voices-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-record
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-approach
+    Title: 'Act III: The Wreck''s Unheard Crew: Choose Your Investigation'
+    Position: {x: 0.34051272, y: 0.41355535}
+    FieldPosition: {x: 0.34051272, y: 0.41355535}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-record
+    - adv-tideglass-coast-act-wreck-voices-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-approach
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-mechanism
+    Title: 'Act III: The Wreck''s Unheard Crew: Restore the Working Mechanism'
+    Position: {x: 0.27096075, y: 0.36537287}
+    FieldPosition: {x: 0.27096075, y: 0.36537287}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-approach
+    - adv-tideglass-coast-act-wreck-voices-dispute
+    - adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-dispute
+    Title: 'Act III: The Wreck''s Unheard Crew: Test the Contradiction'
+    Position: {x: 0.19954191, y: 0.29441613}
+    FieldPosition: {x: 0.19954191, y: 0.29441613}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-mechanism
+    - adv-tideglass-coast-act-wreck-voices-action
+    - adv-tideglass-coast-act-wreck-voices-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
+    - adventure-complete-tideglass-coast-act-wreck-voices-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-action
+    Title: 'Act III: The Wreck''s Unheard Crew: Act on the Finding'
+    Position: {x: 0.1714249, y: 0.26574594}
+    FieldPosition: {x: 0.1714249, y: 0.26574594}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-dispute
+    - adv-tideglass-coast-act-wreck-voices-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-action
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-balance
+    Title: 'Act III: The Wreck''s Unheard Crew: Protect the Next Traveler'
+    Position: {x: 0.13883753, y: 0.25214863}
+    FieldPosition: {x: 0.13883753, y: 0.25214863}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-action
+    - adv-tideglass-coast-act-wreck-voices-extension-1
+    - adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-balance
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-extension-1
+    Title: 'Act III: The Wreck''s Unheard Crew: The Overlooked Margin'
+    Position: {x: 0.097183764, y: 0.2694036}
+    FieldPosition: {x: 0.097183764, y: 0.2694036}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-balance
+    - adv-tideglass-coast-act-wreck-voices-conclusion
+    - adv-tideglass-coast-act-wreck-voices-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-balance
+    - adventure-complete-tideglass-coast-act-wreck-voices-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-conclusion
+    Title: 'Act III: The Wreck''s Unheard Crew: The Lasting Resolution'
+    Position: {x: 0.041894, y: 0.3208042}
+    FieldPosition: {x: 0.041894, y: 0.3208042}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-extension-1
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
+    Position: {x: 0.19698998, y: 0.3696975}
+    FieldPosition: {x: 0.19698998, y: 0.3696975}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-mechanism
+    - adv-tideglass-coast-act-wreck-voices-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-trial-a
+    Title: 'Act III: The Wreck''s Unheard Crew: The Mechanism Keeper''s Trial'
+    Position: {x: 0.2670535, y: 0.29891405}
+    FieldPosition: {x: 0.2670535, y: 0.29891405}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    - adv-tideglass-coast-act-wreck-voices-dispute
+    AllowReplay: 0
+    RewardCoins: 74
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-wreck-voices-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    WildPool: []
+    Level: 19
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
+    Position: {x: 0.09973323, y: 0.21925946}
+    FieldPosition: {x: 0.09973323, y: 0.21925946}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-balance
+    - adv-tideglass-coast-act-wreck-voices-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-act-wreck-voices-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-tideglass-coast-act-wreck-voices-trial-b
+    Title: 'Act III: The Wreck''s Unheard Crew: The Neighbor''s Changed Pattern'
+    Position: {x: 0.14724176, y: 0.17718212}
+    FieldPosition: {x: 0.14724176, y: 0.17718212}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    - adv-tideglass-coast-act-wreck-voices-extension-1
+    AllowReplay: 0
+    RewardCoins: 74
+    EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-tideglass-coast-act-wreck-voices-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    WildPool: []
+    Level: 20
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-act-wreck-voices-balance
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-diver-salvage-evidence
+    Title: 'The Diver''s Unclaimed Bell: Evidence'
+    Position: {x: 0.45819104, y: 0.31091744}
+    FieldPosition: {x: 0.45819104, y: 0.31091744}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-diver-salvage-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-diver-salvage-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-diver-salvage-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-diver-salvage-mechanism
+    Title: 'The Diver''s Unclaimed Bell: Test the Evidence'
+    Position: {x: 0.4068031, y: 0.27624497}
+    FieldPosition: {x: 0.4068031, y: 0.27624497}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-diver-salvage-evidence
+    - adv-diver-salvage-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-diver-salvage-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-diver-salvage-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-diver-salvage-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-diver-salvage-resolution
+    Title: 'The Diver''s Unclaimed Bell: Your Resolution'
+    Position: {x: 0.35359368, y: 0.22325304}
+    FieldPosition: {x: 0.35359368, y: 0.22325304}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-diver-salvage-mechanism
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-diver-salvage-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-diver-salvage-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-diver-salvage-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lens-keeper-evidence
+    Title: 'The Lens That Faces Home: Evidence'
+    Position: {x: 0.5925713, y: 0.53845215}
+    FieldPosition: {x: 0.5925713, y: 0.53845215}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - adv-lens-keeper-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-lens-keeper-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-lens-keeper-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lens-keeper-mechanism
+    Title: 'The Lens That Faces Home: Test the Evidence'
+    Position: {x: 0.63884765, y: 0.55042285}
+    FieldPosition: {x: 0.63884765, y: 0.55042285}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lens-keeper-evidence
+    - adv-lens-keeper-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-lens-keeper-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-lens-keeper-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-lens-keeper-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lens-keeper-resolution
+    Title: 'The Lens That Faces Home: Your Resolution'
+    Position: {x: 0.6893833, y: 0.5873243}
+    FieldPosition: {x: 0.6893833, y: 0.5873243}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lens-keeper-mechanism
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-lens-keeper-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-lens-keeper-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-lens-keeper-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-convoy-current-evidence
+    Title: 'The Quiet Current: Evidence'
+    Position: {x: 0.7655303, y: 0.6760593}
+    FieldPosition: {x: 0.7655303, y: 0.6760593}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - adv-convoy-current-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-convoy-current-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-convoy-current-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-convoy-current-mechanism
+    Title: 'The Quiet Current: Test the Evidence'
+    Position: {x: 0.7015001, y: 0.6182629}
+    FieldPosition: {x: 0.7015001, y: 0.6182629}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-convoy-current-evidence
+    - adv-convoy-current-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-convoy-current-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-convoy-current-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-convoy-current-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-convoy-current-resolution
+    Title: 'The Quiet Current: Your Resolution'
+    Position: {x: 0.65562445, y: 0.6034713}
+    FieldPosition: {x: 0.65562445, y: 0.6034713}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-convoy-current-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-convoy-current-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-convoy-current-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-convoy-current-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Tideglass Coast
+    Position: {x: 0.91038966, y: 0.9263332}
+    FieldPosition: {x: 0.91038966, y: 0.9263332}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.5577058, y: 0.62044054}
+    FieldPosition: {x: 0.5577058, y: 0.62044054}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-tideglass-coast-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.92514056, y: 0.87796444}
+    FieldPosition: {x: 0.92514056, y: 0.87796444}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-tideglass-coast-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.85022926, y: 0.9160041}
+    FieldPosition: {x: 0.85022926, y: 0.9160041}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Tideglass Coast: Champion''s Accord'
+    Position: {x: 0.9094097, y: 0.961434}
+    FieldPosition: {x: 0.9094097, y: 0.961434}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: tideglass-coast/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Mira invites a stronger, fair rematch built around A guardian protects
+      a heal with a defensive setup. Decide whether to interrupt the setup or prepare
+      your own recovery. The original guardian blessing and its first reward remain
+      unchanged.
+    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    WildPool: []
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.8198488, y: 0.96118194}
+    FieldPosition: {x: 0.8198488, y: 0.96118194}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Tideglass Coast: The Hidden Trial'
+    Position: {x: 0.8826648, y: 0.975}
+    FieldPosition: {x: 0.8826648, y: 0.975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: tideglass-coast/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of The Harbor That Remembers.
+      An adaptive opponent notices your most repeated tactic. Change the sequence
+      instead of relying on a single move. This encounter is never required to finish
+      the regional story.
+    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    WildPool: []
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-tideglass-coast-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.8554095, y: 0.8717571}
+    FieldPosition: {x: 0.8554095, y: 0.8717571}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: tideglass-coast-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Tideglass Coast
+    Position: {x: 0.9109735, y: 0.86000454}
+    FieldPosition: {x: 0.9109735, y: 0.86000454}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: tideglass-coast/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-tideglass-coast-legendary-trace
+    - adventure-complete-tideglass-coast-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-02-camp
+    Title: Tower 2 Rest Landing
+    Position: {x: 0.8349839, y: 0.8511036}
+    FieldPosition: {x: 0.8349839, y: 0.8511036}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-02
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-concord-tower-02-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-02-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-02
+    Title: 'Concord Tower 2: Guard the Recovery'
+    Position: {x: 0.9074793, y: 0.8210451}
+    FieldPosition: {x: 0.9074793, y: 0.8210451}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-02-camp
+    AllowReplay: 1
+    RewardCoins: 110
+    EventId: tideglass-coast/adv-concord-tower-02
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A guardian protects a heal with a defensive setup.
+      Decide whether to interrupt the setup or prepare your own recovery. Free rest
+      is available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    WildPool: []
+    Level: 85
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-01
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-12-camp
+    Title: Tower 12 Rest Landing
+    Position: {x: 0.82039094, y: 0.9306503}
+    FieldPosition: {x: 0.82039094, y: 0.9306503}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-12
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: tideglass-coast/adv-concord-tower-12-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-12-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-12
+    Title: 'Concord Tower 12: Guard the Recovery'
+    Position: {x: 0.87039286, y: 0.9295341}
+    FieldPosition: {x: 0.87039286, y: 0.9295341}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-12-camp
+    AllowReplay: 1
+    RewardCoins: 210
+    EventId: tideglass-coast/adv-concord-tower-12
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A guardian protects a heal with a defensive setup. Decide
+      whether to interrupt the setup or prepare your own recovery. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    WildPool: []
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-11
+    Strategy: 1
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1577,6 +4077,401 @@ MonoBehaviour:
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
     - {x: 0.76310307, y: 0.87452155}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.47749564, y: 0.33443257}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.75982994, y: 0.40669855}
+  - FromNodeId: sentinel
+    ToNodeId: adv-camp-rival
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7540899, y: 0.78077203}
+  - FromNodeId: adv-camp-rival
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.43564197, y: 0.35388488}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.55964196, y: 0.35388488}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-witness
+    Waypoints:
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.48096272, y: 0.29468247}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-witness
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-record
+    Waypoints:
+    - {x: 0.48096272, y: 0.29468247}
+    - {x: 0.4270741, y: 0.26975578}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-record
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-approach
+    Waypoints:
+    - {x: 0.4270741, y: 0.26975578}
+    - {x: 0.36919317, y: 0.31817353}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-approach
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    Waypoints:
+    - {x: 0.36919317, y: 0.31817353}
+    - {x: 0.2966978, y: 0.3482324}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    Waypoints:
+    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.21381459, y: 0.3383512}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-action
+    Waypoints:
+    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.17032938, y: 0.3136022}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-action
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    Waypoints:
+    - {x: 0.17032938, y: 0.3136022}
+    - {x: 0.12465917, y: 0.27003047}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    Waypoints:
+    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.07747689, y: 0.22367562}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
+    Waypoints:
+    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.026439488, y: 0.19845855}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.5019424, y: 0.2960029}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    Waypoints:
+    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.2556979, y: 0.3179213}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
+    Waypoints:
+    - {x: 0.2556979, y: 0.3179213}
+    - {x: 0.30116022, y: 0.27424923}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    Waypoints:
+    - {x: 0.30116022, y: 0.27424923}
+    - {x: 0.21381459, y: 0.3383512}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    Waypoints:
+    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.07134341, y: 0.3230121}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
+    Waypoints:
+    - {x: 0.07134341, y: 0.3230121}
+    - {x: 0.1451957, y: 0.3133139}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    Waypoints:
+    - {x: 0.1451957, y: 0.3133139}
+    - {x: 0.07747689, y: 0.22367562}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-tideglass-coast-act-reef-air-witness
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.5390263, y: 0.33047107}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-witness
+    ToNodeId: adv-tideglass-coast-act-reef-air-record
+    Waypoints:
+    - {x: 0.5390263, y: 0.33047107}
+    - {x: 0.5775785, y: 0.36967543}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-record
+    ToNodeId: adv-tideglass-coast-act-reef-air-approach
+    Waypoints:
+    - {x: 0.5775785, y: 0.36967543}
+    - {x: 0.61979294, y: 0.39290878}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-approach
+    ToNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    Waypoints:
+    - {x: 0.61979294, y: 0.39290878}
+    - {x: 0.67001337, y: 0.38107944}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    ToNodeId: adv-tideglass-coast-act-reef-air-dispute
+    Waypoints:
+    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.73298377, y: 0.3283163}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-dispute
+    ToNodeId: adv-tideglass-coast-act-reef-air-action
+    Waypoints:
+    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.766938, y: 0.29344946}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-action
+    ToNodeId: adv-tideglass-coast-act-reef-air-balance
+    Waypoints:
+    - {x: 0.766938, y: 0.29344946}
+    - {x: 0.81729686, y: 0.25613508}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-balance
+    ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    Waypoints:
+    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.8814998, y: 0.2371415}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    ToNodeId: adv-tideglass-coast-act-reef-air-conclusion
+    Waypoints:
+    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.9550349, y: 0.25423157}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.5012021, y: 0.3788739}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
+    Waypoints:
+    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.60960877, y: 0.4144114}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-a
+    Waypoints:
+    - {x: 0.60960877, y: 0.4144114}
+    - {x: 0.64968014, y: 0.4461322}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a
+    ToNodeId: adv-tideglass-coast-act-reef-air-dispute
+    Waypoints:
+    - {x: 0.64968014, y: 0.4461322}
+    - {x: 0.73298377, y: 0.3283163}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-balance
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
+    Waypoints:
+    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.7672079, y: 0.21822007}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-b
+    Waypoints:
+    - {x: 0.7672079, y: 0.21822007}
+    - {x: 0.8215679, y: 0.16556154}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b
+    ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    Waypoints:
+    - {x: 0.8215679, y: 0.16556154}
+    - {x: 0.8814998, y: 0.2371415}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-witness
+    Waypoints:
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.46020228, y: 0.40918508}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-witness
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-record
+    Waypoints:
+    - {x: 0.46020228, y: 0.40918508}
+    - {x: 0.40515625, y: 0.42637748}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-record
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-approach
+    Waypoints:
+    - {x: 0.40515625, y: 0.42637748}
+    - {x: 0.34051272, y: 0.41355535}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-approach
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    Waypoints:
+    - {x: 0.34051272, y: 0.41355535}
+    - {x: 0.27096075, y: 0.36537287}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    Waypoints:
+    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.19954191, y: 0.29441613}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-action
+    Waypoints:
+    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.1714249, y: 0.26574594}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-action
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    Waypoints:
+    - {x: 0.1714249, y: 0.26574594}
+    - {x: 0.13883753, y: 0.25214863}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    Waypoints:
+    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.097183764, y: 0.2694036}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
+    Waypoints:
+    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.041894, y: 0.3208042}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.5058348, y: 0.57887405}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    Waypoints:
+    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.19698998, y: 0.3696975}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
+    Waypoints:
+    - {x: 0.19698998, y: 0.3696975}
+    - {x: 0.2670535, y: 0.29891405}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    Waypoints:
+    - {x: 0.2670535, y: 0.29891405}
+    - {x: 0.19954191, y: 0.29441613}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    Waypoints:
+    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.09973323, y: 0.21925946}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
+    Waypoints:
+    - {x: 0.09973323, y: 0.21925946}
+    - {x: 0.14724176, y: 0.17718212}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    Waypoints:
+    - {x: 0.14724176, y: 0.17718212}
+    - {x: 0.097183764, y: 0.2694036}
+  - FromNodeId: path-brook
+    ToNodeId: adv-diver-salvage-evidence
+    Waypoints:
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.45819104, y: 0.31091744}
+  - FromNodeId: adv-diver-salvage-evidence
+    ToNodeId: adv-diver-salvage-mechanism
+    Waypoints:
+    - {x: 0.45819104, y: 0.31091744}
+    - {x: 0.4068031, y: 0.27624497}
+  - FromNodeId: adv-diver-salvage-mechanism
+    ToNodeId: adv-diver-salvage-resolution
+    Waypoints:
+    - {x: 0.4068031, y: 0.27624497}
+    - {x: 0.35359368, y: 0.22325304}
+  - FromNodeId: adv-diver-salvage-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.51009566, y: 0.55921054}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-lens-keeper-evidence
+    Waypoints:
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5925713, y: 0.53845215}
+  - FromNodeId: adv-lens-keeper-evidence
+    ToNodeId: adv-lens-keeper-mechanism
+    Waypoints:
+    - {x: 0.5925713, y: 0.53845215}
+    - {x: 0.63884765, y: 0.55042285}
+  - FromNodeId: adv-lens-keeper-mechanism
+    ToNodeId: adv-lens-keeper-resolution
+    Waypoints:
+    - {x: 0.63884765, y: 0.55042285}
+    - {x: 0.6893833, y: 0.5873243}
+  - FromNodeId: adv-lens-keeper-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: path-rise
+    ToNodeId: adv-convoy-current-evidence
+    Waypoints:
+    - {x: 0.8278427, y: 0.7380383}
+    - {x: 0.7655303, y: 0.6760593}
+  - FromNodeId: adv-convoy-current-evidence
+    ToNodeId: adv-convoy-current-mechanism
+    Waypoints:
+    - {x: 0.7655303, y: 0.6760593}
+    - {x: 0.7015001, y: 0.6182629}
+  - FromNodeId: adv-convoy-current-mechanism
+    ToNodeId: adv-convoy-current-resolution
+    Waypoints:
+    - {x: 0.7015001, y: 0.6182629}
+    - {x: 0.65562445, y: 0.6034713}
+  - FromNodeId: adv-convoy-current-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.879915, y: 0.8570574}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.91038966, y: 0.9263332}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5577058, y: 0.62044054}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.92514056, y: 0.87796444}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.85022926, y: 0.9160041}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.85022926, y: 0.9160041}
+    - {x: 0.9094097, y: 0.961434}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8198488, y: 0.96118194}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.8198488, y: 0.96118194}
+    - {x: 0.8826648, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8554095, y: 0.8717571}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.8554095, y: 0.8717571}
+    - {x: 0.9109735, y: 0.86000454}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-02-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8349839, y: 0.8511036}
+  - FromNodeId: adv-concord-tower-02-camp
+    ToNodeId: adv-concord-tower-02
+    Waypoints:
+    - {x: 0.8349839, y: 0.8511036}
+    - {x: 0.9074793, y: 0.8210451}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-12-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.82039094, y: 0.9306503}
+  - FromNodeId: adv-concord-tower-12-camp
+    ToNodeId: adv-concord-tower-12
+    Waypoints:
+    - {x: 0.82039094, y: 0.9306503}
+    - {x: 0.87039286, y: 0.9295341}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1939,3 +4834,401 @@ MonoBehaviour:
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
     - {x: 0.76310307, y: 0.87452155}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.47749564, y: 0.33443257}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.75982994, y: 0.40669855}
+  - FromNodeId: sentinel
+    ToNodeId: adv-camp-rival
+    Waypoints:
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7540899, y: 0.78077203}
+  - FromNodeId: adv-camp-rival
+    ToNodeId: rival
+    Waypoints:
+    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.5717322, y: 0.7805024}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.43564197, y: 0.35388488}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.55964196, y: 0.35388488}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-witness
+    Waypoints:
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.48096272, y: 0.29468247}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-witness
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-record
+    Waypoints:
+    - {x: 0.48096272, y: 0.29468247}
+    - {x: 0.4270741, y: 0.26975578}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-record
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-approach
+    Waypoints:
+    - {x: 0.4270741, y: 0.26975578}
+    - {x: 0.36919317, y: 0.31817353}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-approach
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    Waypoints:
+    - {x: 0.36919317, y: 0.31817353}
+    - {x: 0.2966978, y: 0.3482324}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    Waypoints:
+    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.21381459, y: 0.3383512}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-action
+    Waypoints:
+    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.17032938, y: 0.3136022}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-action
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    Waypoints:
+    - {x: 0.17032938, y: 0.3136022}
+    - {x: 0.12465917, y: 0.27003047}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    Waypoints:
+    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.07747689, y: 0.22367562}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
+    Waypoints:
+    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.026439488, y: 0.19845855}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.5019424, y: 0.2960029}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    Waypoints:
+    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.2556979, y: 0.3179213}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
+    Waypoints:
+    - {x: 0.2556979, y: 0.3179213}
+    - {x: 0.30116022, y: 0.27424923}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    Waypoints:
+    - {x: 0.30116022, y: 0.27424923}
+    - {x: 0.21381459, y: 0.3383512}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    Waypoints:
+    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.07134341, y: 0.3230121}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
+    Waypoints:
+    - {x: 0.07134341, y: 0.3230121}
+    - {x: 0.1451957, y: 0.3133139}
+  - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
+    ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
+    Waypoints:
+    - {x: 0.1451957, y: 0.3133139}
+    - {x: 0.07747689, y: 0.22367562}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-tideglass-coast-act-reef-air-witness
+    Waypoints:
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.5390263, y: 0.33047107}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-witness
+    ToNodeId: adv-tideglass-coast-act-reef-air-record
+    Waypoints:
+    - {x: 0.5390263, y: 0.33047107}
+    - {x: 0.5775785, y: 0.36967543}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-record
+    ToNodeId: adv-tideglass-coast-act-reef-air-approach
+    Waypoints:
+    - {x: 0.5775785, y: 0.36967543}
+    - {x: 0.61979294, y: 0.39290878}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-approach
+    ToNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    Waypoints:
+    - {x: 0.61979294, y: 0.39290878}
+    - {x: 0.67001337, y: 0.38107944}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    ToNodeId: adv-tideglass-coast-act-reef-air-dispute
+    Waypoints:
+    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.73298377, y: 0.3283163}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-dispute
+    ToNodeId: adv-tideglass-coast-act-reef-air-action
+    Waypoints:
+    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.766938, y: 0.29344946}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-action
+    ToNodeId: adv-tideglass-coast-act-reef-air-balance
+    Waypoints:
+    - {x: 0.766938, y: 0.29344946}
+    - {x: 0.81729686, y: 0.25613508}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-balance
+    ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    Waypoints:
+    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.8814998, y: 0.2371415}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    ToNodeId: adv-tideglass-coast-act-reef-air-conclusion
+    Waypoints:
+    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.9550349, y: 0.25423157}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.5012021, y: 0.3788739}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
+    Waypoints:
+    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.60960877, y: 0.4144114}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-a
+    Waypoints:
+    - {x: 0.60960877, y: 0.4144114}
+    - {x: 0.64968014, y: 0.4461322}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a
+    ToNodeId: adv-tideglass-coast-act-reef-air-dispute
+    Waypoints:
+    - {x: 0.64968014, y: 0.4461322}
+    - {x: 0.73298377, y: 0.3283163}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-balance
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
+    Waypoints:
+    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.7672079, y: 0.21822007}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-reef-air-trial-b
+    Waypoints:
+    - {x: 0.7672079, y: 0.21822007}
+    - {x: 0.8215679, y: 0.16556154}
+  - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b
+    ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
+    Waypoints:
+    - {x: 0.8215679, y: 0.16556154}
+    - {x: 0.8814998, y: 0.2371415}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-witness
+    Waypoints:
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.46020228, y: 0.40918508}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-witness
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-record
+    Waypoints:
+    - {x: 0.46020228, y: 0.40918508}
+    - {x: 0.40515625, y: 0.42637748}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-record
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-approach
+    Waypoints:
+    - {x: 0.40515625, y: 0.42637748}
+    - {x: 0.34051272, y: 0.41355535}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-approach
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    Waypoints:
+    - {x: 0.34051272, y: 0.41355535}
+    - {x: 0.27096075, y: 0.36537287}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    Waypoints:
+    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.19954191, y: 0.29441613}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-action
+    Waypoints:
+    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.1714249, y: 0.26574594}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-action
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    Waypoints:
+    - {x: 0.1714249, y: 0.26574594}
+    - {x: 0.13883753, y: 0.25214863}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    Waypoints:
+    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.097183764, y: 0.2694036}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
+    Waypoints:
+    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.041894, y: 0.3208042}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.5058348, y: 0.57887405}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    Waypoints:
+    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.19698998, y: 0.3696975}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
+    Waypoints:
+    - {x: 0.19698998, y: 0.3696975}
+    - {x: 0.2670535, y: 0.29891405}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
+    Waypoints:
+    - {x: 0.2670535, y: 0.29891405}
+    - {x: 0.19954191, y: 0.29441613}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    Waypoints:
+    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.09973323, y: 0.21925946}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
+    Waypoints:
+    - {x: 0.09973323, y: 0.21925946}
+    - {x: 0.14724176, y: 0.17718212}
+  - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
+    ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
+    Waypoints:
+    - {x: 0.14724176, y: 0.17718212}
+    - {x: 0.097183764, y: 0.2694036}
+  - FromNodeId: path-brook
+    ToNodeId: adv-diver-salvage-evidence
+    Waypoints:
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.45819104, y: 0.31091744}
+  - FromNodeId: adv-diver-salvage-evidence
+    ToNodeId: adv-diver-salvage-mechanism
+    Waypoints:
+    - {x: 0.45819104, y: 0.31091744}
+    - {x: 0.4068031, y: 0.27624497}
+  - FromNodeId: adv-diver-salvage-mechanism
+    ToNodeId: adv-diver-salvage-resolution
+    Waypoints:
+    - {x: 0.4068031, y: 0.27624497}
+    - {x: 0.35359368, y: 0.22325304}
+  - FromNodeId: adv-diver-salvage-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.51009566, y: 0.55921054}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-lens-keeper-evidence
+    Waypoints:
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5925713, y: 0.53845215}
+  - FromNodeId: adv-lens-keeper-evidence
+    ToNodeId: adv-lens-keeper-mechanism
+    Waypoints:
+    - {x: 0.5925713, y: 0.53845215}
+    - {x: 0.63884765, y: 0.55042285}
+  - FromNodeId: adv-lens-keeper-mechanism
+    ToNodeId: adv-lens-keeper-resolution
+    Waypoints:
+    - {x: 0.63884765, y: 0.55042285}
+    - {x: 0.6893833, y: 0.5873243}
+  - FromNodeId: adv-lens-keeper-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.8278427, y: 0.7380383}
+  - FromNodeId: path-rise
+    ToNodeId: adv-convoy-current-evidence
+    Waypoints:
+    - {x: 0.8278427, y: 0.7380383}
+    - {x: 0.7655303, y: 0.6760593}
+  - FromNodeId: adv-convoy-current-evidence
+    ToNodeId: adv-convoy-current-mechanism
+    Waypoints:
+    - {x: 0.7655303, y: 0.6760593}
+    - {x: 0.7015001, y: 0.6182629}
+  - FromNodeId: adv-convoy-current-mechanism
+    ToNodeId: adv-convoy-current-resolution
+    Waypoints:
+    - {x: 0.7015001, y: 0.6182629}
+    - {x: 0.65562445, y: 0.6034713}
+  - FromNodeId: adv-convoy-current-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.879915, y: 0.8570574}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.91038966, y: 0.9263332}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5577058, y: 0.62044054}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.92514056, y: 0.87796444}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.85022926, y: 0.9160041}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.85022926, y: 0.9160041}
+    - {x: 0.9094097, y: 0.961434}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8198488, y: 0.96118194}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.8198488, y: 0.96118194}
+    - {x: 0.8826648, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8554095, y: 0.8717571}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.8554095, y: 0.8717571}
+    - {x: 0.9109735, y: 0.86000454}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-02-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.8349839, y: 0.8511036}
+  - FromNodeId: adv-concord-tower-02-camp
+    ToNodeId: adv-concord-tower-02
+    Waypoints:
+    - {x: 0.8349839, y: 0.8511036}
+    - {x: 0.9074793, y: 0.8210451}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-12-camp
+    Waypoints:
+    - {x: 0.8831031, y: 0.8995215}
+    - {x: 0.82039094, y: 0.9306503}
+  - FromNodeId: adv-concord-tower-12-camp
+    ToNodeId: adv-concord-tower-12
+    Waypoints:
+    - {x: 0.82039094, y: 0.9306503}
+    - {x: 0.87039286, y: 0.9295341}
+  AdventureChapter: The Harbor That Remembers
+  EstimatedMinHours: 4.5
+  EstimatedMaxHours: 6

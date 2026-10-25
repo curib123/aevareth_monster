@@ -25,6 +25,8 @@ namespace Aevareth.Adventure
         public MapNodeDefinition[] Nodes = Array.Empty<MapNodeDefinition>();
         public MapRouteDefinition[] Routes = Array.Empty<MapRouteDefinition>();
         public MapRouteDefinition[] FieldRoutes = Array.Empty<MapRouteDefinition>();
+        public string AdventureChapter;
+        public float EstimatedMinHours, EstimatedMaxHours;
     }
 
     [Serializable]

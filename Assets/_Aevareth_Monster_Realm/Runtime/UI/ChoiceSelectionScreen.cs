@@ -35,6 +35,7 @@ namespace Aevareth.UI
         [SerializeField] private InputField _nameInput;
         [SerializeField] private InputField _ageInput;
         [SerializeField] private CompanionCarousel _companionCarousel;
+        [SerializeField] private Text _carouselHint;
         [SerializeField] private string _nextScenePath;
         [SerializeField] private string _backScenePath;
         [SerializeField] private Color _selectedColor = new Color(0.91f, 0.79f, 0.53f);
@@ -278,6 +279,8 @@ namespace Aevareth.UI
                 _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
             int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
             if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
+            if(_carouselHint!=null)_carouselHint.text="Swipe or use ← → to choose · "+(selectedIndex+1)+" / "+_choiceIds.Length+"\n"+title+" selected";
+            if(!_isCharacterSelection&&_confirmButton!=null&&selectedIndex>=0){var n=_confirmButton.navigation;n.selectOnUp=_choiceButtons[selectedIndex];_confirmButton.navigation=n;}
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
         }
 
@@ -342,7 +345,7 @@ namespace Aevareth.UI
             if (_choicePortraits == null) return;
             if (_portraitAnimation != null) StopCoroutine(_portraitAnimation);
             _portraitAnimation = null;
-            if (immediate || !isActiveAndEnabled)
+            if (immediate || !isActiveAndEnabled || AevarethUiPreferences.ReducedMotion)
             {
                 for (int i = 0; i < _choicePortraits.Length; i++)
                     if (_choicePortraits[i] != null)

@@ -40,11 +40,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.DepletedWildNodes, Is.Empty);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Assert.That(session.Save(), Is.True);
-            Assert.That(File.ReadAllText(_path), Does.Contain("\"version\": 12"));
+            Assert.That(File.ReadAllText(_path), Does.Contain("\"version\": 13"));
             Assert.That(new WorldSession(_path).Progress.HasSeenMonster("unknown-species"), Is.True);
         }
 
-        [TestCase("{\"version\":13}")]
+        [TestCase("{\"version\":14}")]
         [TestCase("{\"version\":6,\"currentNodes\":[{\"mapId\":\"forest\",\"nodeId\":\"entry\",\"facing\":-1}]}")]
         [TestCase("{\"version\":6,\"currentNodes\":[{\"mapId\":\"forest\",\"nodeId\":\"entry\",\"facing\":4}]}")]
         [TestCase("{\"version\":6,\"depletedWildNodes\":[\"broken-key\"]}")]
@@ -104,7 +104,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.IsWildDepleted(map.Id, "wild"), Is.False);
             Assert.That(session.VisitNode(map, "wild", 19), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.ResolveEncounter(true, false), Is.True);
-            Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(session.Progress.Coins, Is.EqualTo(coins+8), "Departure permits a new wild win stipend, not another first-clear reward.");
         }
 
         [Test]

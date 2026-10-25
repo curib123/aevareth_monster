@@ -239,7 +239,7 @@ namespace Aevareth.UI
             _skillPanel.Open(_skillButton != null ? _skillButton.gameObject : null);
             Refresh();
         }
-        public void Capture() => BeginAction(BattleAction.Capture);
+        public void Capture() { if(CanOpenItems&&_encounter!=null&&!_encounter.IsTrainer)GetComponent<BattleItemView>()?.OpenPrisms(); }
         public void Retreat() => BeginAction(BattleAction.Retreat);
 
         private bool CanAct() => isActiveAndEnabled && _initialized && _battle != null &&
@@ -473,8 +473,8 @@ namespace Aevareth.UI
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
-                    _battle.PlayerHp <= 0 ? "Your companion is fainted. Return Home; it will sleep and recover automatically." :
-                    NeedsFarmRecovery() ? "Your moves are exhausted. Choose other learned moves in Companions." :
+                    _battle.PlayerHp <= 0 ? "Your companion is fainted. Use Rest at Home to restore HP and move uses for free." :
+                    NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or equip learned moves in Skills." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
@@ -598,7 +598,7 @@ namespace Aevareth.UI
             {
                 Text label = _captureButton.GetComponentInChildren<Text>();
                 if (label != null) label.text = _encounter != null && _encounter.IsTrainer ? "BONDED COMPANION" :
-                    "CAPTURE  " + Mathf.RoundToInt((float)_battle.CaptureChance * 100f) + "%";
+                    "PRISMS";
             }
             SetControls(isActiveAndEnabled && !_busy && !_loading && !_battle.IsOver);
         }
@@ -711,7 +711,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
             SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
             SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
-            SetText(_message, "Choose a skill. Move uses carry between battles; Home restores them for free.");
+            SetText(_message, "Choose a skill. Move uses carry between battles; Rest at Home or camp refills them for free.");
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
             ResetArt();
@@ -770,7 +770,7 @@ namespace Aevareth.UI
             int stageCount = Math.Max(1, player.EvolutionFront?.Length ?? 0);
             int points = Math.Max(0, MonsterGrowth.PointBudget(level, stageCount) - MonsterGrowth.PointBudget(previousLevel, stageCount));
             string pointsText = points == 1 ? "stat point earned" : "stat points earned";
-            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}\n+{points} {pointsText} · Train from Companions");
+            SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}\n+{points} {pointsText} · Train from Growth / Skills on Home");
             bool atCap = level >= MonsterGrowth.MaxLevel;
             int progress = MonsterGrowth.ExperienceIntoLevel(newExperience);
             int span = MonsterGrowth.ExperienceToNextLevel(newExperience);

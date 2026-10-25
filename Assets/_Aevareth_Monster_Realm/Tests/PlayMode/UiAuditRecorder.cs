@@ -12,8 +12,8 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.PlayMode
 {
-    /// <summary>Optional evidence from settled native journeys; never changes layout or input.</summary>
-    internal static class UiAuditRecorder
+    /// <summary>Optional settled native evidence; opt-in realm shapes temporarily compose the same live canvas and restore it.</summary>
+    internal static partial class UiAuditRecorder
     {
         private static int _sequence;
         private static readonly string Run = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
@@ -35,7 +35,9 @@ namespace Aevareth.Tests.PlayMode
 
         [Serializable] private sealed class Snapshot
         {
-            public string test, checkpoint, scene, selected, utc, captureStatus, imageNote;
+            public string test, checkpoint, scene, selected, utc, captureStatus, imageNote, evidenceKind, restorationStatus;
+            public int sourceGameViewWidth, sourceGameViewHeight;
+            public bool fullRenderTargetSafeArea;
             public int width, height, frame, imageWidth, imageHeight;
             public BoundsData safeArea;
             public Item[] items;
@@ -86,6 +88,7 @@ namespace Aevareth.Tests.PlayMode
             try { File.WriteAllText(jsonPath, JsonUtility.ToJson(snapshot, true)); }
             catch (Exception exception) { TestContext.WriteLine("UI_AUDIT_METADATA_ERROR " + jsonPath + ": " + exception.Message); }
             TestContext.WriteLine("UI_AUDIT " + snapshot.captureStatus + " " + imagePath + " " + snapshot.imageNote);
+            if (Environment.GetEnvironmentVariable("AEVARETH_UI_AUDIT_REALM_SHAPES") == "1") CaptureRealmShapes(directory, checkpoint);
         }
 
         private static Snapshot ReadSnapshot(string checkpoint)
@@ -123,7 +126,7 @@ namespace Aevareth.Tests.PlayMode
             if (canvas != null) canvas = canvas.rootCanvas;
             Camera camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
             Rect bounds = ScreenBounds((RectTransform)component.transform, camera);
-            Rect visible = Intersection(bounds, new Rect(0, 0, Screen.width, Screen.height));
+            Rect visible = Intersection(bounds, _renderViewport ?? new Rect(0, 0, Screen.width, Screen.height));
             float opacity = 1f;
             for (Transform ancestor = component.transform; ancestor != null; ancestor = ancestor.parent)
             {

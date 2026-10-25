@@ -24,9 +24,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(hub.IsSanctuary, Is.False);
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "bramblekin");
             Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetFrontForLevel(40)));
-            Assert.That(FindText("Companion Condition").text, Does.Contain("Lv. 40").And.Contain("HP 5/"));
-            Assert.That(FindText("Celestial Coin Balance").text, Is.EqualTo("0"), "The approved currency components are display-only placeholders.");
-            Assert.That(FindText("Celestial Crystal Balance").text, Is.EqualTo("0"));
+            Assert.That(CurrentVisibleUi<Text>("Gilded Hero Level").text,Is.EqualTo("Lv. 40"));
+            Assert.That(CurrentVisibleUi<Text>("Gilded Hero Health").text,Does.StartWith("5/"));
+            Assert.That(CurrentVisibleUi<Text>("Celestial Coin Balance").text,Is.EqualTo("137"),"The current visible wallet reflects the saved coins.");
+            Assert.That(Resources.FindObjectsOfTypeAll<Text>().Any(t=>t.gameObject.activeInHierarchy&&t.gameObject.scene==UnityEngine.SceneManagement.SceneManager.GetActiveScene()&&t.name=="Celestial Crystal Balance"),Is.False);
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("Companion Nameplate"));
             Assert.That(Object.FindAnyObjectByType<HomeScreen>().CollectionView.TrainingView.IsOpen, Is.True);
@@ -47,15 +48,16 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return LoadScene(HomePath);
             var hub = Object.FindFirstObjectByType<HomeHubScreen>();
-            var settings = Object.FindFirstObjectByType<AevarethSettingsPanel>();
-            Button launch = FindButton("PresentationSettingsButton");
+            var settings=SceneComponent<CommerceHost>();
+            Button launch=CurrentVisibleUi<Button>("PresentationSettingsButton");
             yield return Click(launch);
             Assert.That(settings.IsOpen, Is.True);
+            Assert.That(CurrentVisibleUi<Text>("Settings Title").text,Is.EqualTo("Settings"));
             yield return UiAuditRecorder.Capture("home-settings-open");
             hub.ShowSanctuary();
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(FindButton("Rest_flampio", false).interactable, Is.False);
-            yield return Click(FindButton("SettingsCloseButton"));
+            yield return Click(CurrentVisibleUi<Button>("Close Settings"));
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(launch.gameObject));
             yield return CaptureFarmIfRequested("rpg-sanctuary-native");
         }

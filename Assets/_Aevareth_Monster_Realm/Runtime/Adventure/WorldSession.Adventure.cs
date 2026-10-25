@@ -1,0 +1,193 @@
+using System;
+using System.Collections.Generic;
+namespace Aevareth.Adventure
+{
+    /// <summary>Authored choices, evidence, camps and earned postgame share the existing immutable progress transaction.</summary>
+    public sealed partial class WorldSession
+    {
+        private RealmAdventureCatalog _adventureCatalog;
+        private CommerceCatalog _adventureCommerce;
+        private readonly Dictionary<string,MapDefinition> _adventureMaps=new Dictionary<string,MapDefinition>(StringComparer.Ordinal);
+        private string _adventureResponseId,_adventureResponse;
+        private RealmAdventureCatalog AdventureCatalog=>_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
+        public bool PostgameUnlocked=>PostgameRules.MainAdventureComplete(Progress)&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
+        public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
+        public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
+        private bool AdventureFail(string id,string text){_adventureResponseId=id;_adventureResponse=text;return CommerceFail(text);}
+
+        public bool TryInitializeAdventure(RealmAdventureCatalog catalog,CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters)
+        {
+            if(catalog==null||catalog.Activities==null||catalog.Chapters==null||commerce==null||!commerce.IsValid)return CommerceFail("The adventure catalog is unavailable. Your save is preserved.");
+            _adventureCatalog=catalog;_adventureCommerce=commerce;_recoveryStarter=starterId;_recoveryCatalog=monsters;
+            if(HasPendingBattle||Encounter!=null||IsTravelling)return true;
+            var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
+            if(!TryInitializePrisms(commerce,active.Element))return false;
+            const string marker="adventure-system-initialized";
+            if(Progress.HasStoryFlag(marker))return true;
+            var updated=Progress.Copy();updated.GrantStoryFlag(marker);
+            if(!PostgameRules.IsLegacy(updated))updated.GrantStoryFlag(AdventureFlags.Initialized);
+            return CommitCommerce(updated);
+        }
+        public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
+        {
+            if(map==null||node==null)return null;_adventureMaps[map.Id]=map;
+            var catalog=AdventureCatalog;var activity=catalog!=null?(!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id)):null;
+            if(activity==null||activity.MapId!=map.Id||activity.NodeId!=node.Id)return null;
+            return activity.Kind==AdventureKind.Camp||!IsAdventureComplete(activity.Id)?activity:null;
+        }
+        public string AdventureActivityError(AdventureActivity activity)
+        {
+            if(activity==null)return "This discovery is unavailable.";
+            if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
+            if(activity.Kind==AdventureKind.Epilogue)return CanBeginEpilogue(AdventureCatalog)?string.Empty:"Unite all ten guardians and finish the Lanterns story before the Home epilogue.";
+            if(activity.Postgame&&!PostgameUnlocked)return "Finish the Concord Home epilogue first.";
+            if(!PostgameRules.HasFlags(Progress,activity.RequiredFlags))return "Follow the earlier clues in this investigation first.";
+            if(Progress.CurrentMapId!=activity.MapId||Progress.GetCurrentNodeId(activity.MapId)!=activity.NodeId)return "Explore this location before resolving its discovery.";
+            if(_adventureMaps.TryGetValue(activity.MapId,out var map))
+            {
+                var node=AdventureNode(map,activity.NodeId);
+                if(node==null||!IsWorldUnlocked(map)||!IsUnlocked(map,node))return node==null?"This location is unavailable.":GetLockedReason(map,node);
+            }
+            else return "Open this location on its world map first.";
+            return string.Empty;
+        }
+        public bool TryResolveAdventureActivity(RealmAdventureCatalog catalog,string activityId,string choiceId,string starterId,MonsterDefinition[] monsters,string transactionId)
+        {
+            _adventureResponseId=activityId;_adventureResponse=string.Empty;
+            if(catalog==null||catalog!=AdventureCatalog)return AdventureFail(activityId,"Use the current authored adventure catalog.");
+            var activity=catalog.FindActivity(activityId);if(activity==null)return AdventureFail(activityId,"This activity is unavailable.");
+            string operation="adventure:"+activityId+":"+choiceId;
+            if(!CheckCommerceReceipt(transactionId,operation,out bool done))return AdventureFail(activityId,LastError);
+            if(done){_adventureResponse="Your choice is already saved.";return true;}
+            if(IsAdventureComplete(activityId)&&activity.Kind!=AdventureKind.Camp)
+            {
+                if(!Progress.HasStoryFlag(AdventureFlags.Choice(activityId,choiceId)))return AdventureFail(activityId,"Your earlier choice is permanently saved.");
+                _adventureResponse="Your choice is already saved.";LastError=string.Empty;return true;
+            }
+            string error=AdventureActivityError(activity);if(error.Length>0)return AdventureFail(activityId,error);
+            AdventureChoice choice=null;if(activity.Choices!=null)foreach(var candidate in activity.Choices)if(candidate!=null&&candidate.Id==choiceId){choice=candidate;break;}
+            if(choice==null)return AdventureFail(activityId,"Choose one of this activity's available actions.");
+            if(!PostgameRules.HasFlags(Progress,choice.RequiredFlags))return AdventureFail(activityId,"Find the evidence for this approach first.");
+            if(!choice.Correct)return AdventureFail(activityId,string.IsNullOrWhiteSpace(choice.Response)?"The mechanism stays still. Review the clues and try another approach.":choice.Response);
+            if(activity.RewardCoins<0||activity.RewardExperience<0)return AdventureFail(activityId,"This activity's rewards need configuration.");
+            var updated=Progress.Copy();
+            if(activity.Kind==AdventureKind.Camp)
+            {
+                ApplyEarnedCatchUp(updated,starterId,monsters);
+                foreach(var monster in GetOwnedMonsters(starterId,monsters))
+                {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.SetRecovery(monster.Id,RecoveryNow,0,false);}
+                MapElement element=_adventureMaps.TryGetValue(activity.MapId,out var campMap)?campMap.Element:MapElement.Grass;
+                long total=PrismTotal(updated,_adventureCommerce);int supply=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
+                if(supply>0&&!updated.ChangeItem(ItemIds.Prism(element),supply))return AdventureFail(activityId,"The camp supply could not be stored.");
+            }
+            else
+            {
+                updated.AddCoins(activity.RewardCoins);
+                var active=GetActiveMonster(starterId,monsters);if(active==null)return AdventureFail(activityId,"Choose an owned companion.");
+                updated.AddMonsterExperience(active.Id,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
+                if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
+                {
+                    if(grant==null||grant.Count<0||_adventureCommerce?.FindItem(grant.ItemId)==null)return AdventureFail(activityId,"This activity has an invalid configured reward.");
+                    updated.GrantRewardItem(grant.ItemId,grant.Count);
+                }
+            }
+            if(choice.GrantedFlags!=null)foreach(string flag in choice.GrantedFlags)
+            {if(string.IsNullOrWhiteSpace(flag))return AdventureFail(activityId,"This choice needs a valid saved flag.");updated.GrantStoryFlag(flag);}
+            if(_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var sourceMap))
+            {var node=AdventureNode(sourceMap,activity.NodeId);if(node!=null)updated.Complete(sourceMap,node);}
+            updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
+            if(activity.Kind==AdventureKind.Epilogue)updated.GrantStoryFlag(AdventureFlags.EpilogueDone);
+            updated.RecordCommerceReceipt(transactionId,operation);
+            if(!CommitCommerce(updated))return AdventureFail(activityId,LastError);
+            _adventureResponse=choice.Response;RecoveryRevision++;return true;
+        }
+        public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&PostgameRules.MainAdventureComplete(Progress)&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
+        public bool TryCompleteEpilogue(RealmAdventureCatalog catalog,string transactionId)
+        {
+            if(PostgameUnlocked)return true;
+            if(!CanBeginEpilogue(catalog))return CommerceFail("Complete the ten-realm story before gathering at Home.");
+            if(catalog.Activities!=null)foreach(var activity in catalog.Activities)if(activity!=null&&activity.Kind==AdventureKind.Epilogue)
+                foreach(var choice in activity.Choices)if(choice!=null&&choice.Correct)return TryResolveAdventureActivity(catalog,activity.Id,choice.Id,_recoveryStarter,_recoveryCatalog,transactionId);
+            return CommerceFail("The authored Home epilogue is unavailable.");
+        }
+        public bool TryBeginAdventureChallenge(RealmAdventureCatalog catalog,string challengeId,MapDefinition[] maps,MonsterDefinition[] monsters,string starterId)
+        {
+            if(catalog==null||!PostgameUnlocked)return CommerceFail("Complete the Concord Home epilogue before entering postgame.");
+            if(!CanManageCommerce())return false;
+            var challenge=catalog.FindChallenge(challengeId);if(challenge==null||!PostgameRules.HasFlags(Progress,challenge.RequiredFlags))return CommerceFail("Complete this challenge's investigations and earlier floors first.");
+            MapDefinition map=null;if(maps!=null)foreach(var candidate in maps)if(candidate!=null&&candidate.Id==challenge.MapId){map=candidate;break;}
+            var node=AdventureNode(map,challenge.NodeId);if(map==null||node==null||!IsWorldUnlocked(map)||!IsUnlocked(map,node))return CommerceFail("This challenge's world or location is unavailable.");
+            var active=GetActiveMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("Rest an owned companion before entering this challenge.");
+            MonsterDefinition enemy=node.TrainerMonster;
+            if(node.Trigger==NodeTrigger.Wild)enemy=node.WildPool!=null&&node.WildPool.Length>0?node.WildPool[0]:map.EncounterPool!=null&&map.EncounterPool.Length>0?map.EncounterPool[0]:null;
+            if(enemy==null||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
+            var updated=Progress.Copy();updated.CurrentMapId=map.Id;updated.SetCurrentNode(map.Id,node.Id);
+            if(!CommitCommerce(updated))return false;
+            _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
+        }
+        public bool TryClaimCodexRewards(CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters,string transactionId)
+        {
+            if(!CanManageCommerce()||commerce==null||!commerce.IsValid)return false;
+            const string operation="adventure-codex-rewards";if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
+            int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();int[] thresholds={10,25,50},coins={100,250,500},prisms={5,10,20};
+            for(int i=0;i<thresholds.Length;i++)if(count>=thresholds[i]&&!updated.HasCommerceClaim("codex-owned-"+thresholds[i]))
+            {
+                updated.AddCoins(coins[i]);
+                for(int j=0;j<prisms[i];j++)if(!updated.ChangeItem(ItemIds.Prism(Elements.All[j%Elements.All.Count]),1))return CommerceFail("Make room for your Codex reward, then claim again.");
+                updated.ClaimCommerce("codex-owned-"+thresholds[i]);updated.GrantStoryFlag("adventure-codex-"+thresholds[i]);
+            }
+            updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
+        }
+        private string AdventureNodeLockedReason(MapDefinition map,MapNodeDefinition node)
+        {
+            if(map==null||node==null)return string.Empty;_adventureMaps[map.Id]=map;
+            if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!(node.Id=="guardian"&&PostgameRules.IsLegacy(Progress)))
+                if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
+            return string.Empty;
+        }
+        private string AdventureWorldLockedReason(MapDefinition map)
+        {
+            if(map!=null&&map.Id=="emberfall-peaks"&&Progress.HasStoryFlag(AdventureFlags.Initialized)&&!PostgameRules.IsLegacy(Progress)&&
+                (!Progress.HasStoryFlag("lanterns-beacon-restored")||!Progress.HasStoryFlag("lanterns-homecoming")||!Progress.HasStoryFlag("sanctuary-epilogue")))
+                return "Restore Mira's beacon, share the Lanterns homecoming with Lira, and rest at Home before following the road to Emberfall.";
+            return string.Empty;
+        }
+        private bool ApplyAdventureBattleResult(WorldProgress updated,EncounterContext encounter,BattleState battle,bool victory,bool captured)
+        {
+            if(!victory||encounter==null)return true;
+            var catalog=AdventureCatalog;if(catalog?.Challenges==null)return true;
+            foreach(var challenge in catalog.Challenges)
+            {
+                if(challenge==null||challenge.MapId!=encounter.Map.Id||challenge.NodeId!=encounter.Node.Id)continue;
+                if(challenge.Legendary&&!captured)return true;
+                string claim="adventure-challenge-"+challenge.Id;
+                updated.GrantStoryFlag(AdventureFlags.Done(challenge.Id));
+                if(!updated.HasCommerceClaim(claim))
+                {
+                    int amount=challenge.Superboss?10:challenge.Legendary?5:challenge.Champion?3:2+Math.Max(0,challenge.TowerFloor)/5;
+                    string prism=ItemIds.Prism(encounter.Map.Element);int capacity=int.MaxValue-updated.GetItemCount(prism);int grant=Math.Min(capacity,amount);
+                    if(grant>0)updated.ChangeItem(prism,grant);if(grant<amount)updated.AddCoins((int)Math.Min(int.MaxValue,(long)(amount-grant)*GameBalance.Current.PrismPrice));
+                    updated.ClaimCommerce(claim);
+                }
+                return true;
+            }
+            return true;
+        }
+        private static MapNodeDefinition AdventureNode(MapDefinition map,string id)
+        {if(map?.Nodes!=null)foreach(var node in map.Nodes)if(node!=null&&node.Id==id)return node;return null;}
+        private string AdventureObjective()
+        {
+            var catalog=AdventureCatalog;
+            if(PostgameUnlocked)
+            {
+                if(catalog?.Challenges!=null)foreach(var c in catalog.Challenges)if(c!=null&&c.TowerFloor>0&&!IsAdventureComplete(c.Id))return "The Concord endures · "+c.Title+" awaits in the Battle Tower. Champion and legendary investigations are available in your Journal.";
+                return "The Concord endures · challenge the remaining champions, complete legendary investigations and meet the optional Concord superboss.";
+            }
+            if(PostgameRules.MainAdventureComplete(Progress))return "Ten voices, one home · gather at Home to hear the Concord epilogue with your companions.";
+            if(Progress.HasStoryFlag(AdventureFlags.Initialized)&&catalog?.Chapters!=null)
+                foreach(var chapter in catalog.Chapters)if(chapter!=null&&chapter.MapId==Progress.CurrentMapId&&chapter.MainActivityIds!=null)
+                    foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return chapter.Title+" · "+activity.Title+". Follow its clue in the Journey Journal.";}
+            return CampaignJournal.Objective(Progress);
+        }
+    }
+}

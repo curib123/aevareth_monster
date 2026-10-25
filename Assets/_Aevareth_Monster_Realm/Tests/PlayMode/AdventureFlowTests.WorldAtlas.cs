@@ -21,7 +21,7 @@ namespace Aevareth.Tests.PlayMode
         private Action _restoreAtlasPreferences;
 
         [UnityTest]
-        public IEnumerator WorldAtlasCompanionsPreserveTheManuallyPannedCamera()
+        public IEnumerator WorldAtlasJournalPreservesTheManuallyPannedCamera()
         {
             yield return LoadScene(MapPath);
             var atlas=SceneComponent<WorldSelectionView>();
@@ -29,11 +29,22 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Vector2 camera=atlas.Scroll.content.anchoredPosition;
             MapDefinition inspected=atlas.InspectedMap;
-            string saved=File.ReadAllText(WorldPath);
-            yield return Click(FindButton("WorldSelectionCompanionsButton"));
-            yield return Click(FindButton("CloseCompanionsButton"));
+            string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
+            Vector2 avatar=atlas.AvatarPosition;
+            yield return Click(FindButton("Realm Journal Button"));
+            Assert.That(CurrentMapScreen().IsModalOpen,Is.True);
+            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return Click(VisibleLegacyRouteRealmCloseButton());
+            yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Closing the Journal must restore the same atlas.");
+            yield return WaitFor(()=>FindButton("Realm Journal Button",false).isActiveAndEnabled&&FindButton("Realm Journal Button",false).IsInteractable(),
+                "The Journal's closing-frame guard must restore its native button before focus is checked.");
             Assert.That(atlas.Scroll.content.anchoredPosition,Is.EqualTo(camera));
             Assert.That(atlas.InspectedMap,Is.SameAs(inspected));
+            Assert.That(atlas.AvatarPosition,Is.EqualTo(avatar));
+            yield return WaitFor(()=>EventSystem.current.currentSelectedGameObject==FindButton("Realm Journal Button").gameObject,
+                "Journal close must restore keyboard focus after the closing-frame input guard.");
+            Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
 
@@ -204,7 +215,7 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator PrepareLiveWorldUnlock()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute:true);
             WorldMapScreen screen=CurrentMapScreen();
             WorldSession session=AppRoot.Instance.World;
             MapDefinition map=screen.CurrentMap;

@@ -6,11 +6,11 @@ namespace Aevareth.Adventure
     [Serializable]
     public sealed class ItemBattleCheckpoint
     {
-        public string mapId,nodeId,enemyId,companionId,starterId;
+        public string mapId,nodeId,enemyId,companionId,starterId,encounterId;
         public BattleSnapshot state;
-        public bool IsValid => Token(mapId)&&Token(nodeId)&&Token(enemyId)&&Token(companionId)&&Token(starterId)&&state!=null&&state.IsValid;
+        public bool IsValid => Token(mapId)&&Token(nodeId)&&Token(enemyId)&&Token(companionId)&&Token(starterId)&&state!=null&&state.IsValid&&(state.version==1||Token(encounterId));
         private static bool Token(string value) => !string.IsNullOrEmpty(value)&&value.Length<=128;
-        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,state=state?.Copy()};
+        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,encounterId=encounterId,state=state?.Copy()};
     }
     [Serializable]
     public sealed class BattleFighterSnapshot
@@ -36,14 +36,29 @@ namespace Aevareth.Adventure
         internal BattleMoveSnapshot Copy() => new BattleMoveSnapshot{id=id,uses=uses,cooldown=cooldown};
     }
     [Serializable]
+    public sealed class BattleStatsSnapshot
+    {
+        public int hp,offence,defence;public float critical;
+        public bool IsValid=>hp>0&&offence>0&&defence>=0&&!float.IsNaN(critical)&&!float.IsInfinity(critical)&&critical>=0&&critical<=.5f;
+        internal MonsterStats Stats=>new MonsterStats(hp,offence,defence,critical);
+        internal BattleStatsSnapshot Copy()=>(BattleStatsSnapshot)MemberwiseClone();
+        internal static BattleStatsSnapshot From(MonsterStats stats)=>new BattleStatsSnapshot{hp=stats.MaxHp,offence=stats.Offence,defence=stats.Defence,critical=stats.CriticalChance};
+    }
+    [Serializable]
     public sealed class BattleSnapshot
     {
-        public int version=1,seed,randomPosition,turn,playerLevel,enemyLevel,enemySkillSeed;
+        public int version=2,seed,randomPosition,turn,playerLevel,enemyLevel,enemySkillSeed;
+        public int strategy,difficultyTier,rarity;
+        public float captureResistance=1;
+        public bool legendary;
+        public BattleStatsSnapshot playerStats,enemyStats;
+        public CombatRuleSnapshot rules;
         public bool trainer;
         public string message;
         public BattleFighterSnapshot player,enemy;
         public BattleMoveSnapshot[] playerMoves,enemyMoves;
-        public bool IsValid => version==1&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
+        public bool IsValid => (version==1||version==2)&&
+            (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.IsValid&&enemy!=null&&enemy.IsValid&&ValidMoves(playerMoves,4)&&ValidMoves(enemyMoves,0);
         private static bool ValidMoves(BattleMoveSnapshot[] moves,int required)
         {
@@ -54,7 +69,7 @@ namespace Aevareth.Adventure
         }
         public BattleSnapshot Copy()
         {
-            var copy=(BattleSnapshot)MemberwiseClone();copy.player=player?.Copy();copy.enemy=enemy?.Copy();
+            var copy=(BattleSnapshot)MemberwiseClone();copy.player=player?.Copy();copy.enemy=enemy?.Copy();copy.playerStats=playerStats?.Copy();copy.enemyStats=enemyStats?.Copy();copy.rules=rules?.Copy();
             copy.playerMoves=CopyMoves(playerMoves);copy.enemyMoves=CopyMoves(enemyMoves);return copy;
         }
         private static BattleMoveSnapshot[] CopyMoves(BattleMoveSnapshot[] source)
@@ -96,7 +111,7 @@ namespace Aevareth.Adventure
             switch(item.Effect)
             {
                 case ItemEffect.Heal:return PlayerHp<=0?"This potion cannot revive a fainted monster.":PlayerHp>=PlayerMaxHp?"Your companion already has full HP.":string.Empty;
-                case ItemEffect.Capture:return _isTrainer?"A trainer's companion cannot be captured.":string.Empty;
+                case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":string.Empty;
                 case ItemEffect.Empower:return GetStatusTurns(false,StatusKind.Empower)>0?"Empower is already active.":string.Empty;
                 case ItemEffect.Weaken:return GetStatusTurns(true,StatusKind.Weaken)>0?"Weaken is already active.":string.Empty;
                 default:return "This item is unavailable.";
@@ -106,7 +121,7 @@ namespace Aevareth.Adventure
         {
             if(ItemUseError(item).Length>0)return false;
             if(item.Effect==ItemEffect.Capture)
-            { ResolveCapture(Math.Min(.95,CaptureChance+item.Percent/100.0));return true; }
+            { ResolveCapture(PrismChance(item.PrismElement));return true; }
             BeginTurn();LastMessage=_player.Name+" used "+item.DisplayName+".";
             if(item.Effect==ItemEffect.Heal)
             {
@@ -140,6 +155,8 @@ namespace Aevareth.Adventure
         {
             return new BattleSnapshot{seed=_random.Seed,randomPosition=_random.Position,turn=TurnNumber,playerLevel=PlayerLevel,enemyLevel=EnemyLevel,enemySkillSeed=EnemySkillSeed,
                 trainer=_isTrainer,message=LastMessage,player=SnapshotFighter(_player),enemy=SnapshotFighter(_enemy),
+                strategy=(int)Strategy,difficultyTier=DifficultyTier,rarity=EnemyRarity,captureResistance=CaptureResistance,legendary=Legendary,
+                playerStats=BattleStatsSnapshot.From(_player.Stats),enemyStats=BattleStatsSnapshot.From(_enemy.Stats),rules=_rules.Copy(),
                 playerMoves=SnapshotMoves(Skills,_playerUses,_playerCooldowns),enemyMoves=SnapshotMoves(_enemySkills,_enemyUses,_enemyCooldowns)};
         }
         private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone()};
@@ -149,7 +166,12 @@ namespace Aevareth.Adventure
         {
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
             var skills=new List<BattleSkill>();foreach(var move in state.playerMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved battle move is unavailable.");skills.Add(skill);}
-            var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,stats.MaxHp),stats,skills,null,state.enemySkillSeed);
+            var enemyEquipment=new List<BattleSkill>();foreach(var move in state.enemyMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved enemy move is unavailable.");enemyEquipment.Add(skill);}
+            MonsterStats frozen=state.version>=2?state.playerStats.Stats:stats;
+            var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,frozen.MaxHp),frozen,skills,null,state.enemySkillSeed,
+                state.version>=2?(MonsterStats?)state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default),
+                state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.legendary,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true);
+            if(state.version>=2)battle.EnemyRarity=state.rarity;
             RestoreFighter(state.player,battle._player);RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.playerMoves,battle.Skills,battle._playerUses,battle._playerCooldowns);RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses,battle._enemyCooldowns);
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;

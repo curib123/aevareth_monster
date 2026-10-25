@@ -19,21 +19,20 @@ namespace Aevareth.Adventure
         public BattleState CreateBattle(string starterId, MonsterDefinition[] catalog, int seed)
         {
             if(Encounter!=null && ReferenceEquals(Encounter,_activeBattleEncounter) && _activeBattle!=null) return _activeBattle;
+            if(HasPendingBattle)throw new InvalidOperationException("Resume the saved battle before creating another encounter.");
             if (!TryUpdateRecovery(starterId, catalog)) throw new InvalidOperationException(LastError);
             var monster = GetActiveMonster(starterId, catalog);
-            if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))
-                throw new InvalidOperationException(LastError);
-            WorldProgress assigned = Progress.Copy();
-            assigned.MaterializeSkills(monster);
+            if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))throw new InvalidOperationException(LastError);
+            WorldProgress assigned = Progress.Copy();assigned.MaterializeSkills(monster);
             assigned.SetRecovery(monster.Id, RecoveryNow, assigned.RecoveryFraction(monster.Id), true);
-            if (!TrySave(assigned)) throw new InvalidOperationException(LastError);
-            Progress = assigned;
-            _committedItemBattle=null;
-            _activeBattleEncounter=Encounter;
-            _activeBattle = new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
-                Progress.GetMonsterLevel(monster.Id), Encounter.Level, Progress.GetMonsterHp(monster),
-                Progress.GetMonsterStats(monster), Progress.GetEquippedSkills(monster), Progress.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id));
-            return _activeBattle;
+            var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
+                assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
+                assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
+                GameBalance.Current.EnemyStats(Encounter.Enemy,Encounter.Level,Encounter.Node.Strategy,Encounter.Node.DifficultyTier),Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
+            assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
+            if(!assigned.PendingItemBattle.IsValid)throw new InvalidOperationException("This encounter cannot be checkpointed safely.");
+            if(!TrySave(assigned,battleCheckpoint:true))throw new InvalidOperationException(LastError);
+            Progress=assigned;_committedItemBattle=null;_activeBattleEncounter=Encounter;_activeBattle=pending;return pending;
         }
         public bool ResolveBattle(BattleState battle)
         {

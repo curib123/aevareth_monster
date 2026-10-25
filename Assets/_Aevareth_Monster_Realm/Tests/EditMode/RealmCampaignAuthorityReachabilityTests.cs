@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>Authority/graph oracle: actual choices, travel, node completion and milestone APIs; battle victories are supplied, not balance-tested.</summary>
+    public sealed class RealmCampaignAuthorityReachabilityTests
+    {
+        private WorldSession _world;private RealmAdventureCatalog _catalog;private CommerceCatalog _commerce;
+        private MapDefinition[] _maps;private MonsterDefinition[] _monsters;
+        private const string Starter="leafkit";
+        private string _preferredRoute;
+        private static readonly string[] OriginalMain={"arrival","keeper","path-brook","wild-meadow","path-bridge","wild-canopy","lorekeeper","wild-ruins","path-rise","sentinel","shrine","guardian"};
+
+        [TestCase("route-a")][TestCase("route-b")][Timeout(120000)]
+        public void FreshCampaignOracleReachesAllOriginalGuardiansAndTheStrictNineFlagFinaleThroughActivityPredispatch(string preferredRoute)
+        {
+            _preferredRoute=preferredRoute;
+            _catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
+            Assert.That(_catalog,Is.Not.Null,"Run the guarded realm content builder before the authored authority journey.");
+            Assert.That(_commerce,Is.Not.Null);
+            _maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
+            _monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(g=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            _world=new WorldSession(); // In-memory validation state; never a player's persistent path.
+            Assert.That(_world.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters),Is.True,_world.LastError);
+            Assert.That(_world.Progress.HasStoryFlag(AdventureFlags.Initialized),Is.True);
+            for(int index=0;index<_maps.Length;index++)
+            {
+                var map=_maps[index];Assert.That(_world.IsWorldUnlocked(map),Is.True,_world.GetWorldLockedReason(map));
+                _world.SelectMap(map);Assert.That(_world.Progress.CurrentMapId,Is.EqualTo(map.Id));
+                RunChapter(map);
+                Assert.That(_world.Progress.HasCompleted(map.Id,"guardian"),Is.True,map.Id);
+                foreach(var quest in _catalog.Quests.Where(q=>q.MapId==map.Id&&!q.Optional))
+                    Assert.That(quest.ActivityIds.All(_world.IsAdventureComplete),Is.True,"Common quest completion: "+quest.Id);
+                string unchosen=preferredRoute=="route-a"?"route-b":"route-a";
+                Assert.That(_world.IsAdventureComplete(map.Id+"-"+unchosen),Is.False,"An unavailable witness is not required or fabricated.");
+                if(index==1)RestoreLanternStory();
+            }
+            var astral=_maps.Last();VisitRequired(astral,"world-passage");
+            Assert.That(_world.TryUsePortal(astral,Node(astral,"world-passage"),_maps[0]),Is.True,_world.LastError);
+            foreach(string world in RealmAdventureContent.WorldIds)Assert.That(_world.Progress.HasCompleted(world,"guardian"),Is.True,world);
+            foreach(string flag in PostgameRules.FinalStoryFlags)Assert.That(_world.Progress.HasStoryFlag(flag),Is.True,flag);
+            Assert.That(PostgameRules.MainAdventureComplete(_world.Progress),Is.True);
+            Assert.That(_world.CanBeginEpilogue(_catalog),Is.True);
+            Assert.That(_world.PostgameUnlocked,Is.False,"The Home epilogue is still an explicit final acceptance.");
+        }
+
+        private void RunChapter(MapDefinition map)
+        {
+            RealmChapter chapter=_catalog.Chapters.Single(c=>c.MapId==map.Id);
+            for(int pass=0;pass<100&&!_world.Progress.HasCompleted(map.Id,"guardian");pass++)
+            {
+                int before=_world.Progress.StoryFlags.Count+_world.Progress.CompletedNodes.Count;
+                foreach(string id in OriginalMain)
+                {var node=Node(map,id);if(!_world.Progress.HasCompleted(map.Id,id)&&_world.IsUnlocked(map,node))TryWalk(map,id);}
+                foreach(string id in chapter.MainActivityIds)
+                {
+                    var activity=_catalog.FindActivity(id);
+                    if(!_world.IsAdventureComplete(id)&&Ready(activity))TryWalk(map,activity.NodeId);
+                    if(id==map.Id+"-main-2"&&_world.IsAdventureComplete(id)&&!_world.IsAdventureComplete(map.Id+"-"+_preferredRoute))
+                    {var witness=_catalog.FindActivity(map.Id+"-"+_preferredRoute);if(Ready(witness))TryWalk(map,witness.NodeId);}
+                }
+                foreach(var node in map.Nodes.Where(n=>n.Id.Contains("-act-")&&n.Trigger==NodeTrigger.Trainer))
+                    if(!_world.Progress.HasCompleted(map.Id,node.Id)&&_world.IsUnlocked(map,node))TryWalk(map,node.Id);
+                if(_world.IsUnlocked(map,Node(map,"guardian")))TryWalk(map,"guardian");
+                if(_world.Progress.HasCompleted(map.Id,"guardian"))return;
+                Assert.That(_world.Progress.StoryFlags.Count+_world.Progress.CompletedNodes.Count,Is.GreaterThan(before),
+                    "Authority journey stalled in "+map.Id+". Next: "+string.Join(", ",chapter.MainActivityIds.Where(id=>!_world.IsAdventureComplete(id)).Take(5))+". "+_world.LastError);
+            }
+            Assert.That(_world.Progress.HasCompleted(map.Id,"guardian"),Is.True,map.Id+" did not finish within its bounded state traversal.");
+        }
+
+        private void RestoreLanternStory()
+        {
+            var forest=_maps[0];var coast=_maps[1];
+            _world.SelectMap(coast);VisitRequired(coast,"echo-pearl");
+            _world.SelectMap(forest);VisitRequired(forest,"keeper");VisitRequired(forest,"heart-tree");VisitRequired(forest,"root-warden");VisitRequired(forest,"hidden-root");
+            _world.SelectMap(coast);VisitRequired(coast,"keeper");
+            _world.SelectMap(forest);VisitRequired(forest,"keeper");
+            Assert.That(_world.TryRecordHomeRest(Starter,_monsters),Is.True,_world.LastError);
+            foreach(string flag in PostgameRules.FinalStoryFlags.Where(f=>f!="concord-homecoming"))Assert.That(_world.Progress.HasStoryFlag(flag),Is.True,flag);
+        }
+        private bool Ready(AdventureActivity activity)=>activity!=null&&activity.RequiredFlags.All(_world.Progress.HasStoryFlag)&&
+            activity.Choices.Any(c=>c.Correct&&c.RequiredFlags.All(_world.Progress.HasStoryFlag));
+        private void VisitRequired(MapDefinition map,string node)=>Assert.That(TryWalk(map,node),Is.True,map.Id+"/"+node+": "+_world.LastError);
+
+        private bool TryWalk(MapDefinition map,string target)
+        {
+            var start=_world.GetCurrentNode(map);if(start==null)return false;
+            var queue=new Queue<string>();var previous=new Dictionary<string,string>(StringComparer.Ordinal){{start.Id,null}};queue.Enqueue(start.Id);
+            while(queue.Count>0&&!previous.ContainsKey(target))
+            {
+                string from=queue.Dequeue();foreach(string id in Node(map,from).NeighborNodeIds)
+                {
+                    if(previous.ContainsKey(id))continue;var next=Node(map,id);
+                    if(next.Trigger==NodeTrigger.Portal&&id!=target)continue;
+                    if(!_world.IsNodeVisible(map,next)||(!_world.Progress.HasCompleted(map.Id,id)&&!_world.IsUnlocked(map,next)))continue;
+                    previous.Add(id,from);queue.Enqueue(id);
+                }
+            }
+            if(!previous.ContainsKey(target))return false;
+            var route=new List<string>();for(string cursor=target;cursor!=start.Id;cursor=previous[cursor])route.Add(cursor);route.Reverse();
+            if(route.Count==0){Dispatch(map,Node(map,target));return true;}
+            foreach(string id in route)
+            {
+                Assert.That(_world.TryBeginTravel(map,id),Is.True,map.Id+"/"+id+": "+_world.LastError);
+                Assert.That(_world.ArriveAtNode(),Is.True,_world.LastError);Dispatch(map,Node(map,id));
+            }
+            return true;
+        }
+        private void Dispatch(MapDefinition map,MapNodeDefinition node)
+        {
+            // Matches WorldMapScreen's new activity predispatch before the original node switch.
+            var activity=_world.GetAdventureActivity(map,node);
+            if(activity!=null)
+            {
+                if(_world.AdventureActivityError(activity).Length==0)
+                {
+                    var choice=activity.Choices.FirstOrDefault(c=>c.Id==_preferredRoute&&c.Correct&&c.RequiredFlags.All(_world.Progress.HasStoryFlag))??
+                        activity.Choices.FirstOrDefault(c=>c.Correct&&c.RequiredFlags.All(_world.Progress.HasStoryFlag));
+                    if(choice!=null)Assert.That(_world.TryResolveAdventureActivity(_catalog,activity.Id,choice.Id,Starter,_monsters,Guid.NewGuid().ToString("N")),Is.True,activity.Id+": "+_world.LastError);
+                }
+                return;
+            }
+            bool previouslyCompleted=_world.Progress.HasCompleted(map.Id,node.Id);
+            switch(_world.VisitNode(map,node.Id,19))
+            {
+                case NodeVisitResult.Dialogue:Assert.That(_world.CompleteNode(map,node),Is.True,_world.LastError);break;
+                case NodeVisitResult.Battle:
+                    if(previouslyCompleted){_world.CancelEncounter();break;}
+                    Assert.That(_world.TryBindEncounterCompanion(Starter,Starter,_monsters),Is.True,_world.LastError);
+                    Assert.That(_world.ResolveEncounter(true,false),Is.True,"Supplied victory milestone: "+map.Id+"/"+node.Id+": "+_world.LastError);break;
+                case NodeVisitResult.Locked:Assert.Fail(map.Id+"/"+node.Id+": "+_world.LastError);break;
+            }
+        }
+        private static MapNodeDefinition Node(MapDefinition map,string id)=>map.Nodes.Single(n=>n.Id==id);
+        private const string Root="Assets/_Aevareth_Monster_Realm";
+    }
+}

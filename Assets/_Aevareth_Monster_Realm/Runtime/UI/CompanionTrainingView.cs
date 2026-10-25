@@ -287,8 +287,13 @@ namespace Aevareth.UI
                 (stats.CriticalChance * 100f).ToString("0.#") + "%  ·  " + allocation.Critical + " invested"
             };
             for (int i = 0; i < _statValues.Length && i < values.Length; i++) _statValues[i].text = values[i];
-            for (int i = 0; i < _statButtons.Length; i++)
-                _statButtons[i].interactable = free > 0 && (i != (int)MonsterStat.Critical || stats.CriticalChance < .5f);
+            for(int i=0;i<_statButtons.Length;i++)
+            {
+                _statButtons[i].interactable=free>0&&(i!=(int)MonsterStat.Critical||stats.CriticalChance<.5f);
+                var row=_growthGroup.transform.Find("TrainingStat"+i);
+                var hint=row!=null?row.Find("TrainingStatHint"+i)?.GetComponent<Text>():null;
+                if(hint!=null)hint.text=NextStatPointHint((MonsterStat)i);
+            }
             _evolution.text = EvolutionSummary(_monster, level);
             _passive.text = "COMPANION PASSIVE\n" + PassiveRules.Description(_monster.Passive);
 
@@ -302,6 +307,8 @@ namespace Aevareth.UI
             {
                 BattleSkill move = i < equipped.Count ? equipped[i] : null;
                 _slotLabels[i].text = "SLOT " + (i + 1) + "  ·  " + (move?.DisplayName ?? "Empty");
+                var card=SkillCardPanel.Attach(_slotButtons[i]);
+                card.Show(move,SkillArtworkView.Resolve(move),move!=null?progress.GetSkillUses(_monster.Id,move):0,"Equipped · Slot "+(i+1),false,true);
                 _slotButtons[i].interactable = pending != null && (move == null || move.Id != pending.Id);
                 _slotButtons[i].GetComponent<Image>().color = _slotButtons[i].interactable ? Gold : new Color(.30f, .35f, .41f);
                 _slotLabels[i].color = _slotButtons[i].interactable ? Ivory : Muted;
@@ -328,12 +335,39 @@ namespace Aevareth.UI
                     "LOCKED · " + skill.Requirements.ToUpperInvariant();
                 row.State.color = _commercePresentation ? CommerceUi.Ink : learned ? Gold : unlocked ? Ivory : Muted;
                 row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + skill.UnlockLevel;
+                SkillCardPanel.Attach(row.Button).Show(skill,SkillArtworkView.Resolve(skill),learned?progress.GetSkillUses(_monster.Id,skill):-1,row.State.text,!learned&&!unlocked);
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
-                AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, learned, unlocked);
+                if(row.Button.GetComponent<SkillCardPanel>()==null)AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, learned, unlocked);
             }
             ApplyFilters();
             if (_commercePresentation) ApplyCommerceTraining();
+        }
+
+        // Preview the exact next saved allocation through the same curves as the authoritative transaction.
+        // Integer quantization can make a later point add zero now; never promise a fixed stat gain.
+        private string NextStatPointHint(MonsterStat stat)
+        {
+            if(_monster==null||_session==null)return string.Empty;
+            var progress=_session.Progress;int level=progress.GetMonsterLevel(_monster.Id);
+            var allocation=progress.GetAllocation(_monster.Id);var next=allocation;
+            switch(stat)
+            {
+                case MonsterStat.Offence:next.Offence=(int)Math.Min(int.MaxValue,(long)next.Offence+1);break;
+                case MonsterStat.Defence:next.Defence=(int)Math.Min(int.MaxValue,(long)next.Defence+1);break;
+                case MonsterStat.Hp:next.Hp=(int)Math.Min(int.MaxValue,(long)next.Hp+1);break;
+                case MonsterStat.Critical:next.Critical=(int)Math.Min(int.MaxValue,(long)next.Critical+1);break;
+            }
+            var before=progress.GetMonsterStats(_monster);var after=MonsterStats.For(_monster,level,next);
+            if(stat==MonsterStat.Critical)
+            {
+                float points=(after.CriticalChance-before.CriticalChance)*100f;
+                if(points==0)return "+0 pp now";
+                if(points>0&&points<.001f)return "<0.001 pp";
+                return (points>0?"+":string.Empty)+points.ToString("0.###")+" pp";
+            }
+            int delta=stat==MonsterStat.Offence?after.Offence-before.Offence:stat==MonsterStat.Defence?after.Defence-before.Defence:after.MaxHp-before.MaxHp;
+            return delta==0?"+0 now":(delta>0?"+":string.Empty)+delta;
         }
 
         private static string EvolutionSummary(MonsterDefinition monster, int level)
@@ -409,7 +443,7 @@ namespace Aevareth.UI
                     Action = button.transform.Find("Action").GetComponentInChildren<Text>(true),
                     Border = button.GetComponent<Image>(), Rune = button.transform.Find("Rune").GetComponent<Image>() };
                 // Both sources are generated assets; do not revive serialized legacy GUI art.
-                row.Rune.sprite = AevarethUiRuntime.ResolveTheme()?.FindSprite("rune_" + skill.Id);
+                row.Rune.sprite = SkillArtworkView.Resolve(skill);
                 if (row.Rune.sprite == null && _runeLibrary != null) row.Rune.sprite = _runeLibrary.Find(skill.Id);
                 row.Rune.enabled = row.Rune.sprite != null;
                 row.Rune.color = Color.white;

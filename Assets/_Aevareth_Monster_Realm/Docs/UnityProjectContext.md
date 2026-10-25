@@ -1,5 +1,51 @@
 # Unity project context
 
+## Ten-realm adventure, Prisms and shared skills, 2026-10-26
+
+The existing save authority now owns authored branching investigations/puzzles,
+three main acts per realm, 60 added trials and an earned Concord postgame. Catalog:
+785 activities/95 quests/225 puzzles/174 free camps;1,337 nodes preserve all 541 original
+IDs/positions/edges. Later worlds have 36→78campaign interactions. Map 4–12h targets
+assume 45–60min/day and remain unverified human pacing budgets, not measured hours.
+
+World schema 13 extends 12; profile 3 and permanent first journey remain unchanged.
+All battle commands checkpoint deterministic copies before publication. Frozen
+legacy stats/RNG/moves/planner/rules and encounter levels resume; accepted equipment
+does not reapply changed current evolution eligibility. Inventory Prisms replace
+free capture; ten elemental IDs work on legal wild targets, stock spends once,
+legacy Sigils exchange 1:1 to Land and explicit freeRest/Camps support a shared 3 floor.
+Full trusted reward stacks compensate in bounded coins. Choices, clue evidence,
+legacy story repairs, claims, postgame and Codex milestones share atomic saves.
+
+GameBalance Resources centralizes bounds, soft caps, damage, EXP and encounter
+ranges. Defaults 0.5 battle/0.08 quest EXP, unchanged thresholds; explicit free rest
+raises earlier owned companions to earned-realm floors without lowering saved EXP,
+allocations/seeds/equipment. New enemies equip 4 moves; Renewal's damage-relative
+heal limit eliminates measured new-battle sustain stalls. No ad/purchase gate.
+
+Shared SkillArtworkView/SkillCardPanel renders circular centered runes and actual
+uses in 2×2 equipped layouts. Starter uses a horizontal confirmable carousel. Native
+Journal/evidence/activity/Rest/Prism sheets reuse Gilded surfaces, responsive grids,
+safe portrait framing and current header/dock routes. Companion navigation remains
+retired. Fresh/returning storage initialization failures expose a retry without
+replaying completed onboarding.
+
+Final isolated evidence: 1449/1449EditMode;171PlayMode cases confirmed across a
+complete run(169/171)and scoped map/modal follow-up(17/17); no cases skipped/unverified.
+14,280 seeded fights, 0 stalls/illegal actions,100 capture pairs/2,400 probabilities/300 stat bounds.
+Windows64 Mono nondevelopment build 0 errors/487 warnings; validation launch
+remained alive without matched errors at25.16s. Physical/mobile/store,
+performance and human-duration certification remain unverified. All1278monster
+files and 2,512 original metas remain byte-identical; world/enum/save IDs and seven
+scene indices preserved. Main settings/active scene/player saves are not test targets.
+
+Use explicit RealmValidationPipeline.AuthorAll only in the disposable validation
+project/identity: rules→content→level tuning→UI; never import-author automatically.
+Run RealmBalanceAudit/RealmLoadoutPolicyAudit separately. See docs/realm-adventure.md,
+docs/realm-balance-and-prisms.md and docs/realm-adventure-verification.md. This section
+supersedes older schema 12/four-item/vertical-starter/1×4skill descriptions below.
+
+
 ## Commerce and shared Gilded UI, 2026-10-26
 
 The approved ten-screen proposal is implemented. Header bag opens real Inventory
@@ -11,7 +57,7 @@ milestones and all120moves/four slots. Starter Back is hidden/blocked. Codex mai
 Back/search/filters are retired; all50species, unknown concealment and known
 detail/form/back/skill inspection remain. Home/Adventure/Codex is the shared dock.
 
-World save schema12 extends11 with inventory, operation-bound receipts, reward
+World save schema 12 extends11 with inventory, operation-bound receipts, reward
 claims and an optional accepted item-battle checkpoint. Profile schema3 and
 first-journey permanence remain unchanged. Four configured items,250-coin
 eligible level-one monster products and first-completion item rewards use the

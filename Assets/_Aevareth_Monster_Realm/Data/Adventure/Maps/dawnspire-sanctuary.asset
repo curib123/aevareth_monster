@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Avel's Closed Garden
     Position: {x: 0.19275902, y: 0.17403607}
@@ -89,6 +95,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Marble Aqueduct
     Position: {x: 0.21484523, y: 0.24563533}
@@ -102,6 +114,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-travelers-petition-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/path-brook
@@ -117,6 +130,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Golden Orchard
     Position: {x: 0.43849593, y: 0.26578826}
@@ -130,6 +149,8 @@ MonoBehaviour:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
     - trail-wild-meadow-traveler-1
+    - adv-travelers-petition-resolution
+    - adv-mural-forgery-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: dawnspire-sanctuary/wild-meadow
@@ -146,7 +167,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
-    Level: 45
+    Level: 63
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Mirrorpool Bridge
     Position: {x: 0.47134548, y: 0.33202088}
@@ -174,6 +201,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Radiant Cloister
     Position: {x: 0.5471186, y: 0.4334967}
@@ -187,6 +220,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-treasure-cache-1
+    - adv-mural-forgery-resolution
+    - adv-aqueduct-garden-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: dawnspire-sanctuary/wild-canopy
@@ -203,7 +238,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
-    Level: 47
+    Level: 66
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Sanctuary's First Vow
     Position: {x: 0.6494652, y: 0.49496016}
@@ -217,6 +258,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: dawnspire-sanctuary/lorekeeper
@@ -234,6 +277,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Garden of Open Doors
     Position: {x: 0.78007066, y: 0.6151849}
@@ -247,6 +296,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
     - trail-sparring-wild-ruins-4
+    - adv-aqueduct-garden-resolution
+    - adv-shadow-archive-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: dawnspire-sanctuary/wild-ruins
@@ -263,7 +314,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
-    Level: 49
+    Level: 69
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Dawnlit Stair
     Position: {x: 0.6229673, y: 0.68287176}
@@ -291,6 +348,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Ivorygate Sentinel
     Position: {x: 0.56953055, y: 0.75276124}
@@ -303,6 +366,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
+    - adv-shadow-archive-resolution
+    - adv-hearing-keeper-evidence
     AllowReplay: 0
     RewardCoins: 75
     EventId: dawnspire-sanctuary/sentinel
@@ -318,7 +383,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     WildPool: []
-    Level: 51
+    Level: 71
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Lumen Fountain
     Position: {x: 0.7755028, y: 0.80816495}
@@ -331,6 +402,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-hearing-keeper-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/shrine
@@ -346,6 +418,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 45
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Dawnspire Guardian
     Position: {x: 0.60042506, y: 0.89055026}
@@ -358,6 +436,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-07-camp
+    - adv-concord-tower-17-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: dawnspire-sanctuary/guardian
@@ -373,9 +458,62 @@ MonoBehaviour:
       who arrive in shadow.
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     WildPool: []
-    Level: 53
+    Level: 72
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-1
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-conclusion
+    - adventure-complete-dawnspire-sanctuary-main-2
+    - adventure-complete-dawnspire-sanctuary-act-public-water-witness
+    - adventure-complete-dawnspire-sanctuary-act-public-water-record
+    - adventure-complete-dawnspire-sanctuary-act-public-water-approach
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
+    - adventure-complete-dawnspire-sanctuary-act-public-water-action
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
+    - adventure-complete-dawnspire-sanctuary-act-public-water-conclusion
+    - adventure-complete-dawnspire-sanctuary-main-3
+    - adventure-complete-dawnspire-sanctuary-act-open-council-witness
+    - adventure-complete-dawnspire-sanctuary-act-open-council-record
+    - adventure-complete-dawnspire-sanctuary-act-open-council-approach
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
+    - adventure-complete-dawnspire-sanctuary-act-open-council-action
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
+    - adventure-complete-dawnspire-sanctuary-act-open-council-conclusion
+    - adventure-complete-dawnspire-sanctuary-main-4
+    - adventure-complete-dawnspire-sanctuary-main-5
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Marble Walk
+    Title: 'The Garden Without Walls: The Evidence'
     Position: {x: 0.23262855, y: 0.198833}
     FieldPosition: {x: 0.23262855, y: 0.198833}
     Trigger: 0
@@ -385,6 +523,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-dawnspire-sanctuary-act-founders-gate-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-keeper-path-brook-1
@@ -400,8 +539,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Sunpetal Steps
+    Title: 'The Garden Without Walls: The First Road'
     Position: {x: 0.18104376, y: 0.21803308}
     FieldPosition: {x: 0.18104376, y: 0.21803308}
     Trigger: 0
@@ -411,6 +556,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    - adv-dawnspire-sanctuary-act-public-water-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-keeper-path-brook-2
@@ -426,8 +575,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Marble Walk
+    Title: Shelter before wild meadow
     Position: {x: 0.3171654, y: 0.28145382}
     FieldPosition: {x: 0.3171654, y: 0.28145382}
     Trigger: 0
@@ -437,7 +592,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-path-brook-wild-meadow-1
     QuestId: dawnspire-sanctuary-sigil
@@ -452,8 +607,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Marble Walk
+    Title: 'The Garden Without Walls: The Mechanism'
     Position: {x: 0.45334938, y: 0.2884682}
     FieldPosition: {x: 0.45334938, y: 0.2884682}
     Trigger: 0
@@ -463,6 +624,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-dawnspire-sanctuary-act-public-water-conclusion
+    - adv-dawnspire-sanctuary-act-open-council-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-wild-meadow-path-bridge-1
@@ -478,6 +641,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Sunpetal Steps
     Position: {x: 0.42446792, y: 0.31202194}
@@ -504,8 +673,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Marble Walk
+    Title: Shelter before wild canopy
     Position: {x: 0.56051475, y: 0.38062367}
     FieldPosition: {x: 0.56051475, y: 0.38062367}
     Trigger: 0
@@ -515,7 +690,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-path-bridge-wild-canopy-1
     QuestId: dawnspire-sanctuary-sigil
@@ -530,8 +705,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Marble Walk
+    Title: 'The Garden Without Walls: The Shared Resolution'
     Position: {x: 0.51159674, y: 0.4494881}
     FieldPosition: {x: 0.51159674, y: 0.4494881}
     Trigger: 0
@@ -541,6 +722,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-dawnspire-sanctuary-act-open-council-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-1
@@ -556,6 +738,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Sunpetal Steps
     Position: {x: 0.52148056, y: 0.46639282}
@@ -582,6 +770,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Cloister Path
     Position: {x: 0.5636731, y: 0.47663876}
@@ -608,6 +802,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Mirrorpool Terrace
     Position: {x: 0.6075927, y: 0.4843664}
@@ -634,6 +834,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Marble Walk
     Position: {x: 0.6886364, y: 0.5171118}
@@ -660,6 +866,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Sunpetal Steps
     Position: {x: 0.7260656, y: 0.5400244}
@@ -686,6 +898,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Cloister Path
     Position: {x: 0.7748405, y: 0.55509865}
@@ -712,8 +930,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Mirrorpool Terrace
+    Title: Shelter before wild ruins
     Position: {x: 0.7826838, y: 0.5839142}
     FieldPosition: {x: 0.7826838, y: 0.5839142}
     Trigger: 0
@@ -723,7 +947,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-4
     QuestId: dawnspire-sanctuary-sigil
@@ -738,8 +962,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Marble Walk
+    Title: 'The Garden Without Walls: The Last Promise'
     Position: {x: 0.73107266, y: 0.6400697}
     FieldPosition: {x: 0.73107266, y: 0.6400697}
     Trigger: 0
@@ -764,6 +994,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Sunpetal Steps
     Position: {x: 0.6694046, y: 0.6560804}
@@ -790,8 +1026,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Marble Walk
+    Title: Shelter before sentinel
     Position: {x: 0.5148391, y: 0.71281046}
     FieldPosition: {x: 0.5148391, y: 0.71281046}
     Trigger: 0
@@ -801,7 +1043,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-path-rise-sentinel-1
     QuestId: dawnspire-sanctuary-sigil
@@ -816,6 +1058,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Marble Walk
     Position: {x: 0.6402683, y: 0.7756953}
@@ -842,6 +1090,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Sunpetal Steps
     Position: {x: 0.72341883, y: 0.78620857}
@@ -868,8 +1122,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Marble Walk
+    Title: Shelter before guardian
     Position: {x: 0.6563803, y: 0.83265984}
     FieldPosition: {x: 0.6563803, y: 0.83265984}
     Trigger: 0
@@ -879,7 +1139,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: dawnspire-sanctuary/trail-shrine-guardian-1
     QuestId: dawnspire-sanctuary-sigil
@@ -894,6 +1154,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: dawnspire-sanctuary-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.3266082, y: 0.28178596}
@@ -922,6 +1188,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 48
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Marble Walk
     Position: {x: 0.4172618, y: 0.26881516}
@@ -948,6 +1220,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Sunpetal Steps
     Position: {x: 0.3959293, y: 0.2745859}
@@ -974,6 +1252,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Cloister Path
     Position: {x: 0.37295762, y: 0.27781802}
@@ -1000,6 +1284,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Mirrorpool Terrace
     Position: {x: 0.3499859, y: 0.28105015}
@@ -1026,6 +1316,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.53930604, y: 0.47101265}
@@ -1052,6 +1348,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 48
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Marble Walk
     Position: {x: 0.530078, y: 0.44137242}
@@ -1078,6 +1380,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Sunpetal Steps
     Position: {x: 0.51242065, y: 0.44890076}
@@ -1104,6 +1412,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Cloister Path
     Position: {x: 0.5006724, y: 0.45858562}
@@ -1130,6 +1444,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Mirrorpool Terrace
     Position: {x: 0.519268, y: 0.46556264}
@@ -1156,6 +1476,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.74644315, y: 0.54562813}
@@ -1168,6 +1494,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: dawnspire-sanctuary/sparring
@@ -1183,7 +1510,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     WildPool: []
-    Level: 48
+    Level: 66
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Marble Walk
     Position: {x: 0.6701206, y: 0.50453556}
@@ -1210,6 +1543,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Sunpetal Steps
     Position: {x: 0.68749803, y: 0.5160867}
@@ -1236,6 +1575,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Cloister Path
     Position: {x: 0.7018365, y: 0.5289983}
@@ -1262,6 +1607,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Mirrorpool Terrace
     Position: {x: 0.72262895, y: 0.5385738}
@@ -1288,6 +1639,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Marble Walk
     Position: {x: 0.2991985, y: 0.28082183}
@@ -1314,6 +1671,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Sunpetal Steps
     Position: {x: 0.27323782, y: 0.27643117}
@@ -1340,6 +1703,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Cloister Path
     Position: {x: 0.24994884, y: 0.26902083}
@@ -1366,6 +1735,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Mirrorpool Terrace
     Position: {x: 0.234715, y: 0.25616044}
@@ -1392,6 +1767,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Marble Walk
     Position: {x: 0.7718029, y: 0.5533891}
@@ -1418,6 +1799,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Sunpetal Steps
     Position: {x: 0.786041, y: 0.56641746}
@@ -1444,6 +1831,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Cloister Path
     Position: {x: 0.7830796, y: 0.58272606}
@@ -1470,6 +1863,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Mirrorpool Terrace
     Position: {x: 0.7793852, y: 0.59893787}
@@ -1496,6 +1895,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.10268229, y: 0.13193063}
@@ -1521,6 +1926,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.60037535, y: 0.8697292}
@@ -1547,6 +1958,2851 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.6221787, y: 0.4681487}
+    FieldPosition: {x: 0.6221787, y: 0.4681487}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Hear the travelers at the gate
+    Position: {x: 0.12430421, y: 0.16230784}
+    FieldPosition: {x: 0.12430421, y: 0.16230784}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-dawnspire-sanctuary-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Hear the orchard residents
+    Position: {x: 0.2483042, y: 0.16230784}
+    FieldPosition: {x: 0.2483042, y: 0.16230784}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-dawnspire-sanctuary-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-witness
+    Title: 'Act I: The Founders'' Unbarred Gate: Hear the Witness'
+    Position: {x: 0.20682119, y: 0.22133021}
+    FieldPosition: {x: 0.20682119, y: 0.22133021}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-dawnspire-sanctuary-act-founders-gate-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-witness
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-record
+    Title: 'Act I: The Founders'' Unbarred Gate: Inspect the Independent Record'
+    Position: {x: 0.16552064, y: 0.26420248}
+    FieldPosition: {x: 0.16552064, y: 0.26420248}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-witness
+    - adv-dawnspire-sanctuary-act-founders-gate-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-record
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-approach
+    Title: 'Act I: The Founders'' Unbarred Gate: Choose Your Investigation'
+    Position: {x: 0.107639715, y: 0.31262022}
+    FieldPosition: {x: 0.107639715, y: 0.31262022}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-record
+    - adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-approach
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    Title: 'Act I: The Founders'' Unbarred Gate: Restore the Working Mechanism'
+    Position: {x: 0.035144348, y: 0.34267908}
+    FieldPosition: {x: 0.035144348, y: 0.34267908}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-approach
+    - adv-dawnspire-sanctuary-act-founders-gate-dispute
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Title: 'Act I: The Founders'' Unbarred Gate: Test the Contradiction'
+    Position: {x: 0.025, y: 0.3024721}
+    FieldPosition: {x: 0.025, y: 0.3024721}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    - adv-dawnspire-sanctuary-act-founders-gate-action
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-action
+    Title: 'Act I: The Founders'' Unbarred Gate: Act on the Finding'
+    Position: {x: 0.025, y: 0.27772313}
+    FieldPosition: {x: 0.025, y: 0.27772313}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-dispute
+    - adv-dawnspire-sanctuary-act-founders-gate-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-action
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-balance
+    Title: 'Act I: The Founders'' Unbarred Gate: Protect the Next Traveler'
+    Position: {x: 0.025, y: 0.23415141}
+    FieldPosition: {x: 0.025, y: 0.23415141}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-action
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-balance
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Title: 'Act I: The Founders'' Unbarred Gate: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.18779656}
+    FieldPosition: {x: 0.025, y: 0.18779656}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-balance
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    Title: 'Act I: The Founders'' Unbarred Gate: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.16257949}
+    FieldPosition: {x: 0.025, y: 0.16257949}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    Title: 'Act I: The Founders'' Unbarred Gate: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.09506024}
+    FieldPosition: {x: 0.025, y: 0.09506024}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    Title: 'Independent Inspection: founders gate'
+    Position: {x: 0.025, y: 0.12187183}
+    FieldPosition: {x: 0.025, y: 0.12187183}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    Title: 'Act I: The Founders'' Unbarred Gate: Care During the Repair'
+    Position: {x: 0.025, y: 0.066117026}
+    FieldPosition: {x: 0.025, y: 0.066117026}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    Title: 'Independent Inspection: founders gate'
+    Position: {x: 0.025, y: 0.025}
+    FieldPosition: {x: 0.025, y: 0.025}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    - adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    Title: 'Act I: The Founders'' Unbarred Gate: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.045185056}
+    FieldPosition: {x: 0.025, y: 0.045185056}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Position: {x: 0.025, y: 0.37557495}
+    FieldPosition: {x: 0.025, y: 0.37557495}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    Title: 'Act I: The Founders'' Unbarred Gate: The Mechanism Keeper''s Trial'
+    Position: {x: 0.070462316, y: 0.33190286}
+    FieldPosition: {x: 0.070462316, y: 0.33190286}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    - adv-dawnspire-sanctuary-act-founders-gate-dispute
+    AllowReplay: 0
+    RewardCoins: 99
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    WildPool: []
+    Level: 64
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    Strategy: 1
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Position: {x: 0.025, y: 0.20834675}
+    FieldPosition: {x: 0.025, y: 0.20834675}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-balance
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    Title: 'Act I: The Founders'' Unbarred Gate: The Neighbor''s Changed Pattern'
+    Position: {x: 0.098852284, y: 0.19864854}
+    FieldPosition: {x: 0.098852284, y: 0.19864854}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    - adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    AllowReplay: 0
+    RewardCoins: 99
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool: []
+    Level: 65
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-witness
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Hear the Witness'
+    Position: {x: 0.20652463, y: 0.19672222}
+    FieldPosition: {x: 0.20652463, y: 0.19672222}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-dawnspire-sanctuary-act-public-water-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-witness
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-record
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Inspect the Independent Record'
+    Position: {x: 0.24507679, y: 0.2359266}
+    FieldPosition: {x: 0.24507679, y: 0.2359266}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-witness
+    - adv-dawnspire-sanctuary-act-public-water-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-record
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-approach
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Choose Your Investigation'
+    Position: {x: 0.28729123, y: 0.25915995}
+    FieldPosition: {x: 0.28729123, y: 0.25915995}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-record
+    - adv-dawnspire-sanctuary-act-public-water-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-approach
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-mechanism
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Restore the Working Mechanism'
+    Position: {x: 0.33751166, y: 0.2473306}
+    FieldPosition: {x: 0.33751166, y: 0.2473306}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-approach
+    - adv-dawnspire-sanctuary-act-public-water-dispute
+    - adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-dispute
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Test the Contradiction'
+    Position: {x: 0.40048206, y: 0.19456746}
+    FieldPosition: {x: 0.40048206, y: 0.19456746}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-mechanism
+    - adv-dawnspire-sanctuary-act-public-water-action
+    - adv-dawnspire-sanctuary-act-public-water-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-public-water-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-action
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Act on the Finding'
+    Position: {x: 0.4344363, y: 0.15970062}
+    FieldPosition: {x: 0.4344363, y: 0.15970062}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-dispute
+    - adv-dawnspire-sanctuary-act-public-water-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-action
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-balance
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Protect the Next Traveler'
+    Position: {x: 0.4847952, y: 0.12238622}
+    FieldPosition: {x: 0.4847952, y: 0.12238622}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-action
+    - adv-dawnspire-sanctuary-act-public-water-extension-1
+    - adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-balance
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Overlooked Margin'
+    Position: {x: 0.5489982, y: 0.10339265}
+    FieldPosition: {x: 0.5489982, y: 0.10339265}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-balance
+    - adv-dawnspire-sanctuary-act-public-water-extension-2
+    - adv-dawnspire-sanctuary-act-public-water-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    - adventure-complete-dawnspire-sanctuary-act-public-water-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-2
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Read the Margin''s Requirement'
+    Position: {x: 0.62253326, y: 0.12048273}
+    FieldPosition: {x: 0.62253326, y: 0.12048273}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-1
+    - adv-dawnspire-sanctuary-act-public-water-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-3
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Who Can Verify the Correction?'
+    Position: {x: 0.7007551, y: 0.1771854}
+    FieldPosition: {x: 0.7007551, y: 0.1771854}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-2
+    - adv-dawnspire-sanctuary-act-public-water-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-4
+    Title: 'Independent Inspection: public water'
+    Position: {x: 0.73575515, y: 0.2121854}
+    FieldPosition: {x: 0.73575515, y: 0.2121854}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-3
+    - adv-dawnspire-sanctuary-act-public-water-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-5
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Care During the Repair'
+    Position: {x: 0.77253324, y: 0.24732508}
+    FieldPosition: {x: 0.77253324, y: 0.24732508}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-4
+    - adv-dawnspire-sanctuary-act-public-water-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-extension-6
+    Title: 'Independent Inspection: public water'
+    Position: {x: 0.8139981, y: 0.2619343}
+    FieldPosition: {x: 0.8139981, y: 0.2619343}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-5
+    - adv-dawnspire-sanctuary-act-public-water-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-conclusion
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Lasting Resolution'
+    Position: {x: 0.86479515, y: 0.23971541}
+    FieldPosition: {x: 0.86479515, y: 0.23971541}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-extension-6
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
+    Position: {x: 0.27304998, y: 0.18779518}
+    FieldPosition: {x: 0.27304998, y: 0.18779518}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-mechanism
+    - adv-dawnspire-sanctuary-act-public-water-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-trial-a
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Mechanism Keeper''s Trial'
+    Position: {x: 0.31312138, y: 0.21951598}
+    FieldPosition: {x: 0.31312138, y: 0.21951598}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    - adv-dawnspire-sanctuary-act-public-water-dispute
+    AllowReplay: 0
+    RewardCoins: 109
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-public-water-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    WildPool: []
+    Level: 66
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
+    Position: {x: 0.4347063, y: 0.08447121}
+    FieldPosition: {x: 0.4347063, y: 0.08447121}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-balance
+    - adv-dawnspire-sanctuary-act-public-water-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-public-water-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-public-water-trial-b
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Neighbor''s Changed Pattern'
+    Position: {x: 0.48906627, y: 0.031812675}
+    FieldPosition: {x: 0.48906627, y: 0.031812675}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    - adv-dawnspire-sanctuary-act-public-water-extension-1
+    AllowReplay: 0
+    RewardCoins: 109
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-public-water-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    WildPool: []
+    Level: 67
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-witness
+    Title: 'Act III: The Hearing Beneath the Mural: Hear the Witness'
+    Position: {x: 0.40645137, y: 0.293022}
+    FieldPosition: {x: 0.40645137, y: 0.293022}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-dawnspire-sanctuary-act-open-council-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-witness
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-record
+    Title: 'Act III: The Hearing Beneath the Mural: Inspect the Independent Record'
+    Position: {x: 0.35140535, y: 0.3102144}
+    FieldPosition: {x: 0.35140535, y: 0.3102144}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-witness
+    - adv-dawnspire-sanctuary-act-open-council-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-record
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-approach
+    Title: 'Act III: The Hearing Beneath the Mural: Choose Your Investigation'
+    Position: {x: 0.28676182, y: 0.29739228}
+    FieldPosition: {x: 0.28676182, y: 0.29739228}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-record
+    - adv-dawnspire-sanctuary-act-open-council-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-approach
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-mechanism
+    Title: 'Act III: The Hearing Beneath the Mural: Restore the Working Mechanism'
+    Position: {x: 0.23662974, y: 0.30656576}
+    FieldPosition: {x: 0.23662974, y: 0.30656576}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-approach
+    - adv-dawnspire-sanctuary-act-open-council-dispute
+    - adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-dispute
+    Title: 'Act III: The Hearing Beneath the Mural: Test the Contradiction'
+    Position: {x: 0.1652109, y: 0.23560902}
+    FieldPosition: {x: 0.1652109, y: 0.23560902}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-mechanism
+    - adv-dawnspire-sanctuary-act-open-council-action
+    - adv-dawnspire-sanctuary-act-open-council-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-open-council-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-action
+    Title: 'Act III: The Hearing Beneath the Mural: Act on the Finding'
+    Position: {x: 0.13709389, y: 0.20693883}
+    FieldPosition: {x: 0.13709389, y: 0.20693883}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-dispute
+    - adv-dawnspire-sanctuary-act-open-council-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-action
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-balance
+    Title: 'Act III: The Hearing Beneath the Mural: Protect the Next Traveler'
+    Position: {x: 0.08718353, y: 0.24523184}
+    FieldPosition: {x: 0.08718353, y: 0.24523184}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-action
+    - adv-dawnspire-sanctuary-act-open-council-extension-1
+    - adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-balance
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Title: 'Act III: The Hearing Beneath the Mural: The Overlooked Margin'
+    Position: {x: 0.04552976, y: 0.26248682}
+    FieldPosition: {x: 0.04552976, y: 0.26248682}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-balance
+    - adv-dawnspire-sanctuary-act-open-council-extension-2
+    - adv-dawnspire-sanctuary-act-open-council-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    - adventure-complete-dawnspire-sanctuary-act-open-council-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-2
+    Title: 'Act III: The Hearing Beneath the Mural: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.2547164}
+    FieldPosition: {x: 0.025, y: 0.2547164}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-1
+    - adv-dawnspire-sanctuary-act-open-council-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-3
+    Title: 'Act III: The Hearing Beneath the Mural: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.40193096}
+    FieldPosition: {x: 0.025, y: 0.40193096}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-2
+    - adv-dawnspire-sanctuary-act-open-council-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-4
+    Title: 'Independent Inspection: open council'
+    Position: {x: 0.025, y: 0.42874253}
+    FieldPosition: {x: 0.025, y: 0.42874253}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-3
+    - adv-dawnspire-sanctuary-act-open-council-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-5
+    Title: 'Act III: The Hearing Beneath the Mural: Care During the Repair'
+    Position: {x: 0.025, y: 0.47231603}
+    FieldPosition: {x: 0.025, y: 0.47231603}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-4
+    - adv-dawnspire-sanctuary-act-open-council-extension-6
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-extension-6
+    Title: 'Independent Inspection: open council'
+    Position: {x: 0.025, y: 0.4507595}
+    FieldPosition: {x: 0.025, y: 0.4507595}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-5
+    - adv-dawnspire-sanctuary-act-open-council-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-6
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-extension-6
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-conclusion
+    Title: 'Act III: The Hearing Beneath the Mural: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.5093926}
+    FieldPosition: {x: 0.025, y: 0.5093926}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-extension-6
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
+    Position: {x: 0.16265897, y: 0.3108904}
+    FieldPosition: {x: 0.16265897, y: 0.3108904}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-mechanism
+    - adv-dawnspire-sanctuary-act-open-council-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-trial-a
+    Title: 'Act III: The Hearing Beneath the Mural: The Mechanism Keeper''s Trial'
+    Position: {x: 0.22626832, y: 0.36682665}
+    FieldPosition: {x: 0.22626832, y: 0.36682665}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    - adv-dawnspire-sanctuary-act-open-council-dispute
+    AllowReplay: 0
+    RewardCoins: 119
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-open-council-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool: []
+    Level: 69
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
+    Position: {x: 0.048079226, y: 0.21234266}
+    FieldPosition: {x: 0.048079226, y: 0.21234266}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-balance
+    - adv-dawnspire-sanctuary-act-open-council-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-act-open-council-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-dawnspire-sanctuary-act-open-council-trial-b
+    Title: 'Act III: The Hearing Beneath the Mural: The Neighbor''s Changed Pattern'
+    Position: {x: 0.095587745, y: 0.17026533}
+    FieldPosition: {x: 0.095587745, y: 0.17026533}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    - adv-dawnspire-sanctuary-act-open-council-extension-1
+    AllowReplay: 0
+    RewardCoins: 119
+    EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-dawnspire-sanctuary-act-open-council-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    WildPool: []
+    Level: 70
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    Strategy: 0
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-travelers-petition-evidence
+    Title: 'The Petition at the Gate: Evidence'
+    Position: {x: 0.19071808, y: 0.26044464}
+    FieldPosition: {x: 0.19071808, y: 0.26044464}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-travelers-petition-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-travelers-petition-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-travelers-petition-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-travelers-petition-mechanism
+    Title: 'The Petition at the Gate: Test the Evidence'
+    Position: {x: 0.13665222, y: 0.28439847}
+    FieldPosition: {x: 0.13665222, y: 0.28439847}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-travelers-petition-evidence
+    - adv-travelers-petition-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-travelers-petition-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-travelers-petition-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-travelers-petition-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-travelers-petition-resolution
+    Title: 'The Petition at the Gate: Your Resolution'
+    Position: {x: 0.07168168, y: 0.28068665}
+    FieldPosition: {x: 0.07168168, y: 0.28068665}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-travelers-petition-mechanism
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-travelers-petition-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-travelers-petition-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-travelers-petition-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-mural-forgery-evidence
+    Title: 'Gold Paint Over an Empty Seat: Evidence'
+    Position: {x: 0.5209716, y: 0.24502988}
+    FieldPosition: {x: 0.5209716, y: 0.24502988}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - adv-mural-forgery-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-mural-forgery-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-mural-forgery-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-mural-forgery-mechanism
+    Title: 'Gold Paint Over an Empty Seat: Test the Evidence'
+    Position: {x: 0.5672479, y: 0.2570006}
+    FieldPosition: {x: 0.5672479, y: 0.2570006}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-mural-forgery-evidence
+    - adv-mural-forgery-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-mural-forgery-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-mural-forgery-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-mural-forgery-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-mural-forgery-resolution
+    Title: 'Gold Paint Over an Empty Seat: Your Resolution'
+    Position: {x: 0.6177836, y: 0.2939021}
+    FieldPosition: {x: 0.6177836, y: 0.2939021}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-mural-forgery-mechanism
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-mural-forgery-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-mural-forgery-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-mural-forgery-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aqueduct-garden-evidence
+    Title: 'Water for the Outer Beds: Evidence'
+    Position: {x: 0.4772459, y: 0.4802887}
+    FieldPosition: {x: 0.4772459, y: 0.4802887}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - adv-aqueduct-garden-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-aqueduct-garden-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-aqueduct-garden-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aqueduct-garden-mechanism
+    Title: 'Water for the Outer Beds: Test the Evidence'
+    Position: {x: 0.39450812, y: 0.49505046}
+    FieldPosition: {x: 0.39450812, y: 0.49505046}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-aqueduct-garden-evidence
+    - adv-aqueduct-garden-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-aqueduct-garden-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-aqueduct-garden-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aqueduct-garden-resolution
+    Title: 'Water for the Outer Beds: Your Resolution'
+    Position: {x: 0.34863243, y: 0.48025885}
+    FieldPosition: {x: 0.34863243, y: 0.48025885}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-aqueduct-garden-mechanism
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-aqueduct-garden-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-aqueduct-garden-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shadow-archive-evidence
+    Title: 'A Letter to the Hollow: Evidence'
+    Position: {x: 0.8349479, y: 0.5628374}
+    FieldPosition: {x: 0.8349479, y: 0.5628374}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - adv-shadow-archive-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-shadow-archive-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-shadow-archive-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shadow-archive-mechanism
+    Title: 'A Letter to the Hollow: Test the Evidence'
+    Position: {x: 0.90558, y: 0.51976866}
+    FieldPosition: {x: 0.90558, y: 0.51976866}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-shadow-archive-evidence
+    - adv-shadow-archive-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-shadow-archive-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-shadow-archive-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-shadow-archive-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-shadow-archive-resolution
+    Title: 'A Letter to the Hollow: Your Resolution'
+    Position: {x: 0.975, y: 0.5111159}
+    FieldPosition: {x: 0.975, y: 0.5111159}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-shadow-archive-mechanism
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-shadow-archive-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-shadow-archive-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-shadow-archive-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-hearing-keeper-evidence
+    Title: 'The Keeper Who Listened: Evidence'
+    Position: {x: 0.5302193, y: 0.79326344}
+    FieldPosition: {x: 0.5302193, y: 0.79326344}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - adv-hearing-keeper-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-hearing-keeper-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-hearing-keeper-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-hearing-keeper-mechanism
+    Title: 'The Keeper Who Listened: Test the Evidence'
+    Position: {x: 0.47431627, y: 0.84468913}
+    FieldPosition: {x: 0.47431627, y: 0.84468913}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-hearing-keeper-evidence
+    - adv-hearing-keeper-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-hearing-keeper-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-hearing-keeper-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-hearing-keeper-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-hearing-keeper-resolution
+    Title: 'The Keeper Who Listened: Your Resolution'
+    Position: {x: 0.40299052, y: 0.883707}
+    FieldPosition: {x: 0.40299052, y: 0.883707}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-hearing-keeper-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-hearing-keeper-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-hearing-keeper-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-hearing-keeper-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Dawnspire Sanctuary
+    Position: {x: 0.52871686, y: 0.8541076}
+    FieldPosition: {x: 0.52871686, y: 0.8541076}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.5749567, y: 0.42706263}
+    FieldPosition: {x: 0.5749567, y: 0.42706263}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.56952935, y: 0.85766107}
+    FieldPosition: {x: 0.56952935, y: 0.85766107}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.56381303, y: 0.92522264}
+    FieldPosition: {x: 0.56381303, y: 0.92522264}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Dawnspire Sanctuary: Champion''s Accord'
+    Position: {x: 0.61702245, y: 0.975}
+    FieldPosition: {x: 0.61702245, y: 0.975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: dawnspire-sanctuary/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Avel invites a stronger, fair rematch built around A fast pressure
+      pattern leaves a short recovery opening. Read the visible turn state and prepare
+      an answer. The original guardian blessing and its first reward remain unchanged.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool: []
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.5313716, y: 0.94070923}
+    FieldPosition: {x: 0.5313716, y: 0.94070923}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Dawnspire Sanctuary: The Hidden Trial'
+    Position: {x: 0.59089595, y: 0.96146774}
+    FieldPosition: {x: 0.59089595, y: 0.96146774}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: dawnspire-sanctuary/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of The Garden Without Walls. The
+      floor combines recovery, pressure and disruption. Every prepared option has
+      a use; no capture or inventory purchase is required. This encounter is never
+      required to finish the regional story.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool: []
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.55414873, y: 0.8785798}
+    FieldPosition: {x: 0.55414873, y: 0.8785798}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: dawnspire-sanctuary-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Dawnspire Sanctuary
+    Position: {x: 0.5916131, y: 0.8416782}
+    FieldPosition: {x: 0.5916131, y: 0.8416782}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: dawnspire-sanctuary/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary-trace
+    - adventure-complete-dawnspire-sanctuary-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-07-camp
+    Title: Tower 7 Rest Landing
+    Position: {x: 0.5477475, y: 0.8375694}
+    FieldPosition: {x: 0.5477475, y: 0.8375694}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-07
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-concord-tower-07-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-07-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-07
+    Title: 'Concord Tower 7: Choose Your Moment'
+    Position: {x: 0.6210937, y: 0.8173838}
+    FieldPosition: {x: 0.6210937, y: 0.8173838}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-07-camp
+    AllowReplay: 1
+    RewardCoins: 160
+    EventId: dawnspire-sanctuary/adv-concord-tower-07
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A fast pressure pattern leaves a short recovery opening.
+      Read the visible turn state and prepare an answer. Free rest is available before
+      this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    WildPool: []
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-06
+    Strategy: 1
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-17-camp
+    Title: Tower 17 Rest Landing
+    Position: {x: 0.55892944, y: 0.9056244}
+    FieldPosition: {x: 0.55892944, y: 0.9056244}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-17
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: dawnspire-sanctuary/adv-concord-tower-17-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-17-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-17
+    Title: 'Concord Tower 17: Choose Your Moment'
+    Position: {x: 0.6329276, y: 0.906706}
+    FieldPosition: {x: 0.6329276, y: 0.906706}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-17-camp
+    AllowReplay: 1
+    RewardCoins: 260
+    EventId: dawnspire-sanctuary/adv-concord-tower-17
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A fast pressure pattern leaves a short recovery opening.
+      Read the visible turn state and prepare an answer. Free rest is available before
+      this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    WildPool: []
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-16
+    Strategy: 1
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1929,6 +5185,506 @@ MonoBehaviour:
     - {x: 0.60042506, y: 0.89055026}
     - {x: 0.597237, y: 0.8767943}
     - {x: 0.60037535, y: 0.8697292}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6221787, y: 0.4681487}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.6221787, y: 0.4681487}
+    - {x: 0.74644315, y: 0.54562813}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.12430421, y: 0.16230784}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.2483042, y: 0.16230784}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
+    Waypoints:
+    - {x: 0.23262855, y: 0.198833}
+    - {x: 0.20682119, y: 0.22133021}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-record
+    Waypoints:
+    - {x: 0.20682119, y: 0.22133021}
+    - {x: 0.16552064, y: 0.26420248}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-record
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
+    Waypoints:
+    - {x: 0.16552064, y: 0.26420248}
+    - {x: 0.107639715, y: 0.31262022}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    Waypoints:
+    - {x: 0.107639715, y: 0.31262022}
+    - {x: 0.035144348, y: 0.34267908}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Waypoints:
+    - {x: 0.035144348, y: 0.34267908}
+    - {x: 0.025, y: 0.3024721}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-action
+    Waypoints:
+    - {x: 0.025, y: 0.3024721}
+    - {x: 0.025, y: 0.27772313}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-action
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    Waypoints:
+    - {x: 0.025, y: 0.27772313}
+    - {x: 0.025, y: 0.23415141}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.23415141}
+    - {x: 0.025, y: 0.18779656}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.18779656}
+    - {x: 0.025, y: 0.16257949}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.16257949}
+    - {x: 0.025, y: 0.09506024}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.09506024}
+    - {x: 0.025, y: 0.12187183}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.12187183}
+    - {x: 0.025, y: 0.066117026}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.066117026}
+    - {x: 0.025, y: 0.025}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.025}
+    - {x: 0.025, y: 0.045185056}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.045185056}
+    - {x: 0.18104376, y: 0.21803308}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    Waypoints:
+    - {x: 0.035144348, y: 0.34267908}
+    - {x: 0.025, y: 0.37557495}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    Waypoints:
+    - {x: 0.025, y: 0.37557495}
+    - {x: 0.070462316, y: 0.33190286}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Waypoints:
+    - {x: 0.070462316, y: 0.33190286}
+    - {x: 0.025, y: 0.3024721}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.23415141}
+    - {x: 0.025, y: 0.20834675}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.20834675}
+    - {x: 0.098852284, y: 0.19864854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.19864854}
+    - {x: 0.025, y: 0.18779656}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-witness
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.20652463, y: 0.19672222}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-record
+    Waypoints:
+    - {x: 0.20652463, y: 0.19672222}
+    - {x: 0.24507679, y: 0.2359266}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-record
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-approach
+    Waypoints:
+    - {x: 0.24507679, y: 0.2359266}
+    - {x: 0.28729123, y: 0.25915995}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    Waypoints:
+    - {x: 0.28729123, y: 0.25915995}
+    - {x: 0.33751166, y: 0.2473306}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    Waypoints:
+    - {x: 0.33751166, y: 0.2473306}
+    - {x: 0.40048206, y: 0.19456746}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-action
+    Waypoints:
+    - {x: 0.40048206, y: 0.19456746}
+    - {x: 0.4344363, y: 0.15970062}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-action
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    Waypoints:
+    - {x: 0.4344363, y: 0.15970062}
+    - {x: 0.4847952, y: 0.12238622}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Waypoints:
+    - {x: 0.4847952, y: 0.12238622}
+    - {x: 0.5489982, y: 0.10339265}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
+    Waypoints:
+    - {x: 0.5489982, y: 0.10339265}
+    - {x: 0.62253326, y: 0.12048273}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
+    Waypoints:
+    - {x: 0.62253326, y: 0.12048273}
+    - {x: 0.7007551, y: 0.1771854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
+    Waypoints:
+    - {x: 0.7007551, y: 0.1771854}
+    - {x: 0.73575515, y: 0.2121854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
+    Waypoints:
+    - {x: 0.73575515, y: 0.2121854}
+    - {x: 0.77253324, y: 0.24732508}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
+    Waypoints:
+    - {x: 0.77253324, y: 0.24732508}
+    - {x: 0.8139981, y: 0.2619343}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
+    Waypoints:
+    - {x: 0.8139981, y: 0.2619343}
+    - {x: 0.86479515, y: 0.23971541}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.86479515, y: 0.23971541}
+    - {x: 0.45334938, y: 0.2884682}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    Waypoints:
+    - {x: 0.33751166, y: 0.2473306}
+    - {x: 0.27304998, y: 0.18779518}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a
+    Waypoints:
+    - {x: 0.27304998, y: 0.18779518}
+    - {x: 0.31312138, y: 0.21951598}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    Waypoints:
+    - {x: 0.31312138, y: 0.21951598}
+    - {x: 0.40048206, y: 0.19456746}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    Waypoints:
+    - {x: 0.4847952, y: 0.12238622}
+    - {x: 0.4347063, y: 0.08447121}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b
+    Waypoints:
+    - {x: 0.4347063, y: 0.08447121}
+    - {x: 0.48906627, y: 0.031812675}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Waypoints:
+    - {x: 0.48906627, y: 0.031812675}
+    - {x: 0.5489982, y: 0.10339265}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-witness
+    Waypoints:
+    - {x: 0.45334938, y: 0.2884682}
+    - {x: 0.40645137, y: 0.293022}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-record
+    Waypoints:
+    - {x: 0.40645137, y: 0.293022}
+    - {x: 0.35140535, y: 0.3102144}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-record
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-approach
+    Waypoints:
+    - {x: 0.35140535, y: 0.3102144}
+    - {x: 0.28676182, y: 0.29739228}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    Waypoints:
+    - {x: 0.28676182, y: 0.29739228}
+    - {x: 0.23662974, y: 0.30656576}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    Waypoints:
+    - {x: 0.23662974, y: 0.30656576}
+    - {x: 0.1652109, y: 0.23560902}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-action
+    Waypoints:
+    - {x: 0.1652109, y: 0.23560902}
+    - {x: 0.13709389, y: 0.20693883}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-action
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    Waypoints:
+    - {x: 0.13709389, y: 0.20693883}
+    - {x: 0.08718353, y: 0.24523184}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Waypoints:
+    - {x: 0.08718353, y: 0.24523184}
+    - {x: 0.04552976, y: 0.26248682}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
+    Waypoints:
+    - {x: 0.04552976, y: 0.26248682}
+    - {x: 0.025, y: 0.2547164}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.2547164}
+    - {x: 0.025, y: 0.40193096}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.40193096}
+    - {x: 0.025, y: 0.42874253}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.42874253}
+    - {x: 0.025, y: 0.47231603}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.47231603}
+    - {x: 0.025, y: 0.4507595}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.4507595}
+    - {x: 0.025, y: 0.5093926}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.5093926}
+    - {x: 0.51159674, y: 0.4494881}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    Waypoints:
+    - {x: 0.23662974, y: 0.30656576}
+    - {x: 0.16265897, y: 0.3108904}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a
+    Waypoints:
+    - {x: 0.16265897, y: 0.3108904}
+    - {x: 0.22626832, y: 0.36682665}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    Waypoints:
+    - {x: 0.22626832, y: 0.36682665}
+    - {x: 0.1652109, y: 0.23560902}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    Waypoints:
+    - {x: 0.08718353, y: 0.24523184}
+    - {x: 0.048079226, y: 0.21234266}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b
+    Waypoints:
+    - {x: 0.048079226, y: 0.21234266}
+    - {x: 0.095587745, y: 0.17026533}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Waypoints:
+    - {x: 0.095587745, y: 0.17026533}
+    - {x: 0.04552976, y: 0.26248682}
+  - FromNodeId: path-brook
+    ToNodeId: adv-travelers-petition-evidence
+    Waypoints:
+    - {x: 0.21484523, y: 0.24563533}
+    - {x: 0.19071808, y: 0.26044464}
+  - FromNodeId: adv-travelers-petition-evidence
+    ToNodeId: adv-travelers-petition-mechanism
+    Waypoints:
+    - {x: 0.19071808, y: 0.26044464}
+    - {x: 0.13665222, y: 0.28439847}
+  - FromNodeId: adv-travelers-petition-mechanism
+    ToNodeId: adv-travelers-petition-resolution
+    Waypoints:
+    - {x: 0.13665222, y: 0.28439847}
+    - {x: 0.07168168, y: 0.28068665}
+  - FromNodeId: adv-travelers-petition-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.07168168, y: 0.28068665}
+    - {x: 0.43849593, y: 0.26578826}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-mural-forgery-evidence
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.5209716, y: 0.24502988}
+  - FromNodeId: adv-mural-forgery-evidence
+    ToNodeId: adv-mural-forgery-mechanism
+    Waypoints:
+    - {x: 0.5209716, y: 0.24502988}
+    - {x: 0.5672479, y: 0.2570006}
+  - FromNodeId: adv-mural-forgery-mechanism
+    ToNodeId: adv-mural-forgery-resolution
+    Waypoints:
+    - {x: 0.5672479, y: 0.2570006}
+    - {x: 0.6177836, y: 0.2939021}
+  - FromNodeId: adv-mural-forgery-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.6177836, y: 0.2939021}
+    - {x: 0.5471186, y: 0.4334967}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-aqueduct-garden-evidence
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.4772459, y: 0.4802887}
+  - FromNodeId: adv-aqueduct-garden-evidence
+    ToNodeId: adv-aqueduct-garden-mechanism
+    Waypoints:
+    - {x: 0.4772459, y: 0.4802887}
+    - {x: 0.39450812, y: 0.49505046}
+  - FromNodeId: adv-aqueduct-garden-mechanism
+    ToNodeId: adv-aqueduct-garden-resolution
+    Waypoints:
+    - {x: 0.39450812, y: 0.49505046}
+    - {x: 0.34863243, y: 0.48025885}
+  - FromNodeId: adv-aqueduct-garden-resolution
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.34863243, y: 0.48025885}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: wild-ruins
+    ToNodeId: adv-shadow-archive-evidence
+    Waypoints:
+    - {x: 0.78007066, y: 0.6151849}
+    - {x: 0.8349479, y: 0.5628374}
+  - FromNodeId: adv-shadow-archive-evidence
+    ToNodeId: adv-shadow-archive-mechanism
+    Waypoints:
+    - {x: 0.8349479, y: 0.5628374}
+    - {x: 0.90558, y: 0.51976866}
+  - FromNodeId: adv-shadow-archive-mechanism
+    ToNodeId: adv-shadow-archive-resolution
+    Waypoints:
+    - {x: 0.90558, y: 0.51976866}
+    - {x: 0.975, y: 0.5111159}
+  - FromNodeId: adv-shadow-archive-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.975, y: 0.5111159}
+    - {x: 0.56953055, y: 0.75276124}
+  - FromNodeId: sentinel
+    ToNodeId: adv-hearing-keeper-evidence
+    Waypoints:
+    - {x: 0.56953055, y: 0.75276124}
+    - {x: 0.5302193, y: 0.79326344}
+  - FromNodeId: adv-hearing-keeper-evidence
+    ToNodeId: adv-hearing-keeper-mechanism
+    Waypoints:
+    - {x: 0.5302193, y: 0.79326344}
+    - {x: 0.47431627, y: 0.84468913}
+  - FromNodeId: adv-hearing-keeper-mechanism
+    ToNodeId: adv-hearing-keeper-resolution
+    Waypoints:
+    - {x: 0.47431627, y: 0.84468913}
+    - {x: 0.40299052, y: 0.883707}
+  - FromNodeId: adv-hearing-keeper-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.40299052, y: 0.883707}
+    - {x: 0.7755028, y: 0.80816495}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.52871686, y: 0.8541076}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.5749567, y: 0.42706263}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.56952935, y: 0.85766107}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.56381303, y: 0.92522264}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.56381303, y: 0.92522264}
+    - {x: 0.61702245, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.5313716, y: 0.94070923}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.5313716, y: 0.94070923}
+    - {x: 0.59089595, y: 0.96146774}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.55414873, y: 0.8785798}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.55414873, y: 0.8785798}
+    - {x: 0.5916131, y: 0.8416782}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-07-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.5477475, y: 0.8375694}
+  - FromNodeId: adv-concord-tower-07-camp
+    ToNodeId: adv-concord-tower-07
+    Waypoints:
+    - {x: 0.5477475, y: 0.8375694}
+    - {x: 0.6210937, y: 0.8173838}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-17-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.55892944, y: 0.9056244}
+  - FromNodeId: adv-concord-tower-17-camp
+    ToNodeId: adv-concord-tower-17
+    Waypoints:
+    - {x: 0.55892944, y: 0.9056244}
+    - {x: 0.6329276, y: 0.906706}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2311,3 +6067,506 @@ MonoBehaviour:
     - {x: 0.60042506, y: 0.89055026}
     - {x: 0.597237, y: 0.8767943}
     - {x: 0.60037535, y: 0.8697292}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.6221787, y: 0.4681487}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.6221787, y: 0.4681487}
+    - {x: 0.74644315, y: 0.54562813}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.12430421, y: 0.16230784}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.2483042, y: 0.16230784}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
+    Waypoints:
+    - {x: 0.23262855, y: 0.198833}
+    - {x: 0.20682119, y: 0.22133021}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-record
+    Waypoints:
+    - {x: 0.20682119, y: 0.22133021}
+    - {x: 0.16552064, y: 0.26420248}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-record
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
+    Waypoints:
+    - {x: 0.16552064, y: 0.26420248}
+    - {x: 0.107639715, y: 0.31262022}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    Waypoints:
+    - {x: 0.107639715, y: 0.31262022}
+    - {x: 0.035144348, y: 0.34267908}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Waypoints:
+    - {x: 0.035144348, y: 0.34267908}
+    - {x: 0.025, y: 0.3024721}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-action
+    Waypoints:
+    - {x: 0.025, y: 0.3024721}
+    - {x: 0.025, y: 0.27772313}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-action
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    Waypoints:
+    - {x: 0.025, y: 0.27772313}
+    - {x: 0.025, y: 0.23415141}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.23415141}
+    - {x: 0.025, y: 0.18779656}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.18779656}
+    - {x: 0.025, y: 0.16257949}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.16257949}
+    - {x: 0.025, y: 0.09506024}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.09506024}
+    - {x: 0.025, y: 0.12187183}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.12187183}
+    - {x: 0.025, y: 0.066117026}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.066117026}
+    - {x: 0.025, y: 0.025}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.025}
+    - {x: 0.025, y: 0.045185056}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.045185056}
+    - {x: 0.18104376, y: 0.21803308}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    Waypoints:
+    - {x: 0.035144348, y: 0.34267908}
+    - {x: 0.025, y: 0.37557495}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    Waypoints:
+    - {x: 0.025, y: 0.37557495}
+    - {x: 0.070462316, y: 0.33190286}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Waypoints:
+    - {x: 0.070462316, y: 0.33190286}
+    - {x: 0.025, y: 0.3024721}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.23415141}
+    - {x: 0.025, y: 0.20834675}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.20834675}
+    - {x: 0.098852284, y: 0.19864854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.19864854}
+    - {x: 0.025, y: 0.18779656}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-witness
+    Waypoints:
+    - {x: 0.18104376, y: 0.21803308}
+    - {x: 0.20652463, y: 0.19672222}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-record
+    Waypoints:
+    - {x: 0.20652463, y: 0.19672222}
+    - {x: 0.24507679, y: 0.2359266}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-record
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-approach
+    Waypoints:
+    - {x: 0.24507679, y: 0.2359266}
+    - {x: 0.28729123, y: 0.25915995}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    Waypoints:
+    - {x: 0.28729123, y: 0.25915995}
+    - {x: 0.33751166, y: 0.2473306}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    Waypoints:
+    - {x: 0.33751166, y: 0.2473306}
+    - {x: 0.40048206, y: 0.19456746}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-action
+    Waypoints:
+    - {x: 0.40048206, y: 0.19456746}
+    - {x: 0.4344363, y: 0.15970062}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-action
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    Waypoints:
+    - {x: 0.4344363, y: 0.15970062}
+    - {x: 0.4847952, y: 0.12238622}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Waypoints:
+    - {x: 0.4847952, y: 0.12238622}
+    - {x: 0.5489982, y: 0.10339265}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
+    Waypoints:
+    - {x: 0.5489982, y: 0.10339265}
+    - {x: 0.62253326, y: 0.12048273}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
+    Waypoints:
+    - {x: 0.62253326, y: 0.12048273}
+    - {x: 0.7007551, y: 0.1771854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
+    Waypoints:
+    - {x: 0.7007551, y: 0.1771854}
+    - {x: 0.73575515, y: 0.2121854}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
+    Waypoints:
+    - {x: 0.73575515, y: 0.2121854}
+    - {x: 0.77253324, y: 0.24732508}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
+    Waypoints:
+    - {x: 0.77253324, y: 0.24732508}
+    - {x: 0.8139981, y: 0.2619343}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
+    Waypoints:
+    - {x: 0.8139981, y: 0.2619343}
+    - {x: 0.86479515, y: 0.23971541}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.86479515, y: 0.23971541}
+    - {x: 0.45334938, y: 0.2884682}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    Waypoints:
+    - {x: 0.33751166, y: 0.2473306}
+    - {x: 0.27304998, y: 0.18779518}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a
+    Waypoints:
+    - {x: 0.27304998, y: 0.18779518}
+    - {x: 0.31312138, y: 0.21951598}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    Waypoints:
+    - {x: 0.31312138, y: 0.21951598}
+    - {x: 0.40048206, y: 0.19456746}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    Waypoints:
+    - {x: 0.4847952, y: 0.12238622}
+    - {x: 0.4347063, y: 0.08447121}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b
+    Waypoints:
+    - {x: 0.4347063, y: 0.08447121}
+    - {x: 0.48906627, y: 0.031812675}
+  - FromNodeId: adv-dawnspire-sanctuary-act-public-water-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Waypoints:
+    - {x: 0.48906627, y: 0.031812675}
+    - {x: 0.5489982, y: 0.10339265}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-witness
+    Waypoints:
+    - {x: 0.45334938, y: 0.2884682}
+    - {x: 0.40645137, y: 0.293022}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-witness
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-record
+    Waypoints:
+    - {x: 0.40645137, y: 0.293022}
+    - {x: 0.35140535, y: 0.3102144}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-record
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-approach
+    Waypoints:
+    - {x: 0.35140535, y: 0.3102144}
+    - {x: 0.28676182, y: 0.29739228}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-approach
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    Waypoints:
+    - {x: 0.28676182, y: 0.29739228}
+    - {x: 0.23662974, y: 0.30656576}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    Waypoints:
+    - {x: 0.23662974, y: 0.30656576}
+    - {x: 0.1652109, y: 0.23560902}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-action
+    Waypoints:
+    - {x: 0.1652109, y: 0.23560902}
+    - {x: 0.13709389, y: 0.20693883}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-action
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    Waypoints:
+    - {x: 0.13709389, y: 0.20693883}
+    - {x: 0.08718353, y: 0.24523184}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Waypoints:
+    - {x: 0.08718353, y: 0.24523184}
+    - {x: 0.04552976, y: 0.26248682}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
+    Waypoints:
+    - {x: 0.04552976, y: 0.26248682}
+    - {x: 0.025, y: 0.2547164}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.2547164}
+    - {x: 0.025, y: 0.40193096}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.40193096}
+    - {x: 0.025, y: 0.42874253}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.42874253}
+    - {x: 0.025, y: 0.47231603}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
+    Waypoints:
+    - {x: 0.025, y: 0.47231603}
+    - {x: 0.025, y: 0.4507595}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.4507595}
+    - {x: 0.025, y: 0.5093926}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.5093926}
+    - {x: 0.51159674, y: 0.4494881}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    Waypoints:
+    - {x: 0.23662974, y: 0.30656576}
+    - {x: 0.16265897, y: 0.3108904}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a
+    Waypoints:
+    - {x: 0.16265897, y: 0.3108904}
+    - {x: 0.22626832, y: 0.36682665}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-a
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    Waypoints:
+    - {x: 0.22626832, y: 0.36682665}
+    - {x: 0.1652109, y: 0.23560902}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    Waypoints:
+    - {x: 0.08718353, y: 0.24523184}
+    - {x: 0.048079226, y: 0.21234266}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b
+    Waypoints:
+    - {x: 0.048079226, y: 0.21234266}
+    - {x: 0.095587745, y: 0.17026533}
+  - FromNodeId: adv-dawnspire-sanctuary-act-open-council-trial-b
+    ToNodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Waypoints:
+    - {x: 0.095587745, y: 0.17026533}
+    - {x: 0.04552976, y: 0.26248682}
+  - FromNodeId: path-brook
+    ToNodeId: adv-travelers-petition-evidence
+    Waypoints:
+    - {x: 0.21484523, y: 0.24563533}
+    - {x: 0.19071808, y: 0.26044464}
+  - FromNodeId: adv-travelers-petition-evidence
+    ToNodeId: adv-travelers-petition-mechanism
+    Waypoints:
+    - {x: 0.19071808, y: 0.26044464}
+    - {x: 0.13665222, y: 0.28439847}
+  - FromNodeId: adv-travelers-petition-mechanism
+    ToNodeId: adv-travelers-petition-resolution
+    Waypoints:
+    - {x: 0.13665222, y: 0.28439847}
+    - {x: 0.07168168, y: 0.28068665}
+  - FromNodeId: adv-travelers-petition-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.07168168, y: 0.28068665}
+    - {x: 0.43849593, y: 0.26578826}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-mural-forgery-evidence
+    Waypoints:
+    - {x: 0.43849593, y: 0.26578826}
+    - {x: 0.5209716, y: 0.24502988}
+  - FromNodeId: adv-mural-forgery-evidence
+    ToNodeId: adv-mural-forgery-mechanism
+    Waypoints:
+    - {x: 0.5209716, y: 0.24502988}
+    - {x: 0.5672479, y: 0.2570006}
+  - FromNodeId: adv-mural-forgery-mechanism
+    ToNodeId: adv-mural-forgery-resolution
+    Waypoints:
+    - {x: 0.5672479, y: 0.2570006}
+    - {x: 0.6177836, y: 0.2939021}
+  - FromNodeId: adv-mural-forgery-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.6177836, y: 0.2939021}
+    - {x: 0.5471186, y: 0.4334967}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-aqueduct-garden-evidence
+    Waypoints:
+    - {x: 0.5471186, y: 0.4334967}
+    - {x: 0.4772459, y: 0.4802887}
+  - FromNodeId: adv-aqueduct-garden-evidence
+    ToNodeId: adv-aqueduct-garden-mechanism
+    Waypoints:
+    - {x: 0.4772459, y: 0.4802887}
+    - {x: 0.39450812, y: 0.49505046}
+  - FromNodeId: adv-aqueduct-garden-mechanism
+    ToNodeId: adv-aqueduct-garden-resolution
+    Waypoints:
+    - {x: 0.39450812, y: 0.49505046}
+    - {x: 0.34863243, y: 0.48025885}
+  - FromNodeId: adv-aqueduct-garden-resolution
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.34863243, y: 0.48025885}
+    - {x: 0.78007066, y: 0.6151849}
+  - FromNodeId: wild-ruins
+    ToNodeId: adv-shadow-archive-evidence
+    Waypoints:
+    - {x: 0.78007066, y: 0.6151849}
+    - {x: 0.8349479, y: 0.5628374}
+  - FromNodeId: adv-shadow-archive-evidence
+    ToNodeId: adv-shadow-archive-mechanism
+    Waypoints:
+    - {x: 0.8349479, y: 0.5628374}
+    - {x: 0.90558, y: 0.51976866}
+  - FromNodeId: adv-shadow-archive-mechanism
+    ToNodeId: adv-shadow-archive-resolution
+    Waypoints:
+    - {x: 0.90558, y: 0.51976866}
+    - {x: 0.975, y: 0.5111159}
+  - FromNodeId: adv-shadow-archive-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.975, y: 0.5111159}
+    - {x: 0.56953055, y: 0.75276124}
+  - FromNodeId: sentinel
+    ToNodeId: adv-hearing-keeper-evidence
+    Waypoints:
+    - {x: 0.56953055, y: 0.75276124}
+    - {x: 0.5302193, y: 0.79326344}
+  - FromNodeId: adv-hearing-keeper-evidence
+    ToNodeId: adv-hearing-keeper-mechanism
+    Waypoints:
+    - {x: 0.5302193, y: 0.79326344}
+    - {x: 0.47431627, y: 0.84468913}
+  - FromNodeId: adv-hearing-keeper-mechanism
+    ToNodeId: adv-hearing-keeper-resolution
+    Waypoints:
+    - {x: 0.47431627, y: 0.84468913}
+    - {x: 0.40299052, y: 0.883707}
+  - FromNodeId: adv-hearing-keeper-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.40299052, y: 0.883707}
+    - {x: 0.7755028, y: 0.80816495}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.52871686, y: 0.8541076}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.6494652, y: 0.49496016}
+    - {x: 0.5749567, y: 0.42706263}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.56952935, y: 0.85766107}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.56381303, y: 0.92522264}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.56381303, y: 0.92522264}
+    - {x: 0.61702245, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.5313716, y: 0.94070923}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.5313716, y: 0.94070923}
+    - {x: 0.59089595, y: 0.96146774}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.55414873, y: 0.8785798}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.55414873, y: 0.8785798}
+    - {x: 0.5916131, y: 0.8416782}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-07-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.5477475, y: 0.8375694}
+  - FromNodeId: adv-concord-tower-07-camp
+    ToNodeId: adv-concord-tower-07
+    Waypoints:
+    - {x: 0.5477475, y: 0.8375694}
+    - {x: 0.6210937, y: 0.8173838}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-17-camp
+    Waypoints:
+    - {x: 0.60042506, y: 0.89055026}
+    - {x: 0.55892944, y: 0.9056244}
+  - FromNodeId: adv-concord-tower-17-camp
+    ToNodeId: adv-concord-tower-17
+    Waypoints:
+    - {x: 0.55892944, y: 0.9056244}
+    - {x: 0.6329276, y: 0.906706}
+  AdventureChapter: The Garden Without Walls
+  EstimatedMinHours: 7
+  EstimatedMaxHours: 9

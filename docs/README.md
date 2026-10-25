@@ -17,6 +17,9 @@ Read [project rules](../AGENTS.md), [Unity project context](../Assets/_Aevareth_
 
 | Document | Area |
 | --- | --- |
+| [Realm adventure](realm-adventure.md) | Expanded story, investigations, puzzles and earned postgame |
+| [Balance and Prisms](realm-balance-and-prisms.md) | Configurable formulas, free progression and save compatibility |
+| [Realm verification](realm-adventure-verification.md) | Final native, simulation, build and preservation evidence |
 | [Ten realms](ten-realms-delivery.md) | Worlds, campaign, compatibility, and preservation |
 | [World atlas](world-atlas.md) | Portrait world selection and unlock reveal |
 | [Guided exploration](guided-exploration.md) | Field camera, travel, input, and guidance |

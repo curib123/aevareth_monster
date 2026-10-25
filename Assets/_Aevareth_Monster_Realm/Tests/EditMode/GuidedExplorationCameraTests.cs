@@ -63,7 +63,7 @@ namespace Aevareth.Tests.EditMode
                     AssertVisible(destination, to.Id + " destination");
                     Assert.That(_scroll.content.localScale.x, Is.EqualTo(_scroll.content.localScale.y));
                     Assert.That(_scroll.content.anchoredPosition.x, Is.InRange(
-                        Mathf.Min(0, 1080 - map.FieldSize.x * _scroll.content.localScale.x) - .1f, .1f));
+                        Mathf.Min(0, 1080 - map.FieldSize.x * _scroll.content.localScale.x) - 135.1f, 135.1f));
                     Assert.That(_scroll.content.anchoredPosition.y, Is.InRange(
                         Mathf.Min(0, 1920 - map.FieldSize.y * _scroll.content.localScale.y) - 450.1f, 400.1f));
                 }

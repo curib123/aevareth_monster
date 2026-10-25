@@ -25,45 +25,19 @@ namespace Aevareth.UI
         [SerializeField] private Text _affinity;
         [SerializeField] private Text _availability;
 
-        public void Refresh(BattleState battle, int slot, BattleSkillPresentationCatalog catalog, bool selecting)
+        public void Refresh(BattleState battle,int slot,BattleSkillPresentationCatalog catalog,bool selecting)
         {
-            bool exists = battle != null && slot >= 0 && slot < battle.Skills.Count;
-            if (!exists)
-            {
-                Set(_name, "Empty slot", Ivory);
-                Set(_cost, string.Empty, Gold);
-                Set(_metadata, "EQUIP FROM COMPANIONS", Quiet);
-                Set(_effect, "Train and equip a known move.", Quiet);
-                Set(_affinity, string.Empty, Quiet);
-                Set(_availability, "Unavailable", Quiet);
-                if (_rune != null) _rune.enabled = false;
-                return;
-            }
-            BattleSkill skill = battle.Skills[slot];
-            BattleHudStyle.ApplyCard(GetComponent<Button>(), skill);
-            bool available = battle.CanUseSkill(slot) && !selecting;
-            Color element = BattleSkillGraphic.ElementColor(skill.Element);
-            if (_elementAccent != null) _elementAccent.color = new Color(element.r, element.g, element.b, available ? 0.85f : 0.45f);
-            if (_rune != null)
-            {
-                BattleSkillPresentation presentation = catalog != null ? catalog.Find(skill.Id) : null;
-                _rune.sprite = BattleHudStyle.SkillArtwork(skill.Id) ?? (presentation != null ? presentation.Artwork : null);
-                _rune.enabled = _rune.sprite != null;
-                _rune.color = available ? Color.white : new Color(.62f, .62f, .62f, 1f);
-            }
-            Set(_name, skill.DisplayName, Ivory);
-            Set(_cost, battle.GetSkillUses(slot) + "/" + skill.MaxUses, Ivory);
-            Set(_metadata, Elements.DisplayName(skill.Element).ToUpperInvariant() + " · " + skill.Role.ToString().ToUpperInvariant(), Quiet);
-            Set(_effect, EffectHint(skill, battle.PreviewSkillDamage(slot), battle.PlayerMaxHp), Ivory);
-            string affinity = AffinityHint(skill, battle.EnemyElement);
-            int effectiveness = Elements.EffectivenessPercent(skill.Element, battle.EnemyElement);
-            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
-            Set(_affinity, affinity, self ? Gold : effectiveness > 100 ? Advantage : effectiveness < 100 ? Resisted : Quiet);
-            // Availability stays opaque. Button tint changes the frame only, so disabled reasons remain readable.
-            int cooldown = battle.GetSkillCooldown(slot);
-            Set(_availability, battle.GetSkillUses(slot) <= 0 ? "EMPTY" : cooldown > 0 ? "CD " + cooldown : string.Empty, Ivory);
-            if (_availability != null) _availability.gameObject.SetActive(!battle.IsOver && !selecting &&
-                (battle.GetSkillUses(slot) <= 0 || cooldown > 0));
+            bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
+            var shared=SkillCardPanel.Attach(GetComponent<Button>());
+            if(!exists){shared.Show(null,null,0,"Unavailable",true,true);if(_rune!=null)_rune.enabled=false;return;}
+            BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot),cooldown=battle.GetSkillCooldown(slot);
+            string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":cooldown>0?"Cooldown · "+cooldown+" turns":"Ready · Slot "+(slot+1);
+            shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true);
+            // Retain serialized legacy references for tooling, but use the same rune identity everywhere.
+            if(_rune!=null){_rune.sprite=SkillArtworkView.Resolve(skill);_rune.enabled=false;}
+            if(_name!=null)_name.text=skill.DisplayName;
+            if(_cost!=null)_cost.text=uses+"/"+skill.MaxUses;
+            BattleHudStyle.ApplyCard(GetComponent<Button>(),skill);
         }
 
         public static string EffectHint(BattleSkill skill, int normalHitDamage, int maximumHp)
@@ -113,7 +87,7 @@ namespace Aevareth.UI
             if (battle.IsOver) return "Encounter complete";
             if (selecting) return "Resolving move…";
             int cooldown = battle.GetSkillCooldown(slot);
-            if(battle.GetSkillUses(slot)<=0) return "Empty / refill free at farm";
+            if(battle.GetSkillUses(slot)<=0) return "Depleted / Rest to refill free";
             string reason = cooldown > 0 ? "Cooldown " + cooldown + (cooldown == 1 ? " turn" : " turns") : string.Empty;
             return reason.Length == 0 ? "Ready" : reason;
         }

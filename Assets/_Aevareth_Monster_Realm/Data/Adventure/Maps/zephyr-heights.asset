@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Sora's Silent Bells
     Position: {x: 0.5983117, y: 0.11436043}
@@ -88,6 +94,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Ribbonwind Bridge
     Position: {x: 0.6153067, y: 0.23911905}
@@ -101,6 +113,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-courier-testimony-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/path-brook
@@ -116,6 +129,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Kitegrass Terrace
     Position: {x: 0.37732154, y: 0.3278794}
@@ -145,7 +164,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
-    Level: 17
+    Level: 33
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Pilgrim Span
     Position: {x: 0.5174535, y: 0.36898947}
@@ -158,6 +183,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
+    - adv-courier-testimony-resolution
+    - adv-bell-history-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/path-bridge
@@ -173,6 +200,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Swallowwind Orchard
     Position: {x: 0.46932036, y: 0.43286666}
@@ -202,7 +235,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    Level: 19
+    Level: 36
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Wind Organ
     Position: {x: 0.45386526, y: 0.5106687}
@@ -216,6 +255,10 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-bell-history-resolution
+    - adv-lower-gardens-evidence
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: zephyr-heights/lorekeeper
@@ -233,6 +276,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Monastery of Open Skies
     Position: {x: 0.4751167, y: 0.5927585}
@@ -262,7 +311,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    Level: 21
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Soaring Stair
     Position: {x: 0.44849166, y: 0.6769879}
@@ -275,6 +330,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
+    - adv-lower-gardens-resolution
+    - adv-wind-sails-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/path-rise
@@ -290,6 +347,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Aerie Sentinel
     Position: {x: 0.4477953, y: 0.7520525}
@@ -317,7 +380,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     WildPool: []
-    Level: 23
+    Level: 41
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Gale Belfry
     Position: {x: 0.3868725, y: 0.83577055}
@@ -330,6 +399,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-wind-sails-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/shrine
@@ -345,6 +415,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 17
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Cloudcrown Guardian
     Position: {x: 0.390625, y: 0.9140625}
@@ -357,6 +433,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-04-camp
+    - adv-concord-tower-14-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: zephyr-heights/guardian
@@ -372,9 +455,53 @@ MonoBehaviour:
       ring across the heights.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     WildPool: []
-    Level: 25
+    Level: 42
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-main-1
+    - adventure-complete-zephyr-heights-act-anchor-rights-witness
+    - adventure-complete-zephyr-heights-act-anchor-rights-record
+    - adventure-complete-zephyr-heights-act-anchor-rights-approach
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    - adventure-complete-zephyr-heights-act-anchor-rights-dispute
+    - adventure-complete-zephyr-heights-act-anchor-rights-action
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-1
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-2
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
+    - adventure-complete-zephyr-heights-act-anchor-rights-conclusion
+    - adventure-complete-zephyr-heights-main-2
+    - adventure-complete-zephyr-heights-act-weather-record-witness
+    - adventure-complete-zephyr-heights-act-weather-record-record
+    - adventure-complete-zephyr-heights-act-weather-record-approach
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    - adventure-complete-zephyr-heights-act-weather-record-dispute
+    - adventure-complete-zephyr-heights-act-weather-record-action
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    - adventure-complete-zephyr-heights-act-weather-record-extension-1
+    - adventure-complete-zephyr-heights-act-weather-record-extension-2
+    - adventure-complete-zephyr-heights-act-weather-record-extension-3
+    - adventure-complete-zephyr-heights-act-weather-record-conclusion
+    - adventure-complete-zephyr-heights-main-3
+    - adventure-complete-zephyr-heights-act-garden-access-witness
+    - adventure-complete-zephyr-heights-act-garden-access-record
+    - adventure-complete-zephyr-heights-act-garden-access-approach
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    - adventure-complete-zephyr-heights-act-garden-access-dispute
+    - adventure-complete-zephyr-heights-act-garden-access-action
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    - adventure-complete-zephyr-heights-act-garden-access-extension-1
+    - adventure-complete-zephyr-heights-act-garden-access-extension-2
+    - adventure-complete-zephyr-heights-act-garden-access-extension-3
+    - adventure-complete-zephyr-heights-act-garden-access-conclusion
+    - adventure-complete-zephyr-heights-main-4
+    - adventure-complete-zephyr-heights-main-5
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Ribbon Bridge
+    Title: 'The Wind Organ''s Promise: The Evidence'
     Position: {x: 0.6048672, y: 0.16045626}
     FieldPosition: {x: 0.6048672, y: 0.16045626}
     Trigger: 0
@@ -384,6 +511,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-zephyr-heights-act-anchor-rights-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/trail-keeper-path-brook-1
@@ -399,8 +527,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Cloudstone Walk
+    Title: 'The Wind Organ''s Promise: The First Road'
     Position: {x: 0.64598155, y: 0.20114465}
     FieldPosition: {x: 0.64598155, y: 0.20114465}
     Trigger: 0
@@ -410,6 +544,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-zephyr-heights-act-anchor-rights-conclusion
+    - adv-zephyr-heights-act-weather-record-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/trail-keeper-path-brook-2
@@ -425,8 +563,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Ribbon Bridge
+    Title: Shelter before wild meadow
     Position: {x: 0.50714725, y: 0.29685125}
     FieldPosition: {x: 0.50714725, y: 0.29685125}
     Trigger: 0
@@ -436,7 +580,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: zephyr-heights/trail-path-brook-wild-meadow-1
     QuestId: zephyr-heights-sigil
@@ -451,8 +595,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Ribbon Bridge
+    Title: 'The Wind Organ''s Promise: The Mechanism'
     Position: {x: 0.39100522, y: 0.34775546}
     FieldPosition: {x: 0.39100522, y: 0.34775546}
     Trigger: 0
@@ -462,6 +612,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-zephyr-heights-act-weather-record-conclusion
+    - adv-zephyr-heights-act-garden-access-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/trail-wild-meadow-path-bridge-1
@@ -477,6 +629,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Cloudstone Walk
     Position: {x: 0.45403013, y: 0.35893983}
@@ -503,8 +661,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Ribbon Bridge
+    Title: Shelter before wild canopy
     Position: {x: 0.6061871, y: 0.41404498}
     FieldPosition: {x: 0.6061871, y: 0.41404498}
     Trigger: 0
@@ -514,7 +678,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: zephyr-heights/trail-path-bridge-wild-canopy-1
     QuestId: zephyr-heights-sigil
@@ -529,8 +693,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Ribbon Bridge
+    Title: 'The Wind Organ''s Promise: The Shared Resolution'
     Position: {x: 0.4623862, y: 0.45514566}
     FieldPosition: {x: 0.4623862, y: 0.45514566}
     Trigger: 0
@@ -540,6 +710,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-zephyr-heights-act-garden-access-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-1
@@ -555,6 +726,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Cloudstone Walk
     Position: {x: 0.5085574, y: 0.46846226}
@@ -581,6 +758,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Bellrope Steps
     Position: {x: 0.5410217, y: 0.48436773}
@@ -607,6 +790,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Windward Terrace
     Position: {x: 0.50254583, y: 0.5023338}
@@ -633,6 +822,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Ribbon Bridge
     Position: {x: 0.39497563, y: 0.522174}
@@ -659,6 +854,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Cloudstone Walk
     Position: {x: 0.34178114, y: 0.5418373}
@@ -685,6 +886,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Bellrope Steps
     Position: {x: 0.358482, y: 0.5679917}
@@ -711,8 +918,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Windward Terrace
+    Title: Shelter before wild ruins
     Position: {x: 0.41752234, y: 0.5792691}
     FieldPosition: {x: 0.41752234, y: 0.5792691}
     Trigger: 0
@@ -722,7 +935,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-4
     QuestId: zephyr-heights-sigil
@@ -737,8 +950,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Ribbon Bridge
+    Title: 'The Wind Organ''s Promise: The Last Promise'
     Position: {x: 0.5216903, y: 0.6286872}
     FieldPosition: {x: 0.5216903, y: 0.6286872}
     Trigger: 0
@@ -763,6 +982,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Cloudstone Walk
     Position: {x: 0.5199619, y: 0.66353357}
@@ -789,8 +1014,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Ribbon Bridge
+    Title: Shelter before sentinel
     Position: {x: 0.5026228, y: 0.7126054}
     FieldPosition: {x: 0.5026228, y: 0.7126054}
     Trigger: 0
@@ -800,7 +1031,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: zephyr-heights/trail-path-rise-sentinel-1
     QuestId: zephyr-heights-sigil
@@ -815,6 +1046,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Ribbon Bridge
     Position: {x: 0.4540631, y: 0.7848164}
@@ -841,6 +1078,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Cloudstone Walk
     Position: {x: 0.4769721, y: 0.81995237}
@@ -867,8 +1110,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Ribbon Bridge
+    Title: Shelter before guardian
     Position: {x: 0.42668012, y: 0.88307846}
     FieldPosition: {x: 0.42668012, y: 0.88307846}
     Trigger: 0
@@ -878,7 +1127,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: zephyr-heights/trail-shrine-guardian-1
     QuestId: zephyr-heights-sigil
@@ -893,6 +1142,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: zephyr-heights-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.49773556, y: 0.2996205}
@@ -921,6 +1176,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 20
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Ribbon Bridge
     Position: {x: 0.39859337, y: 0.3192058}
@@ -947,6 +1208,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Cloudstone Walk
     Position: {x: 0.4237508, y: 0.31514812}
@@ -973,6 +1240,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Bellrope Steps
     Position: {x: 0.44888878, y: 0.31104666}
@@ -999,6 +1272,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Windward Terrace
     Position: {x: 0.47331217, y: 0.30533358}
@@ -1025,6 +1304,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.5285143, y: 0.47383526}
@@ -1051,6 +1336,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 20
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Ribbon Bridge
     Position: {x: 0.45503864, y: 0.44312266}
@@ -1077,6 +1368,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Cloudstone Walk
     Position: {x: 0.46105805, y: 0.45475215}
@@ -1103,6 +1400,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Bellrope Steps
     Position: {x: 0.48338223, y: 0.4613667}
@@ -1129,6 +1432,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Windward Terrace
     Position: {x: 0.505862, y: 0.4677366}
@@ -1155,6 +1464,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.3330078, y: 0.5554975}
@@ -1167,6 +1482,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: zephyr-heights/sparring
@@ -1182,7 +1498,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     WildPool: []
-    Level: 20
+    Level: 36
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Ribbon Bridge
     Position: {x: 0.42499667, y: 0.5149455}
@@ -1209,6 +1531,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Cloudstone Walk
     Position: {x: 0.39718327, y: 0.52164114}
@@ -1235,6 +1563,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Bellrope Steps
     Position: {x: 0.36937693, y: 0.52835304}
@@ -1261,6 +1595,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Windward Terrace
     Position: {x: 0.34553775, y: 0.53995895}
@@ -1287,6 +1627,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Ribbon Bridge
     Position: {x: 0.5239192, y: 0.28998998}
@@ -1313,6 +1659,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Cloudstone Walk
     Position: {x: 0.5488782, y: 0.27903324}
@@ -1339,6 +1691,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Bellrope Steps
     Position: {x: 0.56835955, y: 0.2638064}
@@ -1365,6 +1723,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Windward Terrace
     Position: {x: 0.5909837, y: 0.25084925}
@@ -1391,6 +1755,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Ribbon Bridge
     Position: {x: 0.35406622, y: 0.5669269}
@@ -1417,6 +1787,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Cloudstone Walk
     Position: {x: 0.3842516, y: 0.57379603}
@@ -1443,6 +1819,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Bellrope Steps
     Position: {x: 0.4152428, y: 0.5788941}
@@ -1469,6 +1851,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Windward Terrace
     Position: {x: 0.44623396, y: 0.5839922}
@@ -1495,6 +1883,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.54861766, y: 0.042198982}
@@ -1520,6 +1914,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.35017973, y: 0.9094686}
@@ -1546,6 +1946,2457 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.42657876, y: 0.48385724}
+    FieldPosition: {x: 0.42657876, y: 0.48385724}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Secure the lower rope anchors
+    Position: {x: 0.5990272, y: 0.1980942}
+    FieldPosition: {x: 0.5990272, y: 0.1980942}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-zephyr-heights-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Repair the upper bell framework
+    Position: {x: 0.6690272, y: 0.1980942}
+    FieldPosition: {x: 0.6690272, y: 0.1980942}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-zephyr-heights-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-witness
+    Title: 'Act I: The Pilgrims'' Anchor Court: Hear the Witness'
+    Position: {x: 0.57905984, y: 0.18295346}
+    FieldPosition: {x: 0.57905984, y: 0.18295346}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-zephyr-heights-act-anchor-rights-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-witness
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-record
+    Title: 'Act I: The Pilgrims'' Anchor Court: Inspect the Independent Record'
+    Position: {x: 0.5377593, y: 0.22582571}
+    FieldPosition: {x: 0.5377593, y: 0.22582571}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-witness
+    - adv-zephyr-heights-act-anchor-rights-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-record
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-approach
+    Title: 'Act I: The Pilgrims'' Anchor Court: Choose Your Investigation'
+    Position: {x: 0.47987837, y: 0.27424344}
+    FieldPosition: {x: 0.47987837, y: 0.27424344}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-record
+    - adv-zephyr-heights-act-anchor-rights-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-approach
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-mechanism
+    Title: 'Act I: The Pilgrims'' Anchor Court: Restore the Working Mechanism'
+    Position: {x: 0.42168742, y: 0.21544981}
+    FieldPosition: {x: 0.42168742, y: 0.21544981}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-approach
+    - adv-zephyr-heights-act-anchor-rights-dispute
+    - adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-dispute
+    Title: 'Act I: The Pilgrims'' Anchor Court: Test the Contradiction'
+    Position: {x: 0.33880422, y: 0.20556863}
+    FieldPosition: {x: 0.33880422, y: 0.20556863}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-mechanism
+    - adv-zephyr-heights-act-anchor-rights-action
+    - adv-zephyr-heights-act-anchor-rights-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    - adventure-complete-zephyr-heights-act-anchor-rights-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-action
+    Title: 'Act I: The Pilgrims'' Anchor Court: Act on the Finding'
+    Position: {x: 0.29531902, y: 0.18081966}
+    FieldPosition: {x: 0.29531902, y: 0.18081966}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-dispute
+    - adv-zephyr-heights-act-anchor-rights-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-action
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-balance
+    Title: 'Act I: The Pilgrims'' Anchor Court: Protect the Next Traveler'
+    Position: {x: 0.24964882, y: 0.13724793}
+    FieldPosition: {x: 0.24964882, y: 0.13724793}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-action
+    - adv-zephyr-heights-act-anchor-rights-extension-1
+    - adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-balance
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-extension-1
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Overlooked Margin'
+    Position: {x: 0.20246655, y: 0.09089309}
+    FieldPosition: {x: 0.20246655, y: 0.09089309}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-balance
+    - adv-zephyr-heights-act-anchor-rights-extension-2
+    - adv-zephyr-heights-act-anchor-rights-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    - adventure-complete-zephyr-heights-act-anchor-rights-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-extension-2
+    Title: 'Act I: The Pilgrims'' Anchor Court: Read the Margin''s Requirement'
+    Position: {x: 0.15142915, y: 0.065676026}
+    FieldPosition: {x: 0.15142915, y: 0.065676026}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-extension-1
+    - adv-zephyr-heights-act-anchor-rights-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-extension-3
+    Title: 'Act I: The Pilgrims'' Anchor Court: Who Can Verify the Correction?'
+    Position: {x: 0.092121616, y: 0.08164691}
+    FieldPosition: {x: 0.092121616, y: 0.08164691}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-extension-2
+    - adv-zephyr-heights-act-anchor-rights-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-conclusion
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Lasting Resolution'
+    Position: {x: 0.06483506, y: 0.108458504}
+    FieldPosition: {x: 0.06483506, y: 0.108458504}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-extension-3
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
+    Position: {x: 0.38068753, y: 0.18513875}
+    FieldPosition: {x: 0.38068753, y: 0.18513875}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-mechanism
+    - adv-zephyr-heights-act-anchor-rights-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-trial-a
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Mechanism Keeper''s Trial'
+    Position: {x: 0.42614985, y: 0.14146666}
+    FieldPosition: {x: 0.42614985, y: 0.14146666}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    - adv-zephyr-heights-act-anchor-rights-dispute
+    AllowReplay: 0
+    RewardCoins: 72
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-anchor-rights-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    WildPool: []
+    Level: 34
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    Strategy: 3
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
+    Position: {x: 0.19633307, y: 0.19022958}
+    FieldPosition: {x: 0.19633307, y: 0.19022958}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-balance
+    - adv-zephyr-heights-act-anchor-rights-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-anchor-rights-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-anchor-rights-trial-b
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Neighbor''s Changed Pattern'
+    Position: {x: 0.27018535, y: 0.18053137}
+    FieldPosition: {x: 0.27018535, y: 0.18053137}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    - adv-zephyr-heights-act-anchor-rights-extension-1
+    AllowReplay: 0
+    RewardCoins: 72
+    EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-anchor-rights-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    WildPool: []
+    Level: 35
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-witness
+    Title: 'Act II: The Bellwright''s False Calm: Hear the Witness'
+    Position: {x: 0.6830655, y: 0.23561282}
+    FieldPosition: {x: 0.6830655, y: 0.23561282}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-zephyr-heights-act-weather-record-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-witness
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-record
+    Title: 'Act II: The Bellwright''s False Calm: Inspect the Independent Record'
+    Position: {x: 0.72161764, y: 0.2748172}
+    FieldPosition: {x: 0.72161764, y: 0.2748172}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-witness
+    - adv-zephyr-heights-act-weather-record-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-record
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-approach
+    Title: 'Act II: The Bellwright''s False Calm: Choose Your Investigation'
+    Position: {x: 0.7638321, y: 0.29805055}
+    FieldPosition: {x: 0.7638321, y: 0.29805055}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-record
+    - adv-zephyr-heights-act-weather-record-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-approach
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-mechanism
+    Title: 'Act II: The Bellwright''s False Calm: Restore the Working Mechanism'
+    Position: {x: 0.8140525, y: 0.2862212}
+    FieldPosition: {x: 0.8140525, y: 0.2862212}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-approach
+    - adv-zephyr-heights-act-weather-record-dispute
+    - adv-zephyr-heights-act-weather-record-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-dispute
+    Title: 'Act II: The Bellwright''s False Calm: Test the Contradiction'
+    Position: {x: 0.8770229, y: 0.23345806}
+    FieldPosition: {x: 0.8770229, y: 0.23345806}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-mechanism
+    - adv-zephyr-heights-act-weather-record-action
+    - adv-zephyr-heights-act-weather-record-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    - adventure-complete-zephyr-heights-act-weather-record-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-action
+    Title: 'Act II: The Bellwright''s False Calm: Act on the Finding'
+    Position: {x: 0.9109771, y: 0.19859122}
+    FieldPosition: {x: 0.9109771, y: 0.19859122}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-dispute
+    - adv-zephyr-heights-act-weather-record-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-action
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-balance
+    Title: 'Act II: The Bellwright''s False Calm: Protect the Next Traveler'
+    Position: {x: 0.961336, y: 0.16127682}
+    FieldPosition: {x: 0.961336, y: 0.16127682}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-action
+    - adv-zephyr-heights-act-weather-record-extension-1
+    - adv-zephyr-heights-act-weather-record-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-balance
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-extension-1
+    Title: 'Act II: The Bellwright''s False Calm: The Overlooked Margin'
+    Position: {x: 0.975, y: 0.14228325}
+    FieldPosition: {x: 0.975, y: 0.14228325}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-balance
+    - adv-zephyr-heights-act-weather-record-extension-2
+    - adv-zephyr-heights-act-weather-record-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    - adventure-complete-zephyr-heights-act-weather-record-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-extension-2
+    Title: 'Act II: The Bellwright''s False Calm: Read the Margin''s Requirement'
+    Position: {x: 0.975, y: 0.08440749}
+    FieldPosition: {x: 0.975, y: 0.08440749}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-extension-1
+    - adv-zephyr-heights-act-weather-record-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-extension-3
+    Title: 'Act II: The Bellwright''s False Calm: Who Can Verify the Correction?'
+    Position: {x: 0.975, y: 0.04680077}
+    FieldPosition: {x: 0.975, y: 0.04680077}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-extension-2
+    - adv-zephyr-heights-act-weather-record-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-conclusion
+    Title: 'Act II: The Bellwright''s False Calm: The Lasting Resolution'
+    Position: {x: 0.975, y: 0.025}
+    FieldPosition: {x: 0.975, y: 0.025}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-extension-3
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-trial-a-camp
+    Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
+    Position: {x: 0.7536479, y: 0.31955317}
+    FieldPosition: {x: 0.7536479, y: 0.31955317}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-mechanism
+    - adv-zephyr-heights-act-weather-record-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-trial-a
+    Title: 'Act II: The Bellwright''s False Calm: The Mechanism Keeper''s Trial'
+    Position: {x: 0.7937193, y: 0.35127398}
+    FieldPosition: {x: 0.7937193, y: 0.35127398}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-trial-a-camp
+    - adv-zephyr-heights-act-weather-record-dispute
+    AllowReplay: 0
+    RewardCoins: 82
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-weather-record-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    WildPool: []
+    Level: 36
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-trial-b-camp
+    Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
+    Position: {x: 0.9112471, y: 0.12336181}
+    FieldPosition: {x: 0.9112471, y: 0.12336181}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-balance
+    - adv-zephyr-heights-act-weather-record-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-weather-record-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-weather-record-trial-b
+    Title: 'Act II: The Bellwright''s False Calm: The Neighbor''s Changed Pattern'
+    Position: {x: 0.952489, y: 0.11277294}
+    FieldPosition: {x: 0.952489, y: 0.11277294}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-weather-record-trial-b-camp
+    - adv-zephyr-heights-act-weather-record-extension-1
+    AllowReplay: 0
+    RewardCoins: 82
+    EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-weather-record-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    WildPool: []
+    Level: 37
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    Strategy: 1
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-witness
+    Title: 'Act III: The Monastery''s Lower Door: Hear the Witness'
+    Position: {x: 0.3500054, y: 0.37806663}
+    FieldPosition: {x: 0.3500054, y: 0.37806663}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-zephyr-heights-act-garden-access-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-witness
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-record
+    Title: 'Act III: The Monastery''s Lower Door: Inspect the Independent Record'
+    Position: {x: 0.29495937, y: 0.39525902}
+    FieldPosition: {x: 0.29495937, y: 0.39525902}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-witness
+    - adv-zephyr-heights-act-garden-access-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-record
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-approach
+    Title: 'Act III: The Monastery''s Lower Door: Choose Your Investigation'
+    Position: {x: 0.23031583, y: 0.3824369}
+    FieldPosition: {x: 0.23031583, y: 0.3824369}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-record
+    - adv-zephyr-heights-act-garden-access-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-approach
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-mechanism
+    Title: 'Act III: The Monastery''s Lower Door: Restore the Working Mechanism'
+    Position: {x: 0.16076386, y: 0.3342544}
+    FieldPosition: {x: 0.16076386, y: 0.3342544}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-approach
+    - adv-zephyr-heights-act-garden-access-dispute
+    - adv-zephyr-heights-act-garden-access-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-dispute
+    Title: 'Act III: The Monastery''s Lower Door: Test the Contradiction'
+    Position: {x: 0.08934502, y: 0.26329768}
+    FieldPosition: {x: 0.08934502, y: 0.26329768}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-mechanism
+    - adv-zephyr-heights-act-garden-access-action
+    - adv-zephyr-heights-act-garden-access-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    - adventure-complete-zephyr-heights-act-garden-access-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-action
+    Title: 'Act III: The Monastery''s Lower Door: Act on the Finding'
+    Position: {x: 0.061228003, y: 0.23462749}
+    FieldPosition: {x: 0.061228003, y: 0.23462749}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-dispute
+    - adv-zephyr-heights-act-garden-access-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-action
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-balance
+    Title: 'Act III: The Monastery''s Lower Door: Protect the Next Traveler'
+    Position: {x: 0.028640633, y: 0.22103018}
+    FieldPosition: {x: 0.028640633, y: 0.22103018}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-action
+    - adv-zephyr-heights-act-garden-access-extension-1
+    - adv-zephyr-heights-act-garden-access-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-balance
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-extension-1
+    Title: 'Act III: The Monastery''s Lower Door: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.24215741}
+    FieldPosition: {x: 0.025, y: 0.24215741}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-balance
+    - adv-zephyr-heights-act-garden-access-extension-2
+    - adv-zephyr-heights-act-garden-access-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    - adventure-complete-zephyr-heights-act-garden-access-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-extension-2
+    Title: 'Act III: The Monastery''s Lower Door: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.29355803}
+    FieldPosition: {x: 0.025, y: 0.29355803}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-extension-1
+    - adv-zephyr-heights-act-garden-access-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-extension-3
+    Title: 'Act III: The Monastery''s Lower Door: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.36446077}
+    FieldPosition: {x: 0.025, y: 0.36446077}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-extension-2
+    - adv-zephyr-heights-act-garden-access-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-conclusion
+    Title: 'Act III: The Monastery''s Lower Door: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.39127234}
+    FieldPosition: {x: 0.025, y: 0.39127234}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-extension-3
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-trial-a-camp
+    Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
+    Position: {x: 0.08679309, y: 0.33857906}
+    FieldPosition: {x: 0.08679309, y: 0.33857906}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-mechanism
+    - adv-zephyr-heights-act-garden-access-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-trial-a
+    Title: 'Act III: The Monastery''s Lower Door: The Mechanism Keeper''s Trial'
+    Position: {x: 0.14772893, y: 0.29991063}
+    FieldPosition: {x: 0.14772893, y: 0.29991063}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-trial-a-camp
+    - adv-zephyr-heights-act-garden-access-dispute
+    AllowReplay: 0
+    RewardCoins: 92
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-garden-access-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    WildPool: []
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-trial-b-camp
+    Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
+    Position: {x: 0.025, y: 0.188141}
+    FieldPosition: {x: 0.025, y: 0.188141}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-balance
+    - adv-zephyr-heights-act-garden-access-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-act-garden-access-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-zephyr-heights-act-garden-access-trial-b
+    Title: 'Act III: The Monastery''s Lower Door: The Neighbor''s Changed Pattern'
+    Position: {x: 0.07250852, y: 0.14606367}
+    FieldPosition: {x: 0.07250852, y: 0.14606367}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-zephyr-heights-act-garden-access-trial-b-camp
+    - adv-zephyr-heights-act-garden-access-extension-1
+    AllowReplay: 0
+    RewardCoins: 92
+    EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-zephyr-heights-act-garden-access-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    WildPool: []
+    Level: 40
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    Strategy: 2
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-courier-testimony-evidence
+    Title: 'Letters Across the Cloud Sea: Evidence'
+    Position: {x: 0.5687156, y: 0.2300604}
+    FieldPosition: {x: 0.5687156, y: 0.2300604}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-courier-testimony-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-courier-testimony-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-courier-testimony-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-courier-testimony-mechanism
+    Title: 'Letters Across the Cloud Sea: Test the Evidence'
+    Position: {x: 0.5173276, y: 0.19538793}
+    FieldPosition: {x: 0.5173276, y: 0.19538793}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-courier-testimony-evidence
+    - adv-courier-testimony-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-courier-testimony-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-courier-testimony-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-courier-testimony-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-courier-testimony-resolution
+    Title: 'Letters Across the Cloud Sea: Your Resolution'
+    Position: {x: 0.46411818, y: 0.142396}
+    FieldPosition: {x: 0.46411818, y: 0.142396}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-courier-testimony-mechanism
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-courier-testimony-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-courier-testimony-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-courier-testimony-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-bell-history-evidence
+    Title: 'The Unstruck Bell: Evidence'
+    Position: {x: 0.59992915, y: 0.34823108}
+    FieldPosition: {x: 0.59992915, y: 0.34823108}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - adv-bell-history-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-bell-history-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-bell-history-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-bell-history-mechanism
+    Title: 'The Unstruck Bell: Test the Evidence'
+    Position: {x: 0.6462055, y: 0.3602018}
+    FieldPosition: {x: 0.6462055, y: 0.3602018}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-bell-history-evidence
+    - adv-bell-history-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-bell-history-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-bell-history-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-bell-history-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-bell-history-resolution
+    Title: 'The Unstruck Bell: Your Resolution'
+    Position: {x: 0.69674116, y: 0.3971033}
+    FieldPosition: {x: 0.69674116, y: 0.3971033}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-bell-history-mechanism
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-bell-history-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-bell-history-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-bell-history-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lower-gardens-evidence
+    Title: 'A Path for Grounded Wings: Evidence'
+    Position: {x: 0.3915528, y: 0.44868973}
+    FieldPosition: {x: 0.3915528, y: 0.44868973}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - adv-lower-gardens-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-lower-gardens-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-lower-gardens-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lower-gardens-mechanism
+    Title: 'A Path for Grounded Wings: Test the Evidence'
+    Position: {x: 0.30881503, y: 0.46345147}
+    FieldPosition: {x: 0.30881503, y: 0.46345147}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lower-gardens-evidence
+    - adv-lower-gardens-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-lower-gardens-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-lower-gardens-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-lower-gardens-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lower-gardens-resolution
+    Title: 'A Path for Grounded Wings: Your Resolution'
+    Position: {x: 0.26293933, y: 0.44865987}
+    FieldPosition: {x: 0.26293933, y: 0.44865987}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lower-gardens-mechanism
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-lower-gardens-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-lower-gardens-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-lower-gardens-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-wind-sails-evidence
+    Title: 'Sails Without a Race: Evidence'
+    Position: {x: 0.4898489, y: 0.6641517}
+    FieldPosition: {x: 0.4898489, y: 0.6641517}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - adv-wind-sails-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-wind-sails-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-wind-sails-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-wind-sails-mechanism
+    Title: 'Sails Without a Race: Test the Evidence'
+    Position: {x: 0.560481, y: 0.62108296}
+    FieldPosition: {x: 0.560481, y: 0.62108296}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-wind-sails-evidence
+    - adv-wind-sails-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-wind-sails-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-wind-sails-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-wind-sails-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-wind-sails-resolution
+    Title: 'Sails Without a Race: Your Resolution'
+    Position: {x: 0.64339155, y: 0.6124302}
+    FieldPosition: {x: 0.64339155, y: 0.6124302}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-wind-sails-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-wind-sails-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-wind-sails-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-wind-sails-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Zephyr Heights
+    Position: {x: 0.45093292, y: 0.9462959}
+    FieldPosition: {x: 0.45093292, y: 0.9462959}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.47704756, y: 0.504591}
+    FieldPosition: {x: 0.47704756, y: 0.504591}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.4465879, y: 0.9175208}
+    FieldPosition: {x: 0.4465879, y: 0.9175208}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.3253174, y: 0.9736608}
+    FieldPosition: {x: 0.3253174, y: 0.9736608}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Zephyr Heights: Champion''s Accord'
+    Position: {x: 0.3867338, y: 0.975}
+    FieldPosition: {x: 0.3867338, y: 0.975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: zephyr-heights/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Sora invites a stronger, fair rematch built around A controller taxes
+      repeated attacks. Vary your actions and preserve enough uses to finish after
+      the disruption. The original guardian blessing and its first reward remain
+      unchanged.
+    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    WildPool: []
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.36447343, y: 0.8904204}
+    FieldPosition: {x: 0.36447343, y: 0.8904204}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Zephyr Heights: The Hidden Trial'
+    Position: {x: 0.39888978, y: 0.8639406}
+    FieldPosition: {x: 0.39888978, y: 0.8639406}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: zephyr-heights/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of The Wind Organ's Promise. A
+      fast pressure pattern leaves a short recovery opening. Read the visible turn
+      state and prepare an answer. This encounter is never required to finish the
+      regional story.
+    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    WildPool: []
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.33431736, y: 0.8631156}
+    FieldPosition: {x: 0.33431736, y: 0.8631156}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: zephyr-heights-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Zephyr Heights
+    Position: {x: 0.40061772, y: 0.80523354}
+    FieldPosition: {x: 0.40061772, y: 0.80523354}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: zephyr-heights/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Level: 88
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary-trace
+    - adventure-complete-zephyr-heights-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-04-camp
+    Title: Tower 4 Rest Landing
+    Position: {x: 0.34829512, y: 0.95763427}
+    FieldPosition: {x: 0.34829512, y: 0.95763427}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-04
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-concord-tower-04-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-04-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-04
+    Title: 'Concord Tower 4: Preserve Your Uses'
+    Position: {x: 0.4112417, y: 0.975}
+    FieldPosition: {x: 0.4112417, y: 0.975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-04-camp
+    AllowReplay: 1
+    RewardCoins: 130
+    EventId: zephyr-heights/adv-concord-tower-04
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A controller taxes repeated attacks. Vary your actions
+      and preserve enough uses to finish after the disruption. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    WildPool: []
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-03
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-14-camp
+    Title: Tower 14 Rest Landing
+    Position: {x: 0.33579183, y: 0.9329884}
+    FieldPosition: {x: 0.33579183, y: 0.9329884}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-14
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: zephyr-heights/adv-concord-tower-14-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-14-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-14
+    Title: 'Concord Tower 14: Preserve Your Uses'
+    Position: {x: 0.39995256, y: 0.9524608}
+    FieldPosition: {x: 0.39995256, y: 0.9524608}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-14-camp
+    AllowReplay: 1
+    RewardCoins: 230
+    EventId: zephyr-heights/adv-concord-tower-14
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A controller taxes repeated attacks. Vary your actions
+      and preserve enough uses to finish after the disruption. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    WildPool: []
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-13
+    Strategy: 3
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1916,6 +4767,441 @@ MonoBehaviour:
     - {x: 0.390625, y: 0.9140625}
     - {x: 0.37890625, y: 0.91341144}
     - {x: 0.35017973, y: 0.9094686}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42657876, y: 0.48385724}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.3330078, y: 0.5554975}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.5990272, y: 0.1980942}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6690272, y: 0.1980942}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-witness
+    Waypoints:
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.57905984, y: 0.18295346}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-witness
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-record
+    Waypoints:
+    - {x: 0.57905984, y: 0.18295346}
+    - {x: 0.5377593, y: 0.22582571}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-record
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-approach
+    Waypoints:
+    - {x: 0.5377593, y: 0.22582571}
+    - {x: 0.47987837, y: 0.27424344}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-approach
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    Waypoints:
+    - {x: 0.47987837, y: 0.27424344}
+    - {x: 0.42168742, y: 0.21544981}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    Waypoints:
+    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.33880422, y: 0.20556863}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-action
+    Waypoints:
+    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.29531902, y: 0.18081966}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-action
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    Waypoints:
+    - {x: 0.29531902, y: 0.18081966}
+    - {x: 0.24964882, y: 0.13724793}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    Waypoints:
+    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.20246655, y: 0.09089309}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
+    Waypoints:
+    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.15142915, y: 0.065676026}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
+    Waypoints:
+    - {x: 0.15142915, y: 0.065676026}
+    - {x: 0.092121616, y: 0.08164691}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    Waypoints:
+    - {x: 0.092121616, y: 0.08164691}
+    - {x: 0.06483506, y: 0.108458504}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.64598155, y: 0.20114465}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    Waypoints:
+    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.38068753, y: 0.18513875}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
+    Waypoints:
+    - {x: 0.38068753, y: 0.18513875}
+    - {x: 0.42614985, y: 0.14146666}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    Waypoints:
+    - {x: 0.42614985, y: 0.14146666}
+    - {x: 0.33880422, y: 0.20556863}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    Waypoints:
+    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.19633307, y: 0.19022958}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
+    Waypoints:
+    - {x: 0.19633307, y: 0.19022958}
+    - {x: 0.27018535, y: 0.18053137}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    Waypoints:
+    - {x: 0.27018535, y: 0.18053137}
+    - {x: 0.20246655, y: 0.09089309}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-zephyr-heights-act-weather-record-witness
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6830655, y: 0.23561282}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-witness
+    ToNodeId: adv-zephyr-heights-act-weather-record-record
+    Waypoints:
+    - {x: 0.6830655, y: 0.23561282}
+    - {x: 0.72161764, y: 0.2748172}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-record
+    ToNodeId: adv-zephyr-heights-act-weather-record-approach
+    Waypoints:
+    - {x: 0.72161764, y: 0.2748172}
+    - {x: 0.7638321, y: 0.29805055}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-approach
+    ToNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    Waypoints:
+    - {x: 0.7638321, y: 0.29805055}
+    - {x: 0.8140525, y: 0.2862212}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    ToNodeId: adv-zephyr-heights-act-weather-record-dispute
+    Waypoints:
+    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.8770229, y: 0.23345806}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-dispute
+    ToNodeId: adv-zephyr-heights-act-weather-record-action
+    Waypoints:
+    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.9109771, y: 0.19859122}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-action
+    ToNodeId: adv-zephyr-heights-act-weather-record-balance
+    Waypoints:
+    - {x: 0.9109771, y: 0.19859122}
+    - {x: 0.961336, y: 0.16127682}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-balance
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    Waypoints:
+    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.975, y: 0.14228325}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-2
+    Waypoints:
+    - {x: 0.975, y: 0.14228325}
+    - {x: 0.975, y: 0.08440749}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-2
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-3
+    Waypoints:
+    - {x: 0.975, y: 0.08440749}
+    - {x: 0.975, y: 0.04680077}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-3
+    ToNodeId: adv-zephyr-heights-act-weather-record-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.04680077}
+    - {x: 0.975, y: 0.025}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.025}
+    - {x: 0.39100522, y: 0.34775546}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
+    Waypoints:
+    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.7536479, y: 0.31955317}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-a
+    Waypoints:
+    - {x: 0.7536479, y: 0.31955317}
+    - {x: 0.7937193, y: 0.35127398}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a
+    ToNodeId: adv-zephyr-heights-act-weather-record-dispute
+    Waypoints:
+    - {x: 0.7937193, y: 0.35127398}
+    - {x: 0.8770229, y: 0.23345806}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-balance
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
+    Waypoints:
+    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.9112471, y: 0.12336181}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-b
+    Waypoints:
+    - {x: 0.9112471, y: 0.12336181}
+    - {x: 0.952489, y: 0.11277294}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    Waypoints:
+    - {x: 0.952489, y: 0.11277294}
+    - {x: 0.975, y: 0.14228325}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-zephyr-heights-act-garden-access-witness
+    Waypoints:
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.3500054, y: 0.37806663}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-witness
+    ToNodeId: adv-zephyr-heights-act-garden-access-record
+    Waypoints:
+    - {x: 0.3500054, y: 0.37806663}
+    - {x: 0.29495937, y: 0.39525902}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-record
+    ToNodeId: adv-zephyr-heights-act-garden-access-approach
+    Waypoints:
+    - {x: 0.29495937, y: 0.39525902}
+    - {x: 0.23031583, y: 0.3824369}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-approach
+    ToNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    Waypoints:
+    - {x: 0.23031583, y: 0.3824369}
+    - {x: 0.16076386, y: 0.3342544}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    ToNodeId: adv-zephyr-heights-act-garden-access-dispute
+    Waypoints:
+    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.08934502, y: 0.26329768}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-dispute
+    ToNodeId: adv-zephyr-heights-act-garden-access-action
+    Waypoints:
+    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.061228003, y: 0.23462749}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-action
+    ToNodeId: adv-zephyr-heights-act-garden-access-balance
+    Waypoints:
+    - {x: 0.061228003, y: 0.23462749}
+    - {x: 0.028640633, y: 0.22103018}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-balance
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    Waypoints:
+    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.025, y: 0.24215741}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.24215741}
+    - {x: 0.025, y: 0.29355803}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-2
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.29355803}
+    - {x: 0.025, y: 0.36446077}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-3
+    ToNodeId: adv-zephyr-heights-act-garden-access-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.36446077}
+    - {x: 0.025, y: 0.39127234}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.39127234}
+    - {x: 0.4623862, y: 0.45514566}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
+    Waypoints:
+    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.08679309, y: 0.33857906}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-a
+    Waypoints:
+    - {x: 0.08679309, y: 0.33857906}
+    - {x: 0.14772893, y: 0.29991063}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a
+    ToNodeId: adv-zephyr-heights-act-garden-access-dispute
+    Waypoints:
+    - {x: 0.14772893, y: 0.29991063}
+    - {x: 0.08934502, y: 0.26329768}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-balance
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
+    Waypoints:
+    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.025, y: 0.188141}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.188141}
+    - {x: 0.07250852, y: 0.14606367}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    Waypoints:
+    - {x: 0.07250852, y: 0.14606367}
+    - {x: 0.025, y: 0.24215741}
+  - FromNodeId: path-brook
+    ToNodeId: adv-courier-testimony-evidence
+    Waypoints:
+    - {x: 0.6153067, y: 0.23911905}
+    - {x: 0.5687156, y: 0.2300604}
+  - FromNodeId: adv-courier-testimony-evidence
+    ToNodeId: adv-courier-testimony-mechanism
+    Waypoints:
+    - {x: 0.5687156, y: 0.2300604}
+    - {x: 0.5173276, y: 0.19538793}
+  - FromNodeId: adv-courier-testimony-mechanism
+    ToNodeId: adv-courier-testimony-resolution
+    Waypoints:
+    - {x: 0.5173276, y: 0.19538793}
+    - {x: 0.46411818, y: 0.142396}
+  - FromNodeId: adv-courier-testimony-resolution
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.5174535, y: 0.36898947}
+  - FromNodeId: path-bridge
+    ToNodeId: adv-bell-history-evidence
+    Waypoints:
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.59992915, y: 0.34823108}
+  - FromNodeId: adv-bell-history-evidence
+    ToNodeId: adv-bell-history-mechanism
+    Waypoints:
+    - {x: 0.59992915, y: 0.34823108}
+    - {x: 0.6462055, y: 0.3602018}
+  - FromNodeId: adv-bell-history-mechanism
+    ToNodeId: adv-bell-history-resolution
+    Waypoints:
+    - {x: 0.6462055, y: 0.3602018}
+    - {x: 0.69674116, y: 0.3971033}
+  - FromNodeId: adv-bell-history-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.45386526, y: 0.5106687}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-lower-gardens-evidence
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.3915528, y: 0.44868973}
+  - FromNodeId: adv-lower-gardens-evidence
+    ToNodeId: adv-lower-gardens-mechanism
+    Waypoints:
+    - {x: 0.3915528, y: 0.44868973}
+    - {x: 0.30881503, y: 0.46345147}
+  - FromNodeId: adv-lower-gardens-mechanism
+    ToNodeId: adv-lower-gardens-resolution
+    Waypoints:
+    - {x: 0.30881503, y: 0.46345147}
+    - {x: 0.26293933, y: 0.44865987}
+  - FromNodeId: adv-lower-gardens-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.44849166, y: 0.6769879}
+  - FromNodeId: path-rise
+    ToNodeId: adv-wind-sails-evidence
+    Waypoints:
+    - {x: 0.44849166, y: 0.6769879}
+    - {x: 0.4898489, y: 0.6641517}
+  - FromNodeId: adv-wind-sails-evidence
+    ToNodeId: adv-wind-sails-mechanism
+    Waypoints:
+    - {x: 0.4898489, y: 0.6641517}
+    - {x: 0.560481, y: 0.62108296}
+  - FromNodeId: adv-wind-sails-mechanism
+    ToNodeId: adv-wind-sails-resolution
+    Waypoints:
+    - {x: 0.560481, y: 0.62108296}
+    - {x: 0.64339155, y: 0.6124302}
+  - FromNodeId: adv-wind-sails-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.3868725, y: 0.83577055}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.45093292, y: 0.9462959}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.47704756, y: 0.504591}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.4465879, y: 0.9175208}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.3253174, y: 0.9736608}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.3253174, y: 0.9736608}
+    - {x: 0.3867338, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.36447343, y: 0.8904204}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.36447343, y: 0.8904204}
+    - {x: 0.39888978, y: 0.8639406}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.33431736, y: 0.8631156}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.33431736, y: 0.8631156}
+    - {x: 0.40061772, y: 0.80523354}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-04-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.34829512, y: 0.95763427}
+  - FromNodeId: adv-concord-tower-04-camp
+    ToNodeId: adv-concord-tower-04
+    Waypoints:
+    - {x: 0.34829512, y: 0.95763427}
+    - {x: 0.4112417, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-14-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.33579183, y: 0.9329884}
+  - FromNodeId: adv-concord-tower-14-camp
+    ToNodeId: adv-concord-tower-14
+    Waypoints:
+    - {x: 0.33579183, y: 0.9329884}
+    - {x: 0.39995256, y: 0.9524608}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2286,3 +5572,441 @@ MonoBehaviour:
     - {x: 0.390625, y: 0.9140625}
     - {x: 0.37890625, y: 0.91341144}
     - {x: 0.35017973, y: 0.9094686}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42657876, y: 0.48385724}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.3330078, y: 0.5554975}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.5990272, y: 0.1980942}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6690272, y: 0.1980942}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-witness
+    Waypoints:
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.57905984, y: 0.18295346}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-witness
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-record
+    Waypoints:
+    - {x: 0.57905984, y: 0.18295346}
+    - {x: 0.5377593, y: 0.22582571}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-record
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-approach
+    Waypoints:
+    - {x: 0.5377593, y: 0.22582571}
+    - {x: 0.47987837, y: 0.27424344}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-approach
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    Waypoints:
+    - {x: 0.47987837, y: 0.27424344}
+    - {x: 0.42168742, y: 0.21544981}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    Waypoints:
+    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.33880422, y: 0.20556863}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-action
+    Waypoints:
+    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.29531902, y: 0.18081966}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-action
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    Waypoints:
+    - {x: 0.29531902, y: 0.18081966}
+    - {x: 0.24964882, y: 0.13724793}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    Waypoints:
+    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.20246655, y: 0.09089309}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
+    Waypoints:
+    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.15142915, y: 0.065676026}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
+    Waypoints:
+    - {x: 0.15142915, y: 0.065676026}
+    - {x: 0.092121616, y: 0.08164691}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    Waypoints:
+    - {x: 0.092121616, y: 0.08164691}
+    - {x: 0.06483506, y: 0.108458504}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.64598155, y: 0.20114465}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    Waypoints:
+    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.38068753, y: 0.18513875}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
+    Waypoints:
+    - {x: 0.38068753, y: 0.18513875}
+    - {x: 0.42614985, y: 0.14146666}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    Waypoints:
+    - {x: 0.42614985, y: 0.14146666}
+    - {x: 0.33880422, y: 0.20556863}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    Waypoints:
+    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.19633307, y: 0.19022958}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
+    Waypoints:
+    - {x: 0.19633307, y: 0.19022958}
+    - {x: 0.27018535, y: 0.18053137}
+  - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
+    ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    Waypoints:
+    - {x: 0.27018535, y: 0.18053137}
+    - {x: 0.20246655, y: 0.09089309}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-zephyr-heights-act-weather-record-witness
+    Waypoints:
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6830655, y: 0.23561282}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-witness
+    ToNodeId: adv-zephyr-heights-act-weather-record-record
+    Waypoints:
+    - {x: 0.6830655, y: 0.23561282}
+    - {x: 0.72161764, y: 0.2748172}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-record
+    ToNodeId: adv-zephyr-heights-act-weather-record-approach
+    Waypoints:
+    - {x: 0.72161764, y: 0.2748172}
+    - {x: 0.7638321, y: 0.29805055}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-approach
+    ToNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    Waypoints:
+    - {x: 0.7638321, y: 0.29805055}
+    - {x: 0.8140525, y: 0.2862212}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    ToNodeId: adv-zephyr-heights-act-weather-record-dispute
+    Waypoints:
+    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.8770229, y: 0.23345806}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-dispute
+    ToNodeId: adv-zephyr-heights-act-weather-record-action
+    Waypoints:
+    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.9109771, y: 0.19859122}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-action
+    ToNodeId: adv-zephyr-heights-act-weather-record-balance
+    Waypoints:
+    - {x: 0.9109771, y: 0.19859122}
+    - {x: 0.961336, y: 0.16127682}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-balance
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    Waypoints:
+    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.975, y: 0.14228325}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-2
+    Waypoints:
+    - {x: 0.975, y: 0.14228325}
+    - {x: 0.975, y: 0.08440749}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-2
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-3
+    Waypoints:
+    - {x: 0.975, y: 0.08440749}
+    - {x: 0.975, y: 0.04680077}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-extension-3
+    ToNodeId: adv-zephyr-heights-act-weather-record-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.04680077}
+    - {x: 0.975, y: 0.025}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.025}
+    - {x: 0.39100522, y: 0.34775546}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
+    Waypoints:
+    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.7536479, y: 0.31955317}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-a
+    Waypoints:
+    - {x: 0.7536479, y: 0.31955317}
+    - {x: 0.7937193, y: 0.35127398}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a
+    ToNodeId: adv-zephyr-heights-act-weather-record-dispute
+    Waypoints:
+    - {x: 0.7937193, y: 0.35127398}
+    - {x: 0.8770229, y: 0.23345806}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-balance
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
+    Waypoints:
+    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.9112471, y: 0.12336181}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-weather-record-trial-b
+    Waypoints:
+    - {x: 0.9112471, y: 0.12336181}
+    - {x: 0.952489, y: 0.11277294}
+  - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b
+    ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
+    Waypoints:
+    - {x: 0.952489, y: 0.11277294}
+    - {x: 0.975, y: 0.14228325}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-zephyr-heights-act-garden-access-witness
+    Waypoints:
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.3500054, y: 0.37806663}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-witness
+    ToNodeId: adv-zephyr-heights-act-garden-access-record
+    Waypoints:
+    - {x: 0.3500054, y: 0.37806663}
+    - {x: 0.29495937, y: 0.39525902}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-record
+    ToNodeId: adv-zephyr-heights-act-garden-access-approach
+    Waypoints:
+    - {x: 0.29495937, y: 0.39525902}
+    - {x: 0.23031583, y: 0.3824369}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-approach
+    ToNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    Waypoints:
+    - {x: 0.23031583, y: 0.3824369}
+    - {x: 0.16076386, y: 0.3342544}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    ToNodeId: adv-zephyr-heights-act-garden-access-dispute
+    Waypoints:
+    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.08934502, y: 0.26329768}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-dispute
+    ToNodeId: adv-zephyr-heights-act-garden-access-action
+    Waypoints:
+    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.061228003, y: 0.23462749}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-action
+    ToNodeId: adv-zephyr-heights-act-garden-access-balance
+    Waypoints:
+    - {x: 0.061228003, y: 0.23462749}
+    - {x: 0.028640633, y: 0.22103018}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-balance
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    Waypoints:
+    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.025, y: 0.24215741}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.24215741}
+    - {x: 0.025, y: 0.29355803}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-2
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.29355803}
+    - {x: 0.025, y: 0.36446077}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-extension-3
+    ToNodeId: adv-zephyr-heights-act-garden-access-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.36446077}
+    - {x: 0.025, y: 0.39127234}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.39127234}
+    - {x: 0.4623862, y: 0.45514566}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
+    Waypoints:
+    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.08679309, y: 0.33857906}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-a
+    Waypoints:
+    - {x: 0.08679309, y: 0.33857906}
+    - {x: 0.14772893, y: 0.29991063}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a
+    ToNodeId: adv-zephyr-heights-act-garden-access-dispute
+    Waypoints:
+    - {x: 0.14772893, y: 0.29991063}
+    - {x: 0.08934502, y: 0.26329768}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-balance
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
+    Waypoints:
+    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.025, y: 0.188141}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
+    ToNodeId: adv-zephyr-heights-act-garden-access-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.188141}
+    - {x: 0.07250852, y: 0.14606367}
+  - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b
+    ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
+    Waypoints:
+    - {x: 0.07250852, y: 0.14606367}
+    - {x: 0.025, y: 0.24215741}
+  - FromNodeId: path-brook
+    ToNodeId: adv-courier-testimony-evidence
+    Waypoints:
+    - {x: 0.6153067, y: 0.23911905}
+    - {x: 0.5687156, y: 0.2300604}
+  - FromNodeId: adv-courier-testimony-evidence
+    ToNodeId: adv-courier-testimony-mechanism
+    Waypoints:
+    - {x: 0.5687156, y: 0.2300604}
+    - {x: 0.5173276, y: 0.19538793}
+  - FromNodeId: adv-courier-testimony-mechanism
+    ToNodeId: adv-courier-testimony-resolution
+    Waypoints:
+    - {x: 0.5173276, y: 0.19538793}
+    - {x: 0.46411818, y: 0.142396}
+  - FromNodeId: adv-courier-testimony-resolution
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.5174535, y: 0.36898947}
+  - FromNodeId: path-bridge
+    ToNodeId: adv-bell-history-evidence
+    Waypoints:
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.59992915, y: 0.34823108}
+  - FromNodeId: adv-bell-history-evidence
+    ToNodeId: adv-bell-history-mechanism
+    Waypoints:
+    - {x: 0.59992915, y: 0.34823108}
+    - {x: 0.6462055, y: 0.3602018}
+  - FromNodeId: adv-bell-history-mechanism
+    ToNodeId: adv-bell-history-resolution
+    Waypoints:
+    - {x: 0.6462055, y: 0.3602018}
+    - {x: 0.69674116, y: 0.3971033}
+  - FromNodeId: adv-bell-history-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.45386526, y: 0.5106687}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-lower-gardens-evidence
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.3915528, y: 0.44868973}
+  - FromNodeId: adv-lower-gardens-evidence
+    ToNodeId: adv-lower-gardens-mechanism
+    Waypoints:
+    - {x: 0.3915528, y: 0.44868973}
+    - {x: 0.30881503, y: 0.46345147}
+  - FromNodeId: adv-lower-gardens-mechanism
+    ToNodeId: adv-lower-gardens-resolution
+    Waypoints:
+    - {x: 0.30881503, y: 0.46345147}
+    - {x: 0.26293933, y: 0.44865987}
+  - FromNodeId: adv-lower-gardens-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.44849166, y: 0.6769879}
+  - FromNodeId: path-rise
+    ToNodeId: adv-wind-sails-evidence
+    Waypoints:
+    - {x: 0.44849166, y: 0.6769879}
+    - {x: 0.4898489, y: 0.6641517}
+  - FromNodeId: adv-wind-sails-evidence
+    ToNodeId: adv-wind-sails-mechanism
+    Waypoints:
+    - {x: 0.4898489, y: 0.6641517}
+    - {x: 0.560481, y: 0.62108296}
+  - FromNodeId: adv-wind-sails-mechanism
+    ToNodeId: adv-wind-sails-resolution
+    Waypoints:
+    - {x: 0.560481, y: 0.62108296}
+    - {x: 0.64339155, y: 0.6124302}
+  - FromNodeId: adv-wind-sails-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.3868725, y: 0.83577055}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.45093292, y: 0.9462959}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.47704756, y: 0.504591}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.4465879, y: 0.9175208}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.3253174, y: 0.9736608}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.3253174, y: 0.9736608}
+    - {x: 0.3867338, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.36447343, y: 0.8904204}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.36447343, y: 0.8904204}
+    - {x: 0.39888978, y: 0.8639406}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.33431736, y: 0.8631156}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.33431736, y: 0.8631156}
+    - {x: 0.40061772, y: 0.80523354}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-04-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.34829512, y: 0.95763427}
+  - FromNodeId: adv-concord-tower-04-camp
+    ToNodeId: adv-concord-tower-04
+    Waypoints:
+    - {x: 0.34829512, y: 0.95763427}
+    - {x: 0.4112417, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-14-camp
+    Waypoints:
+    - {x: 0.390625, y: 0.9140625}
+    - {x: 0.33579183, y: 0.9329884}
+  - FromNodeId: adv-concord-tower-14-camp
+    ToNodeId: adv-concord-tower-14
+    Waypoints:
+    - {x: 0.33579183, y: 0.9329884}
+    - {x: 0.39995256, y: 0.9524608}
+  AdventureChapter: The Wind Organ's Promise
+  EstimatedMinHours: 5.5
+  EstimatedMaxHours: 7.5

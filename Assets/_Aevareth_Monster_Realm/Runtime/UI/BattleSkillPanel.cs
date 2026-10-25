@@ -102,7 +102,7 @@ namespace Aevareth.UI
         {
             if (_battle == null) return;
             SetText(_title, "EQUIPPED SKILLS");
-            SetText(_energy, "MOVE USES / FREE FARM REFILL");
+            SetText(_energy, "MOVE USES / FREE REST REFILL");
             bool affordable = false;
             for (int i = 0; i < 4; i++)
             {
@@ -129,8 +129,8 @@ namespace Aevareth.UI
                     BattleSkillCardView.AffinityHint(skill, _battle.EnemyElement) + " · " +
                     BattleSkillCardView.AvailabilityHint(_battle, i, _selecting);
             }
-            SetText(_hint, affordable ? "Uses carry between battles. Refill free at the farm."
-                : "No ready moves. Capture or retreat; the farm refills every move for free.");
+            SetText(_hint, affordable ? "Uses carry between battles. Rest at Home or camp to refill."
+                : "No ready moves. Choose a Prism, another item, or retreat to Rest.");
             ConfigureNavigation();
         }
 
@@ -205,18 +205,21 @@ namespace Aevareth.UI
         {
             if(_inline)
             {
-                // Four cards share one row. Only visible battle actions participate in navigation.
-                for (int i = 0; i < 4; i++)
+                for(int i=0;i<4;i++)
                 {
-                    Button current = NavigationButton(i);
-                    if (current == null) continue;
-                    current.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                        selectOnLeft = NextAvailable(i, -1), selectOnRight = NextAvailable(i, 1),
-                        selectOnUp = null, selectOnDown = Usable(i==1||i==2?_itemButton:i==0?_captureButton:_closeButton, Usable(_itemButton,_closeButton)) };
+                    var current=NavigationButton(i);if(current==null)continue;
+                    var horizontal=AvailableButton(i^1,null);
+                    var vertical=AvailableButton(i<2?i+2:i-2,null);
+                    current.navigation=new Navigation{mode=Navigation.Mode.Explicit,
+                        selectOnLeft=horizontal??current,selectOnRight=horizontal??current,
+                        selectOnUp=i<2?null:vertical??FirstAvailable(0,1,2,3),
+                        selectOnDown=i<2?(vertical??Usable(_captureButton,Usable(_itemButton,_closeButton))):Usable(i==2?_captureButton:_itemButton,Usable(_itemButton,_closeButton))};
                 }
                 var actions=new System.Collections.Generic.List<Button>();
                 foreach(var action in new[]{_captureButton,_itemButton,_closeButton})if(action!=null&&action.IsActive()&&action.IsInteractable())actions.Add(action);
-                for(int i=0;i<actions.Count;i++)actions[i].navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnLeft=actions[(i+actions.Count-1)%actions.Count],selectOnRight=actions[(i+1)%actions.Count],selectOnUp=FirstAvailable(i==0?0:2,3,1,0),selectOnDown=null};
+                for(int i=0;i<actions.Count;i++)actions[i].navigation=new Navigation{mode=Navigation.Mode.Explicit,
+                    selectOnLeft=actions[(i+actions.Count-1)%actions.Count],selectOnRight=actions[(i+1)%actions.Count],
+                    selectOnUp=FirstAvailable(i==0?2:3,i==0?0:1,2,3),selectOnDown=null};
                 return;
             }
             for (int i = 0; i < 5; i++)

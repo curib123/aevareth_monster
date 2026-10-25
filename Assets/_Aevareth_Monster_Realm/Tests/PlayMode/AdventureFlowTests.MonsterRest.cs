@@ -62,31 +62,26 @@ namespace Aevareth.Tests.PlayMode
             yield return CaptureFarmIfRequested("automatic-monster-rest-ready");
         }
 
-        [UnityTest] public IEnumerator RestCardsBlockInputDuringCollectionAndRestoreItImmediately()
+        [UnityTest] public IEnumerator InlineCardsBlockInputDuringGrowthAndRestoreItImmediately()
         {
             yield return LoadScene(HomePath);
             var card = Object.FindAnyObjectByType<MonsterRestCard>(); Assert.That(card, Is.Not.Null);
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            home.OpenCompanions();
+            AssertRetiredUiUnavailable("CompanionsButton");yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
             Assert.That(card.GetComponent<Button>().interactable, Is.False);
-            home.CloseCompanions();
+            home.CollectionView.TrainingView.Close();
             Assert.That(card.GetComponent<Button>().interactable, Is.True);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled, Is.True);
         }
-        [UnityTest] public IEnumerator RestCardDirectionalNavigationCanReachUpperAndLowerHomeControls()
+        [UnityTest] public IEnumerator InlineCardDirectionalNavigationReachesCurrentHeaderPortraitAndLowerHomeControls()
         {
-            _keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return LoadScene(HomePath);
-            var card = Object.FindAnyObjectByType<MonsterRestCard>();
-            var home = Object.FindAnyObjectByType<HomeScreen>();
-            EventSystem.current.SetSelectedGameObject(card.gameObject);
-            yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionUpperButton.gameObject));
-            EventSystem.current.SetSelectedGameObject(card.gameObject);
-            yield return PressCollectionKey(Key.DownArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(card.DetailsButton.gameObject));
-            yield return PressCollectionKey(Key.DownArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(home.CollectionLowerButton.gameObject));
+            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);AssertRetiredUiUnavailable("CompanionsButton");
+            var card=CurrentHomeCard("flampio");var home=SceneComponent<HomeScreen>();var header=home.CollectionUpperButton;Assert.That(header,Is.Not.Null);Assert.That(header.isActiveAndEnabled&&header.IsInteractable(),Is.True);
+            EventSystem.current.SetSelectedGameObject(card.gameObject);yield return PressCollectionKey(Key.UpArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(header.gameObject),"Inline collection Up reaches the current visible header action after the old Edit button was retired.");
+            EventSystem.current.SetSelectedGameObject(card.gameObject);yield return PressCollectionKey(Key.DownArrow);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
+            yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(home.CollectionLowerButton.gameObject));
         }
     }
 }

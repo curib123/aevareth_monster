@@ -78,7 +78,7 @@ namespace Aevareth.Adventure
         {
             monster = null;
             if (!string.IsNullOrEmpty(_loadError)) return TrainingError(_loadError);
-            if (IsTravelling || Encounter != null) return TrainingError("Finish or cancel the current journey action before training.");
+            if (IsTravelling || Encounter != null || HasPendingBattle) return TrainingError("Finish or cancel the current journey action before training.");
             foreach (MonsterDefinition owned in GetOwnedMonsters(starterId, catalog))
                 if (owned.Id == monsterId) { monster = owned; return true; }
             return TrainingError("Choose an owned companion from your collection to train.");

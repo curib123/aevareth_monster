@@ -98,8 +98,8 @@ namespace Aevareth.Adventure
         private bool CanManageCommerce()
         { return !IsTravelling&&Encounter==null&&!HasPendingItemBattle || CommerceFail("Finish the current journey action first."); }
         private bool CommerceFail(string error) { LastError=error;return false; }
-        private bool CommitCommerce(WorldProgress updated)
-        { if(!TrySave(updated)) return false;Progress=updated;return true; }
+        private bool CommitCommerce(WorldProgress updated, bool battleCheckpoint=false)
+        { if(!TrySave(updated,battleCheckpoint:battleCheckpoint)) return false;Progress=updated;return true; }
 
         private bool CheckCommerceReceipt(string id,string operation,out bool done)
         {

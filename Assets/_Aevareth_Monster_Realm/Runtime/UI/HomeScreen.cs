@@ -47,10 +47,18 @@ namespace Aevareth.UI
 
         public CompanionCollectionView CollectionView => _collectionView;
         public Button CollectionLaunchButton => _companionsButton != null && _companionsButton.gameObject.activeInHierarchy ? _companionsButton : _codexButton;
-        public Button CollectionUpperButton => _returnToTitleButton != null && _returnToTitleButton.gameObject.activeInHierarchy ? _returnToTitleButton : _editPartyButton;
+        public Button CollectionUpperButton
+        {
+            get
+            {
+                if(_returnToTitleButton!=null&&_returnToTitleButton.isActiveAndEnabled&&_returnToTitleButton.IsInteractable())return _returnToTitleButton;
+                if(_editPartyButton!=null&&_editPartyButton.isActiveAndEnabled&&_editPartyButton.IsInteractable())return _editPartyButton;
+                return TryGetComponent<HomeHubScreen>(out var hub)?hub.HeaderNavigationButton:null;
+            }
+        }
         public Button CollectionLowerButton => _exploreButton;
         public void ReportRecoveryError(string message) => ShowError(message);
-        public bool IsCollectionOpen => (_commerceHost != null && _commerceHost.IsOpen) || _directTrainingOpen || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+        public bool IsCollectionOpen => (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || (_commerceHost != null && _commerceHost.IsOpen) || _directTrainingOpen || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
         public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;

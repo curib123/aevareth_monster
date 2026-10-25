@@ -43,10 +43,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(method, Is.Not.Null, "The world session must advance automatic recovery.");
             return (bool)method.Invoke(session, new object[] { "leafkit", catalog });
         }
-        private void Legacy(int hp, int level = 1)
+        private void Legacy(int hp, int level = 1,int? experienceOverride=null)
         {
             File.WriteAllText(_path, "{\"version\":10,\"capturedMonsterIds\":[\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]," +
-                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]}");
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}]}");
         }
         public static IEnumerable<int> Levels { get { for (int i = 1; i <= 100; i++) yield return i; } }
         [TestCaseSource(nameof(Levels))] public void EverySupportedLevelRecoversTheSpecifiedFractionInOneMinute(int level)
@@ -121,7 +121,7 @@ namespace Aevareth.Tests.EditMode
             _now = _now.AddMinutes(1); Tick(session, monster, reserve);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
             Assert.That(session.Progress.GetMonsterHp(reserve), Is.EqualTo(101));
-            battle.Retreat(); Assert.That(session.ResolveBattle(battle), Is.True);
+            Assert.That(session.TryBattleRetreat(battle),Is.True); Assert.That(session.ResolveBattle(battle), Is.True);
             Tick(session, monster, reserve); Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
             _now = _now.AddMinutes(1); Tick(session, monster, reserve);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(301));
@@ -129,12 +129,17 @@ namespace Aevareth.Tests.EditMode
         [Test] public void RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury()
         {
             Legacy(200); var monster = Monster(); var session = Session(); Tick(session, monster);
-            var battle = Battle(session, monster); battle.Attack(false); int remaining = battle.PlayerHp;
+            var battle = Battle(session, monster);var map=session.Encounter.Map;var enemy=session.Encounter.Enemy;
+            Assert.That(session.TryBattleAttack(battle),Is.True,session.LastError);int remaining = battle.PlayerHp;
             Tick(session, monster); _now = _now.AddHours(2);
             var loaded = Session(); Tick(loaded, monster);
             Assert.That(loaded.Progress.GetMonsterHp(monster), Is.EqualTo(remaining));
             _now = _now.AddMinutes(1); Tick(loaded, monster);
-            Assert.That(loaded.Progress.GetMonsterHp(monster), Is.EqualTo(remaining + 101));
+            Assert.That(loaded.Progress.GetMonsterHp(monster), Is.EqualTo(remaining),"A suspended checkpoint remains in battle and cannot recover offline.");
+            Assert.That(loaded.TryResumeItemBattle(new[]{map},new[]{monster,enemy},"leafkit"),Is.True,loaded.LastError);
+            var resumed=loaded.CreateBattle("leafkit",new[]{monster,enemy},999);Assert.That(resumed.PlayerHp,Is.EqualTo(remaining));
+            Assert.That(loaded.TryBattleRetreat(resumed),Is.True,loaded.LastError);
+            _now=_now.AddMinutes(1);Tick(loaded,monster);Assert.That(loaded.Progress.GetMonsterHp(monster),Is.EqualTo(remaining+101));
         }
         [Test] public void ZeroHpCannotBattleUntilRecoveryGrantsOneWholeHp()
         {
@@ -148,11 +153,11 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EvolutionKeepsTheInjuredHpRatioInsteadOfAddingTheMaximumIncrease()
         {
-            Legacy(100, 9); var monster = Monster(); monster.EvolutionFront = new Sprite[5];
+            Legacy(100, 9,MonsterGrowth.ExperienceForLevel(10)-1); var monster = Monster(); monster.EvolutionFront = new Sprite[5];
             var session = Session(); Tick(session, monster); int oldMaximum = session.Progress.GetMonsterStats(monster).MaxHp;
             var battle = Battle(session, monster, decisive: true);
             // A decisive actual battle crosses the first evolution threshold.
-            while (!battle.IsOver) battle.Attack(false);
+            while (!battle.IsOver) Assert.That(session.TryBattleAttack(battle),Is.True,session.LastError);
             int remaining = battle.PlayerHp;
             Assert.That(session.ResolveBattle(battle), Is.True);
             int newMaximum = session.Progress.GetMonsterStats(monster).MaxHp;

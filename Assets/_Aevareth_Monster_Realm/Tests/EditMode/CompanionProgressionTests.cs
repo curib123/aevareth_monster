@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
 
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(12));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(13));
             var loaded = new WorldSession(_savePath);
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
+        [TestCase("{\"version\":14,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
         [TestCase("{\"version\":4,\"activeMonsterId\":\"leaf\\nkit\"}")]
         public void CorruptFutureAndInvalidVersionFourSelectionCannotBeOverwritten(string document)
         {
@@ -191,16 +191,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(captured.Id));
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.ResolveEncounter(true, false), Is.True);
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(82));
             Assert.That(session.Progress.GetMonsterExperience(captured.Id), Is.Zero);
         }
 
-        [TestCase(NodeTrigger.Wild)]
-        [TestCase(NodeTrigger.Trainer)]
-        [TestCase(NodeTrigger.Boss)]
-        public void EveryVictoryAwardsTheParticipantButReplayCoinsAreGrantedOnce(NodeTrigger trigger)
+        [TestCase(NodeTrigger.Wild,82,157,8)]
+        [TestCase(NodeTrigger.Trainer,123,227,15)]
+        [TestCase(NodeTrigger.Boss,205,366,25)]
+        public void EveryVictoryAwardsDifficultyAdjustedExperienceAndRepeatIncomeWithoutRepeatingFirstReward(NodeTrigger trigger,int firstExperience,int totalExperience,int repeatCoins)
         {
-            int reward = MonsterGrowth.RewardExperience(5, trigger != NodeTrigger.Wild, trigger == NodeTrigger.Boss);
             MonsterDefinition starter = Monster("leafkit");
             MapDefinition map = Map(Monster("aquafin"), 5, trigger);
             var session = new WorldSession(_savePath);
@@ -216,13 +215,13 @@ namespace Aevareth.Tests.EditMode
                 Begin(session, map);
                 Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, new[] { starter }), Is.True);
                 Assert.That(session.ResolveEncounter(true, false), Is.True);
-                Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(visit * reward));
-                Assert.That(session.Progress.Coins, Is.EqualTo(11));
+                Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(visit==1?firstExperience:totalExperience));
+                Assert.That(session.Progress.Coins, Is.EqualTo(11+(visit-1)*repeatCoins));
                 Assert.That(session.Progress.HasCompleted(map.Id, "battle"), Is.True);
             }
-            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(2 * reward));
+            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(totalExperience));
             Assert.That(session.ResolveEncounter(true, false), Is.False);
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(2 * reward));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(totalExperience));
         }
 
         [Test]
@@ -281,15 +280,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Encounter, Is.Null);
             Assert.That(session.LastBattleProgression, Has.Count.EqualTo(1));
             Assert.That(session.LastBattleProgression[0].MonsterId, Is.EqualTo(starter.Id), "Capture initialization is not participant EXP.");
-            Assert.That(session.LastBattleProgression[0].EarnedExperience, Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
+            Assert.That(session.LastBattleProgression[0].EarnedExperience, Is.EqualTo(82));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(82));
             Assert.That(session.Progress.GetMonsterExperience(enemy.Id), Is.EqualTo(MonsterGrowth.ExperienceForLevel(5)));
             Assert.That(session.Progress.CapturedMonsterIds, Is.EqualTo(new[] { enemy.Id }));
             Assert.That(session.Progress.Coins, Is.EqualTo(11));
             Assert.That(session.Progress.HasCompleted(map.Id, "battle"), Is.True);
             Assert.That(session.ResolveEncounter(true, true), Is.False);
             Assert.That(session.LastBattleProgression, Has.Count.EqualTo(1), "Retrying a committed result cannot append a duplicate receipt.");
-            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(5, false, false)));
+            Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(82));
             Assert.That(Directory.GetFiles(_directory, "*.tmp-*").Length, Is.Zero);
         }
 
@@ -353,7 +352,7 @@ namespace Aevareth.Tests.EditMode
 
             Assert.That(session.ResolveEncounter(true, true), Is.True);
 
-            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.RewardExperience(15, false, false)));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.EqualTo(240));
             Assert.That(session.Progress.CapturedMonsterIds, Does.Contain(starter.Id));
         }
 
@@ -370,7 +369,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.ResolveEncounter(true, true), Is.True);
 
             Assert.That(session.Progress.GetMonsterExperience(starter.Id), Is.Zero);
-            Assert.That(session.Progress.GetMonsterExperience(participant.Id), Is.EqualTo(MonsterGrowth.RewardExperience(15, false, false)));
+            Assert.That(session.Progress.GetMonsterExperience(participant.Id), Is.EqualTo(240));
         }
 
         [TestCase(0)]

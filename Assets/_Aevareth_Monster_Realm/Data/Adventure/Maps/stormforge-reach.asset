@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Iona's Darkened Relay
     Position: {x: 0.508966, y: 0.09259136}
@@ -88,6 +94,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Brass Channel
     Position: {x: 0.3728222, y: 0.18201998}
@@ -101,6 +113,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-power-theft-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/path-brook
@@ -116,6 +129,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Sparkwire Commons
     Position: {x: 0.5189096, y: 0.30938917}
@@ -145,7 +164,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
-    Level: 25
+    Level: 43
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Conductor Bridge
     Position: {x: 0.529516, y: 0.37560323}
@@ -158,6 +183,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
+    - adv-power-theft-resolution
+    - adv-automaton-name-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/path-bridge
@@ -173,6 +200,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Thundercoil Works
     Position: {x: 0.5278299, y: 0.46065012}
@@ -202,7 +235,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
-    Level: 27
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The First Smiths' Circuit
     Position: {x: 0.72632337, y: 0.53745687}
@@ -216,6 +255,10 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-automaton-name-resolution
+    - adv-storm-observatory-evidence
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: stormforge-reach/lorekeeper
@@ -233,6 +276,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Broken Relay Gardens
     Position: {x: 0.5201606, y: 0.61739916}
@@ -262,7 +311,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
-    Level: 29
+    Level: 49
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Copper Spiral
     Position: {x: 0.35549673, y: 0.6751367}
@@ -275,6 +330,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
+    - adv-storm-observatory-resolution
+    - adv-underforge-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/path-rise
@@ -290,6 +347,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Stormgate Sentinel
     Position: {x: 0.6032254, y: 0.74212474}
@@ -317,7 +380,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     WildPool: []
-    Level: 31
+    Level: 51
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Thunder Dynamo
     Position: {x: 0.57753754, y: 0.81806135}
@@ -330,6 +399,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-underforge-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/shrine
@@ -345,6 +415,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 25
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Stormspire Guardian
     Position: {x: 0.5727949, y: 0.9019139}
@@ -357,6 +433,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-05-camp
+    - adv-concord-tower-15-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: stormforge-reach/guardian
@@ -372,9 +455,56 @@ MonoBehaviour:
       become a light for others.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     WildPool: []
-    Level: 33
+    Level: 52
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-main-1
+    - adventure-complete-stormforge-reach-act-commons-return-witness
+    - adventure-complete-stormforge-reach-act-commons-return-record
+    - adventure-complete-stormforge-reach-act-commons-return-approach
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    - adventure-complete-stormforge-reach-act-commons-return-dispute
+    - adventure-complete-stormforge-reach-act-commons-return-action
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    - adventure-complete-stormforge-reach-act-commons-return-extension-1
+    - adventure-complete-stormforge-reach-act-commons-return-extension-2
+    - adventure-complete-stormforge-reach-act-commons-return-extension-3
+    - adventure-complete-stormforge-reach-act-commons-return-extension-4
+    - adventure-complete-stormforge-reach-act-commons-return-conclusion
+    - adventure-complete-stormforge-reach-main-2
+    - adventure-complete-stormforge-reach-act-tram-priority-witness
+    - adventure-complete-stormforge-reach-act-tram-priority-record
+    - adventure-complete-stormforge-reach-act-tram-priority-approach
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    - adventure-complete-stormforge-reach-act-tram-priority-dispute
+    - adventure-complete-stormforge-reach-act-tram-priority-action
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-1
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-2
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-3
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-4
+    - adventure-complete-stormforge-reach-act-tram-priority-conclusion
+    - adventure-complete-stormforge-reach-main-3
+    - adventure-complete-stormforge-reach-act-machine-testimony-witness
+    - adventure-complete-stormforge-reach-act-machine-testimony-record
+    - adventure-complete-stormforge-reach-act-machine-testimony-approach
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    - adventure-complete-stormforge-reach-act-machine-testimony-dispute
+    - adventure-complete-stormforge-reach-act-machine-testimony-action
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-1
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-2
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-3
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-4
+    - adventure-complete-stormforge-reach-act-machine-testimony-conclusion
+    - adventure-complete-stormforge-reach-main-4
+    - adventure-complete-stormforge-reach-main-5
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Copper Walk
+    Title: 'The Current We Share: The Evidence'
     Position: {x: 0.45372188, y: 0.11964576}
     FieldPosition: {x: 0.45372188, y: 0.11964576}
     Trigger: 0
@@ -384,6 +514,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-stormforge-reach-act-commons-return-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/trail-keeper-path-brook-1
@@ -399,8 +530,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Relay Steps
+    Title: 'The Current We Share: The First Road'
     Position: {x: 0.39829198, y: 0.1472951}
     FieldPosition: {x: 0.39829198, y: 0.1472951}
     Trigger: 0
@@ -410,6 +547,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-stormforge-reach-act-commons-return-conclusion
+    - adv-stormforge-reach-act-tram-priority-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/trail-keeper-path-brook-2
@@ -425,8 +566,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Copper Walk
+    Title: Shelter before wild meadow
     Position: {x: 0.4442282, y: 0.24910599}
     FieldPosition: {x: 0.4442282, y: 0.24910599}
     Trigger: 0
@@ -436,7 +583,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: stormforge-reach/trail-path-brook-wild-meadow-1
     QuestId: stormforge-reach-sigil
@@ -451,8 +598,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Copper Walk
+    Title: 'The Current We Share: The Mechanism'
     Position: {x: 0.5778695, y: 0.32450312}
     FieldPosition: {x: 0.5778695, y: 0.32450312}
     Trigger: 0
@@ -462,6 +615,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-stormforge-reach-act-tram-priority-conclusion
+    - adv-stormforge-reach-act-machine-testimony-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/trail-wild-meadow-path-bridge-1
@@ -477,6 +632,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Relay Steps
     Position: {x: 0.5781402, y: 0.35197034}
@@ -503,8 +664,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Copper Walk
+    Title: Shelter before wild canopy
     Position: {x: 0.42666575, y: 0.4245154}
     FieldPosition: {x: 0.42666575, y: 0.4245154}
     Trigger: 0
@@ -514,7 +681,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: stormforge-reach/trail-path-bridge-wild-canopy-1
     QuestId: stormforge-reach-sigil
@@ -529,8 +696,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Copper Walk
+    Title: 'The Current We Share: The Shared Resolution'
     Position: {x: 0.57539517, y: 0.46941108}
     FieldPosition: {x: 0.57539517, y: 0.46941108}
     Trigger: 0
@@ -540,6 +713,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-stormforge-reach-act-machine-testimony-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-1
@@ -555,6 +729,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Relay Steps
     Position: {x: 0.62174654, y: 0.480004}
@@ -581,6 +761,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Brass Causeway
     Position: {x: 0.66248703, y: 0.49591324}
@@ -607,6 +793,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Conductor Turn
     Position: {x: 0.6899964, y: 0.5192373}
@@ -633,6 +825,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Copper Walk
     Position: {x: 0.7299597, y: 0.55180496}
@@ -659,6 +857,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Relay Steps
     Position: {x: 0.6716178, y: 0.56208295}
@@ -685,6 +889,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Brass Causeway
     Position: {x: 0.61570036, y: 0.57571894}
@@ -711,8 +921,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Conductor Turn
+    Title: Shelter before wild ruins
     Position: {x: 0.5653155, y: 0.59497976}
     FieldPosition: {x: 0.5653155, y: 0.59497976}
     Trigger: 0
@@ -722,7 +938,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-4
     QuestId: stormforge-reach-sigil
@@ -737,8 +953,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Copper Walk
+    Title: 'The Current We Share: The Last Promise'
     Position: {x: 0.44884723, y: 0.628783}
     FieldPosition: {x: 0.44884723, y: 0.628783}
     Trigger: 0
@@ -763,6 +985,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Relay Steps
     Position: {x: 0.37817582, y: 0.63990366}
@@ -789,8 +1017,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Copper Walk
+    Title: Shelter before sentinel
     Position: {x: 0.47401956, y: 0.71329004}
     FieldPosition: {x: 0.47401956, y: 0.71329004}
     Trigger: 0
@@ -800,7 +1034,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: stormforge-reach/trail-path-rise-sentinel-1
     QuestId: stormforge-reach-sigil
@@ -815,6 +1049,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Copper Walk
     Position: {x: 0.6408771, y: 0.772696}
@@ -841,6 +1081,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Relay Steps
     Position: {x: 0.5537524, y: 0.7895011}
@@ -867,8 +1113,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Copper Walk
+    Title: Shelter before guardian
     Position: {x: 0.5910326, y: 0.8544403}
     FieldPosition: {x: 0.5910326, y: 0.8544403}
     Trigger: 0
@@ -878,7 +1130,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: stormforge-reach/trail-shrine-guardian-1
     QuestId: stormforge-reach-sigil
@@ -893,6 +1145,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: stormforge-reach-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.44948044, y: 0.25408444}
@@ -921,6 +1179,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 28
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Copper Walk
     Position: {x: 0.497309, y: 0.30150372}
@@ -947,6 +1211,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Relay Steps
     Position: {x: 0.47774044, y: 0.29228145}
@@ -973,6 +1243,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Brass Causeway
     Position: {x: 0.46055332, y: 0.28149244}
@@ -999,6 +1275,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Conductor Turn
     Position: {x: 0.4566951, y: 0.26756966}
@@ -1025,6 +1307,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.6404863, y: 0.48559493}
@@ -1051,6 +1339,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 28
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Copper Walk
     Position: {x: 0.5509255, y: 0.464904}
@@ -1077,6 +1371,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Relay Steps
     Position: {x: 0.57402104, y: 0.469158}
@@ -1103,6 +1403,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Brass Causeway
     Position: {x: 0.5966754, y: 0.47407776}
@@ -1129,6 +1435,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Conductor Turn
     Position: {x: 0.6190805, y: 0.47937378}
@@ -1155,6 +1467,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.6482615, y: 0.5666837}
@@ -1167,6 +1485,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: stormforge-reach/sparring
@@ -1182,7 +1501,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     WildPool: []
-    Level: 28
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Copper Walk
     Position: {x: 0.75123155, y: 0.5462565}
@@ -1209,6 +1534,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Relay Steps
     Position: {x: 0.732212, y: 0.551457}
@@ -1235,6 +1566,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Brass Causeway
     Position: {x: 0.70384455, y: 0.5558396}
@@ -1261,6 +1598,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Conductor Turn
     Position: {x: 0.6760268, y: 0.5612145}
@@ -1287,6 +1630,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Copper Walk
     Position: {x: 0.4341589, y: 0.23965983}
@@ -1313,6 +1662,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Relay Steps
     Position: {x: 0.4181268, y: 0.2254811}
@@ -1339,6 +1694,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Brass Causeway
     Position: {x: 0.40228283, y: 0.21123573}
@@ -1365,6 +1726,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Conductor Turn
     Position: {x: 0.38679418, y: 0.19687308}
@@ -1391,6 +1758,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Copper Walk
     Position: {x: 0.6197717, y: 0.57443005}
@@ -1417,6 +1790,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Relay Steps
     Position: {x: 0.592097, y: 0.58319116}
@@ -1443,6 +1822,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Brass Causeway
     Position: {x: 0.56710505, y: 0.59413505}
@@ -1469,6 +1854,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Conductor Turn
     Position: {x: 0.544026, y: 0.6063562}
@@ -1495,6 +1886,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.628191, y: 0.06631588}
@@ -1520,6 +1917,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.536039, y: 0.8922394}
@@ -1546,6 +1949,2555 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.6884066, y: 0.5770804}
+    FieldPosition: {x: 0.6884066, y: 0.5770804}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Light the commons first
+    Position: {x: 0.34537423, y: 0.11785336}
+    FieldPosition: {x: 0.34537423, y: 0.11785336}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-stormforge-reach-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Restore the workers' tram first
+    Position: {x: 0.43337423, y: 0.11785336}
+    FieldPosition: {x: 0.43337423, y: 0.11785336}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-stormforge-reach-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-witness
+    Title: 'Act I: The Commons'' Missing Return: Hear the Witness'
+    Position: {x: 0.42791453, y: 0.14214297}
+    FieldPosition: {x: 0.42791453, y: 0.14214297}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-stormforge-reach-act-commons-return-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-witness
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-record
+    Title: 'Act I: The Commons'' Missing Return: Inspect the Independent Record'
+    Position: {x: 0.3740259, y: 0.117216274}
+    FieldPosition: {x: 0.3740259, y: 0.117216274}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-witness
+    - adv-stormforge-reach-act-commons-return-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-record
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-approach
+    Title: 'Act I: The Commons'' Missing Return: Choose Your Investigation'
+    Position: {x: 0.31614497, y: 0.16563402}
+    FieldPosition: {x: 0.31614497, y: 0.16563402}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-record
+    - adv-stormforge-reach-act-commons-return-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-approach
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-mechanism
+    Title: 'Act I: The Commons'' Missing Return: Restore the Working Mechanism'
+    Position: {x: 0.2436496, y: 0.19569287}
+    FieldPosition: {x: 0.2436496, y: 0.19569287}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-approach
+    - adv-stormforge-reach-act-commons-return-dispute
+    - adv-stormforge-reach-act-commons-return-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-dispute
+    Title: 'Act I: The Commons'' Missing Return: Test the Contradiction'
+    Position: {x: 0.1607664, y: 0.18581168}
+    FieldPosition: {x: 0.1607664, y: 0.18581168}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-mechanism
+    - adv-stormforge-reach-act-commons-return-action
+    - adv-stormforge-reach-act-commons-return-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    - adventure-complete-stormforge-reach-act-commons-return-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-action
+    Title: 'Act I: The Commons'' Missing Return: Act on the Finding'
+    Position: {x: 0.11728119, y: 0.16106272}
+    FieldPosition: {x: 0.11728119, y: 0.16106272}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-dispute
+    - adv-stormforge-reach-act-commons-return-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-action
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-balance
+    Title: 'Act I: The Commons'' Missing Return: Protect the Next Traveler'
+    Position: {x: 0.07161099, y: 0.11749099}
+    FieldPosition: {x: 0.07161099, y: 0.11749099}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-action
+    - adv-stormforge-reach-act-commons-return-extension-1
+    - adv-stormforge-reach-act-commons-return-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-balance
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-extension-1
+    Title: 'Act I: The Commons'' Missing Return: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.07113615}
+    FieldPosition: {x: 0.025, y: 0.07113615}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-balance
+    - adv-stormforge-reach-act-commons-return-extension-2
+    - adv-stormforge-reach-act-commons-return-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    - adventure-complete-stormforge-reach-act-commons-return-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-extension-2
+    Title: 'Act I: The Commons'' Missing Return: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.04591908}
+    FieldPosition: {x: 0.025, y: 0.04591908}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-extension-1
+    - adv-stormforge-reach-act-commons-return-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-extension-3
+    Title: 'Act I: The Commons'' Missing Return: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.025}
+    FieldPosition: {x: 0.025, y: 0.025}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-extension-2
+    - adv-stormforge-reach-act-commons-return-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-extension-4
+    Title: 'Independent Inspection: commons return'
+    Position: {x: 0.025, y: 0.09577122}
+    FieldPosition: {x: 0.025, y: 0.09577122}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-extension-3
+    - adv-stormforge-reach-act-commons-return-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-conclusion
+    Title: 'Act I: The Commons'' Missing Return: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.13971095}
+    FieldPosition: {x: 0.025, y: 0.13971095}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-extension-4
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-trial-a-camp
+    Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
+    Position: {x: 0.20264971, y: 0.1653818}
+    FieldPosition: {x: 0.20264971, y: 0.1653818}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-mechanism
+    - adv-stormforge-reach-act-commons-return-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-trial-a
+    Title: 'Act I: The Commons'' Missing Return: The Mechanism Keeper''s Trial'
+    Position: {x: 0.24811204, y: 0.12170972}
+    FieldPosition: {x: 0.24811204, y: 0.12170972}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-trial-a-camp
+    - adv-stormforge-reach-act-commons-return-dispute
+    AllowReplay: 0
+    RewardCoins: 81
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-commons-return-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    WildPool: []
+    Level: 44
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-trial-b-camp
+    Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
+    Position: {x: 0.025, y: 0.17047264}
+    FieldPosition: {x: 0.025, y: 0.17047264}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-balance
+    - adv-stormforge-reach-act-commons-return-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-commons-return-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-commons-return-trial-b
+    Title: 'Act I: The Commons'' Missing Return: The Neighbor''s Changed Pattern'
+    Position: {x: 0.079528436, y: 0.21898866}
+    FieldPosition: {x: 0.079528436, y: 0.21898866}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-commons-return-trial-b-camp
+    - adv-stormforge-reach-act-commons-return-extension-1
+    AllowReplay: 0
+    RewardCoins: 81
+    EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-commons-return-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    WildPool: []
+    Level: 45
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    Strategy: 1
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-witness
+    Title: 'Act II: The Workers'' Stalled Tram: Hear the Witness'
+    Position: {x: 0.43537593, y: 0.18176328}
+    FieldPosition: {x: 0.43537593, y: 0.18176328}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-stormforge-reach-act-tram-priority-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-witness
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-record
+    Title: 'Act II: The Workers'' Stalled Tram: Inspect the Independent Record'
+    Position: {x: 0.4739281, y: 0.22096765}
+    FieldPosition: {x: 0.4739281, y: 0.22096765}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-witness
+    - adv-stormforge-reach-act-tram-priority-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-record
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-approach
+    Title: 'Act II: The Workers'' Stalled Tram: Choose Your Investigation'
+    Position: {x: 0.51614255, y: 0.24420102}
+    FieldPosition: {x: 0.51614255, y: 0.24420102}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-record
+    - adv-stormforge-reach-act-tram-priority-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-approach
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-mechanism
+    Title: 'Act II: The Workers'' Stalled Tram: Restore the Working Mechanism'
+    Position: {x: 0.566363, y: 0.23237167}
+    FieldPosition: {x: 0.566363, y: 0.23237167}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-approach
+    - adv-stormforge-reach-act-tram-priority-dispute
+    - adv-stormforge-reach-act-tram-priority-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-dispute
+    Title: 'Act II: The Workers'' Stalled Tram: Test the Contradiction'
+    Position: {x: 0.6293334, y: 0.17960852}
+    FieldPosition: {x: 0.6293334, y: 0.17960852}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-mechanism
+    - adv-stormforge-reach-act-tram-priority-action
+    - adv-stormforge-reach-act-tram-priority-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    - adventure-complete-stormforge-reach-act-tram-priority-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-action
+    Title: 'Act II: The Workers'' Stalled Tram: Act on the Finding'
+    Position: {x: 0.6632876, y: 0.14474168}
+    FieldPosition: {x: 0.6632876, y: 0.14474168}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-dispute
+    - adv-stormforge-reach-act-tram-priority-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-action
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-balance
+    Title: 'Act II: The Workers'' Stalled Tram: Protect the Next Traveler'
+    Position: {x: 0.7136465, y: 0.107427284}
+    FieldPosition: {x: 0.7136465, y: 0.107427284}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-action
+    - adv-stormforge-reach-act-tram-priority-extension-1
+    - adv-stormforge-reach-act-tram-priority-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-balance
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-extension-1
+    Title: 'Act II: The Workers'' Stalled Tram: The Overlooked Margin'
+    Position: {x: 0.77784944, y: 0.08843372}
+    FieldPosition: {x: 0.77784944, y: 0.08843372}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-balance
+    - adv-stormforge-reach-act-tram-priority-extension-2
+    - adv-stormforge-reach-act-tram-priority-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    - adventure-complete-stormforge-reach-act-tram-priority-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-extension-2
+    Title: 'Act II: The Workers'' Stalled Tram: Read the Margin''s Requirement'
+    Position: {x: 0.8513845, y: 0.105523795}
+    FieldPosition: {x: 0.8513845, y: 0.105523795}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-extension-1
+    - adv-stormforge-reach-act-tram-priority-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-extension-3
+    Title: 'Act II: The Workers'' Stalled Tram: Who Can Verify the Correction?'
+    Position: {x: 0.9296064, y: 0.16222647}
+    FieldPosition: {x: 0.9296064, y: 0.16222647}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-extension-2
+    - adv-stormforge-reach-act-tram-priority-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-extension-4
+    Title: 'Independent Inspection: tram priority'
+    Position: {x: 0.9646064, y: 0.19722646}
+    FieldPosition: {x: 0.9646064, y: 0.19722646}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-extension-3
+    - adv-stormforge-reach-act-tram-priority-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-conclusion
+    Title: 'Act II: The Workers'' Stalled Tram: The Lasting Resolution'
+    Position: {x: 0.975, y: 0.23236614}
+    FieldPosition: {x: 0.975, y: 0.23236614}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-extension-4
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
+    Position: {x: 0.5059584, y: 0.26570365}
+    FieldPosition: {x: 0.5059584, y: 0.26570365}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-mechanism
+    - adv-stormforge-reach-act-tram-priority-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-trial-a
+    Title: 'Act II: The Workers'' Stalled Tram: The Mechanism Keeper''s Trial'
+    Position: {x: 0.54602975, y: 0.29742447}
+    FieldPosition: {x: 0.54602975, y: 0.29742447}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-trial-a-camp
+    - adv-stormforge-reach-act-tram-priority-dispute
+    AllowReplay: 0
+    RewardCoins: 91
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-tram-priority-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    WildPool: []
+    Level: 46
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    Strategy: 0
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
+    Position: {x: 0.6635575, y: 0.06951228}
+    FieldPosition: {x: 0.6635575, y: 0.06951228}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-balance
+    - adv-stormforge-reach-act-tram-priority-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-tram-priority-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-tram-priority-trial-b
+    Title: 'Act II: The Workers'' Stalled Tram: The Neighbor''s Changed Pattern'
+    Position: {x: 0.7179175, y: 0.025}
+    FieldPosition: {x: 0.7179175, y: 0.025}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-tram-priority-trial-b-camp
+    - adv-stormforge-reach-act-tram-priority-extension-1
+    AllowReplay: 0
+    RewardCoins: 91
+    EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-tram-priority-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    WildPool: []
+    Level: 47
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-witness
+    Title: 'Act III: The Witness in the Workshop: Hear the Witness'
+    Position: {x: 0.53686965, y: 0.3548143}
+    FieldPosition: {x: 0.53686965, y: 0.3548143}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-stormforge-reach-act-machine-testimony-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-witness
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-record
+    Title: 'Act III: The Witness in the Workshop: Inspect the Independent Record'
+    Position: {x: 0.48182362, y: 0.37200668}
+    FieldPosition: {x: 0.48182362, y: 0.37200668}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-witness
+    - adv-stormforge-reach-act-machine-testimony-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-record
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-approach
+    Title: 'Act III: The Witness in the Workshop: Choose Your Investigation'
+    Position: {x: 0.4171801, y: 0.35918456}
+    FieldPosition: {x: 0.4171801, y: 0.35918456}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-record
+    - adv-stormforge-reach-act-machine-testimony-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-approach
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-mechanism
+    Title: 'Act III: The Witness in the Workshop: Restore the Working Mechanism'
+    Position: {x: 0.34762812, y: 0.31100208}
+    FieldPosition: {x: 0.34762812, y: 0.31100208}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-approach
+    - adv-stormforge-reach-act-machine-testimony-dispute
+    - adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-dispute
+    Title: 'Act III: The Witness in the Workshop: Test the Contradiction'
+    Position: {x: 0.27620926, y: 0.24004534}
+    FieldPosition: {x: 0.27620926, y: 0.24004534}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-mechanism
+    - adv-stormforge-reach-act-machine-testimony-action
+    - adv-stormforge-reach-act-machine-testimony-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    - adventure-complete-stormforge-reach-act-machine-testimony-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-action
+    Title: 'Act III: The Witness in the Workshop: Act on the Finding'
+    Position: {x: 0.24277389, y: 0.27474657}
+    FieldPosition: {x: 0.24277389, y: 0.27474657}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-dispute
+    - adv-stormforge-reach-act-machine-testimony-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-action
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-balance
+    Title: 'Act III: The Witness in the Workshop: Protect the Next Traveler'
+    Position: {x: 0.21018653, y: 0.26114926}
+    FieldPosition: {x: 0.21018653, y: 0.26114926}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-action
+    - adv-stormforge-reach-act-machine-testimony-extension-1
+    - adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-balance
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-extension-1
+    Title: 'Act III: The Witness in the Workshop: The Overlooked Margin'
+    Position: {x: 0.16853276, y: 0.27840424}
+    FieldPosition: {x: 0.16853276, y: 0.27840424}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-balance
+    - adv-stormforge-reach-act-machine-testimony-extension-2
+    - adv-stormforge-reach-act-machine-testimony-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    - adventure-complete-stormforge-reach-act-machine-testimony-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-extension-2
+    Title: 'Act III: The Witness in the Workshop: Read the Margin''s Requirement'
+    Position: {x: 0.113243, y: 0.32980484}
+    FieldPosition: {x: 0.113243, y: 0.32980484}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-extension-1
+    - adv-stormforge-reach-act-machine-testimony-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-extension-3
+    Title: 'Act III: The Witness in the Workshop: Who Can Verify the Correction?'
+    Position: {x: 0.041615114, y: 0.40070757}
+    FieldPosition: {x: 0.041615114, y: 0.40070757}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-extension-2
+    - adv-stormforge-reach-act-machine-testimony-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-extension-4
+    Title: 'Independent Inspection: machine testimony'
+    Position: {x: 0.025, y: 0.42751914}
+    FieldPosition: {x: 0.025, y: 0.42751914}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-extension-3
+    - adv-stormforge-reach-act-machine-testimony-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-conclusion
+    Title: 'Act III: The Witness in the Workshop: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.47109264}
+    FieldPosition: {x: 0.025, y: 0.47109264}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-extension-4
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    Title: 'Act III: The Witness in the Workshop: Trial Shelter'
+    Position: {x: 0.27365735, y: 0.31532672}
+    FieldPosition: {x: 0.27365735, y: 0.31532672}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-mechanism
+    - adv-stormforge-reach-act-machine-testimony-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-trial-a
+    Title: 'Act III: The Witness in the Workshop: The Mechanism Keeper''s Trial'
+    Position: {x: 0.3345932, y: 0.2766583}
+    FieldPosition: {x: 0.3345932, y: 0.2766583}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    - adv-stormforge-reach-act-machine-testimony-dispute
+    AllowReplay: 0
+    RewardCoins: 101
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-machine-testimony-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    WildPool: []
+    Level: 49
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    Strategy: 1
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    Title: 'Act III: The Witness in the Workshop: Trial Shelter'
+    Position: {x: 0.17108223, y: 0.22826008}
+    FieldPosition: {x: 0.17108223, y: 0.22826008}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-balance
+    - adv-stormforge-reach-act-machine-testimony-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-act-machine-testimony-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-stormforge-reach-act-machine-testimony-trial-b
+    Title: 'Act III: The Witness in the Workshop: The Neighbor''s Changed Pattern'
+    Position: {x: 0.21859075, y: 0.18618275}
+    FieldPosition: {x: 0.21859075, y: 0.18618275}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    - adv-stormforge-reach-act-machine-testimony-extension-1
+    AllowReplay: 0
+    RewardCoins: 101
+    EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-stormforge-reach-act-machine-testimony-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool: []
+    Level: 50
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-power-theft-evidence
+    Title: 'The Missing Light: Evidence'
+    Position: {x: 0.3484671, y: 0.16586313}
+    FieldPosition: {x: 0.3484671, y: 0.16586313}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-power-theft-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-power-theft-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-power-theft-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-power-theft-mechanism
+    Title: 'The Missing Light: Test the Evidence'
+    Position: {x: 0.29707918, y: 0.13119066}
+    FieldPosition: {x: 0.29707918, y: 0.13119066}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-power-theft-evidence
+    - adv-power-theft-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-power-theft-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-power-theft-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-power-theft-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-power-theft-resolution
+    Title: 'The Missing Light: Your Resolution'
+    Position: {x: 0.24386975, y: 0.07819873}
+    FieldPosition: {x: 0.24386975, y: 0.07819873}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-power-theft-mechanism
+    - path-bridge
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-power-theft-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-power-theft-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-power-theft-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-automaton-name-evidence
+    Title: 'A Name Beyond the Serial: Evidence'
+    Position: {x: 0.61199164, y: 0.35484484}
+    FieldPosition: {x: 0.61199164, y: 0.35484484}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-bridge
+    - adv-automaton-name-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-automaton-name-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-automaton-name-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-automaton-name-mechanism
+    Title: 'A Name Beyond the Serial: Test the Evidence'
+    Position: {x: 0.658268, y: 0.36681557}
+    FieldPosition: {x: 0.658268, y: 0.36681557}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-automaton-name-evidence
+    - adv-automaton-name-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-automaton-name-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-automaton-name-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-automaton-name-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-automaton-name-resolution
+    Title: 'A Name Beyond the Serial: Your Resolution'
+    Position: {x: 0.70880365, y: 0.40371707}
+    FieldPosition: {x: 0.70880365, y: 0.40371707}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-automaton-name-mechanism
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-automaton-name-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-automaton-name-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-automaton-name-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-storm-observatory-evidence
+    Title: 'The Grounded Observatory: Evidence'
+    Position: {x: 0.66401094, y: 0.4754779}
+    FieldPosition: {x: 0.66401094, y: 0.4754779}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - adv-storm-observatory-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-storm-observatory-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-storm-observatory-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-storm-observatory-mechanism
+    Title: 'The Grounded Observatory: Test the Evidence'
+    Position: {x: 0.5812732, y: 0.49023965}
+    FieldPosition: {x: 0.5812732, y: 0.49023965}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-storm-observatory-evidence
+    - adv-storm-observatory-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-storm-observatory-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-storm-observatory-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-storm-observatory-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-storm-observatory-resolution
+    Title: 'The Grounded Observatory: Your Resolution'
+    Position: {x: 0.5402703, y: 0.52054566}
+    FieldPosition: {x: 0.5402703, y: 0.52054566}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-storm-observatory-mechanism
+    - path-rise
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-storm-observatory-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-storm-observatory-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-storm-observatory-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-underforge-evidence
+    Title: 'The Door Below the Tram: Evidence'
+    Position: {x: 0.41037393, y: 0.6227892}
+    FieldPosition: {x: 0.41037393, y: 0.6227892}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-rise
+    - adv-underforge-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-underforge-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-underforge-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-underforge-mechanism
+    Title: 'The Door Below the Tram: Test the Evidence'
+    Position: {x: 0.481006, y: 0.57972044}
+    FieldPosition: {x: 0.481006, y: 0.57972044}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-underforge-evidence
+    - adv-underforge-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-underforge-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-underforge-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-underforge-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-underforge-resolution
+    Title: 'The Door Below the Tram: Your Resolution'
+    Position: {x: 0.56391656, y: 0.5710677}
+    FieldPosition: {x: 0.56391656, y: 0.5710677}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-underforge-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-underforge-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-underforge-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-underforge-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Stormforge Reach
+    Position: {x: 0.52930725, y: 0.9266557}
+    FieldPosition: {x: 0.52930725, y: 0.9266557}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.66458905, y: 0.5269933}
+    FieldPosition: {x: 0.66458905, y: 0.5269933}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.5246757, y: 0.85349596}
+    FieldPosition: {x: 0.5246757, y: 0.85349596}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.49858642, y: 0.9703289}
+    FieldPosition: {x: 0.49858642, y: 0.9703289}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Stormforge Reach: Champion''s Accord'
+    Position: {x: 0.54554075, y: 0.97337943}
+    FieldPosition: {x: 0.54554075, y: 0.97337943}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: stormforge-reach/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Iona invites a stronger, fair rematch built around An adaptive opponent
+      notices your most repeated tactic. Change the sequence instead of relying on
+      a single move. The original guardian blessing and its first reward remain unchanged.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool: []
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.51679534, y: 0.9022917}
+    FieldPosition: {x: 0.51679534, y: 0.9022917}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Stormforge Reach: The Hidden Trial'
+    Position: {x: 0.572085, y: 0.9543179}
+    FieldPosition: {x: 0.572085, y: 0.9543179}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: stormforge-reach/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of The Current We Share. A low-health
+      opponent still threatens a counter. Protect your remaining HP rather than assuming
+      the last hit is free. This encounter is never required to finish the regional
+      story.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool: []
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.50738835, y: 0.8424646}
+    FieldPosition: {x: 0.50738835, y: 0.8424646}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: stormforge-reach-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Stormforge Reach
+    Position: {x: 0.5676963, y: 0.87469804}
+    FieldPosition: {x: 0.5676963, y: 0.87469804}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: stormforge-reach/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary-trace
+    - adventure-complete-stormforge-reach-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-05-camp
+    Title: Tower 5 Rest Landing
+    Position: {x: 0.49983236, y: 0.9271315}
+    FieldPosition: {x: 0.49983236, y: 0.9271315}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-05
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-concord-tower-05-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-05-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-05
+    Title: 'Concord Tower 5: Answer the Counter'
+    Position: {x: 0.5671209, y: 0.975}
+    FieldPosition: {x: 0.5671209, y: 0.975}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-05-camp
+    AllowReplay: 1
+    RewardCoins: 140
+    EventId: stormforge-reach/adv-concord-tower-05
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. An adaptive opponent notices your most repeated tactic.
+      Change the sequence instead of relying on a single move. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool: []
+    Level: 86
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-04
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-15-camp
+    Title: Tower 15 Rest Landing
+    Position: {x: 0.51705486, y: 0.9548093}
+    FieldPosition: {x: 0.51705486, y: 0.9548093}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-15
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: stormforge-reach/adv-concord-tower-15-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-15-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-15
+    Title: 'Concord Tower 15: Answer the Counter'
+    Position: {x: 0.59989053, y: 0.94310015}
+    FieldPosition: {x: 0.59989053, y: 0.94310015}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-15-camp
+    AllowReplay: 1
+    RewardCoins: 240
+    EventId: stormforge-reach/adv-concord-tower-15
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. An adaptive opponent notices your most repeated tactic.
+      Change the sequence instead of relying on a single move. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    WildPool: []
+    Level: 91
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-14
+    Strategy: 4
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1922,6 +4874,456 @@ MonoBehaviour:
     - {x: 0.5727949, y: 0.9019139}
     - {x: 0.5430393, y: 0.8953349}
     - {x: 0.536039, y: 0.8922394}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.6884066, y: 0.5770804}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.6482615, y: 0.5666837}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.34537423, y: 0.11785336}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.43337423, y: 0.11785336}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-stormforge-reach-act-commons-return-witness
+    Waypoints:
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.42791453, y: 0.14214297}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-witness
+    ToNodeId: adv-stormforge-reach-act-commons-return-record
+    Waypoints:
+    - {x: 0.42791453, y: 0.14214297}
+    - {x: 0.3740259, y: 0.117216274}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-record
+    ToNodeId: adv-stormforge-reach-act-commons-return-approach
+    Waypoints:
+    - {x: 0.3740259, y: 0.117216274}
+    - {x: 0.31614497, y: 0.16563402}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-approach
+    ToNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    Waypoints:
+    - {x: 0.31614497, y: 0.16563402}
+    - {x: 0.2436496, y: 0.19569287}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    ToNodeId: adv-stormforge-reach-act-commons-return-dispute
+    Waypoints:
+    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.1607664, y: 0.18581168}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-dispute
+    ToNodeId: adv-stormforge-reach-act-commons-return-action
+    Waypoints:
+    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.11728119, y: 0.16106272}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-action
+    ToNodeId: adv-stormforge-reach-act-commons-return-balance
+    Waypoints:
+    - {x: 0.11728119, y: 0.16106272}
+    - {x: 0.07161099, y: 0.11749099}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-balance
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    Waypoints:
+    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.025, y: 0.07113615}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.07113615}
+    - {x: 0.025, y: 0.04591908}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-2
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.04591908}
+    - {x: 0.025, y: 0.025}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-3
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.025}
+    - {x: 0.025, y: 0.09577122}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-4
+    ToNodeId: adv-stormforge-reach-act-commons-return-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.09577122}
+    - {x: 0.025, y: 0.13971095}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.13971095}
+    - {x: 0.39829198, y: 0.1472951}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
+    Waypoints:
+    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.20264971, y: 0.1653818}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-a
+    Waypoints:
+    - {x: 0.20264971, y: 0.1653818}
+    - {x: 0.24811204, y: 0.12170972}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a
+    ToNodeId: adv-stormforge-reach-act-commons-return-dispute
+    Waypoints:
+    - {x: 0.24811204, y: 0.12170972}
+    - {x: 0.1607664, y: 0.18581168}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-balance
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
+    Waypoints:
+    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.025, y: 0.17047264}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.17047264}
+    - {x: 0.079528436, y: 0.21898866}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    Waypoints:
+    - {x: 0.079528436, y: 0.21898866}
+    - {x: 0.025, y: 0.07113615}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-stormforge-reach-act-tram-priority-witness
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.43537593, y: 0.18176328}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-witness
+    ToNodeId: adv-stormforge-reach-act-tram-priority-record
+    Waypoints:
+    - {x: 0.43537593, y: 0.18176328}
+    - {x: 0.4739281, y: 0.22096765}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-record
+    ToNodeId: adv-stormforge-reach-act-tram-priority-approach
+    Waypoints:
+    - {x: 0.4739281, y: 0.22096765}
+    - {x: 0.51614255, y: 0.24420102}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-approach
+    ToNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    Waypoints:
+    - {x: 0.51614255, y: 0.24420102}
+    - {x: 0.566363, y: 0.23237167}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    Waypoints:
+    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.6293334, y: 0.17960852}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    ToNodeId: adv-stormforge-reach-act-tram-priority-action
+    Waypoints:
+    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.6632876, y: 0.14474168}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-action
+    ToNodeId: adv-stormforge-reach-act-tram-priority-balance
+    Waypoints:
+    - {x: 0.6632876, y: 0.14474168}
+    - {x: 0.7136465, y: 0.107427284}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    Waypoints:
+    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.77784944, y: 0.08843372}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-2
+    Waypoints:
+    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.8513845, y: 0.105523795}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-2
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-3
+    Waypoints:
+    - {x: 0.8513845, y: 0.105523795}
+    - {x: 0.9296064, y: 0.16222647}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-3
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-4
+    Waypoints:
+    - {x: 0.9296064, y: 0.16222647}
+    - {x: 0.9646064, y: 0.19722646}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-4
+    ToNodeId: adv-stormforge-reach-act-tram-priority-conclusion
+    Waypoints:
+    - {x: 0.9646064, y: 0.19722646}
+    - {x: 0.975, y: 0.23236614}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.23236614}
+    - {x: 0.5778695, y: 0.32450312}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    Waypoints:
+    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.5059584, y: 0.26570365}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a
+    Waypoints:
+    - {x: 0.5059584, y: 0.26570365}
+    - {x: 0.54602975, y: 0.29742447}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a
+    ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    Waypoints:
+    - {x: 0.54602975, y: 0.29742447}
+    - {x: 0.6293334, y: 0.17960852}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    Waypoints:
+    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.6635575, y: 0.06951228}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b
+    Waypoints:
+    - {x: 0.6635575, y: 0.06951228}
+    - {x: 0.7179175, y: 0.025}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    Waypoints:
+    - {x: 0.7179175, y: 0.025}
+    - {x: 0.77784944, y: 0.08843372}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-witness
+    Waypoints:
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.53686965, y: 0.3548143}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-witness
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-record
+    Waypoints:
+    - {x: 0.53686965, y: 0.3548143}
+    - {x: 0.48182362, y: 0.37200668}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-record
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-approach
+    Waypoints:
+    - {x: 0.48182362, y: 0.37200668}
+    - {x: 0.4171801, y: 0.35918456}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-approach
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    Waypoints:
+    - {x: 0.4171801, y: 0.35918456}
+    - {x: 0.34762812, y: 0.31100208}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Waypoints:
+    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.27620926, y: 0.24004534}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-action
+    Waypoints:
+    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.24277389, y: 0.27474657}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-action
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    Waypoints:
+    - {x: 0.24277389, y: 0.27474657}
+    - {x: 0.21018653, y: 0.26114926}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    Waypoints:
+    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.16853276, y: 0.27840424}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
+    Waypoints:
+    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.113243, y: 0.32980484}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
+    Waypoints:
+    - {x: 0.113243, y: 0.32980484}
+    - {x: 0.041615114, y: 0.40070757}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
+    Waypoints:
+    - {x: 0.041615114, y: 0.40070757}
+    - {x: 0.025, y: 0.42751914}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.42751914}
+    - {x: 0.025, y: 0.47109264}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.47109264}
+    - {x: 0.57539517, y: 0.46941108}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    Waypoints:
+    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.27365735, y: 0.31532672}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
+    Waypoints:
+    - {x: 0.27365735, y: 0.31532672}
+    - {x: 0.3345932, y: 0.2766583}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Waypoints:
+    - {x: 0.3345932, y: 0.2766583}
+    - {x: 0.27620926, y: 0.24004534}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    Waypoints:
+    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.17108223, y: 0.22826008}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
+    Waypoints:
+    - {x: 0.17108223, y: 0.22826008}
+    - {x: 0.21859075, y: 0.18618275}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    Waypoints:
+    - {x: 0.21859075, y: 0.18618275}
+    - {x: 0.16853276, y: 0.27840424}
+  - FromNodeId: path-brook
+    ToNodeId: adv-power-theft-evidence
+    Waypoints:
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3484671, y: 0.16586313}
+  - FromNodeId: adv-power-theft-evidence
+    ToNodeId: adv-power-theft-mechanism
+    Waypoints:
+    - {x: 0.3484671, y: 0.16586313}
+    - {x: 0.29707918, y: 0.13119066}
+  - FromNodeId: adv-power-theft-mechanism
+    ToNodeId: adv-power-theft-resolution
+    Waypoints:
+    - {x: 0.29707918, y: 0.13119066}
+    - {x: 0.24386975, y: 0.07819873}
+  - FromNodeId: adv-power-theft-resolution
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.529516, y: 0.37560323}
+  - FromNodeId: path-bridge
+    ToNodeId: adv-automaton-name-evidence
+    Waypoints:
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.61199164, y: 0.35484484}
+  - FromNodeId: adv-automaton-name-evidence
+    ToNodeId: adv-automaton-name-mechanism
+    Waypoints:
+    - {x: 0.61199164, y: 0.35484484}
+    - {x: 0.658268, y: 0.36681557}
+  - FromNodeId: adv-automaton-name-mechanism
+    ToNodeId: adv-automaton-name-resolution
+    Waypoints:
+    - {x: 0.658268, y: 0.36681557}
+    - {x: 0.70880365, y: 0.40371707}
+  - FromNodeId: adv-automaton-name-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.72632337, y: 0.53745687}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-storm-observatory-evidence
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.66401094, y: 0.4754779}
+  - FromNodeId: adv-storm-observatory-evidence
+    ToNodeId: adv-storm-observatory-mechanism
+    Waypoints:
+    - {x: 0.66401094, y: 0.4754779}
+    - {x: 0.5812732, y: 0.49023965}
+  - FromNodeId: adv-storm-observatory-mechanism
+    ToNodeId: adv-storm-observatory-resolution
+    Waypoints:
+    - {x: 0.5812732, y: 0.49023965}
+    - {x: 0.5402703, y: 0.52054566}
+  - FromNodeId: adv-storm-observatory-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.35549673, y: 0.6751367}
+  - FromNodeId: path-rise
+    ToNodeId: adv-underforge-evidence
+    Waypoints:
+    - {x: 0.35549673, y: 0.6751367}
+    - {x: 0.41037393, y: 0.6227892}
+  - FromNodeId: adv-underforge-evidence
+    ToNodeId: adv-underforge-mechanism
+    Waypoints:
+    - {x: 0.41037393, y: 0.6227892}
+    - {x: 0.481006, y: 0.57972044}
+  - FromNodeId: adv-underforge-mechanism
+    ToNodeId: adv-underforge-resolution
+    Waypoints:
+    - {x: 0.481006, y: 0.57972044}
+    - {x: 0.56391656, y: 0.5710677}
+  - FromNodeId: adv-underforge-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.57753754, y: 0.81806135}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.52930725, y: 0.9266557}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.66458905, y: 0.5269933}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.5246757, y: 0.85349596}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.49858642, y: 0.9703289}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.49858642, y: 0.9703289}
+    - {x: 0.54554075, y: 0.97337943}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.51679534, y: 0.9022917}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.51679534, y: 0.9022917}
+    - {x: 0.572085, y: 0.9543179}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.50738835, y: 0.8424646}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.50738835, y: 0.8424646}
+    - {x: 0.5676963, y: 0.87469804}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-05-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.49983236, y: 0.9271315}
+  - FromNodeId: adv-concord-tower-05-camp
+    ToNodeId: adv-concord-tower-05
+    Waypoints:
+    - {x: 0.49983236, y: 0.9271315}
+    - {x: 0.5671209, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-15-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.51705486, y: 0.9548093}
+  - FromNodeId: adv-concord-tower-15-camp
+    ToNodeId: adv-concord-tower-15
+    Waypoints:
+    - {x: 0.51705486, y: 0.9548093}
+    - {x: 0.59989053, y: 0.94310015}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2298,3 +5700,456 @@ MonoBehaviour:
     - {x: 0.5727949, y: 0.9019139}
     - {x: 0.5430393, y: 0.8953349}
     - {x: 0.536039, y: 0.8922394}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.6884066, y: 0.5770804}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.6482615, y: 0.5666837}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.34537423, y: 0.11785336}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.43337423, y: 0.11785336}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-stormforge-reach-act-commons-return-witness
+    Waypoints:
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.42791453, y: 0.14214297}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-witness
+    ToNodeId: adv-stormforge-reach-act-commons-return-record
+    Waypoints:
+    - {x: 0.42791453, y: 0.14214297}
+    - {x: 0.3740259, y: 0.117216274}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-record
+    ToNodeId: adv-stormforge-reach-act-commons-return-approach
+    Waypoints:
+    - {x: 0.3740259, y: 0.117216274}
+    - {x: 0.31614497, y: 0.16563402}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-approach
+    ToNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    Waypoints:
+    - {x: 0.31614497, y: 0.16563402}
+    - {x: 0.2436496, y: 0.19569287}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    ToNodeId: adv-stormforge-reach-act-commons-return-dispute
+    Waypoints:
+    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.1607664, y: 0.18581168}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-dispute
+    ToNodeId: adv-stormforge-reach-act-commons-return-action
+    Waypoints:
+    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.11728119, y: 0.16106272}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-action
+    ToNodeId: adv-stormforge-reach-act-commons-return-balance
+    Waypoints:
+    - {x: 0.11728119, y: 0.16106272}
+    - {x: 0.07161099, y: 0.11749099}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-balance
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    Waypoints:
+    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.025, y: 0.07113615}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.07113615}
+    - {x: 0.025, y: 0.04591908}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-2
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.04591908}
+    - {x: 0.025, y: 0.025}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-3
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.025}
+    - {x: 0.025, y: 0.09577122}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-extension-4
+    ToNodeId: adv-stormforge-reach-act-commons-return-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.09577122}
+    - {x: 0.025, y: 0.13971095}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.13971095}
+    - {x: 0.39829198, y: 0.1472951}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
+    Waypoints:
+    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.20264971, y: 0.1653818}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-a
+    Waypoints:
+    - {x: 0.20264971, y: 0.1653818}
+    - {x: 0.24811204, y: 0.12170972}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a
+    ToNodeId: adv-stormforge-reach-act-commons-return-dispute
+    Waypoints:
+    - {x: 0.24811204, y: 0.12170972}
+    - {x: 0.1607664, y: 0.18581168}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-balance
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
+    Waypoints:
+    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.025, y: 0.17047264}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-commons-return-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.17047264}
+    - {x: 0.079528436, y: 0.21898866}
+  - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b
+    ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
+    Waypoints:
+    - {x: 0.079528436, y: 0.21898866}
+    - {x: 0.025, y: 0.07113615}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-stormforge-reach-act-tram-priority-witness
+    Waypoints:
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.43537593, y: 0.18176328}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-witness
+    ToNodeId: adv-stormforge-reach-act-tram-priority-record
+    Waypoints:
+    - {x: 0.43537593, y: 0.18176328}
+    - {x: 0.4739281, y: 0.22096765}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-record
+    ToNodeId: adv-stormforge-reach-act-tram-priority-approach
+    Waypoints:
+    - {x: 0.4739281, y: 0.22096765}
+    - {x: 0.51614255, y: 0.24420102}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-approach
+    ToNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    Waypoints:
+    - {x: 0.51614255, y: 0.24420102}
+    - {x: 0.566363, y: 0.23237167}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    Waypoints:
+    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.6293334, y: 0.17960852}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    ToNodeId: adv-stormforge-reach-act-tram-priority-action
+    Waypoints:
+    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.6632876, y: 0.14474168}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-action
+    ToNodeId: adv-stormforge-reach-act-tram-priority-balance
+    Waypoints:
+    - {x: 0.6632876, y: 0.14474168}
+    - {x: 0.7136465, y: 0.107427284}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    Waypoints:
+    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.77784944, y: 0.08843372}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-2
+    Waypoints:
+    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.8513845, y: 0.105523795}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-2
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-3
+    Waypoints:
+    - {x: 0.8513845, y: 0.105523795}
+    - {x: 0.9296064, y: 0.16222647}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-3
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-4
+    Waypoints:
+    - {x: 0.9296064, y: 0.16222647}
+    - {x: 0.9646064, y: 0.19722646}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-4
+    ToNodeId: adv-stormforge-reach-act-tram-priority-conclusion
+    Waypoints:
+    - {x: 0.9646064, y: 0.19722646}
+    - {x: 0.975, y: 0.23236614}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.23236614}
+    - {x: 0.5778695, y: 0.32450312}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    Waypoints:
+    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.5059584, y: 0.26570365}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a
+    Waypoints:
+    - {x: 0.5059584, y: 0.26570365}
+    - {x: 0.54602975, y: 0.29742447}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a
+    ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
+    Waypoints:
+    - {x: 0.54602975, y: 0.29742447}
+    - {x: 0.6293334, y: 0.17960852}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    Waypoints:
+    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.6635575, y: 0.06951228}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b
+    Waypoints:
+    - {x: 0.6635575, y: 0.06951228}
+    - {x: 0.7179175, y: 0.025}
+  - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b
+    ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    Waypoints:
+    - {x: 0.7179175, y: 0.025}
+    - {x: 0.77784944, y: 0.08843372}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-witness
+    Waypoints:
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.53686965, y: 0.3548143}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-witness
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-record
+    Waypoints:
+    - {x: 0.53686965, y: 0.3548143}
+    - {x: 0.48182362, y: 0.37200668}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-record
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-approach
+    Waypoints:
+    - {x: 0.48182362, y: 0.37200668}
+    - {x: 0.4171801, y: 0.35918456}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-approach
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    Waypoints:
+    - {x: 0.4171801, y: 0.35918456}
+    - {x: 0.34762812, y: 0.31100208}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Waypoints:
+    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.27620926, y: 0.24004534}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-action
+    Waypoints:
+    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.24277389, y: 0.27474657}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-action
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    Waypoints:
+    - {x: 0.24277389, y: 0.27474657}
+    - {x: 0.21018653, y: 0.26114926}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    Waypoints:
+    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.16853276, y: 0.27840424}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
+    Waypoints:
+    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.113243, y: 0.32980484}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
+    Waypoints:
+    - {x: 0.113243, y: 0.32980484}
+    - {x: 0.041615114, y: 0.40070757}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
+    Waypoints:
+    - {x: 0.041615114, y: 0.40070757}
+    - {x: 0.025, y: 0.42751914}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.42751914}
+    - {x: 0.025, y: 0.47109264}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.025, y: 0.47109264}
+    - {x: 0.57539517, y: 0.46941108}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    Waypoints:
+    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.27365735, y: 0.31532672}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
+    Waypoints:
+    - {x: 0.27365735, y: 0.31532672}
+    - {x: 0.3345932, y: 0.2766583}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Waypoints:
+    - {x: 0.3345932, y: 0.2766583}
+    - {x: 0.27620926, y: 0.24004534}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    Waypoints:
+    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.17108223, y: 0.22826008}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
+    Waypoints:
+    - {x: 0.17108223, y: 0.22826008}
+    - {x: 0.21859075, y: 0.18618275}
+  - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
+    ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    Waypoints:
+    - {x: 0.21859075, y: 0.18618275}
+    - {x: 0.16853276, y: 0.27840424}
+  - FromNodeId: path-brook
+    ToNodeId: adv-power-theft-evidence
+    Waypoints:
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3484671, y: 0.16586313}
+  - FromNodeId: adv-power-theft-evidence
+    ToNodeId: adv-power-theft-mechanism
+    Waypoints:
+    - {x: 0.3484671, y: 0.16586313}
+    - {x: 0.29707918, y: 0.13119066}
+  - FromNodeId: adv-power-theft-mechanism
+    ToNodeId: adv-power-theft-resolution
+    Waypoints:
+    - {x: 0.29707918, y: 0.13119066}
+    - {x: 0.24386975, y: 0.07819873}
+  - FromNodeId: adv-power-theft-resolution
+    ToNodeId: path-bridge
+    Waypoints:
+    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.529516, y: 0.37560323}
+  - FromNodeId: path-bridge
+    ToNodeId: adv-automaton-name-evidence
+    Waypoints:
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.61199164, y: 0.35484484}
+  - FromNodeId: adv-automaton-name-evidence
+    ToNodeId: adv-automaton-name-mechanism
+    Waypoints:
+    - {x: 0.61199164, y: 0.35484484}
+    - {x: 0.658268, y: 0.36681557}
+  - FromNodeId: adv-automaton-name-mechanism
+    ToNodeId: adv-automaton-name-resolution
+    Waypoints:
+    - {x: 0.658268, y: 0.36681557}
+    - {x: 0.70880365, y: 0.40371707}
+  - FromNodeId: adv-automaton-name-resolution
+    ToNodeId: lorekeeper
+    Waypoints:
+    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.72632337, y: 0.53745687}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-storm-observatory-evidence
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.66401094, y: 0.4754779}
+  - FromNodeId: adv-storm-observatory-evidence
+    ToNodeId: adv-storm-observatory-mechanism
+    Waypoints:
+    - {x: 0.66401094, y: 0.4754779}
+    - {x: 0.5812732, y: 0.49023965}
+  - FromNodeId: adv-storm-observatory-mechanism
+    ToNodeId: adv-storm-observatory-resolution
+    Waypoints:
+    - {x: 0.5812732, y: 0.49023965}
+    - {x: 0.5402703, y: 0.52054566}
+  - FromNodeId: adv-storm-observatory-resolution
+    ToNodeId: path-rise
+    Waypoints:
+    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.35549673, y: 0.6751367}
+  - FromNodeId: path-rise
+    ToNodeId: adv-underforge-evidence
+    Waypoints:
+    - {x: 0.35549673, y: 0.6751367}
+    - {x: 0.41037393, y: 0.6227892}
+  - FromNodeId: adv-underforge-evidence
+    ToNodeId: adv-underforge-mechanism
+    Waypoints:
+    - {x: 0.41037393, y: 0.6227892}
+    - {x: 0.481006, y: 0.57972044}
+  - FromNodeId: adv-underforge-mechanism
+    ToNodeId: adv-underforge-resolution
+    Waypoints:
+    - {x: 0.481006, y: 0.57972044}
+    - {x: 0.56391656, y: 0.5710677}
+  - FromNodeId: adv-underforge-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.57753754, y: 0.81806135}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.52930725, y: 0.9266557}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.66458905, y: 0.5269933}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.5246757, y: 0.85349596}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.49858642, y: 0.9703289}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.49858642, y: 0.9703289}
+    - {x: 0.54554075, y: 0.97337943}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.51679534, y: 0.9022917}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.51679534, y: 0.9022917}
+    - {x: 0.572085, y: 0.9543179}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.50738835, y: 0.8424646}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.50738835, y: 0.8424646}
+    - {x: 0.5676963, y: 0.87469804}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-05-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.49983236, y: 0.9271315}
+  - FromNodeId: adv-concord-tower-05-camp
+    ToNodeId: adv-concord-tower-05
+    Waypoints:
+    - {x: 0.49983236, y: 0.9271315}
+    - {x: 0.5671209, y: 0.975}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-15-camp
+    Waypoints:
+    - {x: 0.5727949, y: 0.9019139}
+    - {x: 0.51705486, y: 0.9548093}
+  - FromNodeId: adv-concord-tower-15-camp
+    ToNodeId: adv-concord-tower-15
+    Waypoints:
+    - {x: 0.51705486, y: 0.9548093}
+    - {x: 0.59989053, y: 0.94310015}
+  AdventureChapter: The Current We Share
+  EstimatedMinHours: 6
+  EstimatedMaxHours: 8

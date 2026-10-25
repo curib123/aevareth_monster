@@ -58,6 +58,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: keeper
     Title: Eira's Aurora Shelter
     Position: {x: 0.41452065, y: 0.22623876}
@@ -88,6 +94,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-brook
     Title: Timber Icewalk
     Position: {x: 0.5295078, y: 0.27491328}
@@ -101,6 +113,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
     - trail-traveler-path-brook-4
+    - adv-lost-expedition-evidence
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/path-brook
@@ -116,6 +129,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-meadow
     Title: Snowbell Valley
     Position: {x: 0.782045, y: 0.35329774}
@@ -129,6 +148,8 @@ MonoBehaviour:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
     - trail-wild-meadow-traveler-1
+    - adv-lost-expedition-resolution
+    - adv-food-route-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: frostveil-expanse/wild-meadow
@@ -145,7 +166,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
-    Level: 34
+    Level: 53
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-bridge
     Title: Blueglass Bridge
     Position: {x: 0.6213068, y: 0.41915858}
@@ -173,6 +200,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-canopy
     Title: Rimewood Crossing
     Position: {x: 0.3904338, y: 0.48871577}
@@ -186,6 +219,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-treasure-cache-1
+    - adv-food-route-resolution
+    - adv-aurora-cipher-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: frostveil-expanse/wild-canopy
@@ -202,7 +237,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
-    Level: 36
+    Level: 56
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: lorekeeper
     Title: The Glacier's Memory
     Position: {x: 0.6265692, y: 0.5430142}
@@ -216,6 +257,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-sparring-1
+    - adv-camp-sparring
+    - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
     EventId: frostveil-expanse/lorekeeper
@@ -233,6 +276,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: wild-ruins
     Title: Cavern of Returning Light
     Position: {x: 0.66313154, y: 0.62649274}
@@ -246,6 +295,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
     - trail-sparring-wild-ruins-4
+    - adv-aurora-cipher-resolution
+    - adv-migration-refuge-evidence
     AllowReplay: 1
     RewardCoins: 40
     EventId: frostveil-expanse/wild-ruins
@@ -262,7 +313,13 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
-    Level: 38
+    Level: 59
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 1
+    CaptureResistance: 1
+    Legendary: 0
   - Id: path-rise
     Title: Frostbound Stair
     Position: {x: 0.7720897, y: 0.69502103}
@@ -290,6 +347,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sentinel
     Title: Wintergate Sentinel
     Position: {x: 0.5138333, y: 0.7597572}
@@ -302,6 +365,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
+    - adv-migration-refuge-resolution
+    - adv-frozen-song-evidence
     AllowReplay: 0
     RewardCoins: 75
     EventId: frostveil-expanse/sentinel
@@ -317,7 +382,13 @@ MonoBehaviour:
       will open.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     WildPool: []
-    Level: 40
+    Level: 61
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: shrine
     Title: The Aurora Shrine
     Position: {x: 0.4241689, y: 0.84206116}
@@ -330,6 +401,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
+    - adv-frozen-song-resolution
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/shrine
@@ -345,6 +417,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 34
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: guardian
     Title: Glaciercrown Guardian
     Position: {x: 0.4229543, y: 0.9132775}
@@ -357,6 +435,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-shrine-guardian-1
     - world-passage
+    - adv-legendary-trace
+    - adv-legendary-resolution
+    - adv-champion-camp
+    - adv-elite-camp
+    - adv-legendary-camp
+    - adv-concord-tower-06-camp
+    - adv-concord-tower-16-camp
     AllowReplay: 0
     RewardCoins: 250
     EventId: frostveil-expanse/guardian
@@ -372,9 +457,59 @@ MonoBehaviour:
       lantern answers another.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     WildPool: []
-    Level: 42
+    Level: 62
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-main-1
+    - adventure-complete-frostveil-expanse-act-shelter-line-witness
+    - adventure-complete-frostveil-expanse-act-shelter-line-record
+    - adventure-complete-frostveil-expanse-act-shelter-line-approach
+    - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
+    - adventure-complete-frostveil-expanse-act-shelter-line-dispute
+    - adventure-complete-frostveil-expanse-act-shelter-line-action
+    - adventure-complete-frostveil-expanse-act-shelter-line-balance
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-1
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-3
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-4
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-5
+    - adventure-complete-frostveil-expanse-act-shelter-line-conclusion
+    - adventure-complete-frostveil-expanse-main-2
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-witness
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-record
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-approach
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-dispute
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-action
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-1
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-2
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-3
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-4
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-5
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-conclusion
+    - adventure-complete-frostveil-expanse-main-3
+    - adventure-complete-frostveil-expanse-act-glacier-exit-witness
+    - adventure-complete-frostveil-expanse-act-glacier-exit-record
+    - adventure-complete-frostveil-expanse-act-glacier-exit-approach
+    - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
+    - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
+    - adventure-complete-frostveil-expanse-act-glacier-exit-action
+    - adventure-complete-frostveil-expanse-act-glacier-exit-balance
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-1
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-2
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-3
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-4
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-5
+    - adventure-complete-frostveil-expanse-act-glacier-exit-conclusion
+    - adventure-complete-frostveil-expanse-main-4
+    - adventure-complete-frostveil-expanse-main-5
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: Shelter Trail
+    Title: 'Shelters of the Long Aurora: The Evidence'
     Position: {x: 0.38122004, y: 0.24672727}
     FieldPosition: {x: 0.38122004, y: 0.24672727}
     Trigger: 0
@@ -384,6 +519,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     - trail-keeper-path-brook-2
+    - adv-frostveil-expanse-act-shelter-line-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/trail-keeper-path-brook-1
@@ -399,8 +535,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-main-1
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: Blue Icewalk
+    Title: 'Shelters of the Long Aurora: The First Road'
     Position: {x: 0.45563087, y: 0.26043987}
     FieldPosition: {x: 0.45563087, y: 0.26043987}
     Trigger: 0
@@ -410,6 +552,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-1
     - path-brook
+    - adv-route-a
+    - adv-route-b
+    - adv-frostveil-expanse-act-shelter-line-conclusion
+    - adv-frostveil-expanse-act-fjord-crossing-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/trail-keeper-path-brook-2
@@ -425,8 +571,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-main-2
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-brook-wild-meadow-1
-    Title: Shelter Trail
+    Title: Shelter before wild meadow
     Position: {x: 0.65329885, y: 0.3188407}
     FieldPosition: {x: 0.65329885, y: 0.3188407}
     Trigger: 0
@@ -436,7 +588,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-brook
     - wild-meadow
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: frostveil-expanse/trail-path-brook-wild-meadow-1
     QuestId: frostveil-expanse-sigil
@@ -451,8 +603,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-camp-wild-meadow
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-1
-    Title: Shelter Trail
+    Title: 'Shelters of the Long Aurora: The Mechanism'
     Position: {x: 0.7404526, y: 0.38177997}
     FieldPosition: {x: 0.7404526, y: 0.38177997}
     Trigger: 0
@@ -462,6 +620,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - trail-wild-meadow-path-bridge-2
+    - adv-frostveil-expanse-act-fjord-crossing-conclusion
+    - adv-frostveil-expanse-act-glacier-exit-witness
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/trail-wild-meadow-path-bridge-1
@@ -477,6 +637,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-main-3
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-path-bridge-2
     Title: Blue Icewalk
     Position: {x: 0.68347085, y: 0.40291902}
@@ -503,8 +669,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-bridge-wild-canopy-1
-    Title: Shelter Trail
+    Title: Shelter before wild canopy
     Position: {x: 0.48832828, y: 0.4538803}
     FieldPosition: {x: 0.48832828, y: 0.4538803}
     Trigger: 0
@@ -514,7 +686,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-bridge
     - wild-canopy
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: frostveil-expanse/trail-path-bridge-wild-canopy-1
     QuestId: frostveil-expanse-sigil
@@ -529,8 +701,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-camp-wild-canopy
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-1
-    Title: Shelter Trail
+    Title: 'Shelters of the Long Aurora: The Shared Resolution'
     Position: {x: 0.44172496, y: 0.49545565}
     FieldPosition: {x: 0.44172496, y: 0.49545565}
     Trigger: 0
@@ -540,6 +718,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-canopy
     - trail-wild-canopy-lorekeeper-2
+    - adv-frostveil-expanse-act-glacier-exit-conclusion
     AllowReplay: 0
     RewardCoins: 0
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-1
@@ -555,6 +734,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-main-4
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-2
     Title: Blue Icewalk
     Position: {x: 0.49391803, y: 0.5001923}
@@ -581,6 +766,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-3
     Title: Rime Steps
     Position: {x: 0.54477197, y: 0.507663}
@@ -607,6 +798,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-lorekeeper-4
     Title: Fjordside Path
     Position: {x: 0.586697, y: 0.5248223}
@@ -633,6 +830,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-1
     Title: Shelter Trail
     Position: {x: 0.6876502, y: 0.5545894}
@@ -659,6 +862,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-2
     Title: Blue Icewalk
     Position: {x: 0.74826604, y: 0.56716037}
@@ -685,6 +894,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-3
     Title: Rime Steps
     Position: {x: 0.7745483, y: 0.59076124}
@@ -711,8 +926,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-wild-ruins-4
-    Title: Fjordside Path
+    Title: Shelter before wild ruins
     Position: {x: 0.71957374, y: 0.6088161}
     FieldPosition: {x: 0.71957374, y: 0.6088161}
     Trigger: 0
@@ -722,7 +943,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-4
     QuestId: frostveil-expanse-sigil
@@ -737,8 +958,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-camp-wild-ruins
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-1
-    Title: Shelter Trail
+    Title: 'Shelters of the Long Aurora: The Last Promise'
     Position: {x: 0.68381554, y: 0.6560584}
     FieldPosition: {x: 0.68381554, y: 0.6560584}
     Trigger: 0
@@ -763,6 +990,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-main-5
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-ruins-path-rise-2
     Title: Blue Icewalk
     Position: {x: 0.75902337, y: 0.6683527}
@@ -789,8 +1022,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-path-rise-sentinel-1
-    Title: Shelter Trail
+    Title: Shelter before sentinel
     Position: {x: 0.6316532, y: 0.7180312}
     FieldPosition: {x: 0.6316532, y: 0.7180312}
     Trigger: 0
@@ -800,7 +1039,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - path-rise
     - sentinel
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: frostveil-expanse/trail-path-rise-sentinel-1
     QuestId: frostveil-expanse-sigil
@@ -815,6 +1054,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-camp-sentinel
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-1
     Title: Shelter Trail
     Position: {x: 0.4219753, y: 0.77810305}
@@ -841,6 +1086,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sentinel-shrine-2
     Title: Blue Icewalk
     Position: {x: 0.46098918, y: 0.80926913}
@@ -867,8 +1118,14 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-shrine-guardian-1
-    Title: Shelter Trail
+    Title: Shelter before guardian
     Position: {x: 0.549594, y: 0.8720251}
     FieldPosition: {x: 0.549594, y: 0.8720251}
     Trigger: 0
@@ -878,7 +1135,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - shrine
     - guardian
-    AllowReplay: 0
+    AllowReplay: 1
     RewardCoins: 0
     EventId: frostveil-expanse/trail-shrine-guardian-1
     QuestId: frostveil-expanse-sigil
@@ -893,6 +1150,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: frostveil-expanse-camp-guardian
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: traveler
     Title: A Traveler's Lantern
     Position: {x: 0.66339415, y: 0.32111338}
@@ -921,6 +1184,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 37
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-1
     Title: Shelter Trail
     Position: {x: 0.7643989, y: 0.34163934}
@@ -947,6 +1216,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-2
     Title: Blue Icewalk
     Position: {x: 0.7407929, y: 0.33538967}
@@ -973,6 +1248,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-3
     Title: Rime Steps
     Position: {x: 0.7143933, y: 0.33167526}
@@ -999,6 +1280,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-meadow-traveler-4
     Title: Fjordside Path
     Position: {x: 0.68865997, y: 0.3268012}
@@ -1025,6 +1312,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: treasure-cache
     Title: The Keeper's Hidden Cache
     Position: {x: 0.5160604, y: 0.5028158}
@@ -1051,6 +1344,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 37
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-1
     Title: Shelter Trail
     Position: {x: 0.41479978, y: 0.4932868}
@@ -1077,6 +1376,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-2
     Title: Blue Icewalk
     Position: {x: 0.44021118, y: 0.4953381}
@@ -1103,6 +1408,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-3
     Title: Rime Steps
     Position: {x: 0.46565425, y: 0.4973132}
@@ -1129,6 +1440,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-wild-canopy-treasure-cache-4
     Title: Fjordside Path
     Position: {x: 0.4909274, y: 0.4998379}
@@ -1155,6 +1472,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: sparring
     Title: The Pilgrim's Challenge
     Position: {x: 0.7697828, y: 0.5749794}
@@ -1167,6 +1490,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
+    - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
     EventId: frostveil-expanse/sparring
@@ -1182,7 +1506,13 @@ MonoBehaviour:
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     WildPool: []
-    Level: 37
+    Level: 56
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-1
     Title: Shelter Trail
     Position: {x: 0.6554784, y: 0.54921407}
@@ -1209,6 +1539,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-2
     Title: Blue Icewalk
     Position: {x: 0.68528384, y: 0.554194}
@@ -1235,6 +1571,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-3
     Title: Rime Steps
     Position: {x: 0.71477145, y: 0.55969125}
@@ -1261,6 +1603,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-lorekeeper-sparring-4
     Title: Fjordside Path
     Position: {x: 0.74367625, y: 0.5661369}
@@ -1287,6 +1635,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-1
     Title: Shelter Trail
     Position: {x: 0.6364725, y: 0.31216446}
@@ -1313,6 +1667,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-2
     Title: Blue Icewalk
     Position: {x: 0.61145633, y: 0.30133438}
@@ -1339,6 +1699,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-3
     Title: Rime Steps
     Position: {x: 0.5851402, y: 0.2915377}
@@ -1365,6 +1731,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-traveler-path-brook-4
     Title: Fjordside Path
     Position: {x: 0.55806506, y: 0.28247657}
@@ -1391,6 +1763,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-1
     Title: Shelter Trail
     Position: {x: 0.7777751, y: 0.5886584}
@@ -1417,6 +1795,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-2
     Title: Blue Icewalk
     Position: {x: 0.75218534, y: 0.6002049}
@@ -1443,6 +1827,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-3
     Title: Rime Steps
     Position: {x: 0.7217816, y: 0.6081948}
@@ -1469,6 +1859,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: trail-sparring-wild-ruins-4
     Title: Fjordside Path
     Position: {x: 0.69176733, y: 0.6166439}
@@ -1495,6 +1891,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: return-passage
     Title: Lantern Road Back
     Position: {x: 0.43909746, y: 0.16183327}
@@ -1520,6 +1922,12 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   - Id: world-passage
     Title: The Next Sigil Road
     Position: {x: 0.46034724, y: 0.90113896}
@@ -1546,6 +1954,2752 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     WildPool: []
     Level: 1
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-camp-sparring
+    Title: Shelter before sparring
+    Position: {x: 0.59209096, y: 0.5779811}
+    FieldPosition: {x: 0.59209096, y: 0.5779811}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    - sparring
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-camp-sparring
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-camp-sparring
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-a
+    Title: Follow the surface shelter route
+    Position: {x: 0.40034115, y: 0.20841363}
+    FieldPosition: {x: 0.40034115, y: 0.20841363}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-route-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-route-a
+    AdventureRequiredFlags:
+    - adventure-choice-frostveil-expanse-main-2-route-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-route-b
+    Title: Enter the blue caverns
+    Position: {x: 0.50634116, y: 0.20841363}
+    FieldPosition: {x: 0.50634116, y: 0.20841363}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-route-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-route-b
+    AdventureRequiredFlags:
+    - adventure-choice-frostveil-expanse-main-2-route-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-witness
+    Title: 'Act I: The Shelter with No Space: Hear the Witness'
+    Position: {x: 0.3554127, y: 0.26922446}
+    FieldPosition: {x: 0.3554127, y: 0.26922446}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-1
+    - adv-frostveil-expanse-act-shelter-line-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-witness
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-main-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-record
+    Title: 'Act I: The Shelter with No Space: Inspect the Independent Record'
+    Position: {x: 0.31411213, y: 0.31209671}
+    FieldPosition: {x: 0.31411213, y: 0.31209671}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-witness
+    - adv-frostveil-expanse-act-shelter-line-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-record
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-approach
+    Title: 'Act I: The Shelter with No Space: Choose Your Investigation'
+    Position: {x: 0.2562312, y: 0.36051446}
+    FieldPosition: {x: 0.2562312, y: 0.36051446}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-record
+    - adv-frostveil-expanse-act-shelter-line-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-approach
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-mechanism
+    Title: 'Act I: The Shelter with No Space: Restore the Working Mechanism'
+    Position: {x: 0.18373582, y: 0.39057332}
+    FieldPosition: {x: 0.18373582, y: 0.39057332}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-approach
+    - adv-frostveil-expanse-act-shelter-line-dispute
+    - adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-dispute
+    Title: 'Act I: The Shelter with No Space: Test the Contradiction'
+    Position: {x: 0.1008526, y: 0.38069212}
+    FieldPosition: {x: 0.1008526, y: 0.38069212}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-mechanism
+    - adv-frostveil-expanse-act-shelter-line-action
+    - adv-frostveil-expanse-act-shelter-line-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
+    - adventure-complete-frostveil-expanse-act-shelter-line-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-action
+    Title: 'Act I: The Shelter with No Space: Act on the Finding'
+    Position: {x: 0.0573674, y: 0.35594314}
+    FieldPosition: {x: 0.0573674, y: 0.35594314}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-dispute
+    - adv-frostveil-expanse-act-shelter-line-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-action
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-balance
+    Title: 'Act I: The Shelter with No Space: Protect the Next Traveler'
+    Position: {x: 0.025, y: 0.3123714}
+    FieldPosition: {x: 0.025, y: 0.3123714}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-action
+    - adv-frostveil-expanse-act-shelter-line-extension-1
+    - adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-balance
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-extension-1
+    Title: 'Act I: The Shelter with No Space: The Overlooked Margin'
+    Position: {x: 0.025, y: 0.26601657}
+    FieldPosition: {x: 0.025, y: 0.26601657}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-balance
+    - adv-frostveil-expanse-act-shelter-line-extension-2
+    - adv-frostveil-expanse-act-shelter-line-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-balance
+    - adventure-complete-frostveil-expanse-act-shelter-line-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-extension-2
+    Title: 'Act I: The Shelter with No Space: Read the Margin''s Requirement'
+    Position: {x: 0.025, y: 0.2407995}
+    FieldPosition: {x: 0.025, y: 0.2407995}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-extension-1
+    - adv-frostveil-expanse-act-shelter-line-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-extension-3
+    Title: 'Act I: The Shelter with No Space: Who Can Verify the Correction?'
+    Position: {x: 0.025, y: 0.17328025}
+    FieldPosition: {x: 0.025, y: 0.17328025}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-extension-2
+    - adv-frostveil-expanse-act-shelter-line-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-extension-4
+    Title: 'Independent Inspection: shelter line'
+    Position: {x: 0.025, y: 0.20009184}
+    FieldPosition: {x: 0.025, y: 0.20009184}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-extension-3
+    - adv-frostveil-expanse-act-shelter-line-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-extension-5
+    Title: 'Act I: The Shelter with No Space: Care During the Repair'
+    Position: {x: 0.025, y: 0.14433704}
+    FieldPosition: {x: 0.025, y: 0.14433704}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-extension-4
+    - adv-frostveil-expanse-act-shelter-line-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-conclusion
+    Title: 'Act I: The Shelter with No Space: The Lasting Resolution'
+    Position: {x: 0.025, y: 0.0919182}
+    FieldPosition: {x: 0.025, y: 0.0919182}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-extension-5
+    - trail-keeper-path-brook-2
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    Title: 'Act I: The Shelter with No Space: Trial Shelter'
+    Position: {x: 0.14273593, y: 0.36026224}
+    FieldPosition: {x: 0.14273593, y: 0.36026224}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-mechanism
+    - adv-frostveil-expanse-act-shelter-line-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-trial-a
+    Title: 'Act I: The Shelter with No Space: The Mechanism Keeper''s Trial'
+    Position: {x: 0.18819825, y: 0.31659016}
+    FieldPosition: {x: 0.18819825, y: 0.31659016}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    - adv-frostveil-expanse-act-shelter-line-dispute
+    AllowReplay: 0
+    RewardCoins: 90
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-shelter-line-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    WildPool: []
+    Level: 54
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
+    Strategy: 0
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    Title: 'Act I: The Shelter with No Space: Trial Shelter'
+    Position: {x: 0.025, y: 0.36535305}
+    FieldPosition: {x: 0.025, y: 0.36535305}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-balance
+    - adv-frostveil-expanse-act-shelter-line-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-shelter-line-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-shelter-line-trial-b
+    Title: 'Act I: The Shelter with No Space: The Neighbor''s Changed Pattern'
+    Position: {x: 0.098852284, y: 0.35565484}
+    FieldPosition: {x: 0.098852284, y: 0.35565484}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    - adv-frostveil-expanse-act-shelter-line-extension-1
+    AllowReplay: 0
+    RewardCoins: 90
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-shelter-line-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    WildPool: []
+    Level: 55
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-shelter-line-balance
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-witness
+    Title: 'Act II: The Fjord''s Quiet Weight: Hear the Witness'
+    Position: {x: 0.49271482, y: 0.29490805}
+    FieldPosition: {x: 0.49271482, y: 0.29490805}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-keeper-path-brook-2
+    - adv-frostveil-expanse-act-fjord-crossing-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-witness
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-main-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-record
+    Title: 'Act II: The Fjord''s Quiet Weight: Inspect the Independent Record'
+    Position: {x: 0.531267, y: 0.3341124}
+    FieldPosition: {x: 0.531267, y: 0.3341124}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-witness
+    - adv-frostveil-expanse-act-fjord-crossing-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-record
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-approach
+    Title: 'Act II: The Fjord''s Quiet Weight: Choose Your Investigation'
+    Position: {x: 0.57348144, y: 0.35734576}
+    FieldPosition: {x: 0.57348144, y: 0.35734576}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-record
+    - adv-frostveil-expanse-act-fjord-crossing-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-approach
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    Title: 'Act II: The Fjord''s Quiet Weight: Restore the Working Mechanism'
+    Position: {x: 0.6237019, y: 0.3455164}
+    FieldPosition: {x: 0.6237019, y: 0.3455164}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-approach
+    - adv-frostveil-expanse-act-fjord-crossing-dispute
+    - adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-dispute
+    Title: 'Act II: The Fjord''s Quiet Weight: Test the Contradiction'
+    Position: {x: 0.6866723, y: 0.29275328}
+    FieldPosition: {x: 0.6866723, y: 0.29275328}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-mechanism
+    - adv-frostveil-expanse-act-fjord-crossing-action
+    - adv-frostveil-expanse-act-fjord-crossing-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-action
+    Title: 'Act II: The Fjord''s Quiet Weight: Act on the Finding'
+    Position: {x: 0.7206265, y: 0.25788644}
+    FieldPosition: {x: 0.7206265, y: 0.25788644}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-dispute
+    - adv-frostveil-expanse-act-fjord-crossing-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-action
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-balance
+    Title: 'Act II: The Fjord''s Quiet Weight: Protect the Next Traveler'
+    Position: {x: 0.77098536, y: 0.22057204}
+    FieldPosition: {x: 0.77098536, y: 0.22057204}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-action
+    - adv-frostveil-expanse-act-fjord-crossing-extension-1
+    - adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-balance
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    Title: 'Act II: The Fjord''s Quiet Weight: The Overlooked Margin'
+    Position: {x: 0.8351883, y: 0.20157847}
+    FieldPosition: {x: 0.8351883, y: 0.20157847}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-balance
+    - adv-frostveil-expanse-act-fjord-crossing-extension-2
+    - adv-frostveil-expanse-act-fjord-crossing-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-extension-2
+    Title: 'Act II: The Fjord''s Quiet Weight: Read the Margin''s Requirement'
+    Position: {x: 0.9087234, y: 0.21866854}
+    FieldPosition: {x: 0.9087234, y: 0.21866854}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-extension-1
+    - adv-frostveil-expanse-act-fjord-crossing-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-extension-3
+    Title: 'Act II: The Fjord''s Quiet Weight: Who Can Verify the Correction?'
+    Position: {x: 0.975, y: 0.2753712}
+    FieldPosition: {x: 0.975, y: 0.2753712}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-extension-2
+    - adv-frostveil-expanse-act-fjord-crossing-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-extension-4
+    Title: 'Independent Inspection: fjord crossing'
+    Position: {x: 0.975, y: 0.3103712}
+    FieldPosition: {x: 0.975, y: 0.3103712}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-extension-3
+    - adv-frostveil-expanse-act-fjord-crossing-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-extension-5
+    Title: 'Act II: The Fjord''s Quiet Weight: Care During the Repair'
+    Position: {x: 0.975, y: 0.34551087}
+    FieldPosition: {x: 0.975, y: 0.34551087}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-extension-4
+    - adv-frostveil-expanse-act-fjord-crossing-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-conclusion
+    Title: 'Act II: The Fjord''s Quiet Weight: The Lasting Resolution'
+    Position: {x: 0.975, y: 0.39753976}
+    FieldPosition: {x: 0.975, y: 0.39753976}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-extension-5
+    - trail-wild-meadow-path-bridge-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
+    Position: {x: 0.5632973, y: 0.37884837}
+    FieldPosition: {x: 0.5632973, y: 0.37884837}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-mechanism
+    - adv-frostveil-expanse-act-fjord-crossing-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    Title: 'Act II: The Fjord''s Quiet Weight: The Mechanism Keeper''s Trial'
+    Position: {x: 0.60957474, y: 0.36688668}
+    FieldPosition: {x: 0.60957474, y: 0.36688668}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    - adv-frostveil-expanse-act-fjord-crossing-dispute
+    AllowReplay: 0
+    RewardCoins: 100
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-fjord-crossing-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    WildPool: []
+    Level: 56
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
+    Strategy: 1
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
+    Position: {x: 0.7208964, y: 0.18265703}
+    FieldPosition: {x: 0.7208964, y: 0.18265703}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-balance
+    - adv-frostveil-expanse-act-fjord-crossing-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-fjord-crossing-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-fjord-crossing-trial-b
+    Title: 'Act II: The Fjord''s Quiet Weight: The Neighbor''s Changed Pattern'
+    Position: {x: 0.7752564, y: 0.1299985}
+    FieldPosition: {x: 0.7752564, y: 0.1299985}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    - adv-frostveil-expanse-act-fjord-crossing-extension-1
+    AllowReplay: 0
+    RewardCoins: 100
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-fjord-crossing-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildPool: []
+    Level: 57
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
+    Strategy: 3
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-witness
+    Title: 'Act III: The Glacier''s Returning Light: Hear the Witness'
+    Position: {x: 0.7152805, y: 0.40186334}
+    FieldPosition: {x: 0.7152805, y: 0.40186334}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - trail-wild-meadow-path-bridge-1
+    - adv-frostveil-expanse-act-glacier-exit-record
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-witness
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-witness
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-main-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-record
+    Title: 'Act III: The Glacier''s Returning Light: Inspect the Independent Record'
+    Position: {x: 0.66023445, y: 0.41905573}
+    FieldPosition: {x: 0.66023445, y: 0.41905573}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-witness
+    - adv-frostveil-expanse-act-glacier-exit-approach
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-record
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-record
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-witness
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-approach
+    Title: 'Act III: The Glacier''s Returning Light: Choose Your Investigation'
+    Position: {x: 0.5955909, y: 0.4062336}
+    FieldPosition: {x: 0.5955909, y: 0.4062336}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-record
+    - adv-frostveil-expanse-act-glacier-exit-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-approach
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-approach
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-record
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-mechanism
+    Title: 'Act III: The Glacier''s Returning Light: Restore the Working Mechanism'
+    Position: {x: 0.5260389, y: 0.35805112}
+    FieldPosition: {x: 0.5260389, y: 0.35805112}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-approach
+    - adv-frostveil-expanse-act-glacier-exit-dispute
+    - adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-approach
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-dispute
+    Title: 'Act III: The Glacier''s Returning Light: Test the Contradiction'
+    Position: {x: 0.45462003, y: 0.28709438}
+    FieldPosition: {x: 0.45462003, y: 0.28709438}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-mechanism
+    - adv-frostveil-expanse-act-glacier-exit-action
+    - adv-frostveil-expanse-act-glacier-exit-trial-a
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-dispute
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-dispute
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
+    - adventure-complete-frostveil-expanse-act-glacier-exit-trial-a
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-action
+    Title: 'Act III: The Glacier''s Returning Light: Act on the Finding'
+    Position: {x: 0.426503, y: 0.2584242}
+    FieldPosition: {x: 0.426503, y: 0.2584242}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-dispute
+    - adv-frostveil-expanse-act-glacier-exit-balance
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-action
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-action
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-balance
+    Title: 'Act III: The Glacier''s Returning Light: Protect the Next Traveler'
+    Position: {x: 0.37659264, y: 0.2967172}
+    FieldPosition: {x: 0.37659264, y: 0.2967172}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-action
+    - adv-frostveil-expanse-act-glacier-exit-extension-1
+    - adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-balance
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-balance
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-action
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-extension-1
+    Title: 'Act III: The Glacier''s Returning Light: The Overlooked Margin'
+    Position: {x: 0.33493888, y: 0.31397218}
+    FieldPosition: {x: 0.33493888, y: 0.31397218}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-balance
+    - adv-frostveil-expanse-act-glacier-exit-extension-2
+    - adv-frostveil-expanse-act-glacier-exit-trial-b
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-1
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-extension-1
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-balance
+    - adventure-complete-frostveil-expanse-act-glacier-exit-trial-b
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-extension-2
+    Title: 'Act III: The Glacier''s Returning Light: Read the Margin''s Requirement'
+    Position: {x: 0.2796491, y: 0.36537278}
+    FieldPosition: {x: 0.2796491, y: 0.36537278}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-extension-1
+    - adv-frostveil-expanse-act-glacier-exit-extension-3
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-2
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-extension-2
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-1
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-extension-3
+    Title: 'Act III: The Glacier''s Returning Light: Who Can Verify the Correction?'
+    Position: {x: 0.20802122, y: 0.4362755}
+    FieldPosition: {x: 0.20802122, y: 0.4362755}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-extension-2
+    - adv-frostveil-expanse-act-glacier-exit-extension-4
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-3
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-extension-3
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-2
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-extension-4
+    Title: 'Independent Inspection: glacier exit'
+    Position: {x: 0.16530779, y: 0.46308708}
+    FieldPosition: {x: 0.16530779, y: 0.46308708}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-extension-3
+    - adv-frostveil-expanse-act-glacier-exit-extension-5
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-4
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-extension-4
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-3
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-extension-5
+    Title: 'Act III: The Glacier''s Returning Light: Care During the Repair'
+    Position: {x: 0.109615326, y: 0.47298452}
+    FieldPosition: {x: 0.109615326, y: 0.47298452}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-extension-4
+    - adv-frostveil-expanse-act-glacier-exit-conclusion
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-5
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-extension-5
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-4
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-conclusion
+    Title: 'Act III: The Glacier''s Returning Light: The Lasting Resolution'
+    Position: {x: 0.04565273, y: 0.451428}
+    FieldPosition: {x: 0.04565273, y: 0.451428}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-extension-5
+    - trail-wild-canopy-lorekeeper-1
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-conclusion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-conclusion
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-5
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
+    Position: {x: 0.45206812, y: 0.36237577}
+    FieldPosition: {x: 0.45206812, y: 0.36237577}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-mechanism
+    - adv-frostveil-expanse-act-glacier-exit-trial-a
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-trial-a-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-trial-a
+    Title: 'Act III: The Glacier''s Returning Light: The Mechanism Keeper''s Trial'
+    Position: {x: 0.51300395, y: 0.32370734}
+    FieldPosition: {x: 0.51300395, y: 0.32370734}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    - adv-frostveil-expanse-act-glacier-exit-dispute
+    AllowReplay: 0
+    RewardCoins: 110
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-glacier-exit-trial-a
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Practical Keeper
+    Portrait: {fileID: 0}
+    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
+      a patient battle plan while the keeper tests that care under pressure; recovery
+      remains free at the adjacent shelter.
+    TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    WildPool: []
+    Level: 59
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
+    Strategy: 2
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
+    Position: {x: 0.33207753, y: 0.275391}
+    FieldPosition: {x: 0.33207753, y: 0.275391}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-balance
+    - adv-frostveil-expanse-act-glacier-exit-trial-b
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-act-glacier-exit-trial-b-camp
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-balance
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frostveil-expanse-act-glacier-exit-trial-b
+    Title: 'Act III: The Glacier''s Returning Light: The Neighbor''s Changed Pattern'
+    Position: {x: 0.38321266, y: 0.32516682}
+    FieldPosition: {x: 0.38321266, y: 0.32516682}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    - adv-frostveil-expanse-act-glacier-exit-extension-1
+    AllowReplay: 0
+    RewardCoins: 110
+    EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: adventure-complete-frostveil-expanse-act-glacier-exit-trial-b
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Neighbor's Witness
+    Portrait: {fileID: 0}
+    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
+      preparation, protect your recovery and vary your response; this is a finite
+      story trial, never a repeat-win requirement.
+    TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    WildPool: []
+    Level: 60
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-act-glacier-exit-balance
+    Strategy: 4
+    DifficultyTier: 2
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-expedition-evidence
+    Title: 'The Last Expedition Note: Evidence'
+    Position: {x: 0.4829167, y: 0.26585463}
+    FieldPosition: {x: 0.4829167, y: 0.26585463}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - path-brook
+    - adv-lost-expedition-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-lost-expedition-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-lost-expedition-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-expedition-mechanism
+    Title: 'The Last Expedition Note: Test the Evidence'
+    Position: {x: 0.42885086, y: 0.28980845}
+    FieldPosition: {x: 0.42885086, y: 0.28980845}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lost-expedition-evidence
+    - adv-lost-expedition-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-lost-expedition-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-lost-expedition-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-lost-expedition-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-lost-expedition-resolution
+    Title: 'The Last Expedition Note: Your Resolution'
+    Position: {x: 0.36529946, y: 0.3150524}
+    FieldPosition: {x: 0.36529946, y: 0.3150524}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-lost-expedition-mechanism
+    - wild-meadow
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-lost-expedition-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-lost-expedition-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-lost-expedition-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-food-route-evidence
+    Title: 'The Shared Winter Table: Evidence'
+    Position: {x: 0.86452067, y: 0.33253935}
+    FieldPosition: {x: 0.86452067, y: 0.33253935}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-meadow
+    - adv-food-route-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-food-route-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-food-route-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-food-route-mechanism
+    Title: 'The Shared Winter Table: Test the Evidence'
+    Position: {x: 0.910797, y: 0.34451008}
+    FieldPosition: {x: 0.910797, y: 0.34451008}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-food-route-evidence
+    - adv-food-route-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-food-route-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-food-route-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-food-route-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-food-route-resolution
+    Title: 'The Shared Winter Table: Your Resolution'
+    Position: {x: 0.9613327, y: 0.38141158}
+    FieldPosition: {x: 0.9613327, y: 0.38141158}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-food-route-mechanism
+    - wild-canopy
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-food-route-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-food-route-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-food-route-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aurora-cipher-evidence
+    Title: 'The Aurora in the Margins: Evidence'
+    Position: {x: 0.32056108, y: 0.5355078}
+    FieldPosition: {x: 0.32056108, y: 0.5355078}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-canopy
+    - adv-aurora-cipher-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-aurora-cipher-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-aurora-cipher-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aurora-cipher-mechanism
+    Title: 'The Aurora in the Margins: Test the Evidence'
+    Position: {x: 0.23782332, y: 0.55026954}
+    FieldPosition: {x: 0.23782332, y: 0.55026954}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-aurora-cipher-evidence
+    - adv-aurora-cipher-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-aurora-cipher-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-aurora-cipher-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-aurora-cipher-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-aurora-cipher-resolution
+    Title: 'The Aurora in the Margins: Your Resolution'
+    Position: {x: 0.19194762, y: 0.53547794}
+    FieldPosition: {x: 0.19194762, y: 0.53547794}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-aurora-cipher-mechanism
+    - wild-ruins
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-aurora-cipher-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-aurora-cipher-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-aurora-cipher-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-migration-refuge-evidence
+    Title: 'Tracks Across Thin Ice: Evidence'
+    Position: {x: 0.7227534, y: 0.67069274}
+    FieldPosition: {x: 0.7227534, y: 0.67069274}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - wild-ruins
+    - adv-migration-refuge-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-migration-refuge-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-migration-refuge-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-migration-refuge-mechanism
+    Title: 'Tracks Across Thin Ice: Test the Evidence'
+    Position: {x: 0.7933855, y: 0.627624}
+    FieldPosition: {x: 0.7933855, y: 0.627624}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-migration-refuge-evidence
+    - adv-migration-refuge-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-migration-refuge-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-migration-refuge-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-migration-refuge-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-migration-refuge-resolution
+    Title: 'Tracks Across Thin Ice: Your Resolution'
+    Position: {x: 0.87629604, y: 0.6189712}
+    FieldPosition: {x: 0.87629604, y: 0.6189712}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-migration-refuge-mechanism
+    - sentinel
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-migration-refuge-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-migration-refuge-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-migration-refuge-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frozen-song-evidence
+    Title: 'The Song Under the Lake: Evidence'
+    Position: {x: 0.45891443, y: 0.74150515}
+    FieldPosition: {x: 0.45891443, y: 0.74150515}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - sentinel
+    - adv-frozen-song-mechanism
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frozen-song-evidence
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-frozen-song-evidence
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frozen-song-mechanism
+    Title: 'The Song Under the Lake: Test the Evidence'
+    Position: {x: 0.40301138, y: 0.79293084}
+    FieldPosition: {x: 0.40301138, y: 0.79293084}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frozen-song-evidence
+    - adv-frozen-song-resolution
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frozen-song-mechanism
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-frozen-song-mechanism
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-frozen-song-evidence
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-frozen-song-resolution
+    Title: 'The Song Under the Lake: Your Resolution'
+    Position: {x: 0.33168563, y: 0.8319487}
+    FieldPosition: {x: 0.33168563, y: 0.8319487}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-frozen-song-mechanism
+    - shrine
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-frozen-song-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-frozen-song-resolution
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-frozen-song-mechanism
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-trace
+    Title: A New Trace in Frostveil Expanse
+    Position: {x: 0.5034104, y: 0.95698965}
+    FieldPosition: {x: 0.5034104, y: 0.95698965}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-legendary-trace
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-legendary-trace
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Position: {x: 0.66467506, y: 0.5768216}
+    FieldPosition: {x: 0.66467506, y: 0.5768216}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - lorekeeper
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-legendary-invitation
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-legendary-invitation
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-frostveil-expanse-legendary-trace
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Position: {x: 0.4624591, y: 0.95407367}
+    FieldPosition: {x: 0.4624591, y: 0.95407367}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    AllowReplay: 0
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-legendary-resolution
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-legendary-resolution
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-frostveil-expanse-legendary
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion-camp
+    Title: Champion's Rest
+    Position: {x: 0.3761366, y: 0.9071998}
+    FieldPosition: {x: 0.3761366, y: 0.9071998}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-champion
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-champion-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-champion-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-champion
+    Title: 'Frostveil Expanse: Champion''s Accord'
+    Position: {x: 0.41195258, y: 0.8750203}
+    FieldPosition: {x: 0.41195258, y: 0.8750203}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-champion-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: frostveil-expanse/adv-champion
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: The Realm Champion
+    Portrait: {fileID: 0}
+    Dialogue: Eira invites a stronger, fair rematch built around A durable challenger
+      invites overcommitment. Let its defensive window pass before using your largest
+      attack. The original guardian blessing and its first reward remain unchanged.
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildPool: []
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 4
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Position: {x: 0.36869994, y: 0.86056787}
+    FieldPosition: {x: 0.36869994, y: 0.86056787}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-elite
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-elite-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-elite-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-elite
+    Title: 'Frostveil Expanse: The Hidden Trial'
+    Position: {x: 0.4368804, y: 0.8074236}
+    FieldPosition: {x: 0.4368804, y: 0.8074236}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-elite-camp
+    AllowReplay: 1
+    RewardCoins: 300
+    EventId: frostveil-expanse/adv-elite
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: An optional enclave tests the lesson of Shelters of the Long Aurora.
+      A mixed tactical pattern changes priorities after healing. Reassess the enemy
+      state instead of repeating an opening script. This encounter is never required
+      to finish the regional story.
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildPool: []
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-frostveil-expanse-champion
+    Strategy: 3
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Position: {x: 0.3630805, y: 0.8866803}
+    FieldPosition: {x: 0.3630805, y: 0.8866803}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-legendary
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-legendary-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: frostveil-expanse-legendary-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-legendary
+    Title: The Hidden Guardian of Frostveil Expanse
+    Position: {x: 0.4096716, y: 0.895739}
+    FieldPosition: {x: 0.4096716, y: 0.895739}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-legendary-camp
+    AllowReplay: 1
+    RewardCoins: 220
+    EventId: frostveil-expanse/adv-legendary
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    WildPool:
+    - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Level: 90
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-frostveil-expanse-legendary-trace
+    - adventure-complete-frostveil-expanse-legendary-invitation
+    Strategy: 2
+    DifficultyTier: 3
+    CaptureResistance: 1.65
+    Legendary: 1
+  - Id: adv-concord-tower-06-camp
+    Title: Tower 6 Rest Landing
+    Position: {x: 0.3998514, y: 0.9178509}
+    FieldPosition: {x: 0.3998514, y: 0.9178509}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-06
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-concord-tower-06-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-06-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-06
+    Title: 'Concord Tower 6: Weather the Pressure'
+    Position: {x: 0.44322342, y: 0.8739112}
+    FieldPosition: {x: 0.44322342, y: 0.8739112}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-06-camp
+    AllowReplay: 1
+    RewardCoins: 150
+    EventId: frostveil-expanse/adv-concord-tower-06
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Foundation trial. A durable challenger invites overcommitment. Let
+      its defensive window pass before using your largest attack. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    WildPool: []
+    Level: 87
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-05
+    Strategy: 0
+    DifficultyTier: 3
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-16-camp
+    Title: Tower 16 Rest Landing
+    Position: {x: 0.38384995, y: 0.8803884}
+    FieldPosition: {x: 0.38384995, y: 0.8803884}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - guardian
+    - adv-concord-tower-16
+    AllowReplay: 1
+    RewardCoins: 0
+    EventId: frostveil-expanse/adv-concord-tower-16-camp
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    WildPool: []
+    Level: 1
+    AdventureId: concord-tower-16-camp
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: adv-concord-tower-16
+    Title: 'Concord Tower 16: Weather the Pressure'
+    Position: {x: 0.43498513, y: 0.93016416}
+    FieldPosition: {x: 0.43498513, y: 0.93016416}
+    Trigger: 2
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-concord-tower-16-camp
+    AllowReplay: 1
+    RewardCoins: 250
+    EventId: frostveil-expanse/adv-concord-tower-16
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: A Guardian of the Concord
+    Portrait: {fileID: 0}
+    Dialogue: Mastery trial. A durable challenger invites overcommitment. Let its
+      defensive window pass before using your largest attack. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    WildPool: []
+    Level: 92
+    AdventureId: 
+    AdventureRequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-15
+    Strategy: 0
+    DifficultyTier: 4
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -1925,6 +5079,491 @@ MonoBehaviour:
     - {x: 0.4229543, y: 0.9132775}
     - {x: 0.4484591, y: 0.9055024}
     - {x: 0.46034724, y: 0.90113896}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.59209096, y: 0.5779811}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.59209096, y: 0.5779811}
+    - {x: 0.7697828, y: 0.5749794}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.40034115, y: 0.20841363}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.50634116, y: 0.20841363}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-witness
+    Waypoints:
+    - {x: 0.38122004, y: 0.24672727}
+    - {x: 0.3554127, y: 0.26922446}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-witness
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-record
+    Waypoints:
+    - {x: 0.3554127, y: 0.26922446}
+    - {x: 0.31411213, y: 0.31209671}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-record
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-approach
+    Waypoints:
+    - {x: 0.31411213, y: 0.31209671}
+    - {x: 0.2562312, y: 0.36051446}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-approach
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    Waypoints:
+    - {x: 0.2562312, y: 0.36051446}
+    - {x: 0.18373582, y: 0.39057332}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    Waypoints:
+    - {x: 0.18373582, y: 0.39057332}
+    - {x: 0.1008526, y: 0.38069212}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-action
+    Waypoints:
+    - {x: 0.1008526, y: 0.38069212}
+    - {x: 0.0573674, y: 0.35594314}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-action
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    Waypoints:
+    - {x: 0.0573674, y: 0.35594314}
+    - {x: 0.025, y: 0.3123714}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.3123714}
+    - {x: 0.025, y: 0.26601657}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.26601657}
+    - {x: 0.025, y: 0.2407995}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-2
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.2407995}
+    - {x: 0.025, y: 0.17328025}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-3
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.17328025}
+    - {x: 0.025, y: 0.20009184}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-4
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.20009184}
+    - {x: 0.025, y: 0.14433704}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-5
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.14433704}
+    - {x: 0.025, y: 0.0919182}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.0919182}
+    - {x: 0.45563087, y: 0.26043987}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    Waypoints:
+    - {x: 0.18373582, y: 0.39057332}
+    - {x: 0.14273593, y: 0.36026224}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-a
+    Waypoints:
+    - {x: 0.14273593, y: 0.36026224}
+    - {x: 0.18819825, y: 0.31659016}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-a
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    Waypoints:
+    - {x: 0.18819825, y: 0.31659016}
+    - {x: 0.1008526, y: 0.38069212}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.3123714}
+    - {x: 0.025, y: 0.36535305}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.36535305}
+    - {x: 0.098852284, y: 0.35565484}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-b
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.35565484}
+    - {x: 0.025, y: 0.26601657}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-witness
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.49271482, y: 0.29490805}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-witness
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-record
+    Waypoints:
+    - {x: 0.49271482, y: 0.29490805}
+    - {x: 0.531267, y: 0.3341124}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-record
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-approach
+    Waypoints:
+    - {x: 0.531267, y: 0.3341124}
+    - {x: 0.57348144, y: 0.35734576}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-approach
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    Waypoints:
+    - {x: 0.57348144, y: 0.35734576}
+    - {x: 0.6237019, y: 0.3455164}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    Waypoints:
+    - {x: 0.6237019, y: 0.3455164}
+    - {x: 0.6866723, y: 0.29275328}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-action
+    Waypoints:
+    - {x: 0.6866723, y: 0.29275328}
+    - {x: 0.7206265, y: 0.25788644}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-action
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    Waypoints:
+    - {x: 0.7206265, y: 0.25788644}
+    - {x: 0.77098536, y: 0.22057204}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    Waypoints:
+    - {x: 0.77098536, y: 0.22057204}
+    - {x: 0.8351883, y: 0.20157847}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
+    Waypoints:
+    - {x: 0.8351883, y: 0.20157847}
+    - {x: 0.9087234, y: 0.21866854}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
+    Waypoints:
+    - {x: 0.9087234, y: 0.21866854}
+    - {x: 0.975, y: 0.2753712}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
+    Waypoints:
+    - {x: 0.975, y: 0.2753712}
+    - {x: 0.975, y: 0.3103712}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
+    Waypoints:
+    - {x: 0.975, y: 0.3103712}
+    - {x: 0.975, y: 0.34551087}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.34551087}
+    - {x: 0.975, y: 0.39753976}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.39753976}
+    - {x: 0.7404526, y: 0.38177997}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    Waypoints:
+    - {x: 0.6237019, y: 0.3455164}
+    - {x: 0.5632973, y: 0.37884837}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    Waypoints:
+    - {x: 0.5632973, y: 0.37884837}
+    - {x: 0.60957474, y: 0.36688668}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    Waypoints:
+    - {x: 0.60957474, y: 0.36688668}
+    - {x: 0.6866723, y: 0.29275328}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    Waypoints:
+    - {x: 0.77098536, y: 0.22057204}
+    - {x: 0.7208964, y: 0.18265703}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b
+    Waypoints:
+    - {x: 0.7208964, y: 0.18265703}
+    - {x: 0.7752564, y: 0.1299985}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    Waypoints:
+    - {x: 0.7752564, y: 0.1299985}
+    - {x: 0.8351883, y: 0.20157847}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-witness
+    Waypoints:
+    - {x: 0.7404526, y: 0.38177997}
+    - {x: 0.7152805, y: 0.40186334}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-witness
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-record
+    Waypoints:
+    - {x: 0.7152805, y: 0.40186334}
+    - {x: 0.66023445, y: 0.41905573}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-record
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-approach
+    Waypoints:
+    - {x: 0.66023445, y: 0.41905573}
+    - {x: 0.5955909, y: 0.4062336}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-approach
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    Waypoints:
+    - {x: 0.5955909, y: 0.4062336}
+    - {x: 0.5260389, y: 0.35805112}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    Waypoints:
+    - {x: 0.5260389, y: 0.35805112}
+    - {x: 0.45462003, y: 0.28709438}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-action
+    Waypoints:
+    - {x: 0.45462003, y: 0.28709438}
+    - {x: 0.426503, y: 0.2584242}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-action
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    Waypoints:
+    - {x: 0.426503, y: 0.2584242}
+    - {x: 0.37659264, y: 0.2967172}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    Waypoints:
+    - {x: 0.37659264, y: 0.2967172}
+    - {x: 0.33493888, y: 0.31397218}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
+    Waypoints:
+    - {x: 0.33493888, y: 0.31397218}
+    - {x: 0.2796491, y: 0.36537278}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
+    Waypoints:
+    - {x: 0.2796491, y: 0.36537278}
+    - {x: 0.20802122, y: 0.4362755}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
+    Waypoints:
+    - {x: 0.20802122, y: 0.4362755}
+    - {x: 0.16530779, y: 0.46308708}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
+    Waypoints:
+    - {x: 0.16530779, y: 0.46308708}
+    - {x: 0.109615326, y: 0.47298452}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
+    Waypoints:
+    - {x: 0.109615326, y: 0.47298452}
+    - {x: 0.04565273, y: 0.451428}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.04565273, y: 0.451428}
+    - {x: 0.44172496, y: 0.49545565}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    Waypoints:
+    - {x: 0.5260389, y: 0.35805112}
+    - {x: 0.45206812, y: 0.36237577}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a
+    Waypoints:
+    - {x: 0.45206812, y: 0.36237577}
+    - {x: 0.51300395, y: 0.32370734}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    Waypoints:
+    - {x: 0.51300395, y: 0.32370734}
+    - {x: 0.45462003, y: 0.28709438}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    Waypoints:
+    - {x: 0.37659264, y: 0.2967172}
+    - {x: 0.33207753, y: 0.275391}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b
+    Waypoints:
+    - {x: 0.33207753, y: 0.275391}
+    - {x: 0.38321266, y: 0.32516682}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    Waypoints:
+    - {x: 0.38321266, y: 0.32516682}
+    - {x: 0.33493888, y: 0.31397218}
+  - FromNodeId: path-brook
+    ToNodeId: adv-lost-expedition-evidence
+    Waypoints:
+    - {x: 0.5295078, y: 0.27491328}
+    - {x: 0.4829167, y: 0.26585463}
+  - FromNodeId: adv-lost-expedition-evidence
+    ToNodeId: adv-lost-expedition-mechanism
+    Waypoints:
+    - {x: 0.4829167, y: 0.26585463}
+    - {x: 0.42885086, y: 0.28980845}
+  - FromNodeId: adv-lost-expedition-mechanism
+    ToNodeId: adv-lost-expedition-resolution
+    Waypoints:
+    - {x: 0.42885086, y: 0.28980845}
+    - {x: 0.36529946, y: 0.3150524}
+  - FromNodeId: adv-lost-expedition-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.36529946, y: 0.3150524}
+    - {x: 0.782045, y: 0.35329774}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-food-route-evidence
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.86452067, y: 0.33253935}
+  - FromNodeId: adv-food-route-evidence
+    ToNodeId: adv-food-route-mechanism
+    Waypoints:
+    - {x: 0.86452067, y: 0.33253935}
+    - {x: 0.910797, y: 0.34451008}
+  - FromNodeId: adv-food-route-mechanism
+    ToNodeId: adv-food-route-resolution
+    Waypoints:
+    - {x: 0.910797, y: 0.34451008}
+    - {x: 0.9613327, y: 0.38141158}
+  - FromNodeId: adv-food-route-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.9613327, y: 0.38141158}
+    - {x: 0.3904338, y: 0.48871577}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-aurora-cipher-evidence
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.32056108, y: 0.5355078}
+  - FromNodeId: adv-aurora-cipher-evidence
+    ToNodeId: adv-aurora-cipher-mechanism
+    Waypoints:
+    - {x: 0.32056108, y: 0.5355078}
+    - {x: 0.23782332, y: 0.55026954}
+  - FromNodeId: adv-aurora-cipher-mechanism
+    ToNodeId: adv-aurora-cipher-resolution
+    Waypoints:
+    - {x: 0.23782332, y: 0.55026954}
+    - {x: 0.19194762, y: 0.53547794}
+  - FromNodeId: adv-aurora-cipher-resolution
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.19194762, y: 0.53547794}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: wild-ruins
+    ToNodeId: adv-migration-refuge-evidence
+    Waypoints:
+    - {x: 0.66313154, y: 0.62649274}
+    - {x: 0.7227534, y: 0.67069274}
+  - FromNodeId: adv-migration-refuge-evidence
+    ToNodeId: adv-migration-refuge-mechanism
+    Waypoints:
+    - {x: 0.7227534, y: 0.67069274}
+    - {x: 0.7933855, y: 0.627624}
+  - FromNodeId: adv-migration-refuge-mechanism
+    ToNodeId: adv-migration-refuge-resolution
+    Waypoints:
+    - {x: 0.7933855, y: 0.627624}
+    - {x: 0.87629604, y: 0.6189712}
+  - FromNodeId: adv-migration-refuge-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.87629604, y: 0.6189712}
+    - {x: 0.5138333, y: 0.7597572}
+  - FromNodeId: sentinel
+    ToNodeId: adv-frozen-song-evidence
+    Waypoints:
+    - {x: 0.5138333, y: 0.7597572}
+    - {x: 0.45891443, y: 0.74150515}
+  - FromNodeId: adv-frozen-song-evidence
+    ToNodeId: adv-frozen-song-mechanism
+    Waypoints:
+    - {x: 0.45891443, y: 0.74150515}
+    - {x: 0.40301138, y: 0.79293084}
+  - FromNodeId: adv-frozen-song-mechanism
+    ToNodeId: adv-frozen-song-resolution
+    Waypoints:
+    - {x: 0.40301138, y: 0.79293084}
+    - {x: 0.33168563, y: 0.8319487}
+  - FromNodeId: adv-frozen-song-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.33168563, y: 0.8319487}
+    - {x: 0.4241689, y: 0.84206116}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.5034104, y: 0.95698965}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.66467506, y: 0.5768216}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.4624591, y: 0.95407367}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3761366, y: 0.9071998}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.3761366, y: 0.9071998}
+    - {x: 0.41195258, y: 0.8750203}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.36869994, y: 0.86056787}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.36869994, y: 0.86056787}
+    - {x: 0.4368804, y: 0.8074236}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3630805, y: 0.8866803}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.3630805, y: 0.8866803}
+    - {x: 0.4096716, y: 0.895739}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-06-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3998514, y: 0.9178509}
+  - FromNodeId: adv-concord-tower-06-camp
+    ToNodeId: adv-concord-tower-06
+    Waypoints:
+    - {x: 0.3998514, y: 0.9178509}
+    - {x: 0.44322342, y: 0.8739112}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-16-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.38384995, y: 0.8803884}
+  - FromNodeId: adv-concord-tower-16-camp
+    ToNodeId: adv-concord-tower-16
+    Waypoints:
+    - {x: 0.38384995, y: 0.8803884}
+    - {x: 0.43498513, y: 0.93016416}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -2304,3 +5943,491 @@ MonoBehaviour:
     - {x: 0.4229543, y: 0.9132775}
     - {x: 0.4484591, y: 0.9055024}
     - {x: 0.46034724, y: 0.90113896}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-camp-sparring
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.59209096, y: 0.5779811}
+  - FromNodeId: adv-camp-sparring
+    ToNodeId: sparring
+    Waypoints:
+    - {x: 0.59209096, y: 0.5779811}
+    - {x: 0.7697828, y: 0.5749794}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-a
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.40034115, y: 0.20841363}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-route-b
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.50634116, y: 0.20841363}
+  - FromNodeId: trail-keeper-path-brook-1
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-witness
+    Waypoints:
+    - {x: 0.38122004, y: 0.24672727}
+    - {x: 0.3554127, y: 0.26922446}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-witness
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-record
+    Waypoints:
+    - {x: 0.3554127, y: 0.26922446}
+    - {x: 0.31411213, y: 0.31209671}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-record
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-approach
+    Waypoints:
+    - {x: 0.31411213, y: 0.31209671}
+    - {x: 0.2562312, y: 0.36051446}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-approach
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    Waypoints:
+    - {x: 0.2562312, y: 0.36051446}
+    - {x: 0.18373582, y: 0.39057332}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    Waypoints:
+    - {x: 0.18373582, y: 0.39057332}
+    - {x: 0.1008526, y: 0.38069212}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-action
+    Waypoints:
+    - {x: 0.1008526, y: 0.38069212}
+    - {x: 0.0573674, y: 0.35594314}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-action
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    Waypoints:
+    - {x: 0.0573674, y: 0.35594314}
+    - {x: 0.025, y: 0.3123714}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    Waypoints:
+    - {x: 0.025, y: 0.3123714}
+    - {x: 0.025, y: 0.26601657}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-2
+    Waypoints:
+    - {x: 0.025, y: 0.26601657}
+    - {x: 0.025, y: 0.2407995}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-2
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-3
+    Waypoints:
+    - {x: 0.025, y: 0.2407995}
+    - {x: 0.025, y: 0.17328025}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-3
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-4
+    Waypoints:
+    - {x: 0.025, y: 0.17328025}
+    - {x: 0.025, y: 0.20009184}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-4
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-5
+    Waypoints:
+    - {x: 0.025, y: 0.20009184}
+    - {x: 0.025, y: 0.14433704}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-extension-5
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-conclusion
+    Waypoints:
+    - {x: 0.025, y: 0.14433704}
+    - {x: 0.025, y: 0.0919182}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-conclusion
+    ToNodeId: trail-keeper-path-brook-2
+    Waypoints:
+    - {x: 0.025, y: 0.0919182}
+    - {x: 0.45563087, y: 0.26043987}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-mechanism
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    Waypoints:
+    - {x: 0.18373582, y: 0.39057332}
+    - {x: 0.14273593, y: 0.36026224}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-a
+    Waypoints:
+    - {x: 0.14273593, y: 0.36026224}
+    - {x: 0.18819825, y: 0.31659016}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-a
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-dispute
+    Waypoints:
+    - {x: 0.18819825, y: 0.31659016}
+    - {x: 0.1008526, y: 0.38069212}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-balance
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    Waypoints:
+    - {x: 0.025, y: 0.3123714}
+    - {x: 0.025, y: 0.36535305}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-trial-b
+    Waypoints:
+    - {x: 0.025, y: 0.36535305}
+    - {x: 0.098852284, y: 0.35565484}
+  - FromNodeId: adv-frostveil-expanse-act-shelter-line-trial-b
+    ToNodeId: adv-frostveil-expanse-act-shelter-line-extension-1
+    Waypoints:
+    - {x: 0.098852284, y: 0.35565484}
+    - {x: 0.025, y: 0.26601657}
+  - FromNodeId: trail-keeper-path-brook-2
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-witness
+    Waypoints:
+    - {x: 0.45563087, y: 0.26043987}
+    - {x: 0.49271482, y: 0.29490805}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-witness
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-record
+    Waypoints:
+    - {x: 0.49271482, y: 0.29490805}
+    - {x: 0.531267, y: 0.3341124}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-record
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-approach
+    Waypoints:
+    - {x: 0.531267, y: 0.3341124}
+    - {x: 0.57348144, y: 0.35734576}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-approach
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    Waypoints:
+    - {x: 0.57348144, y: 0.35734576}
+    - {x: 0.6237019, y: 0.3455164}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    Waypoints:
+    - {x: 0.6237019, y: 0.3455164}
+    - {x: 0.6866723, y: 0.29275328}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-action
+    Waypoints:
+    - {x: 0.6866723, y: 0.29275328}
+    - {x: 0.7206265, y: 0.25788644}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-action
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    Waypoints:
+    - {x: 0.7206265, y: 0.25788644}
+    - {x: 0.77098536, y: 0.22057204}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    Waypoints:
+    - {x: 0.77098536, y: 0.22057204}
+    - {x: 0.8351883, y: 0.20157847}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
+    Waypoints:
+    - {x: 0.8351883, y: 0.20157847}
+    - {x: 0.9087234, y: 0.21866854}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
+    Waypoints:
+    - {x: 0.9087234, y: 0.21866854}
+    - {x: 0.975, y: 0.2753712}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
+    Waypoints:
+    - {x: 0.975, y: 0.2753712}
+    - {x: 0.975, y: 0.3103712}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
+    Waypoints:
+    - {x: 0.975, y: 0.3103712}
+    - {x: 0.975, y: 0.34551087}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
+    Waypoints:
+    - {x: 0.975, y: 0.34551087}
+    - {x: 0.975, y: 0.39753976}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
+    ToNodeId: trail-wild-meadow-path-bridge-1
+    Waypoints:
+    - {x: 0.975, y: 0.39753976}
+    - {x: 0.7404526, y: 0.38177997}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    Waypoints:
+    - {x: 0.6237019, y: 0.3455164}
+    - {x: 0.5632973, y: 0.37884837}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    Waypoints:
+    - {x: 0.5632973, y: 0.37884837}
+    - {x: 0.60957474, y: 0.36688668}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
+    Waypoints:
+    - {x: 0.60957474, y: 0.36688668}
+    - {x: 0.6866723, y: 0.29275328}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-balance
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    Waypoints:
+    - {x: 0.77098536, y: 0.22057204}
+    - {x: 0.7208964, y: 0.18265703}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b
+    Waypoints:
+    - {x: 0.7208964, y: 0.18265703}
+    - {x: 0.7752564, y: 0.1299985}
+  - FromNodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b
+    ToNodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
+    Waypoints:
+    - {x: 0.7752564, y: 0.1299985}
+    - {x: 0.8351883, y: 0.20157847}
+  - FromNodeId: trail-wild-meadow-path-bridge-1
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-witness
+    Waypoints:
+    - {x: 0.7404526, y: 0.38177997}
+    - {x: 0.7152805, y: 0.40186334}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-witness
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-record
+    Waypoints:
+    - {x: 0.7152805, y: 0.40186334}
+    - {x: 0.66023445, y: 0.41905573}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-record
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-approach
+    Waypoints:
+    - {x: 0.66023445, y: 0.41905573}
+    - {x: 0.5955909, y: 0.4062336}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-approach
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    Waypoints:
+    - {x: 0.5955909, y: 0.4062336}
+    - {x: 0.5260389, y: 0.35805112}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    Waypoints:
+    - {x: 0.5260389, y: 0.35805112}
+    - {x: 0.45462003, y: 0.28709438}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-action
+    Waypoints:
+    - {x: 0.45462003, y: 0.28709438}
+    - {x: 0.426503, y: 0.2584242}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-action
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    Waypoints:
+    - {x: 0.426503, y: 0.2584242}
+    - {x: 0.37659264, y: 0.2967172}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    Waypoints:
+    - {x: 0.37659264, y: 0.2967172}
+    - {x: 0.33493888, y: 0.31397218}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
+    Waypoints:
+    - {x: 0.33493888, y: 0.31397218}
+    - {x: 0.2796491, y: 0.36537278}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
+    Waypoints:
+    - {x: 0.2796491, y: 0.36537278}
+    - {x: 0.20802122, y: 0.4362755}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
+    Waypoints:
+    - {x: 0.20802122, y: 0.4362755}
+    - {x: 0.16530779, y: 0.46308708}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
+    Waypoints:
+    - {x: 0.16530779, y: 0.46308708}
+    - {x: 0.109615326, y: 0.47298452}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
+    Waypoints:
+    - {x: 0.109615326, y: 0.47298452}
+    - {x: 0.04565273, y: 0.451428}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
+    ToNodeId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {x: 0.04565273, y: 0.451428}
+    - {x: 0.44172496, y: 0.49545565}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    Waypoints:
+    - {x: 0.5260389, y: 0.35805112}
+    - {x: 0.45206812, y: 0.36237577}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a
+    Waypoints:
+    - {x: 0.45206812, y: 0.36237577}
+    - {x: 0.51300395, y: 0.32370734}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-a
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-dispute
+    Waypoints:
+    - {x: 0.51300395, y: 0.32370734}
+    - {x: 0.45462003, y: 0.28709438}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-balance
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    Waypoints:
+    - {x: 0.37659264, y: 0.2967172}
+    - {x: 0.33207753, y: 0.275391}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b
+    Waypoints:
+    - {x: 0.33207753, y: 0.275391}
+    - {x: 0.38321266, y: 0.32516682}
+  - FromNodeId: adv-frostveil-expanse-act-glacier-exit-trial-b
+    ToNodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
+    Waypoints:
+    - {x: 0.38321266, y: 0.32516682}
+    - {x: 0.33493888, y: 0.31397218}
+  - FromNodeId: path-brook
+    ToNodeId: adv-lost-expedition-evidence
+    Waypoints:
+    - {x: 0.5295078, y: 0.27491328}
+    - {x: 0.4829167, y: 0.26585463}
+  - FromNodeId: adv-lost-expedition-evidence
+    ToNodeId: adv-lost-expedition-mechanism
+    Waypoints:
+    - {x: 0.4829167, y: 0.26585463}
+    - {x: 0.42885086, y: 0.28980845}
+  - FromNodeId: adv-lost-expedition-mechanism
+    ToNodeId: adv-lost-expedition-resolution
+    Waypoints:
+    - {x: 0.42885086, y: 0.28980845}
+    - {x: 0.36529946, y: 0.3150524}
+  - FromNodeId: adv-lost-expedition-resolution
+    ToNodeId: wild-meadow
+    Waypoints:
+    - {x: 0.36529946, y: 0.3150524}
+    - {x: 0.782045, y: 0.35329774}
+  - FromNodeId: wild-meadow
+    ToNodeId: adv-food-route-evidence
+    Waypoints:
+    - {x: 0.782045, y: 0.35329774}
+    - {x: 0.86452067, y: 0.33253935}
+  - FromNodeId: adv-food-route-evidence
+    ToNodeId: adv-food-route-mechanism
+    Waypoints:
+    - {x: 0.86452067, y: 0.33253935}
+    - {x: 0.910797, y: 0.34451008}
+  - FromNodeId: adv-food-route-mechanism
+    ToNodeId: adv-food-route-resolution
+    Waypoints:
+    - {x: 0.910797, y: 0.34451008}
+    - {x: 0.9613327, y: 0.38141158}
+  - FromNodeId: adv-food-route-resolution
+    ToNodeId: wild-canopy
+    Waypoints:
+    - {x: 0.9613327, y: 0.38141158}
+    - {x: 0.3904338, y: 0.48871577}
+  - FromNodeId: wild-canopy
+    ToNodeId: adv-aurora-cipher-evidence
+    Waypoints:
+    - {x: 0.3904338, y: 0.48871577}
+    - {x: 0.32056108, y: 0.5355078}
+  - FromNodeId: adv-aurora-cipher-evidence
+    ToNodeId: adv-aurora-cipher-mechanism
+    Waypoints:
+    - {x: 0.32056108, y: 0.5355078}
+    - {x: 0.23782332, y: 0.55026954}
+  - FromNodeId: adv-aurora-cipher-mechanism
+    ToNodeId: adv-aurora-cipher-resolution
+    Waypoints:
+    - {x: 0.23782332, y: 0.55026954}
+    - {x: 0.19194762, y: 0.53547794}
+  - FromNodeId: adv-aurora-cipher-resolution
+    ToNodeId: wild-ruins
+    Waypoints:
+    - {x: 0.19194762, y: 0.53547794}
+    - {x: 0.66313154, y: 0.62649274}
+  - FromNodeId: wild-ruins
+    ToNodeId: adv-migration-refuge-evidence
+    Waypoints:
+    - {x: 0.66313154, y: 0.62649274}
+    - {x: 0.7227534, y: 0.67069274}
+  - FromNodeId: adv-migration-refuge-evidence
+    ToNodeId: adv-migration-refuge-mechanism
+    Waypoints:
+    - {x: 0.7227534, y: 0.67069274}
+    - {x: 0.7933855, y: 0.627624}
+  - FromNodeId: adv-migration-refuge-mechanism
+    ToNodeId: adv-migration-refuge-resolution
+    Waypoints:
+    - {x: 0.7933855, y: 0.627624}
+    - {x: 0.87629604, y: 0.6189712}
+  - FromNodeId: adv-migration-refuge-resolution
+    ToNodeId: sentinel
+    Waypoints:
+    - {x: 0.87629604, y: 0.6189712}
+    - {x: 0.5138333, y: 0.7597572}
+  - FromNodeId: sentinel
+    ToNodeId: adv-frozen-song-evidence
+    Waypoints:
+    - {x: 0.5138333, y: 0.7597572}
+    - {x: 0.45891443, y: 0.74150515}
+  - FromNodeId: adv-frozen-song-evidence
+    ToNodeId: adv-frozen-song-mechanism
+    Waypoints:
+    - {x: 0.45891443, y: 0.74150515}
+    - {x: 0.40301138, y: 0.79293084}
+  - FromNodeId: adv-frozen-song-mechanism
+    ToNodeId: adv-frozen-song-resolution
+    Waypoints:
+    - {x: 0.40301138, y: 0.79293084}
+    - {x: 0.33168563, y: 0.8319487}
+  - FromNodeId: adv-frozen-song-resolution
+    ToNodeId: shrine
+    Waypoints:
+    - {x: 0.33168563, y: 0.8319487}
+    - {x: 0.4241689, y: 0.84206116}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-trace
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.5034104, y: 0.95698965}
+  - FromNodeId: lorekeeper
+    ToNodeId: adv-legendary-invitation
+    Waypoints:
+    - {x: 0.6265692, y: 0.5430142}
+    - {x: 0.66467506, y: 0.5768216}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-resolution
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.4624591, y: 0.95407367}
+  - FromNodeId: guardian
+    ToNodeId: adv-champion-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3761366, y: 0.9071998}
+  - FromNodeId: adv-champion-camp
+    ToNodeId: adv-champion
+    Waypoints:
+    - {x: 0.3761366, y: 0.9071998}
+    - {x: 0.41195258, y: 0.8750203}
+  - FromNodeId: guardian
+    ToNodeId: adv-elite-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.36869994, y: 0.86056787}
+  - FromNodeId: adv-elite-camp
+    ToNodeId: adv-elite
+    Waypoints:
+    - {x: 0.36869994, y: 0.86056787}
+    - {x: 0.4368804, y: 0.8074236}
+  - FromNodeId: guardian
+    ToNodeId: adv-legendary-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3630805, y: 0.8866803}
+  - FromNodeId: adv-legendary-camp
+    ToNodeId: adv-legendary
+    Waypoints:
+    - {x: 0.3630805, y: 0.8866803}
+    - {x: 0.4096716, y: 0.895739}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-06-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.3998514, y: 0.9178509}
+  - FromNodeId: adv-concord-tower-06-camp
+    ToNodeId: adv-concord-tower-06
+    Waypoints:
+    - {x: 0.3998514, y: 0.9178509}
+    - {x: 0.44322342, y: 0.8739112}
+  - FromNodeId: guardian
+    ToNodeId: adv-concord-tower-16-camp
+    Waypoints:
+    - {x: 0.4229543, y: 0.9132775}
+    - {x: 0.38384995, y: 0.8803884}
+  - FromNodeId: adv-concord-tower-16-camp
+    ToNodeId: adv-concord-tower-16
+    Waypoints:
+    - {x: 0.38384995, y: 0.8803884}
+    - {x: 0.43498513, y: 0.93016416}
+  AdventureChapter: Shelters of the Long Aurora
+  EstimatedMinHours: 6.5
+  EstimatedMaxHours: 8.5

@@ -166,7 +166,7 @@ namespace Aevareth.Tests.EditMode
             .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(target);
 
         [Test]
-        public void AuthoredInlineCardsNavigateOneRowAndVisibleActions()
+        public void AuthoredInlineCardsNavigateTwoRowsAndVisibleActions()
         {
             Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
             try
@@ -181,12 +181,12 @@ namespace Aevareth.Tests.EditMode
                 Button motion = InScene<Button>(scene).Single(button => button.name == "BattleMotionButton");
                 Assert.That(slots, Has.Length.EqualTo(4));
                 Assert.That(slots[0].navigation.selectOnRight, Is.SameAs(slots[1]));
-                Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(capture));
-                Assert.That(slots[2].navigation.selectOnUp, Is.Null);
-                Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(close));
-                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[2]));
+                Assert.That(slots[0].navigation.selectOnDown, Is.SameAs(slots[2]));
+                Assert.That(slots[2].navigation.selectOnUp, Is.SameAs(slots[0]));
+                Assert.That(slots[3].navigation.selectOnDown, Is.SameAs(InScene<Button>(scene).Single(button=>button.name=="BattleItemsButton")));
+                Assert.That(close.navigation.selectOnUp, Is.SameAs(slots[3]));
                 Assert.That(close.navigation.selectOnDown, Is.Null);
-                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[0]));
+                Assert.That(capture.navigation.selectOnUp, Is.SameAs(slots[2]));
                 Assert.That(sound.gameObject.activeSelf, Is.False); Assert.That(motion.gameObject.activeSelf, Is.False);
                 Assert.That(slots[0].navigation.selectOnUp, Is.Null);
             }

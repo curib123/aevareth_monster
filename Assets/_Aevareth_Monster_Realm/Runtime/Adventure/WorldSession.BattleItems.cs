@@ -7,55 +7,39 @@ namespace Aevareth.Adventure
         public string BattleItemUseError(BattleState battle,ItemDefinition item)
         {
             if(battle==null||!ReferenceEquals(battle,_activeBattle)||Encounter==null||!ReferenceEquals(Encounter,_activeBattleEncounter)) return "This battle is unavailable.";
-            if(item==null||!item.IsValid) return "This item is unavailable.";
-            if(Progress.GetItemCount(item.Id)<=0) return "No items remaining.";
-            return battle.ItemUseError(item);
+            var canonical=item==null?null:CanonicalItem(item.Id);
+            if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
+            if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
+            return battle.ItemUseError(canonical);
         }
         public bool TryUseBattleItem(BattleState battle,ItemDefinition item,string transactionId)
         {
-            if(item==null||Encounter==null) return CommerceFail("This battle item is unavailable.");
-            string operation="battle-item:"+item.Id+":"+Encounter.Map.Id+":"+Encounter.Node.Id+":"+Encounter.CompanionId;
-            if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;
-            if(done) return true;
+            item=item==null?null:CanonicalItem(item.Id);
+            if(item==null||Encounter==null)return CommerceFail("This battle item is unavailable.");
+            string prefix="battle-item:"+item.Id+":"+Encounter.InstanceId+":";
+            string operation=prefix+(battle!=null?battle.TurnNumber:0);
+            // A retried accepted command returns its receipt even though the live turn advanced.
+            if(ValidCommerceToken(transactionId)&&Progress.FindCommerceReceipt(transactionId,out string previous)&&previous.StartsWith(prefix,StringComparison.Ordinal))operation=previous;
+            if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             string error=BattleItemUseError(battle,item);if(error.Length>0)return CommerceFail(error);
-            BattleState preview=battle.CopyForTransaction();if(!preview.TryUseItem(item))return CommerceFail("This item cannot be used now.");
-            WorldProgress updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
-            updated.RecordCommerceReceipt(transactionId,operation);
-            return CommitBattleTurn(battle,preview,updated);
+            var preview=battle.CopyForTransaction();if(!preview.TryUseItem(item))return CommerceFail("This item cannot be used now.");
+            var updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
+            updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated);
         }
 
         public bool TryBattleAttack(BattleState battle)
-        {
-            if(!ValidateBattleCommand(battle))return false;
-            if(!HasPendingItemBattle){battle.Attack(false);return true;}
-            var preview=battle.CopyForTransaction();preview.Attack(false);return CommitBattleTurn(battle,preview,Progress.Copy());
-        }
+        { return TryExecuteBattleCommand(battle,BattleCommandKind.Attack,-1,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
         public bool TryBattleCapture(BattleState battle)
-        {
-            if(!ValidateBattleCommand(battle))return false;
-            if(Encounter.IsTrainer)return CommerceFail("A trainer's companion cannot be captured.");
-            if(!HasPendingItemBattle){battle.TryCapture();return true;}
-            var preview=battle.CopyForTransaction();preview.TryCapture();return CommitBattleTurn(battle,preview,Progress.Copy());
-        }
+        { return CommerceFail("Choose an elemental Prism from your inventory to attempt capture."); }
         public bool TryBattleRetreat(BattleState battle)
-        {
-            if(!ValidateBattleCommand(battle))return false;
-            if(!HasPendingItemBattle){battle.Retreat();return true;}
-            var preview=battle.CopyForTransaction();preview.Retreat();return CommitBattleTurn(battle,preview,Progress.Copy());
-        }
+        { return TryExecuteBattleCommand(battle,BattleCommandKind.Retreat,-1,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
         private bool ValidateBattleCommand(BattleState battle)
         {
             return battle!=null&&ReferenceEquals(battle,_activeBattle)&&ReferenceEquals(Encounter,_activeBattleEncounter)&&Encounter?.CompanionDefinition!=null&&!battle.IsOver ||
                 CommerceFail("This battle action is unavailable.");
         }
         private bool TryCheckpointedSkill(BattleState battle,int slot)
-        {
-            if(!ValidateBattleCommand(battle)||!battle.CanUseSkill(slot))return CommerceFail("Choose a ready move.");
-            var skill=battle.Skills[slot];
-            if(Progress.GetSkillUses(Encounter.CompanionId,skill)!=battle.GetSkillUses(slot))return CommerceFail("Saved move uses changed. Resume the saved battle.");
-            var preview=battle.CopyForTransaction();if(!preview.TryUseSkill(slot))return false;
-            return CommitBattleTurn(battle,preview,Progress.Copy());
-        }
+        { return TryExecuteBattleCommand(battle,BattleCommandKind.Skill,slot,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
         private bool CommitBattleTurn(BattleState battle,BattleState preview,WorldProgress updated)
         {
             if(preview.IsOver)
@@ -73,18 +57,20 @@ namespace Aevareth.Adventure
                     updated.SetSkillSpent(monster.Id,skill,Math.Max(skill.MaxUses-updated.GetSkillUses(monster.Id,skill),skill.MaxUses-preview.GetSkillUses(slot)));
                 }
                 updated.SetRecovery(monster.Id,RecoveryNow,updated.RecoveryFraction(monster.Id),true);
-                updated.PendingItemBattle=new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,
-                    companionId=Encounter.CompanionId,starterId=Encounter.StarterId,state=preview.CaptureSnapshot()};
+                updated.PendingItemBattle=MakeBattleCheckpoint(preview);
                 if(!updated.PendingItemBattle.IsValid)return CommerceFail("This battle cannot be checkpointed safely.");
-                if(!CommitCommerce(updated))return false;
+                if(!CommitCommerce(updated,true))return false;
             }
             battle.PublishTransaction(preview);RecoveryRevision++;return true;
         }
 
+        private ItemBattleCheckpoint MakeBattleCheckpoint(BattleState battle)=>new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,
+            companionId=Encounter.CompanionId,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,state=battle.CaptureSnapshot()};
+
         public bool TryResumeItemBattle(MapDefinition[] maps,MonsterDefinition[] monsters,string starterId)
         {
             ItemBattleCheckpoint saved=Progress.PendingItemBattle;
-            if(saved==null)return CommerceFail("There is no saved item battle to resume.");
+            if(saved==null)return CommerceFail("There is no saved battle to resume.");
             if(!saved.IsValid||saved.starterId!=starterId)return CommerceFail("The saved battle needs its original adventurer's first bond.");
             if(Encounter!=null&&ReferenceEquals(Encounter,_activeBattleEncounter)&&_activeBattle!=null)return true;
             MapDefinition map=null;MapNodeDefinition node=null;MonsterDefinition enemy=null;
@@ -94,13 +80,14 @@ namespace Aevareth.Adventure
             MonsterDefinition companion=OwnedCommerceMonster(saved.companionId,starterId,monsters);
             if(map==null||node==null||enemy==null||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
-            var encounter=new EncounterContext(map,node,enemy);encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            var encounter=new EncounterContext(map,node,enemy,saved.state.enemyLevel);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}
             try
             {
-                BattleState restored=BattleState.RestoreSnapshot(saved.state,companion,enemy,Progress.GetMonsterStats(companion));
+                MonsterStats compatible=saved.state.version==1?MonsterStats.LegacyFor(companion,saved.state.playerLevel,Progress.GetAllocation(companion.Id)):Progress.GetMonsterStats(companion);
+                BattleState restored=BattleState.RestoreSnapshot(saved.state,companion,enemy,compatible);
                 _activeBattleEncounter=Encounter;_activeBattle=restored;_committedItemBattle=null;LastError=string.Empty;return true;
             }
             catch(ArgumentException error){Encounter=previous;return CommerceFail("The saved battle could not resume: "+error.Message);}

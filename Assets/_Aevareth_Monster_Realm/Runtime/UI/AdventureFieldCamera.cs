@@ -83,7 +83,11 @@ namespace Aevareth.UI
             Vector2 max = safe.max - upper * scale;
             position.x = Mathf.Clamp(position.x, Mathf.Min(min.x, max.x), Mathf.Max(min.x, max.x));
             position.y = Mathf.Clamp(position.y, Mathf.Min(min.y, max.y), Mathf.Max(min.y, max.y));
-            return new Vector2(Mathf.Clamp(position.x, Mathf.Min(0f, viewport.x - content.x * scale), 0f),
+            // Edge locations still need their avatar/caption inside the unobscured view.
+            // Bound the gutter just as on the vertical axis; a hard terrain-edge clamp
+            // otherwise overrides the fitted pair and clips newly authored branches.
+            return new Vector2(Mathf.Clamp(position.x,
+                    Mathf.Min(0f, viewport.x - content.x * scale) - (viewport.x - safe.xMax + 90f), safe.xMin + 90f),
                 Mathf.Clamp(position.y, Mathf.Min(0f, viewport.y - content.y * scale) - (viewport.y - safe.yMax + 160f), safe.yMin + 100f));
         }
         private void LateUpdate()

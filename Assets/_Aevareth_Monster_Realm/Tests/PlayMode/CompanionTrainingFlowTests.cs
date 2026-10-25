@@ -85,181 +85,72 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator HomeTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce()
+        public IEnumerator HomeInlinePortraitTrainsANonActiveCompanionAndReopeningSavesEachPointOnlyOnce()
         {
-            yield return LoadScene(HomePath);
-            HomeScreen home = SceneComponent<HomeScreen>();
-            ScrollRect farm = Find<ScrollRect>("Monster Collection");
-            CompanionCollectionView collection = home.CollectionView;
-            MonsterDefinition trainee = Definition(TraineeId);
-            WorldSession session = AppRoot.Instance.World;
-            int originalPoints = session.Progress.GetFreeStatPoints(trainee);
-            int originalMaximum = session.Progress.GetMonsterStats(trainee).MaxHp;
-            string profile = File.ReadAllText(ProfilePath);
-            float timeScale = Time.timeScale;
-            yield return Click(Find<Button>("CompanionsButton"));
-            Assert.That(home.IsCollectionOpen && collection.IsOpen, Is.True);
-            // Native mouse-up opens the collection during Update; the farm applies its pause in LateUpdate.
-            yield return WaitFor(() => !farm.enabled, "The farm must suspend browsing after the collection opens.");
-            Assert.That(farm.enabled, Is.False);
-            yield return OpenTrainingWithPointer(collection);
-            Assert.That(collection.TrainingView.IsOpen, Is.True);
-            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId), "Train must not also select the companion row.");
-
-            yield return FocusAndClick(Find<Button>("TrainingStatAdd2"));
-            Assert.That(session.Progress.GetMonsterHp(trainee), Is.EqualTo(12));
-            Assert.That(session.Progress.GetMonsterStats(trainee).MaxHp, Is.EqualTo(originalMaximum + 5));
-            Assert.That(session.Progress.GetFreeStatPoints(trainee), Is.EqualTo(originalPoints - 1));
-            BattleSkill cross = BattleSkills.ForElement(MapElement.Grass)[0];
-            yield return LearnAndEquip(cross, 2);
-            var loaded = new WorldSession(WorldPath);
-            Assert.That(loaded.Progress.GetAllocation(TraineeId).Hp, Is.EqualTo(1));
-            Assert.That(loaded.Progress.GetKnownSkillIds(trainee), Does.Contain(cross.Id));
-            Assert.That(loaded.Progress.GetEquippedSkills(trainee)[2].Id, Is.EqualTo(cross.Id));
-            Assert.That(loaded.Progress.GetEquippedSkills(trainee).Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(4));
-            Assert.That(loaded.Progress.ActiveMonsterId, Is.EqualTo(StarterId));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
-
-            yield return Press(Key.Escape);
-            Assert.That(collection.TrainingView.IsOpen, Is.False);
-            Assert.That(collection.IsOpen && home.IsCollectionOpen, Is.True);
-            Assert.That(farm.enabled, Is.False, "Closing training must leave the collection's farm pause intact.");
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(TrainingButton(collection).gameObject));
-            yield return Press(Key.Escape);
-            Assert.That(collection.IsOpen || home.IsCollectionOpen, Is.False);
-            yield return WaitFor(() => farm.enabled, "The farm must resume browsing after the collection closes.");
-            Assert.That(farm.enabled, Is.True);
-            Assert.That(Find<Button>("ExploreButton").interactable, Is.True);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(Find<Button>("CompanionsButton").gameObject));
-
-            yield return Click(Find<Button>("CompanionsButton"));
-            yield return OpenTrainingWithPointer(collection);
-            yield return FocusAndClick(Find<Button>("TrainingStatAdd0"));
-            loaded = new WorldSession(WorldPath);
-            Assert.That(loaded.Progress.GetAllocation(TraineeId).Offence, Is.EqualTo(1), "Reopening must bind only one point-spend listener.");
-            Assert.That(loaded.Progress.GetAllocation(TraineeId).Total, Is.EqualTo(2));
-            Assert.That(loaded.Progress.GetFreeStatPoints(trainee), Is.EqualTo(originalPoints - 2));
-            Assert.That(loaded.Progress.GetMonsterHp(trainee), Is.EqualTo(12));
-            string beforeDisable = File.ReadAllText(WorldPath);
-            collection.TrainingView.gameObject.SetActive(false);
-            yield return null;
-            Assert.That(collection.TrainingView.IsOpen, Is.False, "Real PlayMode disable dispatch must release the training overlay.");
-            Assert.That(collection.IsOpen && home.IsCollectionOpen, Is.True);
-            Assert.That(farm.enabled, Is.False);
-            Assert.That(Find<ScrollRect>("CompanionCollectionScroll").enabled, Is.True);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(TrainingButton(collection).gameObject));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeDisable));
-            yield return Press(Key.Escape);
-            yield return WaitFor(() => farm.enabled, "The farm must resume after externally disabled training and collection closure.");
-            Assert.That(farm.enabled, Is.True);
-
-            int trainedMaximum = session.Progress.GetMonsterStats(trainee).MaxHp;
-            int coinsBeforeCare = session.Progress.Coins;
-            var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == TraineeId);
-            Text health = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Rest ETA");
-            Assert.That(health.isActiveAndEnabled, Is.True);
-            Assert.That(health.text, Does.Contain("12 / " + trainedMaximum + " HP").And.Contain("until full"));
-            Assert.That(RecoveryTestClock.Advance(session, TimeSpan.FromMinutes(20)), Is.True);
-            yield return new WaitForSecondsRealtime(.35f);
-            Assert.That(card.IsSleeping, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(trainee), Is.EqualTo(trainedMaximum));
-            Assert.That(session.Progress.Coins, Is.EqualTo(coinsBeforeCare), "Resident recovery is free.");
-            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId));
-            Assert.That(Time.timeScale, Is.EqualTo(timeScale));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
+            yield return LoadScene(HomePath);var home=SceneComponent<HomeScreen>();var farm=Find<ScrollRect>("Monster Collection");var collection=home.CollectionView;
+            var trainee=Definition(TraineeId);var session=AppRoot.Instance.World;int points=session.Progress.GetFreeStatPoints(trainee),hp=session.Progress.GetMonsterHp(trainee);
+            var allocation=session.Progress.GetAllocation(TraineeId);var next=allocation;next.Hp++;
+            int oldMaximum=session.Progress.GetMonsterStats(trainee).MaxHp,expectedMaximum=MonsterStats.For(trainee,session.Progress.GetMonsterLevel(TraineeId),next).MaxHp;
+            int expectedHp=Math.Min(expectedMaximum,hp+expectedMaximum-oldMaximum);string profile=File.ReadAllText(ProfilePath);float timeScale=Time.timeScale;
+            AssertRetiredTrainingRoutes();yield return OpenTrainingWithPointer(collection);
+            Assert.That(home.IsCollectionOpen&&collection.TrainingView.IsOpen,Is.True);Assert.That(collection.IsOpen,Is.False);
+            yield return WaitFor(()=>!farm.enabled,"Growth pauses the underlying inline collection.");Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));
+            yield return FocusAndClick(Find<Button>("TrainingStatAdd2"));Assert.That(session.Progress.GetMonsterHp(trainee),Is.EqualTo(expectedHp));
+            Assert.That(session.Progress.GetMonsterStats(trainee).MaxHp,Is.EqualTo(expectedMaximum));Assert.That(session.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-1));
+            var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,2);var loaded=new WorldSession(WorldPath);
+            Assert.That(loaded.Progress.GetAllocation(TraineeId).Hp,Is.EqualTo(1));Assert.That(loaded.Progress.GetKnownSkillIds(trainee),Does.Contain(cross.Id));
+            Assert.That(loaded.Progress.GetEquippedSkills(trainee)[2].Id,Is.EqualTo(cross.Id));Assert.That(loaded.Progress.GetEquippedSkills(trainee).Select(m=>m.Id).Distinct().Count(),Is.EqualTo(4));
+            Assert.That(loaded.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+            yield return Press(Key.Escape);Assert.That(collection.TrainingView.IsOpen||home.IsCollectionOpen||collection.IsOpen,Is.False);
+            yield return WaitFor(()=>farm.enabled,"Closing direct Growth restores inline browsing.");Assert.That(Find<Button>("ExploreButton").interactable,Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
+            yield return OpenTrainingWithPointer(collection);yield return FocusAndClick(Find<Button>("TrainingStatAdd0"));loaded=new WorldSession(WorldPath);
+            Assert.That(loaded.Progress.GetAllocation(TraineeId).Offence,Is.EqualTo(1));Assert.That(loaded.Progress.GetAllocation(TraineeId).Total,Is.EqualTo(2),"Reopening binds one point-spend listener.");
+            Assert.That(loaded.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-2));Assert.That(loaded.Progress.GetMonsterHp(trainee),Is.EqualTo(expectedHp));
+            string beforeDisable=File.ReadAllText(WorldPath);collection.TrainingView.gameObject.SetActive(false);yield return null;
+            Assert.That(collection.TrainingView.IsOpen||home.IsCollectionOpen,Is.False);Assert.That(farm.enabled,Is.True);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(beforeDisable));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
+            int maximum=session.Progress.GetMonsterStats(trainee).MaxHp,coins=session.Progress.Coins;
+            yield return Click(Find<Button>("Realm Rest Button"));yield return Click(Find<Button>("Rest All Companions"));
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(trainee),Is.EqualTo(maximum));Assert.That(session.Progress.Coins,Is.EqualTo(coins));
+            Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(Time.timeScale,Is.EqualTo(timeScale));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
-
         [UnityTest]
-        public IEnumerator MapTrainingRevealsTheLastLockedMoveAndNestedEscapeRestoresThePausedField()
+        public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()
         {
-            yield return LoadScene(MapPath);
-            WorldMapScreen screen = SceneComponent<WorldMapScreen>();
-            Assert.That(screen.IsWorldSelectionOpen, Is.True);
-            string worldId = screen.CurrentMap.Id;
-            yield return Click(Find<Button>("WorldNode_" + worldId));
-            yield return WaitFor(() => screen.IsFieldOpen && !screen.IsSelectingWorld, "The real world entrance must open exploration.");
-            yield return null;
-            AdventureFieldView field = SceneComponent<AdventureFieldView>();
-            WorldSession session = AppRoot.Instance.World;
-            MonsterDefinition trainee = Definition(TraineeId);
-            string nodeId = session.Progress.GetCurrentNodeId(worldId);
-            int coins = session.Progress.Coins;
-            Vector2 hero = field.HeroMapPosition, camera = field.Scroll.content.anchoredPosition;
-            string profile = File.ReadAllText(ProfilePath);
-            yield return Click(Find<Button>("FieldCompanionsButton"));
-            CompanionCollectionView collection = SceneComponent<CompanionCollectionView>();
-            Assert.That(collection.IsOpen && screen.IsModalOpen && screen.IsFieldOpen, Is.True);
-            Assert.That(field.Scroll.enabled, Is.False);
-            yield return OpenTrainingWithPointer(collection);
-            yield return FocusAndClick(Find<Button>("TrainingStatAdd1"));
-            BattleSkill cross = BattleSkills.ForElement(MapElement.Grass)[0];
-            yield return LearnAndEquip(cross, 0);
-            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence, Is.EqualTo(1));
-            Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id, Is.EqualTo(cross.Id));
-            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId));
-            string afterTraining = File.ReadAllText(WorldPath);
-
-            ScrollRect library = Find<ScrollRect>("CompanionTrainingScroll");
-            Assert.That(library.content.rect.height, Is.GreaterThan(library.viewport.rect.height));
-            Assert.That(BattleSkills.All.Count, Is.EqualTo(120));
-            EventSystem.current.SetSelectedGameObject(Find<Button>("TrainSkill_" + BattleSkills.All[0].Id).gameObject);
-            yield return null;
-            yield return PressControllerDown();
-            Assert.That(EventSystem.current.currentSelectedGameObject,
-                Is.SameAs(Find<Button>("TrainSkill_" + BattleSkills.All[1].Id).gameObject));
-            for (int i = 2; i < BattleSkills.All.Count; i++)
-            {
-                yield return Press(Key.DownArrow);
-                Assert.That(EventSystem.current.currentSelectedGameObject,
-                    Is.SameAs(Find<Button>("TrainSkill_" + BattleSkills.All[i].Id).gameObject), "Each move must remain reachable inside the modal.");
-            }
-            BattleSkill last = BattleSkills.All[BattleSkills.All.Count - 1];
-            Button locked = Find<Button>("TrainSkill_" + last.Id);
-            Assert.That(last.UnlockLevel, Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
-            Assert.That(locked.transform.Find("State").GetComponent<Text>().text, Does.Contain("LOCKED"));
-            Bounds visible = RectTransformUtility.CalculateRelativeRectTransformBounds(library.viewport, (RectTransform)locked.transform);
-            Assert.That(visible.min.y, Is.GreaterThanOrEqualTo(library.viewport.rect.yMin - 1f));
-            Assert.That(visible.max.y, Is.LessThanOrEqualTo(library.viewport.rect.yMax + 1f));
-            yield return Press(Key.Enter);
-            Assert.That(Find<Text>("TrainingStatus").text, Does.Contain("level " + last.UnlockLevel));
-            Assert.That(session.Progress.GetKnownSkillIds(trainee), Does.Not.Contain(last.Id));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(afterTraining));
-            Assert.That(field.Scroll.enabled, Is.False);
-            Assert.That(Vector2.Distance(field.HeroMapPosition, hero), Is.LessThan(.001f));
-            Assert.That(Vector2.Distance(field.Scroll.content.anchoredPosition, camera), Is.LessThan(.01f));
-
-            yield return Press(Key.Escape);
-            Assert.That(collection.TrainingView.IsOpen, Is.False);
-            Assert.That(collection.IsOpen && screen.IsModalOpen && screen.IsFieldOpen, Is.True);
-            Assert.That(field.Scroll.enabled, Is.False);
-            Assert.That(Find<Button>("FieldReturnToMapButton").interactable, Is.False);
-            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(TrainingButton(collection).gameObject));
-            yield return Press(Key.Escape);
-            Assert.That(collection.IsOpen || screen.IsModalOpen, Is.False);
-            Assert.That(screen.IsFieldOpen && field.Scroll.enabled, Is.True);
-            Assert.That(Find<Button>("FieldReturnToMapButton").interactable, Is.True);
-            GameObject selected = EventSystem.current.currentSelectedGameObject;
-            Assert.That(selected != null && selected.activeInHierarchy && selected.transform.IsChildOf(field.transform), Is.True);
-            Assert.That(session.Progress.GetCurrentNodeId(worldId), Is.EqualTo(nodeId));
-            Assert.That(session.Progress.Coins, Is.EqualTo(coins));
-            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo(StarterId));
-            Assert.That(Vector2.Distance(field.HeroMapPosition, hero), Is.LessThan(.001f));
-            Assert.That(Vector2.Distance(field.Scroll.content.anchoredPosition, camera), Is.LessThan(.01f));
-            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
+            yield return LoadScene(MapPath);var screen=SceneComponent<WorldMapScreen>();string worldId=screen.CurrentMap.Id;
+            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
+            var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
+            AssertRetiredTrainingRoutes();yield return Click(Find<Button>("FieldHomeButton"));yield return LoadSceneWait(HomePath);
+            var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
+            yield return FocusAndClick(Find<Button>("TrainingStatAdd1"));var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,0);
+            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(cross.Id));
+            Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));string afterTraining=File.ReadAllText(WorldPath);
+            var library=Find<ScrollRect>("CompanionTrainingScroll");Assert.That(library.content.rect.height,Is.GreaterThan(library.viewport.rect.height));Assert.That(BattleSkills.All.Count,Is.EqualTo(120));
+            EventSystem.current.SetSelectedGameObject(Find<Button>("TrainSkill_"+BattleSkills.All[0].Id).gameObject);yield return null;
+            yield return PressControllerDown();Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("TrainSkill_"+BattleSkills.All[1].Id).gameObject));
+            for(int i=2;i<BattleSkills.All.Count;i++){yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("TrainSkill_"+BattleSkills.All[i].Id).gameObject));}
+            var last=BattleSkills.All.Last();var locked=Find<Button>("TrainSkill_"+last.Id);Assert.That(last.UnlockLevel,Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
+            Assert.That(locked.GetComponent<SkillCardPanel>().GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("LOCKED"));
+            Bounds visible=RectTransformUtility.CalculateRelativeRectTransformBounds(library.viewport,(RectTransform)locked.transform);
+            Assert.That(visible.min.y,Is.GreaterThanOrEqualTo(library.viewport.rect.yMin-1));Assert.That(visible.max.y,Is.LessThanOrEqualTo(library.viewport.rect.yMax+1));
+            yield return Press(Key.Enter);Assert.That(Find<Text>("TrainingStatus").text,Does.Contain(last.Requirements));Assert.That(session.Progress.GetKnownSkillIds(trainee),Does.Not.Contain(last.Id));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
+            yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
+            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"Return to the saved field.");
+            Assert.That(session.Progress.GetCurrentNodeId(worldId),Is.EqualTo(nodeId));Assert.That(session.Progress.Coins,Is.EqualTo(coins));Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
-
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)
         {
-            Button row = collection.GetComponentsInChildren<Button>().Single(button => button.name == "Companion_" + TraineeId);
-            EventSystem.current.SetSelectedGameObject(row.gameObject);
-            yield return null;
-            yield return null;
-            yield return Click(TrainingButton(collection));
-            Assert.That(collection.TrainingView != null && collection.TrainingView.IsOpen, Is.True);
-            yield return UiAuditRecorder.Capture("training-growth");
+            var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId);EventSystem.current.SetSelectedGameObject(card.gameObject);yield return null;yield return null;
+            yield return Click(card.DetailsButton);Assert.That(collection.TrainingView.IsOpen,Is.True);yield return UiAuditRecorder.Capture("training-growth");
         }
-        private static Button TrainingButton(CompanionCollectionView collection) => collection.GetComponentsInChildren<Button>()
-            .Single(button => button.name == "Companion_" + TraineeId).transform.Find("TrainButton").GetComponent<Button>();
+        private static Button TrainingButton(CompanionCollectionView collection)=>Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId).DetailsButton;
+        private static void AssertRetiredTrainingRoutes()
+        {foreach(string name in new[]{"CompanionsButton","FieldCompanionsButton","WorldSelectionCompanionsButton"})Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name==name&&b.isActiveAndEnabled),Is.False,name+" is retired.");}
+        private static IEnumerator LoadSceneWait(string path)
+        {yield return WaitFor(()=>SceneManager.GetActiveScene().path==path&&!GildedLoadingScreen.IsVisible&&EventSystem.current!=null&&EventSystem.current.currentInputModule!=null&&Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(g=>g.gameObject.scene==SceneManager.GetActiveScene()&&g.isActiveAndEnabled&&g.GetComponent<Canvas>()!=null).All(g=>g.alpha>=.99f),"The destination scene and input must finish its native transition.");yield return null;RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);}
         private IEnumerator LearnAndEquip(BattleSkill skill, int slot)
         {
             yield return Click(Find<Button>("CompanionTrainingSkillsTab"));

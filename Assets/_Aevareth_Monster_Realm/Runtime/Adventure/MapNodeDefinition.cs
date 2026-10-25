@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Aevareth.Adventure
 {
     public enum NodeTrigger { None, Npc, Trainer, Wild, Boss, Treasure, Portal }
-    public enum NodeVisitResult { Locked, Empty, Dialogue, Battle, Portal }
+    public enum NodeVisitResult { Locked, Empty, Dialogue, Battle, Portal, Adventure }
     public enum NodeFacing { Forward, Backward, Left, Right }
 
     [Serializable]
@@ -43,5 +43,11 @@ namespace Aevareth.Adventure
         public MonsterDefinition TrainerMonster;
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
         public int Level = 5;
+        public string AdventureId;
+        public string[] AdventureRequiredFlags = Array.Empty<string>();
+        public EnemyStrategy Strategy = EnemyStrategy.Balanced;
+        public int DifficultyTier;
+        public float CaptureResistance = 1f;
+        public bool Legendary;
     }
 }

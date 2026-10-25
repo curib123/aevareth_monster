@@ -16,11 +16,12 @@ namespace Aevareth.Adventure
         public static int EffectivenessPercent(MapElement attacker, MapElement defender)
         {
             if (!IsValid(attacker) || !IsValid(defender)) throw new ArgumentOutOfRangeException(nameof(attacker));
-            if (attacker == defender) return 100;
-            return Strong(attacker, defender) ? 125 : Strong(defender, attacker) ? 75 : 100;
+            var rules=GameBalance.Current;
+            if (attacker == defender) return rules.NeutralPercent;
+            return Strong(attacker, defender) ? rules.StrongPercent : Strong(defender, attacker) ? rules.WeakPercent : rules.NeutralPercent;
         }
 
-        private static bool Strong(MapElement a, MapElement d)
+        internal static bool Strong(MapElement a, MapElement d)
         {
             switch (a)
             {

@@ -281,7 +281,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BossVictoryCannotCaptureAndAwardsItsRewardOnlyOnFirstCompletion()
+        public void BossVictoryCannotCaptureAndRepeatIncomeDoesNotRepeatItsFirstClearReward()
         {
             var boss = Node("boss", NodeTrigger.Boss);
             boss.TrainerMonster = Monster("guardian");
@@ -299,7 +299,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasStoryFlag("guardian-defeated"), Is.True);
             Assert.That(session.VisitNode(map, "boss", 0), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.ResolveEncounter(true, false), Is.True);
-            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(100));
+            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(125));
             Assert.That(session.Progress.CapturedMonsterIds, Is.Empty);
         }
 

@@ -68,8 +68,8 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_path);
             Button("TrainingStatAdd2").onClick.Invoke();
             Assert.That(changes, Is.EqualTo(1));
-            Assert.That(session.Progress.GetMonsterStats(_monster).MaxHp, Is.EqualTo(beforeMax + 5));
-            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(beforeHp + 5));
+            Assert.That(session.Progress.GetMonsterStats(_monster).MaxHp, Is.EqualTo(beforeMax + 3));
+            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(beforeHp + 3));
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(beforePoints - 1));
         }
 

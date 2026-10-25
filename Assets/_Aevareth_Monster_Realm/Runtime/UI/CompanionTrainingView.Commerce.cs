@@ -50,7 +50,7 @@ namespace Aevareth.UI
                 var layout=row.GetComponent<LayoutElement>();if(layout!=null)layout.minHeight=layout.preferredHeight=68;
                 var label=row.Find("TrainingStatName"+i)?.GetComponent<Text>();if(label!=null){CommerceUi.Region(label.rectTransform,.035f,.12f,.43f,.88f);label.fontStyle=FontStyle.Bold;label.fontSize=label.resizeTextMaxSize=24;}
                 CommerceUi.Region(_statValues[i].rectTransform,.45f,.12f,.65f,.88f);_statValues[i].alignment=TextAnchor.MiddleCenter;_statValues[i].fontSize=_statValues[i].resizeTextMaxSize=28;
-                var hint=row.Find("TrainingStatHint"+i)?.GetComponent<Text>();if(hint!=null){CommerceUi.Region(hint.rectTransform,.66f,.12f,.83f,.88f);hint.alignment=TextAnchor.MiddleCenter;hint.text=new[]{"+2","+2","+5","+0.5 pp"}[i];}
+                var hint=row.Find("TrainingStatHint"+i)?.GetComponent<Text>();if(hint!=null){CommerceUi.Region(hint.rectTransform,.66f,.12f,.83f,.88f);hint.alignment=TextAnchor.MiddleCenter;hint.text=NextStatPointHint((MonsterStat)i);}
                 StylePrimary(_statButtons[i],"+");CommerceUi.Region((RectTransform)_statButtons[i].transform,.865f,.15f,.96f,.85f);
             }
             _evolution.gameObject.SetActive(false);var evolution=_evolution.transform.parent.GetComponent<LayoutElement>();if(evolution!=null)evolution.minHeight=evolution.preferredHeight=108;
@@ -60,7 +60,7 @@ namespace Aevareth.UI
             foreach(var control in _panel.GetComponentsInChildren<Button>(true))
             {
                 if(control.transform.IsChildOf(_commerceHeader)||control.transform.IsChildOf(_commerceDock)||control==_growthTab||control==_skillsTab||System.Array.IndexOf(_statButtons,control)>=0)continue;
-                StylePaper(control.image);
+                if(control.GetComponent<SkillCardPanel>()==null)StylePaper(control.image);
             }
             foreach(var scrollbar in _panel.GetComponentsInChildren<Scrollbar>(true))
             {if(scrollbar.TryGetComponent<Image>(out var track))track.color=new Color(.80f,.75f,.62f);if(scrollbar.targetGraphic!=null)scrollbar.targetGraphic.color=CommerceUi.Gold;}
@@ -69,7 +69,7 @@ namespace Aevareth.UI
             StyleTab(_growthTab,!_showSkills);StyleTab(_skillsTab,_showSkills);
             foreach(var row in _rows)
             {
-                StylePaper(row.Border);row.Name.color=row.Meta.color=row.Details.color=row.State.color=CommerceUi.Ink;
+                if(row.Button.GetComponent<SkillCardPanel>()==null)StylePaper(row.Border);row.Name.color=row.Meta.color=row.Details.color=row.State.color=CommerceUi.Ink;
                 row.Name.font=_commerceTheme.Heading;row.Name.fontStyle=FontStyle.Bold;row.Action.color=new Color(.96f,.89f,.68f);
                 var action=row.Action.transform.parent.GetComponent<Image>();if(action!=null){action.sprite=_commerceTheme.Primary;action.type=Image.Type.Sliced;action.pixelsPerUnitMultiplier=5;action.color=Color.white;}
             }
@@ -122,7 +122,9 @@ namespace Aevareth.UI
             CommerceUi.Region(_header,.025f,_showSkills?.61f:.53f,.975f,.90f);
             CommerceUi.Region(_title.rectTransform,.23f,.84f,.82f,1);CommerceUi.Region(_identity.rectTransform,.01f,.63f,.22f,.83f);
             CommerceUi.Region(_tabs,.10f,_showSkills?.565f:.485f,.90f,_showSkills?.61f:.53f);
-            CommerceUi.Region(_equipment,.035f,.40f,.965f,.565f);CommerceUi.Region(_filters,.035f,.30f,.965f,.395f);
+            CommerceUi.Region(_equipment,.035f,.40f,.965f,.565f);
+            if(_equipmentBanner!=null)CommerceUi.Region(_equipmentBanner.rectTransform,0,.88f,1,1);
+            for(int i=0;i<_slotButtons.Length;i++)CommerceUi.Region((RectTransform)_slotButtons[i].transform,i%2==0?0:.51f,i<2?.455f:.015f,i%2==0?.49f:1,i<2?.865f:.425f);CommerceUi.Region(_filters,.035f,.30f,.965f,.395f);
             CommerceUi.Region((RectTransform)_scroll.transform,.025f,.13f,.975f,_showSkills?.30f:.48f);
             CommerceUi.Region(_footer,.035f,.102f,.965f,.13f);CommerceUi.Region(_status.rectTransform,0,0,.90f,1);
             var close=(RectTransform)_close.transform;close.SetParent(_panel,false);CommerceUi.Region(close,.90f,.845f,.975f,.89f);var label=_close.GetComponentInChildren<Text>();if(label!=null){label.text="×";label.color=CommerceUi.Ink;label.fontSize=40;}StylePaper(_close.image);_close.transform.SetAsLastSibling();

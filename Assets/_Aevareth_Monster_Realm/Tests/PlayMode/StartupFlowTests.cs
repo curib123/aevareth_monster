@@ -84,9 +84,9 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator BackAndTitleContinueNeverReopenCompletedCharacterSelection()
         {
-            yield return Launch();yield return SaveCharacter();yield return Click(FindButton("StarterChoice_aquafin"));Assert.That(FindButton("BackButton").gameObject.activeInHierarchy,Is.False);Object.FindAnyObjectByType<ChoiceSelectionScreen>().GoBack();yield return null;Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));yield return LoadSceneReady(JourneyStartup.TitleScene);
+            yield return Launch();yield return SaveCharacter();yield return ChooseStarter("aquafin");Assert.That(FindButton("BackButton").gameObject.activeInHierarchy,Is.False);Object.FindAnyObjectByType<ChoiceSelectionScreen>().GoBack();yield return null;Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));yield return LoadSceneReady(JourneyStartup.TitleScene);
             yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.StarterScene);Assert.That(AppRoot.Instance.SavedProfile.CharacterId,Is.EqualTo("wayfarer"));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty);
-            yield return DestroyRoots();yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));Assert.That(AppRoot.Instance.Profile.StarterId,Is.Empty,"An unconfirmed draft is not a saved starter.");
+            yield return DestroyRoots();yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty,"An unconfirmed carousel draft must not become a saved starter.");
         }
 
         [UnityTest] public IEnumerator DoubleConfirmCannotSaveOrTransitionTwice()
@@ -131,7 +131,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator FailedStarterSavePreservesTheSavedCharacterAndAllowsRetry()
         {
             yield return Launch();yield return SaveCharacter();string previous=File.ReadAllText(ProfilePath);
-            using(var blocked=BlockProfileWrites()){yield return Click(FindButton("StarterChoice_aquafin"));ExpectSaveError();yield return Click(FindButton("ConfirmSelectionButton"));Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.StarterSelection));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
+            using(var blocked=BlockProfileWrites()){yield return ChooseStarter("aquafin");ExpectSaveError();yield return Click(FindButton("ConfirmSelectionButton"));Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.StarterSelection));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
             yield return Click(FindButton("ConfirmSelectionButton"));yield return WaitScene(JourneyStartup.WorldScene);Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.EqualTo("aquafin"));
         }
 
@@ -199,7 +199,7 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator StarterIsDurableBeforeLoadingAndRestartResumesOnlyIntroduction()
         {
-            yield return Launch();yield return SaveCharacter();yield return Click(FindButton("StarterChoice_aquafin"));
+            yield return Launch();yield return SaveCharacter();yield return ChooseStarter("aquafin");
             Object.FindAnyObjectByType<ChoiceSelectionScreen>().ConfirmSelection();
             // No frame has advanced: the async scene load has only just started.
             Assert.That(GildedLoadingScreen.IsVisible,Is.True);
@@ -224,8 +224,27 @@ namespace Aevareth.Tests.PlayMode
         private static InputField Field(string name)=>Resources.FindObjectsOfTypeAll<InputField>().Single(f=>f.gameObject.scene.IsValid()&&f.name==name);
         private static void SetDetails(){Field("CharacterNameInput").text="Aelia";Field("CharacterAgeInput").text="21";}
         private static Vector2 Point(Button button){Canvas.ForceUpdateCanvases();var rect=(RectTransform)button.transform;return RectTransformUtility.WorldToScreenPoint(button.GetComponentInParent<Canvas>().worldCamera,rect.TransformPoint(rect.rect.center));}
+        private IEnumerator ChooseStarter(string id)
+        {
+            var button=FindButton("StarterChoice_"+id);
+            var carousel=Object.FindAnyObjectByType<CompanionCarousel>();
+            Assert.That(carousel,Is.Not.Null,"Starter choice must use the visible carousel.");
+            var scroll=carousel.GetComponent<ScrollRect>();
+            EventSystem.current.SetSelectedGameObject(button.gameObject);
+            yield return WaitFor(()=>
+            {
+                Canvas.ForceUpdateCanvases();
+                var point=Point(button);var viewport=scroll.viewport!=null?scroll.viewport:(RectTransform)scroll.transform;
+                Vector2 local;
+                return RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport,point,button.GetComponentInParent<Canvas>().worldCamera,out local)&&
+                    viewport.rect.Contains(local)&&Mathf.Abs(local.x-viewport.rect.center.x)<viewport.rect.width*.08f;
+            },"Keyboard focus must center the selected starter before the real pointer click.");
+            yield return Click(button);
+            Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>().SelectedId,Is.EqualTo(id));
+            Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty,"Choosing a card changes only the unconfirmed draft.");
+        }
         private IEnumerator SaveCharacter(){yield return Click(FindButton("CharacterChoice_wayfarer"));SetDetails();yield return Click(FindButton("ConfirmSelectionButton"));yield return WaitScene(JourneyStartup.StarterScene);}
-        private IEnumerator SaveStarter(){yield return Click(FindButton("StarterChoice_aquafin"));yield return Click(FindButton("ConfirmSelectionButton"));yield return WaitScene(JourneyStartup.WorldScene);yield return WaitFor(()=>Object.FindAnyObjectByType<JourneyIntroductionView>()!=null,"Starter save must enter its introduction.");}
+        private IEnumerator SaveStarter(){yield return ChooseStarter("aquafin");yield return Click(FindButton("ConfirmSelectionButton"));yield return WaitScene(JourneyStartup.WorldScene);yield return WaitFor(()=>Object.FindAnyObjectByType<JourneyIntroductionView>()!=null,"Starter save must enter its introduction.");}
         private static void SaveFixture(JourneyOnboardingStage stage,int page=0)=>new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wayfarer","aquafin","Aelia",21,stage,page));
         private static IEnumerator WaitScene(string path){yield return WaitFor(()=>SceneManager.GetActiveScene().path==path&&!GildedLoadingScreen.IsVisible,"Expected ready scene "+path);yield return null;}
         private static IEnumerator LoadSceneReady(string path){yield return SceneManager.LoadSceneAsync(path);yield return WaitScene(path);}

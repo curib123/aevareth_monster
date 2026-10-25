@@ -36,11 +36,19 @@ namespace Aevareth.Adventure
             return new MonsterStats(Saturate(MonsterGrowth.ScaleMaxHp(definition.MaxHp, level), allocation.Hp, 5),
                 Saturate(MonsterGrowth.ScaleAttack(definition.Attack, level), allocation.Offence, 2),
                 Saturate(definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level), allocation.Defence, 2),
-                definition.CritPercent * .01f + .005f * allocation.Critical);
+                definition.CritPercent * .01f + (float)(GameBalance.Current.MaximumCriticalBonus*Math.Max(0,allocation.Critical)/(Math.Max(0,allocation.Critical)+GameBalance.Current.AllocationSoftCap)));
         }
 
+        internal static MonsterStats LegacyFor(MonsterDefinition definition,int level,StatAllocation allocation)
+        {
+            int hp=LegacyScale(definition.MaxHp,level,4),attack=LegacyScale(definition.Attack,level,3),defence=definition.Defence<=0?0:LegacyScale(definition.Defence,level,3);
+            return new MonsterStats(LegacyAdd(hp,allocation.Hp,5),LegacyAdd(attack,allocation.Offence,2),LegacyAdd(defence,allocation.Defence,2),definition.CritPercent*.01f+.005f*allocation.Critical);
+        }
+        private static int LegacyScale(int stat,int level,int percent)=>(int)Math.Min(int.MaxValue,(Math.Max(1L,stat)*(100+percent*(MonsterGrowth.ClampLevel(level)-1))+50)/100);
+        private static int LegacyAdd(int value,int points,int gain)=>(int)Math.Min(int.MaxValue,Math.Max(0L,(long)value+(long)Math.Max(0,points)*gain));
+
         private static int Saturate(int value, int points, int gain) => (int)Math.Min(int.MaxValue,
-            Math.Max(0L, (long)value + (long)Math.Max(0, points) * gain));
+            Math.Max(0L, (long)value + GameBalance.Current.AllocationBonus(value,points)));
     }
 
     public static class PassiveRules
@@ -49,7 +57,7 @@ namespace Aevareth.Adventure
         {
             switch (passive)
             {
-                case PassiveKind.Renewal: return "Renewal · Each damaging hit restores 15% maximum HP, up to 30 HP.";
+                case PassiveKind.Renewal: return "Renewal · Each damaging hit restores up to 15% maximum HP and 30 HP, bounded by 30% of actual damage dealt.";
                 case PassiveKind.Siphon: return "Siphon · Restore 20% of damage dealt as HP.";
                 case PassiveKind.Momentum: return "Momentum / Gain 10% offence while above half HP.";
                 case PassiveKind.Stonehide: return "Stonehide · Take 10% less incoming damage.";

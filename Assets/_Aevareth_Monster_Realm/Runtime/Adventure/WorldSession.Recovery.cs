@@ -34,7 +34,7 @@ namespace Aevareth.Adventure
             foreach (var monster in GetOwnedMonsters(_recoveryStarter, _recoveryCatalog))
             {
                 bool inBattle = IsMonsterInBattle(monster.Id);
-                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)(_activeBattle != null ? _activeBattle.PlayerHp : Progress.PendingItemBattle.state.player.hp) : null);
+                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)(Encounter!=null&&ReferenceEquals(Encounter,_activeBattleEncounter)&&_activeBattle!=null ? _activeBattle.PlayerHp : Progress.PendingItemBattle.state.player.hp) : null);
             }
             if (!changed) return true;
             if (!TrySave(updated, true)) return false;

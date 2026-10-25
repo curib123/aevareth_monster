@@ -51,7 +51,12 @@ namespace Aevareth.UI
             content=Rect("Content",root);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);scroll.content=content;return scroll;
         }
         public static void GridCell(RectTransform cell,int index,int columns,float width,float height,float gap=16)
-        { cell.anchorMin=cell.anchorMax=new Vector2(0,1);cell.pivot=new Vector2(0,1);cell.anchoredPosition=new Vector2((index%columns)*(width+gap),-(index/columns)*(height+gap));cell.sizeDelta=new Vector2(width,height); }
+        {
+            // Width/gap describe column proportions; the actual scroll viewport owns the row width.
+            float total=columns*width+(columns-1)*gap,left=(index%columns)*(width+gap);
+            cell.anchorMin=new Vector2(left/total,1);cell.anchorMax=new Vector2((left+width)/total,1);cell.pivot=new Vector2(0,1);
+            cell.anchoredPosition=new Vector2(0,-(index/columns)*(height+gap));cell.sizeDelta=new Vector2(0,height);
+        }
         public static void Navigate(Transform root)
         {
             var host=root.GetComponentInParent<CommerceHost>();if(host!=null&&host.NavigationRoot!=null&&root.IsChildOf(host.NavigationRoot))root=host.NavigationRoot;

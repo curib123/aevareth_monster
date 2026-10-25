@@ -1,0 +1,62 @@
+using System;
+
+namespace Aevareth.Adventure
+{
+    public enum AdventureKind { Discovery, Puzzle, Choice, Supply, Camp, Quest, Challenge, Epilogue }
+
+    [Serializable] public sealed class ItemGrant
+    {
+        public string ItemId;
+        public int Count;
+    }
+
+    [Serializable] public sealed class AdventureChoice
+    {
+        public string Id, Caption, Response;
+        public string[] RequiredFlags = Array.Empty<string>();
+        public string[] GrantedFlags = Array.Empty<string>();
+        public bool Correct = true;
+    }
+
+    [Serializable] public sealed class AdventureActivity
+    {
+        public string Id, MapId, NodeId, Title, Speaker, Prompt, QuestId;
+        public AdventureKind Kind;
+        public string[] RequiredFlags = Array.Empty<string>();
+        public AdventureChoice[] Choices = Array.Empty<AdventureChoice>();
+        public int RewardCoins, RewardExperience;
+        public ItemGrant[] Rewards = Array.Empty<ItemGrant>();
+        public bool Postgame;
+    }
+
+    [Serializable] public sealed class RealmQuest
+    {
+        public string Id, MapId, Title, Summary;
+        public string[] ActivityIds = Array.Empty<string>();
+        public bool Optional;
+    }
+
+    [Serializable] public sealed class RealmChapter
+    {
+        public string MapId, Title;
+        public int Index;
+        public float MinHours, MaxHours;
+        public string[] MainActivityIds = Array.Empty<string>();
+    }
+
+    [Serializable] public sealed class RealmChallenge
+    {
+        public string Id, MapId, NodeId, Title, Description;
+        public string[] RequiredFlags = Array.Empty<string>();
+        public int TowerFloor;
+        public bool Legendary, Superboss, Champion;
+    }
+
+    public static class AdventureFlags
+    {
+        public static string Done(string id) => "adventure-complete-" + id;
+        public static string Choice(string id, string choice) => "adventure-choice-" + id + "-" + choice;
+        public const string Initialized = "adventure-expanded-journey";
+        public const string EpilogueDone = "adventure-concord-epilogue";
+    }
+}

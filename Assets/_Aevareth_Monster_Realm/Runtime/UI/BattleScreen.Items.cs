@@ -11,6 +11,7 @@ namespace Aevareth.UI
         private bool _itemMenuOpen;
         private Image _itemPulse;
         public bool CanOpenItems => CanAct() && _world != null && _encounter != null;
+        public float PrismCaptureChance(ItemDefinition item) => _world!=null?(float)_world.PrismCaptureChance(_battle,item):0f;
         public string ItemUseError(ItemDefinition item) => _world == null ? "This battle is unavailable." : _world.BattleItemUseError(_battle,item);
         public void SetItemMenuOpen(bool open)
         {
