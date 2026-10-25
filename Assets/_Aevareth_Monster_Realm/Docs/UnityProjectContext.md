@@ -1,5 +1,48 @@
 # Unity project context
 
+## Commerce and shared Gilded UI, 2026-10-26
+
+The approved ten-screen proposal is implemented. Header bag opens real Inventory
+and Shop; one saved coin wallet replaces the former display-only counters.
+Avatar shows readonly saved identity/first bond; shared gear exposes existing
+preferences, Help and Title. Growth/Skills use independent element backgrounds,
+original creature sprites, trained stats/HP, allocations, produced evolution
+milestones and all120moves/four slots. Starter Back is hidden/blocked. Codex main
+Back/search/filters are retired; all50species, unknown concealment and known
+detail/form/back/skill inspection remain. Home/Adventure/Codex is the shared dock.
+
+World save schema12 extends11 with inventory, operation-bound receipts, reward
+claims and an optional accepted item-battle checkpoint. Profile schema3 and
+first-journey permanence remain unchanged. Four configured items,250-coin
+eligible level-one monster products and first-completion item rewards use the
+same WorldSession authority. Accepted item turns save a private deterministic
+state before publication, and World Map resumes pending battles before normal
+recovery/exploration. Save faults consume nothing; result/reward receipts prevent
+double resolution. Existing mechanics, coin/story rewards, VFX/SFX, all canonical
+monster content, world IDs and seven scene indices remain authoritative.
+
+CommerceCatalog/CommerceUiTheme Resources assets centralize data/art. Native
+CommerceHost/UI primitives, InventoryShopView, SharedSettingsView and BattleItemView
+own presentation; explicit navigation includes chrome and modal route cleanup.
+No flattened reference screenshot is used as an interactive screen. The explicit
+CommerceCatalogBuilder, CommerceSceneBuilder and CommerceValidationBuild refuse
+the main project and require the disposable validation path/identity. Builders
+never run automatically on import. Do not author/test against main active scenes
+or real player saves.
+
+Final isolated verification:1,317/1,317 EditMode and80/80 selected native PlayMode
+checks, zero failures/skips. Forty native captures cover ten states/four shapes.
+Windows64 Mono nondevelopment build succeeded with0errors/487warnings; retained
+code and bundled inference shaders emit warnings, with no equivalent old player
+build run for count comparison. The validation player survived startup without
+logged errors/exceptions. Physical devices, store identity/signing, performance
+certification and all remaining PlayMode scenarios are not certified by this
+delivery. Main settings and saved scene setup are unchanged; all1278canonical
+monster files/metas are byte-identical. See docs/inventory-shop.md and the durable
+verification/provenance records linked there; local raw evidence is under
+Logs/CommerceImplementation/2026-10-25. This section supersedes older inert bag,
+zero-wallet, legacy Settings and unverified-build descriptions below.
+
 ## First-time journey, 2026-10-25
 
 Fresh saves now launch Character Selection -> committed adventurer -> Starter

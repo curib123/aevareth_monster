@@ -59,6 +59,3 @@ namespace Aevareth.Tests.PlayMode
         }
     }
 }
-
-
-
