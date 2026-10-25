@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 1fc3ed34a05d23d4fae31b1dfa11131d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6709044322411181515
+    second: empower-tonic_0
+  - first:
+      213: -4344677379611745660
+    second: empower-tonic_1
+  - first:
+      213: 8891517550008811761
+    second: empower-tonic_2
+  - first:
+      213: -4101550497706040926
+    second: empower-tonic_3
+  - first:
+      213: 4644322614102702891
+    second: empower-tonic_4
+  - first:
+      213: 7894051331181981165
+    second: empower-tonic_5
+  - first:
+      213: -8992742590348569924
+    second: empower-tonic_6
+  - first:
+      213: -4372534256494448570
+    second: empower-tonic_7
+  - first:
+      213: 7531158751397487376
+    second: empower-tonic_8
+  - first:
+      213: 7353547299251485126
+    second: empower-tonic_9
+  - first:
+      213: -8449460271029476438
+    second: empower-tonic_10
+  - first:
+      213: 8192040141328177374
+    second: empower-tonic_11
+  - first:
+      213: 4529237237336407249
+    second: empower-tonic_12
+  - first:
+      213: 433562131595991527
+    second: empower-tonic_13
+  - first:
+      213: -5200951000373581174
+    second: empower-tonic_14
+  - first:
+      213: 6225695831918371732
+    second: empower-tonic_15
+  - first:
+      213: -2660675000690859751
+    second: empower-tonic_16
+  - first:
+      213: -3992397779406841975
+    second: empower-tonic_17
+  - first:
+      213: -4617088731062238789
+    second: empower-tonic_18
+  - first:
+      213: 7797814773711499974
+    second: empower-tonic_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: empower-tonic_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a845c1cbfa4e2a0800000000000000
+      internalID: -6709044322411181515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_1
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1004
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482219c31fa94b3c0800000000000000
+      internalID: -4344677379611745660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_2
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 945
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f04d6a3a14056b70800000000000000
+      internalID: 8891517550008811761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_3
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 986
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1a7e3ad8d5417c0800000000000000
+      internalID: -4101550497706040926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_4
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 986
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2bb7e39fc2f37040800000000000000
+      internalID: 4644322614102702891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_5
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 966
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded2dc97cdd4d8d60800000000000000
+      internalID: 7894051331181981165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_6
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 931
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb25fb9724c533380800000000000000
+      internalID: -8992742590348569924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_7
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 920
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640fb69a243a153c0800000000000000
+      internalID: -4372534256494448570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_8
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 722
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0132f1c8bfc048860800000000000000
+      internalID: 7531158751397487376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_9
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 708
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9fae2de4c0d0660800000000000000
+      internalID: 7353547299251485126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_10
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 674
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3238196ac7dba80800000000000000
+      internalID: -8449460271029476438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_11
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 481
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed85b91fa19ffa170800000000000000
+      internalID: 8192040141328177374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_12
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 440
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc78ea35451bde30800000000000000
+      internalID: 4529237237336407249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_13
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 464
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e917d92672540600800000000000000
+      internalID: 433562131595991527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_14
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 463
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a2588fe9282d7b0800000000000000
+      internalID: -5200951000373581174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 438
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493ef1dbf5d166650800000000000000
+      internalID: 6225695831918371732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_16
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 385
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9112f090f22631bd0800000000000000
+      internalID: -2660675000690859751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_17
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 377
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987956c4f572898c0800000000000000
+      internalID: -3992397779406841975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_18
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 343
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb18390f24eccefb0800000000000000
+      internalID: -4617088731062238789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empower-tonic_19
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 304
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2fd5bd837673c60800000000000000
+      internalID: 7797814773711499974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      empower-tonic_0: -6709044322411181515
+      empower-tonic_1: -4344677379611745660
+      empower-tonic_10: -8449460271029476438
+      empower-tonic_11: 8192040141328177374
+      empower-tonic_12: 4529237237336407249
+      empower-tonic_13: 433562131595991527
+      empower-tonic_14: -5200951000373581174
+      empower-tonic_15: 6225695831918371732
+      empower-tonic_16: -2660675000690859751
+      empower-tonic_17: -3992397779406841975
+      empower-tonic_18: -4617088731062238789
+      empower-tonic_19: 7797814773711499974
+      empower-tonic_2: 8891517550008811761
+      empower-tonic_3: -4101550497706040926
+      empower-tonic_4: 4644322614102702891
+      empower-tonic_5: 7894051331181981165
+      empower-tonic_6: -8992742590348569924
+      empower-tonic_7: -4372534256494448570
+      empower-tonic_8: 7531158751397487376
+      empower-tonic_9: 7353547299251485126
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

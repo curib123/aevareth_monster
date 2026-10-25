@@ -241,3 +241,20 @@ Prompt:
 ```text
 Generate PSYCHIC elemental reusable monster-details background ONLY, landscape1536x1024 for Aevareth Monster Realm. Attached Land defines exact series camera, round empty ivory platform with thin gold sigil lower third, peripheral columns and fantasy watercolor anime quality. Reimagine environment as an astral reverie sanctuary: distant floating pale-stone terraces and observatory spires, softly suspended geometric crystal fragments at far edges, mauve/rose/lilac twilight and delicate faraway stars, gentle dreamlike spatial bends in architecture. The central50percent must stay calm, empty and softly illuminated for placing an existing creature sprite; stage remains ivory and planar. Same elegant painterly game world, restrained antique-gold accents, not neon science fiction or abstract kaleidoscope. No monster, person, eye emblem, giant central crystal, text, UI, border, watermark or contact sheet. One separate full-bleed landscape background, consistent scale/perspective with all nine sibling elements.
 ```
+
+
+## Approved production admission, 25 October 2026
+
+The four item illustrations were generated separately with OpenAI image_gen from
+the approved Inventory reference, preserving their red/gold/green/purple identities
+on true RGBA transparency. They contain no labels, cards, currency amounts or
+interactive controls. The ten approved elemental backgrounds are exact byte copies
+of the reviewed images, with new production metadata rather than changes to the
+canonical monster library. Native text, state, original creature sprites and UI
+frames remain independent layers.
+
+The [production manifest](commerce-production-assets.json) records all 14 admitted
+PNG hashes, dimensions, source paths and four item-generation prompts. The explicit
+catalog builder imports them as single sprites, without mipmaps or texture
+compression, using bilinear filtering and maximum size2048. No new canonical
+monster artwork, evolution, comparison sheet or metadata is generated or replaced.

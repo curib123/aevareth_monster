@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea946f658f3904c92224da266c482e, type: 3}
+  m_Name: CommerceCatalog
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.CommerceCatalog
+  _items:
+  - Id: vital-draught
+    DisplayName: Vital Draught
+    Description: Restore 25% max HP. Cannot revive a fainted monster.
+    Price: 20
+    Effect: 0
+    Percent: 25
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: b0b4e25449d9f5247a2fbb771bccd4a4, type: 3}
+  - Id: capture-sigil
+    DisplayName: Capture Sigil
+    Description: Add 10 percentage points to wild capture chance, up to 95%.
+    Price: 40
+    Effect: 1
+    Percent: 10
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: e0cbec8e21d310f4b8217eb922260d3b, type: 3}
+  - Id: empower-tonic
+    DisplayName: Empower Tonic
+    Description: Gain 30% offence for 3 turns.
+    Price: 30
+    Effect: 2
+    Percent: 30
+    DurationTurns: 3
+    Icon: {fileID: 21300000, guid: 1fc3ed34a05d23d4fae31b1dfa11131d, type: 3}
+  - Id: weakening-vial
+    DisplayName: Weakening Vial
+    Description: Lower enemy offence by 25% for 3 turns.
+    Price: 30
+    Effect: 3
+    Percent: 25
+    DurationTurns: 3
+    Icon: {fileID: 21300000, guid: 818e9c59abcf6254aba69323c2101d48, type: 3}
+  _monsterPrice: 250
