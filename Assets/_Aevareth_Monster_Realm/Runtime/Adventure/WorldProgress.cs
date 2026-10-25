@@ -42,7 +42,10 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string, string[]>> equippedSkills = null,
             IEnumerable<SkillUseRecord> skillUses = null, int skillSeed = 0,
             IEnumerable<KeyValuePair<string, int>> monsterSkillSeeds = null,
-            IEnumerable<MonsterRecoveryRecord> monsterRecovery = null)
+            IEnumerable<MonsterRecoveryRecord> monsterRecovery = null,
+            IEnumerable<KeyValuePair<string,int>> inventory = null,
+            IEnumerable<KeyValuePair<string,string>> commerceTransactions = null,
+            IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
@@ -82,6 +85,7 @@ namespace Aevareth.Adventure
             StoryFlags = _storyFlags.AsReadOnly();
             CapturedMonsterIds = _capturedMonsterIds.AsReadOnly();
             SeenMonsterIds = _seenMonsterIds.AsReadOnly();
+            InitializeCommerce(inventory,commerceTransactions,commerceClaims,pendingItemBattle);
         }
 
         public bool HasCompleted(string mapId, string nodeId)
@@ -127,6 +131,7 @@ namespace Aevareth.Adventure
         }
         internal void GrantStoryFlag(string flag)
         {
+            GrantCommerceStoryReward(flag);
             if (!string.IsNullOrWhiteSpace(flag)) AddUnique(_storyFlags, flag);
         }
 
@@ -146,7 +151,8 @@ namespace Aevareth.Adventure
         {
             return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
-                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values);
+                _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
+                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle);
         }
 
         internal void AddMonsterExperience(string monsterId, int experience)
@@ -168,9 +174,10 @@ namespace Aevareth.Adventure
             {
                 _completedNodes.Add(key);
                 Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, node.RewardCoins));
+                GrantNodeCommerceReward(map,node);
             }
             if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
-                AddUnique(_storyFlags, node.GrantedStoryFlag);
+                GrantStoryFlag(node.GrantedStoryFlag);
         }
 
         internal bool Capture(string monsterId)

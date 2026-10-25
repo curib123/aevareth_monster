@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aevareth.Adventure
+{
+    [CreateAssetMenu(menuName="Aevareth/Commerce Catalog")]
+    public sealed class CommerceCatalog : ScriptableObject
+    {
+        public const string ResourcePath = "Aevareth/Commerce/CommerceCatalog";
+        [SerializeField] private ItemDefinition[] _items = System.Array.Empty<ItemDefinition>();
+        [SerializeField] private int _monsterPrice = 250;
+        public IReadOnlyList<ItemDefinition> Items => _items;
+        public int MonsterPrice => _monsterPrice;
+        public static CommerceCatalog Load() => Resources.Load<CommerceCatalog>(ResourcePath);
+        public ItemDefinition FindItem(string id)
+        {
+            if (_items != null) foreach (var item in _items) if (item != null && item.Id == id) return item;
+            return null;
+        }
+        public bool IsValid
+        {
+            get
+            {
+                if (_items == null || _monsterPrice <= 0) return false;
+                var ids = new HashSet<string>(System.StringComparer.Ordinal);
+                foreach (var item in _items) if (item == null || !item.IsValid || !ids.Add(item.Id)) return false;
+                return true;
+            }
+        }
+        public static CommerceCatalog CreateDefaults()
+        {
+            var catalog = CreateInstance<CommerceCatalog>();
+            catalog._items = new[]
+            {
+                new ItemDefinition { Id=ItemIds.VitalDraught, DisplayName="Vital Draught", Description="Restore 25% max HP. Cannot revive a fainted monster.", Price=20, Effect=ItemEffect.Heal, Percent=25 },
+                new ItemDefinition { Id=ItemIds.CaptureSigil, DisplayName="Capture Sigil", Description="Add 10 percentage points to wild capture chance, up to 95%.", Price=40, Effect=ItemEffect.Capture, Percent=10 },
+                new ItemDefinition { Id=ItemIds.EmpowerTonic, DisplayName="Empower Tonic", Description="Gain 30% offence for 3 turns.", Price=30, Effect=ItemEffect.Empower, Percent=30, DurationTurns=3 },
+                new ItemDefinition { Id=ItemIds.WeakeningVial, DisplayName="Weakening Vial", Description="Lower enemy offence by 25% for 3 turns.", Price=30, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=3 }
+            };
+            return catalog;
+        }
+    }
+}

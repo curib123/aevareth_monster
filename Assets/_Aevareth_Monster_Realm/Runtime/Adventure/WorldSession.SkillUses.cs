@@ -12,6 +12,7 @@ namespace Aevareth.Adventure
         /// <summary>Commit the use before the deterministic turn, so interrupted presentation cannot refill it.</summary>
         public bool TryUseBattleSkill(BattleState battle,int slot)
         {
+            if(HasPendingItemBattle) return TryCheckpointedSkill(battle,slot);
             if(battle==null || !ReferenceEquals(battle,_activeBattle) || Encounter==null ||
                 !ReferenceEquals(Encounter,_activeBattleEncounter) || Encounter.CompanionDefinition==null || !battle.CanUseSkill(slot))
             { LastError="This move is unavailable. Choose a ready move or retreat to Home."; return false; }

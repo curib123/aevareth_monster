@@ -4,18 +4,18 @@ using System.Collections.Generic;
 namespace Aevareth.Adventure
 {
     /// <summary>Seeded, complete turn resolution. Effects and views only observe its snapshots.</summary>
-    public sealed class BattleState
+    public sealed partial class BattleState
     {
         private const int MaximumEnergy = 60;
-        private readonly Fighter _player;
-        private readonly Fighter _enemy;
+        private Fighter _player;
+        private Fighter _enemy;
         private readonly bool _isTrainer;
-        private readonly Random _random;
-        private readonly Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
-        private readonly Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
+        private BattleRandom _random;
+        private Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
+        private Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly IReadOnlyList<BattleSkill> _enemySkills;
-        private readonly Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
-        private readonly Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
+        private Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
+        private Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
 
         public int PlayerHp => _player.Hp;
         public int EnemyHp => _enemy.Hp;
@@ -79,7 +79,7 @@ namespace Aevareth.Adventure
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
             _isTrainer = isTrainer;
-            _random = new Random(seed);
+            _random = new BattleRandom(seed);
             PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
             _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel));
@@ -176,6 +176,11 @@ namespace Aevareth.Adventure
                 return false;
             }
             double chance = CaptureChance;
+            return ResolveCapture(chance);
+        }
+
+        private bool ResolveCapture(double chance)
+        {
             BeginTurn();
             if (_random.NextDouble() < chance)
             {
@@ -507,6 +512,12 @@ namespace Aevareth.Adventure
                 Passive = definition.Passive;
                 Stats = stats;
                 Hp = stats.MaxHp;
+            }
+
+            internal Fighter(Fighter source)
+            {
+                Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;
+                Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
             }
 
             internal void ClearStatuses()

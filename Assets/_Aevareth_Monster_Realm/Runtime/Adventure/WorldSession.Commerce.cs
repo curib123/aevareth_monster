@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    public sealed partial class WorldSession
+    {
+        [Serializable] private sealed class ItemData { public string itemId; public int count; }
+        [Serializable] private sealed class CommerceTransactionData { public string id, operation; }
+        public bool HasPendingItemBattle => Progress.PendingItemBattle != null;
+        private BattleState _committedItemBattle;
+
+        public bool TryPurchaseItem(CommerceCatalog catalog,string itemId,int quantity,string transactionId)
+        {
+            ItemDefinition item=catalog!=null&&catalog.IsValid?catalog.FindItem(itemId):null;
+            if(item==null || quantity<=0) return CommerceFail("Choose a valid item and quantity.");
+            string operation="buy-item:"+itemId+":"+quantity;
+            if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;
+            if(done) return true;
+            if(!CanManageCommerce()) return false;
+            long cost=(long)item.Price*quantity;
+            var updated=Progress.Copy();
+            if(cost>int.MaxValue || !updated.SpendCoins(cost)) return CommerceFail("Not enough coins for this purchase.");
+            if(!updated.ChangeItem(itemId,quantity)) return CommerceFail("This item quantity is too large.");
+            updated.RecordCommerceReceipt(transactionId,operation);
+            return CommitCommerce(updated);
+        }
+
+        public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps)
+        {
+            if(catalog==null || !catalog.IsValid || monster==null || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
+            if(monster.Id==starterId || WasCaptured(monster.Id)) return "Already owned.";
+            if(!Progress.HasSeenMonster(monster.Id)) return "Discover this companion first.";
+            bool habitat=false;
+            if(maps!=null) foreach(var map in maps)
+            {
+                if(map==null || map.EncounterPool==null || !IsWorldUnlocked(map)) continue;
+                foreach(var native in map.EncounterPool) if(native!=null && native.Id==monster.Id) { habitat=true;break; }
+                if(habitat) break;
+            }
+            if(!habitat) return "Unlock this companion's habitat first.";
+            if(Progress.GetMonsterExperience(monster.Id)>0 || Progress.GetAllocation(monster.Id).Total>0)
+                return "Existing companion progress needs recovery before purchase.";
+            return string.Empty;
+        }
+
+        public bool TryPurchaseMonster(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,string transactionId)
+        {
+            if(monster==null) return CommerceFail("Choose a companion.");
+            string operation="buy-monster:"+monster.Id;
+            if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;
+            if(done) return true;
+            if(!CanManageCommerce()) return false;
+            string error=MonsterPurchaseError(catalog,monster,starterId,maps);
+            if(error.Length>0) return CommerceFail(error);
+            var updated=Progress.Copy();
+            if(!updated.SpendCoins(catalog.MonsterPrice)) return CommerceFail("Not enough coins for this companion.");
+            if(!updated.Capture(monster.Id)) return CommerceFail("Already owned.");
+            updated.InitializeMonsterExperience(monster.Id,1);
+            if(!updated.HasRandomSkills(monster.Id)) updated.SetSkillSeed(monster.Id,SkillLearning.Seed(updated.SkillSeed,monster.Id));
+            updated.MaterializeSkills(monster);
+            updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);
+            updated.RecordCommerceReceipt(transactionId,operation);
+            return CommitCommerce(updated);
+        }
+
+        public string InventoryItemUseError(ItemDefinition item,string monsterId,string starterId,MonsterDefinition[] monsters)
+        {
+            if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal) return "Use this item during battle.";
+            if(Progress.GetItemCount(item.Id)<=0) return "No items remaining.";
+            if(IsTravelling || Encounter!=null || HasPendingItemBattle) return "Finish the current journey action first.";
+            MonsterDefinition target=OwnedCommerceMonster(monsterId,starterId,monsters);
+            if(target==null) return "Choose an owned monster.";
+            int hp=Progress.GetMonsterHp(target);
+            return hp<=0?"This potion cannot revive a fainted monster.":hp>=Progress.GetMonsterStats(target).MaxHp?"This monster already has full HP.":string.Empty;
+        }
+
+        public bool TryUseInventoryItem(CommerceCatalog catalog,string itemId,string monsterId,string starterId,MonsterDefinition[] monsters,string transactionId)
+        {
+            ItemDefinition item=catalog!=null&&catalog.IsValid?catalog.FindItem(itemId):null;
+            string operation="use-item:"+itemId+":"+monsterId;
+            if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;
+            if(done) return true;
+            string error=InventoryItemUseError(item,monsterId,starterId,monsters);
+            if(error.Length>0) return CommerceFail(error);
+            var monster=OwnedCommerceMonster(monsterId,starterId,monsters);
+            var updated=Progress.Copy();int maximum=updated.GetMonsterStats(monster).MaxHp;
+            int healing=(int)Math.Max(1L,((long)maximum*item.Percent+99L)/100L);
+            updated.SetMonsterHp(monsterId,(int)Math.Min(maximum,(long)updated.GetMonsterHp(monster)+healing));
+            if(!updated.ChangeItem(itemId,-1)) return CommerceFail("No items remaining.");
+            ResumeRecovery(updated,monster);
+            updated.RecordCommerceReceipt(transactionId,operation);
+            return CommitCommerce(updated);
+        }
+
+        private MonsterDefinition OwnedCommerceMonster(string id,string starterId,MonsterDefinition[] monsters)
+        { foreach(var monster in GetOwnedMonsters(starterId,monsters)) if(monster.Id==id) return monster; return null; }
+        private bool CanManageCommerce()
+        { return !IsTravelling&&Encounter==null&&!HasPendingItemBattle || CommerceFail("Finish the current journey action first."); }
+        private bool CommerceFail(string error) { LastError=error;return false; }
+        private bool CommitCommerce(WorldProgress updated)
+        { if(!TrySave(updated)) return false;Progress=updated;return true; }
+
+        private bool CheckCommerceReceipt(string id,string operation,out bool done)
+        {
+            done=false;
+            if(!ValidCommerceToken(id) || operation.Length>512) return CommerceFail("This transaction needs a valid confirmation.");
+            if(!Progress.FindCommerceReceipt(id,out string previous)) return true;
+            if(previous!=operation) return CommerceFail("This confirmation belongs to another transaction.");
+            LastError=string.Empty;done=true;return true;
+        }
+        private static bool ValidCommerceToken(string value)
+        {
+            if(string.IsNullOrEmpty(value)||value.Length>128) return false;
+            foreach(char c in value) if(!char.IsLetterOrDigit(c)&&c!='-'&&c!='_'&&c!='.'&&c!=':'&&c!='/'&&c!='%') return false;
+            return true;
+        }
+        // JsonUtility serializes null inline classes as empty default objects.
+        // An explicit presence flag distinguishes absence from a real checkpoint.
+        private static ItemBattleCheckpoint ReadPendingItemBattle(ProgressData data) =>
+            data.hasPendingItemBattle || !string.IsNullOrEmpty(data.pendingItemBattle?.mapId) ? data.pendingItemBattle : null;
+        private static bool ValidCommerce(ItemData[] inventory,CommerceTransactionData[] transactions,string[] claims,ItemBattleCheckpoint pending)
+        {
+            var ids=new HashSet<string>(StringComparer.Ordinal);
+            if(inventory!=null) foreach(var row in inventory)
+                if(row==null||!ValidMonsterId(row.itemId)||row.count<0||!ids.Add(row.itemId)) return false;
+            ids.Clear();
+            if(transactions!=null) foreach(var row in transactions)
+                if(row==null||!ValidCommerceToken(row.id)||string.IsNullOrEmpty(row.operation)||row.operation.Length>512||!ids.Add(row.id)) return false;
+            ids.Clear();
+            if(claims!=null) foreach(string claim in claims) if(!ValidCommerceToken(claim)||!ids.Add(claim)) return false;
+            return pending==null||pending.IsValid;
+        }
+        private static IEnumerable<KeyValuePair<string,int>> ReadInventory(ItemData[] rows)
+        { if(rows!=null) foreach(var row in rows) yield return new KeyValuePair<string,int>(row.itemId,row.count); }
+        private static IEnumerable<KeyValuePair<string,string>> ReadCommerceTransactions(CommerceTransactionData[] rows)
+        { if(rows!=null) foreach(var row in rows) yield return new KeyValuePair<string,string>(row.id,row.operation); }
+        private static ItemData[] ToInventory(WorldProgress progress)
+        { var rows=new List<ItemData>();foreach(var item in progress.Inventory) rows.Add(new ItemData{itemId=item.Key,count=item.Value});return rows.ToArray(); }
+        private static CommerceTransactionData[] ToCommerceTransactions(WorldProgress progress)
+        { var rows=new List<CommerceTransactionData>();foreach(var item in progress.CommerceTransactions) rows.Add(new CommerceTransactionData{id=item.Key,operation=item.Value});return rows.ToArray(); }
+    }
+}

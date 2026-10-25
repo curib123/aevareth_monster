@@ -28,6 +28,7 @@ namespace Aevareth.Adventure
             assigned.SetRecovery(monster.Id, RecoveryNow, assigned.RecoveryFraction(monster.Id), true);
             if (!TrySave(assigned)) throw new InvalidOperationException(LastError);
             Progress = assigned;
+            _committedItemBattle=null;
             _activeBattleEncounter=Encounter;
             _activeBattle = new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 Progress.GetMonsterLevel(monster.Id), Encounter.Level, Progress.GetMonsterHp(monster),
@@ -36,6 +37,7 @@ namespace Aevareth.Adventure
         }
         public bool ResolveBattle(BattleState battle)
         {
+            if(battle!=null&&ReferenceEquals(battle,_committedItemBattle)){LastError=string.Empty;return true;}
             if (battle == null || !ReferenceEquals(battle,_activeBattle) || !ReferenceEquals(Encounter,_activeBattleEncounter) || !battle.IsOver || Encounter?.CompanionDefinition == null)
             { LastError = "Finish the current battle before saving its result."; return false; }
             return ResolveEncounterCore(battle.Victory, battle.Captured, battle);
@@ -69,7 +71,7 @@ namespace Aevareth.Adventure
         }
         private bool CanManageFarm()
         {
-            if (Encounter != null || IsTravelling) return FarmError("Finish your current journey action before tending the farm.");
+            if (Encounter != null || IsTravelling || HasPendingItemBattle) return FarmError("Finish your current journey action before tending the farm.");
             return true;
         }
         private bool FarmError(string message) { LastError = message; return false; }

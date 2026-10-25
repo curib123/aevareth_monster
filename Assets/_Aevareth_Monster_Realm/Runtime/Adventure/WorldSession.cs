@@ -32,6 +32,11 @@ namespace Aevareth.Adventure
             public int skillSeed;
             public SkillSeedData[] monsterSkillSeeds;
             public RecoveryData[] monsterRecovery;
+            public ItemData[] inventory;
+            public CommerceTransactionData[] commerceTransactions;
+            public string[] commerceClaims;
+            public ItemBattleCheckpoint pendingItemBattle;
+            public bool hasPendingItemBattle;
         }
 
         [Serializable]
@@ -90,7 +95,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 11 ||
+                if (data == null || data.version < 1 || data.version > 12 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -104,7 +109,8 @@ namespace Aevareth.Adventure
                         !ValidSkills(data.learnedSkills, false) || !ValidSkills(data.equippedSkills, true))) ||
                     (data.version >= 9 && !ValidSkillUses(data.skillUses)) ||
                     (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
-                    (data.version >= 11 && !ValidRecovery(data.monsterRecovery)))
+                    (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
+                    (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -132,7 +138,11 @@ namespace Aevareth.Adventure
                     data.version >= 8 ? ReadEquippedSkills(data.equippedSkills) : null,
                     data.version >= 9 ? ReadSkillUses(data.skillUses) : null,
                     data.version >= 10 ? data.skillSeed : 0, data.version >= 10 ? ReadSkillSeeds(data.monsterSkillSeeds) : null,
-                    data.version >= 11 ? ReadRecovery(data.monsterRecovery) : null);
+                    data.version >= 11 ? ReadRecovery(data.monsterRecovery) : null,
+                    data.version >= 12 ? ReadInventory(data.inventory) : null,
+                    data.version >= 12 ? ReadCommerceTransactions(data.commerceTransactions) : null,
+                    data.version >= 12 ? data.commerceClaims : null,
+                    data.version >= 12 ? ReadPendingItemBattle(data) : null);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -231,6 +241,8 @@ namespace Aevareth.Adventure
         public void SelectMap(MapDefinition map)
         {
             ValidateMap(map);
+            if(HasPendingItemBattle && Progress.PendingItemBattle.mapId!=map.Id)
+            { LastError="Resume the saved battle before changing worlds.";return; }
             if (!IsWorldUnlocked(map))
             {
                 LastError = GetWorldLockedReason(map);
@@ -545,6 +557,8 @@ namespace Aevareth.Adventure
 
         public NodeVisitResult VisitNode(MapDefinition map, string nodeId, int seed)
         {
+            if(HasPendingItemBattle && Encounter==null)
+            {LastError="Resume the saved battle before entering another encounter.";return NodeVisitResult.Locked;}
             ValidateMap(map);
             MapNodeDefinition node = FindNode(map, nodeId);
             if (node == null)
@@ -630,7 +644,7 @@ namespace Aevareth.Adventure
         public bool ResolveEncounter(bool victory, bool captured)
             => ResolveEncounterCore(victory, captured, null);
 
-        private bool ResolveEncounterCore(bool victory, bool captured, BattleState battle)
+        private bool ResolveEncounterCore(bool victory, bool captured, BattleState battle, WorldProgress prepared = null)
         {
             if (Encounter == null)
             {
@@ -648,8 +662,9 @@ namespace Aevareth.Adventure
                 return false;
             }
 
-            WorldProgress updated = Progress.Copy();
+            WorldProgress updated = prepared ?? Progress.Copy();
             updated.CurrentMapId = Encounter.Map.Id;
+            updated.PendingItemBattle = null;
             updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
             updated.SeeMonster(Encounter.Enemy.Id);
             if (victory)
@@ -773,6 +788,11 @@ namespace Aevareth.Adventure
 
         public void CancelEncounter()
         {
+            if(HasPendingItemBattle)
+            {
+                Encounter=null;_activeBattle=null;_activeBattleEncounter=null;
+                LastError="Your item battle is saved and will resume with your adventure.";return;
+            }
             // Preserve injuries when an encounter view is interrupted before a final result.
             if (Encounter?.CompanionDefinition != null && IsMonsterInBattle(Encounter.CompanionId))
             {
@@ -794,6 +814,8 @@ namespace Aevareth.Adventure
 
         private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false)
         {
+            if(!string.IsNullOrEmpty(progress.CommerceError))
+            { LastError=progress.CommerceError;return false; }
             if (!string.IsNullOrEmpty(_loadError))
             {
                 LastError = _loadError;
@@ -813,7 +835,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 11,
+                    version = 12,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -832,7 +854,12 @@ namespace Aevareth.Adventure
                     equippedSkills = ToEquippedSkills(progress),
                     skillSeed = progress.SkillSeed,
                     monsterSkillSeeds = ToSkillSeeds(progress),
-                    monsterRecovery = ToRecovery(progress)
+                    monsterRecovery = ToRecovery(progress),
+                    inventory = ToInventory(progress),
+                    commerceTransactions = ToCommerceTransactions(progress),
+                    commerceClaims = new List<string>(progress.CommerceClaims).ToArray(),
+                    pendingItemBattle = progress.PendingItemBattle?.Copy(),
+                    hasPendingItemBattle = progress.PendingItemBattle != null
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))

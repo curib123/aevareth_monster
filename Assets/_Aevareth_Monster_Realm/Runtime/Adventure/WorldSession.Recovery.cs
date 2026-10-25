@@ -13,8 +13,8 @@ namespace Aevareth.Adventure
         public int RecoveryRevision { get; private set; }
 
         private long RecoveryNow => _utcNow().ToUniversalTime().Ticks;
-        public bool IsMonsterInBattle(string id) => Encounter != null && ReferenceEquals(Encounter, _activeBattleEncounter) &&
-            _activeBattle != null && Encounter.CompanionId == id;
+        public bool IsMonsterInBattle(string id) => (Encounter != null && ReferenceEquals(Encounter, _activeBattleEncounter) &&
+            _activeBattle != null && Encounter.CompanionId == id) || (Progress.PendingItemBattle != null && Progress.PendingItemBattle.companionId == id);
 
         /// <summary>Registers scene definitions, then settles elapsed UTC time in one atomic transaction.</summary>
         public bool TryUpdateRecovery(string starterId, MonsterDefinition[] catalog)
@@ -34,7 +34,7 @@ namespace Aevareth.Adventure
             foreach (var monster in GetOwnedMonsters(_recoveryStarter, _recoveryCatalog))
             {
                 bool inBattle = IsMonsterInBattle(monster.Id);
-                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)_activeBattle.PlayerHp : null);
+                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)(_activeBattle != null ? _activeBattle.PlayerHp : Progress.PendingItemBattle.state.player.hp) : null);
             }
             if (!changed) return true;
             if (!TrySave(updated, true)) return false;
