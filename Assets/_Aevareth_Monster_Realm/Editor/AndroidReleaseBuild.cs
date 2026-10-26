@@ -58,6 +58,10 @@ namespace Aevareth.Editor
             PlayerSettings.Android.keyaliasName = alias;
             PlayerSettings.Android.keystorePass = password;
             PlayerSettings.Android.keyaliasPass = password;
+            // Unity has accepted the signing credentials. Gradle failure diagnostics
+            // include the process environment, so do not let child tools inherit it.
+            Environment.SetEnvironmentVariable("AEVARETH_ANDROID_KEY_PASSWORD", null, EnvironmentVariableTarget.Process);
+            password = null;
             EditorUserBuildSettings.buildAppBundle = false;
             EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
             EditorUserBuildSettings.development = false;

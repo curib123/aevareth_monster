@@ -1,6 +1,61 @@
-# Gameplay, story and exploration audit — 26–27 October 2026
+# Gameplay, story and exploration audit
 
-## Verified fix checkpoint ? 27 October 2026
+<!-- audit-fixes-delivery:begin -->
+## Current delivery — audit fixes and Android 1.0.3, 2026-10-27
+
+The code and tooling findings below are closed in the saved-file candidate validated by the final receipts. Earlier failed runs remain under **Historical audit** and in their original local logs; they are evidence of the reproduced defects, not a current failure list. Validation uses the isolated `CodexValidation/AevarethExplorationValidated` identity and never the player's saves or the unsaved main Battle scene.
+
+| Finding | Current closure |
+| --- | --- |
+| GST-001–004 | Home, Sanctuary, field and Journal share expanded quest guidance; legacy credited landings, finite treasure/return milestones and the required `concord-homecoming` ending use actual saved evidence. No fabricated flags or rewards. |
+| GST-005 | Synthetic dotted connectors no longer draw; retained metadata, connections and authored avatar travel paths remain authoritative. |
+| GST-006 | `BattleScreen` supplies the missing outer painting through an idempotent runtime/Preview fallback. Ordinary combat and the Items drawer keep the actual world art. The saved/unsaved production scene is not rewritten to obtain this result. |
+| GST-007 | Python now checks the approved 2×2 skill cards, live feedback, native bindings/script GUIDs, enabled behavior/active-host state and canonical sprite references. Its retired scene writer is a read-only current-scene no-op and rejects unsupported input without writes. |
+| GST-008 | The project C# warning sites use supported APIs and remove the unused field/hidden helper issue. The guarded player-build policy retains its runtime-use checks and installed packages are preserved. Actual Android BuildReport warnings are counted and classified below; no zero-warning or globally warning-free claim is made. |
+| GST-009 | **Informational and retained.** Local MCP archive signing and Editor/package-resolution notices remain environment observations. Actual Android warning diagnostics remain visible below; build success does not mean every Editor log is warning-free, and package inputs were not changed. |
+| GST-010 | Discovery checks the actual persisted current seen set and preserves earlier sightings. Battle assertions follow the surviving stage image and the approved runtime fallback. |
+| GST-011 | Exploration feedback uses the larger readable footer. At 360×640, typography checks cover 14px nominal text, a 12px minimum and full-fit longest authored titles across all 10 realms. Camera framing/occlusion assertions use independently specified screen bounds and retained native input/travel assertions. These are desktop render checks, not physical-phone certification. |
+| GST-012 | The navigation fixture provisions a saved veteran through real training/learning/equipment APIs. Its precondition executes **24 actual-domain fights** across all configured route enemies and **3 seeds (0/47/2026)**, longest 1 turns in the final observations; native UI battles still must win and commit real outcomes. The old historical failing RNG state was not recovered. Production mechanics, rewards and encounter balance were not retuned. |
+| GST-013 | Controlled scene-open probes isolated a stale pre-open map asset: only the `MapDefinition` became Unity-null; the player definition and BattleArt sprite remained alive. The frame stayed navy until the map was reloaded by asset path. Gilded and Realm capture exporters now reload definitions after `OpenSceneMode.Single`; raster and runtime captures verify the corrected path. No Graphic-invalidation patch was needed or shipped. |
+| UI audio priority | The existing bounded UI voice protects higher-priority results from incidental navigation cues, while mute/disable cleanly stop and reset it. Native cue-priority checks pass; subjective speaker/listening quality remains unmeasured. |
+| Release signing | Android tooling fails closed when retained signing inputs are missing or invalid and verifies certificate continuity before build setup. The Editor clears inherited signing-password environment values before `BuildPipeline`; its actual source is compiled against controlled success/failure stubs in the final tool suite. This late Editor-only hardening does not change the APK player code reused from the native export. Missing/mismatched key/certificate/process failures are covered by tool fixtures; no replacement key is generated. |
+
+The final full/runtime XML records a separate **180-second functional activation budget** and a **12-second loading-overlay budget**; other input/interaction waits retain their 12-second limits. The earlier 60-second activation run passed 171/172 and retained 1 failure: `ExhaustedSkillsStayVisibleAndRetreatReturnsHome` timed out while the native Editor ultimately completed a **87.15-second cold Battle load**. That reproduction remains in `playmode-activation60.xml` / `.log`. The larger activation-only budget accommodates the observed Editor cold load and host pressure; it is not a performance target or physical-device measurement. The required final complete run and restored-input runtime receipt both pass with the recorded final budget.
+
+| Check | Final result | Receipt |
+| --- | --- | --- |
+| Full EditMode | **1,490/1,490 passed; zero failed/skipped/inconclusive; 162.94s** | `editmode-all-final.xml` |
+| Full PlayMode | **172/172 passed; zero failed/skipped/inconclusive; 1105.45s** | `playmode-all-final.xml` |
+| Four-case native follow-up | **4/4 passed; zero failed/skipped/inconclusive; 49.73s** | `gameplay-four-final.xml` |
+| Restored-input runtime capture and field route | **2/2 passed; zero failed/skipped/inconclusive; 115.88s** | `runtime-restored-capture.xml` |
+| Full Python tooling, including actual-source Editor signing regression | **79/79 passed; 210.19s** | `tooling-credential-handoff-full.log` |
+| Fresh configured domain combat matrix | **3,672 trials; 0 stalls / 0 illegal actions**; 1,690 wins / 1,982 losses; 1–14 turns | `combat-audit.json` |
+| Fresh native scene/prefab inventory | **8 scenes / 139 prefabs / 27,753 components / 10 maps; zero problems** | `native-inventory.json` |
+| Original Unity Android invocation | **Failed; 3 reported errors / 1 warning(s)**; original run exit 1 | `android-release/build.json` and `run.json`, preserved unchanged |
+| Final Gradle packaging recovery | **assembleRelease; exit 0**; `BUILD SUCCESSFUL in 1m 54s`; reused native export | `android-release/gradle-recovery.json` and `gradle-assemble-retry.log` |
+| Android 1.0.3 / code 4 artifact | **Verified signed APK; final Gradle-stage errors 0**; 797,564,627 bytes; original Unity warning count 1 retained separately | `android-release/apk-verification.json` |
+| Windows audit player / native startup | **Build canceled before completion to prioritize the user-requested APK; no fresh Windows player BuildReport, artifact or startup/smoke result** | Earlier Windows build/startup evidence remains historical |
+
+The original Unity invocation remains **Failed**, with **3 reported errors / 1 warning(s)** and original process exit 1. Its late Gradle `bundleReleaseLocalLintAar` step could not ZIP `data.unity3d`; that failed receipt was not rewritten as successful. A direct retry of `bundleReleaseLocalLintAar` first recorded `BUILD SUCCESSFUL in 36s`. Direct Gradle **assembleRelease** then reused the same Unity native export with a **2048 MiB JVM heap**, returned **exit 0**, and recorded `BUILD SUCCESSFUL in 1m 54s` at `2026-10-26T23:08:47.5801112Z`. Build system: `Unity native export + Gradle assembleRelease recovery`. The verified receipt's buildResult='Succeeded' and buildErrors=0 describe the final Gradle recovery stage, not the original Unity BuildReport. Player native code was reused from the tested export; the later signing-environment hardening is Editor-only and is checked against the actual Editor source compiled with controlled BuildPipeline stubs on success and packaging failure.
+
+The original failed Unity BuildReport records **1 warning occurrences**, retained as **1 distinct messages**: 1 Unity performance-test package metadata rewrite. External package origins: `com.unity.test-framework.performance`. Gradle/Java diagnostics are reported separately as **10 distinct notice lines** (4 Android SDK metadata notices; 3 Gradle/Android plugin deprecation notices; 2 Java compiler/API notices; 1 other Gradle/Java notices) across the retained original/recovery diagnostics. These are not a Gradle warning-occurrence total and are not added to the Unity BuildReport count. The complete diagnostics remain in `Logs/AuditFixes/2026-10-27/android-release/build.json`, `gradle-lint-retry.log`, `gradle-assemble-retry.log` and the adjacent Editor log. Warning/category counts are not suppressed or represented as zero, and successful recovery does not erase the failed Unity report.
+
+The user prioritized “build APK now,” so the optional Windows audit build was canceled before completion to free the validation copy. There is no fresh Windows player BuildReport, final Windows player artifact or new Windows native startup/smoke result for this delivery. The older Windows build and startup observations remain under Historical audit and must not be represented as a new successful build or launch.
+
+The full suites are complete passing runs rather than a union of selected reruns. The focused four-case and restored-input capture receipts are additional checks. Raw current evidence is under `Logs/AuditFixes/2026-10-27/`; original reproduction evidence remains under `Logs/GameplayStoryAudit/2026-10-26/` and the earlier logs retained alongside the final runs.
+
+The fresh configured combat matrix covers **204 configured encounter targets**, the **3 original starters** (aquafin, flampio, leafkit), **2 allocation policies** (balanced, none) and **3 seeds** (0/47/2026) at equal player/enemy encounter level, using generated native skills and a 120-round cap. Every target has every declared starter/allocation/seed combination; trial rows reconcile with the reported outcomes. Bot losses are observations, not automatic balance bugs. This deterministic domain run does not establish human campaign completion, fairness, pacing, physical-device timing or performance. The fresh native scan checks scenes/prefabs and object-reference integrity after `PreparePresentation` supplies the idempotent Battle fallback in memory; it does not claim those fallback bindings were authored into the saved production scene.
+
+Final preservation covers **3,484 protected baseline files**, including **1,278 canonical monster files**, with no protected-input violation or duplicate GUID. No source scenes, Data, original metadata or monster production content changed in this fix pass. Main settings/packages and world/node IDs, enum/save values, rewards and scene indices remain preserved. The isolated Gilded importer passes are evidenced as **2 imports / 48 preserved subasset identities** across **8 texture metadata inputs**. Their copy-only top-level Sprite-ID metadata differences were restored from source before the final native verification and builds; the final parity receipt admits only the documented validation identity/build-serializer/context differences.
+
+The main Editor's active Battle scene remains unsaved and protected. The APK contains saved files plus the validated code; unsaved scene edits are excluded. No physical Android device was connected for this validation. Android installation/upgrade, touch, device FPS/memory/thermals, subjective audio and a human 63–84-hour campaign remain unverified. Automated reachability, the fresh domain matrix and native journeys do not establish those claims. The earlier combat-matrix run remains preserved separately in the historical audit below.
+<!-- audit-fixes-delivery:end -->
+
+## Historical audit — original 26–27 October 2026 findings
+
+The original record below is preserved as observed. Its words “current”, “open”, and “remaining” refer to that historical run and do not override the current delivery above.
+
+### Verified fix checkpoint ? 27 October 2026
 
 This checkpoint supersedes the original open-finding status below. The audited story guidance, dotted routes, Battle fallback, exploration readability, UI cue priority, native test fixtures and signing/tooling fixes are implemented. Original scene edits, monster assets, original metadata, world/save IDs and packages are preserved.
 
@@ -12,13 +67,13 @@ The retained-certificate Android 1.0.3/code 4 build is in progress. The optional
 
 Evidence: `Logs/AuditFixes/2026-10-27/`. The historical audit and failed intermediate runs are retained. Device installation/touch/performance, subjective audio, human campaign pacing and unsaved Editor scene edits remain outside this validation candidate.
 
-## Original audit record ? historical
+### Original audit record ? historical
 
 This is the completed QA evidence record for the current `main` checkout based on `9c067d2`, including the scene/settings edits already present when the audit began. **Open findings remain; the checkout is not certified issue-free.** A passing build or a later passing repetition does not erase the failures retained below.
 
 The requested Adventure map dotted travel/path lines are removed. Four confirmed story/guidance defects are corrected. Original monster content, world IDs, enum/save values, map connections, authored travel paths, rewards and scene indices remain unchanged.
 
-## Findings
+### Findings
 
 | ID | Severity / confidence | Finding and impact | Result |
 | --- | --- | --- | --- |
@@ -36,7 +91,7 @@ The requested Adventure map dotted travel/path lines are removed. Four confirmed
 | GST-012 | Medium test reliability risk; intermittent failure reproduced | `FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches` passes in the complete run, fails in the six-case follow-up with the sample-victory assertion, then passes on the final repeat. Its bot greedily selects damage for at most 12 turns and assumes victory in a legacy route fixture with varying encounter/skill state. Three other earlier same-HEAD transition/onboarding failures pass in both current runs. | **Open.** The observed variability is confirmed; a deterministic failing encounter state/root cause is not isolated. The failure message now records map/node, levels, turns, HP and equipped skills for the next failure. Do not retune gameplay or weaken victory assertions merely to obtain a green result. |
 | GST-013 | Low QA tooling defect; reproduced preview/runtime disagreement | Direct edit-mode `PreviewBattle` captures omit the inner painting across the ten realms. Actual PlayMode captures show it correctly, with 1,075 custom-mesh vertices, an unculled renderer, the expected texture and opaque colors; disabling the mesh also renders the stock Image correctly. | **Open preview issue; not an ordinary-combat rendering defect.** Use actual PlayMode captures for visual closure. The exact edit-preview lifecycle cause remains unresolved. |
 
-## Test evidence
+### Test evidence
 
 Validation uses the separate filesystem project `C:/Users/studi/aevareth-gameplay-audit-20261026`, with the `CodexValidation/AevarethExplorationValidated` save identity. No production player save or historical detached worktree is a test target. No builder was run against the main project. Unity is 6000.5.6f1.
 
@@ -62,7 +117,7 @@ Raw evidence is local under `Logs/GameplayStoryAudit/2026-10-26/`. The initial t
 
 The complete EditMode run includes both `RealmCampaignAuthorityReachabilityTests` route variants: actual activity/travel APIs reach all ten original guardians and the strict nine-flag ending. The oracle supplies battle victories. It does not demonstrate that a human played every encounter, optional branch or advertised duration.
 
-## Remaining failure names
+### Remaining failure names
 
 The eight current native EditMode failures are:
 
@@ -77,7 +132,7 @@ The five current Python failures are:
 - `test_old_containers_and_settings_are_not_visible`.
 - `test_scene_migration_is_idempotent`.
 
-## Compiler warnings
+### Compiler warnings
 
 All eleven were present in the fresh baseline import before these fixes:
 
@@ -90,7 +145,7 @@ All eleven were present in the fresh baseline import before these fixes:
 
 Paths above are relative to `Assets/_Aevareth_Monster_Realm`. The current player build reports 487 warning occurrences: the two retained runtime C# warnings and bundled inference shader variants. Its 42 distinct messages include integer division/modulus performance warnings, signed/unsigned mismatch, loop-variable shadowing, and unsupported `TRANSPOSE_OUTPUT`/`NON_UNIFORM_CONVGROUP_PER_OC` combinations. The shader messages come from the installed inference package (`Hidden/Sentis` and `ConvGeneric`); no package shader was edited or warning suppressed. The exact messages are retained in `build-receipt.json`.
 
-## Additional source risks and unverified areas
+### Additional source risks and unverified areas
 
 - **Release signing risk, source-confirmed:** `tools/build-android.ps1:64–66` can generate a replacement key when the retained key is missing. For the established application, release tooling should fail closed and verify certificate continuity. This audit did not invoke signing, read passwords, replace keys or build an APK. The separate [production audit](production-audit.md) also tracks this hazard.
 - **UI audio priority, possible user impact:** `AevarethUiAudio.Play` stops its single voice before each cue. A new incidental cue can replace a result cue. This is explicit current behavior; subjective impact and a priority/concurrency change require listening/runtime evidence. It was not altered here.
@@ -100,7 +155,7 @@ Paths above are relative to `Assets/_Aevareth_Monster_Realm`. The current player
 
 The four earlier cases referred to by GST-012 are `FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches`, `PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture`, `StarterSaveIsPermanentAndOwnershipIsDeduplicatedAcrossRestart`, and `TutorialPersistsEachPageAndCompletedJourneysNeverReplayIt`. Their earlier raw failures remain in `Logs/ProductionUpgrade/2026-10-26/playmode.xml`. Only the first reappears during this audit's scoped recheck; the other three are not reproduced.
 
-## Preservation and review
+### Preservation and review
 
 The baseline hashes include 4,861 Unity project inputs, all **1,278 monster files**, and **2,594 original metadata files**. The current preservation check reports no change to protected input content: original monsters/metas, Data, Resources assets, scenes, prefabs, packages and Project Settings. Existing user edits are compared against their starting bytes, not reverted to Git HEAD. One new regression script has its own new metadata/GUID.
 

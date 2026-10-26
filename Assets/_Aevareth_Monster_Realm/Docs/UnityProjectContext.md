@@ -1,5 +1,27 @@
 # Unity project context
 
+<!-- audit-fixes-delivery:begin -->
+## Current audit-fix delivery and Android 1.0.3, 2026-10-27
+
+This section supersedes the initial audit status below. GST-001–008 and GST-010–013 are closed for the saved-file candidate: shared expanded quest guidance/finite milestone repair/strict homecoming; retired dotted connectors; idempotent runtime and Preview Battle backdrop fallback without source scene edits; current 2×2 skill/input contracts with a read-only Python guard; supported C# APIs; readable exploration footer and independently bounded camera/occlusion checks; deterministic veteran route fixtures with actual native victories; and capture exporters that reload definitions after scene replacement. The original failing RNG snapshot was not recovered and no gameplay/balance/reward retune was made.
+
+Scene activation has its own **180-second functional test budget**, derived from `SCENE_TRANSITION phaseBudgetSeconds` in the final full/runtime XML. The earlier 60-second run retained an activation timeout while the Editor ultimately completed a measured **87.15-second cold Battle load**; its failed evidence remains preserved. Loading-overlay checks retain the independently recorded 12-second budget, and other input/interaction waits remain 12 seconds. These are functional host-readiness limits, not performance certification. The route fixture's final output records 24 actual-domain fights across 3 seeds (0/47/2026). UI audio retains one bounded voice with result-priority protection and mute/disable cleanup. Android signing fails closed and verifies the retained certificate before build setup.
+
+Final isolated receipts: **EditMode 1,490/1,490; PlayMode 172/172; focused native 4/4; restored-input runtime 2/2; tooling 79/79**. All pass; native runs have zero failures/skips/inconclusive cases. Android 1.0.3 / code 4 is an independently verified signed APK from **Unity native export + Gradle assembleRelease recovery**, with final Gradle exit **0**. The original Unity invocation remains **Failed**, **3 reported errors / 1 warning(s)**; original diagnostics and separate Gradle/Java notices are retained and classified in `docs/android-release.md`, without a false Unity-success or zero-warning claim. Unchanged packages can still emit informational Editor resolution/signing notices (GST-009). The unused inference shader policy retains its runtime-use guard and does not edit package sources. The optional Windows audit build was canceled before completion to prioritize the user's APK request: no fresh Windows BuildReport, final Windows player artifact or native startup/smoke result is claimed.
+
+The Gradle recovery reuses the tested Unity native/player code. A later Editor-only signing fix clears inherited password environment values before `BuildPipeline`; two actual-source compiled success/failure fixtures are included in the final current tooling log and do not imply an APK player-code change or physical-device certification.
+
+The fresh configured domain combat receipt records **3,672 trials**, **1,690 wins / 1,982 losses**, **0 stalls / 0 illegal actions**, and **1–14 turns** across 3 original starters, 2 allocation policies and 3 seeds at equal encounter levels. Rows reconcile and cover every declared combination; these are bot observations, not human balance/pacing certification. Fresh native inventory: **8 scenes / 139 prefabs / 27,753 components / 10 maps**, zero reported problems after `PreparePresentation` prepares the fallback in memory, without source scene writes.
+
+Preservation: 3,484 protected baseline files, including all 1,278 canonical monster files; zero protected violations/duplicate GUIDs. No source scenes, Data, original metadata or monster content changed. The 2 explicit isolated Gilded import passes preserve 48 subasset identities across 8 texture metadata inputs; their copy-only top-level Sprite-ID metadata edits were restored from source before final verification/builds. World IDs, enum/save values, rewards, scene indices, main settings/packages and the unsaved active main Battle scene remain protected. The APK includes saved files plus code and excludes unsaved scene edits.
+
+### Persistent capture asset-lifetime rule
+
+Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asset paths/IDs and reacquire the map asset after opening the destination scene. Validate every map/player/sprite reference used by `PreviewBattle` or rendering; the exporters defensively reload definitions by path. In the controlled navy-versus-painted probe, only the preloaded `MapDefinition` became Unity-null: the player definition and BattleArt sprite survived. Reloading the map restored the painting. Do not infer that monsters or sprites were unloaded from that result, and do not add a Graphic-invalidation patch for this asset-lifetime failure. Distinguish direct EditMode previews from actual PlayMode rendering when diagnosing art.
+
+Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
+<!-- audit-fixes-delivery:end -->
+
 ## Audit-fix verification checkpoint, 2026-10-27
 
 This supersedes the initial audit status below: full EditMode1490/1490, full PlayMode172/172, focused flows4/4, runtime art/route2/2 and tooling77/77 pass. Story objectives/milestone guidance/strict homecoming, retired dotted routes, Battle backdrop fallback, readable exploration feedback, UI cue priority, current native HUD/tooling contracts and fail-closed signing are implemented. The fresh3672-fight matrix has zero stalls/illegal actions; eight scenes/139prefabs have no missing-script/broken-reference findings after presentation initialization.
@@ -9,7 +31,9 @@ Editor capture exporters must reload definitions by stable asset path after repl
 All original monster content/metas/Data, IDs, saves, packages/settings and the unsaved main Battle scene remain protected. Android1.0.3/code4 is currently building with the retained signing identity; final artifact verification is pending. The optional fresh Windows build was canceled for the user's APK priority. No fresh Windows success, physical-device qualification or human campaign-duration result is claimed. Current receipts: Logs/AuditFixes/2026-10-27/; original audit below is historical.
 
 
-## Gameplay, story and exploration audit, 2026-10-27
+## Historical initial gameplay, story and exploration audit, 2026-10-27
+
+The following initial audit status is preserved for history and is superseded by the current delivery above.
 
 Home, the retained Sanctuary and exploration now share WorldSession's expanded
 quest objective with the Journal. Credited legacy landings can still expose new
