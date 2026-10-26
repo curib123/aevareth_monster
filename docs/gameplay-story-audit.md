@@ -1,5 +1,19 @@
 # Gameplay, story and exploration audit — 26–27 October 2026
 
+## Verified fix checkpoint ? 27 October 2026
+
+This checkpoint supersedes the original open-finding status below. The audited story guidance, dotted routes, Battle fallback, exploration readability, UI cue priority, native test fixtures and signing/tooling fixes are implemented. Original scene edits, monster assets, original metadata, world/save IDs and packages are preserved.
+
+Fresh native verification: **1,490/1,490 EditMode**, **172/172 full PlayMode**, **4/4 focused flow cases**, **2/2 runtime art/route cases**, and **77/77 tooling tests** passed, with zero native failures or skips. The actual configured combat matrix completed **3,672 fights**, with zero stalls or illegal actions. All eight scenes and 139 prefabs have no missing-script/broken-reference findings after supported presentation initialization.
+
+The blank editor preview was traced to a map definition unloaded across a Single scene switch; reloading after scene opening restores the painting. The renderer was unchanged. Runtime captures also confirm terrain behind the open Items drawer. Functional scene activation uses a bounded 180-second test allowance after an observed 87-second cold Editor load; overlay/input checks remain at 12 seconds. These are functional checks, not a load-speed certification.
+
+The retained-certificate Android 1.0.3/code 4 build is in progress. The optional fresh Windows build was canceled on the user's request to build the APK immediately; no successful fresh Windows build is claimed. Bundled shader diagnostics remain under investigation and are not hidden. APK success, signature, manifest, integrity and alignment are not claimed until their receipts exist.
+
+Evidence: `Logs/AuditFixes/2026-10-27/`. The historical audit and failed intermediate runs are retained. Device installation/touch/performance, subjective audio, human campaign pacing and unsaved Editor scene edits remain outside this validation candidate.
+
+## Original audit record ? historical
+
 This is the completed QA evidence record for the current `main` checkout based on `9c067d2`, including the scene/settings edits already present when the audit began. **Open findings remain; the checkout is not certified issue-free.** A passing build or a later passing repetition does not erase the failures retained below.
 
 The requested Adventure map dotted travel/path lines are removed. Four confirmed story/guidance defects are corrected. Original monster content, world IDs, enum/save values, map connections, authored travel paths, rewards and scene indices remain unchanged.

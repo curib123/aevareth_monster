@@ -1,5 +1,14 @@
 # Unity project context
 
+## Audit-fix verification checkpoint, 2026-10-27
+
+This supersedes the initial audit status below: full EditMode1490/1490, full PlayMode172/172, focused flows4/4, runtime art/route2/2 and tooling77/77 pass. Story objectives/milestone guidance/strict homecoming, retired dotted routes, Battle backdrop fallback, readable exploration feedback, UI cue priority, current native HUD/tooling contracts and fail-closed signing are implemented. The fresh3672-fight matrix has zero stalls/illegal actions; eight scenes/139prefabs have no missing-script/broken-reference findings after presentation initialization.
+
+Editor capture exporters must reload definitions by stable asset path after replacing a scene with OpenSceneMode.Single: a managed map reference can remain while its native object has unloaded. This caused the navy previews; no renderer or Graphic-invalidation patch was needed. Scene-activation functional tests allow180s after a measured87s cold Editor load; overlay/input limits stay12s, and no load-performance certification is implied.
+
+All original monster content/metas/Data, IDs, saves, packages/settings and the unsaved main Battle scene remain protected. Android1.0.3/code4 is currently building with the retained signing identity; final artifact verification is pending. The optional fresh Windows build was canceled for the user's APK priority. No fresh Windows success, physical-device qualification or human campaign-duration result is claimed. Current receipts: Logs/AuditFixes/2026-10-27/; original audit below is historical.
+
+
 ## Gameplay, story and exploration audit, 2026-10-27
 
 Home, the retained Sanctuary and exploration now share WorldSession's expanded
