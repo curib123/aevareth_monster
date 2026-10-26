@@ -53,7 +53,7 @@ namespace Aevareth.Adventure
                     (i + 1 < SigilWorldIds.Length ? "Its blessing opens the road to " + SigilWorldNames[i + 1] + "."
                         : "Then follow the Concord Homecoming road back to Verdant Reach.");
             }
-            if (!p.HasCompleted("astral-reverie", "world-passage") && !p.HasStoryFlag("concord-homecoming"))
+            if (!p.HasStoryFlag("concord-homecoming"))
                 return "Concord Homecoming — all ten guardians have answered. Follow the passage beside Astral Reverie's crown back to Verdant Reach, then bring your companions Home.";
             return "The concord shines — story complete. All ten realms now answer one another. Return Home, enjoy time with your companions and explore every road together.";
         }

@@ -102,6 +102,7 @@ namespace Aevareth.Tests.EditMode
                 ((RectTransform)canvas.transform).sizeDelta = new Vector2(displayWidth, height + lowerInset + upperInset);
                 stage.GetComponent<PortraitFrame>().ApplyLayout();
                 var screen = stage.GetComponent<BattleScreen>();
+                screen.PreparePresentation(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset"));
                 var background = (Image)new SerializedObject(screen).FindProperty("_background").objectReferenceValue;
                 Assert.That(background.rectTransform.rect.width, Is.GreaterThanOrEqualTo(displayWidth - .1f));
                 Assert.That(background.rectTransform.rect.height, Is.GreaterThanOrEqualTo(height + lowerInset + upperInset - .1f));

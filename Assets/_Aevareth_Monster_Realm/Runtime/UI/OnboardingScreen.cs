@@ -60,7 +60,13 @@ namespace Aevareth.UI
             {
                 if (_errorLabel != null)
                     _errorLabel.text = "Your journey could not open. Please try again.";
-                Debug.LogError($"Journey scene is not enabled in Build Settings: {destination}", this);
+                // Retain legacy serialized configuration for diagnosing character-scene setup failures.
+                string legacyConfiguration = destination == JourneyStartup.CharacterScene &&
+                    !string.IsNullOrWhiteSpace(_characterScenePath) &&
+                    _characterScenePath != JourneyStartup.CharacterScene
+                    ? $" Legacy character scene configuration: {_characterScenePath}. Routing uses the saved journey checkpoint."
+                    : string.Empty;
+                Debug.LogError($"Journey scene is not enabled in Build Settings: {destination}{legacyConfiguration}", this);
                 return;
             }
 

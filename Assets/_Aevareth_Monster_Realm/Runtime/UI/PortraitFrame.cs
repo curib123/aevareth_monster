@@ -16,6 +16,12 @@ namespace Aevareth.UI
         private Canvas _canvas;
         public RectTransform Content => _content;
 
+        internal void UseBackground(RectTransform background)
+        {
+            _background = background;
+            ApplyLayout();
+        }
+
         private void OnEnable() => ApplyLayout();
 
         private void LateUpdate()

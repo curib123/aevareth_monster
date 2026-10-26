@@ -77,13 +77,13 @@ namespace Aevareth.Editor
             var glass=Read<Image>(field,"_minimapTerrain").transform.parent as RectTransform;
             glass.anchorMin=glass.anchorMax=glass.pivot=Vector2.one*.5f;glass.anchoredPosition=Vector2.zero;glass.sizeDelta=new Vector2(98,98);
             var feedback=Read<RectTransform>(field,"_feedbackRoot");GildedArtBuilder.StyleSurface(feedback.Find("Field Feedback Backplate").GetComponent<Image>());
-            var location=Read<Text>(field,"_locationTitle");GildedArtBuilder.Format(location,26,true);SanctuaryUi.Region(location.rectTransform,.04f,.57f,.96f,.96f);
-            var status=Read<Text>(field,"_status");GildedArtBuilder.Format(status,21);SanctuaryUi.Region(status.rectTransform,.04f,.04f,.96f,.58f);
+            var location=Read<Text>(field,"_locationTitle");GildedArtBuilder.Format(location,44,true);SanctuaryUi.Region(location.rectTransform,.04f,.60f,.96f,.98f);
+            var status=Read<Text>(field,"_status");GildedArtBuilder.Format(status,42);SanctuaryUi.Region(status.rectTransform,.04f,.04f,.96f,.60f);
             foreach(var plate in field.GetComponentsInChildren<Image>(true).Where(i=>i!=null&&i.name=="Field Location Nameplate").ToArray())GildedArtBuilder.StyleSurface(plate);
             foreach(var label in ReadArray<Text>(field,"_stopLabels"))GildedArtBuilder.Format(label,22,true);
             Layout(field,root,false,(RectOf(header),new Rect(0,0,941,152)),(RectOf(journal),new Rect(120,174,647,110)),
                 (RectOf(Read<Button>(field,"_returnButton")),new Rect(25,188,80,80)),(compass,new Rect(806,174,110,110)),
-                (RectOf(Read<Button>(field,"_guideButton")),new Rect(312,300,320,70)),(feedback,new Rect(25,1290,891,100)),
+                (RectOf(Read<Button>(field,"_guideButton")),new Rect(312,300,320,70)),(feedback,new Rect(25,960,891,430)),
                 (RectOf(action),new Rect(180,1400,581,82)),(RectOf(nav),new Rect(0,1504,941,168)));
             field.ApplyLayout();
         }
@@ -134,6 +134,8 @@ namespace Aevareth.Editor
             var codex=Read<MonsterCodexView>(owner,"_gildedCodex");field.gameObject.SetActive(false);codex.Open(session,"leafkit",null);
             codex.SetFilter(string.Empty,-1,CodexDiscovery.Undiscovered);RenderSet(canvas,"04-codex-unknown",codex.ApplyLayout);codex.Close();
             EditorSceneManager.OpenScene(Root+"/Scenes/Battle/Battle.unity");canvas=SceneCanvas();
+            // A Single scene switch can unload assets held only on the managed stack.
+            map=GameplayMap("verdant-reach");
             var battle=canvas.GetComponent<BattleScreen>();var player=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/flampio.asset");
             battle.PreviewBattle(map,map.EncounterPool[0],player,false,0,10);
             RenderSet(canvas,"05-battle",canvas.GetComponent<BattleStageLayout>().ApplyResponsiveLayout);

@@ -45,7 +45,7 @@ namespace Aevareth.Tests.PlayMode
             farm.StopMovement();farm.normalizedPosition=new Vector2(.25f,.45f);yield return null;
             Vector2 origin=farm.content.anchoredPosition;string saved=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));yield return null;
-            Assert.That(farm.enabled,Is.False);Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.True);
+            Assert.That(farm.enabled,Is.False);Assert.That(UnityEngine.Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen,Is.True);
             Assert.That(FindButton("Rest_flampio", false).interactable, Is.False, "The Codex blocks underlying collection actions.");
             yield return Click(FindButton("CodexEntry_aquafin"));
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Unknown creature"));
@@ -87,7 +87,7 @@ namespace Aevareth.Tests.PlayMode
         {
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));CodexView().gameObject.SetActive(false);yield return null;
-            Assert.That(UnityEngine.Object.FindFirstObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
+            Assert.That(UnityEngine.Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled,Is.True);
             yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(50));
             Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(50));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));

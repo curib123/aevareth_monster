@@ -4,12 +4,14 @@ Run the commands below from the repository root. Tool source stays outside `Asse
 
 ## Project structure
 
-The structure audit requires Python 3.10 or newer, with no third-party packages or Unity installation. The complete `tools/tests` suite additionally requires PyYAML for the existing battle-scene fixture tests; use a tooling Python environment with that dependency available.
+The structure audit requires Python 3.10 or newer, with no third-party packages or Unity installation. The complete `tools/tests` suite uses the pinned Pillow and PyYAML versions in [requirements-test.txt](requirements-test.txt). Install them into a disposable tooling environment under ignored `Logs`; this leaves global Python and Unity packages unchanged.
 
 ```powershell
 python tools/project_structure.py
 python tools/project_structure.py --json
-python -m unittest discover -s tools/tests -v
+python -m venv Logs/ToolingTests/venv
+.\Logs\ToolingTests\venv\Scripts\python.exe -m pip install -r tools/requirements-test.txt
+.\Logs\ToolingTests\venv\Scripts\python.exe -m unittest discover -s tools/tests -p 'test_*.py' -v
 ```
 
 The read-only audit checks required folders, asset and directory metadata, GUID uniqueness, the four existing assembly contracts, local package paths, and the seven enabled scenes with their metadata identities. It returns exit code 1 for validation errors. Use `--root 'C:/path/to/copy'` to inspect a separate project. Tests create disposable filesystem fixtures; they do not run Unity or use player saves.
@@ -25,6 +27,8 @@ python tools/ui-art/build_ui_prefabs.py --validate-only
 ```
 
 These are static checks. Generation, migration `--apply`/`--retire`, and scene-surface authoring are separate explicit operations; read their ownership and preservation contracts before using them. Keep the immutable migration inventory and historical receipts intact.
+
+The [Battle tooling](battle-ui/README.md) checks the current 2x2 equipped-card layout, native gameplay bindings and produced monster sprites. Its retired `apply_reference_scene.py` entry point is read-only: compatible scenes return `already-current`, while unsupported scenes fail without writing. Author scene changes only with an explicit native builder in a disposable validation project.
 
 The legacy migration audit currently reports pre-existing LFS/provenance inventory mismatches. See [the structure setup verification record](../docs/project-structure.md#structure-setup-verification-2026-10-23) for the exact scope. This does not affect the new structure audit or change the migration's refusal rules.
 

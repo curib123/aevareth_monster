@@ -154,6 +154,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(label.text, Is.EqualTo(battle.Skills[i].DisplayName));
                 }
                 var screen = InScene<BattleScreen>(scene).Single();
+                screen.PreparePresentation(AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                    "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset"));
                 var content = screen.transform.Find("Portrait Content");
                 Assert.That(Managed(screen, "_background"), Is.SameAs(InScene<Image>(scene).Single(image => image.name == "Battle Environment")));
                 Assert.That(Managed(screen, "_enemyName"), Is.SameAs(content.Find("EnemyName").GetComponent<Text>()));

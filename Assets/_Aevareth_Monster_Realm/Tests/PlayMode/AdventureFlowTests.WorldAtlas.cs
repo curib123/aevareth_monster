@@ -228,6 +228,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.VisitNode(map,guardian.Id,0),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
             Assert.That(session.ResolveEncounter(true,false),Is.True,session.LastError);
             Assert.That(session.PendingWorldUnlock(WorldMaps()),Is.Not.Null);
+            // The notice fixture starts at a settled view. Resuming interrupted automatic
+            // framing is covered separately; it must not look like a cancel-induced camera write.
+            var field=SceneComponent<AdventureFieldView>();
+            field.EndTravel();field.FocusNode(guardian.Id,true);
+            Vector2 settled=field.Scroll.content.anchoredPosition;
+            yield return null;
+            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(settled),"Settle automatic framing before sealing the unlock notice.");
             screen.enabled=false; yield return null;
             screen.enabled=true; yield return null;
             Assert.That(screen.IsWorldUnlockOpen,Is.True);

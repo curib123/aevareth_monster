@@ -522,8 +522,8 @@ namespace Aevareth.UI
 
         private void DestroyOwnedUi()
         {
-            if (_overlay != null) DestroyObject(_overlay.gameObject);
-            if (_launch != null && _ownsLaunch) DestroyObject(_launch.gameObject);
+            if (_overlay != null) DestroyOwnedObject(_overlay.gameObject);
+            if (_launch != null && _ownsLaunch) DestroyOwnedObject(_launch.gameObject);
             _overlay = _safeRoot = _frame = null;
             _modal = null;
             _launch = null;
@@ -531,7 +531,7 @@ namespace Aevareth.UI
             _ownsLaunch = false;
         }
 
-        private static void DestroyObject(Object value)
+        private static void DestroyOwnedObject(Object value)
         {
             if (Application.isPlaying) Destroy(value);
             else DestroyImmediate(value);

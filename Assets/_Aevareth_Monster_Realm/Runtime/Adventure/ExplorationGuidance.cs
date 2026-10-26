@@ -68,9 +68,22 @@ namespace Aevareth.Adventure
             return ids.Count;
         }
 
-        private static bool FreshEvent(WorldSession session, MapDefinition map, MapNodeDefinition node) =>
-            session.HasNodeEvent(map, node) && (!session.Progress.HasCompleted(map.Id, node.Id) ||
-                session.GetActiveStoryPhase(map, node) != null);
+        private static bool FreshEvent(WorldSession session, MapDefinition map, MapNodeDefinition node)
+        {
+            var activity = session.GetAdventureActivity(map, node);
+            if (activity != null)
+            {
+                if (session.IsAdventureComplete(activity.Id) || activity.Postgame && !session.PostgameUnlocked ||
+                    !PostgameRules.HasFlags(session.Progress, activity.RequiredFlags)) return false;
+                foreach (var choice in activity.Choices ?? Array.Empty<AdventureChoice>())
+                    if (choice != null && choice.Correct && PostgameRules.HasFlags(session.Progress, choice.RequiredFlags)) return true;
+                return false;
+            }
+            return session.HasNodeEvent(map, node) && (!session.Progress.HasCompleted(map.Id, node.Id) ||
+                session.GetActiveStoryPhase(map, node) != null ||
+                (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Portal) &&
+                !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) && !session.Progress.HasStoryFlag(node.GrantedStoryFlag));
+        }
         private static bool Connected(MapNodeDefinition node, string id) =>
             node.NeighborNodeIds != null && Array.IndexOf(node.NeighborNodeIds, id) >= 0;
     }

@@ -2,12 +2,14 @@ using UnityEngine;
 
 namespace Aevareth.UI
 {
-    /// <summary>One bounded UI voice. A newer cue replaces the previous cue.</summary>
+    /// <summary>One bounded UI voice. Accepted results finish before incidental navigation cues.</summary>
     [DisallowMultipleComponent]
     public sealed class AevarethUiAudio : MonoBehaviour
     {
         [SerializeField] private AevarethUiTheme _theme;
         [SerializeField, HideInInspector] private AudioSource _voice;
+        private int _priority;
+        private float _protectedUntil;
 
         public void Configure(AevarethUiTheme theme)
         {
@@ -25,8 +27,12 @@ namespace Aevareth.UI
 
             AudioClip clip = _theme != null ? _theme.FindCue(id) : null;
             if (clip == null) return;
+            int priority = CuePriority(id);
+            if (_voice.clip != null && Time.unscaledTime < _protectedUntil && priority < _priority) return;
             _voice.Stop();
             _voice.clip = clip;
+            _priority = priority;
+            _protectedUntil = Time.unscaledTime + clip.length;
             _voice.Play();
         }
 
@@ -39,6 +45,8 @@ namespace Aevareth.UI
             {
                 _voice.Stop();
                 _voice.clip = null;
+                _priority = 0;
+                _protectedUntil = 0f;
             }
         }
 
@@ -62,6 +70,20 @@ namespace Aevareth.UI
             if (_voice == null) return;
             _voice.Stop();
             _voice.clip = null;
+            _priority = 0;
+            _protectedUntil = 0f;
+        }
+
+        private static int CuePriority(string id)
+        {
+            switch (id)
+            {
+                case "ui_error": return 3;
+                case "ui_victory": case "ui_defeat": case "ui_capture_success": case "ui_capture_failure":
+                case "ui_levelup": case "ui_quest": case "ui_purchase": case "ui_notification": return 2;
+                case "ui_confirm": case "ui_item": case "ui_skill": case "ui_locked": return 1;
+                default: return 0;
+            }
         }
 
         private void OnDestroy()

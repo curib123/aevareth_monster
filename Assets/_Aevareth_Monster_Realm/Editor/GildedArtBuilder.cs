@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
@@ -66,7 +67,36 @@ namespace Aevareth.Editor
             importer.mipmapEnabled = false; importer.alphaIsTransparency = true;
             importer.maxTextureSize = 4096; importer.npotScale=TextureImporterNPOTScale.None; importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.filterMode = FilterMode.Bilinear; importer.wrapMode = TextureWrapMode.Clamp;
-            importer.spritesheet = slices;
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            if (provider == null) throw new InvalidOperationException("Missing sprite data provider: " + path);
+            provider.InitSpriteEditorDataProvider();
+            var existing = provider.GetSpriteRects().ToDictionary(sprite => sprite.name);
+            var names = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            var nameIds = names.GetNameFileIdPairs().ToList();
+            var regions = new SpriteRect[slices.Length];
+            for (int i = 0; i < slices.Length; i++)
+            {
+                SpriteMetaData slice = slices[i];
+                // Reuse each region and its name/file-ID mapping so authored references survive reimport.
+                if (!existing.TryGetValue(slice.name, out var region))
+                {
+                    var previousName = nameIds.FirstOrDefault(pair => pair.name == slice.name);
+                    region = new SpriteRect { name = slice.name,
+                        spriteID = previousName != null ? previousName.GetFileGUID() : GUID.Generate() };
+                }
+                region.rect = slice.rect;
+                region.pivot = slice.pivot;
+                region.alignment = (SpriteAlignment)slice.alignment;
+                region.border = slice.border;
+                regions[i] = region;
+                if (!nameIds.Any(pair => pair.name == slice.name))
+                    nameIds.Add(new SpriteNameFileIdPair(slice.name, region.spriteID));
+            }
+            provider.SetSpriteRects(regions);
+            names.SetNameFileIdPairs(nameIds);
+            provider.Apply();
             importer.SaveAndReimport();
         }
         internal static Image Surface(string name, Transform parent, string border = "PanelBorder", bool primary = false)

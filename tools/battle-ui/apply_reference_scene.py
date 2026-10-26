@@ -1,193 +1,216 @@
 #!/usr/bin/env python3
-"""Apply the approved battle layout without regenerating scene IDs or game bindings.
+"""Read-only compatibility guard for the retired Python Battle scene migration.
 
-The Unity builder remains the native authoring path. This bounded migration updates
-the delivered scene when the Editor is unavailable and is safe to run repeatedly.
+The approved native UI has since gained shared 2x2 skill cards, persistent turn
+feedback and item actions. Reapplying the former single-row migration would undo
+those features. Compatible scenes are explicitly left untouched; every other
+input is rejected. Use explicit Unity builders in an isolated validation project
+for authoring. This module intentionally has no scene-writing API.
 """
 from pathlib import Path
-import copy
 import json
 import re
-import uuid
-import yaml
-from build_reference_assets import ROOT, DEST, NAMESPACE, guid
 
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
 SCENE = ROOT / 'Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity'
+CONTRACT = Path(__file__).with_name('reference-scene-contract.json')
 
 
 class Scene:
-    def __init__(self):
-        text = SCENE.read_text()
+    def __init__(self, path=None):
+        text = (path or SCENE).read_text(encoding='utf-8-sig')
         self.header = text[:text.index('--- !u!')]
-        self.blocks = {}; self.original = {}; self.types = {}; self.order = []
+        self.blocks = {}
+        self.types = {}
+        self.order = []
         for kind, identity, body in re.findall(r'--- !u!(\d+) &(-?\d+)\n(.*?)(?=--- !u!|\Z)', text, re.S):
-            identity = int(identity); self.order.append(identity); self.types[identity] = int(kind)
-            self.original[identity] = body
-            self.blocks[identity] = yaml.safe_load(body)
-        self.snapshot = copy.deepcopy(self.blocks)
+            identity = int(identity)
+            if identity in self.blocks:
+                raise ValueError(f'duplicate Unity document ID {identity}')
+            data = yaml.safe_load(body)
+            if not isinstance(data, dict) or len(data) != 1:
+                raise ValueError(f'invalid Unity document {identity}')
+            self.order.append(identity)
+            self.types[identity] = int(kind)
+            self.blocks[identity] = data
+        if not self.blocks:
+            raise ValueError('no Unity documents')
 
     def body(self, identity):
         return next(iter(self.blocks[identity].values()))
 
     def go(self, name, parent=None):
-        matches = [identity for identity in self.order if self.types[identity] == 1 and self.body(identity).get('m_Name') == name]
+        matches = [identity for identity in self.order if self.types[identity] == 1
+                   and self.body(identity).get('m_Name') == name]
         if parent is not None:
-            matches = [identity for identity in matches if self.body(self.rect(identity))['m_Father']['fileID'] == parent]
-        assert len(matches) == 1, (name, parent, matches)
+            matches = [identity for identity in matches
+                       if self.body(self.rect(identity))['m_Father']['fileID'] == parent]
+        if len(matches) != 1:
+            raise ValueError(f'expected one {name!r}, found {len(matches)}')
         return matches[0]
 
     def rect(self, go):
-        return next(entry['component']['fileID'] for entry in self.body(go)['m_Component']
-                    if self.types[entry['component']['fileID']] == 224)
+        return self._one_component(go, lambda identity: self.types[identity] == 224, 'RectTransform')
 
     def component(self, go, key):
-        return next(entry['component']['fileID'] for entry in self.body(go)['m_Component']
-                    if key in self.body(entry['component']['fileID']))
+        return self._one_component(go, lambda identity: key in self.body(identity), key)
 
-    def identity(self, name):
-        value = 2000000000 + int(uuid.uuid5(NAMESPACE, name).hex[:7], 16)
-        return value
+    def class_component(self, class_name, go=None):
+        identities = self.order if go is None else [entry['component']['fileID']
+                                                    for entry in self.body(go)['m_Component']]
+        matches = [identity for identity in identities
+                   if self.body(identity).get('m_EditorClassIdentifier', '').split('::')[-1] == class_name]
+        if len(matches) != 1:
+            raise ValueError(f'expected one {class_name}, found {len(matches)}')
+        return matches[0]
 
-    def add(self, kind, identity, data):
-        if identity not in self.blocks:
-            self.types[identity] = kind; self.order.append(identity); self.blocks[identity] = data
-        return identity
+    def _one_component(self, go, predicate, description):
+        matches = [entry['component']['fileID'] for entry in self.body(go)['m_Component']
+                   if predicate(entry['component']['fileID'])]
+        if len(matches) != 1:
+            raise ValueError(f'expected one {description} on {self.body(go)["m_Name"]}')
+        return matches[0]
 
-    def place(self, go, x, y, width, height):
-        rect = self.body(self.rect(go))
-        rect.update(m_AnchorMin={'x': 0, 'y': 0}, m_AnchorMax={'x': 0, 'y': 0},
-            m_Pivot={'x': .5, 'y': .5}, m_AnchoredPosition={'x': x, 'y': y}, m_SizeDelta={'x': width, 'y': height})
+    def active_in_hierarchy(self, go):
+        visited = set()
+        while go:
+            if go in visited:
+                raise ValueError('cyclic UI hierarchy')
+            visited.add(go)
+            if not self.body(go)['m_IsActive']:
+                return False
+            parent = self.body(self.rect(go))['m_Father']['fileID']
+            go = self.body(parent)['m_GameObject']['fileID'] if parent else 0
+        return True
 
-    def image(self, go, asset, enabled=1):
-        image = self.body(self.component(go, 'm_Sprite'))
-        image.update(m_Sprite={'fileID': 21300000, 'guid': guid(DEST / (asset + '.png')), 'type': 3},
-                     m_Enabled=enabled, m_Color={'r': 1, 'g': 1, 'b': 1, 'a': 1},
-                     m_Type=1, m_PixelsPerUnitMultiplier=1)
 
-    def new_rect(self, name, parent, image_asset=None):
-        go_id, rect_id = self.identity(name + '/go'), self.identity(name + '/rect')
-        go = copy.deepcopy(self.body(self.go('Portrait Content')))
-        go.update(m_Name=name.split('/')[-1], m_Component=[{'component': {'fileID': rect_id}}], m_IsActive=1)
-        rect = copy.deepcopy(self.body(self.rect(self.go('Portrait Content'))))
-        rect.update(m_GameObject={'fileID': go_id}, m_Father={'fileID': parent}, m_Children=[],
-            m_LocalRotation={'x': 0, 'y': 0, 'z': 0, 'w': 1}, m_LocalScale={'x': 1, 'y': 1, 'z': 1},
-            m_AnchorMin={'x': 0, 'y': 0}, m_AnchorMax={'x': 1, 'y': 1},
-            m_AnchoredPosition={'x': 0, 'y': 0}, m_SizeDelta={'x': 0, 'y': 0}, m_Pivot={'x': .5, 'y': .5})
-        self.add(1, go_id, {'GameObject': go}); self.add(224, rect_id, {'RectTransform': rect})
-        if {'fileID': rect_id} not in self.body(parent)['m_Children']:
-            self.body(parent)['m_Children'].append({'fileID': rect_id})
-        if image_asset is not None:
-            template = self.go('Enemy HP Track')
-            for key, kind, label in [('m_Sprite', 114, 'MonoBehaviour'), ('m_CullTransparentMesh', 222, 'CanvasRenderer')]:
-                original_id = self.component(template, key)
-                identity = self.identity(name + '/' + label)
-                data = copy.deepcopy(self.body(original_id)); data['m_GameObject'] = {'fileID': go_id}
-                self.add(kind, identity, {label: data})
-                if {'component': {'fileID': identity}} not in self.body(go_id)['m_Component']:
-                    self.body(go_id)['m_Component'].append({'component': {'fileID': identity}})
-            self.image(go_id, image_asset)
-            image = self.body(self.component(go_id, 'm_Sprite'))
-            image.update(m_Type=0, m_PreserveAspect=1, m_RaycastTarget=0)
-        return go_id, rect_id
+def validate_current(scene):
+    """Validate semantic bindings and supported presentation without mutating input."""
+    contract = json.loads(CONTRACT.read_text(encoding='utf-8-sig'))
 
-    def write(self):
-        chunks = [self.header]
-        for identity in self.order:
-            chunks.append(f'--- !u!{self.types[identity]} &{identity}\n')
-            if self.blocks[identity] == self.snapshot.get(identity): chunks.append(self.original[identity])
-            else: chunks.append(yaml.safe_dump(self.blocks[identity], sort_keys=False, allow_unicode=True, width=200))
-        SCENE.write_text(''.join(chunks))
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+
+    def target(specification):
+        name, component = specification
+        go = scene.go(name)
+        if component == 'GameObject':
+            return go
+        if component == 'RectTransform':
+            return scene.rect(go)
+        return scene.class_component(component, go)
+
+    def check_references(value):
+        if isinstance(value, dict):
+            if 'fileID' in value and 'guid' not in value:
+                identity = value['fileID']
+                require(identity == 0 or identity in scene.blocks, f'broken internal reference {identity}')
+            for child in value.values():
+                check_references(child)
+        elif isinstance(value, list):
+            for child in value:
+                check_references(child)
+
+    check_references(scene.blocks)
+    runtime = ROOT / 'Assets/_Aevareth_Monster_Realm/Runtime'
+    native_classes = set(contract['bindings']) | {
+        'Aevareth.UI.BattleSkillCardView', 'Aevareth.UI.SkillCardPanel', 'Aevareth.UI.SkillArtworkView'}
+    for class_name in native_classes:
+        sources = list(runtime.rglob(class_name.split('.')[-1] + '.cs.meta'))
+        require(len(sources) == 1, f'{class_name} source metadata is missing or ambiguous')
+        expected_guid = re.search(r'^guid: ([0-9a-f]{32})$', sources[0].read_text(), re.M)
+        require(expected_guid is not None, f'{class_name} source GUID is invalid')
+        for identity in scene.order:
+            component = scene.body(identity)
+            if component.get('m_EditorClassIdentifier', '').split('::')[-1] == class_name:
+                require(component['m_Script']['guid'] == expected_guid[1], f'{class_name} script identity')
+                require(component['m_Enabled'] == 1, f'{class_name} behavior is disabled')
+                host = component['m_GameObject']['fileID']
+                require(host != 0 and scene.types[host] == 1 and scene.active_in_hierarchy(host),
+                        f'{class_name} behavior host is missing or inactive')
+    for class_name, fields in contract['bindings'].items():
+        component = scene.body(scene.class_component(class_name))
+        for field, specification in fields.items():
+            require(component[field] == {'fileID': target(specification)}, f'{class_name}.{field} binding')
+
+    panel = scene.body(scene.class_component('Aevareth.UI.BattleSkillPanel'))
+    require(panel['_inline'] == 1, 'equipped skills must remain inline')
+    for field, specifications in contract['slotBindings'].items():
+        require(panel[field] == [{'fileID': target(specification)} for specification in specifications],
+                f'ordered unique skill slots: {field}')
+
+    names = contract['skillSlots']
+    parent = scene.rect(scene.go('Battle Skill Panel'))
+    bounds = scene.body(parent)['m_SizeDelta']
+    rects = [scene.body(scene.rect(scene.go(name))) for name in names]
+    sizes = {(rect['m_SizeDelta']['x'], rect['m_SizeDelta']['y']) for rect in rects}
+    require(len(sizes) == 1, 'skill cards need equal sizes')
+    width, height = next(iter(sizes))
+    require(width > 0 and height > 0, 'skill cards need positive sizes')
+    points = [(rect['m_AnchoredPosition']['x'], rect['m_AnchoredPosition']['y']) for rect in rects]
+    xs, ys = sorted({point[0] for point in points}), sorted({point[1] for point in points}, reverse=True)
+    require(len(xs) == 2 and len(ys) == 2 and points == [(x, y) for y in ys for x in xs],
+            'skill cards need the approved row-major 2x2 layout')
+    require(xs[1] - xs[0] > width and ys[0] - ys[1] > height, 'skill cards overlap')
+    for rect, (x, y) in zip(rects, points):
+        require(rect['m_Father'] == {'fileID': parent}, 'skill card parent')
+        require(rect['m_AnchorMin'] == rect['m_AnchorMax'] == {'x': 0, 'y': 0}
+                and rect['m_Pivot'] == {'x': .5, 'y': .5}
+                and rect['m_LocalScale'] == {'x': 1, 'y': 1, 'z': 1}, 'unsupported skill card transform')
+        require(0 <= x - width / 2 and x + width / 2 <= bounds['x']
+                and 0 <= y - height / 2 and y + height / 2 <= bounds['y'], 'skill card outside panel')
+
+    for name in contract['visibleObjects'] + names:
+        require(scene.active_in_hierarchy(scene.go(name)), f'{name} must be visible')
+    for name in contract['hiddenObjects']:
+        require(not scene.body(scene.go(name))['m_IsActive'], f'{name} must remain retired')
+
+    for name in names + contract['actionButtons']:
+        go = scene.go(name)
+        button = scene.body(scene.class_component('UnityEngine.UI.Button', go))
+        graphic = scene.body(button['m_TargetGraphic']['fileID'])
+        require(button['m_Enabled'] and button['m_Interactable'], f'{name} cannot receive input')
+        require(graphic['m_GameObject'] == {'fileID': go} and graphic['m_Enabled']
+                and graphic['m_RaycastTarget'], f'{name} lacks a pointer target')
+        require(not button['m_OnClick']['m_PersistentCalls']['m_Calls'],
+                f'{name} must use the authoritative runtime listener')
+
+    for name in names:
+        go = scene.go(name)
+        card = scene.body(scene.class_component('Aevareth.UI.SkillCardPanel', go))
+        for field in ['_title', '_uses', '_icon', '_artwork']:
+            child = scene.body(card[field]['fileID'])
+            child_go = child['m_GameObject']['fileID']
+            # Empty authored rune Images are enabled by SkillArtworkView.Show
+            # after an actual equipped move supplies its sprite.
+            require(scene.active_in_hierarchy(child_go) and (field == '_icon' or child['m_Enabled']),
+                    f'{name}{field} is hidden')
+            if 'm_RaycastTarget' in child:
+                require(not child['m_RaycastTarget'], f'{name}{field} blocks card input')
+        artwork = scene.body(card['_artwork']['fileID'])
+        require(artwork['_icon'] == card['_icon'], f'{name} artwork icon binding')
+
+    event_system = scene.body(scene.class_component('UnityEngine.EventSystems.EventSystem'))
+    raycaster = scene.body(scene.class_component('UnityEngine.UI.GraphicRaycaster'))
+    require(event_system['m_Enabled'] and event_system['m_sendNavigationEvents'] and raycaster['m_Enabled'],
+            'pointer/controller event dispatch is disabled')
+    require(event_system['m_FirstSelected']['fileID'] in [scene.go(name) for name in names],
+            'initial selection is not an equipped skill')
 
 
 def main():
-    scene = Scene(); content = scene.rect(scene.go('Portrait Content'))
-    hidden = ['Enemy Status Panel', 'Player Status Panel', 'Battle Control Shade', 'Battle Atmosphere',
-        'BattleLocation', 'EncounterType', 'BattleSoundButton', 'BattleMotionButton', 'EnemyBattleStatus',
-        'PlayerBattleStatus', 'Battle Message Panel', 'BattleMessage', 'BattleSkillTitle', 'BattleSkillEnergy', 'BattleSkillHint']
-    for name in hidden: scene.body(scene.go(name))['m_IsActive'] = 0
-    for name in ['Battle Environment', 'Battle Stage Environment']:
-        scene.body(scene.component(scene.go(name), 'm_Sprite'))['m_Color'] = {'r': 1, 'g': 1, 'b': 1, 'a': 1}
-    arena = scene.go('Battle Arena'); scene.place(arena, 540, 960, 1080, 1920)
-    scene.body(scene.rect(arena))['m_LocalScale'] = {'x': 1, 'y': 1, 'z': 1}
-    for name, x, y, w, h in [('EnemyName',540,1618,760,54), ('Enemy HP Track',540,1567,680,44),
-        ('EnemyHp',810,1521,150,40), ('PlayerName',540,610,760,54),
-        ('Player HP Track',473,557,550,44), ('PlayerHp',810,557,150,40),
-        ('BattleCaptureButton',288,140,474,132), ('BattleRetreatButton',792,140,474,132),
-        ('Battle Skill Panel',540,376,984,232)]:
-        scene.place(scene.go(name),x,y,w,h)
-    panel = scene.go('Battle Skill Panel')
-    face = scene.body(scene.component(panel,'m_Sprite')); face['m_Enabled'] = 0; face['m_RaycastTarget'] = 0
-    manifest = json.loads((ROOT / 'tools/battle-ui/skill-artwork-manifest.json').read_text())
-    by_name = {entry['displayName']: entry['skillId'] for entry in manifest['assets']}
-    for i in range(4):
-        card = scene.go('BattleMoveButton'+str(i)); rect = scene.rect(card)
-        scene.place(card,116.25+i*250.5,116,232.5,232)
-        scene.image(card,'card_land')
-        button = scene.body(scene.component(card,'m_OnClick'))
-        button['m_TargetGraphic'] = {'fileID':scene.component(card,'m_Sprite')}; button['m_Transition'] = 1
-        for state in button['m_SpriteState']: button['m_SpriteState'][state] = {'fileID':0}
-        rune = scene.go('Skill Rune',rect)
-        label = scene.go('BattleMoveLabel'+str(i),rect)
-        label_text = scene.body(scene.component(label,'m_FontData'))['m_Text']
-        skill = by_name.get(label_text,'grass-leaf-dart')
-        scene.image(rune,'Skills/'+skill)
-        img = scene.body(scene.component(rune,'m_Sprite')); img['m_Type']=0; img['m_PreserveAspect']=1; img['m_RaycastTarget']=0
-        for name,x,y,w,h in [('Skill Rune',116.25,147,178,154), ('BattleMoveLabel'+str(i),116.25,62,218.5,40),
-                             ('SkillCost',116.25,29,212.5,33), ('SkillAvailability',116.25,204,208.5,26)]:
-            scene.place(scene.go(name,rect),x,y,w,h)
-        for name in ['SkillMetadata','SkillEffect','SkillAffinity','Element Accent','SkillAvailability']:
-            scene.body(scene.go(name,rect))['m_IsActive'] = 0
-        for candidate in scene.body(rect)['m_Children']:
-            child = scene.body(candidate['fileID'])['m_GameObject']['fileID']
-            if child in (rune,label): continue
-            try:
-                image = scene.body(scene.component(child,'m_Sprite')); image['m_Enabled']=0
-            except StopIteration: pass
-        nav=button['m_Navigation']; nav.update(m_Mode=4, m_SelectOnUp={'fileID':0},
-            m_SelectOnLeft={'fileID':scene.component(scene.go('BattleMoveButton'+str((i+3)%4)),'m_OnClick')},
-            m_SelectOnRight={'fileID':scene.component(scene.go('BattleMoveButton'+str((i+1)%4)),'m_OnClick')},
-            m_SelectOnDown={'fileID':scene.component(scene.go('BattleCaptureButton' if i<2 else 'BattleRetreatButton'),'m_OnClick')})
-    for prefix in ['Enemy','Player']:
-        track=scene.go(prefix+' HP Track'); track_rect=scene.rect(track); scene.image(track,'hp_track')
-        fill=scene.go(prefix+' HP Fill'); fill_rect=scene.rect(fill)
-        interior,inner_rect=scene.new_rect(prefix+'/HP Interior',track_rect)
-        scene.body(inner_rect)['m_SizeDelta']={'x':-52,'y':-20}
-        children=scene.body(track_rect)['m_Children']; children[:]=[entry for entry in children if entry['fileID']!=fill_rect]
-        scene.body(inner_rect)['m_Children']=[{'fileID':fill_rect}]
-        props=scene.body(fill_rect); props['m_Father']={'fileID':inner_rect}
-        props['m_AnchorMin']={'x':0,'y':0}; props['m_AnchoredPosition']={'x':0,'y':0}; props['m_SizeDelta']={'x':0,'y':0}
-        scene.image(fill,'hp_fill')
-    for action in ['capture','retreat']:
-        go=scene.go('Battle'+action.title()+'Button'); parent=scene.rect(go); scene.image(go,'button_'+action)
-        button=scene.body(scene.component(go,'m_OnClick')); button['m_TargetGraphic']={'fileID':scene.component(go,'m_Sprite')}; button['m_Transition']=1
-        for state in button['m_SpriteState']: button['m_SpriteState'][state]={'fileID':0}
-        icon,icon_rect=scene.new_rect(action+'/Reference Action Icon',parent,'icon_'+action)
-        scene.body(icon_rect).update(m_AnchorMin={'x':.145,'y':.5},m_AnchorMax={'x':.145,'y':.5},m_SizeDelta={'x':58,'y':58})
-        for candidate in scene.body(parent)['m_Children']:
-            child=scene.body(candidate['fileID'])['m_GameObject']['fileID']
-            try:
-                image=scene.body(scene.component(child,'m_Sprite'))
-                if child!=icon: image['m_Enabled']=0
-            except StopIteration: pass
-            try:
-                scene.component(child,'m_FontData')
-                scene.body(scene.rect(child)).update(m_AnchorMin={'x':.24,'y':.12},m_AnchorMax={'x':.96,'y':.88},
-                    m_AnchoredPosition={'x':0,'y':0},m_SizeDelta={'x':0,'y':0})
-            except StopIteration: pass
-    for identity in scene.order:
-        if scene.types[identity]!=114: continue
-        data=scene.body(identity)
-        if 'm_FontData' not in data: continue
-        name=scene.body(data['m_GameObject']['fileID'])['m_Name']
-        size=36 if name in ('EnemyName','PlayerName') else 31 if name in ('EnemyHp','PlayerHp') else 28 if name.startswith('BattleMoveLabel') else 26 if name=='SkillCost' else None
-        parent=scene.body(scene.rect(data['m_GameObject']['fileID']))['m_Father']['fileID']
-        if parent in (scene.rect(scene.go('BattleCaptureButton')),scene.rect(scene.go('BattleRetreatButton'))): size=38
-        if size is None: continue
-        font=data['m_FontData']; font.update(m_Font={'fileID':12800000,'guid':guid(DEST/'BattleSerif.ttf'),'type':3},
-            m_FontSize=size,m_FontStyle=1 if size in (36,38) else 0,m_BestFit=1,m_MinSize=max(20,size-5),m_MaxSize=size,m_Alignment=4)
-        data['m_Color']={'r':1,'g':1,'b':1,'a':1}; data['m_RaycastTarget']=0
-    scene.write()
-    print(json.dumps({'scene':'Battle','singleRowCards':4,'preservedExistingObjectIds':len(scene.snapshot),'addedPresentationObjects':len(scene.blocks)-len(scene.snapshot)}))
+    try:
+        scene = Scene()
+        validate_current(scene)
+    except (KeyError, IndexError, TypeError, ValueError, yaml.YAMLError) as error:
+        raise ValueError(f'Unsupported Battle scene: {error}. Use the explicit isolated Unity builder '
+                         'workflow; this retired Python migration will not write scene files.') from error
+    print(json.dumps({'scene': 'Battle', 'status': 'already-current', 'modified': False,
+                      'skillCards': 4, 'layout': '2x2'}))
 
 
-if __name__=='__main__': main()
+if __name__ == '__main__':
+    main()

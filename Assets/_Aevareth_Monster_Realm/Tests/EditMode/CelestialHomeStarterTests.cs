@@ -50,7 +50,7 @@ namespace Aevareth.Tests.EditMode
             var navigation = canvas.GetComponentsInChildren<MonoBehaviour>(true).FirstOrDefault(c => c != null && c.GetType().Name == "CelestialNavigation");
             Assert.That(navigation, Is.Not.Null);
             var home = navigation.GetComponentsInChildren<Button>(true).Single(b => b.name == "HomeButton");
-            var events = Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>();
+            var events = Object.FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>();
             Assert.That(events, Is.Not.Null, "The authored scene retains its native EventSystem.");
             events.SetSelectedGameObject(home.gameObject);
             navigation.GetType().GetMethod("SetActiveDestination").Invoke(navigation, new object[] { 2 });

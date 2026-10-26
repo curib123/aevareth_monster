@@ -296,17 +296,12 @@ namespace Aevareth.Tests.EditMode
                 JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(original), restored);
                 Populate(restored, mesh);
 
-                Assert.That(mesh.vertexCount, Is.GreaterThan(200));
-                foreach (Vector3 vertex in mesh.vertices)
-                {
-                    float distanceFromHorizontal = Vector2.Distance(vertex,
-                        new Vector2(Mathf.Clamp(vertex.x, 100f, 300f), 100f));
-                    float distanceFromVertical = Vector2.Distance(vertex,
-                        new Vector2(300f, Mathf.Clamp(vertex.y, 100f, 500f)));
-                    Assert.That(Mathf.Min(distanceFromHorizontal, distanceFromVertical), Is.LessThan(6.5f),
-                        "Every route dot must stay on the serialized terrain trace.");
-                }
-                Assert.That(mesh.bounds.max.y, Is.GreaterThan(470f));
+                var restoredPath = (Vector2[])typeof(MapRouteGraphic)
+                    .GetField("_path", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(restored);
+                Assert.That(restoredPath, Is.EqualTo(new[] {
+                    new Vector2(100f, 100f), new Vector2(300f, 100f), new Vector2(300f, 500f) }));
+                Assert.That(mesh.vertexCount, Is.Zero,
+                    "Retained route metadata must not bring the retired dotted overlay back.");
                 Assert.That(restored.raycastTarget, Is.False);
             }
             finally

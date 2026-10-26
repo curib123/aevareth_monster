@@ -55,18 +55,6 @@ namespace Aevareth.Editor
                 new Vector2(680,1500)
             };
             var nodes = new WorldSelectionNodeView[maps.Length];
-            for (int i = 0; i + 1 < maps.Length; i++)
-            {
-                Vector2 from = positions[i], to = positions[i + 1];
-                from += new Vector2(96f, -88f);
-                to += new Vector2(96f, -88f);
-                var path = new Vector2[25];
-                for (int j = 0; j < path.Length; j++) path[j] = MapRoutePath.Evaluate(from, to, (float)j / (path.Length - 1));
-                RectTransform routeRoot = CreateRect("Golden World Trail " + (i + 1), content);
-                routeRoot.sizeDelta = content.sizeDelta;
-                var route = routeRoot.gameObject.AddComponent<MapRouteGraphic>();
-                route.Configure(path, new Color(1f, 0.79f, 0.36f, 0.88f));
-            }
             for (int i = 0; i < maps.Length; i++)
                 nodes[i] = BuildWorldNode(content, maps[i], positions[i], i);
 

@@ -799,19 +799,6 @@ namespace Aevareth.UI
                 _background.preserveAspect = false;
             }
             MapNodeDefinition current = FindCurrentNode();
-            for (int i = 0; i < _currentMap.Nodes.Length; i++)
-            {
-                MapNodeDefinition node = _currentMap.Nodes[i];
-                if (node == null || node.NeighborNodeIds == null) continue;
-                foreach (string neighborId in node.NeighborNodeIds)
-                {
-                    MapNodeDefinition neighbor = FindNode(neighborId);
-                    if (neighbor != null && string.CompareOrdinal(node.Id, neighbor.Id) < 0 &&
-                        HasNeighbor(neighbor, node.Id))
-                        DrawTrail(MapRoutePath.Resolve(_currentMap, node, neighbor, new Vector2(1080f, height)),
-                            IsCompleted(node) && IsCompleted(neighbor));
-                }
-            }
             MapNodeView focused = null;
             foreach (MapNodeDefinition node in _currentMap.Nodes)
             {
@@ -836,17 +823,6 @@ namespace Aevareth.UI
                 Button button = focused.GetComponentInChildren<Button>();
                 if (button != null) EventSystem.current.SetSelectedGameObject(button.gameObject);
             }
-        }
-
-        private void DrawTrail(Vector2[] path, bool completed)
-        {
-            var route = new GameObject("Winding Route", typeof(RectTransform), typeof(CanvasRenderer), typeof(MapRouteGraphic));
-            route.layer = gameObject.layer;
-            route.transform.SetParent(_routeLayer, false);
-            var graphic = route.GetComponent<MapRouteGraphic>();
-            graphic.rectTransform.sizeDelta = new Vector2(1080f, _routeHeight);
-            graphic.Configure(path, completed ? new Color(1f, 0.83f, 0.49f, 0.92f)
-                : new Color(1f, 0.97f, 0.82f, 0.94f));
         }
 
         private Vector2 NodePosition(MapNodeDefinition node, float height)

@@ -266,7 +266,7 @@ namespace Aevareth.Editor
                 Set(layoutFields, "_modalPanel", modalPanel.rectTransform);
                 layoutFields.ApplyModifiedPropertiesWithoutUndo();
 
-                EventSystem events = UnityEngine.Object.FindFirstObjectByType<EventSystem>();
+                EventSystem events = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = worldSelection.GetComponentsInChildren<Button>(true)
                     .First(button => button.name == "WorldNode_" + maps[0].Id).gameObject;
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();

@@ -77,6 +77,29 @@ namespace Aevareth.UI
         public BattleState State => _battle;
         public bool ReducedMotion => _cinematicPlayer != null && _cinematicPlayer.ReducedMotion;
 
+        /// <summary>Recovers the fullscreen painting in legacy/partially authored scenes without rewriting the saved scene.</summary>
+        public void PreparePresentation(MapDefinition map)
+        {
+            if (_background == null)
+            {
+                var existing = transform.Find("Battle Environment");
+                _background = existing != null ? existing.GetComponent<Image>() : null;
+                if (_background == null)
+                {
+                    var root = new GameObject("Battle Environment", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                    root.layer = gameObject.layer;
+                    root.transform.SetParent(transform, false);
+                    _background = root.GetComponent<Image>();
+                }
+            }
+            _background.transform.SetAsFirstSibling();
+            _background.color = Color.white;
+            _background.raycastTarget = false;
+            if (map != null && map.BattleArt != null) _background.sprite = map.BattleArt;
+            _background.enabled = _background.sprite != null;
+            if (TryGetComponent<PortraitFrame>(out var frame)) frame.UseBackground(_background.rectTransform);
+        }
+
         private void OnEnable()
         {
             if (!Application.isPlaying) return;
@@ -194,9 +217,7 @@ namespace Aevareth.UI
             // Discovery starts when the valid encounter is actually presented, not when
             // a map preview is opened. A failed write is retried with the battle result.
             _world.RecordEncounterSeen();
-            if (_background != null && _encounter.Map != null && _encounter.Map.BattleArt != null)
-                _background.sprite = _encounter.Map.BattleArt;
-            if (TryGetComponent<PortraitFrame>(out var frame)) frame.ApplyLayout();
+            PreparePresentation(_encounter.Map);
             SetArt(_enemyArt, _encounter.Enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
             if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, _encounter.Enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
@@ -700,8 +721,7 @@ namespace Aevareth.UI
             if (_skillPanel != null) _skillPanel.Close(false);
             _battle = new BattleState(player, enemy, false, 0,
                 MonsterGrowth.LevelFromExperience(playerExperience), enemyLevel);
-            if (TryGetComponent<PortraitFrame>(out var frame)) frame.ApplyLayout();
-            if (_background != null && map != null) _background.sprite = map.BattleArt;
+            PreparePresentation(map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
             if (_stageLayout != null) _stageLayout.Configure(map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);

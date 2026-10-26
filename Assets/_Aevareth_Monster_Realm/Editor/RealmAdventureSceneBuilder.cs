@@ -24,10 +24,12 @@ namespace Aevareth.Editor
             try
             {
                 if(RealmAdventureCatalog.Load()==null||CommerceCatalog.Load()==null)throw new InvalidOperationException("Author the realm and Prism resources before refreshing UI.");
-                var maps=AssetDatabase.FindAssets("t:MapDefinition",new[]{Root+"/Data"}).Select(g=>AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(g))).Where(m=>m!=null).ToArray();
+                var mapPaths=AssetDatabase.FindAssets("t:MapDefinition",new[]{Root+"/Data"}).Select(AssetDatabase.GUIDToAssetPath).ToArray();
                 foreach(var path in Scenes)
                 {
                     var scene=EditorSceneManager.OpenScene(Root+"/Scenes/"+path+".unity");var canvas=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Canvas>()).First(c=>c.isRootCanvas);
+                    // Resolve definitions after replacing the scene; stack-only asset references can unload.
+                    var maps=mapPaths.Select(AssetDatabase.LoadAssetAtPath<MapDefinition>).Where(m=>m!=null).ToArray();
                     if(path.StartsWith("Starter"))UpgradeStarter(canvas);
                     else if(path.StartsWith("Battle"))UpgradeBattle(canvas);
                     else UpgradeAdventureHost(canvas,maps);

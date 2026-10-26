@@ -763,7 +763,7 @@ namespace Aevareth.Editor
         private static Sprite RequireSprite(string path) => AssetDatabase.LoadAllAssetsAtPath(path)
             .OfType<Sprite>().OrderByDescending(sprite => sprite.rect.width * sprite.rect.height).FirstOrDefault()
             ?? throw new InvalidOperationException("Missing canonical sprite: " + path);
-        private static Canvas CanvasInScene() => UnityEngine.Object.FindFirstObjectByType<Canvas>();
+        private static Canvas CanvasInScene() => UnityEngine.Object.FindAnyObjectByType<Canvas>();
         private static T FindInCanvas<T>(Canvas canvas, string name) where T : Component =>
             canvas.GetComponentsInChildren<T>(true).Single(value => value.name == name);
         private static void PrimeText(Canvas canvas)

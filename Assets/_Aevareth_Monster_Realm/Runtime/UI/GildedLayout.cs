@@ -37,6 +37,17 @@ namespace Aevareth.UI
             for (int i = 0; i < Math.Min(_targets.Length, _placements.Length); i++) Place(_targets[i], _placements[i], size);
             _lastSize = size; _lastDisplay = display; _lastSafe = safe;_lastCanvasSize=_canvas!=null?((RectTransform)_canvas.transform).rect.size:Vector2.zero;
         }
+        public void SetReferencePlacement(RectTransform target, Rect reference)
+        {
+            if (target == null || _root == null) return;
+            for (int i = 0; i < Math.Min(_targets.Length, _placements.Length); i++)
+            {
+                if (_targets[i] != target) continue;
+                _placements[i] = reference;
+                Place(target, reference, _root.rect.size);
+                return;
+            }
+        }
         public static void Place(RectTransform target, Rect reference, Vector2 size)
         {
             if (target == null) return;

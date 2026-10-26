@@ -359,6 +359,8 @@ namespace Aevareth.Adventure
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            // An expansion investigation can reuse a landing credited by an older save.
+            if (GetAdventureActivity(map, node) != null) return true;
             // Repair only this already-earned treasure's own missing milestone.
             // Complete applies its flag outside the first-reward block.
             if (node.Trigger == NodeTrigger.Treasure && !node.AllowReplay &&

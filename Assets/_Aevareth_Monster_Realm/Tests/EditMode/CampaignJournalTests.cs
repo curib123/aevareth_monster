@@ -48,6 +48,10 @@ namespace Aevareth.Tests.EditMode
             CampaignJournal.Objective(session.Progress);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(before), "Reading the journal must never save progress.");
             session = Session(WorldIds.Select(id => id + "/guardian").Concat(new[] { "astral-reverie/world-passage" }));
+            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Concord Homecoming"),
+                "Legacy passage credit must not announce a finale whose required homecoming flag is missing.");
+            var finalMap = Map("astral-reverie");
+            Assert.That(session.CompleteNode(finalMap, finalMap.Nodes.Single(node => node.Id == "world-passage")), Is.True);
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("story complete"));
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("ten realms"));
             Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Home"));

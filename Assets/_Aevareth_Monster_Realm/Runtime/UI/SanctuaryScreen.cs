@@ -239,7 +239,7 @@ namespace Aevareth.UI
         {
             if (Root == null) return;
             WorldProgress progress = Root.World.Progress;
-            if (_objective != null) _objective.text = CampaignJournal.Objective(progress);
+            if (_objective != null) _objective.text = Root.World.GetQuestObjective();
             var recovery = FarmRecoverySummary.Capture(progress, Root.World.GetOwnedMonsters(Root.Profile.StarterId, _catalog));
             SetStatus(recovery.Hint);
             string recoverLabel = "RECOVER" + (recovery.NeedingRecovery > 0 ? " " + recovery.NeedingRecovery : string.Empty) + " · FREE";

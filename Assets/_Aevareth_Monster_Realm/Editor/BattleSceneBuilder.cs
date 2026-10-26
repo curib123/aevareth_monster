@@ -269,7 +269,7 @@ namespace Aevareth.Editor
                 Set(serialized, "_evolutionAfterArt", evolutionAfter);
                 Set(serialized, "_evolutionCaption", evolutionCaption);
                 serialized.ApplyModifiedPropertiesWithoutUndo();
-                EventSystem events = UnityEngine.Object.FindFirstObjectByType<EventSystem>();
+                EventSystem events = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;
                 screen.PreviewBattle(map, enemy, player, true);
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();

@@ -27,6 +27,9 @@ namespace Aevareth.Tests.PlayMode
         private const string HomePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const float TimeoutSeconds = 12f;
+        // Functional scene activation budget: measured cold Battle loads took up to
+        // 87 seconds under Editor memory/I/O pressure. This is not a scene-load performance certification.
+        private const float SceneLoadTimeoutSeconds = 180f;
         private static readonly MapElement[] VerticalMapElements =
             { MapElement.Grass, MapElement.Water };
         private JourneyProfileFileScope _profileFiles;
@@ -328,6 +331,14 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
             yield return Click(FindButton("FieldReturnToMapButton"));
+            var returnedSeen = new HashSet<string>(new WorldSession(WorldPath).Progress.SeenMonsterIds);
+            Assert.That(seen.All(returnedSeen.Contains), Is.True,
+                "Returning to exploration must preserve every earlier sighting.");
+            Assert.That(returnedSeen.Except(seen).All(id => map.EncounterPool.Any(monster => monster.Id == id)), Is.True,
+                "The reopened field may add actual native sightings, never unrelated species.");
+            Assert.That(AppRoot.Instance.World.Progress.SeenMonsterIds, Is.EquivalentTo(returnedSeen));
+            TestContext.WriteLine("DISCOVERY_RETURN before=" + string.Join(",", seen) + " after=" + string.Join(",", returnedSeen));
+            seen = returnedSeen;
             for (int index = 0; index < map.EncounterPool.Length; index++)
             {
                 MonsterDefinition monster = map.EncounterPool[index];
@@ -356,7 +367,11 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator FieldStopsStayFixedWhileTheStorySkipsOptionalTrainerBranches()
         {
+            // This is a veteran's native route/position fixture, not a fresh campaign
+            // progression or a claim that a level-one greedy bot can defeat every stop.
+            SeedLegacyFieldRouteVeteranWorld();
             yield return OpenMap(legacyRoute: true);
+            TrainLegacyFieldRouteVeteran();
             MapDefinition map = CurrentMapScreen().CurrentMap;
             Assert.That(map.Nodes, Has.Length.GreaterThan(22));
             Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(24));
@@ -371,16 +386,19 @@ namespace Aevareth.Tests.PlayMode
             string[] mainIds = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
             MapNodeDefinition[] story = mainIds.Select(id => map.Nodes.Single(node => node.Id == id)).ToArray();
             Assert.That(story, Has.Length.EqualTo(12));
+            AssertLegacyFieldRouteVictoryPrecondition(map, story);
             foreach (MapNodeDefinition node in story)
             {
+                PinLegacyFieldRouteWildSelection(map, node);
                 yield return ClickNodeAndWait(node);
                 if (node.Trigger == NodeTrigger.Npc)
                     yield return Click(FindButton("MapDialogueContinueButton"));
                 else if (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
                 {
+                    BattleState preparedBattle = PrepareLegacyFieldRouteBattle();
                     yield return Click(FindButton("MapBattleButton"));
                     yield return WaitForScene(BattlePath);
-                    yield return WinCurrentBattle();
+                    yield return WinCurrentBattle(preparedBattle);
                     yield return Click(FindButton("BattleReturnButton"));
                     yield return WaitForScene(MapPath);
                     if (CurrentMapScreen().IsWorldUnlockOpen)
@@ -482,7 +500,7 @@ namespace Aevareth.Tests.PlayMode
                 "The battle scene must consume the map's pending encounter.");
             Assert.That(FindImage("Enemy Front Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForLevel(encounter.Level)));
             Assert.That(FindImage("Player Back Art").sprite, Is.Not.Null);
-            Assert.That(FindImage("Battle Environment").sprite, Is.SameAs(map.BattleArt));
+            Assert.That(FindImage("Battle Stage Environment").sprite, Is.SameAs(map.BattleArt));
 
             yield return Click(FindButton("BattleRetreatButton"));
             yield return WaitForBattleAction();
@@ -1098,7 +1116,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Exploration Field Environment").transform.parent, Is.SameAs(scroll.content));
             Assert.That(FindComponent<RectTransform>("Field Player").parent, Is.SameAs(scroll.content));
             Assert.That(NodeButton(session.GetCurrentNode(map)).transform.IsChildOf(scroll.content), Is.True);
-            Assert.That(RenderedRouteVertices(scroll.content), Is.Not.Empty);
+            AssertNoDottedRoutes(scroll.content);
             yield return ScrollAt(scroll, 120f);
             if ((scroll.content.anchoredPosition - initialScroll).sqrMagnitude < 0.01f)
                 yield return ScrollAt(scroll, -120f);
@@ -1112,8 +1130,11 @@ namespace Aevareth.Tests.PlayMode
                 yield return ScrollAt(scroll, amount);
                 Assert.That(Vector2.Distance(scroll.content.anchoredPosition, initialScroll), Is.LessThan(.01f));
                 Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, scroll.content);
-                Assert.That(bounds.min.y, Is.LessThanOrEqualTo(scroll.viewport.rect.yMin + 401f));
-                Assert.That(bounds.max.y, Is.GreaterThanOrEqualTo(scroll.viewport.rect.yMax - 451f));
+                Bounds footer=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,FindComponent<RectTransform>("Field Feedback"));
+                Bounds guide=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,FindComponent<RectTransform>("FieldGuideButton"));
+                Assert.That(guide.min.y,Is.GreaterThan(footer.max.y),"The painted exploration region must remain open between the guide and readable footer.");
+                Assert.That(bounds.min.y,Is.LessThanOrEqualTo(footer.max.y+1f),"Terrain must cover the actual unobscured region above the footer.");
+                Assert.That(bounds.max.y,Is.GreaterThanOrEqualTo(guide.min.y-1f),"Terrain must cover the actual unobscured region below the guide.");
             }
             Vector2 beforeDrag = scroll.content.anchoredPosition;
             yield return DragMap(scroll, scroll.verticalNormalizedPosition > 0.5f ? 0.3f : -0.3f);
@@ -1125,12 +1146,12 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteGrass() => EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteFor(MapElement.Grass);
+        public IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsTerrainPathGrass() => EveryWorldRejectsManualBrowsingAndTravelsOnItsTerrainPathFor(MapElement.Grass);
 
         [UnityTest]
-        public IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteWater() => EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteFor(MapElement.Water);
+        public IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsTerrainPathWater() => EveryWorldRejectsManualBrowsingAndTravelsOnItsTerrainPathFor(MapElement.Water);
 
-        private IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsVisibleRouteFor(MapElement element)
+        private IEnumerator EveryWorldRejectsManualBrowsingAndTravelsOnItsTerrainPathFor(MapElement element)
         {
             yield return OpenMap(legacyRoute: element != MapElement.Grass);
             yield return EnterElementWorld(element);
@@ -1183,7 +1204,7 @@ namespace Aevareth.Tests.PlayMode
             yield return ClickNodeAndWait(entry);
             yield return RevealNode(guide);
             Vector2 start = field.HeroMapPosition, finish = field.GetNodePosition(guide.Id);
-            List<Vector2> visibleRoute = RenderedRouteVertices(scroll.content);
+            Vector2[] terrainRoute = TerrainRouteSamples(map, entry, guide, scroll.content);
             string savedBeforeTravel = File.ReadAllText(WorldPath);
             yield return Click(NodeButton(guide));
             yield return WaitFor(() => screen.IsTravelling, "Selecting an unlocked field stop must animate travel.");
@@ -1195,7 +1216,7 @@ namespace Aevareth.Tests.PlayMode
                 if (Vector2.Distance(position, start) > 40f && Vector2.Distance(position, finish) > 40f)
                 {
                     intermediateFrames++;
-                    Assert.That(visibleRoute.Min(vertex => Vector2.Distance(vertex, position)), Is.LessThan(45f));
+                    Assert.That(terrainRoute.Min(point => Vector2.Distance(point, position)), Is.LessThan(45f));
                 }
                 Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
                 Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel));
@@ -1265,7 +1286,7 @@ namespace Aevareth.Tests.PlayMode
             Vector2 start = hero.anchoredPosition;
             RectTransform destination = (RectTransform)FieldNodeButton(guide).transform;
             Vector2 finish = scroll.content.InverseTransformPoint(destination.TransformPoint(destination.rect.center));
-            List<Vector2> visibleTrail = RenderedRouteVertices(scroll.content);
+            Vector2[] terrainTrail = TerrainRouteSamples(map, entry, guide, scroll.content);
             string savedBeforeTravel = File.ReadAllText(WorldPath);
             yield return Click(FieldNodeButton(guide));
             yield return WaitFor(() => screen.IsTravelling, "The connected field stop must begin real map travel.");
@@ -1278,8 +1299,8 @@ namespace Aevareth.Tests.PlayMode
                 if (Vector2.Distance(position, start) > 40f && Vector2.Distance(position, finish) > 40f)
                 {
                     intermediateFrames++;
-                    Assert.That(visibleTrail.Min(vertex => Vector2.Distance(vertex, position)), Is.LessThan(45f),
-                        "The field avatar must walk along the trail that is actually rendered.");
+                    Assert.That(terrainTrail.Min(point => Vector2.Distance(point, position)), Is.LessThan(45f),
+                        "The field avatar must retain the authored terrain path after removing its dotted overlay.");
                 }
                 Assert.That(session.GetCurrentNode(map), Is.SameAs(entry));
                 Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel),
@@ -1397,7 +1418,7 @@ namespace Aevareth.Tests.PlayMode
                 "Every authored stop must remain visible in the same persistent field.");
             foreach (Button button in buttons)
                 Assert.That(button.transform.IsChildOf(scroll.content), Is.True);
-            Assert.That(RenderedRouteVertices(scroll.content), Is.Not.Empty);
+            AssertNoDottedRoutes(scroll.content);
             Vector2 heroBefore = hero.anchoredPosition;
             Vector2 scrollBefore = scroll.content.anchoredPosition;
             yield return ScrollAt(scroll, 120f);
@@ -1461,19 +1482,24 @@ namespace Aevareth.Tests.PlayMode
                 "Keyboard focus must stay inside the active field after a map refresh.");
         }
 
-        private static List<Vector2> RenderedRouteVertices(RectTransform content)
+        private static void AssertNoDottedRoutes(RectTransform content)
         {
             Canvas.ForceUpdateCanvases();
-            var vertices = new List<Vector2>();
             foreach (MapRouteGraphic route in content.GetComponentsInChildren<MapRouteGraphic>())
             {
                 Mesh mesh = route.canvasRenderer.GetMesh();
                 if (mesh == null) continue;
-                foreach (Vector3 vertex in mesh.vertices)
-                    vertices.Add(content.InverseTransformPoint(route.transform.TransformPoint(vertex)));
+                Assert.That(mesh.vertexCount, Is.Zero,
+                    "Adventure maps must not draw the retired dotted route overlay.");
             }
-            Assert.That(vertices, Is.Not.Empty, "The scrolling world must draw a visible route between its locations.");
-            return vertices;
+        }
+
+        private static Vector2[] TerrainRouteSamples(MapDefinition map, MapNodeDefinition from,
+            MapNodeDefinition to, RectTransform content)
+        {
+            AssertNoDottedRoutes(content);
+            Vector2[] path = MapRoutePath.BuildField(map, from, to, content.sizeDelta);
+            return Enumerable.Range(0, 257).Select(i => MapRoutePath.Evaluate(path, i / 256f)).ToArray();
         }
 
         [UnityTest]
@@ -2029,18 +2055,27 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(reward));
         }
 
-        private IEnumerator WinCurrentBattle()
+        private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)
         {
             BattleState state = CurrentBattleScreen().State;
+            if (preparedBattle != null)
+                Assert.That(state, Is.SameAs(preparedBattle), "The native presenter must use the actual seeded authoritative battle.");
             for (int turn = 0; turn < 12 && !state.IsOver; turn++)
             {
-                int choice = Enumerable.Range(0, state.Skills.Count).Where(state.CanUseSkill)
-                    .OrderByDescending(state.PreviewSkillDamage).First();
+                int choice = HighestDamageSampleSkill(state);
+                int beforeTurn = state.TurnNumber;
+                int beforeUses = state.GetSkillUses(choice);
                 Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
                 yield return Click(FindButton("BattleMoveButton" + choice));
                 yield return WaitForBattleAction();
+                Assert.That(state.TurnNumber, Is.EqualTo(beforeTurn + 1), "One native skill click must commit exactly one turn.");
+                Assert.That(state.GetSkillUses(choice), Is.EqualTo(beforeUses - 1), "One accepted native cast must spend exactly one move use.");
             }
-            Assert.That(state.IsOver && state.Victory, Is.True, "The sample encounter must be winnable with its authored stats.");
+            var encounter = AppRoot.Instance.World.Encounter;
+            Assert.That(state.IsOver && state.Victory && !state.Captured && state.EnemyHp == 0, Is.True,
+                "The sample fixture must earn a real combat victory. " + encounter?.Map.Id + "/" + encounter?.Node.Id +
+                " turn=" + state.TurnNumber + " ended=" + state.IsOver + " player=" + state.PlayerHp + " HP/Lv." + state.PlayerLevel +
+                " enemy=" + state.EnemyHp + " HP/Lv." + state.EnemyLevel + " skills=" + string.Join(",", state.Skills.Select(skill => skill.Id)));
         }
 
         private MonsterDefinition ActiveDefinition()
@@ -2522,8 +2557,34 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerator WaitForScene(string path)
         {
-            yield return WaitFor(() => SceneManager.GetActiveScene().path == path && !GildedLoadingScreen.IsVisible,
-                "The requested adventure scene should become active: " + path);
+            // Scene loading can remain asynchronous beyond an interaction deadline.
+            // After activation, keep overlay and native-input readiness on their
+            // normal 12-second budgets rather than spending the scene-load budget.
+            Action<string, float> report = (phase, started) => TestContext.WriteLine(
+                "SCENE_TRANSITION phase=" + phase + " target=" + path +
+                " actual=" + SceneManager.GetActiveScene().path +
+                " loaderVisible=" + GildedLoadingScreen.IsVisible +
+                " phaseBudgetSeconds=" + (phase == "activation" ? SceneLoadTimeoutSeconds : TimeoutSeconds) +
+                " phaseElapsedSeconds=" + (Time.realtimeSinceStartup - started).ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            float phaseStarted = Time.realtimeSinceStartup;
+            bool reported = false;
+            yield return WaitFor(() =>
+            {
+                bool ready = SceneManager.GetActiveScene().path == path;
+                if (!reported && (ready || Time.realtimeSinceStartup - phaseStarted >= SceneLoadTimeoutSeconds))
+                { report("activation", phaseStarted); reported = true; }
+                return ready;
+            }, "The requested adventure scene should become active: " + path, SceneLoadTimeoutSeconds);
+            phaseStarted = Time.realtimeSinceStartup;
+            reported = false;
+            yield return WaitFor(() =>
+            {
+                bool ready = !GildedLoadingScreen.IsVisible;
+                if (!reported && (ready || Time.realtimeSinceStartup - phaseStarted >= TimeoutSeconds))
+                { report("loader-hidden", phaseStarted); reported = true; }
+                return ready;
+            }, "The activated adventure scene should finish its loading overlay: " + path);
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(path), "Dismissing the loading overlay must retain the requested destination.");
             yield return null;
             yield return WaitFor(() => EventSystem.current != null &&
                 EventSystem.current.currentInputModule != null && EventSystem.current.currentInputModule.isActiveAndEnabled,
@@ -2619,9 +2680,9 @@ namespace Aevareth.Tests.PlayMode
             return component;
         }
 
-        private static IEnumerator WaitFor(Func<bool> condition, string message)
+        private static IEnumerator WaitFor(Func<bool> condition, string message, float timeoutSeconds = TimeoutSeconds)
         {
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.realtimeSinceStartup + timeoutSeconds;
             while (!condition() && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.That(condition(), Is.True, message);

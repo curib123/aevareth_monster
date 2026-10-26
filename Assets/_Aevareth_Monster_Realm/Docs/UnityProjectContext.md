@@ -1,5 +1,40 @@
 # Unity project context
 
+## Gameplay, story and exploration audit, 2026-10-27
+
+Home, the retained Sanctuary and exploration now share WorldSession's expanded
+quest objective with the Journal. Credited legacy landings can still expose new
+investigations; guidance checks actual activity/choice evidence and recognizes
+finite missing treasure/return-passage milestones. The final story message now
+requires `concord-homecoming`, matching the strict ending rules. No save value,
+reward, world/node ID, connection or authored movement path changed.
+
+Synthetic dotted travel connectors are retired in the field, legacy map and
+atlas authoring. Existing MapRouteGraphic metadata/components remain compatible
+and emit no mesh. Actual avatar travel still uses the original MapRoutePath.
+
+Fresh isolated evidence on 26–27 October: EditMode 1450/1458 with the same eight
+pre-existing outer-Battle-background binding/presentation failures; full PlayMode
+169/171, then the two stale discovery/background assumptions were corrected and
+rechecked. A six-case follow-up passed 5/6; its field-route sample-victory case
+failed intermittently, then passed in the final two-case diagnostic run. It is
+not declared fixed. Current C# changes have no new confirmed failing case.
+The actual 3672-fight matrix has 0 stalls/illegal actions. Windows64 Mono build:
+0 errors/487 warnings; validation player alive at 30.41 seconds without matched errors.
+
+Actual PlayMode capture confirms the inner arena painting works in normal combat.
+The user-owned saved Battle scene lacks its outer painting/shade and bindings;
+opening Items hides the inner painting and exposes navy. A narrow repair was
+validated only in the disposable copy and left unapplied to the unsaved active
+main scene. Direct edit-mode battle previews also omit otherwise working inner
+art; use actual PlayMode renders before diagnosing an ordinary-combat art failure.
+Small exploration captions, one intermittent native fixture, five obsolete Python
+HUD checks and retained warnings remain recorded concerns. All 1278 monster files,
+original metadata, Data, Resources assets, scene indices, packages and starting
+settings bytes remain preserved. Full findings/limits: `docs/gameplay-story-audit.md`.
+Validation/evidence: `C:/Users/studi/aevareth-gameplay-audit-20261026` and
+`Logs/GameplayStoryAudit/2026-10-26/`; never use player saves or the main active scene.
+
 ## Ten-realm adventure, Prisms and shared skills, 2026-10-26
 
 The existing save authority now owns authored branching investigations/puzzles,

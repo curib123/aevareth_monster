@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -15,6 +16,11 @@ namespace Aevareth.Tests.PlayMode
         private float _timeScale;
         private bool _hadMotionPreference;
         private int _motionPreference;
+        private bool _hadMutePreference;
+        private int _mutePreference;
+        private bool _hadVolumePreference;
+        private float _volumePreference;
+        private AudioClip _resultClip, _clickClip;
 
         [SetUp]
         public void SetUp()
@@ -22,6 +28,12 @@ namespace Aevareth.Tests.PlayMode
             _timeScale = Time.timeScale;
             _hadMotionPreference = PlayerPrefs.HasKey(AevarethUiPreferences.ReducedMotionKey);
             _motionPreference = PlayerPrefs.GetInt(AevarethUiPreferences.ReducedMotionKey);
+            _hadMutePreference = PlayerPrefs.HasKey(AevarethUiPreferences.MutedKey);
+            _mutePreference = PlayerPrefs.GetInt(AevarethUiPreferences.MutedKey, 0);
+            PlayerPrefs.SetInt(AevarethUiPreferences.MutedKey, 0);
+            _hadVolumePreference = PlayerPrefs.HasKey(AevarethUiPreferences.UiVolumeKey);
+            _volumePreference = PlayerPrefs.GetFloat(AevarethUiPreferences.UiVolumeKey, 1);
+            PlayerPrefs.SetFloat(AevarethUiPreferences.UiVolumeKey, 1);
             PlayerPrefs.SetInt(AevarethUiPreferences.ReducedMotionKey, 0);
             _root = new GameObject("UI feedback test", typeof(RectTransform));
             _theme = ScriptableObject.CreateInstance<AevarethUiTheme>();
@@ -33,9 +45,46 @@ namespace Aevareth.Tests.PlayMode
             Time.timeScale = _timeScale;
             if (_hadMotionPreference) PlayerPrefs.SetInt(AevarethUiPreferences.ReducedMotionKey, _motionPreference);
             else PlayerPrefs.DeleteKey(AevarethUiPreferences.ReducedMotionKey);
+            if (_hadMutePreference) PlayerPrefs.SetInt(AevarethUiPreferences.MutedKey, _mutePreference);
+            else PlayerPrefs.DeleteKey(AevarethUiPreferences.MutedKey);
+            if (_hadVolumePreference) PlayerPrefs.SetFloat(AevarethUiPreferences.UiVolumeKey, _volumePreference);
+            else PlayerPrefs.DeleteKey(AevarethUiPreferences.UiVolumeKey);
             PlayerPrefs.Save();
             if (_root != null) Object.Destroy(_root);
             if (_theme != null) Object.Destroy(_theme);
+            if (_resultClip != null) Object.Destroy(_resultClip);
+            if (_clickClip != null) Object.Destroy(_clickClip);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ImportantUiResultSurvivesIncidentalClickAndMuteCancelsItsProtectionImmediately()
+        {
+            _resultClip = AudioClip.Create("Result cue", 44100, 1, 44100, false);
+            _clickClip = AudioClip.Create("Click cue", 4410, 1, 44100, false);
+            typeof(AevarethUiTheme).GetField("_cues", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_theme,
+                new[] { new AevarethUiTheme.NamedCue { Id = "ui_victory", Clip = _resultClip },
+                    new AevarethUiTheme.NamedCue { Id = "ui_click", Clip = _clickClip } });
+            var audio = _root.AddComponent<AevarethUiAudio>();
+            audio.Configure(_theme);
+            audio.Play("ui_victory");
+            var voice = _root.GetComponentInChildren<AudioSource>();
+            Assert.That(voice.clip, Is.SameAs(_resultClip));
+            audio.Play("ui_click");
+            Assert.That(voice.clip, Is.SameAs(_resultClip), "A pointer click must not cut off the just-accepted battle result.");
+            PlayerPrefs.SetInt(AevarethUiPreferences.MutedKey, 1);
+            audio.RefreshPreferences();
+            Assert.That(voice.clip, Is.Null);
+            Assert.That(voice.isPlaying, Is.False);
+            PlayerPrefs.SetInt(AevarethUiPreferences.MutedKey, 0);
+            audio.Play("ui_click");
+            Assert.That(voice.clip, Is.SameAs(_clickClip), "Unmuting must not retain a stale priority reservation.");
+            Time.timeScale = 0;
+            audio.Play("ui_victory");
+            yield return new WaitForSecondsRealtime(1.1f);
+            audio.Play("ui_click");
+            Assert.That(voice.clip, Is.SameAs(_clickClip), "Result protection must expire even while the game clock is paused.");
+            Assert.That(_root.GetComponentsInChildren<AudioSource>(true), Has.Length.EqualTo(1));
             yield return null;
         }
 

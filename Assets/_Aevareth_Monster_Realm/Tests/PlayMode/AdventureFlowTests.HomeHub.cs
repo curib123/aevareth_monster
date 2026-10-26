@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath, "{\"version\":10,\"coins\":137,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(40) + "}],\"monsterHealth\":[{\"monsterId\":\"bramblekin\",\"hp\":5}]}");
             yield return LoadScene(HomePath);
-            var hub = Object.FindFirstObjectByType<HomeHubScreen>();
+            var hub = Object.FindAnyObjectByType<HomeHubScreen>();
             Assert.That(hub.IsSanctuary, Is.False);
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "bramblekin");
             Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetFrontForLevel(40)));
@@ -47,7 +47,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HomeHubSettingsBlockBackgroundTabChangesAndRestoreFocus()
         {
             yield return LoadScene(HomePath);
-            var hub = Object.FindFirstObjectByType<HomeHubScreen>();
+            var hub = Object.FindAnyObjectByType<HomeHubScreen>();
             var settings=SceneComponent<CommerceHost>();
             Button launch=CurrentVisibleUi<Button>("PresentationSettingsButton");
             yield return Click(launch);

@@ -56,7 +56,6 @@ namespace Aevareth.UI
         private UnityAction[] _stopActions = Array.Empty<UnityAction>();
         private Text[] _stopTypes = Array.Empty<Text>();
         private Image[] _stopHalos = Array.Empty<Image>();
-        private readonly List<MapRouteDefinition> _links = new List<MapRouteDefinition>();
         private readonly Dictionary<string, MonsterDefinition> _wildModels = new Dictionary<string, MonsterDefinition>();
         private readonly Dictionary<string, int> _wildSeeds = new Dictionary<string, int>();
         private readonly HashSet<string> _reportedWild = new HashSet<string>();
@@ -365,8 +364,9 @@ namespace Aevareth.UI
         {
             if (_objectiveLabel != null)
             {
-                string objective = CampaignJournal.Objective(_session?.Progress);
-                int split = objective.IndexOf('—');
+                string objective = _session != null ? _session.GetQuestObjective() : CampaignJournal.Objective(null);
+                int split = objective.IndexOf(" — ", StringComparison.Ordinal);
+                if (split < 0) split = objective.IndexOf(" · ", StringComparison.Ordinal);
                 _objectiveLabel.text = split > 0 ? objective.Substring(0, split).Trim() : _map != null ? _map.DisplayName : "Your journey";
             }
             if (_guideLabel != null) _guideLabel.text = "NEXT STOP";
@@ -574,45 +574,10 @@ namespace Aevareth.UI
 
         private void BuildRoutes()
         {
-            _links.Clear();
-            var included = new HashSet<string>(StringComparer.Ordinal);
-            foreach (MapNodeDefinition from in _displayedNodes)
-            {
-                if (from == null || from.NeighborNodeIds == null) continue;
-                if (_session != null && !_session.IsNodeVisible(_map, from)) continue;
-                foreach (string id in from.NeighborNodeIds)
-                {
-                    MapNodeDefinition to = FindNode(id);
-                    if (to == null || to == from || !HasNeighbor(to, from.Id)) continue;
-                    if (_session != null && !_session.IsNodeVisible(_map, to)) continue;
-                    string key = string.CompareOrdinal(from.Id, to.Id) < 0 ? from.Id + "/" + to.Id : to.Id + "/" + from.Id;
-                    if (included.Add(key)) _links.Add(new MapRouteDefinition { FromNodeId = from.Id, ToNodeId = to.Id });
-                }
-            }
-            int oldCount = _routes.Length;
-            if (_links.Count > oldCount)
-            {
-                Array.Resize(ref _routes, _links.Count);
-                for (int i = oldCount; i < _routes.Length; i++)
-                {
-                    var child = new GameObject("Field Connected Trail " + (i + 1), typeof(RectTransform), typeof(CanvasRenderer));
-                    child.layer = gameObject.layer;
-                    child.transform.SetParent(_content, false);
-                    _routes[i] = child.AddComponent<MapRouteGraphic>();
-                }
-            }
-            for (int i = 0; i < _routes.Length; i++)
-            {
-                MapRouteGraphic route = _routes[i];
-                if (route == null) continue;
-                route.gameObject.SetActive(i < _links.Count);
-                if (i >= _links.Count) continue;
-                MapRouteDefinition link = _links[i];
-                route.rectTransform.sizeDelta = ContentSize;
-                route.Configure(MapRoutePath.BuildField(_map, FindNode(link.FromNodeId), FindNode(link.ToNodeId), ContentSize),
-                    new Color(1f, 0.97f, 0.82f, 0.55f));
-                route.transform.SetSiblingIndex(Mathf.Min(1 + i, _content.childCount - 1));
-            }
+            // Retain authored references for compatibility; movement uses MapRoutePath directly.
+            // Synthetic connectors are retired in favor of the painted terrain paths.
+            foreach (MapRouteGraphic route in _routes)
+                if (route != null) route.gameObject.SetActive(false);
         }
 
         private void PlaceHeroAtCurrent()
@@ -967,6 +932,9 @@ namespace Aevareth.UI
 
         private void RefreshCaptions()
         {
+            var inspected=FindNode(_hoveredNode)??FindNode(_focusedNode)??_current;
+            if(_locationTitle!=null&&inspected!=null)
+                _locationTitle.text=(inspected==_current?string.Empty:"View: ")+inspected.Title;
             for (int i = 0; i < _displayedNodes.Length && i < _stopRoots.Length; i++)
             {
                 MapNodeDefinition node = _displayedNodes[i];
