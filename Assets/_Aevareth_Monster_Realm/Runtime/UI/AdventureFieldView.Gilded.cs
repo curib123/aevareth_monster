@@ -93,8 +93,8 @@ namespace Aevareth.UI
             FieldLink(_gildedProfileButton,_gildedHomeButton,_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedHomeButton,_objectiveButton);
             FieldLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_gildedHomeButton,_objectiveButton);
             FieldLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_codexButton,_codexButton,_guideButton);
-            FieldLink(_objectiveButton,_returnButton,_guideButton,_gildedProfileButton,current);
-            FieldLink(_guideButton,_objectiveButton,_returnButton,_gildedSettingsButton,current);
+            FieldLink(_objectiveButton,_worldButton,_guideButton,_gildedProfileButton,current);
+            FieldLink(_guideButton,_objectiveButton,_worldButton,_gildedSettingsButton,current);
         }
     }
 }

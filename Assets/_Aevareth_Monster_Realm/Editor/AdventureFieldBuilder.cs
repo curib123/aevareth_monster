@@ -173,6 +173,8 @@ namespace Aevareth.Editor
                     ImportSprite(Root + "/Art/UI/Selection/Enhanced/wayfarer.png")
                 }).Where(sprite => sprite != null).Distinct().ToArray();
             view.ConfigureSpriteBounds(sprites, sprites.Select(VisibleRect).ToArray());
+            back.gameObject.SetActive(false);
+            compass.gameObject.SetActive(false);
             root.gameObject.SetActive(false);
             return view;
         }

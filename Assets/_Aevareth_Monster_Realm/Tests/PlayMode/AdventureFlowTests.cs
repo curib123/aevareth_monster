@@ -283,10 +283,10 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
             }
             Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
             Assert.That(WorldNodeStatus(water), Is.EqualTo("AVAILABLE"));
             yield return EnterWorld(water.Id);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
             Assert.That(WorldNodeStatus(grass), Is.EqualTo("COMPLETED"));
             Assert.That(WorldNodeStatus(water), Is.EqualTo("CURRENT"));
             yield return EnterWorld(grass.Id);
@@ -335,7 +335,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
             }
             Assert.That(CurrentMapScreen().IsFieldOpen, Is.True);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
             var returnedSeen = new HashSet<string>(new WorldSession(WorldPath).Progress.SeenMonsterIds);
             Assert.That(seen.All(returnedSeen.Contains), Is.True,
                 "Returning to exploration must preserve every earlier sighting.");
@@ -1079,8 +1079,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsModalOpen, Is.False, "Dialogue must wait until the companion arrives.");
             Assert.That(root.World.GetCurrentNode(map), Is.SameAs(entry));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeTravel));
-            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
-            yield return Click(FindButton("FieldReturnToMapButton", false), false);
+            Assert.That(FindButton("FieldWorldsButton", false).interactable, Is.False);
+            yield return Click(FindButton("FieldWorldsButton", false), false);
             Assert.That(screen.CurrentMap, Is.SameAs(map));
             Assert.That(root.World.TravelTarget, Is.SameAs(guide));
 
@@ -1245,7 +1245,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator ExploreTabScrollsWithoutSavingAndTravelsOnTheFieldTrailBeforeCompletingDialogue()
         {
             yield return OpenMap();
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
             WorldMapScreen screen = CurrentMapScreen();
             WorldSession session = AppRoot.Instance.World;
             MapDefinition map = screen.CurrentMap;
@@ -1299,7 +1299,7 @@ namespace Aevareth.Tests.PlayMode
             string savedBeforeTravel = File.ReadAllText(WorldPath);
             yield return Click(FieldNodeButton(guide));
             yield return WaitFor(() => screen.IsTravelling, "The connected field stop must begin real map travel.");
-            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            Assert.That(FindButton("FieldWorldsButton", false).interactable, Is.False);
             int intermediateFrames = 0;
             float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
             while (screen.IsTravelling && Time.realtimeSinceStartup < deadline)
@@ -1332,7 +1332,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(saved.HasStoryFlag(guide.GrantedStoryFlag), Is.True);
             Assert.That(screen.IsFieldOpen, Is.True);
             AssertFieldOwnsFocus(field);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
             Assert.That(screen.IsFieldOpen, Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("WorldNode_" + map.Id).gameObject),
                 "Returning must focus the current world in the selector.");
@@ -1344,7 +1344,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsModalOpen || screen.IsTravelling, Is.False);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(savedBeforeReopen),
                 "Reopening the field must not replay or save its current event.");
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
         }
 
         [UnityTest]
@@ -1362,7 +1362,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(field.IsOpen, Is.True);
             Assert.That(FieldNodeButton(entry).interactable, Is.False,
                 "An exploration view must suspend its actions when its map controller is disabled.");
-            Assert.That(FindButton("FieldReturnToMapButton", false).interactable, Is.False);
+            Assert.That(FindButton("FieldWorldsButton", false).interactable, Is.False);
             yield return RevealFieldNode(entry);
             yield return Click(FieldNodeButton(entry), false);
             Assert.That(session.Progress.HasCompleted(map.Id, entry.Id), Is.False);
@@ -1378,7 +1378,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => session.Progress.HasCompleted(map.Id, entry.Id),
                 "Reenabling the controller must restore the field's existing pointer actions.");
             Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
-            yield return Click(FindButton("FieldReturnToMapButton"));
+            yield return Click(FindButton("FieldWorldsButton"));
         }
 
         [UnityTest]
@@ -1405,8 +1405,18 @@ namespace Aevareth.Tests.PlayMode
             Canvas.ForceUpdateCanvases();
             Assert.That(environment.sprite, Is.Not.Null);
             Assert.That(environment.sprite.name, Is.EqualTo(map.Id + "-exploration"));
-            Assert.That(FindImage("Field Minimap Terrain").sprite, Is.SameAs(environment.sprite),
-                "The circular minimap must show the same biome as the surrounding field.");
+            Assert.That(FindComponent<RectTransform>("Field Compass Rim").gameObject.activeSelf, Is.False,
+                "Exploration no longer shows the minimap.");
+            Button retiredBack = FindComponent<Button>("FieldReturnToMapButton");
+            Assert.That(retiredBack.gameObject.activeSelf, Is.False,
+                "Exploration uses the shared dock instead of a back button.");
+            foreach (Button button in field.GetComponentsInChildren<Button>())
+            {
+                Navigation navigation = button.navigation;
+                Assert.That(new[] { navigation.selectOnUp, navigation.selectOnDown,
+                    navigation.selectOnLeft, navigation.selectOnRight }, Has.No.Member(retiredBack),
+                    button.name + " must not direct focus to the retired back button.");
+            }
             float sourceAspect = environment.sprite.rect.width / environment.sprite.rect.height;
             Assert.That(environment.rectTransform.rect.width / environment.rectTransform.rect.height,
                 Is.EqualTo(sourceAspect).Within(0.0001f), "The field art must keep its original aspect ratio.");
@@ -2551,7 +2561,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator OpenWorldCompanions()
         {
             if (CurrentMapScreen().IsFieldOpen)
-                yield return Click(FindButton("FieldReturnToMapButton"));
+                yield return Click(FindButton("FieldWorldsButton"));
             yield return Click(FindButton("WorldSelectionCompanionsButton"));
         }
 

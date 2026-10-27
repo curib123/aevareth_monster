@@ -132,6 +132,7 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            HideRetiredOverlays();
             BindButtons();
             SetInteraction(CanInteract());
         }
@@ -645,29 +646,23 @@ namespace Aevareth.UI
                 Button button = _stopButtons[ordered[i]];
                 Navigation navigation = button.navigation;
                 navigation.mode = Navigation.Mode.Explicit;
-                navigation.selectOnUp = i + 1 < ordered.Count ? _stopButtons[ordered[i + 1]] : _returnButton;
-                navigation.selectOnDown = i > 0 ? _stopButtons[ordered[i - 1]] : _worldButton != null ? _worldButton : _returnButton;
-                navigation.selectOnLeft = _returnButton;
-                navigation.selectOnRight = _guideButton != null ? _guideButton : _returnButton;
+                navigation.selectOnUp = i + 1 < ordered.Count ? _stopButtons[ordered[i + 1]] : _objectiveButton;
+                navigation.selectOnDown = i > 0 ? _stopButtons[ordered[i - 1]] : _worldButton;
+                navigation.selectOnLeft = _worldButton;
+                navigation.selectOnRight = _guideButton != null ? _guideButton : _objectiveButton;
                 button.navigation = navigation;
             }
-            if (_returnButton == null) return;
-            Navigation back = _returnButton.navigation;
-            back.mode = Navigation.Mode.Explicit;
-            back.selectOnDown = back.selectOnUp = _current != null ? GetStopButton(_current.Id)
-                : ordered.Count > 0 ? _stopButtons[ordered[0]] : null;
-            back.selectOnRight = _objectiveButton != null ? _objectiveButton : _guideButton;
-            _returnButton.navigation = back;
-            Button current = _current != null ? GetStopButton(_current.Id) : _returnButton;
+            Button current = _current != null ? GetStopButton(_current.Id)
+                : ordered.Count > 0 ? _stopButtons[ordered[0]] : _worldButton;
             if (_objectiveButton != null) _objectiveButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnLeft = _returnButton, selectOnRight = _guideButton, selectOnDown = current, selectOnUp = _guideButton };
+                selectOnLeft = _worldButton, selectOnRight = _guideButton, selectOnDown = current, selectOnUp = _guideButton };
             if (_guideButton != null) _guideButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnLeft = _objectiveButton, selectOnRight = _returnButton, selectOnDown = current, selectOnUp = _objectiveButton };
+                selectOnLeft = _objectiveButton, selectOnRight = _worldButton, selectOnDown = current, selectOnUp = _objectiveButton };
             Button[] footer = { _worldButton, _exploreButton, _codexButton!=null?_codexButton:_companionsButton };
             for (int i = 0; i < footer.Length; i++)
                 if (footer[i] != null) footer[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnLeft = footer[(i + 2) % 3], selectOnRight = footer[(i + 1) % 3],
-                    selectOnUp = current, selectOnDown = _objectiveButton != null ? _objectiveButton : _returnButton };
+                    selectOnUp = current, selectOnDown = _objectiveButton != null ? _objectiveButton : _worldButton };
             ConfigureGildedFieldNavigation(current);
         }
 
@@ -684,7 +679,7 @@ namespace Aevareth.UI
             if (!CanInteract() || EventSystem.current == null) return;
             Button current = _current != null ? GetStopButton(_current.Id) : null;
             if (current != null && current.IsInteractable()) EventSystem.current.SetSelectedGameObject(current.gameObject);
-            else if (_returnButton != null && _returnButton.IsInteractable()) EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
+            else if (_worldButton != null && _worldButton.IsInteractable()) EventSystem.current.SetSelectedGameObject(_worldButton.gameObject);
         }
 
         private void FocusSelection()
@@ -1015,8 +1010,16 @@ namespace Aevareth.UI
             ? direction.x < 0f ? NodeFacing.Left : NodeFacing.Right
             : direction.y < 0f ? NodeFacing.Backward : NodeFacing.Forward;
 
+        private void HideRetiredOverlays()
+        {
+            // Keep legacy scene references intact while retiring these exploration controls.
+            if (_returnButton != null) _returnButton.gameObject.SetActive(false);
+            if (_minimapFrame != null) _minimapFrame.gameObject.SetActive(false);
+        }
+
         private void ApplyOverlayLayout()
         {
+            HideRetiredOverlays();
             RectTransform root = transform as RectTransform;
             if(_gilded&&root!=null){ApplyGildedOverlayLayout(root.rect.size);return;}
             if (root == null || Screen.width <= 0 || Screen.height <= 0) return;

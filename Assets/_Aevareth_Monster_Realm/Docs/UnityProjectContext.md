@@ -22,6 +22,18 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Exploration overlay removal, 2026-10-27
+
+Exploration no longer displays its Back button or circular minimap. AdventureFieldView
+retires both on enable/layout, including existing authored scenes; AdventureFieldBuilder
+also keeps them inactive in future authoring. Keyboard/controller links use the shared
+Adventure dock and Journal instead of the retired Back control. Legacy serialized
+references and art remain preserved. Focused validation evidence belongs under
+`Logs/ExplorationOverlayRemoval/2026-10-27/`; no scene rebuild or save migration is needed.
+All four focused PlayMode cases passed across the initial run (3/4, one 180-second
+timeout) and unchanged controller-disable rerun (1/1). No full-suite or APK rebuild
+is claimed for this UI removal.
+
 ## Audit-fix verification checkpoint, 2026-10-27
 
 This supersedes the initial audit status below: full EditMode1490/1490, full PlayMode172/172, focused flows4/4, runtime art/route2/2 and tooling77/77 pass. Story objectives/milestone guidance/strict homecoming, retired dotted routes, Battle backdrop fallback, readable exploration feedback, UI cue priority, current native HUD/tooling contracts and fail-closed signing are implemented. The fresh3672-fight matrix has zero stalls/illegal actions; eight scenes/139prefabs have no missing-script/broken-reference findings after presentation initialization.
