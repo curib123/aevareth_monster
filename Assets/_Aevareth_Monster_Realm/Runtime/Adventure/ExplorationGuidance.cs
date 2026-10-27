@@ -20,6 +20,8 @@ namespace Aevareth.Adventure
             var firstSteps = new Dictionary<string, MapNodeDefinition>(StringComparer.Ordinal);
             queue.Enqueue(current);
             MapNodeDefinition fallback = null;
+            MapNodeDefinition mainStep = null;
+            int mainIndex = int.MaxValue;
             RealmAdventureCatalog catalog = RealmAdventureCatalog.Load();
             while (queue.Count > 0)
             {
@@ -34,16 +36,19 @@ namespace Aevareth.Adventure
                     firstSteps[id] = first;
                     if (FreshEvent(session, map, next))
                     {
-                        // A story-first route is preferred to branching side quests.
-                        // Side quests remain in the saved map and can be revisited outside
-                        // the guided field; they only become guidance when no main route is ready.
-                        if (next.IsStory && !IsOptionalQuest(session, map, next, catalog)) return first;
-                        if (fallback == null) fallback = first;
+                        // The newly authored main route is sequential even when its nodes
+                        // have Trigger=None and IsStory=false. Honor chapter activity order.
+                        AdventureActivity activity = session.GetAdventureActivity(map, next);
+                        int order = MainOrder(catalog, map.Id, activity?.Id);
+                        if (order < mainIndex) { mainIndex = order; mainStep = first; }
+                        else if (order == int.MaxValue && next.IsStory &&
+                                 !IsOptionalQuest(activity, catalog) && fallback == null) fallback = first;
+                        else if (order == int.MaxValue && fallback == null) fallback = first;
                     }
                     queue.Enqueue(next);
                 }
             }
-            return fallback;
+            return mainStep ?? fallback;
         }
 
         public static string ActionLabel(WorldSession session, MapDefinition map, MapNodeDefinition node)
@@ -91,10 +96,20 @@ namespace Aevareth.Adventure
                 (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Portal) &&
                 !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) && !session.Progress.HasStoryFlag(node.GrantedStoryFlag));
         }
-        private static bool IsOptionalQuest(WorldSession session, MapDefinition map, MapNodeDefinition node,
-            RealmAdventureCatalog catalog)
+        private static int MainOrder(RealmAdventureCatalog catalog, string mapId, string activityId)
         {
-            AdventureActivity activity = session.GetAdventureActivity(map, node);
+            if (catalog?.Chapters == null || string.IsNullOrEmpty(activityId)) return int.MaxValue;
+            foreach (RealmChapter chapter in catalog.Chapters)
+            {
+                if (chapter == null || chapter.MapId != mapId || chapter.MainActivityIds == null) continue;
+                for (int i = 0; i < chapter.MainActivityIds.Length; i++)
+                    if (chapter.MainActivityIds[i] == activityId) return i;
+            }
+            return int.MaxValue;
+        }
+
+        private static bool IsOptionalQuest(AdventureActivity activity, RealmAdventureCatalog catalog)
+        {
             if (activity == null || catalog?.Quests == null) return false;
             foreach (RealmQuest quest in catalog.Quests)
                 if (quest != null && quest.Id == activity.QuestId) return quest.Optional;
