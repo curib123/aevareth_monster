@@ -30,20 +30,22 @@ namespace Aevareth.UI
         public bool IsOpen=>_panel!=null&&_panel.IsOpen;
         public void Open(WorldSession session,RealmAdventureCatalog catalog,CommerceCatalog commerce,string starter,MonsterDefinition[] monsters,Action<RealmChallenge> launch,Action changed,Action closed,bool atHome,Action goHome,Action epilogue)
         {
-            _session=session;_catalog=catalog;_commerce=commerce;_starter=starter;_monsters=monsters;_launch=launch;_changed=changed;_theme=CommerceUiTheme.Load();_challenges=false;_atHome=atHome;_goHome=goHome;_epilogue=epilogue;
+            _session=session;_catalog=catalog;_commerce=commerce;_starter=starter;_monsters=monsters;_launch=launch;_changed=changed;_theme=CommerceUiTheme.Load();_challenges=false;_sideQuests=false;_atHome=atHome;_goHome=goHome;_epilogue=epilogue;
             if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();_panel.Open("Journey Journal",_theme,closed);
             var body=_panel.Body;
             CommerceUi.Text("Current Quest Objective",body,_session.GetQuestObjective(),_theme,.015f,.835f,.985f,.99f,31,true);
-            CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.735f,.315f,.825f,()=>Show(false),true,32);
-            CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.735f,.66f,.825f,()=>Show(false,true),false,30);
+            CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.735f,.315f,.825f,ShowStory,true,32);
+            CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.735f,.66f,.825f,ShowSideQuests,false,30);
             CommerceUi.Button("Journal Challenge Tab",body,"Postgame",_theme,.685f,.735f,.985f,.825f,()=>Show(true),false,30);
             _entries=CommerceUi.Scroll("Journal Entries",body,.015f,.14f,.985f,.725f,out _list);
             _panel.SetBackHandler(BackFromEvidence);
             _status=CommerceUi.Text("Journal Status",body,"",_theme,.015f,0,.985f,.13f,27);Show(false);
         }
-        public void Show(bool challenges,bool sideQuests=false)
+        private void ShowStory() { _sideQuests=false; Show(false); }
+        private void ShowSideQuests() { _sideQuests=true; Show(false); }
+        public void Show(bool challenges)
         {
-            _challenges=challenges;_sideQuests=sideQuests;_evidenceQuestId=null;if(_status!=null)_status.text=string.Empty;CommerceUi.Clear(_list);int index=0;
+            _challenges=challenges;_evidenceQuestId=null;if(_status!=null)_status.text=string.Empty;CommerceUi.Clear(_list);int index=0;
             if(_challenges)BuildChallenges(ref index);else
             {
                 string worldId = _session.Progress.CurrentMapId;
@@ -111,7 +113,7 @@ namespace Aevareth.UI
         private bool BackFromEvidence()
         {
             if(_evidenceQuestId==null)return false;
-            string questId=_evidenceQuestId;Show(false,_sideQuests);_status.text=string.Empty;
+            string questId=_evidenceQuestId;Show(false);_status.text=string.Empty;
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_questScrollPosition;
             foreach(var button in _list.GetComponentsInChildren<Button>())if(button.name=="JournalEvidence_"+questId){CommerceUi.Focus(button);CommerceUi.Reveal(_entries,button.gameObject);break;}
             return true;
