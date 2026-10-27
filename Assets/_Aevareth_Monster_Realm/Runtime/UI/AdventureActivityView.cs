@@ -10,6 +10,10 @@ namespace Aevareth.UI
         private RealmPanel _panel;
         private Text _reading;
         private RectTransform _readingContent;
+        private ScrollRect _readingScroll;
+        private Button _storyDetails;
+        private bool _fullStory;
+        private string _response;
         private WorldSession _session;
         private RealmAdventureCatalog _catalog;
         private AdventureActivity _activity;
@@ -25,14 +29,44 @@ namespace Aevareth.UI
         {
             _session=session;_catalog=catalog;_activity=activity;_starter=starter;_monsters=monsters;_changed=changed;_rest=rest;
             _transaction=Guid.NewGuid().ToString("N");_lastActionFrame=-1;_theme=CommerceUiTheme.Load();
-            if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();_panel.Open(activity.Title,_theme,closed);
+            _fullStory=false;_response=string.Empty;
+            if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();_panel.Open(AdventureFieldView.CompactStopTitle(activity.Title),_theme,closed);
             var body=_panel.Body;
-            CommerceUi.Text("Activity Speaker",body,activity.Speaker+" · "+activity.Kind,_theme,.02f,.91f,.98f,.99f,28,true);
-            var scroll=CommerceUi.Scroll("Activity Reading",body,.015f,.47f,.985f,.91f,out var reading);
-            _readingContent=reading;_reading=CommerceUi.Text("Authored Activity Prompt",reading,activity.Prompt,_theme,0,0,1,1,32);_reading.alignment=TextAnchor.UpperLeft;
+            CommerceUi.Text("Activity Speaker",body,activity.Speaker,_theme,.02f,.91f,.98f,.99f,28,true);
+            _readingScroll=CommerceUi.Scroll("Activity Reading",body,.015f,.52f,.985f,.91f,out var reading);
+            _readingContent=reading;_reading=CommerceUi.Text("Authored Activity Prompt",reading,Opening(activity),_theme,0,0,1,1,32);_reading.alignment=TextAnchor.UpperLeft;
             reading.sizeDelta=new Vector2(0,640);Canvas.ForceUpdateCanvases();reading.sizeDelta=new Vector2(0,Mathf.Max(640,_reading.preferredHeight+24));
-            _choices=CommerceUi.Rect("Activity Choices",body,.015f,.005f,.985f,.45f);
+            _storyDetails=CommerceUi.Button("Activity Story Details",body,"Read full story",_theme,.035f,.43f,.965f,.51f,ToggleStory,false,28);
+            _choices=CommerceUi.Rect("Activity Choices",body,.015f,.005f,.985f,.42f);
             BuildChoices();_panel.Ready();
+        }
+        private static string Opening(AdventureActivity activity)
+        {
+            string text=activity.Prompt??string.Empty;
+            if(activity.Kind==AdventureKind.Puzzle||text.Length<=280)return text;
+            int sentences=0,lastEnd=0;
+            for(int i=0;i<text.Length;i++)
+            {
+                if(text[i]!='.'&&text[i]!='!'&&text[i]!='?')continue;
+                if(i+1<text.Length&&!char.IsWhiteSpace(text[i+1]))continue;
+                if(i>=280&&lastEnd>0)break;
+                lastEnd=i+1;if(++sentences==2)break;
+            }
+            // Keep an unusually long single sentence intact; details never remove evidence.
+            return lastEnd>0?text.Substring(0,lastEnd):text;
+        }
+        private void ToggleStory()
+        {
+            _fullStory=!_fullStory;
+            SetReading(_fullStory?(_activity.Prompt??string.Empty)+(string.IsNullOrEmpty(_response)?"":"\n\n"+_response)
+                :string.IsNullOrEmpty(_response)?Opening(_activity):_response);
+            _storyDetails.GetComponentInChildren<Text>().text=_fullStory?"Back to conversation":"Read full story";
+        }
+        private void SetReading(string text)
+        {
+            _reading.text=text;
+            Canvas.ForceUpdateCanvases();_readingContent.sizeDelta=new Vector2(0,Mathf.Max(640,_reading.preferredHeight+24));
+            _readingScroll.StopMovement();_readingScroll.verticalNormalizedPosition=1;
         }
         private void BuildChoices()
         {
@@ -51,7 +85,7 @@ namespace Aevareth.UI
                 bool unlocked=string.IsNullOrEmpty(reason);foreach(var flag in choice.RequiredFlags)unlocked&=_session.Progress.HasStoryFlag(flag);button.interactable=unlocked;
             }
 
-            if(!string.IsNullOrEmpty(reason))_reading.text=_activity.Prompt+"\n\n"+reason;
+            if(!string.IsNullOrEmpty(reason))SetReading(Opening(_activity)+"\n\n"+reason);
         }
         public void Choose(int index)
         {
@@ -59,8 +93,10 @@ namespace Aevareth.UI
             var choice=_activity.Choices[index];
             bool saved=_session.TryResolveAdventureActivity(_catalog,_activity.Id,choice.Id,_starter,_monsters,_transaction);
             string response=_session.LastAdventureResponse(_activity.Id);
-            _reading.text=_activity.Prompt+"\n\n"+(!string.IsNullOrEmpty(response)?response:_session.LastError);
-            Canvas.ForceUpdateCanvases();_readingContent.sizeDelta=new Vector2(0,Mathf.Max(640,_reading.preferredHeight+24));
+            _response=!string.IsNullOrEmpty(response)?response:_session.LastError;
+            _fullStory=false;
+            SetReading(saved?_response:Opening(_activity)+"\n\n"+_response);
+            _storyDetails.GetComponentInChildren<Text>().text="Read full story";
             if(saved){_changed?.Invoke();BuildChoices();}
             else _transaction=Guid.NewGuid().ToString("N");
             _panel.Ready();
