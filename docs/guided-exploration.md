@@ -1,8 +1,10 @@
 # Guided portrait exploration
 
 > **Linear adventure revision, 2026-10-27.** The normal exploration field now
-> presents **only the current landing and one recommended next landing**, rather
-> than showing all adjacent branch choices. GO NEXT/CONTINUE uses the same
+> presents **only the current landing and one recommended next landing** by default,
+> rather than showing all adjacent branch choices. After a current event is completed,
+> the **NEARBY / GUIDED** toggle reveals or hides connected adjacent stops, keeping
+> healing camps, optional quests and safe backtracking manually reachable. GO NEXT/CONTINUE uses the same
 > authoritative checked travel or node-event command as directly tapping the
 > golden next landing. A legacy serialized scene's small zoom is raised at
 > runtime to at least **1.32x**, with a shorter look-ahead; the camera follows
@@ -11,9 +13,11 @@
 > consistent ring/shadow scaling. The concise objective names the next stop;
 > the first-time tutorial describes this one-stop-at-a-time flow.
 >
-> Story guidance prioritizes unfinished main-story events over optional
-> investigations, falling back to optional content only when no main route is
-> ready; repeatable camps cannot trap GO NEXT in an endless rest loop. The
+> Story guidance uses the chapter's authored **MainActivityIds** ordering to
+> prioritize available main-story events even when their nodes are not tagged
+> as story nodes. Existing legacy story events are next in priority, followed
+> by optional content when no main event is currently reachable. Repeatable
+> camps cannot trap GO NEXT in an endless rest loop. The
 > Journal opens with **main quests for the currently selected realm** and offers
 > the same realm's optional investigations behind a separate Side quests tab.
 > Other worlds' quests are viewed when that world is selected.
