@@ -65,13 +65,13 @@ namespace Aevareth.Tests.PlayMode
 
         private static void AssertGuidedSubjectsVisible(AdventureFieldView field, Vector2 destination)
         {
-            foreach (Vector2 point in new[] {field.HeroMapPosition, destination})
-            {
-                Vector2 position = field.Scroll.content.anchoredPosition + point * field.Scroll.content.localScale.x;
-                Assert.That(position.x, Is.InRange(40f, field.Scroll.viewport.rect.width - 40f));
-                Assert.That(position.y, Is.InRange(285f, field.Scroll.viewport.rect.height - 275f),
-                    "Avatar and destination must remain clear of the portrait HUD throughout walking.");
-            }
+            // Distant stops can be offscreen in guided mode. Keep the hero readable
+            // while the always-accessible GO NEXT control advances the saved route.
+            Vector2 position = field.Scroll.content.anchoredPosition +
+                field.HeroMapPosition * field.Scroll.content.localScale.x;
+            Assert.That(position.x, Is.InRange(40f, field.Scroll.viewport.rect.width - 40f));
+            Assert.That(position.y, Is.InRange(285f, field.Scroll.viewport.rect.height - 275f));
+            Assert.That(field.Scroll.content.localScale.x, Is.GreaterThanOrEqualTo(0.84f));
         }
 
         [UnityTest]

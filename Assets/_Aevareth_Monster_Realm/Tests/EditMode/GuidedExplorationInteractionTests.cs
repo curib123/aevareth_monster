@@ -57,12 +57,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.ArriveAtNode(), Is.True);
             Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(node => node.Id == "keeper")), Is.True);
             _field.Refresh(_map, _session.GetCurrentNode(_map), null, null);
+            Assert.That(_field.Scroll.content.localScale.x, Is.GreaterThanOrEqualTo(0.85f),
+                "A branching trail must not force a tiny zoomed-out camera.");
             foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.CanTravelTo(_map, node, out _)))
-            {
-                Vector2 point = _field.Scroll.content.anchoredPosition + _field.GetNodePosition(node.Id) * _field.Scroll.content.localScale.x;
-                Assert.That(point.x, Is.InRange(45f, 1035f), node.Id + " must be reachable by touch without panning");
-                Assert.That(point.y, Is.InRange(300f, 1630f), node.Id + " must clear the navigation overlays");
-            }
+                Assert.That(_field.GetStopButton(node.Id).interactable, Is.True,
+                    node.Id + " must remain reachable in the saved navigation graph.");
+            Vector2 hero = _field.Scroll.content.anchoredPosition +
+                _field.HeroMapPosition * _field.Scroll.content.localScale.x;
+            Assert.That(hero.x, Is.InRange(45f, 1035f));
+            Assert.That(hero.y, Is.InRange(300f, 1630f));
             typeof(AdventureFieldView).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_field, null);
             MapNodeDefinition guide = ExplorationGuidance.NextStep(_session, _map);
             RectTransform landing = _field.GetStopButton(guide.Id).transform.parent as RectTransform;

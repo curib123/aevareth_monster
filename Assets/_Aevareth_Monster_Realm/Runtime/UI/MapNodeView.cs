@@ -59,7 +59,7 @@ namespace Aevareth.UI
             _pulseTime = 0f;
 
             bool boss = node != null && node.Trigger == NodeTrigger.Boss;
-            Vector2 markerSize = boss ? new Vector2(98f, 36f) : new Vector2(90f, 32f);
+            Vector2 markerSize = new Vector2(94f, 36f);
             bool story = node == null || node.IsStory;
             Vector2 labelPosition = new Vector2(0f, story ? -52f : 104f);
             Vector2 labelSize = story ? new Vector2(400f, 58f) : new Vector2(340f, 48f);
@@ -75,7 +75,7 @@ namespace Aevareth.UI
             {
                 _button.gameObject.name = "MapNode_" + (node != null ? node.Id : "Unavailable");
                 // The authored template can separate this generous touch target from the small landing ring.
-                Place((RectTransform)_button.transform, Vector2.zero, new Vector2(140f, 110f));
+                Place((RectTransform)_button.transform, Vector2.zero, new Vector2(144f, 128f));
                 _button.interactable = CanInteract();
                 if (_badge != null) _button.targetGraphic = _badge;
             }

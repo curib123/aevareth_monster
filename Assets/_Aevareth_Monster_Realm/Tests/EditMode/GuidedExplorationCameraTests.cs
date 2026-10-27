@@ -69,6 +69,16 @@ namespace Aevareth.Tests.EditMode
                 }
         }
 
+        [Test] public void GuidedCameraKeepsTheAdventurerLargeEvenForADistantStop()
+        {
+            Vector2 player = new Vector2(1500f, 2200f);
+            _camera.FocusGuided(player, new Vector2(1500f, 5200f), true);
+            Assert.That(_scroll.content.localScale.x, Is.InRange(0.85f, 1.2f));
+            Vector2 projected = _scroll.content.anchoredPosition + player * _scroll.content.localScale.x;
+            Assert.That(projected.x, Is.InRange(45f, 1035f));
+            Assert.That(projected.y, Is.InRange(300f, 1630f));
+        }
+
         [Test] public void CloseStopsDoNotMoveAnAlreadyComfortableCamera()
         {
             Frame(new Vector2(1500, 2400), new Vector2(1750, 2700));

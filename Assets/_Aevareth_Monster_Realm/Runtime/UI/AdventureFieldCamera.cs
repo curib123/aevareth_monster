@@ -8,9 +8,11 @@ namespace Aevareth.UI
     {
         [SerializeField] private ScrollRect _scroll;
         [SerializeField, Min(0.01f)] private float _easeTime = 0.24f;
+        [SerializeField, Range(0.85f, 1.2f)] private float _guidedZoom = 1.07f;
+        [SerializeField, Min(0f)] private float _guidedLookAhead = 145f;
         private Vector2 _target, _velocity;
         private float _targetScale = 1f, _scaleVelocity;
-        private bool _following, _travelFollow, _paused;
+        private bool _following, _travelFollow, _guidedFollow, _paused;
         private Rect _safeArea;
         private Vector2 _player, _destination;
 
@@ -35,19 +37,62 @@ namespace Aevareth.UI
         // Single-point focus remains available for editor terrain previews.
         public void Focus(Vector2 worldPoint, bool immediate = false) => RecenterPair(worldPoint, worldPoint, immediate);
         public void RecenterPair(Vector2 player,Vector2 destination,bool immediate=true)
-        {_travelFollow=false;Frame(player,destination,immediate,false,true);}
+        {_travelFollow=false;_guidedFollow=false;Frame(player,destination,immediate,false,true);}
         public void FocusPair(Vector2 player, Vector2 destination, bool immediate = false)
         {
             _travelFollow = false;
+            _guidedFollow = false;
             Frame(player, destination, immediate, false);
         }
         public void FollowPair(Vector2 player, Vector2 destination)
         {
+            _guidedFollow = false;
             Frame(player, destination, false, true);
             _travelFollow = true;
         }
         public void Follow(Vector2 worldPoint, Vector2 direction) =>
             FollowPair(worldPoint, worldPoint + direction.normalized * 175f);
+
+        // Keep the adventurer readable instead of zooming out to frame distant branches.
+        // The GO NEXT action remains available when the next node is outside this view.
+        public void FocusGuided(Vector2 player, Vector2 destination, bool immediate = false)
+        {
+            _travelFollow = false;
+            _guidedFollow = true;
+            FrameGuided(player, destination, immediate);
+        }
+
+        public void FollowGuided(Vector2 player, Vector2 destination)
+        {
+            _travelFollow = true;
+            _guidedFollow = true;
+            FrameGuided(player, destination, false);
+        }
+
+        private void FrameGuided(Vector2 player, Vector2 destination, bool immediate)
+        {
+            if (_paused || _scroll == null || _scroll.content == null || _scroll.viewport == null) return;
+            LockManualInput();
+            _player = player;
+            _destination = destination;
+            RectTransform content = _scroll.content;
+            Vector2 viewport = _scroll.viewport.rect.size;
+            Rect safe = SafeArea(viewport);
+            _targetScale = Mathf.Clamp(_guidedZoom, 0.85f, 1.2f);
+            Vector2 lookAhead = Vector2.ClampMagnitude((destination - player) * 0.22f, _guidedLookAhead);
+            Vector2 aim = player + lookAhead;
+            Vector2 position = safe.center - aim * _targetScale;
+            // Center on the avatar; do not shrink to fit every branch or far destination.
+            Vector2 lower = player - new Vector2(65f, 95f);
+            Vector2 upper = player + new Vector2(65f, 145f);
+            _target = Fit(position, lower, upper, _targetScale, safe, viewport, content.rect.size);
+            _following = !immediate;
+            if (!immediate) return;
+            content.localScale = Vector3.one * _targetScale;
+            content.anchoredPosition = _target;
+            _velocity = Vector2.zero;
+            _scaleVelocity = 0f;
+        }
         private Rect SafeArea(Vector2 viewport) => _safeArea.width > 0f && _safeArea.height > 0f ? _safeArea :
             new Rect(45f, 300f, Mathf.Max(1f, viewport.x - 90f), Mathf.Max(1f, viewport.y - 590f));
         private void Frame(Vector2 player, Vector2 destination, bool immediate, bool keepZoom, bool center=false)
@@ -101,7 +146,7 @@ namespace Aevareth.UI
             Vector2 position = Vector2.SmoothDamp(content.anchoredPosition, _target,
                 ref _velocity, _easeTime, Mathf.Infinity, Time.unscaledDeltaTime);
             // Keep the avatar inside the unobscured view even during a long curved walk.
-            if (_travelFollow)
+            if (_travelFollow && !_guidedFollow)
             {
                 Rect safe=SafeArea(_scroll.viewport.rect.size);
                 Vector2 lower=Vector2.Min(_player,_destination)-new Vector2(90f,100f);
