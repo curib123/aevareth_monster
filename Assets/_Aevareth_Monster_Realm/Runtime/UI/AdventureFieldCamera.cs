@@ -8,8 +8,8 @@ namespace Aevareth.UI
     {
         [SerializeField] private ScrollRect _scroll;
         [SerializeField, Min(0.01f)] private float _easeTime = 0.24f;
-        [SerializeField, Range(0.85f, 1.2f)] private float _guidedZoom = 1.07f;
-        [SerializeField, Min(0f)] private float _guidedLookAhead = 145f;
+        [SerializeField, Range(1.2f, 1.65f)] private float _guidedZoom = 1.32f;
+        [SerializeField, Min(0f)] private float _guidedLookAhead = 100f;
         private Vector2 _target, _velocity;
         private float _targetScale = 1f, _scaleVelocity;
         private bool _following, _travelFollow, _guidedFollow, _paused;
@@ -78,8 +78,10 @@ namespace Aevareth.UI
             RectTransform content = _scroll.content;
             Vector2 viewport = _scroll.viewport.rect.size;
             Rect safe = SafeArea(viewport);
-            _targetScale = Mathf.Clamp(_guidedZoom, 0.85f, 1.2f);
-            Vector2 lookAhead = Vector2.ClampMagnitude((destination - player) * 0.22f, _guidedLookAhead);
+            // Saved scenes may still hold the legacy 1.07 zoom. Enforce a readable
+            // portrait scale without changing scene serialization or the saved journey.
+            _targetScale = Mathf.Clamp(Mathf.Max(_guidedZoom, 1.32f), 1.2f, 1.65f);
+            Vector2 lookAhead = Vector2.ClampMagnitude((destination - player) * 0.18f, _guidedLookAhead);
             Vector2 aim = player + lookAhead;
             Vector2 position = safe.center - aim * _targetScale;
             // Center on the avatar; do not shrink to fit every branch or far destination.
