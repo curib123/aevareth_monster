@@ -68,6 +68,7 @@ namespace Aevareth.UI
         private string _focusedNode;
         private Vector2[] _travelPath;
         private bool _travelling;
+        private bool _showNearby;
         private bool _controlsAvailable;
         private float _idleTime;
         private Rect _lastSafeArea;
@@ -155,6 +156,7 @@ namespace Aevareth.UI
 
         public void Open(MapDefinition map, MapNodeDefinition current, Sprite character, MonsterDefinition companion)
         {
+            _showNearby = false;
             Refresh(map, current, character, companion);
             gameObject.SetActive(true);
             FocusCurrentAndNext(true);
@@ -164,6 +166,7 @@ namespace Aevareth.UI
         public void Refresh(MapDefinition map, MapNodeDefinition current, Sprite character, MonsterDefinition companion)
         {
             bool changedLocation = _map != map || _current != current;
+            if (changedLocation) _showNearby = false;
             if (_map != map) { _wildModels.Clear(); _wildSeeds.Clear(); _reportedWild.Clear(); }
             _map = map;
             _current = current;
@@ -253,7 +256,9 @@ namespace Aevareth.UI
             }
             _travelPath = null;
             _travelDestination = null;
+            _showNearby = false;
             BuildStops();
+            RefreshGuidance();
             SetInteraction(CanInteract());
             if (IsOpen) FocusCurrentAndNext();
         }
@@ -296,7 +301,7 @@ namespace Aevareth.UI
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
                     _stopButtons[i].interactable = available && i < _displayedNodes.Length &&
-                        IsGuidedStop(_displayedNodes[i]) && CanVisitStop(_displayedNodes[i]);
+                        IsPresentedStop(_displayedNodes[i]) && CanVisitStop(_displayedNodes[i]);
             if (_camera != null) _camera.SetPaused(_owner == null || !_owner.isActiveAndEnabled ||
                 _owner.IsModalOpen || _owner.IsLoading);
             if (_scroll == null) return;
@@ -339,8 +344,20 @@ namespace Aevareth.UI
         private void ResumeExploration()
         {
             if (!CanInteract()) return;
-            if (_session != null && _current != null && _session.HasNodeEvent(_map, _current)) _owner.VisitNode(_current.Id);
-            else _owner.ResumeExploration();
+            if (_session != null && _current != null && _session.HasNodeEvent(_map, _current))
+            {
+                _owner.VisitNode(_current.Id);
+                return;
+            }
+            // Keep the normal route linear, with an explicit, reversible way to
+            // reach side activities, healing camps or previously visited neighbors.
+            _showNearby = !_showNearby;
+            BuildStops();
+            RefreshGuidance();
+            SetInteraction(CanInteract());
+            ShowFeedback(_showNearby ? "Nearby stops shown. Tap a connected stop or choose GUIDED."
+                : "Follow the golden stop or GO NEXT.");
+            SelectCurrent();
         }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
         private void OpenCodex() {if(CanInteract())_owner.OpenCodex();}
@@ -366,7 +383,9 @@ namespace Aevareth.UI
             if (_exploreButton != null)
             {
                 Text label = _exploreButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = ExplorationGuidance.ActionLabel(_session, _map, _current);
+                if (label != null) label.text = _session != null && _current != null &&
+                    !_session.HasNodeEvent(_map, _current) ? (_showNearby ? "GUIDED" : "NEARBY")
+                    : ExplorationGuidance.ActionLabel(_session, _map, _current);
             }
         }
 
@@ -411,9 +430,9 @@ namespace Aevareth.UI
                 MapNodeDefinition node = i < _displayedNodes.Length ? _displayedNodes[i] : null;
                 if (_stopRoots[i] == null) continue;
                 bool visible = node != null && (_session == null || _session.IsNodeVisible(_map, node)) &&
-                    IsGuidedStop(node);
-                // A linear, two-stop presentation: the current stop and one recommended next
-                // stop. The authoritative branching graph, events and saves remain intact.
+                    IsPresentedStop(node);
+                // Default: current + one next stop. The optional NEARBY control
+                // can reveal immediate reciprocal connections without affecting saves.
                 _stopRoots[i].gameObject.SetActive(visible);
                 if (node == null) continue;
                 _stopRoots[i].name = "FieldLocation_" + node.Id;
@@ -675,6 +694,10 @@ namespace Aevareth.UI
 
         private bool IsGuidedStop(MapNodeDefinition node) => node != null &&
             (node == _current || node == _nextNode);
+
+        private bool IsPresentedStop(MapNodeDefinition node) => IsGuidedStop(node) ||
+            (_showNearby && node != null && _current != null &&
+             HasNeighbor(_current, node.Id) && HasNeighbor(node, _current.Id));
 
         private bool CanVisitStop(MapNodeDefinition node)
         {
