@@ -30,11 +30,18 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown() => EditorSceneManager.CloseScene(_scene, true);
 
-        [Test] public void OnlyCurrentAndAuthoritativelyReachableStopsAcceptTaps()
+        [Test] public void OnlyCurrentAndRecommendedNextStopAppearAndAcceptTaps()
         {
+            MapNodeDefinition current = _session.GetCurrentNode(_map);
+            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
             foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.IsNodeVisible(_map, node)))
-                Assert.That(_field.GetStopButton(node.Id).interactable,
-                    Is.EqualTo(_session.CanTravelTo(_map, node, out _)), node.Id);
+            {
+                bool onPath = node == current || node == next;
+                Button button = _field.GetStopButton(node.Id);
+                Assert.That(button.transform.parent.gameObject.activeSelf, Is.EqualTo(onPath), node.Id + " visible");
+                Assert.That(button.interactable, Is.EqualTo(onPath && _session.CanTravelTo(_map, node, out _)),
+                    node.Id + " touch eligibility");
+            }
         }
 
         [Test] public void CurrentActionThenNextConnectedStopCarryTheVisibleGuide()
@@ -50,7 +57,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.IsTravelling, Is.False, "Showing directions must not start walking.");
         }
 
-        [Test] public void OptionalAndBacktrackingNeighborsRemainVisibleWithoutManualPanning()
+        [Test] public void SavedOptionalConnectionsRemainAvailableWhileTheFieldIsLinear()
         {
             _session.VisitNode(_map, _session.GetCurrentNode(_map).Id, 0);
             Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
@@ -59,9 +66,14 @@ namespace Aevareth.Tests.EditMode
             _field.Refresh(_map, _session.GetCurrentNode(_map), null, null);
             Assert.That(_field.Scroll.content.localScale.x, Is.GreaterThanOrEqualTo(0.85f),
                 "A branching trail must not force a tiny zoomed-out camera.");
+            MapNodeDefinition recommended = ExplorationGuidance.NextStep(_session, _map);
             foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.CanTravelTo(_map, node, out _)))
-                Assert.That(_field.GetStopButton(node.Id).interactable, Is.True,
-                    node.Id + " must remain reachable in the saved navigation graph.");
+            {
+                Button stop = _field.GetStopButton(node.Id);
+                bool guided = node == _session.GetCurrentNode(_map) || node == recommended;
+                Assert.That(stop.transform.parent.gameObject.activeSelf, Is.EqualTo(guided), node.Id);
+                Assert.That(stop.interactable, Is.EqualTo(guided), node.Id + " guided tap");
+            }
             Vector2 hero = _field.Scroll.content.anchoredPosition +
                 _field.HeroMapPosition * _field.Scroll.content.localScale.x;
             Assert.That(hero.x, Is.InRange(45f, 1035f));
@@ -72,8 +84,8 @@ namespace Aevareth.Tests.EditMode
             RectTransform plate = landing.Find("Field Location Nameplate") as RectTransform;
             Vector2 center = landing.anchoredPosition + plate.anchoredPosition;
             Rect caption = new Rect(center - plate.rect.size * .5f, plate.rect.size);
-            Vector2 hero = _field.HeroMapPosition;
-            Assert.That(caption.Overlaps(new Rect(hero + new Vector2(-64, 0), new Vector2(128, 128))), Is.False,
+            Vector2 heroMap = _field.HeroMapPosition;
+            Assert.That(caption.Overlaps(new Rect(heroMap + new Vector2(-64, 0), new Vector2(128, 128))), Is.False,
                 "The NEXT plaque must leave the chibi avatar visible at a branch.");
         }
         private void AssertGuide(string id)
