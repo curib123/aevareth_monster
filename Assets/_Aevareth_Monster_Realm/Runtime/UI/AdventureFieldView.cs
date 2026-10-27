@@ -377,7 +377,7 @@ namespace Aevareth.UI
         {
             if (_objectiveLabel != null)
                 _objectiveLabel.text = _nextNode != null
-                    ? (_nextNode == _current ? "Story: " : "Next: ") + _nextNode.Title
+                    ? (_nextNode == _current ? "Story: " : "Next: ") + CompactStopTitle(_nextNode.Title)
                     : _map != null ? "Explore " + _map.DisplayName : "Your journey";
             if (_guideLabel != null) _guideLabel.text = _nextNode == _current ? "CONTINUE" : "GO NEXT";
             if (_exploreButton != null)
@@ -517,7 +517,7 @@ namespace Aevareth.UI
             Text label = index < _stopLabels.Length ? _stopLabels[index] : null;
             if (label != null)
             {
-                label.text = node.Title;
+                label.text = CompactStopTitle(node.Title);
                 label.fontSize = 22;
                 SetRect(label.rectTransform, new Vector2(captionX, -37f), new Vector2(250f, 31f));
                 label.color = _gilded ? new Color(.063f,.173f,.188f) : current ? new Color(0.65f, 0.96f, 1f) : Color.white;
@@ -817,6 +817,17 @@ namespace Aevareth.UI
                 _owner.RecordVisibleWildMonster(node);
                 if (_session.Progress.HasSeenMonster(monster.Id)) {portrait.color=Color.white;_reportedWild.Add(node.Id);}
             }
+        }
+
+        // Preserve full authored titles in story/dialogue data; keep field markers one glance readable.
+        private static string CompactStopTitle(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title)) return "Next stop";
+            const int max = 29;
+            if (title.Length <= max) return title;
+            int end = title.LastIndexOf(' ', max);
+            if (end < 14) end = max;
+            return title.Substring(0, end).TrimEnd() + "...";
         }
 
         private string NodeType(MapNodeDefinition node)
