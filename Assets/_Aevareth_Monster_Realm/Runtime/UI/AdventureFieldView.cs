@@ -206,6 +206,7 @@ namespace Aevareth.UI
         public void ShowFeedback(string message)
         {
             if (_status != null) _status.text = message ?? string.Empty;
+            if (_gilded && IsOpen) ApplyOverlayLayout();
         }
 
         public void RestoreFocus()
@@ -496,8 +497,9 @@ namespace Aevareth.UI
                 if (_stopButtons[index].transform is RectTransform hit)
                     hit.sizeDelta = _nodeStyle != null ? _nodeStyle.TouchTargetSize : new Vector2(176f,176f);
                 // The landing button owns its full target; portraits and captions are decoration.
+                var hitGraphic = _stopButtons[index].GetComponent<Graphic>();
                 foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
-                    graphic.raycastTarget = graphic == _stopButtons[index].targetGraphic;
+                    graphic.raycastTarget = graphic == hitGraphic;
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
                 if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
                 nodeView.Configure(this, node.Id);
@@ -518,6 +520,8 @@ namespace Aevareth.UI
             {
                 label.text = CompactStopTitle(node.Title);
                 label.fontSize = _nodeStyle != null ? _nodeStyle.CaptionFontSize : 28;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 24; label.resizeTextMaxSize = label.fontSize;
                 SetRect(label.rectTransform, new Vector2(captionX, -37f), new Vector2(280f, 36f));
                 label.color = _gilded ? new Color(.063f,.173f,.188f) : current ? new Color(0.65f, 0.96f, 1f) : Color.white;
             }
@@ -584,6 +588,8 @@ namespace Aevareth.UI
                     : current ? "YOU ARE HERE" : !unlocked && !completed ? "LOCKED"
                     : completed ? "VISITED" : NodeType(node);
                 _stopTypes[index].fontSize = _nodeStyle != null ? _nodeStyle.StateFontSize : 24;
+                _stopTypes[index].resizeTextForBestFit = true;
+                _stopTypes[index].resizeTextMinSize = 22; _stopTypes[index].resizeTextMaxSize = _stopTypes[index].fontSize;
                 SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -68f), new Vector2(280f, 28f));
                 _stopTypes[index].color = _gilded ? new Color(.20f,.36f,.34f) : current ? new Color(0.6f, 0.95f, 1f) : new Color(0.92f, 0.83f, 0.61f);
             }
@@ -825,6 +831,9 @@ namespace Aevareth.UI
         {
             if (string.IsNullOrWhiteSpace(title)) return "Next stop";
             const int max = 29;
+            int separator = title.LastIndexOf(':');
+            if (title.Length > max && separator >= 0 && separator < title.Length - 1)
+                title = title.Substring(separator + 1).Trim();
             if (title.Length <= max) return title;
             int end = title.LastIndexOf(' ', max);
             if (end < 14) end = max;
@@ -971,14 +980,14 @@ namespace Aevareth.UI
         {
             if (_scroll == null || _scroll.viewport == null || _content == null) return;
             float scale = Mathf.Max(.01f, _content.localScale.x);
-            float left = (18f - _content.anchoredPosition.x) / scale + 145f;
-            float right = (_scroll.viewport.rect.width - 18f - _content.anchoredPosition.x) / scale - 145f;
             for (int i = 0; i < _stopRoots.Length && i < _stopLabels.Length; i++)
             {
                 Text label = _stopLabels[i];
                 if (label == null || !label.gameObject.activeInHierarchy || _stopRoots[i] == null) continue;
                 RectTransform plate = _stopRoots[i].Find("Field Location Nameplate") as RectTransform;
                 Vector2 size = plate != null ? plate.rect.size : new Vector2(290f, 80f);
+                float left = (18f - _content.anchoredPosition.x) / scale + size.x * .5f;
+                float right = (_scroll.viewport.rect.width - 18f - _content.anchoredPosition.x) / scale - size.x * .5f;
                 Vector2 node = _stopRoots[i].anchoredPosition;
                 float center = Mathf.Clamp(node.x + label.rectTransform.anchoredPosition.x,
                     Mathf.Min(left, right), Mathf.Max(left, right));

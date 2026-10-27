@@ -44,6 +44,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(nearby,Is.Not.Null,"A close camera needs a readable list for valid offscreen detours.");
             Assert.That(nearby.interactable,Is.True);
             Assert.That(_screen.IsModalOpen,Is.True);
+            Assert.That(_screen.CanOpenCommerce,Is.False,"The header bag and settings must remain behind Nearby's modal input owner.");
             _screen.GetComponentsInChildren<Button>().Single(b=>b.name=="NearbyGuidedButton").onClick.Invoke();
             Assert.That(_session.Progress,Is.SameAs(saved));
             Assert.That(ExplorationGuidance.NextStep(_session,_map),Is.SameAs(next));
@@ -84,6 +85,9 @@ namespace Aevareth.Tests.EditMode
                 Button stop = _field.GetStopButton(node.Id);
                 Assert.That(((RectTransform)stop.transform).sizeDelta, Is.EqualTo(new Vector2(176f, 176f)));
                 Assert.That(((RectTransform)stop.transform.parent).sizeDelta, Is.EqualTo(new Vector2(160f, 160f)));
+                Assert.That(stop.GetComponent<Graphic>().raycastTarget,Is.True,"The full hit graphic belongs to the Button; its visual target can be a sibling ring.");
+                foreach(var graphic in stop.transform.parent.GetComponentsInChildren<Graphic>(true))
+                    if(graphic!=stop.GetComponent<Graphic>())Assert.That(graphic.raycastTarget,Is.False,"Decorations must not intercept landing taps: "+graphic.name);
             }
         }
 

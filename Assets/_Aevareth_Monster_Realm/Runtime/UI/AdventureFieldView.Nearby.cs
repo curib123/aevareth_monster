@@ -10,11 +10,11 @@ namespace Aevareth.UI
         private RealmPanel _nearbyPanel;
         private int _nearbyClosedFrame = -1;
         private Coroutine _nearbyVisit;
-        public bool NearbyCoversInput => (_nearbyPanel != null && _nearbyPanel.IsOpen) || _nearbyClosedFrame == Time.frameCount;
+        public bool NearbyCoversInput => (_nearbyPanel != null && _nearbyPanel.IsOpen) || _nearbyVisit != null || _nearbyClosedFrame == Time.frameCount;
 
         private void OpenNearby()
         {
-            if (!CanInteract() || _map == null || _current == null) return;
+            if (!CanInteract() || _session == null || _map == null || _current == null) return;
             _showNearby = true;
             BuildStops(); RefreshGuidance();
             if (_nearbyPanel == null)

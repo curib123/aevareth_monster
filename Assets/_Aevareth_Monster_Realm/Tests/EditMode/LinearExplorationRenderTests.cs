@@ -53,9 +53,11 @@ namespace Aevareth.Tests.EditMode
                 typeof(StartupSceneBuilder).GetMethod("RenderPreview",BindingFlags.Static|BindingFlags.NonPublic)
                     .Invoke(null,new object[]{canvas,canvas.worldCamera,width,height,path,(Action)(()=>
                     {
+                        foreach(var layout in canvas.GetComponentsInChildren<GildedLayout>())layout.ApplyLayout();
                         field.ApplyLayout();
                         var next=ExplorationGuidance.NextStep(session,map);
                         follow.FocusGuided(field.HeroMapPosition,next!=null?field.GetNodePosition(next.Id):field.HeroMapPosition,true);
+                        typeof(AdventureFieldView).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(field,null);
                         var safe=(Rect)typeof(AdventureFieldCamera).GetField("_safeArea",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(follow);
                         Vector2 hero=field.Scroll.content.anchoredPosition+field.HeroMapPosition*field.Scroll.content.localScale.x;
                         Assert.That(safe.Contains(hero),Is.True,mapId+" avatar must clear the actual field overlays.");

@@ -709,7 +709,7 @@ namespace Aevareth.UI
 
         public void GoHome()
         {
-            if (_isLoading || IsTravelling || IsFirstJourneyBlocking || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking || (_fieldView != null && _fieldView.NearbyCoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
             Navigate(_homeScenePath);
         }

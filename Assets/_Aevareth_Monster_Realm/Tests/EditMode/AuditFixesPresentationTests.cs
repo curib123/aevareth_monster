@@ -35,6 +35,9 @@ namespace Aevareth.Tests.EditMode
                 var fields = new SerializedObject(field);
                 var title = (Text)fields.FindProperty("_locationTitle").objectReferenceValue;
                 var status = (Text)fields.FindProperty("_status").objectReferenceValue;
+                // The compact idle strip intentionally has no status glyphs. Measure
+                // readable feedback while a real message is shown and laid out.
+                field.ShowFeedback("Tap GO NEXT to continue your adventure.");field.ApplyLayout();Canvas.ForceUpdateCanvases();
                 foreach (var text in new[] { title, status })
                 {
                     text.cachedTextGenerator.Invalidate(); text.SetAllDirty(); Canvas.ForceUpdateCanvases();
@@ -56,7 +59,7 @@ namespace Aevareth.Tests.EditMode
                     var longest = realm.Nodes.OrderByDescending(node => node.Title.Length).First();
                     field.SetFocusedNode(longest.Id);
                     field.ShowFeedback("Flampio · 1234/1234 HP. You are at " + longest.Title + ". Tap the glowing NEXT stop.");
-                    title.SetAllDirty(); status.SetAllDirty(); Canvas.ForceUpdateCanvases();
+                    field.ApplyLayout();title.SetAllDirty(); status.SetAllDirty(); Canvas.ForceUpdateCanvases();
                     Assert.That(title.text, Does.Contain(longest.Title));
                     Assert.That(title.preferredHeight, Is.LessThanOrEqualTo(title.rectTransform.rect.height + 1), realm.Id + " full location title");
                     Assert.That(status.preferredHeight, Is.LessThanOrEqualTo(status.rectTransform.rect.height + 1), realm.Id + " full navigation guidance");

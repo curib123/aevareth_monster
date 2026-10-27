@@ -86,6 +86,12 @@ namespace Aevareth.UI
             Vector2 lower = player - new Vector2(65f, 95f);
             Vector2 upper = player + new Vector2(65f, 145f);
             _target = Fit(position, lower, upper, _targetScale, safe, viewport, content.rect.size);
+            Vector2 covered = new Vector2(Mathf.Clamp(_target.x, Mathf.Min(0f,viewport.x-content.rect.width*_targetScale),0f),
+                Mathf.Clamp(_target.y,Mathf.Min(0f,viewport.y-content.rect.height*_targetScale),0f));
+            // Prefer painted terrain at a boundary whenever the avatar's readable bounds
+            // still fit. This changes the eased target, never snapping a moving camera.
+            if (covered.x+lower.x*_targetScale>=safe.xMin && covered.x+upper.x*_targetScale<=safe.xMax) _target.x=covered.x;
+            if (covered.y+lower.y*_targetScale>=safe.yMin && covered.y+upper.y*_targetScale<=safe.yMax) _target.y=covered.y;
             _following = !immediate;
             if (!immediate) return;
             content.localScale = Vector3.one * _targetScale;
