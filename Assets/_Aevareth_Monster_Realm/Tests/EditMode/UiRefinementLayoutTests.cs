@@ -59,13 +59,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skills.Length,Is.GreaterThanOrEqualTo(100),"The long canonical archive must be present.");
             Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
             scroll.StopMovement();scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
-            Bounds bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,scroll.content);
-            Assert.That(bounds.min.y,Is.EqualTo(scroll.viewport.rect.yMin).Within(4),"Native scroll must reach its bottom.");
+            Rect bounds=RelativeRect(scroll.viewport,scroll.content);
+            Assert.That(bounds.yMin,Is.EqualTo(scroll.viewport.rect.yMin).Within(4),"Native scroll must reach its bottom.");
             Rect last=RelativeRect(scroll.viewport,(RectTransform)skills.Last().transform);
             Assert.That(last.Overlaps(scroll.viewport.rect),Is.True,"The final skill must be physically reachable through the viewport.");
             scroll.verticalNormalizedPosition=1;Canvas.ForceUpdateCanvases();
-            bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,scroll.content);
-            Assert.That(bounds.max.y,Is.EqualTo(scroll.viewport.rect.yMax).Within(4),"Native scroll must return to its top.");
+            bounds=RelativeRect(scroll.viewport,scroll.content);
+            Assert.That(bounds.yMax,Is.EqualTo(scroll.viewport.rect.yMax).Within(4),"Native scroll must return to its top.");
+            var metadata=codex.GetComponentsInChildren<Text>().Single(t=>t.name=="CodexDetailElement");
+            Rect first=RelativeRect(scroll.viewport,metadata.rectTransform);
+            Assert.That(first.yMax,Is.LessThanOrEqualTo(scroll.viewport.rect.yMax+2),"The first archive line must not be clipped when scrolled to the top.");
+            Assert.That(first.Overlaps(scroll.viewport.rect),Is.True);
         }
         [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
         public void ShopCategoryAndQuantityControlsChangeStateWithoutPurchasing(int width,int height)
@@ -127,7 +131,7 @@ namespace Aevareth.Tests.EditMode
             PortraitResponsiveLayout.Stretch((RectTransform)host.transform);
             var journal=host.AddComponent<AdventureJournalView>();
             journal.Open(Session(),RealmAdventureCatalog.Load(),CommerceCatalog.Load(),"leafkit",Read<MonsterDefinition[]>(canvas.GetComponent<HomeScreen>(),"_monsterCatalog"),null,null,null,true,null,null);
-            typeof(RealmPanel).GetMethod("Fit",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(host.GetComponent<RealmPanel>(),null);
+            host.GetComponent<RealmPanel>().ApplyLayout();
             Canvas.ForceUpdateCanvases();
             var story=Named(host.transform,"Journal Quest Tab");var side=Named(host.transform,"Journal Side Quest Tab");var post=Named(host.transform,"Journal Challenge Tab");
             Assert.That(story.gameObject.activeInHierarchy&&side.gameObject.activeInHierarchy&&post.gameObject.activeInHierarchy,Is.True);

@@ -22,6 +22,7 @@ namespace Aevareth.UI
         private int _layoutVersion,_revealedLayout=-1;
         private GameObject _lastFocus;
         private bool _hasLayout;
+        private float _maximumLogicalHeight;
         public RectTransform Body {get;private set;}
         public bool IsOpen=>_overlay!=null&&_overlay.gameObject.activeSelf;
         public void Open(string title,CommerceUiTheme theme,Action closed)
@@ -37,11 +38,16 @@ namespace Aevareth.UI
             CommerceUi.Surface("Realm Parchment",_frame,theme,.025f,.025f,.975f,.975f);
             CommerceUi.Text("Realm Panel Title",_frame,title,theme,.075f,.885f,.81f,.96f,46,true);
             _close=CommerceUi.Button("Close Realm Panel",_frame,"×",theme,.82f,.89f,.96f,.97f,Close,false,42);
-            Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit();
+            Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit(true);
         }
         private void OnEnable()=>Canvas.willRenderCanvases+=CheckLayout;
         private void CheckLayout(){if(IsOpen)Fit();}
         public void ApplyLayout()=>Fit(true);
+        public void SetMaximumLogicalHeight(float cap)
+        {
+            cap=Mathf.Max(0,cap);if(Mathf.Approximately(cap,_maximumLogicalHeight))return;
+            _maximumLogicalHeight=cap;Fit(true);
+        }
         private void Fit(bool force=false)
         {
             if(_canvas==null||_overlay==null)return;
@@ -57,7 +63,14 @@ namespace Aevareth.UI
             Vector2 localMax=owner.InverseTransformPoint(canvasRect.TransformPoint(canvasRect.rect.max));
             _overlay.anchorMin=_overlay.anchorMax=Vector2.zero;_overlay.pivot=Vector2.zero;
             _overlay.anchoredPosition=localMin-owner.rect.min;_overlay.sizeDelta=localMax-localMin;_overlay.localScale=Vector3.one;
-            PortraitResponsiveLayout.ApplyRoot(_frame,PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe));
+            var metrics=PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe);
+            PortraitResponsiveLayout.ApplyRoot(_frame,metrics);
+            if(_maximumLogicalHeight>0)_frame.sizeDelta=new Vector2(_frame.sizeDelta.x,Mathf.Min(_frame.sizeDelta.y,_maximumLogicalHeight));
+            if(_close!=null)
+            {
+                var closeRect=(RectTransform)_close.transform;closeRect.anchorMin=closeRect.anchorMax=Vector2.one;closeRect.pivot=Vector2.one*.5f;
+                closeRect.anchoredPosition=new Vector2(-94,-Mathf.Max(74,_frame.rect.height*.055f));closeRect.sizeDelta=new Vector2(144,144);
+            }
         }
         public void SetBackHandler(Func<bool> handler)=>_backHandler=handler;
         public void Back()

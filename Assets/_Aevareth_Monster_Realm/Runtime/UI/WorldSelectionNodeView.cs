@@ -84,7 +84,7 @@ namespace Aevareth.UI
 
         private void ApplyCompactMarker()
         {
-            ((RectTransform)transform).sizeDelta = new Vector2(300f, 270f);
+            ((RectTransform)transform).sizeDelta = new Vector2(400f, 456f);
             if (_visual != null)
             {
                 _visual.anchorMin = _visual.anchorMax = new Vector2(.5f, .5f);
@@ -99,12 +99,18 @@ namespace Aevareth.UI
             }
             if (_gildedLock != null) ((RectTransform)_gildedLock.transform).sizeDelta = new Vector2(46f, 46f);
             var plate = _title != null ? _title.transform.parent as RectTransform : null;
-            if (plate != null) PortraitResponsiveLayout.Place(plate, 0f, -102f, 300f, 72f);
+            if (plate != null) PortraitResponsiveLayout.Place(plate, 0f, -142f, 400f, 164f);
             if (_title != null)
             {
-                _title.fontSize = _title.resizeTextMaxSize = 32;
-                _title.resizeTextMinSize = 28;
-                _title.resizeTextForBestFit = true;
+                _title.rectTransform.anchorMin = new Vector2(.035f, .035f);
+                _title.rectTransform.anchorMax = new Vector2(.965f, .965f);
+                _title.rectTransform.offsetMin = _title.rectTransform.offsetMax = Vector2.zero;
+                _title.fontSize = _title.resizeTextMaxSize = 44;
+                _title.resizeTextMinSize = 44;
+                _title.resizeTextForBestFit = false;
+                _title.horizontalOverflow = HorizontalWrapMode.Wrap;
+                _title.verticalOverflow = VerticalWrapMode.Truncate;
+                _title.alignment = TextAnchor.MiddleCenter;
             }
         }
         public void OnDeselect(BaseEventData eventData) { _focused = false; }

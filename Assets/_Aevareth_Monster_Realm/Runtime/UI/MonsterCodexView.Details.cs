@@ -8,6 +8,7 @@ namespace Aevareth.UI
     public sealed partial class MonsterCodexView
     {
         private SkillRuneLibrary _runeLibrary;
+        private MonsterCodexEntry _populatedSkillsEntry;
         private void RefreshDetail()
         {
             if(_entry==null)return;
@@ -18,7 +19,7 @@ namespace Aevareth.UI
             {
                 bool available=i<_entry.Forms.Count&&(!_gilded||_entry.Discovered);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
-                var label=_forms[i].GetComponentInChildren<Text>();
+                var label=_forms[i].GetComponentInChildren<Text>();label.fontSize=32;label.resizeTextForBestFit=false;
                 label.text=(_entry.Forms[i].Stage==5?"Essence":"Stage "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
                 label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
@@ -60,6 +61,13 @@ namespace Aevareth.UI
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
             ShowStatGrid(stats);
             if(_equippedLabel!=null)_equippedLabel.text=_entry.Owned?"Equipped skills \u00b7 "+_entry.EquippedSkills.Count+" / "+_equippedPanels.Length:"Not bonded \u00b7 No equipped skills";
+            // Entries are immutable read-only snapshots, including learned skills,
+            // equipped slots and finite uses. Form/back previews change none of them.
+            if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
+            LayoutDetails(_frame.rect.size);ConfigureNavigation();
+        }
+        private void PopulateDetailSkills()
+        {
             var known=new HashSet<string>();foreach(var skill in _entry.KnownSkills)known.Add(skill.Id);
             var equipped=new HashSet<string>();foreach(var skill in _entry.EquippedSkills)if(skill!=null)equipped.Add(skill.Id);
             if(_runeLibrary==null)_runeLibrary=Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
@@ -79,7 +87,7 @@ namespace Aevareth.UI
                     eligible?"Available to learn":"Locked \u00b7 "+skill.Requirements;
                 _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible);
             }
-            LayoutDetails(_frame.rect.size);ConfigureNavigation();
+            _populatedSkillsEntry=_entry;
         }
         private void ShowStatGrid(MonsterStats stats)
         {
@@ -90,10 +98,10 @@ namespace Aevareth.UI
                 string[] names={"HP","Offence","Defence","Critical"};
                 for(int i=0;i<4;i++)
                 {
-                    float left=(i%2)*.5f,bottom=i<2?.5f:0;
-                    var label=CommerceUi.Text("Stat "+names[i],_statsGrid,names[i],theme,left,bottom,left+.24f,bottom+.5f,27);
+                    float left=(i%2)*.54f,bottom=i<2?.5f:0;
+                    var label=CommerceUi.Text("Stat "+names[i],_statsGrid,names[i],theme,left,bottom,left+.20f,bottom+.5f,32);
                     label.alignment=TextAnchor.MiddleLeft;
-                    _statValues[i]=CommerceUi.Text("Stat "+names[i]+" Value",_statsGrid,"",theme,left+.24f,bottom,left+.48f,bottom+.5f,28,true);
+                    _statValues[i]=CommerceUi.Text("Stat "+names[i]+" Value",_statsGrid,"",theme,left+.21f,bottom,left+.45f,bottom+.5f,34,true);
                     _statValues[i].alignment=TextAnchor.MiddleRight;
                 }
             }

@@ -22,6 +22,41 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Responsive UI refinement, 2026-10-27
+
+The existing hybrid uGUI architecture is retained. CommerceHost contains the saved
+character portrait inside its own fitting slot and separates profile information
+from the permanent first bond. InventoryShopView uses compact product grids,
+conditional details, measured descriptions and real empty states; transactions
+remain in WorldSession. Home metadata, collection text and shared chrome have
+clearer sizing and spacing. Atlas medallions are smaller, names wrap inside their
+own plates, and Journal/recenter controls share an aligned toolbar.
+
+AdventureJournalView measures and reflows existing quest/challenge/evidence rows
+after viewport or font changes, retaining navigation and scroll. RealmPanel fits
+scaled/offset owners, supports a compact locked-Postgame sheet, and reveals focus
+only after a real focus/layout change. Codex uses one complete detail scroll,
+aligned authoritative stats, actual skill counts and conditional back art.
+SkillCardPanel.LayoutArchive is exclusive to Codex; Battle and training keep their
+existing presentation path. Form/back previews reuse the immutable entry's skill
+snapshot; archive measurements invalidate on text, width, font and scale changes.
+The user explicitly chose to preserve the existing
+Text system for compatibility and speed instead of a TextMeshPro migration.
+
+No production scene rebuild, package change, save migration or monster/data/art
+change is required. Validation uses the disposable project and separate identity.
+See `docs/ui-refinement.md` and `Logs/UiRefinement/2026-10-27/` for exact receipts,
+accepted/rejected captures and physical-device limits.
+Verification: 147/147 UI EditMode checks, then 68/68 focused regressions after the
+final cache/map refinements (156 distinct EditMode cases across these runs).
+Fourteen selected gameplay cases are confirmed across the initial run and final
+5/5 follow-up; the exhaustive fifty-species/forms Codex case passed in 36.7 seconds
+without changing its timeout. The 80-frame portrait matrix and five final atlas
+renders passed; asymmetric inset math is tested separately from unverified actual
+device safe-area rendering. All 1,436 protected inputs, including 1,278 canonical
+monster files, remain unchanged. No new APK or physical-device certification is
+claimed.
+
 ## Exploration overlay removal, 2026-10-27
 
 Exploration no longer displays its Back button or circular minimap. AdventureFieldView

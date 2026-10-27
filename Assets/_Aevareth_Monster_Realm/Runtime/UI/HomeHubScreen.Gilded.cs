@@ -21,6 +21,18 @@ namespace Aevareth.UI
             _gildedLayout.SetReferencePlacement(_continueButton != null ? (RectTransform)_continueButton.transform : null,
                 new Rect(32, 1386, 877, 106));
             _gildedLayout.ApplyLayout(); ApplyHeroLayout();
+            if (_gildedLevel != null)
+            {
+                CommerceUi.Region(_gildedLevel.rectTransform, .22f, .10f, .38f, .48f);
+                _gildedLevel.fontSize = _gildedLevel.resizeTextMaxSize = 42;
+                _gildedLevel.resizeTextMinSize = 38;
+            }
+            if (_gildedHealth != null)
+            {
+                CommerceUi.Region(_gildedHealth.rectTransform, .39f, .10f, .69f, .48f);
+                _gildedHealth.fontSize = _gildedHealth.resizeTextMaxSize = 42;
+                _gildedHealth.resizeTextMinSize = 38;
+            }
             if(_collection!=null)
             {
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_collection);
@@ -59,8 +71,8 @@ namespace Aevareth.UI
                 string action=divider>=0?objective.Substring(divider+3):string.Empty;
                 int sentence=action.IndexOf(". ",System.StringComparison.Ordinal);
                 _gildedQuestGoal.text=sentence>=0?action.Substring(0,sentence+1):action;
-                _gildedQuestGoal.fontSize=_gildedQuestGoal.resizeTextMaxSize=30;
-                _gildedQuestGoal.resizeTextMinSize=28;
+                _gildedQuestGoal.fontSize=_gildedQuestGoal.resizeTextMaxSize=36;
+                _gildedQuestGoal.resizeTextMinSize=32;
             }
             int element = (int)monster.Element;
             if (_gildedElement != null && _gildedElements != null && element < _gildedElements.Length)

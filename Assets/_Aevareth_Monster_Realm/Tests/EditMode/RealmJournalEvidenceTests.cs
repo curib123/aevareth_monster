@@ -85,9 +85,24 @@ namespace Aevareth.Tests.EditMode
                 scroll=view.GetComponentsInChildren<ScrollRect>().Single();
                 Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.02f),"Returning from reopened details retains the originating quest list position.");
                 Assert.That(view.GetComponentsInChildren<Button>().Any(b=>b.name=="JournalEvidence_optional-11"),Is.True,"The originating optional tab is retained.");
-                view.Show(true);var claim=view.GetComponentsInChildren<Button>().Single(b=>b.name=="Claim Codex Milestones");
+                float fullHeight=view.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Realm Safe Portrait").rect.height;
+                view.Show(true);view.ApplyLayout();
+                var compactFrame=view.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Realm Safe Portrait");
+                Assert.That(compactFrame.rect.height,Is.LessThan(fullHeight),"Locked postgame uses a compact sheet.");
+                var close=(RectTransform)view.GetComponentsInChildren<Button>().Single(b=>b.name=="Close Realm Panel").transform;
+                Assert.That(close.rect.height,Is.GreaterThanOrEqualTo(144));
+                var closeCorners=new Vector3[4];close.GetWorldCorners(closeCorners);
+                Assert.That(compactFrame.InverseTransformPoint(closeCorners[0]).y,Is.GreaterThanOrEqualTo(compactFrame.rect.yMin));
+                Assert.That(compactFrame.InverseTransformPoint(closeCorners[2]).y,Is.LessThanOrEqualTo(compactFrame.rect.yMax));
+                var claim=view.GetComponentsInChildren<Button>().Single(b=>b.name=="Claim Codex Milestones");
                 Assert.That(claim.interactable,Is.False,"No unearned claim should be offered.");
                 Assert.That(claim.GetComponentInChildren<Text>().text,Does.Contain("Next reward"));
+                ((RectTransform)canvas.transform).sizeDelta=new Vector2(720,1280);view.ApplyLayout();
+                foreach(var label in view.GetComponentsInChildren<Text>().Where(t=>t.name=="Postgame Gate Detail"||t.name=="Codex Rewards Progress"))
+                    Assert.That(label.rectTransform.rect.height,Is.GreaterThanOrEqualTo(label.preferredHeight),"Current-width reflow retains every line.");
+                scroll=view.GetComponentsInChildren<ScrollRect>().Single();scroll.verticalNormalizedPosition=0;
+                var last=(RectTransform)scroll.content.GetChild(scroll.content.childCount-1);
+                Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-last.anchoredPosition.y+last.rect.height));
                 Assert.That(File.ReadAllText(path),Is.EqualTo(saved));
             }
             finally{if(temporaryEvents!=null){typeof(EventSystem).GetMethod("OnDisable",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(temporaryEvents.GetComponent<EventSystem>(),null);Object.DestroyImmediate(temporaryEvents);}Object.DestroyImmediate(canvas);Object.DestroyImmediate(catalog);Object.DestroyImmediate(commerce);foreach(var file in Directory.GetFiles(folder))File.Delete(file);Directory.Delete(folder);}

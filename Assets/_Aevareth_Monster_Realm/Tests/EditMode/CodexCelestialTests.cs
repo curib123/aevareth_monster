@@ -132,6 +132,30 @@ namespace Aevareth.Tests.EditMode
                 }
             }
         }
+        [Test] public void ArchiveReadingLayoutUpdatesForWidthFullTextAndUsesAndReturnsToDefaultPresentation()
+        {
+            _view.Open(new WorldSession(_path),"leafkit",null);
+            var button=CommerceUi.Button("Archive Measurement Probe",_view.transform,"",CommerceUiTheme.Load(),0,0,1,1,null);
+            try
+            {
+                var panel=SkillCardPanel.Attach(button);var skill=BattleSkills.All.First(s=>s.CooldownTurns>0);
+                panel.Show(skill,null,2,"Learned",false);
+                var effect=panel.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Effect");
+                effect.text=string.Join(" ",Enumerable.Repeat("A long field note keeps the complete effect description visible.",12));
+                float wide=panel.LayoutArchive(980);Assert.That(panel.LayoutArchive(980),Is.EqualTo(wide));
+                float narrow=panel.LayoutArchive(480);Assert.That(narrow,Is.GreaterThan(wide),"Narrower cards grow to retain the same complete description.");
+                effect.text+=" "+effect.text;
+                Assert.That(panel.LayoutArchive(480),Is.GreaterThan(narrow),"Changed text invalidates an otherwise identical archive layout.");
+                Assert.That(effect.rectTransform.rect.height,Is.GreaterThanOrEqualTo(effect.preferredHeight));
+                panel.Show(skill,null,1,"Equipped",false);panel.LayoutArchive(480);
+                Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo("1 / "+skill.MaxUses+" uses"));
+                Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text,Does.Contain("Cooldown "+skill.CooldownTurns));
+                panel.Show(skill,null,1,"Equipped",false);
+                Assert.That(effect.fontSize,Is.EqualTo(24),"A subsequent normal Show restores the shared presentation.");
+                Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").fontSize,Is.EqualTo(25));
+            }
+            finally{UnityEngine.Object.DestroyImmediate(button.gameObject);}
+        }
         private static void InvokeLifecycle(MonoBehaviour target,string method)=>
             target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
         private Transform Find(string name)=>_view.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name==name);

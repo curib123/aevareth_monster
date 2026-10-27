@@ -301,7 +301,7 @@ namespace Aevareth.UI
             Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
             if(rowWidth<=1)rowWidth=inner-26f;
             float top=10;
-            DetailText(_detailElement,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+            DetailText(_detailElement,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
             float artHeight=Mathf.Clamp(height*.21f,270f,380f),artTop=top;
             PlaceTop(content.Find("Portrait Disc") as RectTransform,rowWidth*.5f,artTop,artHeight,artHeight);
             PlaceTop(content.Find("Codex Alchemy") as RectTransform,rowWidth*.5f,artTop+15,artHeight-30,artHeight-30);
@@ -309,36 +309,51 @@ namespace Aevareth.UI
             top+=artHeight+12;
             float artBottomTop=artTop+artHeight;
             if(_backArt!=null)PlaceTop((RectTransform)_backArt.transform,rowWidth-103,artBottomTop-132,194,132);
-            DetailText(_detailBody,content,rowWidth,ref top,28,TextAnchor.UpperLeft);
+            DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
             if(_entry!=null&&_entry.Discovered)
             {
-                DetailText(_formLabel,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+                DetailText(_formLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
                 foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)
                     PlaceTop((RectTransform)form.transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,132);
                 if(count>0)top+=148;
-                DetailText(_stats,content,rowWidth,ref top,26,TextAnchor.MiddleLeft);
+                DetailText(_stats,content,rowWidth,ref top,32,TextAnchor.MiddleLeft);
                 if(_statsGrid!=null){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,124);top+=140;}
-                DetailText(_equippedLabel,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+                DetailText(_equippedLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
                 if(_entry.Owned&&_equippedRoot!=null)
                 {
                     int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
-                    int rows=Mathf.CeilToInt(_equippedPanels.Length/(float)columns);float equippedHeight=rows*144f-12;
-                    PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,equippedHeight);
+                    int rows=Mathf.CeilToInt(_equippedPanels.Length/(float)columns);float equippedHeight=0;
+                    var rowHeights=new float[rows];
                     for(int i=0;i<_equippedPanels.Length;i++)if(_equippedPanels[i]!=null)
-                        PlaceTop((RectTransform)_equippedPanels[i].transform,cardWidth*.5f+(i%columns)*(cardWidth+12),(i/columns)*144,cardWidth,132);
+                        rowHeights[i/columns]=Mathf.Max(rowHeights[i/columns],_equippedPanels[i].LayoutArchive(cardWidth,true));
+                    for(int row=0;row<rows;row++)equippedHeight+=rowHeights[row]+(row>0?12:0);
+                    PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,equippedHeight);
+                    float rowTop=0;
+                    for(int row=0;row<rows;row++)
+                    {
+                        for(int columnIndex=0;columnIndex<columns;columnIndex++)
+                        {
+                            int i=row*columns+columnIndex;if(i>=_equippedPanels.Length||_equippedPanels[i]==null)continue;
+                            PlaceTop((RectTransform)_equippedPanels[i].transform,cardWidth*.5f+columnIndex*(cardWidth+12),rowTop,cardWidth,rowHeights[row]);
+                        }
+                        rowTop+=rowHeights[row]+12;
+                    }
                     top+=equippedHeight+16;
                 }
                 if(_skillLibraryLabel==null)_skillLibraryLabel=content.Find("CodexSkillLibraryLabel")?.GetComponent<Text>();
-                DetailText(_skillLibraryLabel,content,rowWidth,ref top,29,TextAnchor.MiddleLeft);
+                DetailText(_skillLibraryLabel,content,rowWidth,ref top,36,TextAnchor.MiddleLeft);
                 foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {
-                    float cardHeight=SkillHeight(panel,rowWidth);
+                    float cardHeight=panel.LayoutArchive(rowWidth);
                     PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;
                 }
             }
             SetContentSize(content,top+24);
+            _detailScroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+            if(_detailScroll.verticalScrollbar!=null)
+                _detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
             _detailArtGround=new Vector2(rowWidth*.5f,content.rect.height-artBottomTop+6);
             _detailArtMaximum=new Vector2(rowWidth*.70f,artHeight-12);
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
@@ -350,22 +365,6 @@ namespace Aevareth.UI
             PlaceTop(text.rectTransform,width*.5f,top,width,48);
             float height=Mathf.Max(size*1.35f,text.preferredHeight+8);
             PlaceTop(text.rectTransform,width*.5f,top,width,height);top+=height+12;
-        }
-        private static float SkillHeight(SkillCardPanel panel,float width)
-        {
-            // The shared card reserves proportional text bands; grow the row for long descriptions/requirements.
-            float height=220;
-            foreach(var text in panel.GetComponentsInChildren<Text>())
-            {
-                if(!text.gameObject.activeSelf)continue;
-                var rect=text.rectTransform;float band=rect.anchorMax.y-rect.anchorMin.y;
-                if(band<=0)continue;
-                float textWidth=width*(rect.anchorMax.x-rect.anchorMin.x);
-                var settings=text.GetGenerationSettings(new Vector2(textWidth,0));
-                float preferred=text.cachedTextGeneratorForLayout.GetPreferredHeight(text.text,settings)/text.pixelsPerUnit;
-                height=Mathf.Max(height,(preferred+8)/band);
-            }
-            return height;
         }
         private static void SetContentSize(RectTransform rect,float height)
         {rect.anchorMin=new Vector2(0,1);rect.anchorMax=Vector2.one;rect.pivot=new Vector2(.5f,1);rect.sizeDelta=new Vector2(0,height);}

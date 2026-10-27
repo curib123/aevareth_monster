@@ -14,6 +14,18 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _iconArea;
         [SerializeField] private SkillArtworkView _artwork;
         private BattleSkill _skill;
+        private int _shownUses;
+        private static int _fontRevision;
+        private bool _archiveValid,_archiveCompact;
+        private float _archiveWidth,_archiveHeight;
+        private int _archiveFontRevision;
+        private Text[] _archiveLabels;
+        private readonly string[] _archiveTexts=new string[5];
+        private readonly Font[] _archiveFonts=new Font[5];
+        private readonly float[] _archivePixels=new float[5],_archiveSpacing=new float[5];
+        private readonly int[] _archiveSizes=new int[5];
+        private readonly FontStyle[] _archiveStyles=new FontStyle[5];
+        static SkillCardPanel(){Font.textureRebuilt+=_=>_fontRevision++;}
         public Image Icon=>_artwork!=null?_artwork.Icon:_icon;
         public BattleSkill Skill=>_skill;
         public static SkillCardPanel Attach(Button button)
@@ -51,7 +63,9 @@ namespace Aevareth.UI
         }
         public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false)
         {
-            EnsureVisuals();_skill=skill;bool depleted=skill!=null&&uses==0;
+            EnsureVisuals();
+            if(_archiveValid){_role.gameObject.SetActive(true);SetFont(_effect,24);}
+            _archiveValid=false;_skill=skill;_shownUses=uses;bool depleted=skill!=null&&uses==0;
             _artwork.Show(skill,locked||depleted);
             _title.text=skill?.DisplayName??"Empty slot";
             _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Role+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
@@ -74,6 +88,57 @@ namespace Aevareth.UI
             CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,0,.98f,compact?.22f:.30f);
             foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.color=label==_state?_state.color:CommerceUi.Ink;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
+        }
+        /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
+        public float LayoutArchive(float width,bool compact=false)
+        {
+            EnsureVisuals();float top=18,textLeft=width*.27f,textWidth=width*.70f;
+            _role.gameObject.SetActive(!compact&&_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
+            if(_skill!=null)
+            {
+                _role.text=Elements.DisplayName(_skill.Element)+" \u00b7 "+_skill.Role+
+                    (_skill.CooldownTurns>0?" \u00b7 Cooldown "+_skill.CooldownTurns+" turns":string.Empty);
+                _uses.text=_shownUses<0?_skill.MaxUses+" uses":Mathf.Clamp(_shownUses,0,_skill.MaxUses)+" / "+_skill.MaxUses+" uses";
+            }
+            if(_archiveLabels==null)_archiveLabels=new[]{_title,_role,_effect,_uses,_state};
+            bool unchanged=_archiveValid&&_archiveWidth==width&&_archiveCompact==compact&&_archiveFontRevision==_fontRevision;
+            if(unchanged)for(int i=0;i<_archiveLabels.Length;i++)
+            {
+                var label=_archiveLabels[i];
+                if(_archiveTexts[i]!=label.text||_archiveFonts[i]!=label.font||_archivePixels[i]!=label.pixelsPerUnit||
+                    _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
+            }
+            if(unchanged)return _archiveHeight;
+            ArchiveLine(_title,textLeft,textWidth,ref top,compact?38:42);
+            if(!compact)
+            {
+                ArchiveLine(_role,textLeft,textWidth,ref top,32);
+                ArchiveLine(_effect,textLeft,textWidth,ref top,40);
+            }
+            ArchiveLine(_uses,textLeft,textWidth,ref top,36);
+            ArchiveLine(_state,textLeft,textWidth,ref top,compact?32:34);
+            float iconSize=width*.22f;
+            var iconRect=(RectTransform)_artwork.transform;iconRect.anchorMin=iconRect.anchorMax=new Vector2(0,1);iconRect.pivot=new Vector2(0,1);
+            iconRect.anchoredPosition=new Vector2(width*.025f,-20);iconRect.sizeDelta=new Vector2(iconSize,iconSize);
+            float height=Mathf.Max(compact?168:240,Mathf.Max(top+14,iconSize+40));
+            if(TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=height;
+            _archiveValid=true;_archiveWidth=width;_archiveHeight=height;_archiveCompact=compact;_archiveFontRevision=_fontRevision;
+            for(int i=0;i<_archiveLabels.Length;i++)
+            {
+                var label=_archiveLabels[i];_archiveTexts[i]=label.text;_archiveFonts[i]=label.font;_archivePixels[i]=label.pixelsPerUnit;
+                _archiveSizes[i]=label.fontSize;_archiveSpacing[i]=label.lineSpacing;_archiveStyles[i]=label.fontStyle;
+            }
+            return height;
+        }
+        private static void ArchiveLine(Text text,float left,float width,ref float top,int size)
+        {
+            if(text==null||!text.gameObject.activeSelf)return;
+            text.fontSize=size;text.resizeTextForBestFit=false;text.alignment=TextAnchor.UpperLeft;
+            text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
+            var settings=text.GetGenerationSettings(new Vector2(width,0));
+            float height=Mathf.Max(size*1.25f,text.cachedTextGeneratorForLayout.GetPreferredHeight(text.text,settings)/text.pixelsPerUnit+8);
+            var rect=text.rectTransform;rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);
+            rect.anchoredPosition=new Vector2(left,-top);rect.sizeDelta=new Vector2(width,height);top+=height+8;
         }
         private static void SetFont(Text text,int size){text.fontSize=text.resizeTextMaxSize=size;text.resizeTextMinSize=Mathf.Min(22,size);text.resizeTextForBestFit=true;}
         public void OnSelect(BaseEventData data){if(_focus!=null)_focus.SetActive(true);}

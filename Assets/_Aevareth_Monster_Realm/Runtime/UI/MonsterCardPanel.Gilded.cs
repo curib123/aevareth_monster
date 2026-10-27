@@ -42,12 +42,13 @@ namespace Aevareth.UI
                 Region(_name.rectTransform, .055f, .64f, .59f, .93f);
                 Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
                 Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
-                _name.fontSize = _name.resizeTextMaxSize = 32;
+                _name.fontSize = _name.resizeTextMaxSize = 42;
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
-                _condition.fontSize = _condition.resizeTextMaxSize = 27;
+                _condition.fontSize = _condition.resizeTextMaxSize = 36;
                 _elementLabel.gameObject.SetActive(false);
                 Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
-                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 28;
+                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 36;
+                _healthLabel.resizeTextMinSize = 34;
                 _condition.color = ink;
             }
             else
@@ -76,8 +77,8 @@ namespace Aevareth.UI
                 }
                 return;
             }
-            _name.resizeTextMinSize = _compactGilded ? 28 : 19; _elementLabel.resizeTextMinSize = 18;
-            if (_compactGilded) _condition.resizeTextMinSize = 24;
+            _name.resizeTextMinSize = _compactGilded ? 36 : 19; _elementLabel.resizeTextMinSize = 18;
+            if (_compactGilded) _condition.resizeTextMinSize = 34;
             _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;
             if (_portrait == null || _portrait.sprite == null) return;
             Rect bounds = new Rect(0, 0, 1, 1);
