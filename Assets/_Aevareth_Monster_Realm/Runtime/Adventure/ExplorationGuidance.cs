@@ -20,6 +20,7 @@ namespace Aevareth.Adventure
             var firstSteps = new Dictionary<string, MapNodeDefinition>(StringComparer.Ordinal);
             queue.Enqueue(current);
             MapNodeDefinition fallback = null;
+            MapNodeDefinition primaryFallback = null;
             MapNodeDefinition mainStep = null;
             int mainIndex = int.MaxValue;
             RealmAdventureCatalog catalog = RealmAdventureCatalog.Load();
@@ -42,13 +43,13 @@ namespace Aevareth.Adventure
                         int order = MainOrder(catalog, map.Id, activity?.Id);
                         if (order < mainIndex) { mainIndex = order; mainStep = first; }
                         else if (order == int.MaxValue && next.IsStory &&
-                                 !IsOptionalQuest(activity, catalog) && fallback == null) fallback = first;
+                                 !IsOptionalQuest(activity, catalog) && primaryFallback == null) primaryFallback = first;
                         else if (order == int.MaxValue && fallback == null) fallback = first;
                     }
                     queue.Enqueue(next);
                 }
             }
-            return mainStep ?? fallback;
+            return mainStep ?? primaryFallback ?? fallback;
         }
 
         public static string ActionLabel(WorldSession session, MapDefinition map, MapNodeDefinition node)
