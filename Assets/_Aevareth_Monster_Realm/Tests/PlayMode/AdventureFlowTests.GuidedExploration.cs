@@ -49,8 +49,14 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.2f);
             if (PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) == 0)
                 Assert.That(Mathf.Abs(halo.rectTransform.localScale.x - before), Is.GreaterThan(.001f));
-            yield return Click(field.GetStopButton(next.Id));
-            yield return WaitFor(() => screen.IsTravelling, "The highlighted landing must start automatic walking.");
+            // The persistent GO NEXT action must work even when the landing is outside
+            // the close-up camera frame.
+            var guideField = typeof(AdventureFieldView).GetField("_guideButton",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Button guideButton = guideField.GetValue(field) as Button;
+            Assert.That(guideButton, Is.Not.Null);
+            yield return Click(guideButton);
+            yield return WaitFor(() => screen.IsTravelling, "GO NEXT must start saved walking.");
             Vector2 destination = field.GetNodePosition(next.Id);
             float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
             while (screen.IsTravelling && Time.realtimeSinceStartup < deadline)
