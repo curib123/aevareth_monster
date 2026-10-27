@@ -54,7 +54,17 @@ namespace Aevareth.UI
         private Coroutine _portraitAnimation;
 
         public string SelectedId => _selectedId;
+        public int SelectedIndex => Array.IndexOf(_choiceIds, _selectedId);
         public bool IsLoading => _isLoading;
+
+        /// <summary>Read-only scene preview; never creates a profile or changes a saved choice.</summary>
+        public void PreviewChoice(int index)
+        {
+            if (Application.isPlaying) throw new InvalidOperationException("Use the native selection action in Play Mode.");
+            if (_isCharacterSelection || index < 0 || index >= _choiceIds.Length) return;
+            _selectedId = _choiceIds[index];
+            RefreshPresentation(true);
+        }
 
         private void OnEnable()
         {
@@ -279,6 +289,7 @@ namespace Aevareth.UI
                 _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
             int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
             if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
+            if (_companionCarousel != null) _companionCarousel.ApplyNavigationHints();
             if(_carouselHint!=null)_carouselHint.text="Swipe or use ← → to choose · "+(selectedIndex+1)+" / "+_choiceIds.Length+"\n"+title+" selected";
             if(!_isCharacterSelection&&_confirmButton!=null&&selectedIndex>=0){var n=_confirmButton.navigation;n.selectOnUp=_choiceButtons[selectedIndex];_confirmButton.navigation=n;}
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);

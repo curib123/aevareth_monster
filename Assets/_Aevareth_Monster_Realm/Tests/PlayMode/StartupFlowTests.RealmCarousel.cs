@@ -12,6 +12,22 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class StartupFlowTests
     {
+        [UnityTest] public IEnumerator StarterChevronButtonsScrollOnlyTheDraftAndRespectBothEnds()
+        {
+            var profile=new JourneyProfile().WithCharacter("wayfarer").WithCharacterDetails("Aelia",21).ConfirmCharacter();new JourneyProfileStore(ProfilePath).Save(profile);
+            yield return Launch();var selection=Object.FindAnyObjectByType<ChoiceSelectionScreen>();var carousel=Object.FindAnyObjectByType<CompanionCarousel>();
+            string saved=System.IO.File.ReadAllText(ProfilePath);var scroll=carousel.GetComponent<ScrollRect>();
+            Assert.That(carousel.PreviousArrow.interactable,Is.False);Assert.That(carousel.NextArrow.interactable,Is.True);
+            yield return Click(carousel.NextArrow);yield return new WaitForSecondsRealtime(.3f);
+            Assert.That(selection.SelectedId,Is.EqualTo("aquafin"));Assert.That(scroll.horizontalNormalizedPosition,Is.EqualTo(.5f).Within(.03f));
+            Assert.That(carousel.PreviousArrow.interactable&&carousel.NextArrow.interactable,Is.True);
+            yield return Click(carousel.NextArrow);yield return new WaitForSecondsRealtime(.3f);
+            Assert.That(selection.SelectedId,Is.EqualTo("flampio"));Assert.That(scroll.horizontalNormalizedPosition,Is.EqualTo(1).Within(.03f));Assert.That(carousel.NextArrow.interactable,Is.False);
+            carousel.NextArrow.onClick.Invoke();Assert.That(selection.SelectedId,Is.EqualTo("flampio"));
+            yield return Click(carousel.PreviousArrow);yield return Click(carousel.PreviousArrow);yield return new WaitForSecondsRealtime(.3f);
+            Assert.That(selection.SelectedId,Is.EqualTo("leafkit"));Assert.That(scroll.horizontalNormalizedPosition,Is.EqualTo(0).Within(.03f));
+            Assert.That(System.IO.File.ReadAllText(ProfilePath),Is.EqualTo(saved));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty);
+        }
         [UnityTest] public IEnumerator RealmStarterHorizontalFocusSelectsTheCenteredCardBeforeConfirm()
         {
             var profile=new JourneyProfile().WithCharacter("wayfarer").WithCharacterDetails("Aelia",21).ConfirmCharacter();new JourneyProfileStore(ProfilePath).Save(profile);

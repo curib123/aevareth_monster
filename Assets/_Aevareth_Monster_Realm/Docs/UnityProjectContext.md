@@ -22,6 +22,28 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Onboarding presentation refresh, 2026-10-27
+
+The first-journey intro is now the original stationary ?The lantern road?
+prologue in the existing parchment/teal/gold style: immediate Continue, at most
+eight active seconds, same reduced-motion composition, pause/focus-aware clock.
+Completion/retry uses the existing saved checkpoint authority. Character name/age
+and Save & Continue avoid the visible software keyboard and restore afterward;
+Android's empty-area fallback requires visible keyboard plus focused identity.
+Starter Selection has minimal native-geometry chevrons and generous transparent
+targets; navigation changes only the draft, with bounds/loading guards.
+
+Use FirstJourneySceneBuilder.BuildIntroductionAndRender in the disposable project
+for intro-only edits. Existing resource GUID, flow binding bytes and all 47 tutorial
+objects are preserved. No production scene, loading resource, save schema or monster
+content changed. Validation: 109/109 focused EditMode and 16/16 native onboarding
+cases, zero failures/skips; final native chevron case rerun 1/1 (same distinct
+case). Accepted 60-state/shape frames (keyboard geometry is
+simulated, not OS/device execution). All 1,436 protected inputs, including 1,278
+monster files, unchanged. See `docs/first-journey-onboarding.md` and
+`Logs/OnboardingRefresh/2026-10-27/`. No new release build, physical-device test or
+main Editor post-copy compilation is claimed.
+
 ## Responsive UI refinement, 2026-10-27
 
 The existing hybrid uGUI architecture is retained. CommerceHost contains the saved
@@ -207,7 +229,7 @@ zero-wallet, legacy Settings and unverified-build descriptions below.
 ## First-time journey, 2026-10-25
 
 Fresh saves now launch Character Selection -> committed adventurer -> Starter
-Selection -> committed starter -> loading -> complete unskippable original story
+Selection -> committed starter -> loading -> brief original illustrated prologue
 -> Verdant Reach exploration -> four saved Lira tutorial pages -> normal gameplay.
 Profile schema 3 stores monotonic onboarding and tutorial checkpoints. Returning
 schema 1/2 established journeys migrate to Complete in memory and resume the
@@ -216,15 +238,19 @@ world IDs, collection authority and world save schema remain unchanged.
 
 The loading resource now uses the exact existing onboarding background and an
 animated horizontal async progress bar. A separate reusable first-journey
-Resources prefab owns the native starfield, gold perspective crawl, timed Reduced
-Motion pages, recovery UI and tutorial. Default cinematic duration is 47.2 seconds;
-there is no skip input. Selection, introduction and dialogue checkpoints advance
+Resources prefab owns the stationary parchment/teal/gold prologue, immediate
+Continue, recovery UI and tutorial. The introduction lasts at most eight active
+seconds; Reduced Motion retains the same readable composition. Legacy star/crawl
+objects are preserved inactive. Selection, introduction and dialogue checkpoints advance
 only after successful writes. Restart restores the first unfinished stage/page.
 Saved character/starter choices are permanent; the avatar opens read-only Settings.
 
-Use explicit FirstJourneySceneBuilder.BuildAndRender only in the disposable
-CodexValidation/AevarethExplorationValidated project. It authors the two resource
-prefabs, refuses modified loaded scenes and restores validation scene setup.
+Use explicit FirstJourneySceneBuilder.BuildIntroductionAndRender for prologue-only
+changes in the disposable CodexValidation/AevarethExplorationValidated project.
+It edits only the introduction subtree of the existing resource, preserving its
+GUID, flow bindings and tutorial. BuildAndRender authors both onboarding resources
+and is reserved for changes that require that wider scope. Builders refuse
+modified loaded scenes and restore validation scene setup.
 Main Editor scenes and player saves are never builder/test targets. See
 `docs/first-journey-onboarding.md` and `Logs/FirstJourney/2026-10-25/` for exact
 native verification, responsive renders, preserved inputs and delivery receipt.

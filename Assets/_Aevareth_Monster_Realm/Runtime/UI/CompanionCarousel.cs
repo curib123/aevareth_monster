@@ -36,6 +36,9 @@ namespace Aevareth.UI
         private bool _wheelPending;
         private bool _pendingFocus;
         private bool _pendingImmediate;
+        private Button _previousArrow, _nextArrow;
+        public Button PreviousArrow => _previousArrow;
+        public Button NextArrow => _nextArrow;
 
         private void OnEnable()
         {
@@ -45,6 +48,7 @@ namespace Aevareth.UI
             _motionTime = 0f;
             _lastFocusedObject = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             CacheGeometry();
+            ApplyNavigationHints();
         }
 
         private void Start()
@@ -52,6 +56,7 @@ namespace Aevareth.UI
             // Supports references assigned immediately after AddComponent as well as authored scenes.
             CacheReferences();
             if (_cachedCards != _cards || _cachedPortraits != _portraits) CacheTransforms();
+            ApplyNavigationHints();
         }
 
         private void OnDisable()
@@ -59,6 +64,73 @@ namespace Aevareth.UI
             _dragging = _snapping = _wheelPending = _pendingFocus = false;
             if (_scrollRect != null) _scrollRect.StopMovement();
             RestoreTransforms();
+            if (_previousArrow != null) _previousArrow.gameObject.SetActive(false);
+            if (_nextArrow != null) _nextArrow.gameObject.SetActive(false);
+        }
+
+        /// <summary>Small visual chevrons retain generous touch targets outside the scroll content.</summary>
+        public void ApplyNavigationHints()
+        {
+            if (!isActiveAndEnabled) return;
+            CacheReferences();
+            if (_selectionScreen == null || _viewport == null || _cards == null || _cards.Length < 2) return;
+            if (_previousArrow == null) _previousArrow = CreateArrow(_viewport, "Starter Previous Arrow", "<", -1);
+            if (_nextArrow == null) _nextArrow = CreateArrow(_viewport, "Starter Next Arrow", ">", 1);
+            _previousArrow.gameObject.SetActive(true); _nextArrow.gameObject.SetActive(true);
+            AnchorArrow(_previousArrow, false); AnchorArrow(_nextArrow, true);
+            int index = _selectionScreen.SelectedIndex;
+            Button current = index >= 0 && index < _cards.Length ? _cards[index].GetComponent<Button>() : null;
+            bool available = isActiveAndEnabled && !IsLoading() && current != null && current.IsInteractable();
+            _previousArrow.interactable = available && index > 0;
+            _nextArrow.interactable = available && index + 1 < _cards.Length;
+            _previousArrow.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = current, selectOnUp = current, selectOnDown = current };
+            _nextArrow.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = current, selectOnUp = current, selectOnDown = current };
+        }
+        private void AnchorArrow(Button arrow, bool right)
+        {
+            var rect = (RectTransform)arrow.transform;
+            if (rect.parent != _viewport) rect.SetParent(_viewport, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(right ? 1 : 0, .5f);
+            rect.pivot = Vector2.one * .5f; rect.sizeDelta = new Vector2(144f, 144f);
+            rect.anchoredPosition = new Vector2(right ? -72f : 72f, 0);
+            rect.SetAsLastSibling();
+        }
+        private Button CreateArrow(RectTransform parent, string name, string glyph, int direction)
+        {
+            var rect = CommerceUi.Rect(name, parent);
+            var hit = rect.gameObject.AddComponent<Image>(); hit.color = Color.clear; hit.raycastTarget = true;
+            var button = rect.gameObject.AddComponent<Button>();
+            var mark = CommerceUi.Rect("Minimal Chevron", rect).gameObject.AddComponent<StarterChevronGraphic>();
+            mark.PointsRight = direction > 0; mark.color = CommerceUi.Ink; mark.raycastTarget = false;
+            button.targetGraphic = mark;
+            var colors = button.colors; colors.normalColor = Color.white;
+            colors.highlightedColor = colors.selectedColor = new Color(1f, .88f, .56f);
+            colors.pressedColor = new Color(.70f, .50f, .20f); colors.disabledColor = new Color(1f, 1f, 1f, .22f);
+            button.colors = colors;
+            button.onClick.AddListener(() => StepChoice(direction));
+            return button;
+        }
+        private void StepChoice(int direction)
+        {
+            if (!isActiveAndEnabled || IsLoading() || _selectionScreen == null) return;
+            int current = _selectionScreen.SelectedIndex;
+            if (current < 0 || current >= _cards.Length || _cards[current] == null) return;
+            var choice = _cards[current].GetComponent<Button>();
+            if (choice == null || !choice.IsInteractable()) return;
+            int index = _selectionScreen.SelectedIndex + direction;
+            if (index < 0 || index >= _cards.Length) return;
+            if (Application.isPlaying) _selectionScreen.SelectChoice(index); else _selectionScreen.PreviewChoice(index);
+            if (EventSystem.current != null && _cards[index] != null)
+                EventSystem.current.SetSelectedGameObject(_cards[index].gameObject);
+            ApplyNavigationHints();
+        }
+        private void OnDestroy()
+        {
+            foreach (var arrow in new[] { _previousArrow, _nextArrow })
+                if (arrow != null)
+                {
+                    if (Application.isPlaying) Destroy(arrow.gameObject); else DestroyImmediate(arrow.gameObject);
+                }
         }
 
         public void FocusChoice(int index, bool immediate = false)
@@ -125,6 +197,8 @@ namespace Aevareth.UI
             {
                 _dragging = _snapping = _wheelPending = false;
                 _scrollRect.StopMovement();
+                if (_previousArrow != null) _previousArrow.interactable = false;
+                if (_nextArrow != null) _nextArrow.interactable = false;
                 return;
             }
 
@@ -133,6 +207,12 @@ namespace Aevareth.UI
             bool resized = viewportSize != _lastViewportSize || contentSize != _lastContentSize;
             _lastViewportSize = viewportSize;
             _lastContentSize = contentSize;
+            if (resized || _previousArrow == null || _nextArrow == null) ApplyNavigationHints();
+            int selected = _selectionScreen != null ? _selectionScreen.SelectedIndex : -1;
+            Button selectedButton = selected >= 0 && selected < _cards.Length && _cards[selected] != null ? _cards[selected].GetComponent<Button>() : null;
+            bool available = selectedButton != null && selectedButton.IsInteractable();
+            if (_previousArrow != null) _previousArrow.interactable = available && selected > 0;
+            if (_nextArrow != null) _nextArrow.interactable = available && selected + 1 < _cards.Length;
             if (resized && !_dragging && !_wheelPending) FocusChoice(_focusedIndex, true);
             if (_pendingFocus && HasScrollableBounds()) FocusChoice(_focusedIndex, _pendingImmediate);
 
@@ -252,6 +332,32 @@ namespace Aevareth.UI
                 if ((portrait.anchoredPosition - expected).sqrMagnitude <= 0.0001f)
                     portrait.anchoredPosition = _portraitPositions[i];
             }
+        }
+    }
+
+    /// <summary>Native geometry keeps navigation hints independent of the decorative font's glyph coverage.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]
+    public sealed class StarterChevronGraphic : MaskableGraphic
+    {
+        public bool PointsRight { get; set; }
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            float direction = PointsRight ? 1f : -1f;
+            var center = rectTransform.rect.center;
+            Vector2 top = center + new Vector2(-18f * direction, 30f);
+            Vector2 tip = center + new Vector2(18f * direction, 0);
+            Vector2 bottom = center + new Vector2(-18f * direction, -30f);
+            Arm(mesh, top, tip); Arm(mesh, tip, bottom);
+        }
+        private void Arm(VertexHelper mesh, Vector2 start, Vector2 end)
+        {
+            Vector2 delta = (end - start).normalized;
+            Vector2 side = new Vector2(-delta.y, delta.x) * 4.5f;
+            int index = mesh.currentVertCount;
+            mesh.AddVert(start - side, color, Vector2.zero); mesh.AddVert(start + side, color, Vector2.zero);
+            mesh.AddVert(end + side, color, Vector2.zero); mesh.AddVert(end - side, color, Vector2.zero);
+            mesh.AddTriangle(index, index + 1, index + 2); mesh.AddTriangle(index, index + 2, index + 3);
         }
     }
 }

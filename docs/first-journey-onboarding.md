@@ -11,12 +11,20 @@ first bond before the existing World Map scene loads. Its loading overlay uses
 the exact onboarding background sprite, a horizontal progress bar tied to Unity's
 async operation, a moving highlight and a short completion fade.
 
-After loading settles, an original Aevareth story plays against a sparse native
-starfield: four seconds of title, 42 seconds of gold perspective crawl, and a
-1.2-second fade. There is no skip button or input shortcut. Application pause and
-an inactive owner pause playback; stalled frames cannot fast-forward the story.
-Reduced Motion replaces the crawl with three timed readable pages and keeps the
-same duration. Existing audio preferences and gameplay audio remain authoritative.
+After loading settles, ?The lantern road? presents a stationary illustrated
+prologue using the existing parchment, teal, gold and fantasy artwork. The full
+34-word introduction is readable immediately. Continue is available immediately;
+otherwise it advances after at most eight active seconds. Reduced Motion uses
+the same stationary composition. Focus loss, application pause and an inactive
+owner suspend the clock. Existing audio preferences remain authoritative.
+
+Character Selection lifts the name, age and Save & Continue controls above the
+visible software keyboard and restores the original layout when it closes.
+Reported keyboard geometry is used first; Android's empty-area fallback requires
+a visible keyboard and a focused identity field. Hardware keyboard focus alone
+does not move the form. Starter Selection provides minimal native left/right
+chevrons with generous transparent touch targets, bounded to the first/last card.
+They change only the unsaved draft; Begin Together retains confirmation authority.
 
 On successful story completion, the player enters Verdant Reach's existing
 exploration field automatically. Lira introduces the first bond, trail travel,
@@ -70,11 +78,12 @@ files and all seven build indices remain unchanged.
 
 Story copy adapts the existing Concord, lantern-road, Lira and Mira lore. All
 illustrations, fonts, parchment and button art are existing project content; the
-starfield and perspective text are native UI geometry. No new paid or generated
+former starfield and perspective text remain preserved but inactive; the current
+prologue uses stationary native uGUI and existing illustrations. No new paid or generated
 art, video package or gameplay dependency is introduced. The ten elemental worlds
 and Land's existing Grass enum/save identity are preserved.
 
-## Native previews
+## Historical native previews (25 October)
 
 These are Unity-rendered states, not image mockups. Tutorial authoring previews
 use the existing exploration painting as a fixture; runtime overlays the actual
@@ -87,7 +96,7 @@ existing field.
 - [Welcome tutorial](ui/first-journey-2026-10-25/05-tutorial-welcome.png)
 - [Final tutorial](ui/first-journey-2026-10-25/06-tutorial-finish.png)
 
-## Validation
+## Historical validation (25 October)
 
 - Focused profile, persistence and authored-presentation checks: 70/70 passed.
 - Full EditMode: 1,247/1,258 passed, zero skips. The remaining 11
@@ -131,3 +140,43 @@ native recovery regressions were reproduced and corrected.
 The main Editor's post-copy compilation, a release player build and physical
 device testing remain unverified. Responsive renders establish layout behavior,
 not hardware-specific performance or platform filesystem guarantees.
+
+## Onboarding presentation refresh, 27 October 2026
+
+The original eight-second stationary prologue and immediate Continue replace the
+former long perspective crawl. Existing uGUI Text, profile/world schemas, saved
+identity/first bond, loading resource and tutorial behavior remain unchanged.
+The intro-only builder edits the existing prefab: its original metadata/GUID,
+flow binding bytes and all 47 tutorial objects are preserved. No scene was rebuilt.
+
+The name/age form now avoids the software keyboard, keeps readable field text and
+restores its exact placement/font settings after closure, blur or disable. Minimal
+starter chevrons use native geometry, independent of decorative font coverage,
+with 48-logical-pixel targets at 360-wide portrait. Bounds and loading state gate
+the controls. Clicking changes the draft and scroll focus; it never confirms or
+writes a profile.
+
+Current native previews: [prologue](ui/onboarding-refresh-2026-10-27/introduction.png),
+[keyboard obstruction simulation](ui/onboarding-refresh-2026-10-27/keyboard-simulation.png),
+[starter arrows](ui/onboarding-refresh-2026-10-27/starter-arrows.png).
+The dark keyboard region is an injected layout fixture, not an OS keyboard capture.
+
+Validation in the disposable project: 109/109 focused EditMode checks and 16/16
+native onboarding cases passed with zero failures/skips/inconclusive cases.
+After the final chevron geometry change, its native click/draft/save-boundary case
+passed again (1/1, Unity exit 0); this is included in the 16 distinct cases.
+The native cases cover actual typing, pointer/touch confirmation, draft-only arrow
+navigation, permanent selections, short automatic/Continue entry, pause/resume,
+restart, failed-save retry, reduced motion and tutorial persistence/duplicate events.
+The final 20 arrow frames and 40 introduction/character frames form the accepted
+60-frame matrix across 360x640, 720x1280, 1080x1920, 1080x2340 and 1080x2400.
+Earlier text-glyph arrow captures were rejected because the hints were not visible;
+mesh existence alone was insufficient. The final native-geometry captures are
+visually checked. All 1,436 protected inputs, including 1,278 canonical monster
+files, are unchanged. Exact evidence is under `Logs/OnboardingRefresh/2026-10-27/`:
+`gameplay.xml`, `accepted-gameplay.xml`, `accepted/`, `final/`, `intro-resource-preservation.json`,
+`intro-application.json` and `protected-verification.json`.
+
+No player saves or active main scene were used for validation. No new APK/release
+build, physical Android keyboard test or main Editor post-copy compilation is
+claimed by this refresh. The existing release APK predates these presentation changes.

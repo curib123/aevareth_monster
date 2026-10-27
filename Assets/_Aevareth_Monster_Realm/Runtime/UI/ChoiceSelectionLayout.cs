@@ -46,28 +46,66 @@ namespace Aevareth.UI
         private bool _hasApplied;
         private Image _coverImage;
         private Sprite _lastCoverSprite;
+        private InputField _nameField,_ageField;
+        private KeyboardPlacement[] _keyboardBaseline,_keyboardApplied;
+        private KeyboardText[] _keyboardTextBaseline;
+        private Vector2 _keyboardDisplay,_keyboardRootSize;
+        private Rect _keyboardSafe,_keyboardArea;
+        private bool _keyboardFallback;
+
+        private struct KeyboardPlacement
+        {
+            public RectTransform Target;
+            public Vector2 Min,Max,Pivot,Position,Size;
+            public KeyboardPlacement(RectTransform target)
+            {Target=target;Min=target.anchorMin;Max=target.anchorMax;Pivot=target.pivot;Position=target.anchoredPosition;Size=target.sizeDelta;}
+            public bool Matches()=>Target!=null&&Target.anchorMin==Min&&Target.anchorMax==Max&&Target.pivot==Pivot&&Target.anchoredPosition==Position&&Target.sizeDelta==Size;
+            public void Restore(){if(Target==null)return;Target.anchorMin=Min;Target.anchorMax=Max;Target.pivot=Pivot;Target.anchoredPosition=Position;Target.sizeDelta=Size;}
+        }
+        private struct KeyboardText
+        {
+            public Text Target;public int Size,Min,Max;public bool BestFit;
+            public KeyboardText(Text target){Target=target;Size=target.fontSize;Min=target.resizeTextMinSize;Max=target.resizeTextMaxSize;BestFit=target.resizeTextForBestFit;}
+            public void Restore(){if(Target==null)return;Target.fontSize=Size;Target.resizeTextMinSize=Min;Target.resizeTextMaxSize=Max;Target.resizeTextForBestFit=BestFit;}
+        }
 
         private void OnEnable()
         {
             _hasApplied = false;
+            Canvas.willRenderCanvases+=UpdateKeyboardLayout;
             ApplyLayout();
         }
 
+        private void OnDisable()
+        {Canvas.willRenderCanvases-=UpdateKeyboardLayout;RestoreKeyboardLayout();}
+
         private void LateUpdate()
         {
-            if(_gildedLayout!=null){if(_carouselViewport!=null&&_carouselViewport.rect.size!=_lastCarouselSize)ApplyHorizontalCards();return;}
             CacheCanvas();
             GetDisplayBounds(out Vector2 display, out Rect safeArea);
+            if(_gildedLayout!=null)
+            {
+                if(_canvasRect!=null&&(!_hasApplied||_lastSize!=_canvasRect.rect.size||display!=_lastDisplay||safeArea!=_lastSafeArea))ApplyLayout();
+                if(!_isCharacterSelection&&_carouselViewport!=null&&_carouselViewport.rect.size!=_lastCarouselSize)ApplyHorizontalCards();
+                UpdateKeyboardLayout();return;
+            }
             if (_canvasRect != null && (!_hasApplied || _canvasRect.rect.size != _lastSize ||
                 display != _lastDisplay || safeArea != _lastSafeArea ||
                 (_coverImage != null && _coverImage.sprite != _lastCoverSprite)))
                 ApplyLayout();
+            UpdateKeyboardLayout();
         }
 
         public void ApplyLayout()
         {
-            if (_gildedLayout != null) { _gildedLayout.ApplyLayout(); if(!_isCharacterSelection&&_carouselViewport!=null)ApplyHorizontalCards(); return; }
             CacheCanvas();
+            RestoreKeyboardLayout();
+            if (_gildedLayout != null)
+            {
+                _gildedLayout.ApplyLayout();if(!_isCharacterSelection&&_carouselViewport!=null)ApplyHorizontalCards();
+                GetDisplayBounds(out _lastDisplay,out _lastSafeArea);_lastSize=_canvasRect!=null?_canvasRect.rect.size:Vector2.zero;_hasApplied=true;
+                UpdateKeyboardLayout();return;
+            }
             if (_canvasRect == null || _background == null || _safeArea == null || _cards == null)
                 return;
             Vector2 canvasSize = _canvasRect.rect.size;
@@ -230,6 +268,92 @@ namespace Aevareth.UI
             _lastSafeArea = safeArea;
             _lastCoverSprite = cover != null ? cover.sprite : null;
             _hasApplied = true;
+            UpdateKeyboardLayout();
+        }
+
+        private void UpdateKeyboardLayout()
+        {
+            if(!Application.isPlaying||!_isCharacterSelection)return;
+            CacheCanvas();GetDisplayBounds(out var display,out var safe);
+            if(_nameField==null&&_nameInput!=null)_nameField=_nameInput.GetComponent<InputField>();
+            if(_ageField==null&&_ageInput!=null)_ageField=_ageInput.GetComponent<InputField>();
+            bool focused=(_nameField!=null&&_nameField.isFocused)||(_ageField!=null&&_ageField.isFocused);
+            ApplyKeyboardLayout(display,safe,TouchScreenKeyboard.area,TouchScreenKeyboard.visible,focused,Application.platform==RuntimePlatform.Android);
+        }
+
+        /// <summary>Applies native keyboard geometry without changing focus, input state or authored placements.</summary>
+        public void ApplyKeyboardLayout(Vector2 display,Rect safeArea,Rect keyboardArea,bool keyboardVisible,bool identityInputFocused,bool androidAreaFallback)
+        {
+            CacheCanvas();
+            if(!_isCharacterSelection||_canvasRect==null||_safeArea==null||_identityPanel==null||_nameInput==null||_ageInput==null||_confirmButton==null)return;
+            if(!keyboardVisible||!identityInputFocused||display.x<=0||display.y<=0){RestoreKeyboardLayout();return;}
+            Rect screen=new Rect(Vector2.zero,display);
+            if(safeArea.width<=0||safeArea.height<=0)safeArea=screen;
+            safeArea=Intersection(screen,safeArea);
+            // Android can report a visible software keyboard with an empty area. Focus alone never implies one.
+            if(keyboardArea.width<=0||keyboardArea.height<=0)
+            {
+                if(!androidAreaFallback){RestoreKeyboardLayout();return;}
+                keyboardArea=new Rect(0,0,display.x,display.y*.42f);
+            }
+            keyboardArea=Intersection(screen,keyboardArea);
+            if(Intersection(safeArea,keyboardArea).height<=0||Intersection(safeArea,keyboardArea).width<=0){RestoreKeyboardLayout();return;}
+            bool unchanged=_keyboardApplied!=null&&_keyboardDisplay==display&&_keyboardSafe==safeArea&&_keyboardArea==keyboardArea&&_keyboardRootSize==_safeArea.rect.size&&_keyboardFallback==androidAreaFallback;
+            if(unchanged){foreach(var placement in _keyboardApplied)if(!placement.Matches()){unchanged=false;break;}if(unchanged)return;}
+            RestoreKeyboardLayout();
+            // Another responsive pass may have run since the keyboard opened; reacquire its current baseline.
+            if(_gildedLayout!=null)_gildedLayout.ApplyLayout();
+            var targets=new[]{_identityPanel,_nameLabel,_ageLabel,_nameInput,_ageInput,_confirmButton,_errorLabel};
+            _keyboardBaseline=Capture(targets);
+            var textStates=new System.Collections.Generic.List<KeyboardText>();
+            foreach(var field in new[]{_nameInput,_ageInput})foreach(var text in field.GetComponentsInChildren<Text>(true)){textStates.Add(new KeyboardText(text));text.fontSize=Mathf.Max(40,text.fontSize);text.resizeTextForBestFit=false;}
+            foreach(var field in new[]{_nameLabel,_ageLabel})if(field!=null&&field.TryGetComponent<Text>(out var text)){textStates.Add(new KeyboardText(text));text.fontSize=Mathf.Max(36,text.fontSize);text.resizeTextForBestFit=false;}
+            _keyboardTextBaseline=textStates.ToArray();
+            Bounds bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(_canvasRect,_safeArea);
+            float sx=bounds.size.x/_safeArea.rect.width,sy=bounds.size.y/_safeArea.rect.height;
+            if(sx<=0||sy<=0){RestoreKeyboardLayout();return;}
+            float rootLeft=bounds.min.x-_canvasRect.rect.xMin,rootBottom=bounds.min.y-_canvasRect.rect.yMin;
+            float left=Mathf.Max(0,(safeArea.xMin/display.x*_canvasRect.rect.width-rootLeft)/sx);
+            float right=Mathf.Min(_safeArea.rect.width,(safeArea.xMax/display.x*_canvasRect.rect.width-rootLeft)/sx);
+            float bottom=Mathf.Max(0,(Mathf.Max(safeArea.yMin,keyboardArea.yMax)/display.y*_canvasRect.rect.height-rootBottom)/sy);
+            float top=Mathf.Min(_safeArea.rect.height,(safeArea.yMax/display.y*_canvasRect.rect.height-rootBottom)/sy);
+            float margin=24,control=Mathf.Max(144,44/(sy*_canvasRect.rect.height/display.y));
+            float label=48,error=60,gap=12,panelHeight=margin*2+label+gap+control+gap+error+gap+control;
+            bool compact=top-bottom<panelHeight+margin;
+            if(compact)panelHeight=margin*2+label+gap+control+gap+error;
+            float panelBottom=bottom+margin;
+            // The supported portrait keyboards leave room for this form. Never scale down native controls to fit.
+            float width=Mathf.Max(1,right-left-margin*2),x=(left+right)*.5f;
+            Place(_identityPanel,x,panelBottom+panelHeight*.5f,width,panelHeight);
+            float fieldTop=panelBottom+panelHeight-margin-label-gap;
+            float innerLeft=left+margin*2,innerWidth=right-left-margin*4,fieldGap=24;
+            float ageWidth=compact?Mathf.Max(144,innerWidth*.19f):Mathf.Max(188,innerWidth*.24f);
+            float confirmWidth=compact?Mathf.Max(264,innerWidth*.31f):innerWidth;
+            float nameWidth=innerWidth-ageWidth-fieldGap-(compact?confirmWidth+fieldGap:0);
+            float nameX=innerLeft+nameWidth*.5f,ageX=innerLeft+nameWidth+fieldGap+ageWidth*.5f;
+            Place(_nameLabel,nameX,fieldTop+gap+label*.5f,nameWidth,label);
+            Place(_ageLabel,ageX,fieldTop+gap+label*.5f,ageWidth,label);
+            Place(_nameInput,nameX,fieldTop-control*.5f,nameWidth,control);
+            Place(_ageInput,ageX,fieldTop-control*.5f,ageWidth,control);
+            Place(_errorLabel,x,fieldTop-control-gap-error*.5f,innerWidth,error);
+            Place(_confirmButton,compact?right-margin*2-confirmWidth*.5f:x,
+                compact?fieldTop-control*.5f:panelBottom+margin+control*.5f,confirmWidth,control);
+            _keyboardDisplay=display;_keyboardSafe=safeArea;_keyboardArea=keyboardArea;_keyboardRootSize=_safeArea.rect.size;_keyboardFallback=androidAreaFallback;
+            _keyboardApplied=Capture(targets);
+        }
+
+        private static Rect Intersection(Rect a,Rect b)
+        {float left=Mathf.Max(a.xMin,b.xMin),bottom=Mathf.Max(a.yMin,b.yMin);return new Rect(left,bottom,Mathf.Max(0,Mathf.Min(a.xMax,b.xMax)-left),Mathf.Max(0,Mathf.Min(a.yMax,b.yMax)-bottom));}
+        private static KeyboardPlacement[] Capture(RectTransform[] targets)
+        {
+            int count=0;foreach(var target in targets)if(target!=null)count++;
+            var placements=new KeyboardPlacement[count];int index=0;foreach(var target in targets)if(target!=null)placements[index++]=new KeyboardPlacement(target);return placements;
+        }
+        private void RestoreKeyboardLayout()
+        {
+            if(_keyboardBaseline!=null)foreach(var placement in _keyboardBaseline)placement.Restore();
+            if(_keyboardTextBaseline!=null)foreach(var text in _keyboardTextBaseline)text.Restore();
+            _keyboardBaseline=null;_keyboardApplied=null;_keyboardTextBaseline=null;
         }
 
         private void ApplyHorizontalCards()
