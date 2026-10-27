@@ -18,6 +18,7 @@ namespace Aevareth.UI
         [SerializeField] private Sprite[] _fieldSprites = Array.Empty<Sprite>();
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private AdventureFieldCamera _camera;
+        [SerializeField] private ExplorationNodeStyle _nodeStyle;
         [SerializeField] private ExplorationAvatarView _avatar;
         [SerializeField] private RectTransform _content;
         [SerializeField] private Image _environment;
@@ -137,6 +138,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            DisableNearby();
             if (_returnButton != null) _returnButton.onClick.RemoveListener(Close);
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
             if (_exploreButton != null) _exploreButton.onClick.RemoveListener(ResumeExploration);
@@ -185,7 +187,7 @@ namespace Aevareth.UI
             if (_travelling) return;
             BuildStops();
             RefreshGuidance();
-            ShowFeedback("Tap the golden stop or GO NEXT to continue.");
+            ShowFeedback(string.Empty);
             SetInteraction(CanInteract());
             if (changedLocation && IsOpen)
             {
@@ -296,7 +298,8 @@ namespace Aevareth.UI
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
-            if (_guideButton != null) _guideButton.interactable = available && ExplorationGuidance.NextStep(_session, _map) != null;
+            if (_guideButton != null) _guideButton.interactable = available &&
+                (ExplorationGuidance.ShouldReturnHome(_session,_map) || ExplorationGuidance.NextStep(_session, _map) != null);
             SetGildedInteraction(available);
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
@@ -344,20 +347,7 @@ namespace Aevareth.UI
         private void ResumeExploration()
         {
             if (!CanInteract()) return;
-            if (_session != null && _current != null && _session.HasNodeEvent(_map, _current))
-            {
-                _owner.VisitNode(_current.Id);
-                return;
-            }
-            // Keep the normal route linear, with an explicit, reversible way to
-            // reach side activities, healing camps or previously visited neighbors.
-            _showNearby = !_showNearby;
-            BuildStops();
-            RefreshGuidance();
-            SetInteraction(CanInteract());
-            ShowFeedback(_showNearby ? "Nearby stops shown. Tap a connected stop or choose GUIDED."
-                : "Follow the golden stop or GO NEXT.");
-            SelectCurrent();
+            OpenNearby();
         }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
         private void OpenCodex() {if(CanInteract())_owner.OpenCodex();}
@@ -366,6 +356,7 @@ namespace Aevareth.UI
         public void ShowNextStop()
         {
             if (!CanInteract()) return;
+            if (ExplorationGuidance.ShouldReturnHome(_session,_map)) { _owner.GoHome(); return; }
             MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
             if (next == null) { ShowFeedback("Every open story stop here is explored. Check the Journal or choose another world."); return; }
             // GO NEXT runs the existing authoritative movement/event flow instead of
@@ -375,17 +366,20 @@ namespace Aevareth.UI
 
         private void RefreshGuidance()
         {
+            bool home = ExplorationGuidance.ShouldReturnHome(_session,_map);
+            var next = _nextNode ?? ExplorationGuidance.NextStep(_session,_map);
+            string title = next?.Title;
+            if (string.IsNullOrWhiteSpace(title)) title = ExplorationGuidance.Destination(_session,_map)?.Title;
             if (_objectiveLabel != null)
-                _objectiveLabel.text = _nextNode != null
-                    ? (_nextNode == _current ? "Story: " : "Next: ") + CompactStopTitle(_nextNode.Title)
+                _objectiveLabel.text = home ? "Return Home to your companions."
+                    : !string.IsNullOrWhiteSpace(title)
+                    ? (next == _current ? "Continue: " : "Next: ") + CompactStopTitle(title)
                     : _map != null ? "Explore " + _map.DisplayName : "Your journey";
-            if (_guideLabel != null) _guideLabel.text = _nextNode == _current ? "CONTINUE" : "GO NEXT";
+            if (_guideLabel != null) _guideLabel.text = home ? "GO HOME" : next == _current ? "CONTINUE" : "GO NEXT";
             if (_exploreButton != null)
             {
                 Text label = _exploreButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = _session != null && _current != null &&
-                    !_session.HasNodeEvent(_map, _current) ? (_showNearby ? "GUIDED" : "NEARBY")
-                    : ExplorationGuidance.ActionLabel(_session, _map, _current);
+                if (label != null) label.text = _showNearby ? "GUIDED" : "NEARBY";
             }
         }
 
@@ -485,9 +479,11 @@ namespace Aevareth.UI
 
         private void ConfigureStop(int index, MapNodeDefinition node)
         {
+            if (_nodeStyle == null) _nodeStyle = ExplorationNodeStyle.Load();
+            var activity = _session?.GetAdventureActivity(_map,node);
             RectTransform root = _stopRoots[index];
             // Identical marker footprint regardless of the stop's trigger or world.
-            root.sizeDelta = new Vector2(160f, 160f);
+            root.sizeDelta = _nodeStyle != null ? _nodeStyle.MarkerSize : new Vector2(160f,160f);
             root.localScale = Vector3.one;
             bool unlocked = _owner != null && _owner.IsNodeUnlocked(node);
             bool current = _current != null && node.Id == _current.Id;
@@ -498,7 +494,10 @@ namespace Aevareth.UI
             {
                 _stopButtons[index].name = "FieldStop_" + node.Id;
                 if (_stopButtons[index].transform is RectTransform hit)
-                    hit.sizeDelta = new Vector2(176f, 176f);
+                    hit.sizeDelta = _nodeStyle != null ? _nodeStyle.TouchTargetSize : new Vector2(176f,176f);
+                // The landing button owns its full target; portraits and captions are decoration.
+                foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
+                    graphic.raycastTarget = graphic == _stopButtons[index].targetGraphic;
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
                 if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
                 nodeView.Configure(this, node.Id);
@@ -518,21 +517,21 @@ namespace Aevareth.UI
             if (label != null)
             {
                 label.text = CompactStopTitle(node.Title);
-                label.fontSize = 22;
-                SetRect(label.rectTransform, new Vector2(captionX, -37f), new Vector2(250f, 31f));
+                label.fontSize = _nodeStyle != null ? _nodeStyle.CaptionFontSize : 28;
+                SetRect(label.rectTransform, new Vector2(captionX, -37f), new Vector2(280f, 36f));
                 label.color = _gilded ? new Color(.063f,.173f,.188f) : current ? new Color(0.65f, 0.96f, 1f) : Color.white;
             }
             if (root.Find("Field Location Nameplate") is RectTransform plate)
-                SetRect(plate, new Vector2(captionX, -49f), new Vector2(290f, 80f));
+                SetRect(plate, new Vector2(captionX, -51f), new Vector2(310f, 92f));
             if (index < _stopRings.Length && _stopRings[index] != null)
             {
                 Image ring = _stopRings[index];
-                ring.rectTransform.localScale = Vector3.one * 0.9f;
-                ring.color = current ? new Color(0.3f, 0.92f, 1f) : next ? new Color(1f, 0.82f, 0.3f)
+                ring.rectTransform.localScale = Vector3.one * (_nodeStyle != null ? _nodeStyle.RingScale : .9f);
+                ring.color = next ? new Color(1f, 0.82f, 0.3f) : current ? new Color(0.3f, 0.92f, 1f)
                     : completed ? new Color(0.46f, 0.85f, 0.64f) : CanVisitStop(node)
                     ? new Color(1f, 0.9f, 0.65f) : new Color(0.47f, 0.49f, 0.51f);
                 if (ring.transform.Find("Amber Landing") is Transform fill && fill.TryGetComponent(out Image landing))
-                    landing.color = current ? new Color(0.22f, 0.7f, 0.8f) : next ? new Color(1f, 0.72f, 0.16f)
+                    landing.color = next ? new Color(1f, 0.72f, 0.16f) : current ? new Color(0.22f, 0.7f, 0.8f)
                         : completed ? new Color(0.35f, 0.64f, 0.46f) : CanVisitStop(node)
                         ? new Color(0.92f, 0.65f, 0.25f) : new Color(0.37f, 0.4f, 0.43f);
                 if (_stopHalos[index] == null)
@@ -549,16 +548,17 @@ namespace Aevareth.UI
                 _stopHalos[index].enabled = current || next;
             }
             Transform shadow = root.Find("Landing Edge");
-            if (shadow != null) shadow.localScale = Vector3.one * 0.9f;
+            if (shadow != null) shadow.localScale = Vector3.one * (_nodeStyle != null ? _nodeStyle.RingScale : .9f);
             if (index < _stopSymbols.Length && _stopSymbols[index] != null)
             {
                 MapElementGraphic symbol = _stopSymbols[index];
                 symbol.Element = _map != null ? _map.Element : MapElement.Grass;
-                symbol.Symbol = !unlocked ? MapNodeSymbol.Lock : node.Trigger == NodeTrigger.Boss ? MapNodeSymbol.Crown
+                symbol.Symbol = _nodeStyle != null ? _nodeStyle.SymbolFor(node,activity,!unlocked)
+                    : !unlocked ? MapNodeSymbol.Lock : node.Trigger == NodeTrigger.Boss ? MapNodeSymbol.Crown
                     : node.Trigger == NodeTrigger.Npc || node.Trigger == NodeTrigger.Trainer ? MapNodeSymbol.Star : MapNodeSymbol.Element;
                 if (symbol.transform.parent is RectTransform badge)
                 {
-                    badge.gameObject.SetActive(!unlocked || (hasEvent && node.Trigger != NodeTrigger.None));
+                    badge.gameObject.SetActive(!unlocked || (hasEvent && (node.Trigger != NodeTrigger.None || activity != null)));
                     badge.anchoredPosition = new Vector2(-49f, 17f);
                     badge.localScale = new Vector3(0.8f, 0.8f, 1f);
                 }
@@ -580,10 +580,11 @@ namespace Aevareth.UI
             }
             if (_stopTypes[index] != null)
             {
-                _stopTypes[index].text = next ? (current ? "CONTINUE STORY" : "NEXT")
+                _stopTypes[index].text = next ? (current ? "NEXT · CONTINUE" : "NEXT")
                     : current ? "YOU ARE HERE" : !unlocked && !completed ? "LOCKED"
                     : completed ? "VISITED" : NodeType(node);
-                SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -63f), new Vector2(250f, 25f));
+                _stopTypes[index].fontSize = _nodeStyle != null ? _nodeStyle.StateFontSize : 24;
+                SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -68f), new Vector2(280f, 28f));
                 _stopTypes[index].color = _gilded ? new Color(.20f,.36f,.34f) : current ? new Color(0.6f, 0.95f, 1f) : new Color(0.92f, 0.83f, 0.61f);
             }
         }
@@ -820,7 +821,7 @@ namespace Aevareth.UI
         }
 
         // Preserve full authored titles in story/dialogue data; keep field markers one glance readable.
-        private static string CompactStopTitle(string title)
+        internal static string CompactStopTitle(string title)
         {
             if (string.IsNullOrWhiteSpace(title)) return "Next stop";
             const int max = 29;
@@ -992,7 +993,7 @@ namespace Aevareth.UI
                 Vector2 position = label.rectTransform.anchoredPosition;
                 label.rectTransform.anchoredPosition = new Vector2(x, position.y);
                 if (i < _stopTypes.Length && _stopTypes[i] != null)
-                    _stopTypes[i].rectTransform.anchoredPosition = new Vector2(x, -63f);
+                    _stopTypes[i].rectTransform.anchoredPosition = new Vector2(x, -68f);
                 if (plate != null) plate.anchoredPosition = new Vector2(x, -49f);
             }
         }

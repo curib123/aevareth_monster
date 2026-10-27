@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    public enum MapNodeSymbol { Element, Lock, Star, Crown }
+    public enum MapNodeSymbol { Element, Lock, Star, Crown, Story, Dialogue, Battle, Treasure, Camp, Portal }
 
     /// <summary>Draws a small elemental badge symbol with bounded native UI geometry.</summary>
     [RequireComponent(typeof(CanvasRenderer))]
@@ -78,6 +78,7 @@ namespace Aevareth.UI
         protected override void OnPopulateMesh(VertexHelper vertices)
         {
             vertices.Clear();
+            if (AddEventSymbol(vertices)) return;
             if (_symbol == MapNodeSymbol.Lock)
             {
                 AddRectangle(vertices, -0.34f, -0.45f, 0.68f, 0.54f);
@@ -121,6 +122,40 @@ namespace Aevareth.UI
                 case MapElement.Poison: return new Color(.76f,.94f,.36f);
                 case MapElement.Psychic: return new Color(1f,.59f,.87f);
                 default: return new Color(.49f,.90f,.51f);
+            }
+        }
+
+        private bool AddEventSymbol(VertexHelper vertices)
+        {
+            switch (_symbol)
+            {
+                case MapNodeSymbol.Story:
+                    AddStroke(vertices, new[] { new Vector2(0,-.35f),new Vector2(-.4f,-.25f),new Vector2(-.4f,.4f),
+                        new Vector2(0,.3f),new Vector2(.4f,.4f),new Vector2(.4f,-.25f),new Vector2(0,-.35f) },.065f);
+                    AddLine(vertices,new Vector2(0,-.35f),new Vector2(0,.3f),.06f);return true;
+                case MapNodeSymbol.Dialogue:
+                    AddRectangle(vertices,-.43f,-.18f,.86f,.58f);
+                    AddFan(vertices,new[]{new Vector2(-.3f,-.15f),new Vector2(-.3f,-.43f),new Vector2(.02f,-.15f)},new Vector2(-.2f,-.23f));return true;
+                case MapNodeSymbol.Battle:
+                    AddLine(vertices,new Vector2(-.35f,-.4f),new Vector2(.35f,.4f),.10f);
+                    AddLine(vertices,new Vector2(.35f,-.4f),new Vector2(-.35f,.4f),.10f);
+                    AddLine(vertices,new Vector2(-.4f,-.15f),new Vector2(-.15f,-.4f),.09f);
+                    AddLine(vertices,new Vector2(.4f,-.15f),new Vector2(.15f,-.4f),.09f);return true;
+                case MapNodeSymbol.Treasure:
+                    AddRectangle(vertices,-.4f,-.4f,.8f,.46f);
+                    AddStroke(vertices,new[]{new Vector2(-.4f,.12f),new Vector2(-.4f,.3f),new Vector2(-.25f,.43f),
+                        new Vector2(.25f,.43f),new Vector2(.4f,.3f),new Vector2(.4f,.12f),new Vector2(-.4f,.12f)},.06f);
+                    AddRectangle(vertices,-.065f,-.08f,.13f,.28f);return true;
+                case MapNodeSymbol.Camp:
+                    AddStroke(vertices,new[]{new Vector2(-.43f,-.38f),new Vector2(0,.4f),new Vector2(.43f,-.38f),
+                        new Vector2(-.43f,-.38f)},.07f);
+                    AddLine(vertices,new Vector2(0,.4f),new Vector2(0,-.38f),.06f);return true;
+                case MapNodeSymbol.Portal:
+                    AddStroke(vertices,new[]{new Vector2(-.35f,-.43f),new Vector2(-.35f,.18f),new Vector2(-.24f,.36f),
+                        new Vector2(0,.44f),new Vector2(.24f,.36f),new Vector2(.35f,.18f),new Vector2(.35f,-.43f)},.07f);
+                    AddLine(vertices,new Vector2(-.17f,-.08f),new Vector2(.15f,-.08f),.06f);
+                    AddStroke(vertices,new[]{new Vector2(0,.08f),new Vector2(.16f,-.08f),new Vector2(0,-.24f)},.06f);return true;
+                default:return false;
             }
         }
 

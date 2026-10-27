@@ -30,6 +30,37 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown() => EditorSceneManager.CloseScene(_scene, true);
 
+        [Test] public void NearbyListsOffscreenDetoursAndReturnsToGuidedWithoutChangingProgress()
+        {
+            _session.VisitNode(_map,"arrival",0);
+            Assert.That(_session.TryBeginTravel(_map,"keeper"),Is.True);
+            Assert.That(_session.ArriveAtNode(),Is.True);
+            Assert.That(_session.CompleteNode(_map,_session.GetCurrentNode(_map)),Is.True);
+            _field.Refresh(_map,_session.GetCurrentNode(_map),null,null);
+            var saved=_session.Progress;
+            var next=ExplorationGuidance.NextStep(_session,_map);
+            ((Button)typeof(AdventureFieldView).GetField("_exploreButton",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(_field)).onClick.Invoke();
+            var nearby=_screen.GetComponentsInChildren<Button>().SingleOrDefault(b=>b.name=="NearbyStop_traveler");
+            Assert.That(nearby,Is.Not.Null,"A close camera needs a readable list for valid offscreen detours.");
+            Assert.That(nearby.interactable,Is.True);
+            Assert.That(_screen.IsModalOpen,Is.True);
+            _screen.GetComponentsInChildren<Button>().Single(b=>b.name=="NearbyGuidedButton").onClick.Invoke();
+            Assert.That(_session.Progress,Is.SameAs(saved));
+            Assert.That(ExplorationGuidance.NextStep(_session,_map),Is.SameAs(next));
+            foreach(var node in _map.Nodes)
+                Assert.That(_field.GetStopButton(node.Id).transform.parent.gameObject.activeSelf,
+                    Is.EqualTo(node==_session.GetCurrentNode(_map)||node==next),node.Id);
+        }
+
+        [Test] public void AllWorldsShareAnEditableNodeStyleWithGenerousTouchBounds()
+        {
+            var style=Resources.Load<ScriptableObject>("Aevareth/UI/ExplorationNodeStyle");
+            Assert.That(style,Is.Not.Null,"All worlds need the same Editor-editable node style.");
+            var settings=new UnityEditor.SerializedObject(style);
+            Assert.That(settings.FindProperty("_markerSize").vector2Value,Is.EqualTo(new Vector2(160,160)));
+            Assert.That(settings.FindProperty("_touchTargetSize").vector2Value,Is.EqualTo(new Vector2(176,176)));
+        }
+
         [Test] public void OnlyCurrentAndRecommendedNextStopAppearAndAcceptTaps()
         {
             MapNodeDefinition current = _session.GetCurrentNode(_map);

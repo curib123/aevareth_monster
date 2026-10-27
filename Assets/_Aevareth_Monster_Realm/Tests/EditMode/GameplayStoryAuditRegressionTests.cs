@@ -81,7 +81,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ExplorationHeaderNamesTheExpandedChapter()
+        public void ExplorationHeaderNamesTheNextRequiredAction()
         {
             var field = _root.AddComponent<AdventureFieldView>();
             Text title = Label("Field objective");
@@ -90,7 +90,7 @@ namespace Aevareth.Tests.EditMode
             field.ConfigureSession(_world);
             typeof(AdventureFieldView).GetMethod("RefreshGuidance", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(field, null);
-            Assert.That(title.text, Is.EqualTo("The shared lantern"));
+            Assert.That(title.text, Is.EqualTo("Next: The remembered bell"));
         }
 
         [TestCase(NodeTrigger.Treasure)]

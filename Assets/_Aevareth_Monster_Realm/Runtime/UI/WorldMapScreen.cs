@@ -77,7 +77,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (_fieldView != null && _fieldView.NearbyCoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -984,10 +984,19 @@ namespace Aevareth.UI
                     : encounter.IsTrainer ? "A trainer awaits" : "A wild companion appears",
                 encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
                 (boss ? "Defeat the guardian to complete this region." : encounter.IsTrainer
-                    ? "Win this challenge to explore further." : "Battle or try to capture this companion."),
+                    ? "Win this challenge to explore further." : "Battle or try to capture this companion.") + FirstBattleGuidance(),
                 encounter.Enemy.Front, true);
             // The illustrated map encounter has now shown this species, even if the player leaves.
             _session.RecordEncounterSeen();
+        }
+
+        private string FirstBattleGuidance()
+        {
+            foreach(var map in _maps)
+                if(map?.Nodes!=null)foreach(var node in map.Nodes)
+                    if(node!=null&&(node.Trigger==NodeTrigger.Wild||node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)&&
+                        _session.Progress.HasCompleted(map.Id,node.Id))return string.Empty;
+            return "\nChoose one of four skills in battle. For wild companions, Prisms use one item and your turn.";
         }
 
         private void SetModal(string title, string body, Sprite portrait, bool battle)
