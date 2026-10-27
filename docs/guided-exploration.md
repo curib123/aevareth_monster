@@ -1,5 +1,22 @@
 # Guided portrait exploration
 
+> **Current design, 2026-10-27.** Exploration now uses a closer guided camera centered
+> on the adventurer, with a small forward look-ahead rather than automatically zooming
+> out to fit every neighboring node. The **GO NEXT** / **CONTINUE** button directly
+> triggers the same existing checked node-travel or event action as tapping a marker.
+> Only the current and adjacent stops appear in the immediate exploration view, and
+> captions emphasize the current and next destination. Touch targets, marker rings
+> and portraits use consistent sizes. Distant or side paths stay present in the
+> underlying saved graph: quests, story flags, encounters, achievements, map IDs,
+> node IDs, authored routes and player progress are not rewritten.
+>
+> The adjustments are committed in source and backed by updated EditMode/PlayMode
+> assertions, but Unity test runs and physical Android tap/safe-area review are
+> **not yet verified for this revision**. Earlier verification records below apply
+> to the preceding camera behavior, not this update.
+
+## Historical original guided-camera design
+
 Exploration uses a fixed portrait composition fitted to the display safe area. Tap a gold **NEXT** landing to walk along the existing painted route. The camera fits the adventurer, guide and every legal adjacent branch, including the return path. During travel it follows the adventurer and destination smoothly, adjusting zoom when required and staying still when both fit comfortably.
 
 Exploration rejects touch swipes, mouse dragging and wheel scrolling. The separate WORLD chooser keeps its two-axis atlas swiping. NEXT STOP reveals the guide; current-event actions, journal, companions and WORLD remain available.
