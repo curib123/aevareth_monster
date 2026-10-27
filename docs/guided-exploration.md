@@ -1,19 +1,34 @@
 # Guided portrait exploration
 
-> **Current design, 2026-10-27.** Exploration now uses a closer guided camera centered
-> on the adventurer, with a small forward look-ahead rather than automatically zooming
-> out to fit every neighboring node. The **GO NEXT** / **CONTINUE** button directly
-> triggers the same existing checked node-travel or event action as tapping a marker.
-> Only the current and adjacent stops appear in the immediate exploration view, and
-> captions emphasize the current and next destination. Touch targets, marker rings
-> and portraits use consistent sizes. Distant or side paths stay present in the
-> underlying saved graph: quests, story flags, encounters, achievements, map IDs,
-> node IDs, authored routes and player progress are not rewritten.
+> **Linear adventure revision, 2026-10-27.** The normal exploration field now
+> presents **only the current landing and one recommended next landing**, rather
+> than showing all adjacent branch choices. GO NEXT/CONTINUE uses the same
+> authoritative checked travel or node-event command as directly tapping the
+> golden next landing. A legacy serialized scene's small zoom is raised at
+> runtime to at least **1.32x**, with a shorter look-ahead; the camera follows
+> the avatar without shrinking to fit distant nodes. Field landing roots and
+> click areas have common sizes (160 x 160 and 176 x 176 terrain units), with
+> consistent ring/shadow scaling. The concise objective names the next stop;
+> the first-time tutorial describes this one-stop-at-a-time flow.
 >
-> The adjustments are committed in source and backed by updated EditMode/PlayMode
-> assertions, but Unity test runs and physical Android tap/safe-area review are
-> **not yet verified for this revision**. Earlier verification records below apply
-> to the preceding camera behavior, not this update.
+> Story guidance prioritizes unfinished main-story events over optional
+> investigations, falling back to optional content only when no main route is
+> ready; repeatable camps cannot trap GO NEXT in an endless rest loop. The
+> Journal opens with **main quests for the currently selected realm** and offers
+> the same realm's optional investigations behind a separate Side quests tab.
+> Other worlds' quests are viewed when that world is selected.
+>
+> **Preservation:** all underlying authored map/node IDs, connections,
+> story flags, investigations, encounters, guardians, rewards, save data,
+> original world art and full quest text remain unchanged. These presentation
+> changes do **not** claim to shorten the 30 authored realm acts or remove
+> puzzles from the campaign. The simpler default view is not a replacement
+> for a full quest-content rewrite.
+>
+> **Verification status:** changes are committed to main, but new Unity
+> EditMode/PlayMode runs, physical Android touch tests, camera visual captures
+> and scene-based performance validation have **not** been executed for this
+> revision. Previous receipts below describe earlier versions only.
 
 ## Historical original guided-camera design
 
