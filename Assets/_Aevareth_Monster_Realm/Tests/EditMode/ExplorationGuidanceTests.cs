@@ -77,6 +77,24 @@ namespace Aevareth.Tests.EditMode
             }
             finally { UnityEngine.Object.DestroyImmediate(one); UnityEngine.Object.DestroyImmediate(two); }
         }
+        [Test] public void ChapterOrderUsesAuthoredMainActivityIdsNotMapNodeStoryFlags()
+        {
+            var catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            try
+            {
+                catalog.Chapters = new[] { new RealmChapter { MapId = "guide-test",
+                    MainActivityIds = new[] { "main-one", "main-two", "main-three" } } };
+                MethodInfo order = typeof(ExplorationGuidance).GetMethod("MainOrder",
+                    BindingFlags.Static | BindingFlags.NonPublic);
+                Assert.That(order, Is.Not.Null);
+                Assert.That(order.Invoke(null, new object[] { catalog, "guide-test", "main-one" }), Is.EqualTo(0));
+                Assert.That(order.Invoke(null, new object[] { catalog, "guide-test", "main-three" }), Is.EqualTo(2));
+                Assert.That(order.Invoke(null, new object[] { catalog, "other", "main-one" }), Is.EqualTo(int.MaxValue));
+                Assert.That(order.Invoke(null, new object[] { catalog, "guide-test", "optional" }), Is.EqualTo(int.MaxValue));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(catalog); }
+        }
+
         private static MapNodeDefinition Node(string id,NodeTrigger trigger,params string[] neighbors) =>
             new MapNodeDefinition{Id=id,Title=id,Trigger=trigger,NeighborNodeIds=neighbors};
         private static object Call(string method,params object[] args)
