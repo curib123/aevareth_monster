@@ -54,6 +54,9 @@ namespace Aevareth.Editor
             var prefabs = new List<BattleSkillPresentation>();
             foreach (BattleSkill skill in BattleSkills.All)
             {
+                // Preserve existing prefab object identities and artist presentation tuning.
+                var existing=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabRoot+"/"+skill.Id+".prefab");
+                if(existing!=null){prefabs.Add(existing);continue;}
                 string artworkPath = ArtworkRoot + "/rune_" + skill.Id + ".png";
                 Sprite artwork = AssetDatabase.LoadAssetAtPath<Sprite>(artworkPath);
                 if (artwork == null) throw new FileNotFoundException("Generate/import the original UI skill runes before building presentations.", artworkPath);
@@ -121,6 +124,10 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
             Debug.Log("Authored " + prefabs.Count + " elemental skill prefabs, original glyphs and 100 layered sound cues, including recovery tails.");
             NativeSkillVfxSceneBuilder.Build();
+            RefreshRuleMetadata();
+            NativeSkillSoundBuilder.BuildAndBind();
+            SkillCinematicAuthoring.UpgradeExistingPrefabs();
+            SkillStatusAuthoring.UpgradeExistingPrefabs();
         }
 
         [MenuItem("Tools/Aevareth/Refresh Skill Prefab Rule Metadata")]

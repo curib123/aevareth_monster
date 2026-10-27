@@ -89,6 +89,8 @@ namespace Aevareth.Editor
                             Stretch(rect);
                             rect.localScale = Vector3.one;
                             rect.localRotation = Quaternion.identity;
+                            instance.BeginCast(1, false);
+                            instance.BeginCinematicCaster(casterArt, false);
                             if (!instance.GetComponentsInChildren<Image>(true).Any(image => image.sprite == prefab.Artwork))
                                 throw new InvalidOperationException("Actual skill prefab has no rune image: " + skill.Id);
                             for (int phaseIndex = 0; phaseIndex < Phases.Length; phaseIndex++)

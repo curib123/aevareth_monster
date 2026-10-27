@@ -21,6 +21,7 @@ namespace Aevareth.UI
         private RectTransform _rect;
         private int _castSeed;
         private bool _critical,_animationReady;
+        private bool _quiet;
         private static readonly int CastState=Animator.StringToHash("Cast");
         private const float Tau=Mathf.PI*2;
         public SkillVfxRecipe Recipe=>_recipe;
@@ -39,15 +40,16 @@ namespace Aevareth.UI
         public void Begin(int serial,bool critical)
         {EnsureReady();ResetEffect();_castSeed=_recipe.Seed^(serial*7919);_critical=critical;}
 
-        public void Sample(Vector2 from,Vector2 to,float time,bool reduced,bool blocked)
+        public void Sample(Vector2 from,Vector2 to,float time,bool reduced,bool blocked,bool reducedFlash=false)
         {
             EnsureReady();
             if(_layers==null||_layers.Length!=4)return;
             time=Mathf.Clamp01(time);
             if(time<=0||time>=1){ResetEffect();return;}
+            _quiet=reduced||reducedFlash;
             Charge(from,time,reduced);
             Flight(from,to,time,reduced);
-            Contact(to,time,reduced,blocked);
+            Contact(from,to,time,reduced,blocked);
             Aftermath(from,to,time,reduced);
             Ribbons(from,to,time,reduced);
             Ground(to,time,reduced,blocked);
@@ -68,6 +70,63 @@ namespace Aevareth.UI
             if(_recipe.Element==MapElement.Psychic)curve+=Mathf.Sin(progress*Tau)*35;
             return Vector2.Lerp(from,to,progress)+normal*curve;
         }
+        private float Envelope(AnimationCurve curve,float age,float fallback)
+        {return curve==null?fallback:Mathf.Clamp01(curve.Evaluate(age));}
+        private float Spread=>_recipe.DesignVersion>=2?_recipe.Spread:1;
+        private float Intensity=>_recipe.DesignVersion>=2?_recipe.Intensity:1;
+
+        // Each topology is useful in all four phases. Elemental motion then gives it a material identity.
+        // Fixed arithmetic and preallocated particle buffers make random-access seeking allocation-free.
+        private Vector2 Formation(SkillVfxShape shape,int index,int count,float age,float radius,bool reduced)
+        {
+            float u=index/(float)Mathf.Max(1,count-1),random=Random(index,13);
+            float turn=reduced?0:age*_recipe.Spin*(_recipe.Formation>=6?-1:1);
+            float angle=index*2.399963f+turn;
+            int branches=3+_recipe.Formation%5;
+            switch(shape)
+            {
+                case SkillVfxShape.Converge:return Polar(angle,radius*(reduced?.6f:1-age*.78f),.7f);
+                case SkillVfxShape.Crown:return Polar(index%branches*Tau/branches+turn,radius*(.75f+u*.25f),.5f)+Vector2.up*(index/branches%3)*radius*.23f;
+                case SkillVfxShape.Lattice:
+                    float sector=Tau/branches;
+                    float facet=Mathf.Cos(Mathf.PI/branches)/Mathf.Cos(Mathf.Repeat(angle+sector*.5f,sector)-sector*.5f);
+                    return Polar(angle,radius*facet,.85f);
+                case SkillVfxShape.Vortex:return Polar(angle-turn*2,radius*(.22f+random*.78f)*(reduced?1:1-age*.55f),.65f);
+                case SkillVfxShape.Fountain:return new Vector2((u-.5f)*radius*1.8f,Mathf.Sin(u*Mathf.PI)*radius*.6f+(reduced?0:age*radius*.7f));
+                case SkillVfxShape.Lance:return new Vector2((u-.5f)*radius*2.2f,Mathf.Sin(u*Mathf.PI)*radius*.08f*(index%2==0?1:-1));
+                case SkillVfxShape.Crescent:return Polar(-1.4f+u*2.8f+(_recipe.Formation>=6?Mathf.PI:0)+turn*.2f,radius*(.7f+index%3*.16f),.8f);
+                case SkillVfxShape.Orbit:return Polar(angle,radius*(.72f+index%3*.18f),index%2==0?.32f:.88f);
+                case SkillVfxShape.Rain:return new Vector2((u-.5f)*radius*1.8f,(random-.5f)*radius-(reduced?0:age*radius));
+                case SkillVfxShape.Fragments:return Polar(index%branches*Tau/branches+turn*.25f,radius*(.2f+random*.8f),.8f);
+                case SkillVfxShape.Eruption:return new Vector2((index%branches-(branches-1)*.5f)*radius*.32f,(random-.4f)*radius+(reduced?0:age*radius*1.1f));
+                case SkillVfxShape.Wave:return new Vector2((u-.5f)*radius*2,Mathf.Sin(u*Tau*2+turn)*radius*.32f);
+                case SkillVfxShape.Fork:return Polar(index%branches*Tau/branches+(random-.5f)*.12f,radius*(.25f+u*.75f),.8f);
+                case SkillVfxShape.Petals:return Polar(angle,radius*(.62f+.38f*Mathf.Cos(angle*branches)),.7f);
+                case SkillVfxShape.Lens:return Polar(angle+index%3*Mathf.PI/3,radius,.28f+index%3*.19f);
+                default:return Polar(angle,radius*(.25f+u*.75f),.65f);
+            }
+        }
+
+        private Vector2 ElementShape(Vector2 point,int index,float age,float radius,bool reduced)
+        {
+            float r=Random(index,17),motion=reduced?0:age;
+            switch(_recipe.Element)
+            {
+                case MapElement.Grass:point.y+=Mathf.Sin(point.x/Mathf.Max(1,radius)*6+index%3)*radius*.16f;point.x+=Mathf.Sin(motion*8+r*6)*motion*24;break;
+                case MapElement.Water:point.y=point.y*.64f+Mathf.Sin(point.x/Mathf.Max(1,radius)*5-motion*5)*radius*.18f;break;
+                case MapElement.Fire:point.x*=.70f;point.y+=radius*(r*.5f+motion*.7f);break;
+                case MapElement.Air:point.x*=1.22f;point.y+=Mathf.Sin(index*.75f+motion*7)*radius*.20f;break;
+                case MapElement.Electric:point.x=Mathf.Round(point.x/18)*18;point.y+=((index%3)-1)*radius*.12f+Mathf.Sin(motion*22+index)*motion*12;break;
+                case MapElement.Ice:point.x=Mathf.Round(point.x/24)*24;point.y=Mathf.Round(point.y/22)*22;break;
+                case MapElement.Light:point*=index%4==0?1.25f:.87f;point.y+=motion*radius*.18f;break;
+                case MapElement.Dark:point*=1-motion*.38f;point.y-=radius*.14f;break;
+                case MapElement.Poison:point.y*=.70f;point.x+=Mathf.Sin(index*1.7f+motion*4)*radius*.18f;point.y+=motion*radius*.45f;break;
+                case MapElement.Psychic:
+                    float angle=(index%3-1)*.48f+motion*.65f;
+                    point=new Vector2(point.x*Mathf.Cos(angle)-point.y*Mathf.Sin(angle),point.x*Mathf.Sin(angle)+point.y*Mathf.Cos(angle));break;
+            }
+            return point;
+        }
         private void Particle(int index,Vector2 position,float size,float age,float alpha,float rotation,int salt=0)
         {
             // Bound complete billboards in portrait space, rather than a per-renderer shader matrix.
@@ -79,7 +138,7 @@ namespace Aevareth.UI
             position.y=Mathf.Clamp(position.y,830+margin,1600-margin);
             Color color=Color.Lerp(_recipe.Primary,_recipe.Secondary,Random(index,salt));
             if(_recipe.Behavior==SkillBehavior.Cleanse)color=Color.Lerp(color,Color.white,.45f);
-            color.a=Mathf.Clamp01(alpha);
+            color.a=Mathf.Min(_quiet?.36f:1,Mathf.Clamp01(alpha)*Intensity);
             _particles[index]=new ParticleSystem.Particle
             {
                 position=Local(position),velocity=Vector3.zero,startSize=Mathf.Max(1,size)*_rect.rect.width/1080f,
@@ -96,13 +155,14 @@ namespace Aevareth.UI
         private void Charge(Vector2 from,float time,bool reduced)
         {
             if(time>=.30f){Commit(0,0);return;}
-            float age=Mathf.Clamp01(time/.30f),alpha=Mathf.Sin(age*Mathf.PI)*.72f;
+            float age=Mathf.Clamp01(time/.30f),alpha=Envelope(_recipe.ChargeEnvelope,age,Mathf.Sin(age*Mathf.PI)*.72f);
             int count=reduced?6:_recipe.Role==SkillRole.Ultimate?36:24;
             for(int i=0;i<count;i++)
             {
                 float angle=i*Tau/count+(reduced?0:age*_recipe.Spin)+Random(i)*.18f;
                 float radius=reduced?70:(100-age*45)*_recipe.Size;
-                Vector2 point=from+Polar(angle,radius,.62f);
+                Vector2 offset=Formation(_recipe.ChargeShape,i,count,age,radius*Spread,reduced);
+                Vector2 point=from+ElementShape(offset,i,age,radius,reduced);
                 Particle(i,point,(14+Random(i,1)*24)*_recipe.Size,age*.7f,alpha,angle*Mathf.Rad2Deg,1);
             }
             Commit(0,count);
@@ -120,38 +180,41 @@ namespace Aevareth.UI
                 float size;
                 if(support)
                 {
-                    point=from+Polar(angle,(75+age*65)*_recipe.Size,.75f);
-                    point.y+=(spread-.5f)*65;
+                    float radius=(75+age*65)*_recipe.Size*Spread;
+                    point=from+ElementShape(Formation(_recipe.FlightShape,i,count,age,radius,false),i,age,radius,false);
                     size=20+spread*30;
                 }
                 else if(_recipe.Role==SkillRole.Direct)
                 {
                     float reach=Mathf.SmoothStep(0,1,age);
-                    point=Vector2.Lerp(from,to,reach)+Polar(angle,12+spread*26,.5f);
+                    point=Vector2.Lerp(from,to,reach)+ElementShape(Polar(angle,12+spread*26,.5f),i,age,22,false);
                     size=18+spread*30;
                 }
                 else
                 {
                     float u=Mathf.Clamp01(age-i/(float)count*.23f);
-                    point=Path(from,to,u)+Polar(angle,spread*(_recipe.Behavior==SkillBehavior.Piercing?7:24),.8f);
+                    float width=(_recipe.Behavior==SkillBehavior.Piercing?7:27)*Spread;
+                    var offset=Formation(_recipe.FlightShape,i,count,age,width,false);
+                    point=Path(from,to,u)+ElementShape(offset,i,age,width,false);
                     size=(i<4?48:16+spread*24)*_recipe.Size;
                 }
-                Particle(i,point,size,age*.55f,Mathf.Sin(Mathf.Clamp01(age*1.4f)*Mathf.PI*.85f)*.86f,angle*Mathf.Rad2Deg,2);
+                Particle(i,point,size,age*.55f,Envelope(_recipe.FlightEnvelope,age,Mathf.Sin(Mathf.Clamp01(age*1.4f)*Mathf.PI*.85f)*.86f),angle*Mathf.Rad2Deg,2);
             }
             Commit(1,count);
         }
-        private void Contact(Vector2 target,float time,bool reduced,bool blocked)
+        private void Contact(Vector2 from,Vector2 target,float time,bool reduced,bool blocked)
         {
             if(time<.52999f||time>=.93f){Commit(2,0);return;}
             float age=Mathf.InverseLerp(.53f,.93f,time);
-            int count=reduced?10:blocked?24:_recipe.ContactParticles;
+            int count=Mathf.Clamp(reduced?10:blocked?24:_recipe.ContactParticles,0,_particles.Length);
             float force=_recipe.Size*(_critical?1.16f:1)*(blocked?.55f:1);
             for(int i=0;i<count;i++)
             {
                 float random=Random(i,3),angle=i*2.399963f+Random(i,7)*.35f;
                 float radius=reduced?42:(12+random*75+age*(95+random*150))*force;
                 if(_recipe.Element==MapElement.Dark)radius=reduced?42:(1-age)*(90+random*150)*force;
-                Vector2 offset=Polar(angle,radius,.75f);
+                Vector2 offset=Formation(_recipe.ContactShape,i,count,age,radius*Spread,reduced);
+                offset=ElementShape(offset,i,age,radius,reduced);
                 if(!reduced)offset=ElementMotion(offset,age,random);
                 if(_recipe.Self)
                 {
@@ -160,11 +223,11 @@ namespace Aevareth.UI
                     {
                         // Faceted perimeter stays outside the creature's face.
                         float facet=.9f+.1f*Mathf.Cos(angle*6);
-                        offset=Polar(angle,(105+age*30)*force*facet,.95f);
+                        offset=ElementShape(Formation(_recipe.ContactShape,i,count,age,(105+age*30)*force*facet,reduced),i,age,110*force,reduced);
                     }
                     else
                     {
-                        offset=Polar(angle,(95+age*40)*force,.55f);
+                        offset=ElementShape(Formation(_recipe.ContactShape,i,count,age,(95+age*40)*force,reduced),i,age,100*force,reduced);
                         offset.y+=(i%3-1)*65+(reduced?0:age*85);
                     }
                 }
@@ -172,14 +235,19 @@ namespace Aevareth.UI
                 {
                     // Three separate claw crescents, or a reversed fang arc for drain variants.
                     float sweep=-1.25f+i/(float)count*2.5f+(_recipe.Variant==1?Mathf.PI:0);
-                    offset=Polar(sweep,(76+i%3*24+age*105)*force,.8f);
+                    offset=ElementShape(Polar(sweep,(76+i%3*24+age*105)*force,.8f),i,age,100*force,false);
                 }
                 else if(_recipe.Role==SkillRole.Debuff)
-                    offset=Polar(angle+(reduced?0:age*_recipe.Spin),(60+random*55)*(1-age*.4f),.85f);
+                    offset=ElementShape(Formation(_recipe.ContactShape,i,count,age,(60+random*55)*(1-age*.4f),reduced),i,age,85,reduced);
                 if(_recipe.Role==SkillRole.Ultimate&&!reduced)
                     offset=FinisherShape(i,count,angle,age,random,force);
+                if(_recipe.Behavior==SkillBehavior.Piercing&&!reduced)
+                {
+                    Vector2 direction=(target-from).normalized;
+                    offset=direction*offset.x+new Vector2(-direction.y,direction.x)*offset.y*.35f;
+                }
                 float size=(_recipe.Role==SkillRole.Direct?12+random*24:17+random*31)*force*(1-age*.5f);
-                Particle(i,target+offset,size,age,Mathf.Pow(1-age,1.2f)*(blocked?.62f:.95f),angle*Mathf.Rad2Deg+(reduced?0:age*180*_recipe.Spin),3);
+                Particle(i,target+offset,size,age,Envelope(_recipe.ContactEnvelope,age,Mathf.Pow(1-age,1.2f))*(blocked?.62f:.95f),angle*Mathf.Rad2Deg+(reduced?0:age*180*_recipe.Spin),3);
             }
             Commit(2,count);
         }
@@ -187,9 +255,28 @@ namespace Aevareth.UI
         {
             float radius=(50+random*120+age*170)*force;
             float turn=_recipe.Variant==1?Mathf.PI*.2f:0;
+            if(_recipe.Variant==1)
+            {
+                // Tactical finishers have their own silhouette: rupture, geyser, fissure, blades,
+                // branching shock, crystal fracture, pillar, rift, spores and splitting lenses.
+                float u=index/(float)Mathf.Max(1,count-1);
+                switch(_recipe.Element)
+                {
+                    case MapElement.Grass:return new Vector2((index%7-3)*34*force,Mathf.Sin(u*Mathf.PI)*radius*.5f+age*100);
+                    case MapElement.Water:return new Vector2((random-.5f)*radius*.6f,(u-.3f)*radius+age*180);
+                    case MapElement.Fire:return new Vector2((u-.5f)*radius*1.8f,(index%3-1)*22+Mathf.Sin(u*Mathf.PI*4)*radius*.3f+age*80);
+                    case MapElement.Air:return new Vector2((u-.5f)*radius*2,(index%3-1)*radius*.36f+Mathf.Sin(u*Mathf.PI)*30);
+                    case MapElement.Electric:return Polar(index%7*Tau/7+(index%3-1)*.08f,radius,.75f);
+                    case MapElement.Ice:return Polar(index%6*Tau/6,radius*(.3f+random*.7f),.9f);
+                    case MapElement.Light:return new Vector2((random-.5f)*radius*.5f,(u-.5f)*radius*1.8f);
+                    case MapElement.Dark:return new Vector2(Mathf.Sin(u*Mathf.PI)*radius*.22f*(index%2==0?1:-1),(u-.5f)*radius*1.6f);
+                    case MapElement.Poison:return Polar(angle+age*2,radius*(.45f+index%3*.16f),.62f)+Vector2.up*age*120;
+                    default:return Polar(angle+index%3*Mathf.PI/3,(65+age*150)*force,.18f+index%3*.21f);
+                }
+            }
             switch(_recipe.Element)
             {
-                case MapElement.Grass:return new Vector2(Mathf.Sin(angle)*radius,(index%5-2)*24+age*220-80)*force;
+                case MapElement.Grass:return new Vector2(Mathf.Sin(angle)*radius,(index%5-2)*24*force+age*220-80);
                 case MapElement.Water:return Polar(angle+turn,(110+age*160)*force,.45f)+Vector2.up*Mathf.Sin(angle*4+age*9)*35;
                 case MapElement.Fire:return new Vector2(Mathf.Sin(angle)*radius*.7f,(random-.25f)*radius+age*220);
                 case MapElement.Air:return Polar(angle+age*8+turn,radius,.65f);
@@ -231,11 +318,14 @@ namespace Aevareth.UI
                     point=Path(to,from,Mathf.Clamp01(age*1.3f-random*.25f))+Polar(angle,14);
                 else
                 {
-                    float radius=(35+random*100)*_recipe.Size;
-                    point=to+Polar(angle,radius,.45f)+Vector2.down*75;
-                    if(!reduced)point+=ElementMotion(Vector2.zero,age,random)+Vector2.up*(age*(30+random*80));
+                    float radius=(35+random*100)*_recipe.Size*Spread;
+                    Vector2 offset=Formation(_recipe.AfterglowShape,i,count,age,radius,reduced);
+                    offset=ElementShape(offset,i,age*.55f,radius,reduced);
+                    if(_recipe.Behavior==SkillBehavior.Cleanse&&!reduced)offset.y+=age*125;
+                    else if(_recipe.Behavior==SkillBehavior.Sunder&&!reduced)offset.y-=age*age*145;
+                    point=to+offset+Vector2.down*(_recipe.Self?15:65);
                 }
-                Particle(i,point,(15+random*32)*_recipe.Size,age,Mathf.Pow(1-age,1.6f)*.55f,angle*Mathf.Rad2Deg+(reduced?0:age*90),4);
+                Particle(i,point,(12+random*26)*_recipe.Size,age,Envelope(_recipe.AfterglowEnvelope,age,Mathf.Pow(1-age,1.6f)*.55f),angle*Mathf.Rad2Deg+(reduced?0:age*90*_recipe.Spin),4);
             }
             Commit(3,count);
         }
@@ -255,9 +345,9 @@ namespace Aevareth.UI
                 {
                     float u=i/(float)(_ribbon.Length-1);Vector2 point;
                     if(support)
-                        point=from+Polar(u*Mathf.PI*1.55f+time*_recipe.Spin+trailIndex*Mathf.PI,(95+trailIndex*28)*_recipe.Size,.73f);
+                        point=from+ElementShape(Polar(u*Mathf.PI*1.55f+time*_recipe.Spin+trailIndex*Mathf.PI,(95+trailIndex*28)*_recipe.Size,.73f),i,age,60,false);
                     else if(direct)
-                        point=to+Polar(-1.5f+u*2.8f+trailIndex*.55f,(80+trailIndex*32)*_recipe.Size,.75f);
+                        point=to+ElementShape(Polar(-1.5f+u*2.8f+trailIndex*.55f+(_recipe.Variant==1?Mathf.PI:0),(80+trailIndex*32)*_recipe.Size,.75f),i,Mathf.Clamp01(age),60,false);
                     else if(_recipe.Behavior==SkillBehavior.Drain&&time>.53f)
                         point=Path(to,from,Mathf.Clamp01((time-.53f)*4-u*.22f));
                     else
@@ -267,9 +357,9 @@ namespace Aevareth.UI
                     }
                     _ribbon[i]=_rect.TransformPoint(Local(point));
                 }
-                Color color=trailIndex==0?_recipe.Secondary:_recipe.Primary;color.a=alpha*(trailIndex==0?.82f:.50f);
+                Color color=trailIndex==0?_recipe.Secondary:_recipe.Primary;color.a=Mathf.Min(_quiet?.28f:1,alpha*(trailIndex==0?.68f:.42f)*Intensity);
                 trail.startColor=color;trail.endColor=new Color(color.r,color.g,color.b,0);
-                trail.widthMultiplier=(direct?25:support?11:_recipe.Behavior==SkillBehavior.Piercing?10:19)*_recipe.Size*(trailIndex==0?1:.52f)*_rect.lossyScale.x;
+                trail.widthMultiplier=(direct?25:support?11:_recipe.Behavior==SkillBehavior.Piercing?10:19)*_recipe.Size*(_recipe.DesignVersion>=2?_recipe.TrailWidth:1)*(trailIndex==0?1:.52f)*_rect.lossyScale.x;
                 trail.Clear();trail.AddPositions(_ribbon);
             }
         }
@@ -284,14 +374,33 @@ namespace Aevareth.UI
             for(int i=0;i<_ring.Length;i++)
             {
                 float angle=i*Tau/_ring.Length;
-                float ripple=_recipe.Variant==1?1+Mathf.Sin(angle*8)*.07f:1;
+                float ripple=GroundContour(angle,age,reduced);
                 Vector2 point=center+Polar(angle,radius*ripple,.25f);
                 point.x=Mathf.Clamp(point.x,40,1040);point.y=Mathf.Clamp(point.y,840,1590);
                 _ring[i]=Local(point);
             }
-            Color color=_recipe.Primary;color.a=(1-age)*.58f;
+            Color color=_recipe.Primary;color.a=(1-age)*(_quiet?.22f:.46f)*Intensity;
             _ground.startColor=_ground.endColor=color;_ground.widthMultiplier=(5+_recipe.Size*2)*(1-age*.7f)*_rect.lossyScale.x;
             _ground.positionCount=_ring.Length;_ground.SetPositions(_ring);
+        }
+        private float GroundContour(float angle,float age,bool reduced)
+        {
+            if(reduced)return 1;
+            int sides=_recipe.Role==SkillRole.Shield?6:3+_recipe.Formation%5;
+            float detail=_recipe.Variant==1?.12f:.07f;
+            switch(_recipe.Element)
+            {
+                case MapElement.Grass:return 1+Mathf.Cos(angle*sides)*.18f;
+                case MapElement.Water:return 1+Mathf.Sin(angle*3-age*5)*detail;
+                case MapElement.Fire:return 1+Mathf.Abs(Mathf.Sin(angle*5))*detail*2;
+                case MapElement.Air:return 1+Mathf.Sin(angle*2+age*5)*.14f;
+                case MapElement.Electric:return 1+(Mathf.Repeat(angle/(Tau/12),1)<.5f?detail:-detail);
+                case MapElement.Ice:return Mathf.Cos(Mathf.PI/6)/Mathf.Cos(Mathf.Repeat(angle+Mathf.PI/6,Tau/6)-Mathf.PI/6);
+                case MapElement.Light:return 1+Mathf.Cos(angle*8)*detail;
+                case MapElement.Dark:return (1-age*.35f)*(1+Mathf.Sin(angle*3-age*3)*detail);
+                case MapElement.Poison:return 1+Mathf.Sin(angle*5+age*2)*.13f;
+                default:return 1+Mathf.Cos(angle*(_recipe.Variant==1?3:2)+age*2)*.18f;
+            }
         }
         private void Accent(Vector2 from,Vector2 to,float time,bool reduced)
         {
@@ -311,7 +420,7 @@ namespace Aevareth.UI
             }
             if(_accentArt!=null)
             {
-                Color tint=_recipe.Secondary;tint.a=_accentArt.color.a;_accentArt.color=tint;
+                Color tint=_recipe.Secondary;tint.a=Mathf.Min(_quiet?.22f:1,_accentArt.color.a*Intensity);_accentArt.color=tint;
                 if(reduced)
                 {
                     _accentArt.rectTransform.localScale=Vector3.one;
@@ -326,6 +435,8 @@ namespace Aevareth.UI
             if(_trails!=null)foreach(var trail in _trails)if(trail!=null){trail.emitting=false;trail.Clear();}
             if(_ground!=null)_ground.positionCount=0;
             if(_accentArt!=null){Color color=_accentArt.color;color.a=0;_accentArt.color=color;}
+            if(_accent!=null){_accent.localScale=Vector3.one;_accent.localRotation=Quaternion.identity;}
+            if(_accentArt!=null){_accentArt.rectTransform.localScale=Vector3.one;_accentArt.rectTransform.localRotation=Quaternion.identity;}
             _animationReady=false;
         }
         private void OnEnable(){EnsureReady();ResetEffect();}

@@ -30,6 +30,7 @@ namespace Aevareth.UI
         [SerializeField] private BattleSkillPanel _skillPanel;
         [SerializeField] private BattleSkillGraphic _skillEffect;
         [SerializeField] private BattleCinematicPlayer _cinematicPlayer;
+        private SkillStatusController _statusPresentation;
         [SerializeField] private Text _enemyIntent;
         [SerializeField] private Text _enemyStatus;
         [SerializeField] private Text _playerStatus;
@@ -130,6 +131,7 @@ namespace Aevareth.UI
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
+            if (_statusPresentation != null) _statusPresentation.Clear();
             if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
             if (_evolutionAfterArt != null)
             {
@@ -171,6 +173,12 @@ namespace Aevareth.UI
         {
             float breath = Mathf.Sin(phase) * 0.008f;
             return new Vector3(1f - breath * 0.35f, 1f + breath, 1f);
+        }
+
+        private void LateUpdate()
+        {
+            if (_statusPresentation != null)
+                _statusPresentation.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
         }
 
         private void Initialize()
@@ -613,6 +621,12 @@ namespace Aevareth.UI
                 SetText(_enemyIntent, "INTENT: " + _battle.EnemyIntent);
                 SetText(_enemyStatus,_battle.EnemyStatusSummary);
                 SetText(_playerStatus, _battle.PlayerStatusSummary);
+                if (_statusPresentation == null)
+                    _statusPresentation = GetComponent<SkillStatusController>() ?? gameObject.AddComponent<SkillStatusController>();
+                _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null, _playerArt, _enemyArt);
+                // Atomic combat has already resolved both moves. Admit persistent effects only
+                // at the completed action boundary, together with the final health/status HUD.
+                _statusPresentation.Synchronize(_battle);
             }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
             SetFill(_energyFill, _battle.PlayerEnergy, _battle.PlayerMaxEnergy);

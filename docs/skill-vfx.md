@@ -1,5 +1,95 @@
 # Native elemental skill presentation
 
+## Presentation polish, 2026-10-27
+
+The current skill presentation extends all 120 existing prefabs in place. Each
+prefab owns its elemental phase recipe, four editable animation envelopes,
+cinematic profile, skill artwork cut-in and five individual sound references.
+The four native phases now have independently selected formations, elemental
+contours and tactical silhouettes, including piercing, drain, stance, cleanse,
+sunder and shield-breaking variants. The existing canonical release/contact
+bridge and each prefab's authored duration/markers remain unchanged.
+
+`SkillCinematicProfile` controls preparation/recovery easing, zoom, pan, tilt,
+impact response and cut-in composition. `SkillCinematicCutIn` supplies a bounded
+stage ribbon with the actual caster's transient sprite and skill artwork/name;
+it clears before contact, never captures input and never moves the HUD. Setting
+its profile opacity to zero disables that optional ribbon. Profiles support
+deterministic scrubbing, mirrored casters and reduced motion/flash. Runtime
+camera/actor poses and owned audio are restored on cancellation, disable, target
+loss and pooled reuse. The cast clock starts at admission; preceding scene-load
+work cannot prepay the charge/release/contact sequence. Impact holds consume only
+their actual local interval and never alter global time.
+
+The 60 skills with real persistent mechanics include a dormant
+`SkillStatusPresentation` design. `SkillStatusController` owns at most fourteen
+reused markers (shield plus six statuses for each fighter). It observes completed
+combat snapshots and shows actual remaining turns and absorbable shield HP.
+It does not run status timers, spend move uses or infer persistence for instant
+drain healing/cleansing. Completed-turn admission avoids revealing the future
+enemy action from the atomic battle state during the player's cinematic.
+
+All 600 existing V2 WAV paths/GUIDs retain distinct charge, release, contact,
+block and recovery cues. Refined textures use integrated frequency sweeps,
+filtered noise, role-specific transients and short finite dark reflections.
+Three reused voices duck preparation/release around contact, keeping impact
+independent through recovery. The original 100 cues and current music remain
+intact. The shared single-pass shader adds an editable shaded edge for readable
+effects against bright arenas; no lights, render passes or particles were added
+for that contrast treatment.
+
+Open **Tools > Aevareth > Skill Prefab Studio**, then select a skill prefab to
+play/scrub its VFX, cut-in and authored camera framing. Optional caster/receiver
+sprite fields accept any compatible monster. Reverse direction, block and
+reduced-motion controls support isolated inspection. Sound references can be
+selected for Unity Inspector audition; the window does not play a mixed battle
+soundtrack. It uses a disposable preview scene and never starts combat, opens
+the active scene or reads/writes player saves. Refresh the preview after editing.
+
+Explicit authoring in the disposable validation identity:
+
+```text
+Aevareth.Editor.NativeSkillVfxSceneBuilder.BuildVfxOnly
+Aevareth.Editor.NativeSkillSoundBuilder.BuildAndBind
+Aevareth.Editor.SkillCinematicAuthoring.UpgradeExistingPrefabs
+Aevareth.Editor.SkillStatusAuthoring.UpgradeExistingPrefabs
+```
+
+The broad elemental builder calls those stages while retaining existing prefab
+objects and tuning. Visual-only authoring never regenerates audio. Repeated
+authoring preserves current recipe curves, cinematic typography/layout, status
+accents, particle modules, material settings and animation assets. Particle and
+ribbon ceilings remain 192 and two per cast; the cinematic mesh is bounded to
+512 vertices. Only presentation code consumes these effects; combat rules,
+monster compatibility, saves and world identifiers remain authoritative.
+
+Validation evidence is under `Logs/SkillPolish/2026-10-27/`: **1,621/1,621 broad
+EditMode tests**, **280/280 final focused EditMode checks** after the clock fix,
+and **18/18 final native PlayMode checks**, all zero failures/skips. The clock fix
+has a regression using a real preceding slow frame. All 120 skills were sampled
+after warm-up: peak 112 live particles, zero managed bytes per repeated native
+sample, median 127.635 microseconds and maximum 274.31 microseconds on the Editor
+host. Those CPU measurements exclude uGUI/GPU and complete-frame costs.
+
+Four-phase captures cover all 120 production prefabs (480 frames, twenty sheets),
+with additional real combat-state status renders and an independent Studio
+render/scene-isolation check. The Studio camera explicitly uses Game camera type
+so uGUI cut-ins/portraits render in its disposable preview scene. Independent
+review inspected all twenty sheets for invalid rendering, stage bounds and HUD
+placement. Basic effects intentionally remain smaller than finishers; pale effects
+can be subtle against similarly colored paintings.
+
+The guarded application preserves 4,323 original inputs, including all 1,278
+canonical monster files. All original prefab objects/GUIDs and mechanic/timing
+metadata, original cue/meta files, Data, scenes, world IDs, packages and main
+settings remain intact. Source and applied assets match the validated candidate.
+Tests/builders used the disposable validation identity; actual player saves were
+not used. No new release/APK build or physical-device FPS/thermal/speaker test is
+claimed. Desktop tests and PCM measurements do not establish subjective sound
+quality on a phone.
+
+## Previous native delivery, 2026-10-23
+
 The 2026-10-23 redesign upgrades all 120 existing skill prefabs in place across
 Land, Water, Fire, Air, Electric, Ice, Light, Dark, Poison and Psychic. Each move
 has a named presentation recipe, layered native particles, delivery ribbons,

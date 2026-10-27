@@ -52,7 +52,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(voices.Length,Is.EqualTo(3),"Charge, flight and impact need bounded independent pitches.");
                 var originals=voices.ToArray();
                 float chargePitch=source.pitch;bool released=false;
-                while(cast.MoveNext()&&!player.HasImpacted)
+                while(cast.MoveNext())
                 {
                     var flight=voices.Single(v=>v.name=="Skill audio voice 1");
                     if(flight.clip!=null)
@@ -61,6 +61,9 @@ namespace Aevareth.Tests.PlayMode
                         Assert.That(source.pitch,Is.EqualTo(chargePitch),"Release must not retune the charge voice.");
                         Assert.That(flight.pitch,Is.Not.EqualTo(chargePitch));
                     }
+                    // A slow frame can cross release and contact together. Inspect the independent
+                    // release voice on that sample too, before ending this phase check.
+                    if(player.HasImpacted)break;
                     yield return cast.Current;
                 }
                 Assert.That(released,Is.True);

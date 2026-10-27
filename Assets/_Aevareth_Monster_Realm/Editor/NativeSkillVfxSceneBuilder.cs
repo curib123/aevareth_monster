@@ -19,16 +19,16 @@ namespace Aevareth.Editor
         private const string Art=Root+"/Art/VFX";
         private const string Anim=Root+"/Animations/Skills";
         public static void BuildAndRender(){Build();SkillPresentationPreviewSceneBuilder.RenderPreviews();}
-        public static void Build()
+        public static void Build(){BuildVfxOnly();}
+        public static void BuildVfxOnly()
         {
             RequireIsolation();
             StartupSceneBuilder.EnsureFolder(Art);StartupSceneBuilder.EnsureFolder(Anim);
             Texture2D atlas=Atlas();Texture2D ribbon=Ribbon();
-            Material glow=Material("Elemental Glow",atlas,1.65f,BlendMode.One);
+            Material glow=Material("Elemental Glow",atlas,1.25f,BlendMode.OneMinusSrcAlpha,.82f);
             Material mist=Material("Elemental Mist",atlas,.9f,BlendMode.OneMinusSrcAlpha);
-            Material trailMaterial=Material("Elemental Ribbon",ribbon,1.5f,BlendMode.One);
+            Material trailMaterial=Material("Elemental Ribbon",ribbon,1.25f,BlendMode.OneMinusSrcAlpha,.72f);
             AnimatorController controller=Controller();
-            var sounds=NativeSkillSoundBuilder.Build();
             var audit=new List<Audit>();
             foreach(var skill in BattleSkills.All)
             {
@@ -37,26 +37,24 @@ namespace Aevareth.Editor
                 try
                 {
                     var presentation=root.GetComponent<BattleSkillPresentation>();
-                    var recipe=SkillVfxRecipes.For(skill);
                     var native=root.GetComponent<SkillVfxLayer>();
                     if(native==null)native=root.AddComponent<SkillVfxLayer>();
-                    // Repeatable ownership: replace only this builder's appended children.
-                    var previous=root.transform.Find("Native Elemental Layers");
-                    if(previous!=null)UnityEngine.Object.DestroyImmediate(previous.gameObject);
-                    var previousAccent=root.transform.Find("Animated Cast Accent");
-                    if(previousAccent!=null)UnityEngine.Object.DestroyImmediate(previousAccent.gameObject);
-                    var layersRoot=new GameObject("Native Elemental Layers").transform;
-                    layersRoot.SetParent(root.transform,false);layersRoot.gameObject.layer=5;
+                    var recipe=SkillVfxRecipes.UpgradeDesign(native.Recipe,SkillVfxRecipes.For(skill));
+                    // Upgrade owned components in place: local IDs, external references and
+                    // artists' module/material/transform/clip/timing/audio tuning survive reruns.
+                    var layersRoot=Child(root.transform,"Native Elemental Layers");
                     var systems=new ParticleSystem[4];int[] budgets={40,28,88,36};
                     string[] names={"Charge","Flight","Contact","Aftermath"};
                     for(int layer=0;layer<systems.Length;layer++)
                         systems[layer]=Particles(names[layer],layersRoot,budgets[layer],layer==3?mist:glow,
-                            layer==0?10:layer==3?12:(int)skill.Element);
+                            layer==3?12:layer==0&&recipe.Self?10:(int)skill.Element);
                     var trails=new TrailRenderer[2];
                     for(int i=0;i<2;i++)
                     {
-                        var go=new GameObject("Energy Ribbon "+(i+1));go.layer=5;go.transform.SetParent(layersRoot,false);
-                        var trail=go.AddComponent<TrailRenderer>();trail.sharedMaterial=trailMaterial;
+                        var child=Child(layersRoot,"Energy Ribbon "+(i+1));
+                        var trail=child.GetComponent<TrailRenderer>();
+                        if(trail!=null){trails[i]=trail;continue;}
+                        trail=child.gameObject.AddComponent<TrailRenderer>();trail.sharedMaterial=trailMaterial;
                         trail.time=.35f;trail.minVertexDistance=1;trail.emitting=false;trail.autodestruct=false;
                         trail.alignment=LineAlignment.View;trail.textureMode=LineTextureMode.Stretch;
                         trail.numCapVertices=2;trail.numCornerVertices=2;
@@ -65,39 +63,44 @@ namespace Aevareth.Editor
                         trail.lightProbeUsage=LightProbeUsage.Off;trail.reflectionProbeUsage=ReflectionProbeUsage.Off;
                         trail.sortingOrder=1002+i;trails[i]=trail;
                     }
-                    var ringObject=new GameObject("Ground Reaction");ringObject.layer=5;ringObject.transform.SetParent(layersRoot,false);
-                    var ground=ringObject.AddComponent<LineRenderer>();ground.sharedMaterial=trailMaterial;
-                    ground.useWorldSpace=false;ground.loop=true;ground.positionCount=0;
-                    ground.alignment=LineAlignment.View;ground.textureMode=LineTextureMode.Stretch;
-                    ground.numCornerVertices=2;ground.shadowCastingMode=ShadowCastingMode.Off;
-                    ground.receiveShadows=false;ground.lightProbeUsage=LightProbeUsage.Off;
-                    ground.reflectionProbeUsage=ReflectionProbeUsage.Off;ground.sortingOrder=999;
-                    var accent=new GameObject("Animated Cast Accent",typeof(RectTransform),typeof(Animator));accent.layer=5;
-                    var accentRect=(RectTransform)accent.transform;accentRect.SetParent(root.transform,false);
-                    accentRect.sizeDelta=new Vector2(180,180);
-                    var imageObject=new GameObject("Glyph",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));imageObject.layer=5;
-                    var image=imageObject.GetComponent<Image>();image.rectTransform.SetParent(accentRect,false);
-                    image.rectTransform.sizeDelta=new Vector2(180,180);image.sprite=presentation.Artwork;
-                    image.color=Color.clear;image.preserveAspect=true;image.raycastTarget=false;
-                    var animator=accent.GetComponent<Animator>();animator.runtimeAnimatorController=controller;
-                    animator.updateMode=AnimatorUpdateMode.UnscaledTime;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                    var ring=Child(layersRoot,"Ground Reaction");
+                    var ground=ring.GetComponent<LineRenderer>();
+                    if(ground==null)
+                    {
+                        ground=ring.gameObject.AddComponent<LineRenderer>();ground.sharedMaterial=trailMaterial;
+                        ground.useWorldSpace=false;ground.loop=true;ground.positionCount=0;
+                        ground.alignment=LineAlignment.View;ground.textureMode=LineTextureMode.Stretch;
+                        ground.numCornerVertices=2;ground.shadowCastingMode=ShadowCastingMode.Off;
+                        ground.receiveShadows=false;ground.lightProbeUsage=LightProbeUsage.Off;
+                        ground.reflectionProbeUsage=ReflectionProbeUsage.Off;ground.sortingOrder=999;
+                    }
+                    var accentRect=Child(root.transform,"Animated Cast Accent",true) as RectTransform;
+                    var glyph=Child(accentRect,"Glyph",true) as RectTransform;
+                    var image=glyph.GetComponent<Image>();
+                    if(image==null)
+                    {
+                        image=glyph.gameObject.AddComponent<Image>();glyph.sizeDelta=new Vector2(180,180);
+                        image.sprite=presentation.Artwork;image.color=Color.clear;image.preserveAspect=true;image.raycastTarget=false;
+                    }
+                    var animator=accentRect.GetComponent<Animator>();
+                    if(animator==null)
+                    {
+                        animator=accentRect.gameObject.AddComponent<Animator>();accentRect.sizeDelta=new Vector2(180,180);
+                        animator.updateMode=AnimatorUpdateMode.UnscaledTime;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                    }
+                    if(animator.runtimeAnimatorController==null)animator.runtimeAnimatorController=controller;
                     native.Configure(recipe,systems,trails,ground,animator,accentRect,image);
                     presentation.ConfigureNative(native);
-                    var audio=new SerializedObject(presentation);
-                    for(int phase=0;phase<4;phase++)audio.FindProperty("_cues").GetArrayElementAtIndex(phase).objectReferenceValue=sounds[skill.Id][phase];
-                    audio.FindProperty("_recoveryCue").objectReferenceValue=sounds[skill.Id][4];
-                    audio.ApplyModifiedPropertiesWithoutUndo();
-                    // Existing normalized landmarks remain the bridge to atomic combat feedback.
-                    float offset=(recipe.Seed%9-4)*.002f;
-                    bool ultimate=skill.Role==SkillRole.Ultimate,support=recipe.Self;
-                    float release=ultimate?.37f:support?.30f:skill.Role==SkillRole.Direct?.22f:.26f;
-                    float contact=ultimate?.64f:support?.57f:skill.Role==SkillRole.Direct?.50f:.53f;
-                    presentation.ConfigureSequence(presentation.Anticipation,.08f,release+offset,contact+offset,
-                        ultimate?.85f:.77f,recipe.Camera,ultimate?.15f:support?.055f:.08f);
+                    int particleBudget=root.GetComponentsInChildren<ParticleSystem>(true).Sum(p=>p.main.maxParticles);
+                    int trailBudget=root.GetComponentsInChildren<TrailRenderer>(true).Length;
+                    if(particleBudget>192||trailBudget>2)
+                        throw new InvalidOperationException(skill.Id+" exceeds the native mobile budget; preserve and review the authored modules before rebuilding.");
                     if(PrefabUtility.SaveAsPrefabAsset(root,path)==null)throw new InvalidOperationException("Cannot upgrade "+path);
                     audit.Add(new Audit{Id=skill.Id,Motif=recipe.Motif,Element=Elements.DisplayName(skill.Element),
-                        Role=skill.Role.ToString(),Behavior=skill.Behavior.ToString(),ParticleBudget=budgets.Sum(),
-                        TrailBudget=2,Seed=recipe.Seed,Prefab=path,Guid=AssetDatabase.AssetPathToGUID(path)});
+                        Role=skill.Role.ToString(),Behavior=skill.Behavior.ToString(),ParticleBudget=particleBudget,
+                        TrailBudget=trailBudget,Seed=recipe.Seed,Prefab=path,Guid=AssetDatabase.AssetPathToGUID(path),
+                        DesignVersion=recipe.DesignVersion,Charge=recipe.ChargeShape.ToString(),Flight=recipe.FlightShape.ToString(),
+                        Contact=recipe.ContactShape.ToString(),Afterglow=recipe.AfterglowShape.ToString()});
                 }
                 finally{PrefabUtility.UnloadPrefabContents(root);}
             }
@@ -107,6 +110,12 @@ namespace Aevareth.Editor
             {Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"native-vfx-audit.json"),JsonUtility.ToJson(new AuditDocument{Skills=audit.ToArray()},true));}
             Debug.Log("Upgraded "+audit.Count+" existing skill prefabs with bounded native elemental layers.");
         }
+        private static Transform Child(Transform parent,string name,bool rect=false)
+        {
+            var existing=parent.Find(name);if(existing!=null)return existing;
+            var go=rect?new GameObject(name,typeof(RectTransform)):new GameObject(name);
+            go.layer=5;go.transform.SetParent(parent,false);return go.transform;
+        }
         internal static void RequireIsolation()
         {
             if(PlayerSettings.companyName!="CodexValidation"||PlayerSettings.productName!="AevarethExplorationValidated")
@@ -115,8 +124,10 @@ namespace Aevareth.Editor
         }
         private static ParticleSystem Particles(string name,Transform parent,int budget,Material material,int tile)
         {
-            var go=new GameObject(name);go.layer=5;go.transform.SetParent(parent,false);
-            var system=go.AddComponent<ParticleSystem>();
+            var child=Child(parent,name);var go=child.gameObject;
+            var system=go.GetComponent<ParticleSystem>();
+            if(system!=null)return system;
+            system=go.AddComponent<ParticleSystem>();
             var main=system.main;main.loop=false;main.playOnAwake=false;main.duration=1.6f;
             main.startLifetime=1;main.startSpeed=0;main.startSize=24;main.maxParticles=budget;
             main.simulationSpace=ParticleSystemSimulationSpace.Local;main.scalingMode=ParticleSystemScalingMode.Hierarchy;
@@ -140,25 +151,30 @@ namespace Aevareth.Editor
             renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream>{ParticleSystemVertexStream.Position,ParticleSystemVertexStream.Color,ParticleSystemVertexStream.UV});
             system.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);return system;
         }
-        private static Material Material(string name,Texture texture,float glow,BlendMode destination)
+        private static Material Material(string name,Texture texture,float glow,BlendMode destination,float rim=0)
         {
             string path=Art+"/"+name.Replace(' ','-').ToLowerInvariant()+".mat";
             var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+            if(material!=null)return material;
             var shader=Shader.Find("Aevareth/Elemental Cast");if(shader==null)throw new InvalidOperationException("Elemental shader did not import.");
-            if(material==null){material=new Material(shader);AssetDatabase.CreateAsset(material,path);}
+            material=new Material(shader);AssetDatabase.CreateAsset(material,path);
             material.shader=shader;material.SetTexture("_MainTex",texture);material.SetFloat("_Glow",glow);
+            material.SetFloat("_Rim",rim);
             material.SetFloat("_DstBlend",(float)destination);EditorUtility.SetDirty(material);return material;
         }
         private static AnimatorController Controller()
         {
             string clipPath=Anim+"/ElementalCastAccent.anim";
             var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
-            if(clip==null){clip=new AnimationClip{name="Elemental Cast Accent",frameRate=30};AssetDatabase.CreateAsset(clip,clipPath);}
-            clip.SetCurve("Glyph",typeof(Image),"m_Color.a",new AnimationCurve(new Keyframe(0,0),new Keyframe(.15f,.28f),new Keyframe(.27f,0),new Keyframe(.52f,0),new Keyframe(.55f,.5f),new Keyframe(.78f,0),new Keyframe(1,0)));
-            foreach(string axis in new[]{"x","y"})clip.SetCurve("Glyph",typeof(Transform),"m_LocalScale."+axis,
-                new AnimationCurve(new Keyframe(0,.65f),new Keyframe(.27f,1.15f),new Keyframe(.53f,.8f),new Keyframe(.78f,1.5f),new Keyframe(1,1)));
-            clip.SetCurve("Glyph",typeof(Transform),"localEulerAnglesRaw.z",AnimationCurve.Linear(0,-12,1,16));
-            EditorUtility.SetDirty(clip);
+            if(clip==null)
+            {
+                clip=new AnimationClip{name="Elemental Cast Accent",frameRate=30};AssetDatabase.CreateAsset(clip,clipPath);
+                clip.SetCurve("Glyph",typeof(Image),"m_Color.a",new AnimationCurve(new Keyframe(0,0),new Keyframe(.15f,.28f),new Keyframe(.27f,0),new Keyframe(.52f,0),new Keyframe(.55f,.5f),new Keyframe(.78f,0),new Keyframe(1,0)));
+                foreach(string axis in new[]{"x","y"})clip.SetCurve("Glyph",typeof(Transform),"m_LocalScale."+axis,
+                    new AnimationCurve(new Keyframe(0,.65f),new Keyframe(.27f,1.15f),new Keyframe(.53f,.8f),new Keyframe(.78f,1.5f),new Keyframe(1,1)));
+                clip.SetCurve("Glyph",typeof(Transform),"localEulerAnglesRaw.z",AnimationCurve.Linear(0,-12,1,16));
+                EditorUtility.SetDirty(clip);
+            }
             string path=Anim+"/ElementalCastAccent.controller";
             var controller=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
             if(controller==null)
@@ -171,6 +187,8 @@ namespace Aevareth.Editor
         }
         private static Texture2D Atlas()
         {
+            string path=Art+"/elemental-shapes.png";
+            var existing=AssetDatabase.LoadAssetAtPath<Texture2D>(path);if(existing!=null)return existing;
             const int cell=128;var texture=new Texture2D(cell*4,cell*4,TextureFormat.RGBA32,false);
             var pixels=new Color32[cell*4*cell*4];
             for(int tile=0;tile<16;tile++)for(int y=0;y<cell;y++)for(int x=0;x<cell;x++)
@@ -203,12 +221,14 @@ namespace Aevareth.Editor
                 int offset=(tile/4*cell+y)*(cell*4)+tile%4*cell+x;
                 pixels[offset]=new Color32(value,value,value,(byte)(alpha*255));
             }
-            texture.SetPixels32(pixels);texture.Apply();string path=Art+"/elemental-shapes.png";
+            texture.SetPixels32(pixels);texture.Apply();
             File.WriteAllBytes(path,texture.EncodeToPNG());UnityEngine.Object.DestroyImmediate(texture);
             return Import(path);
         }
         private static Texture2D Ribbon()
         {
+            string path=Art+"/elemental-ribbon.png";
+            var existing=AssetDatabase.LoadAssetAtPath<Texture2D>(path);if(existing!=null)return existing;
             var texture=new Texture2D(256,32,TextureFormat.RGBA32,false);var pixels=new Color32[256*32];
             for(int y=0;y<32;y++)for(int x=0;x<256;x++)
             {
@@ -217,7 +237,7 @@ namespace Aevareth.Editor
                 float grain=.88f+.12f*Mathf.Sin(x*.43f+y*.6f);
                 pixels[y*256+x]=new Color32(255,255,255,(byte)(side*tail*grain*255));
             }
-            texture.SetPixels32(pixels);texture.Apply();string path=Art+"/elemental-ribbon.png";
+            texture.SetPixels32(pixels);texture.Apply();
             File.WriteAllBytes(path,texture.EncodeToPNG());UnityEngine.Object.DestroyImmediate(texture);return Import(path);
         }
         private static Texture2D Import(string path)
@@ -231,6 +251,6 @@ namespace Aevareth.Editor
         }
         [Serializable] private sealed class AuditDocument{public Audit[] Skills;}
         [Serializable] private sealed class Audit
-        {public string Id,Motif,Element,Role,Behavior,Prefab,Guid;public int ParticleBudget,TrailBudget,Seed;}
+        {public string Id,Motif,Element,Role,Behavior,Prefab,Guid,Charge,Flight,Contact,Afterglow;public int ParticleBudget,TrailBudget,Seed,DesignVersion;}
     }
 }

@@ -21,9 +21,15 @@ namespace Aevareth.UI
         [SerializeField] private AudioClip[] _cues = new AudioClip[4];
         [SerializeField] private AudioClip _recoveryCue;
         [SerializeField] private SkillVfxLayer _nativeVfx;
+        [SerializeField] private SkillCinematicCutIn _cinematicCutIn;
+        private bool _cinematicCritical;
+        public SkillCinematicCutIn CinematicCutIn => _cinematicCutIn;
+        public SkillCinematicProfile CinematicProfile => _cinematicCutIn != null ? _cinematicCutIn.Profile : null;
+        public void ConfigureCinematic(SkillCinematicCutIn cutIn) => _cinematicCutIn = cutIn;
+        public void BeginCinematicCaster(Image caster, bool enemy) { if (_cinematicCutIn != null) _cinematicCutIn.BeginCast(caster, enemy); }
         public SkillVfxLayer NativeVfx => _nativeVfx;
         public void ConfigureNative(SkillVfxLayer layer) => _nativeVfx=layer;
-        public void BeginCast(int serial,bool critical) { if(_nativeVfx!=null)_nativeVfx.Begin(serial,critical); }
+        public void BeginCast(int serial,bool critical) { _cinematicCritical = critical; if(_nativeVfx!=null)_nativeVfx.Begin(serial,critical); }
         public AudioClip RecoveryCue => _recoveryCue;
 
         [SerializeField] private SkillBehavior _behavior;
@@ -113,11 +119,12 @@ namespace Aevareth.UI
         public void Sample(Vector2 from, Vector2 to, float normalizedTime, bool reducedMotion, bool blocked)
         {
             float time = CanonicalTime(normalizedTime);
-            if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked);
-            if (_anticipation != null) _anticipation.Sample(_element, time, _screenIntensity, reducedMotion);
+            if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
+            if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);
+            if (_anticipation != null) _anticipation.Sample(_element, time, AevarethUiPreferences.ReducedFlash ? Mathf.Min(.025f, _screenIntensity) : _screenIntensity, reducedMotion);
             if (_graphic != null)
             {
-                _graphic.canvasRenderer.SetAlpha(_nativeVfx!=null?.42f:1f);
+                _graphic.canvasRenderer.SetAlpha(AevarethUiPreferences.ReducedFlash ? (_nativeVfx != null ? .24f : .30f) : (_nativeVfx != null ? .42f : 1f));
                 _graphic.ConfigureBehavior(_behavior);
                 _graphic.Present(_element, _kind, from, to, time, _powerPercent, reducedMotion, blocked);
             }
@@ -132,13 +139,15 @@ namespace Aevareth.UI
                 Vector2.Scale(point / new Vector2(1080f, 1920f), root.rect.size);
             _sigil.rectTransform.localRotation = Quaternion.Euler(0, 0, reducedMotion ? 0f : time * 35f);
             _sigil.rectTransform.localScale = Vector3.one * (reducedMotion ? 1f : 0.85f + time * 0.5f);
-            _sigil.color = new Color(1f, 1f, 1f, Mathf.Clamp01(fade) * 0.8f);
+            _sigil.color = new Color(1f, 1f, 1f, Mathf.Clamp01(fade) * (AevarethUiPreferences.ReducedFlash ? .24f : .8f));
         }
 
         public AudioClip Cue(int index) => index >= 0 && index < _cues.Length ? _cues[index] : null;
 
         public void ResetEffect()
         {
+            _cinematicCritical = false;
+            if (_cinematicCutIn != null) _cinematicCutIn.ResetEffect();
             if(_nativeVfx!=null)_nativeVfx.ResetEffect();
             if (_graphic != null) _graphic.ResetEffect();
             if (_anticipation != null) _anticipation.ResetEffect();

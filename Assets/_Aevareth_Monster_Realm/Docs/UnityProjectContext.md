@@ -600,6 +600,41 @@ without actual player saves. Physical devices, main Editor post-copy compilation
 subjective audio, release-package launch and FPS/memory benchmarks remain untested.
 
 
+## Native skill presentation polish (2026-10-27)
+
+The explicit skill-polish request supersedes the prior audio-task restriction
+against editing skills/BattleCinematicPlayer. All 120 existing prefab identities,
+rule metadata, durations and phase landmarks remain intact. Editable v2 native
+recipes add four phase topologies/envelopes and elemental contours. Prefab-owned
+SkillCinematicProfile/SkillCinematicCutIn adds stage-only camera choreography and
+transient-caster artwork ribbons. Sixty real persistent skills carry dormant
+SkillStatusPresentation designs; BattleScreen's bounded SkillStatusController
+reads completed BattleState snapshots for actual turns/shield HP, without
+advancing mechanics or revealing the atomic enemy action early. Instant healing
+and cleanse do not invent duration. Native layers, cut-ins and legacy accents
+honor reduced motion/flash; reset clears all owned presentation.
+
+All 600 V2 skill sounds are refined in place; original 100 cues, OST/non-skill audio,
+canonical monster content, Data, scenes, saves and packages remain protected.
+Shared alpha-blended native materials use a one-sample shaded edge for bright
+arena contrast. No additional render pass, light, sampler or particle budget.
+Tools/Aevareth/Skill Prefab Studio previews VFX/cut-ins/authored camera curves in
+a disposable preview scene; sound references select clips for Inspector audition.
+It never opens/saves the active scene or starts combat. Author only in isolation
+using native VFX, sound BuildAndBind, cinematic and status upgrade helpers. Broad
+elemental authoring preserves existing prefab objects/tuning and invokes all four
+stages; visual-only native authoring no longer regenerates sound. See
+docs/skill-vfx.md and Logs/SkillPolish/2026-10-27 for current validation evidence.
+Cast elapsed time now begins at actual admission, avoiding prior frame load work
+skipping preparation; impact holds remain local. Final isolated verification:
+1,621/1,621 broad EditMode, 280/280 final focused EditMode and 18/18 native PlayMode
+checks, zero failures/skips. All 120 warmed native layers peak at 112 particles
+with zero managed allocations; host CPU samples exclude uGUI/GPU/device costs.
+480 prefab frames/twenty sheets, real status renders and Studio scene isolation
+were checked. Guarded copy preserves 4,323 original inputs/all 1,278 monster files,
+original prefab objects/GUIDs/timing, Data/scenes/settings/packages and player
+save isolation. No new release/APK build or physical-device qualification.
+
 ## Native skill presentation continuation (2026-10-23)
 
 All 120 original skill prefabs now include four bounded native Particle Systems, two Trail Renderers, a ground Line Renderer and an animated rune accent, with a named recipe for every element/role/behavior. Three shared unlit URP materials and procedural textures avoid additional packages. The original prefab objects/GUIDs, rules, damage, Data, scenes and canonical monster library remain intact. Six hundred unique mono phase textures extend the preserved 100 original cues. BattleCinematicPlayer owns three reused independent audio voices and stage-only camera/actor accents; exact contact, mute, reduced motion and pooled cleanup are retained. Direct target ribbons are gated to contact. Native sampling observed a peak112 particles under budget192 and zero managed allocations after warm-up across every skill; desktop sampling excludes GPU/uGUI costs and physical-phone validation remains open. Explicit NativeSkillVfxSceneBuilder upgrades existing prefabs only in the isolated validation identity; the full elemental asset builder invokes it too. See docs/skill-vfx.md and Logs/SkillVfx/2026-10-23 for individual audits, render/gallery/movie evidence, regression suites, build receipts and the MCP launcher restriction.

@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace Aevareth.UI
 {
+    public enum SkillVfxShape
+    {
+        Spiral, Converge, Crown, Lattice, Vortex, Fountain, Lance, Crescent,
+        Orbit, Rain, Fragments, Eruption, Wave, Fork, Petals, Lens
+    }
+
     /// <summary>Authored presentation data only. No battle state or gameplay randomness.</summary>
     [Serializable]
     public struct SkillVfxRecipe
@@ -15,6 +21,13 @@ namespace Aevareth.UI
         public int Seed, Variant, ContactParticles;
         public float Size, Bend, Spin, Camera, Tilt;
         public Color Primary, Secondary;
+        [Header("Native phase design (presentation only)")]
+        public int DesignVersion, Formation;
+        public SkillVfxShape ChargeShape, FlightShape, ContactShape, AfterglowShape;
+        [Range(.1f,1f)] public float Intensity;
+        [Range(.4f,1.8f)] public float Spread;
+        [Range(.4f,1.6f)] public float TrailWidth;
+        public AnimationCurve ChargeEnvelope, FlightEnvelope, ContactEnvelope, AfterglowEnvelope;
         public bool Self => Role==SkillRole.Buff||Role==SkillRole.Shield;
     }
 
@@ -46,6 +59,15 @@ namespace Aevareth.UI
             new Color(.91f,1f,.97f),new Color(.77f,.92f,1f),new Color(.92f,.97f,1f),
             new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f)
         };
+        private static readonly float[] Spins={1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f};
+        private static readonly SkillVfxShape[] Charges={SkillVfxShape.Spiral,SkillVfxShape.Converge,SkillVfxShape.Crown,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Fountain,
+            SkillVfxShape.Lance,SkillVfxShape.Crescent,SkillVfxShape.Orbit,SkillVfxShape.Petals,SkillVfxShape.Fragments,SkillVfxShape.Eruption};
+        private static readonly SkillVfxShape[] Flights={SkillVfxShape.Spiral,SkillVfxShape.Crescent,SkillVfxShape.Fountain,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Wave,
+            SkillVfxShape.Lance,SkillVfxShape.Converge,SkillVfxShape.Orbit,SkillVfxShape.Rain,SkillVfxShape.Fragments,SkillVfxShape.Fork};
+        private static readonly SkillVfxShape[] Contacts={SkillVfxShape.Petals,SkillVfxShape.Crescent,SkillVfxShape.Crown,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Eruption,
+            SkillVfxShape.Lance,SkillVfxShape.Converge,SkillVfxShape.Orbit,SkillVfxShape.Fountain,SkillVfxShape.Fragments,SkillVfxShape.Fork};
+        private static readonly SkillVfxShape[] Residues={SkillVfxShape.Rain,SkillVfxShape.Crescent,SkillVfxShape.Petals,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Fountain,
+            SkillVfxShape.Lance,SkillVfxShape.Converge,SkillVfxShape.Orbit,SkillVfxShape.Crown,SkillVfxShape.Fragments,SkillVfxShape.Eruption};
         public static SkillVfxRecipe For(BattleSkill skill)
         {
             if(skill==null)throw new ArgumentNullException(nameof(skill));
@@ -62,11 +84,38 @@ namespace Aevareth.UI
                 ContactParticles=ultimate?80:skill.Kind==SkillKind.Direct?56:skill.Kind==SkillKind.Shield?48:40,
                 Size=ultimate?1.45f+element*.018f:.86f+power*.29f+(variant?.08f:0),
                 Bend=skill.Behavior==SkillBehavior.Piercing?9f:38f+element*6f+(variant?18f:0),
-                Spin=new[]{1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f}[element],
+                Spin=Spins[element],
                 Camera=ultimate?.93f:skill.Role==SkillRole.Direct?.70f:skill.Role==SkillRole.Buff?.25f:skill.Role==SkillRole.Shield?.33f:.49f,
                 Tilt=(element%2==0?1:-1)*(ultimate?.85f:skill.Role==SkillRole.Direct?.40f:.15f),
-                Primary=Primaries[element],Secondary=Secondaries[element]
+                Primary=Primaries[element],Secondary=Secondaries[element],
+                DesignVersion=2,Formation=index,ChargeShape=Charges[index],FlightShape=Flights[index],
+                ContactShape=Contacts[index],AfterglowShape=Residues[index],
+                Intensity=ultimate?.88f:.76f,Spread=.78f+element*.035f+(variant?.12f:0),
+                TrailWidth=skill.Behavior==SkillBehavior.Piercing?.58f:ultimate?1.2f:1,
+                ChargeEnvelope=Envelope(0,.22f+element*.012f,.58f,1,0),
+                FlightEnvelope=Envelope(0,.12f,.82f,.92f,0),
+                ContactEnvelope=Envelope(.88f,.10f+index*.006f,.94f,.24f,0),
+                AfterglowEnvelope=Envelope(.32f,.20f+element*.008f,.68f,.28f,0)
             };
+        }
+        private static AnimationCurve Envelope(float start,float peakTime,float peak,float shoulder,float end)
+        {
+            var curve=new AnimationCurve(new Keyframe(0,start),new Keyframe(peakTime,peak),new Keyframe(.62f,shoulder),new Keyframe(1,end));
+            curve.preWrapMode=curve.postWrapMode=WrapMode.ClampForever;
+            return curve;
+        }
+        /// <summary>Populate only the new design block once; never replace an artist's legacy tuning.</summary>
+        public static SkillVfxRecipe UpgradeDesign(SkillVfxRecipe existing,SkillVfxRecipe defaults)
+        {
+            if(existing.DesignVersion>=2)return existing;
+            if(string.IsNullOrEmpty(existing.SkillId))return defaults;
+            existing.DesignVersion=defaults.DesignVersion;existing.Formation=defaults.Formation;
+            existing.ChargeShape=defaults.ChargeShape;existing.FlightShape=defaults.FlightShape;
+            existing.ContactShape=defaults.ContactShape;existing.AfterglowShape=defaults.AfterglowShape;
+            existing.Intensity=defaults.Intensity;existing.Spread=defaults.Spread;existing.TrailWidth=defaults.TrailWidth;
+            existing.ChargeEnvelope=defaults.ChargeEnvelope;existing.FlightEnvelope=defaults.FlightEnvelope;
+            existing.ContactEnvelope=defaults.ContactEnvelope;existing.AfterglowEnvelope=defaults.AfterglowEnvelope;
+            return existing;
         }
         public static int StableSeed(string value)
         {unchecked{uint hash=2166136261;foreach(char c in value){hash^=c;hash*=16777619;}return (int)(hash&0x7fffffff);}}

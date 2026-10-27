@@ -47,6 +47,9 @@ namespace Aevareth.UI
         private Button _boundMotion;
         private AudioSource[] _voices;
         private float _baseVoiceVolume;
+        private float[] _voiceLevels;
+        private int[] _voicePhases;
+        public BattleSkillPresentationCatalog Catalog => _catalog;
 
         public bool IsPlaying { get; private set; }
         public bool HasImpacted { get; private set; }
@@ -137,6 +140,7 @@ namespace Aevareth.UI
             _strikeDelta = separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
+            _active.BeginCinematicCaster(caster, enemyCaster);
             IsPlaying = true;
             int generation = _generation;
             float elapsed = 0f;
@@ -148,6 +152,7 @@ namespace Aevareth.UI
             bool recovered = false;
             float impactHold = 0f;
             PlayCue(_active.Cue(0), skill, 0, false);
+            double sampledAt = Time.realtimeSinceStartupAsDouble;
             try
             {
                 while (elapsed < duration)
@@ -178,6 +183,7 @@ namespace Aevareth.UI
                         PlayCue(_active.RecoveryCue, skill, 4, false);
                     }
                     NormalizedTime = time;
+                    ApplyVoiceEnvelopes(_active.CanonicalTime(time));
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
                     if (_feedback != null && contacted)
@@ -192,10 +198,16 @@ namespace Aevareth.UI
                         float pop = _reducedMotion ? 1f : 1f + (1f - Mathf.Clamp01((time - contactTime) / 0.15f)) * 0.2f;
                         _feedback.rectTransform.localScale = _feedbackPose.Scale * pop;
                     }
-                    if (_reducedMotion) impactHold = 0f;
-                    if (impactHold > 0f) impactHold -= Time.unscaledDeltaTime;
-                    else elapsed += Time.unscaledDeltaTime;
+                    // Start the clock at cast admission, not at the host frame's beginning:
+                    // scene activation/import work before this iterator must not prepay its phases.
                     yield return null;
+                    double now = Time.realtimeSinceStartupAsDouble;
+                    float delta = (float)System.Math.Max(0d, now - sampledAt);
+                    sampledAt = now;
+                    if (_reducedMotion) impactHold = 0f;
+                    float held = Mathf.Min(impactHold, delta);
+                    impactHold -= held;
+                    elapsed += delta - held;
                 }
             }
             finally
@@ -230,6 +242,11 @@ namespace Aevareth.UI
         {
             RestorePoses();
             if (_reducedMotion) return;
+            if (_active.CinematicProfile != null)
+            {
+                ApplyAuthoredChoreography(skill, time, enemyCaster, attacking, critical, blocked);
+                return;
+            }
             float charge = Mathf.Sin(Mathf.Clamp01(time / ReleaseTime) * Mathf.PI * 0.5f);
             float release = Mathf.Clamp01((time - ReleaseTime) / (ContactTime - ReleaseTime));
             float recovery = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((time - 0.64f) / 0.36f));
@@ -289,6 +306,42 @@ namespace Aevareth.UI
                     _arena.anchoredPosition += new Vector2(Mathf.Sin(hit * 37f), Mathf.Cos(hit * 29f)) *
                         kick * (critical ? 5f : 2.5f) * recipe.Camera * weight;
                 }
+            }
+            if (_layout != null) _layout.SyncGrounding();
+        }
+
+        private void ApplyAuthoredChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)
+        {
+            SkillCinematicProfile profile = _active.CinematicProfile;
+            SkillCinematicFrame frame = profile.Sample(time, enemyCaster, critical, false, AevarethUiPreferences.ReducedFlash);
+            float strength = _active.CameraStrength;
+            float direction = enemyCaster ? -1f : 1f;
+            _arena.localScale = _arenaPose.Scale * (1f + (frame.Zoom - 1f) * strength);
+            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, frame.Tilt * strength);
+            _arena.anchoredPosition = _arenaPose.Position + frame.Pan * strength;
+            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+            if (_caster != null && frame.Windup > 0f)
+            {
+                float windup = frame.Windup;
+                _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale, new Vector3(1f + windup * .023f, 1f - windup * .023f, 1f));
+                _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, -direction * windup * (skill.Kind == SkillKind.Direct ? 3.2f : 1.5f));
+                _caster.rectTransform.anchoredPosition += self ? Vector2.up * windup * 8f : Vector2.left * direction * windup * 8f;
+                if (!AevarethUiPreferences.ReducedFlash) _caster.color = Color.Lerp(_casterColor, profile.SafeSecondary, windup * .075f);
+            }
+            if (_caster != null && skill.Kind == SkillKind.Direct && time >= ReleaseTime)
+            {
+                float travel = time < ContactTime ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(ReleaseTime, ContactTime, time)) : frame.Recovery;
+                _caster.rectTransform.anchoredPosition += _strikeDelta * travel;
+            }
+            if (attacking && frame.Impact > 0f && _target != null)
+            {
+                float hit = Mathf.InverseLerp(ContactTime, ContactTime + profile.ImpactDuration, time);
+                float kick = frame.Impact;
+                _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 4f) * 4f, Mathf.Sin(hit * Mathf.PI * 3f) * 2.4f) * kick * strength;
+                _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5f : 28f), blocked ? 0f : 9f) * kick;
+                _target.rectTransform.localRotation = _targetPose.Rotation * Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * kick);
+                _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale, new Vector3(1f + kick * .03f, 1f - kick * .04f, 1f));
+                if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, profile.SafePrimary, frame.AccentLight * 2f);
             }
             if (_layout != null) _layout.SyncGrounding();
         }
@@ -355,7 +408,10 @@ namespace Aevareth.UI
             voice.Stop();
             voice.pitch = mix.x;
             voice.clip = clip;
-            voice.volume = _baseVoiceVolume * mix.y;
+            int index = phase == 0 || phase == 4 ? 0 : phase == 1 ? 1 : 2;
+            _voiceLevels[index] = _baseVoiceVolume * mix.y;
+            _voicePhases[index] = phase;
+            voice.volume = _voiceLevels[index];
             voice.Play();
         }
 
@@ -364,6 +420,8 @@ namespace Aevareth.UI
             if (_voices != null || _audio == null) return;
             _baseVoiceVolume = _audio.volume;
             _voices = new AudioSource[3];
+            _voiceLevels = new float[3];
+            _voicePhases = new[] { -1, -1, -1 };
             _voices[0] = _audio;
             for (int i = 1; i < _voices.Length; i++)
             {
@@ -378,6 +436,20 @@ namespace Aevareth.UI
                 voice.ignoreListenerPause = _audio.ignoreListenerPause;
                 voice.mute = _muted;
                 _voices[i] = voice;
+            }
+        }
+
+        private void ApplyVoiceEnvelopes(float canonicalTime)
+        {
+            if (_voices == null || _voicePhases == null) return;
+            for (int i = 0; i < _voices.Length; i++)
+            {
+                if (_voices[i] == null) continue;
+                // Preparation and release make room for the contact transient; impact owns its
+                // independent voice through recovery, even when the recovery cue overlaps it.
+                float gain = _voicePhases[i] == 0 ? 1f - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.27f, .53f, canonicalTime)) :
+                    _voicePhases[i] == 1 ? Mathf.Lerp(1f, .2f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.53f, .72f, canonicalTime))) : 1f;
+                _voices[i].volume = _voiceLevels[i] * gain;
             }
         }
 
