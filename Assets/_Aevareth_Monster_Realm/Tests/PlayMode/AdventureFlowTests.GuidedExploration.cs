@@ -41,7 +41,7 @@ namespace Aevareth.Tests.PlayMode
             if (!string.IsNullOrEmpty(captures))
             {
                 Directory.CreateDirectory(captures);
-                yield return new WaitForEndOfFrame();
+                if(Application.isBatchMode)yield return null;else yield return new WaitForEndOfFrame();
                 ScreenCapture.CaptureScreenshot(Path.Combine(captures, "guided-next-native.png"));
                 yield return null;
             }
@@ -109,17 +109,25 @@ namespace Aevareth.Tests.PlayMode
             if (!string.IsNullOrEmpty(captures))
             {
                 Directory.CreateDirectory(captures);
-                yield return new WaitForEndOfFrame();
+                if(Application.isBatchMode)yield return null;else yield return new WaitForEndOfFrame();
                 ScreenCapture.CaptureScreenshot(Path.Combine(captures, "guided-optional-branch-native.png"));
                 yield return null;
             }
-            yield return Click(field.GetStopButton("traveler"));
+            string saved=File.ReadAllText(WorldPath);
+            yield return Click(FindButton("FieldExplorationButton"));
+            Assert.That(screen.IsModalOpen,Is.True);
+            Vector2 pausedPosition=field.Scroll.content.anchoredPosition;
+            yield return new WaitForSecondsRealtime(.2f);
+            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(pausedPosition));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return UiAuditRecorder.Capture("realm-nearby-destinations");
+            yield return Click(FindButton("NearbyStop_traveler"));
             yield return WaitForTravel();
             Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("traveler"));
             if (screen.IsModalOpen) yield return Click(FindButton("MapDialogueContinueButton"));
             yield return new WaitForSecondsRealtime(1f);
             AssertGuidedSubjectsVisible(field, field.GetNodePosition("keeper"));
-            yield return Click(field.GetStopButton("keeper"));
+            yield return Click(FindButton("FieldGuideButton"));
             yield return WaitForTravel();
             Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
         }
