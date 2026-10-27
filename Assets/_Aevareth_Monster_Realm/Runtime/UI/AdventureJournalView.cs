@@ -34,9 +34,9 @@ namespace Aevareth.UI
             if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();_panel.Open("Journey Journal",_theme,closed);
             var body=_panel.Body;
             CommerceUi.Text("Current Quest Objective",body,_session.GetQuestObjective(),_theme,.015f,.835f,.985f,.99f,31,true);
-            CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.735f,.315f,.825f,ShowStory,true,32);
-            CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.735f,.66f,.825f,ShowSideQuests,false,30);
-            CommerceUi.Button("Journal Challenge Tab",body,"Postgame",_theme,.685f,.735f,.985f,.825f,()=>Show(true),false,30);
+            CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.735f,.315f,.825f,ShowStory,true,36);
+            CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.735f,.66f,.825f,ShowSideQuests,false,36);
+            CommerceUi.Button("Journal Challenge Tab",body,"Postgame",_theme,.685f,.735f,.985f,.825f,()=>Show(true),false,36);
             _entries=CommerceUi.Scroll("Journal Entries",body,.015f,.14f,.985f,.725f,out _list);
             _panel.SetBackHandler(BackFromEvidence);
             _status=CommerceUi.Text("Journal Status",body,"",_theme,.015f,0,.985f,.13f,27);Show(false);
