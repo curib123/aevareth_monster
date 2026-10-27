@@ -32,7 +32,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator RealmPuzzleWrongChoiceShowsHintAndCorrectChoiceCompletesOnce()
         {
             var catalog=RealmAdventureCatalog.Load();var activity=catalog.Activities.First(a=>a.MapId=="verdant-reach"&&a.Kind==AdventureKind.Puzzle);
-            string flags=string.Join(",",activity.RequiredFlags.Select(f=>"\""+f+"\""));
+            // This puzzle UI fixture represents an earned chapter prefix. The complete
+            // fresh campaign is traversed separately through the actual guidance authority.
+            var prefix=catalog.Chapters.Single(c=>c.MapId==activity.MapId).MainActivityIds.TakeWhile(id=>id!=activity.Id).Select(AdventureFlags.Done);
+            string flags=string.Join(",",activity.RequiredFlags.Concat(prefix).Distinct().Select(f=>"\""+f+"\""));
             File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\""+activity.NodeId+"\"}],\"storyFlags\":["+flags+"]}");
             yield return LoadScene(MapPath);var world=AppRoot.Instance.World;
             if(CurrentMapScreen().IsWorldSelectionOpen)yield return EnterWorld(activity.MapId);
