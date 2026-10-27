@@ -44,6 +44,18 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test] public void VisibleFieldLandingsShareIdenticalLargeTapTargets()
+        {
+            MapNodeDefinition current = _session.GetCurrentNode(_map);
+            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
+            foreach (MapNodeDefinition node in new[] { current, next })
+            {
+                Button stop = _field.GetStopButton(node.Id);
+                Assert.That(((RectTransform)stop.transform).sizeDelta, Is.EqualTo(new Vector2(176f, 176f)));
+                Assert.That(((RectTransform)stop.transform.parent).sizeDelta, Is.EqualTo(new Vector2(160f, 160f)));
+            }
+        }
+
         [Test] public void CurrentActionThenNextConnectedStopCarryTheVisibleGuide()
         {
             AssertGuide(_session.GetCurrentNode(_map).Id);
