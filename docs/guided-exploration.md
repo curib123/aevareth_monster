@@ -1,5 +1,73 @@
 # Guided portrait exploration
 
+**Current linear adventure implementation, 2026-10-27.** The normal field shows the
+current landing and one golden NEXT landing. CONTINUE accepts the current event;
+GO NEXT travels through the existing checked movement command and dispatches the
+arrival event. Guidance follows the first unfinished `MainActivityIds` entry in
+the session's bound catalog. It resolves required keeper trials, the saved witness
+choice, missing evidence and original road gates before recommending a later
+event. `WorldSession` also rejects resolving a later main activity out of order.
+Reading directions never grants completion, rewards or a different saved choice.
+
+The same guide covers all ten realms, repeat visits to their passages, the Lanterns
+return journey and the final Concord homecoming. GO HOME appears when the existing
+story milestones call for Home. World/node IDs, enum values, save schemas, authored
+positions and paths, battle rules, rewards and all monster production content remain
+unchanged. The expanded acts and optional investigations retain their original
+identities and earned evidence; this does not shorten their saved completion lists.
+
+NEARBY opens a native safe-area sheet for connected locations and current events,
+including camps and destinations outside the close camera. Locked entries remain
+disabled. GUIDED closes the sheet and restores the main route. The sheet owns
+pointer/keyboard focus, freezes the camera and blocks background inventory/settings
+and navigation. A selection reserves input through the closing frame, revalidates
+through the existing travel authority and cancels if the field is disabled.
+
+Every world uses the editable
+`Resources/Aevareth/UI/ExplorationNodeStyle.asset` configuration. Its defaults are
+160×160 landing roots, 176×176 touch targets, 28-point captions and 24-point state
+labels. Story, dialogue, battle, treasure, camp, guardian and passage events have
+distinct native icons. The transparent graphic on the Button owns the complete
+touch target; sibling rings, portraits and captions cannot intercept input.
+Only the NEXT halo pulses, and Reduced Motion keeps it static. Long colon-separated
+titles retain their distinguishing action suffix; full authored text remains in
+the catalog, story details and Journal.
+
+`AdventureFieldCamera` keeps editable Inspector defaults of 1.32× guided zoom,
+0.24-second easing and 100 terrain units of look-ahead. Distant destinations never
+force zoom-out. Avatar bounds remain clear during easing; boundary framing prefers
+painted terrain whenever the avatar still fits safely. Camera clearance derives
+from the actual guide/footer overlays. The location strip stays compact while idle
+and expands from measured title/message height for readable feedback. Modal pause
+retains framing and resumes without resetting the journey.
+
+Non-puzzle conversations open with a short introduction and offer **Read full
+story**. Puzzle questions and evidence remain complete. Accepted choices show their
+response without repeating the introduction, while completion and rewards still
+use the original atomic transaction. The saved four-page tutorial introduces the
+golden route and Nearby before battle controls; the first encounter explains those
+controls. Existing character, starter and completed onboarding checkpoints remain
+authoritative.
+
+Verification at source commit `855634a`: **1,529/1,529 EditMode** and **79/79 tooling**
+checks pass. Two guide-driven ten-world traversals cover both witness choices;
+battle victories are supplied in those routing fixtures, not balance-certified.
+Fourteen actual Unity field renders cover every realm at 360×640, with additional
+1080×1920 and 1080×2400 frames. Each checks framing and a minimum 44-point logical
+touch width. Raw receipts and captures are under
+`Logs/LinearExploration/2026-10-27/`. The preservation baseline contains 4,506 files,
+including all 1,278 canonical monster files and 2,599 original metadata files.
+
+This task ran directly in the requested folder on `main`, with no project copy,
+worktree or source-scene builder. Batch tests temporarily use the disposable
+`CodexValidation/AevarethExplorationValidated` identity and restore the original
+settings after exit. Original scene/data/art/metadata hashes remain checked.
+The complete installed Editor is `6000.5.6f1-x86_64`; the sibling installation lacks
+its Package Manager executable. No new APK/release build, physical Android touch or
+cutout test, device performance result or human campaign-duration claim is made.
+
+The earlier presentation revision and preview links below are historical.
+
 > **Linear adventure revision, 2026-10-27.** The normal exploration field now
 > presents **only the current landing and one recommended next landing** by default,
 > rather than showing all adjacent branch choices. After a current event is completed,
