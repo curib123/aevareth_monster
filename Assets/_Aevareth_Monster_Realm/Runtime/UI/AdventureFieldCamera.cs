@@ -78,9 +78,7 @@ namespace Aevareth.UI
             RectTransform content = _scroll.content;
             Vector2 viewport = _scroll.viewport.rect.size;
             Rect safe = SafeArea(viewport);
-            // Saved scenes may still hold the legacy 1.07 zoom. Enforce a readable
-            // portrait scale without changing scene serialization or the saved journey.
-            _targetScale = Mathf.Clamp(Mathf.Max(_guidedZoom, 1.32f), 1.2f, 1.65f);
+            _targetScale = Mathf.Clamp(_guidedZoom, 1.2f, 1.65f);
             Vector2 lookAhead = Vector2.ClampMagnitude((destination - player) * 0.18f, _guidedLookAhead);
             Vector2 aim = player + lookAhead;
             Vector2 position = safe.center - aim * _targetScale;
@@ -158,6 +156,13 @@ namespace Aevareth.UI
                 // region now; ease the return to a closer view after arrival.
                 scale=Mathf.Min(scale,safe.width/Mathf.Max(1f,span.x),safe.height/Mathf.Max(1f,span.y));
                 position=Fit(position,lower,upper,scale,safe,_scroll.viewport.rect.size,content.rect.size);
+            }
+            else if (_guidedFollow)
+            {
+                // Easing may lag a fast curve or a resumed frame. Constrain only the
+                // avatar's readable bounds; a distant destination must never reduce zoom.
+                position = Fit(position, _player - new Vector2(65f, 95f), _player + new Vector2(65f, 145f),
+                    scale, SafeArea(_scroll.viewport.rect.size), _scroll.viewport.rect.size, content.rect.size);
             }
             content.localScale = Vector3.one * scale;
             content.anchoredPosition = position;

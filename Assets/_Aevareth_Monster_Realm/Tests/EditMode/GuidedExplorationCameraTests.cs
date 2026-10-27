@@ -79,6 +79,27 @@ namespace Aevareth.Tests.EditMode
             Assert.That(projected.y, Is.InRange(300f, 1630f));
         }
 
+        [Test] public void GuidedZoomUsesTheInspectorSettingWithoutAHiddenRuntimeFloor()
+        {
+            var settings = new SerializedObject(_camera);
+            settings.FindProperty("_guidedZoom").floatValue = 1.24f;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            _camera.FocusGuided(new Vector2(1500, 2200), new Vector2(1500, 5200), true);
+            Assert.That(_scroll.content.localScale.x, Is.EqualTo(1.24f).Within(.001f));
+        }
+
+        [Test] public void GuidedFollowKeepsTheAvatarInsideTheSafeAreaWhileEasing()
+        {
+            var settings = new SerializedObject(_camera);
+            settings.FindProperty("_easeTime").floatValue = 1000f;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            _camera.FocusGuided(new Vector2(1500, 2200), new Vector2(1500, 2500), true);
+            _camera.FollowGuided(new Vector2(2700, 5000), new Vector2(2800, 5400));
+            typeof(AdventureFieldCamera).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_camera, null);
+            AssertVisible(new Vector2(2700, 5000), "Moving adventurer");
+            Assert.That(_scroll.content.localScale.x, Is.EqualTo(1.32f).Within(.001f));
+        }
+
         [Test] public void CloseStopsDoNotMoveAnAlreadyComfortableCamera()
         {
             Frame(new Vector2(1500, 2400), new Vector2(1750, 2700));
