@@ -10,6 +10,7 @@ namespace Aevareth.Tests.EditMode
     {
         private MapDefinition _map;
         private WorldSession _session;
+        private RealmAdventureCatalog _catalog;
         [SetUp] public void SetUp()
         {
             _map = ScriptableObject.CreateInstance<MapDefinition>();
@@ -25,7 +26,77 @@ namespace Aevareth.Tests.EditMode
             foreach (var node in _map.Nodes) node.AllowReplay = false;
             _session = new WorldSession(); _session.SelectMap(_map);
         }
-        [TearDown] public void TearDown() { UnityEngine.Object.DestroyImmediate(_map); }
+        [TearDown] public void TearDown()
+        {
+            UnityEngine.Object.DestroyImmediate(_map);
+            if (_catalog != null) UnityEngine.Object.DestroyImmediate(_catalog);
+        }
+
+        [Test] public void OptionalCurrentEncounterDoesNotReplaceTheUnfinishedMainStory()
+        {
+            StoryScenario();
+            SetProgress("SetCurrentNode", _map.Id, "optional");
+            Assert.That(ExplorationGuidance.NextStep(_session, _map), Is.SameAs(_map.Nodes[0]));
+            Assert.That(_session.Progress.HasCompleted(_map.Id, "optional"), Is.False);
+        }
+
+        [Test] public void RequiredTrialTakesPriorityOverALaterReadyMainActivity()
+        {
+            StoryScenario();
+            _catalog.Activities[0].RequiredFlags = new[] { "trial-earned" };
+            _map.Nodes[3].GrantedStoryFlag = "trial-earned";
+            Assert.That(ExplorationGuidance.NextStep(_session, _map), Is.SameAs(_map.Nodes[3]));
+            Assert.That(_session.Progress.HasStoryFlag("trial-earned"), Is.False);
+        }
+
+        [Test] public void ChosenWitnessIsGuidedWithoutChangingTheSavedAlternative()
+        {
+            StoryScenario();
+            _catalog.Activities[0].Choices = new[] {
+                new AdventureChoice { Id = "a", RequiredFlags = new[] { "chosen-a", "witness-a" } },
+                new AdventureChoice { Id = "b", RequiredFlags = new[] { "chosen-b", "witness-b" } }
+            };
+            SetProgress("GrantStoryFlag", "chosen-b");
+            _map.Nodes[3].GrantedStoryFlag = "witness-b";
+            Assert.That(ExplorationGuidance.NextStep(_session, _map), Is.SameAs(_map.Nodes[3]));
+            Assert.That(_session.Progress.HasStoryFlag("chosen-a"), Is.False);
+            Assert.That(_session.Progress.HasStoryFlag("witness-b"), Is.False);
+        }
+
+        [Test] public void ActivityAuthorityRejectsSkippingTheFirstUnfinishedChapterStep()
+        {
+            StoryScenario();
+            SetProgress("SetCurrentNode", _map.Id, "later");
+            _session.GetAdventureActivity(_map, _map.Nodes[2]);
+            Assert.That(_session.AdventureActivityError(_catalog.Activities[1]), Is.Not.Empty);
+            Assert.That(_session.IsAdventureComplete("first"), Is.False);
+        }
+
+        private void StoryScenario()
+        {
+            _map.Nodes = new[] {
+                Node("arrival", NodeTrigger.None, "first", "later", "trial", "optional"),
+                Node("first", NodeTrigger.None, "arrival"),
+                Node("later", NodeTrigger.None, "arrival"),
+                Node("trial", NodeTrigger.Trainer, "arrival"),
+                Node("optional", NodeTrigger.Wild, "arrival")
+            };
+            foreach (var node in _map.Nodes) node.AllowReplay = false;
+            _map.Nodes[1].AdventureId = "first";
+            _map.Nodes[2].AdventureId = "later";
+            _catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            _catalog.Chapters = new[] { new RealmChapter { MapId = _map.Id, MainActivityIds = new[] { "first", "later" } } };
+            _catalog.Activities = new[] {
+                new AdventureActivity { Id = "first", NodeId = "first", MapId = _map.Id, Title = "First clue", Choices = new[] { new AdventureChoice { Id = "listen" } } },
+                new AdventureActivity { Id = "later", NodeId = "later", MapId = _map.Id, Choices = new[] { new AdventureChoice { Id = "finish" } } }
+            };
+            typeof(WorldSession).GetField("_adventureCatalog", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_session, _catalog);
+            _session.VisitNode(_map, "arrival", 0);
+        }
+
+        private void SetProgress(string method, params object[] values) =>
+            typeof(WorldProgress).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(_session.Progress, values);
         [Test] public void GuideReturnsTheConnectedStepTowardStoryWithoutSavingMovingOrCompleting()
         {
             _session.VisitNode(_map,"arrival",0);

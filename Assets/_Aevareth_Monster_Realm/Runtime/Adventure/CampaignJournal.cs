@@ -13,6 +13,27 @@ namespace Aevareth.Adventure
 
         public static string Title => "Concord of the Ten Realms";
 
+        /// <summary>Location of the existing journal milestone; this reads saved evidence only.</summary>
+        public static bool TryGetDestination(WorldProgress p, out string mapId, out string nodeId)
+        {
+            mapId="verdant-reach";nodeId="keeper";
+            if(p==null||!p.HasStoryFlag("lanterns-heart-failing"))return true;
+            if(!p.HasCompleted(mapId,"guardian")){nodeId="guardian";return true;}
+            if(!p.HasStoryFlag("lanterns-sea-beacon")){mapId="tideglass-coast";return true;}
+            if(!p.HasStoryFlag("lanterns-echo-pearl")){mapId="tideglass-coast";nodeId="echo-pearl";return true;}
+            if(!p.HasStoryFlag("lanterns-hidden-root-open"))return true;
+            if(!p.HasStoryFlag("lanterns-root-spark")){nodeId="hidden-root";return true;}
+            if(!p.HasStoryFlag("lanterns-beacon-restored")){mapId="tideglass-coast";return true;}
+            if(!p.HasStoryFlag("lanterns-homecoming"))return true;
+            if(!p.HasStoryFlag("sanctuary-epilogue")){mapId="home";nodeId=null;return true;}
+            nodeId="guardian";
+            if(!p.HasCompleted("tideglass-coast",nodeId)){mapId="tideglass-coast";return true;}
+            foreach(string id in SigilWorldIds)if(!p.HasCompleted(id,nodeId)){mapId=id;return true;}
+            if(!p.HasStoryFlag("concord-homecoming")){mapId="astral-reverie";nodeId="world-passage";return true;}
+            mapId="home";nodeId=null;
+            return !p.HasStoryFlag(AdventureFlags.EpilogueDone);
+        }
+
         public static string Objective(WorldProgress p)
         {
             if (p == null || !p.HasStoryFlag("lanterns-heart-failing"))

@@ -14,6 +14,54 @@ namespace Aevareth.Tests.EditMode
         private MapDefinition[] _maps;private MonsterDefinition[] _monsters;
         private const string Starter="leafkit";
         private string _preferredRoute;
+
+        [TestCase("route-a")][TestCase("route-b")][Timeout(120000)]
+        public void GuidanceAloneReachesAllTenGuardiansAndTheLanternHomecoming(string preferredRoute)
+        {
+            _preferredRoute=preferredRoute;
+            _catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
+            _maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
+            _monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(g=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            _world=new WorldSession();
+            Assert.That(_world.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters),Is.True,_world.LastError);
+            _world.SelectMap(_maps[0]);
+            var visits=new Dictionary<string,int>();
+            for(int step=0;step<6000&&!PostgameRules.MainAdventureComplete(_world.Progress);step++)
+            {
+                var map=_maps.Single(m=>m.Id==_world.Progress.CurrentMapId);
+                if(_world.Progress.HasStoryFlag("lanterns-homecoming")&&!_world.Progress.HasStoryFlag("sanctuary-epilogue"))
+                    Assert.That(_world.TryRecordHomeRest(Starter,_monsters),Is.True,_world.LastError);
+                var next=ExplorationGuidance.NextStep(_world,map);
+                if(next==null)
+                {
+                    var destination=ExplorationGuidance.Destination(_world,map);
+                    TestContext.WriteLine("Current="+_world.GetCurrentNode(map).Id+"; destination="+destination?.Id+
+                        "; locked="+(destination==null?"none":_world.GetLockedReason(map,destination)));
+                    foreach(var node in map.Nodes.Where(n=>n.AdventureId==map.Id+"-main-5"||n.Id==_world.GetCurrentNode(map).Id))
+                        foreach(string neighbor in node.NeighborNodeIds)
+                            TestContext.WriteLine(node.Id+" -> "+neighbor+": "+_world.GetLockedReason(map,Node(map,neighbor)));
+                }
+                Assert.That(next,Is.Not.Null,map.Id+" has no next destination. "+_world.GetQuestObjective());
+                string key=map.Id+"/"+next.Id+"/"+_world.Progress.StoryFlags.Count+"/"+_world.Progress.CompletedNodes.Count;
+                visits.TryGetValue(key,out int count);visits[key]=count+1;
+                Assert.That(count,Is.LessThan(3),"Guidance loop: "+key+". "+_world.GetQuestObjective());
+                if(next!=_world.GetCurrentNode(map))
+                {
+                    Assert.That(_world.TryBeginTravel(map,next.Id),Is.True,_world.LastError);
+                    Assert.That(_world.ArriveAtNode(),Is.True,_world.LastError);
+                }
+                if(next.Trigger==NodeTrigger.Portal)
+                {
+                    var target=_maps.Single(m=>m.Id==next.TargetWorldId);
+                    Assert.That(_world.TryUsePortal(map,next,target),Is.True,map.Id+"/"+next.Id+": "+_world.LastError);
+                }
+                else Dispatch(map,next);
+            }
+            Assert.That(PostgameRules.MainAdventureComplete(_world.Progress),Is.True,_world.GetQuestObjective());
+            foreach(var chapter in _catalog.Chapters)
+                Assert.That(chapter.MainActivityIds.All(_world.IsAdventureComplete),Is.True,chapter.MapId);
+            TestContext.WriteLine("Guided campaign completed with chosen "+preferredRoute+"; supplied battle victories, no player saves.");
+        }
         private static readonly string[] OriginalMain={"arrival","keeper","path-brook","wild-meadow","path-bridge","wild-canopy","lorekeeper","wild-ruins","path-rise","sentinel","shrine","guardian"};
 
         [TestCase("route-a")][TestCase("route-b")][Timeout(120000)]

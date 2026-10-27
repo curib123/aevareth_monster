@@ -9,7 +9,15 @@ namespace Aevareth.Adventure
         private CommerceCatalog _adventureCommerce;
         private readonly Dictionary<string,MapDefinition> _adventureMaps=new Dictionary<string,MapDefinition>(StringComparer.Ordinal);
         private string _adventureResponseId,_adventureResponse;
-        private RealmAdventureCatalog AdventureCatalog=>_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
+        internal RealmAdventureCatalog AdventureCatalog=>_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
+        internal AdventureActivity FirstUnfinishedMainActivity(string mapId)
+        {
+            foreach(var chapter in AdventureCatalog?.Chapters??Array.Empty<RealmChapter>())
+                if(chapter!=null&&chapter.MapId==mapId)
+                    foreach(string id in chapter.MainActivityIds??Array.Empty<string>())
+                        if(!IsAdventureComplete(id))return AdventureCatalog.FindActivity(id);
+            return null;
+        }
         public bool PostgameUnlocked=>PostgameRules.MainAdventureComplete(Progress)&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
         public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
@@ -41,6 +49,11 @@ namespace Aevareth.Adventure
             if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
             if(activity.Kind==AdventureKind.Epilogue)return CanBeginEpilogue(AdventureCatalog)?string.Empty:"Unite all ten guardians and finish the Lanterns story before the Home epilogue.";
             if(activity.Postgame&&!PostgameUnlocked)return "Finish the Concord Home epilogue first.";
+            var first=FirstUnfinishedMainActivity(activity.MapId);
+            if(first!=null&&first.Id!=activity.Id)
+                foreach(var chapter in AdventureCatalog?.Chapters??Array.Empty<RealmChapter>())
+                    if(chapter!=null&&chapter.MapId==activity.MapId&&Array.IndexOf(chapter.MainActivityIds??Array.Empty<string>(),activity.Id)>=0)
+                        return "Continue "+first.Title+" first.";
             if(!PostgameRules.HasFlags(Progress,activity.RequiredFlags))return "Follow the earlier clues in this investigation first.";
             if(Progress.CurrentMapId!=activity.MapId||Progress.GetCurrentNodeId(activity.MapId)!=activity.NodeId)return "Explore this location before resolving its discovery.";
             if(_adventureMaps.TryGetValue(activity.MapId,out var map))

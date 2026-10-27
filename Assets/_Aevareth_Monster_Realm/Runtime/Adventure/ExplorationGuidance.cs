@@ -4,13 +4,14 @@ using System.Collections.Generic;
 namespace Aevareth.Adventure
 {
     /// <summary>Read-only directions; inspecting the route never moves, saves, or enters encounters.</summary>
-    public static class ExplorationGuidance
+    public static partial class ExplorationGuidance
     {
         public static MapNodeDefinition NextStep(WorldSession session, MapDefinition map)
         {
             if (session == null || map == null || map.Nodes == null || !session.IsWorldUnlocked(map)) return null;
             MapNodeDefinition current = session.GetCurrentNode(map);
             if (current == null) return null;
+            if (TryStoryStep(session, map, current, out MapNodeDefinition storyStep)) return storyStep;
             if (FreshEvent(session, map, current)) return current;
             var nodes = new Dictionary<string, MapNodeDefinition>(StringComparer.Ordinal);
             foreach (MapNodeDefinition node in map.Nodes)
@@ -23,7 +24,7 @@ namespace Aevareth.Adventure
             MapNodeDefinition primaryFallback = null;
             MapNodeDefinition mainStep = null;
             int mainIndex = int.MaxValue;
-            RealmAdventureCatalog catalog = RealmAdventureCatalog.Load();
+            RealmAdventureCatalog catalog = session.AdventureCatalog;
             while (queue.Count > 0)
             {
                 MapNodeDefinition from = queue.Dequeue();
