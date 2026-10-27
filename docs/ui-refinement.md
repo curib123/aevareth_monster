@@ -171,3 +171,27 @@ The selected native PlayMode cases provide separate executed evidence for
 commerce, first-time identity/startup and navigation behavior. Those assertions
 do not make the unbound EditMode preview header a live-save visual receipt or
 certify physical Android touch and device-specific startup timing.
+
+
+## Shared close button, 27 October 2026
+
+Panel-style multiplication-glyph controls are replaced by a shared native close
+medallion: teal face, gold rim and font-independent X, with hover/focus, pressed
+and disabled tints. CommerceUi.CloseButton creates the control with a 144-unit
+square transparent hit target (48 logical pixels at 360-wide portrait).
+GameCloseButtonGraphic.Apply upgrades the existing training Button in place,
+retaining its listeners/navigation and hiding its former panel decoration.
+Identity, inventory/shop selection, settings/help, realm panels, training and
+battle item/prism drawers share the control. Existing Back/Return actions retain
+their presentation. No scene/prefab authoring, art dependency or save change is needed.
+
+[Current Settings preview](ui/game-close-button-2026-10-27/settings.png).
+Isolated verification: 52/52 focused EditMode tests, zero failures/skips, Unity
+exit 0. Pointer and submit dispatch confirm the original action fires once after
+repeated styling. Twenty-one native EditMode captures cover seven actual views
+at 360x640, 720x1280 and 1080x2400; 24 close geometry/mesh checks pass. Closing
+inventory, item selection, identity, settings, training, realm and battle item
+views uses their actual handlers and leaves the synthetic world save unchanged.
+All 1,436 protected files, including 1,278 canonical monster files, are unchanged.
+Evidence: `Logs/GameCloseButton/2026-10-27/`. No new PlayMode suite, APK build or
+physical-device input qualification is claimed for this visual control change.

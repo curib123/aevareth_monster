@@ -127,7 +127,7 @@ namespace Aevareth.UI
             for(int i=0;i<_slotButtons.Length;i++)CommerceUi.Region((RectTransform)_slotButtons[i].transform,i%2==0?0:.51f,i<2?.455f:.015f,i%2==0?.49f:1,i<2?.865f:.425f);CommerceUi.Region(_filters,.035f,.30f,.965f,.395f);
             CommerceUi.Region((RectTransform)_scroll.transform,.025f,.13f,.975f,_showSkills?.30f:.48f);
             CommerceUi.Region(_footer,.035f,.102f,.965f,.13f);CommerceUi.Region(_status.rectTransform,0,0,.90f,1);
-            var close=(RectTransform)_close.transform;close.SetParent(_panel,false);CommerceUi.Region(close,.90f,.845f,.975f,.89f);var label=_close.GetComponentInChildren<Text>();if(label!=null){label.text="×";label.color=CommerceUi.Ink;label.fontSize=40;}StylePaper(_close.image);_close.transform.SetAsLastSibling();
+            var close=(RectTransform)_close.transform;close.SetParent(_panel,false);CommerceUi.PositionCloseButton(_close,.85f,.845f,.975f,.89f);GameCloseButtonGraphic.Apply(_close);_close.transform.SetAsLastSibling();
             LayoutRebuilder.ForceRebuildLayoutImmediate(_content);Canvas.ForceUpdateCanvases();
             if(_portrait.sprite!=null&&_header.rect.height>0)
                 MonsterSilhouetteLayout.Fit(_portrait,_portrait.sprite,_commerceTheme.VisibleBounds(_portrait.sprite),new Vector2(_header.rect.width*.52f,_header.rect.height*.16f),new Vector2(_header.rect.width*.68f,_header.rect.height*.66f));

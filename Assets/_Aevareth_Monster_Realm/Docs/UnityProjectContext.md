@@ -22,6 +22,20 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Shared game close control, 2026-10-27
+
+Use CommerceUi.CloseButton for icon-only dismissal controls. Its native teal/gold
+GameCloseButtonGraphic draws the X without a decorative-font dependency and uses
+a 144-unit square touch target. Existing training controls are upgraded in place
+with GameCloseButtonGraphic.Apply, preserving Button callbacks/navigation. This
+replaces panel-style X controls in identity, inventory/details, settings/help,
+realm panels, training and battle item/prism drawers. Back/Return actions remain.
+No scene/prefab rebuild is required. Isolated verification: 52/52 focused EditMode
+checks, 21 native captures/24 close geometry checks and actual close-handler
+save-preservation checks; 1,436 protected files/1,278 monster files unchanged.
+See `docs/ui-refinement.md` and `Logs/GameCloseButton/2026-10-27/`.
+No fresh PlayMode suite, APK or physical-device input certification is claimed.
+
 ## Onboarding presentation refresh, 2026-10-27
 
 The first-journey intro is now the original stationary ?The lantern road?

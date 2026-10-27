@@ -19,7 +19,7 @@ namespace Aevareth.UI
             CommerceUi.Clear(transform);_page=CommerceUi.Rect("Shared Settings Page",transform);
             var face=CommerceUi.Surface("Shared Settings Panel",_page,_theme,.045f,.135f,.955f,.84f);
             CommerceUi.Text("Settings Title",face.transform,_help?"How to Play":"Settings",_theme,.10f,.84f,.9f,.98f,52,true);
-            CommerceUi.Button("Close Settings",face.transform,"×",_theme,.88f,.90f,.98f,.985f,_close,false,40);
+            CommerceUi.CloseButton("Close Settings",face.transform,_theme,.88f,.90f,.98f,.985f,_close);
             if(_help)
             {
                 var text=CommerceUi.Text("Actual Journey Help",face.transform,

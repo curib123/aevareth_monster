@@ -46,7 +46,7 @@ namespace Aevareth.UI
             if(!Prepare("Identity"))return;var root=AppRoot.Instance;var profile=_previewProfile??(root!=null?root.SavedProfile:null);
             var face=CommerceUi.Surface("Saved Identity",_body,_theme,.045f,.11f,.955f,.88f);_identityPanel=face.rectTransform;FitIdentity();
             CommerceUi.Text("Profile Title",face.transform,"Player Profile",_theme,.07f,.86f,.80f,.98f,46,true).alignment=TextAnchor.MiddleLeft;
-            CommerceUi.Button("Close Identity",face.transform,"×",_theme,.82f,.86f,.97f,.98f,Close,false,40);
+            CommerceUi.CloseButton("Close Identity",face.transform,_theme,.82f,.86f,.97f,.98f,Close);
             string name=profile!=null?(profile.HasCharacterDetails?profile.CharacterName:profile.CharacterId=="wayfarer"?"Wayfarer":"Wanderer"):"Adventurer";
             Sprite portrait=profile!=null&&profile.CharacterId=="wayfarer"?_theme.Wayfarer:_theme.Wanderer;
             var identity=CommerceUi.Rect("Saved Character",face.transform,.06f,.50f,.94f,.82f);
@@ -115,9 +115,9 @@ namespace Aevareth.UI
                 Unframe(button);var medallion=CommerceUi.Art("Destination Medallion",button.transform,_theme.Circle,.34f,.31f,.66f,.91f);medallion.color=CommerceUi.Ink;
                 CommerceUi.Art("Destination Icon",button.transform,_theme.Dock[i],.39f,.42f,.61f,.80f).color=new Color(.96f,.89f,.68f);CommerceUi.Text("Destination",button.transform,labels[i],_theme,.02f,0,.98f,.32f,28,true);
             }
-            _close=CommerceUi.Button("Close Commerce",_frame,"×",_theme,.90f,.915f,.985f,.99f,Close,false,42);
+            _close=CommerceUi.CloseButton("Close Commerce",_frame,_theme,.90f,.915f,.985f,.99f,Close);
             // The close is in the content title band, leaving the one header wallet and gear readable.
-            CommerceUi.Region((RectTransform)_close.transform,.83f,.82f,.97f,.90f);
+            CommerceUi.PositionCloseButton(_close,.83f,.82f,.97f,.90f);
         }
         public static void Avatar(Transform parent,Sprite portrait,float left,float bottom,float right,float top)
         {

@@ -37,7 +37,7 @@ namespace Aevareth.UI
             _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();CommerceUi.Clear(_frame);_openedFrame=Time.frameCount;
             CommerceUi.Surface("Realm Parchment",_frame,theme,.025f,.025f,.975f,.975f);
             CommerceUi.Text("Realm Panel Title",_frame,title,theme,.075f,.885f,.81f,.96f,46,true);
-            _close=CommerceUi.Button("Close Realm Panel",_frame,"×",theme,.82f,.89f,.96f,.97f,Close,false,42);
+            _close=CommerceUi.CloseButton("Close Realm Panel",_frame,theme,.82f,.89f,.96f,.97f,Close);
             Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit(true);
         }
         private void OnEnable()=>Canvas.willRenderCanvases+=CheckLayout;

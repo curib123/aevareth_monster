@@ -43,7 +43,7 @@ namespace Aevareth.UI
             _drawer.gameObject.SetActive(true);_drawer.SetAsLastSibling();_buttons.Clear();
             var face=CommerceUi.Surface("Battle Items Paper",_drawer,_theme);
             CommerceUi.Text("Battle Items Title",face.transform,prisms?"Capture Prisms":"Battle Items",_theme,.05f,.87f,.75f,.99f,39,true);
-            _close=CommerceUi.Button("Close Battle Items",face.transform,"×",_theme,.85f,.86f,.99f,.995f,Close,false,40);
+            _close=CommerceUi.CloseButton("Close Battle Items",face.transform,_theme,.85f,.86f,.99f,.995f,Close);
             _scroll=CommerceUi.Scroll("Battle Item Products",face.transform,.025f,.34f,.975f,.86f,out _products);
             int index=0;foreach(var item in _catalog.Items)
             {

@@ -129,7 +129,7 @@ namespace Aevareth.UI
             string previousFocus=EventSystem.current!=null&&EventSystem.current.currentSelectedGameObject!=null?EventSystem.current.currentSelectedGameObject.name:string.Empty;
             _effect=null;_effectScroll=null;CommerceUi.Clear(_detail);ApplyLayout();if(_item==null&&_monster==null){CommerceUi.Navigate(transform);return;}
             var face=CommerceUi.Surface("Commerce Detail",_detail,_theme);var parent=face.transform;
-            CommerceUi.Button("Close Selection",parent,"×",_theme,.83f,.74f,.98f,.98f,()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);},false,40);
+            CommerceUi.CloseButton("Close Selection",parent,_theme,.83f,.74f,.98f,.98f,()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);});
             Sprite sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(1);
             var artwork=CommerceUi.Art("Detail Artwork",parent,sprite,.025f,.76f,.27f,.98f);if(_item!=null&&_item.IsPrism){artwork.enabled=false;PrismIconGraphic.Create(parent,_item,.025f,.76f,.27f,.98f);}
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id);if(!seen)artwork.color=Color.black;

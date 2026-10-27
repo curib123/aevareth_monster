@@ -44,6 +44,19 @@ namespace Aevareth.UI
             if(action!=null)button.onClick.AddListener(()=>action());
             var colors=button.colors;colors.highlightedColor=colors.selectedColor=new Color(.91f,.83f,.65f);colors.pressedColor=new Color(.76f,.68f,.50f);colors.disabledColor=new Color(.65f,.65f,.65f,.7f);button.colors=colors;return button;
         }
+        public static Button CloseButton(string name,Transform parent,CommerceUiTheme theme,float left,float bottom,float right,float top,Action action)
+        {
+            var button=Rect(name,parent).gameObject.AddComponent<Button>();
+            PositionCloseButton(button,left,bottom,right,top);GameCloseButtonGraphic.Apply(button);
+            if(action!=null)button.onClick.AddListener(()=>action());
+            return button;
+        }
+        public static void PositionCloseButton(Button button,float left,float bottom,float right,float top)
+        {
+            var rect=(RectTransform)button.transform;
+            rect.anchorMin=rect.anchorMax=new Vector2((left+right)*.5f,(bottom+top)*.5f);
+            rect.pivot=Vector2.one*.5f;rect.anchoredPosition=Vector2.zero;rect.sizeDelta=new Vector2(144,144);
+        }
         public static ScrollRect Scroll(string name,Transform parent,float left,float bottom,float right,float top,out RectTransform content)
         {
             var root=Rect(name,parent,left,bottom,right,top);var hit=root.gameObject.AddComponent<Image>();hit.color=Color.clear;

@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using Object=UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
@@ -37,6 +38,26 @@ namespace Aevareth.Tests.EditMode
         {
             _viewRoot=new GameObject("Native Inventory Test",typeof(RectTransform));((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(941,1672);
             _view=_viewRoot.AddComponent<InventoryShopView>();_view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);return _view;
+        }
+        [TestCase(false)][TestCase(true)] public void CloseMedallionRetainsExistingActionAfterRepeatedStyling(bool submit)
+        {
+            _viewRoot=new GameObject("Close Control Test",typeof(RectTransform));
+            ((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(1080,1920);
+            int closed=0;var button=CommerceUi.Button("Existing Close",_viewRoot.transform,"Close",_theme,0,0,1,1,()=>closed++,false);
+            var original=button;var navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnDown=button};button.navigation=navigation;
+            GameCloseButtonGraphic.Apply(button);GameCloseButtonGraphic.Apply(button);
+            Assert.That(button,Is.SameAs(original));Assert.That(button.navigation.selectOnDown,Is.SameAs(button));
+            Assert.That(button.GetComponentsInChildren<GameCloseButtonGraphic>(true).Length,Is.EqualTo(1));
+            Assert.That(button.targetGraphic.GetComponent<CanvasRenderer>(),Is.Not.Null);
+            Assert.That(button.GetComponentsInChildren<Text>().Length,Is.Zero,"The close uses a real icon, not a font glyph in a panel.");
+            var events=new GameObject("Close Events",typeof(EventSystem));
+            try
+            {
+                if(submit)ExecuteEvents.Execute(button.gameObject,new BaseEventData(events.GetComponent<EventSystem>()),ExecuteEvents.submitHandler);
+                else ExecuteEvents.Execute(button.gameObject,new PointerEventData(events.GetComponent<EventSystem>()){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
+                Assert.That(closed,Is.EqualTo(1));
+            }
+            finally{Object.DestroyImmediate(events);}
         }
         [Test] public void EmptyBagHasNoPlaceholderProductsAndOpeningNeverWrites()
         {
