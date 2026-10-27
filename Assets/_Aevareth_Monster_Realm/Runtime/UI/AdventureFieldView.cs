@@ -182,7 +182,7 @@ namespace Aevareth.UI
             if (_travelling) return;
             BuildStops();
             RefreshGuidance();
-            ShowFeedback("Follow the glowing gold marker, or tap GO NEXT to continue your story.");
+            ShowFeedback("Tap the golden stop or GO NEXT to continue.");
             SetInteraction(CanInteract());
             if (changedLocation && IsOpen)
             {
@@ -295,7 +295,8 @@ namespace Aevareth.UI
             SetGildedInteraction(available);
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
-                    _stopButtons[i].interactable = available && i < _displayedNodes.Length && CanVisitStop(_displayedNodes[i]);
+                    _stopButtons[i].interactable = available && i < _displayedNodes.Length &&
+                        IsGuidedStop(_displayedNodes[i]) && CanVisitStop(_displayedNodes[i]);
             if (_camera != null) _camera.SetPaused(_owner == null || !_owner.isActiveAndEnabled ||
                 _owner.IsModalOpen || _owner.IsLoading);
             if (_scroll == null) return;
@@ -358,12 +359,9 @@ namespace Aevareth.UI
         private void RefreshGuidance()
         {
             if (_objectiveLabel != null)
-            {
-                string objective = _session != null ? _session.GetQuestObjective() : CampaignJournal.Objective(null);
-                int split = objective.IndexOf(" — ", StringComparison.Ordinal);
-                if (split < 0) split = objective.IndexOf(" · ", StringComparison.Ordinal);
-                _objectiveLabel.text = split > 0 ? objective.Substring(0, split).Trim() : _map != null ? _map.DisplayName : "Your journey";
-            }
+                _objectiveLabel.text = _nextNode != null
+                    ? (_nextNode == _current ? "Story: " : "Next: ") + _nextNode.Title
+                    : _map != null ? "Explore " + _map.DisplayName : "Your journey";
             if (_guideLabel != null) _guideLabel.text = _nextNode == _current ? "CONTINUE" : "GO NEXT";
             if (_exploreButton != null)
             {
@@ -413,9 +411,9 @@ namespace Aevareth.UI
                 MapNodeDefinition node = i < _displayedNodes.Length ? _displayedNodes[i] : null;
                 if (_stopRoots[i] == null) continue;
                 bool visible = node != null && (_session == null || _session.IsNodeVisible(_map, node)) &&
-                    (_current == null || node == _current || node == _nextNode ||
-                     (HasNeighbor(_current, node.Id) && HasNeighbor(node, _current.Id)));
-                // Reveal only the current stop and its immediate options without altering the saved map graph.
+                    IsGuidedStop(node);
+                // A linear, two-stop presentation: the current stop and one recommended next
+                // stop. The authoritative branching graph, events and saves remain intact.
                 _stopRoots[i].gameObject.SetActive(visible);
                 if (node == null) continue;
                 _stopRoots[i].name = "FieldLocation_" + node.Id;
@@ -469,6 +467,9 @@ namespace Aevareth.UI
         private void ConfigureStop(int index, MapNodeDefinition node)
         {
             RectTransform root = _stopRoots[index];
+            // Identical marker footprint regardless of the stop's trigger or world.
+            root.sizeDelta = new Vector2(160f, 160f);
+            root.localScale = Vector3.one;
             bool unlocked = _owner != null && _owner.IsNodeUnlocked(node);
             bool current = _current != null && node.Id == _current.Id;
             bool next = _nextNode != null && node.Id == _nextNode.Id;
@@ -478,7 +479,7 @@ namespace Aevareth.UI
             {
                 _stopButtons[index].name = "FieldStop_" + node.Id;
                 if (_stopButtons[index].transform is RectTransform hit)
-                    hit.sizeDelta = new Vector2(144f, 128f);
+                    hit.sizeDelta = new Vector2(176f, 176f);
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
                 if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
                 nodeView.Configure(this, node.Id);
@@ -507,7 +508,7 @@ namespace Aevareth.UI
             if (index < _stopRings.Length && _stopRings[index] != null)
             {
                 Image ring = _stopRings[index];
-                ring.rectTransform.localScale = Vector3.one * 0.68f;
+                ring.rectTransform.localScale = Vector3.one * 0.9f;
                 ring.color = current ? new Color(0.3f, 0.92f, 1f) : next ? new Color(1f, 0.82f, 0.3f)
                     : completed ? new Color(0.46f, 0.85f, 0.64f) : CanVisitStop(node)
                     ? new Color(1f, 0.9f, 0.65f) : new Color(0.47f, 0.49f, 0.51f);
@@ -529,7 +530,7 @@ namespace Aevareth.UI
                 _stopHalos[index].enabled = current || next;
             }
             Transform shadow = root.Find("Landing Edge");
-            if (shadow != null) shadow.localScale = Vector3.one * 0.68f;
+            if (shadow != null) shadow.localScale = Vector3.one * 0.9f;
             if (index < _stopSymbols.Length && _stopSymbols[index] != null)
             {
                 MapElementGraphic symbol = _stopSymbols[index];
@@ -671,6 +672,9 @@ namespace Aevareth.UI
                     return;
                 }
         }
+
+        private bool IsGuidedStop(MapNodeDefinition node) => node != null &&
+            (node == _current || node == _nextNode);
 
         private bool CanVisitStop(MapNodeDefinition node)
         {
