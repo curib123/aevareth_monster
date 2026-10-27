@@ -43,15 +43,15 @@ namespace Aevareth.UI
             RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);
         }
         public void ShowShop(bool shop)
-        { _shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(_switch); }
+        { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         public void ShowMonsters(bool monsters)
-        { _monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(monsters?_monstersTab:_itemsTab); }
+        { bool changed=_monsterTab!=monsters;_monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(monsters?_monstersTab:_itemsTab);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         private void ResetSelection()
         { _item=null;_monster=null;_quantity=1;_confirmation=_targets=false;_transaction=Guid.NewGuid().ToString("N");if(_status!=null)_status.text=""; }
         public void SelectItem(ItemDefinition item)
-        { ResetSelection();_item=item;ShowDetail();FocusSelectionAction(); }
+        { bool changed=item!=null&&(_item==null||_item.Id!=item.Id);ResetSelection();_item=item;ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("ui_item"); }
         public void SelectMonster(MonsterDefinition monster)
-        { ResetSelection();_monster=monster;ShowDetail();FocusSelectionAction(); }
+        { bool changed=monster!=null&&(_monster==null||_monster.Id!=monster.Id);ResetSelection();_monster=monster;ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("sfx_monster_card_select"); }
         private void FocusSelectionAction()
         {
             Button close=null;string action=_shop?"Confirm Purchase":"Choose Item Target";
@@ -189,7 +189,7 @@ namespace Aevareth.UI
             if(_lastActionFrame==Time.frameCount)return;_lastActionFrame=Time.frameCount;
             bool success=_session.TryUseInventoryItem(_catalog,_item.Id,target.Id,_starter,_monsters,_transaction);
             _status.text=success?"Used "+_item.DisplayName+" on "+target.DisplayName+".":_session.LastError;
-            if(success){_changed?.Invoke();ResetAfterWrite();}else ShowDetail();
+            if(success){AevarethUiRuntime.PlayCue("sfx_inventory_use");_changed?.Invoke();ResetAfterWrite();}else ShowDetail();
         }
         public void ConfirmPurchase()
         {
@@ -198,7 +198,7 @@ namespace Aevareth.UI
             if(_lastActionFrame==Time.frameCount)return;_lastActionFrame=Time.frameCount;
             bool success=_item!=null?_session.TryPurchaseItem(_catalog,_item.Id,_quantity,_transaction):_session.TryPurchaseMonster(_catalog,_monster,_starter,_maps,_transaction);
             _status.text=success?"Purchase saved.":_session.LastError;
-            if(success){_changed?.Invoke();ResetAfterWrite();}else ShowDetail();
+            if(success){AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite();}else{AevarethUiRuntime.PlayCue("sfx_shop_buy_reject");ShowDetail();}
         }
         private void ResetAfterWrite()
         { _item=null;_monster=null;_confirmation=_targets=false;RefreshProducts();ShowDetail();CommerceUi.Focus(_switch); }

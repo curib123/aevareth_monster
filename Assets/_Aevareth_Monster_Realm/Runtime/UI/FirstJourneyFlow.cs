@@ -16,6 +16,8 @@ namespace Aevareth.UI
         private bool _fieldPrepared;
         private Coroutine _begin;
         private System.Action _worldInitialized;
+        public JourneyIntroductionView Introduction => _introduction;
+        public bool IsTutorialVisible => _tutorial != null && _tutorial.isActiveAndEnabled;
         public bool IsBlocking {get;private set;}
         public static FirstJourneyFlow Create(WorldMapScreen owner,AppRoot root)
         {

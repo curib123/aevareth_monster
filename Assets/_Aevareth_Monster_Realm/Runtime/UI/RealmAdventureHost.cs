@@ -20,6 +20,8 @@ namespace Aevareth.UI
         private AdventureActivityView _activity;
         private AdventureJournalView _journal;
         private RealmPanel _rest;
+        private WorldSession _activityMusicSession;
+        public bool MusicEpiloguePresented => _activity != null && _activity.IsOpen && _catalog?.FindActivity(_activity.ActivityId)?.Kind == AdventureKind.Epilogue && _activityMusicSession != null && _activityMusicSession.IsAdventureComplete(_activity.ActivityId);
         private Text _restStatus;
         private int _closedFrame=-1,_restoreFrame=-1,_lastCommandFrame=-1;
         public bool IsOpen=>(_activity!=null&&_activity.IsOpen)||(_journal!=null&&_journal.IsOpen)||(_rest!=null&&_rest.IsOpen);
@@ -53,7 +55,8 @@ namespace Aevareth.UI
             if(activity==null||!CanOpen||!ResourcesReady())return false;
             if(_activity==null)_activity=new GameObject("Adventure Activity",typeof(RectTransform)).AddComponent<AdventureActivityView>();
             _activity.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_activity.transform);
-            _activity.Open(Session,_catalog,activity,Starter,_monsters,Changed,Closed,OpenRest);Opened();return true;
+            _activityMusicSession=Session;
+            _activity.Open(_activityMusicSession,_catalog,activity,Starter,_monsters,Changed,Closed,OpenRest);Opened();return true;
         }
         public void OpenRest()
         {
@@ -78,17 +81,18 @@ namespace Aevareth.UI
         private void RestAll()
         {
             if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;
-            bool saved=Session.TryRecoverCompanions(Starter,_monsters);_restStatus.text=saved?"HP and all learned skill uses restored. Any earned training is saved. Your companions are ready.":Session.LastError;if(saved)Changed();
+            bool saved=Session.TryRecoverCompanions(Starter,_monsters);_restStatus.text=saved?"HP and all learned skill uses restored. Any earned training is saved. Your companions are ready.":Session.LastError;if(saved){AevarethUiRuntime.PlayCue("sfx_rest_camp");Changed();}
         }
         private void Resupply(ItemDefinition item)
         {
             if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;
+            int ownedBefore=Session.Progress.GetItemCount(item.Id);
             bool saved=Session.TryResupplyPrisms(_commerce,item.Id,Guid.NewGuid().ToString("N"));
             _restStatus.text=saved?item.DisplayName+" · "+Session.Progress.GetItemCount(item.Id)+" owned. Emergency supply saved.":Session.LastError;
             if(saved)
             {
                 foreach(var button in _rest.Body.GetComponentsInChildren<Button>())if(button.name=="Resupply_"+item.Id)foreach(var label in button.GetComponentsInChildren<Text>())if(label.name=="Resupply Current Stock")label.text="Owned: "+Session.Progress.GetItemCount(item.Id);
-                Changed();
+                if(Session.Progress.GetItemCount(item.Id)>ownedBefore)AevarethUiRuntime.PlayCue("sfx_inventory_pickup");Changed();
             }
         }
         private void LaunchChallenge(RealmChallenge challenge)

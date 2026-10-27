@@ -1,0 +1,27 @@
+{
+  "id": "bgm_epilogue_concord_homecoming",
+  "durationSeconds": 151.5789375,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 17.65,
+  "encodedLufsI": -22.97,
+  "encodedTruePeakDbtp": -9.47,
+  "loopBoundaryJump": 0.000337245874106884,
+  "adjacentJumpP999": 0.025132574141025543,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_epilogue_concord_homecoming.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__melody.wav",
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__harp.wav",
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__lute.wav",
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__viola.wav",
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__bass.wav",
+    "AudioProduction\\stems\\bgm_epilogue_concord_homecoming__color.wav"
+  ],
+  "oggBytes": 2147953,
+  "oggSha256": "5af44c2e6c4d21abecb079078f3f81ba0a649f701a1c0a10af434f7feb76a341",
+  "noteCount": 522,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

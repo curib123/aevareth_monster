@@ -1,0 +1,27 @@
+{
+  "id": "bgm_world_astral_reverie",
+  "durationSeconds": 137.14285416666667,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 18.659999999999997,
+  "encodedLufsI": -22.97,
+  "encodedTruePeakDbtp": -6.23,
+  "loopBoundaryJump": 0.0006481005693785846,
+  "adjacentJumpP999": 0.027995260432362556,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_world_astral_reverie.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_world_astral_reverie__melody.wav",
+    "AudioProduction\\stems\\bgm_world_astral_reverie__harp.wav",
+    "AudioProduction\\stems\\bgm_world_astral_reverie__lute.wav",
+    "AudioProduction\\stems\\bgm_world_astral_reverie__viola.wav",
+    "AudioProduction\\stems\\bgm_world_astral_reverie__bass.wav",
+    "AudioProduction\\stems\\bgm_world_astral_reverie__color.wav"
+  ],
+  "oggBytes": 1972026,
+  "oggSha256": "042ba8a33db22244c947dc597aaef050d07760898c0bced84cd1ea1a6e73faf3",
+  "noteCount": 435,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

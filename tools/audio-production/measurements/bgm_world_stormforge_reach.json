@@ -1,0 +1,28 @@
+{
+  "id": "bgm_world_stormforge_reach",
+  "durationSeconds": 120.0,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 20.880000000000003,
+  "encodedLufsI": -23.0,
+  "encodedTruePeakDbtp": -11.01,
+  "loopBoundaryJump": 0.0008029304444789886,
+  "adjacentJumpP999": 0.029153019189834595,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_world_stormforge_reach.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__melody.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__harp.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__lute.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__viola.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__bass.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__color.wav",
+    "AudioProduction\\stems\\bgm_world_stormforge_reach__frame_drum.wav"
+  ],
+  "oggBytes": 1837177,
+  "oggSha256": "1fc16a286eecbce76441fcd914de7657e96e66ffce67dd611fe45ed387a34335",
+  "noteCount": 606,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

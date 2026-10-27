@@ -73,6 +73,7 @@ namespace Aevareth.UI
         public bool TrySelectCompanion(string monsterId)
         {
             if (!IsOpen || _session == null || (_trainingView != null && _trainingView.IsOpen)) return false;
+            string previousId = _session.GetActiveMonster(_starterId, _catalog)?.Id;
             if (!_session.TrySetActiveMonster(monsterId, _starterId, _catalog))
             {
                 SetStatus("Your companion could not be changed. " + _session.LastError, true);
@@ -81,6 +82,8 @@ namespace Aevareth.UI
             RefreshActive();
             _selectionChanged?.Invoke();
             MonsterDefinition active = _session.GetActiveMonster(_starterId, _catalog);
+            if (active != null && active.Id != previousId)
+                AevarethUiRuntime.PlayCue("sfx_monster_card_select");
             SetStatus(active != null ? DisplayName(active) + " is ready to travel with you." : string.Empty, false);
             return true;
         }

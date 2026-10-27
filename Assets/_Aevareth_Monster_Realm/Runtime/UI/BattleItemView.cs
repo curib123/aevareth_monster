@@ -57,7 +57,7 @@ namespace Aevareth.UI
             _products.sizeDelta=new Vector2(0,Mathf.Max(164,Mathf.CeilToInt(index/2f)*180-16));
             _detail=CommerceUi.Rect("Battle Item Detail",face.transform,.02f,.025f,.98f,.33f);
             CommerceUi.Text("Battle Item Guidance",_detail,prisms?"Choose any Prism for this wild monster. Each accepted attempt uses one Prism and your turn.":"Choose an item. Accepted use takes one turn.",_theme,.04f,.12f,.96f,.91f,28);
-            _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);
+            _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
         }
         private int Count(ItemDefinition item)=>_previewSession!=null?_previewSession.Progress.GetItemCount(item.Id):AppRoot.Instance!=null?AppRoot.Instance.World.Progress.GetItemCount(item.Id):0;
         public void Select(ItemDefinition item)
@@ -89,7 +89,7 @@ namespace Aevareth.UI
         {if(Application.isPlaying)throw new InvalidOperationException("Preview is edit-mode only.");_previewSession=session;_previewBattle=battle;OpenPrisms();}
         public void Close()
         {
-            if(!IsOpen)return;_drawer.gameObject.SetActive(false);_owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();
+            if(!IsOpen)return;AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_drawer.gameObject.SetActive(false);_owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();
             if(_previewSession==null)_owner.SetItemMenuOpen(false);
             if(EventSystem.current!=null&&_returnFocus!=null&&_returnFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(_returnFocus);else CommerceUi.Focus(_launcher);
         }

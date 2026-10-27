@@ -57,7 +57,7 @@ namespace Aevareth.UI
         }
         private void ToggleStory()
         {
-            _fullStory=!_fullStory;
+            _fullStory=!_fullStory;AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
             SetReading(_fullStory?(_activity.Prompt??string.Empty)+(string.IsNullOrEmpty(_response)?"":"\n\n"+_response)
                 :string.IsNullOrEmpty(_response)?Opening(_activity):_response);
             _storyDetails.GetComponentInChildren<Text>().text=_fullStory?"Back to conversation":"Read full story";
@@ -91,14 +91,32 @@ namespace Aevareth.UI
         {
             if(!IsOpen||_lastActionFrame==Time.frameCount||index<0||index>=_activity.Choices.Length)return;_lastActionFrame=Time.frameCount;
             var choice=_activity.Choices[index];
+            int revisionBefore=_session.RecoveryRevision;
             bool saved=_session.TryResolveAdventureActivity(_catalog,_activity.Id,choice.Id,_starter,_monsters,_transaction);
             string response=_session.LastAdventureResponse(_activity.Id);
             _response=!string.IsNullOrEmpty(response)?response:_session.LastError;
             _fullStory=false;
             SetReading(saved?_response:Opening(_activity)+"\n\n"+_response);
             _storyDetails.GetComponentInChildren<Text>().text="Read full story";
-            if(saved){_changed?.Invoke();BuildChoices();}
-            else _transaction=Guid.NewGuid().ToString("N");
+            if(saved)
+            {
+                if(_session.RecoveryRevision!=revisionBefore)
+                {
+                    string cue=_activity.Kind==AdventureKind.Puzzle?"sfx_world_puzzle_success":
+                        _activity.Kind==AdventureKind.Camp?"sfx_rest_camp":
+                        _activity.Kind==AdventureKind.Discovery?"sfx_codex_discovery":
+                        _activity.Kind==AdventureKind.Supply?"sfx_world_treasure_open":
+                        _activity.Kind==AdventureKind.Quest?"sfx_quest_claim":
+                        _activity.Kind==AdventureKind.Epilogue?"sfx_epilogue_resolution":"sfx_story_choice_commit";
+                    AevarethUiRuntime.PlayCue(cue);
+                }
+                _changed?.Invoke();BuildChoices();
+            }
+            else
+            {
+                AevarethUiRuntime.PlayCue(_activity.Kind==AdventureKind.Puzzle&&!choice.Correct?"sfx_world_puzzle_incorrect":"ui_error");
+                _transaction=Guid.NewGuid().ToString("N");
+            }
             _panel.Ready();
         }
         public void Close()=>_panel?.Close();

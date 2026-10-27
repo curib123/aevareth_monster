@@ -1,0 +1,28 @@
+{
+  "id": "bgm_battle_guardian",
+  "durationSeconds": 129.23077083333334,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 15.0,
+  "encodedLufsI": -22.98,
+  "encodedTruePeakDbtp": -11.27,
+  "loopBoundaryJump": 0.00026385579258203506,
+  "adjacentJumpP999": 0.022428762167692184,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_battle_guardian.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_battle_guardian__melody.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__harp.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__lute.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__viola.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__bass.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__color.wav",
+    "AudioProduction\\stems\\bgm_battle_guardian__frame_drum.wav"
+  ],
+  "oggBytes": 2087454,
+  "oggSha256": "517e95811dde16adc28966bf1c9e1bce0ed27995b4e332884f789fd2a3c17ef5",
+  "noteCount": 1029,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "bgm_codex_pages_of_concord",
+  "durationSeconds": 106.66666666666667,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 22.299999999999997,
+  "encodedLufsI": -22.99,
+  "encodedTruePeakDbtp": -7.12,
+  "loopBoundaryJump": 0.0007667946629226208,
+  "adjacentJumpP999": 0.022642092779278755,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_codex_pages_of_concord.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__melody.wav",
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__harp.wav",
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__lute.wav",
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__viola.wav",
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__bass.wav",
+    "AudioProduction\\stems\\bgm_codex_pages_of_concord__color.wav"
+  ],
+  "oggBytes": 1508467,
+  "oggSha256": "abcced16c05ac41078bc12ed5ee0e10a5885b9391e4178598f92fab277430432",
+  "noteCount": 276,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

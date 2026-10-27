@@ -1,0 +1,24 @@
+{
+  "id": "stinger_battle_defeat",
+  "durationSeconds": 4.8,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": false,
+  "masterGainDb": 23.03,
+  "encodedLufsI": -20.14,
+  "encodedTruePeakDbtp": -8.9,
+  "loopBoundaryJump": 0.0,
+  "adjacentJumpP999": 0.027166999876499176,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\stinger_battle_defeat.wav",
+  "stems": [
+    "AudioProduction\\stems\\stinger_battle_defeat__melody.wav",
+    "AudioProduction\\stems\\stinger_battle_defeat__harp.wav",
+    "AudioProduction\\stems\\stinger_battle_defeat__viola.wav"
+  ],
+  "oggBytes": 60337,
+  "oggSha256": "b83a87da050f83dc3f7f8329f90d6c65a3b2eb9e0c0b334d1ec1e8d9dc2f0d21",
+  "noteCount": 13,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

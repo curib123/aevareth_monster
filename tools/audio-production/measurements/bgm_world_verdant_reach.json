@@ -1,0 +1,27 @@
+{
+  "id": "bgm_world_verdant_reach",
+  "durationSeconds": 123.07691666666666,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 17.9,
+  "encodedLufsI": -22.98,
+  "encodedTruePeakDbtp": -8.48,
+  "loopBoundaryJump": 0.0006723995320498943,
+  "adjacentJumpP999": 0.02559889294207096,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_world_verdant_reach.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_world_verdant_reach__melody.wav",
+    "AudioProduction\\stems\\bgm_world_verdant_reach__harp.wav",
+    "AudioProduction\\stems\\bgm_world_verdant_reach__lute.wav",
+    "AudioProduction\\stems\\bgm_world_verdant_reach__viola.wav",
+    "AudioProduction\\stems\\bgm_world_verdant_reach__bass.wav",
+    "AudioProduction\\stems\\bgm_world_verdant_reach__color.wav"
+  ],
+  "oggBytes": 1734501,
+  "oggSha256": "9b8158745f06a9d1753e83e2e964bcbecd46010d5d7a9eb9873558a980297362",
+  "noteCount": 425,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

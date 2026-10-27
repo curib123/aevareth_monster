@@ -236,9 +236,11 @@ namespace Aevareth.UI
             FocusPositions(GetNodePosition(_current.Id), GetNodePosition(target.Id));
         }
 
+        private float _nextStepSound;
         public void SetTravelProgress(float t)
         {
             if (!_travelling || _heroRoot == null) return;
+            if(Time.unscaledTime>=_nextStepSound) { _nextStepSound=Time.unscaledTime+.48f;AevarethUiRuntime.PlayCue("sfx_world_step_soft"); }
             Vector2 previous = _heroRoot.anchoredPosition;
             _heroRoot.anchoredPosition = MapRoutePath.Evaluate(_travelPath, Mathf.Clamp01(t));
             Vector2 direction = _heroRoot.anchoredPosition - previous;

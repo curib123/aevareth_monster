@@ -63,6 +63,8 @@ namespace Aevareth.UI
         private bool _initialized;
         private bool _busy;
         private bool _resolved;
+        public EncounterContext MusicEncounter => _encounter;
+        public bool MusicResultCommitted => _resolved;
         private bool _resolutionAttempted;
         private bool _saveFailed;
         private bool _loading;

@@ -1,0 +1,23 @@
+{
+  "id": "score_first_journey_8s",
+  "durationSeconds": 8.0,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": false,
+  "masterGainDb": 19.35,
+  "encodedLufsI": -20.06,
+  "encodedTruePeakDbtp": -8.16,
+  "loopBoundaryJump": 0.0,
+  "adjacentJumpP999": 0.0247661080211401,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\score_first_journey_8s.wav",
+  "stems": [
+    "AudioProduction\\stems\\score_first_journey_8s__melody.wav",
+    "AudioProduction\\stems\\score_first_journey_8s__harp.wav",
+    "AudioProduction\\stems\\score_first_journey_8s__viola.wav"
+  ],
+  "oggBytes": 104011,
+  "oggSha256": "add3dcd1f779591c7774be5c79dcf755fec7872e6f59bc9347368e72e009dd54",
+  "noteCount": 27,
+  "bitexactContainer": true
+}

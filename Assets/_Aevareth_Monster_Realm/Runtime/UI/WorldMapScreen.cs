@@ -572,6 +572,7 @@ namespace Aevareth.UI
                 switch (result)
                 {
                     case NodeVisitResult.Locked:
+                        AevarethUiRuntime.PlayCue("sfx_world_blocked_path");
                         ShowFeedback(_session.LastError);
                         break;
                     case NodeVisitResult.Empty:
@@ -581,6 +582,7 @@ namespace Aevareth.UI
                             ? _session.LastError : node.Title + " explored. Your progress is saved.");
                         break;
                     case NodeVisitResult.Dialogue:
+                        AevarethUiRuntime.PlayCue("sfx_world_npc_dialogue_open");
                         _pendingNode = node;
                         if (_fieldView != null) _fieldView.PlayInteraction();
                         ShowDialogue();
@@ -603,6 +605,7 @@ namespace Aevareth.UI
         private IEnumerator TravelTo(MapNodeDefinition fromNode, MapNodeDefinition destination)
         {
             SetTravelControls(false);
+            AevarethUiRuntime.PlayCue("sfx_world_route_confirm");
             ShowFeedback("Travelling to " + destination.Title + "...");
             Vector2[] path = IsFieldOpen
                 ? MapRoutePath.BuildField(_currentMap, fromNode, destination, _fieldView.Scroll.content.sizeDelta)
@@ -647,6 +650,7 @@ namespace Aevareth.UI
             while (elapsed < 0.3f) { elapsed += Time.unscaledDeltaTime; _fieldFade.alpha = 1f - Mathf.Clamp01(elapsed / 0.3f); yield return null; }
             if (_session.TryUsePortal(_currentMap, portal, destination))
             {
+                AevarethUiRuntime.PlayCue("sfx_world_portal");
                 _currentMap = destination;
                 _mapIndex = Array.IndexOf(_maps, destination);
                 _encounterSeeds.Clear();
@@ -681,6 +685,7 @@ namespace Aevareth.UI
                 return;
             }
             string title = _pendingNode.Title;
+            AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
             CloseModal();
             RefreshPresentation();
             FocusNextUnlocked();

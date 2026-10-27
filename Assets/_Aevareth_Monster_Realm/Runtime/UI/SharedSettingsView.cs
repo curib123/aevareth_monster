@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace Aevareth.UI
 {
-    /// <summary>The same four real preferences and contextual Help/Title actions in every commerce host.</summary>
+    /// <summary>Shared presentation preferences and contextual Help/Title actions in every commerce host.</summary>
     public sealed class SharedSettingsView : MonoBehaviour
     {
         private CommerceUiTheme _theme;
@@ -25,33 +26,45 @@ namespace Aevareth.UI
                 var text=CommerceUi.Text("Actual Journey Help",face.transform,
                     "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nSelect a collection card, or open its artwork to train and manage all 120 skills. Rest at Home or camp restores HP and all learned move uses for free. Journal tracks quests and earned postgame challenges.\n\nINVENTORY & SHOP\nThe bag opens owned items. Shop purchases spend your saved coins after confirmation. Vital Draught targets an eligible owned companion.\n\nIN BATTLE\nChoose one of four equipped moves. Items use one turn. Choose Capture Prisms to inspect ten elemental Prisms. Every Prism can capture any legal wild; health, element and rarity affect its shown chance. An accepted attempt uses one Prism and one turn. Cancel spends nothing. Free resupply at Home or camp prevents an empty bag from blocking capture.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.",_theme,.08f,.17f,.92f,.83f,27);
                 text.alignment=TextAnchor.UpperLeft;
-                CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,()=>{_help=false;Build();});
+                CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,()=>{_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
             }
             else
             {
-                Toggle(face.transform,"Mute all sound",.64f,.80f,AevarethUiPreferences.Muted,value=>AevarethUiPreferences.Muted=value);
-                var volume=CommerceUi.Surface("UI Volume Row",face.transform,_theme,.05f,.47f,.95f,.63f);
-                var label=CommerceUi.Text("UI Volume Value",volume.transform,"UI Volume · "+Mathf.RoundToInt(AevarethUiPreferences.UiVolume*100)+"%",_theme,.06f,.52f,.94f,.92f,32,true);
-                var sliderRect=CommerceUi.Rect("UI Volume Slider",volume.transform,.08f,.10f,.92f,.47f);var slider=sliderRect.gameObject.AddComponent<Slider>();slider.minValue=0;slider.maxValue=1;
-                var track=CommerceUi.Art("Volume Track",sliderRect,_theme.Circle,0,.36f,1,.64f);track.preserveAspect=false;track.color=CommerceUi.Ink;
-                var fill=CommerceUi.Rect("Volume Fill",track.transform);var fi=fill.gameObject.AddComponent<Image>();fi.color=CommerceUi.Gold;slider.fillRect=fill;
-                var area=CommerceUi.Rect("Volume Handle Area",sliderRect,.025f,0,.975f,1);var handle=CommerceUi.Art("Volume Handle",area,_theme.Circle,0,0,0,1);handle.color=CommerceUi.Gold;handle.raycastTarget=true;handle.rectTransform.sizeDelta=new Vector2(45,0);slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
-                slider.SetValueWithoutNotify(AevarethUiPreferences.UiVolume);slider.onValueChanged.AddListener(value=>{AevarethUiPreferences.UiVolume=value;label.text="UI Volume · "+Mathf.RoundToInt(value*100)+"%";});
-                Toggle(face.transform,"Reduce motion",.30f,.46f,AevarethUiPreferences.ReducedMotion,value=>AevarethUiPreferences.ReducedMotion=value);
-                Toggle(face.transform,"Reduce flashes",.13f,.29f,AevarethUiPreferences.ReducedFlash,value=>AevarethUiPreferences.ReducedFlash=value);
-                CommerceUi.Button("How to Play",face.transform,"How to Play",_theme,.05f,.025f,.49f,.115f,()=>{_help=true;Build();},true,28);
-                CommerceUi.Button("Title Screen",face.transform,"Title Screen",_theme,.51f,.025f,.95f,.115f,_title,true,28);
+                Toggle(face.transform,"Mute all sound",.72f,.83f,AevarethUiPreferences.Muted,value=>AevarethUiPreferences.Muted=value);
+                Volume(face.transform,"Music",.585f,.715f,AevarethUiPreferences.MusicVolume,value=>AevarethUiPreferences.MusicVolume=value);
+                Volume(face.transform,"UI",.45f,.58f,AevarethUiPreferences.UiVolume,value=>AevarethUiPreferences.UiVolume=value);
+                Volume(face.transform,"World SFX",.315f,.445f,AevarethUiPreferences.WorldSfxVolume,value=>AevarethUiPreferences.WorldSfxVolume=value);
+                Toggle(face.transform,"Reduce motion",.215f,.31f,AevarethUiPreferences.ReducedMotion,value=>AevarethUiPreferences.ReducedMotion=value);
+                Toggle(face.transform,"Reduce flashes",.115f,.21f,AevarethUiPreferences.ReducedFlash,value=>AevarethUiPreferences.ReducedFlash=value);
+                CommerceUi.Button("How to Play",face.transform,"How to Play",_theme,.05f,.015f,.49f,.105f,()=>{_help=true;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");},true,28);
+                CommerceUi.Button("Title Screen",face.transform,"Title Screen",_theme,.51f,.015f,.95f,.105f,_title,true,28);
             }
             CommerceUi.Navigate(transform);CommerceUi.Focus(face.GetComponentInChildren<Button>());
         }
+        private void Volume(Transform parent,string caption,float bottom,float top,float value,Action<float> changed)
+        {
+            var volume=CommerceUi.Surface(caption+" Volume Row",parent,_theme,.05f,bottom,.95f,top);
+            var label=CommerceUi.Text(caption+" Volume Value",volume.transform,caption+" Volume - "+Mathf.RoundToInt(value*100)+"%",_theme,.06f,.51f,.94f,.97f,36,true);
+            // The full row is the drag target; the small painted handle is only a visual.
+            var sliderRect=CommerceUi.Rect(caption+" Volume Slider",volume.transform,0,0,1,1);
+            var hit=sliderRect.gameObject.AddComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;
+            var slider=sliderRect.gameObject.AddComponent<Slider>();slider.minValue=0;slider.maxValue=1;
+            var track=CommerceUi.Art("Volume Track",sliderRect,_theme.Circle,.08f,.20f,.92f,.34f);track.preserveAspect=false;track.color=CommerceUi.Ink;
+            var fill=CommerceUi.Rect("Volume Fill",track.transform);var fi=fill.gameObject.AddComponent<Image>();fi.color=CommerceUi.Gold;slider.fillRect=fill;
+            var area=CommerceUi.Rect("Volume Handle Area",sliderRect,.101f,.04f,.899f,.51f);
+            var handle=CommerceUi.Art("Volume Handle",area,_theme.Circle,0,0,0,1);handle.color=CommerceUi.Gold;handle.raycastTarget=true;
+            handle.rectTransform.sizeDelta=new Vector2(45,0);slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
+            var feedback=sliderRect.gameObject.AddComponent<SharedSettingsVolumeFeedback>();
+            slider.SetValueWithoutNotify(value);slider.onValueChanged.AddListener(v=>{changed(v);label.text=caption+" Volume - "+Mathf.RoundToInt(v*100)+"%";feedback.MarkChanged();});
+        }
         private void Toggle(Transform parent,string caption,float bottom,float top,bool value,Action<bool> changed)
         {
-            var row=CommerceUi.Surface(caption,parent,_theme,.05f,bottom,.95f,top);CommerceUi.Text("Preference Label",row.transform,caption,_theme,.06f,.15f,.76f,.85f,32,true);
+            var row=CommerceUi.Surface(caption,parent,_theme,.05f,bottom,.95f,top);CommerceUi.Text("Preference Label",row.transform,caption,_theme,.06f,.15f,.76f,.85f,36,true);
             var toggle=row.gameObject.AddComponent<Toggle>();toggle.targetGraphic=row;
             var track=CommerceUi.Art("Preference Track",row.transform,_theme.Circle,.79f,.31f,.96f,.69f);track.preserveAspect=false;
             var thumb=CommerceUi.Art("Preference On",track.transform,_theme.Circle,0,0,1,1);thumb.color=CommerceUi.Paper;toggle.graphic=null;
-            Action<bool> display=v=>{track.color=v?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,v?.52f:.05f,.12f,v?.95f:.48f,.88f);};display(value);toggle.SetIsOnWithoutNotify(value);toggle.onValueChanged.AddListener(v=>{display(v);changed(v);});
+            Action<bool> display=v=>{track.color=v?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,v?.52f:.05f,.12f,v?.95f:.48f,.88f);};display(value);toggle.SetIsOnWithoutNotify(value);toggle.onValueChanged.AddListener(v=>{display(v);changed(v);AevarethUiRuntime.PlayCue(v?"sfx_ui_toggle_on":"sfx_ui_toggle_off");});
         }
-        public bool Back(){if(!_help)return false;_help=false;Build();return true;}
+        public bool Back(){if(!_help)return false;_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");return true;}
     }
 }

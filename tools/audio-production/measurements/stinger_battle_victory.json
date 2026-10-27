@@ -1,0 +1,24 @@
+{
+  "id": "stinger_battle_victory",
+  "durationSeconds": 4.5,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": false,
+  "masterGainDb": 16.119999999999997,
+  "encodedLufsI": -20.17,
+  "encodedTruePeakDbtp": -9.16,
+  "loopBoundaryJump": 0.0,
+  "adjacentJumpP999": 0.023402351886034012,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\stinger_battle_victory.wav",
+  "stems": [
+    "AudioProduction\\stems\\stinger_battle_victory__melody.wav",
+    "AudioProduction\\stems\\stinger_battle_victory__harp.wav",
+    "AudioProduction\\stems\\stinger_battle_victory__viola.wav"
+  ],
+  "oggBytes": 56305,
+  "oggSha256": "b2656f5db3b95fbec0b60c6150759e2dff33b2258f92159522b7ce97ac3fab0e",
+  "noteCount": 16,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

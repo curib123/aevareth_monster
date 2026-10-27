@@ -71,7 +71,7 @@ namespace Aevareth.UI
         {
             Listen(_close,Close);Listen(_clear,ClearFilters);
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
-            Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();});
+            Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.Discovered)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,()=>SetTab(true));
             Listen(_readMore,AdvanceReading);
             for(int i=0;i<_forms.Length;i++){int form=i;Listen(_forms[i],()=>SelectForm(form));}
@@ -125,8 +125,10 @@ namespace Aevareth.UI
             _detailScroll.StopMovement();
             float overflow=Mathf.Max(0,_detailScroll.content.rect.height-_detailScroll.viewport.rect.height);
             float page=Mathf.Max(1,_detailScroll.viewport.rect.height-40);
+            float previous=_detailScroll.verticalNormalizedPosition;
             _detailScroll.verticalNormalizedPosition=_detailScroll.verticalNormalizedPosition<.001f?1:
                 Mathf.Max(0,_detailScroll.verticalNormalizedPosition-page/Mathf.Max(1,overflow));
+            if(overflow>0&&!Mathf.Approximately(previous,_detailScroll.verticalNormalizedPosition))AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
         }
         private void SearchChanged(string _) { RefreshResults(); }
         private void SearchEnded(string _)
@@ -153,7 +155,7 @@ namespace Aevareth.UI
         public void SetFilter(string search,int element,CodexDiscovery discovery)
         { _search.SetTextWithoutNotify(search??string.Empty);_element.SetValueWithoutNotify(Mathf.Clamp(element+1,0,10));_discovery.SetValueWithoutNotify((int)discovery);RefreshResults(); }
         public void SelectForm(int index)
-        {if(_entry==null||!_entry.Discovered)return;_form=Mathf.Clamp(index,0,_entry.Forms.Count-1);_back=false;RefreshDetail();}
+        {if(_entry==null||!_entry.Discovered)return;int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);bool changed=_form!=next||_back;_form=next;_back=false;RefreshDetail();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         public void SetTab(bool skills)
         {if(_entry==null||!_entry.Discovered)return;if(skills&&_skillPanels.Length>0)Select(_skillPanels[0].GetComponent<Button>());else Select(_detailBack);}
         private void RefreshResults()
@@ -180,6 +182,7 @@ namespace Aevareth.UI
         }
         private void OpenEntry(MonsterCodexEntry entry)
         {
+            bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
             _entry=entry;_form=0;_back=false;_returnCard=null;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
             foreach(var card in _cards)
@@ -192,14 +195,17 @@ namespace Aevareth.UI
             if(_detailScroll!=null){Canvas.ForceUpdateCanvases();_detailScroll.StopMovement();_detailScroll.verticalNormalizedPosition=1;}
             Select(_detailBack);_lastFocus=_detailBack!=null?_detailBack.gameObject:null;
             if(Application.isPlaying)StartCoroutine(Reveal());
+            if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
         }
         public void BackToLibrary()
         {
+            bool changed=IsDetailOpen;
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
             ConfigureNavigation();
             if(_monsterScroll!=null){Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();_monsterScroll.content.anchoredPosition=_libraryOffset;}
             var target=_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_cards.Length>0?_cards[0].Button:_close;
             Select(target);_lastFocus=target!=null?target.gameObject:null;
+            if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
         }
         private void Art(Image image,Sprite sprite,Vector2 ground,Vector2 maximum)
         {

@@ -105,6 +105,7 @@ namespace Aevareth.UI
                 return;
             }
 
+            string previousId = _selectedId;
             _selectedId = _choiceIds[index];
             if(_isCharacterSelection&&AppRoot.Instance!=null&&AppRoot.Instance.SavedProfile.HasCharacter&&_selectedId!=AppRoot.Instance.SavedProfile.CharacterId)
             {_selectedId=AppRoot.Instance.SavedProfile.CharacterId;ShowError("Your saved adventurer is permanent for this journey.");RefreshPresentation();return;}
@@ -117,6 +118,8 @@ namespace Aevareth.UI
             }
             ShowError(string.Empty);
             RefreshPresentation();
+            if (previousId != _selectedId)
+                AevarethUiRuntime.PlayCue(_isCharacterSelection ? "sfx_ui_tab_switch" : "sfx_monster_card_select");
         }
 
         public void ConfirmSelection()
@@ -168,6 +171,7 @@ namespace Aevareth.UI
                     }
                 }
 
+                AevarethUiRuntime.PlayCue("sfx_ui_long_confirm");
                 LoadScene(_nextScenePath);
             }
             catch (Exception exception)

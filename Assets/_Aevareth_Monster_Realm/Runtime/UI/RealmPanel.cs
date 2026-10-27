@@ -39,6 +39,7 @@ namespace Aevareth.UI
             CommerceUi.Text("Realm Panel Title",_frame,title,theme,.075f,.885f,.81f,.96f,46,true);
             _close=CommerceUi.CloseButton("Close Realm Panel",_frame,theme,.82f,.89f,.96f,.97f,Close);
             Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit(true);
+            AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
         }
         private void OnEnable()=>Canvas.willRenderCanvases+=CheckLayout;
         private void CheckLayout(){if(IsOpen)Fit();}
@@ -84,7 +85,7 @@ namespace Aevareth.UI
         }
         public void Close()
         {
-            if(!IsOpen)return;_overlay.gameObject.SetActive(false);var closed=_closed;_closed=null;_backHandler=null;closed?.Invoke();
+            if(!IsOpen)return;AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_overlay.gameObject.SetActive(false);var closed=_closed;_closed=null;_backHandler=null;closed?.Invoke();
             if(EventSystem.current!=null&&_returnFocus!=null&&_returnFocus.activeInHierarchy)
             {
                 EventSystem.current.SetSelectedGameObject(_returnFocus);

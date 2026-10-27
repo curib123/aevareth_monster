@@ -9,6 +9,8 @@ namespace Aevareth.UI
         [SerializeField] private AevarethUiTheme _theme;
         [SerializeField, HideInInspector] private AudioSource _voice;
         private int _priority;
+        private bool _paused;
+        private int _semanticFrame=-1;
         private float _protectedUntil;
 
         public void Configure(AevarethUiTheme theme)
@@ -20,7 +22,7 @@ namespace Aevareth.UI
 
         public void Play(string id)
         {
-            if (!isActiveAndEnabled) return;
+            if (!isActiveAndEnabled || _paused) return;
             EnsureVoice();
             RefreshPreferences();
             if (_voice.mute || _voice.volume <= 0f) return;
@@ -28,12 +30,25 @@ namespace Aevareth.UI
             AudioClip clip = _theme != null ? _theme.FindCue(id) : null;
             if (clip == null) return;
             int priority = CuePriority(id);
+            if(priority==0 && _semanticFrame==Time.frameCount)return;
             if (_voice.clip != null && Time.unscaledTime < _protectedUntil && priority < _priority) return;
             _voice.Stop();
             _voice.clip = clip;
             _priority = priority;
             _protectedUntil = Time.unscaledTime + clip.length;
             _voice.Play();
+        }
+
+        public void SuppressIncidental()
+        {
+            _semanticFrame=Time.frameCount;
+            if(_priority==0 && _voice!=null) { _voice.Stop(); _voice.clip=null; _protectedUntil=0; }
+        }
+
+        public void SetPaused(bool paused)
+        {
+            _paused=paused;
+            if(paused) { if(_voice!=null)_voice.Stop(); _priority=0; _protectedUntil=0; }
         }
 
         public void RefreshPreferences()

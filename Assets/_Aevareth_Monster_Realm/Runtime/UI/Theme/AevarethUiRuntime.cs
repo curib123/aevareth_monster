@@ -11,6 +11,9 @@ namespace Aevareth.UI
         public static AevarethUiTheme Theme { get; private set; }
         private static AevarethUiRuntime _instance;
         private AevarethUiAudio _audio;
+        private NonSkillSfxPlayer _sfx;
+        private bool _paused,_unfocused,_appliedMute;
+        private float _listenerLevel;
 
         // Editor previews and explicit builders use the same generated theme as play mode.
         // Missing presentation assets never fall back to a retired UI asset directory.
@@ -20,8 +23,10 @@ namespace Aevareth.UI
         /// <summary>Called after the owning presenter has confirmed the actual outcome.</summary>
         public static void PlayCue(string id)
         {
-            if (Application.isPlaying && _instance != null && _instance._audio != null)
-                _instance._audio.Play(id);
+            if (!Application.isPlaying || _instance == null || string.IsNullOrEmpty(id)) return;
+            if (id.StartsWith("sfx_", System.StringComparison.Ordinal))
+            { if(_instance._sfx!=null && _instance._sfx.Play(id))_instance._audio?.SuppressIncidental(); }
+            else _instance._audio?.Play(id);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -32,7 +37,6 @@ namespace Aevareth.UI
         {
             if (_instance != null) return;
             Theme = Resources.Load<AevarethUiTheme>(ThemeResource);
-            if (Theme == null) return; // Existing authored screens remain usable without the optional skin.
             new GameObject("Aevareth UI Presentation", typeof(AevarethUiRuntime));
         }
 
@@ -40,9 +44,13 @@ namespace Aevareth.UI
         {
             if (_instance != null && _instance != this) { Destroy(gameObject); return; }
             _instance = this;
+            _listenerLevel=AudioListener.volume;RefreshAudioPreferences();
             DontDestroyOnLoad(gameObject);
             _audio = gameObject.AddComponent<AevarethUiAudio>();
             _audio.Configure(Theme);
+            _sfx = gameObject.AddComponent<NonSkillSfxPlayer>(); _sfx.Configure();
+            gameObject.AddComponent<AevarethAudioDirector>();
+            AevarethUiPreferences.Changed += RefreshAudioPreferences;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -65,10 +73,23 @@ namespace Aevareth.UI
         public static bool IsGameScreen(string name) => name == "Onboarding" || name == "Character Creation" ||
             name == "Starter Selection" || name == "Home" || name == "World Map" || name == "Battle";
 
+        private void RefreshAudioPreferences()
+        {
+            _appliedMute=AevarethUiPreferences.Muted;
+            // A listener gain gate also silences legacy one-shots and skill voices without changing their timing.
+            AudioListener.volume=(_appliedMute||_paused||_unfocused)?0f:_listenerLevel;
+            _audio?.RefreshPreferences();
+        }
+        private void LateUpdate()
+        { if(_appliedMute!=AevarethUiPreferences.Muted)RefreshAudioPreferences(); }
+        private void OnApplicationPause(bool paused) { _paused=paused; _audio?.SetPaused(_paused||_unfocused);RefreshAudioPreferences(); }
+        private void OnApplicationFocus(bool focused) { _unfocused=!focused; _audio?.SetPaused(_paused||_unfocused);RefreshAudioPreferences(); }
+
         private void OnDestroy()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
-            if (_instance == this) { _instance = null; Theme = null; }
+            AevarethUiPreferences.Changed -= RefreshAudioPreferences;
+            if (_instance == this) { AudioListener.volume=_listenerLevel;_instance = null; Theme = null; }
         }
     }
 }

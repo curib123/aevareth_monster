@@ -22,6 +22,36 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Music and non-skill audio, 2026-10-27
+
+The existing persistent AevarethUiRuntime owns the old UI voice, two lazy-loaded
+music streams and six bounded non-skill SFX voices. Thirty-one original sequenced
+music cues (26 loops, eight-second prologue, four reserved stingers) and 33 original
+short effects are available. Music follows actual Character/Title/Starter/Home,
+atlas/saved field, verified encounter and accepted epilogue state. Overlays duck
+rather than restart the bed; intro Continue immediately stops the score. Existing
+result/unlock owners stay active, so reserve stingers do not duplicate them.
+
+Use AevarethUiRuntime.PlayCue with existing ui_* IDs or new semantic sfx_* IDs only
+from actual presentation/accepted-result events. No audio path owns gameplay/save
+commands. Preserve Audio/Skills, BattleCinematicPlayer, all 120 skill prefabs and
+the original 17 UI cue files/keys. GameAudioImportPolicy affects only the new
+Resources/Aevareth/Audio/Music and Sfx folders (Streaming Vorbis / short mono PCM).
+Shared Settings retains existing preferences and adds independent MusicVolume
+(default .35) / WorldSfxVolume (.8) keys. The owning root gates AudioListener.volume
+for global mute/background silence and restores its prior level on destruction;
+it does not add listeners or alter legacy playback timing.
+
+Verification: 145 focused EditMode passes; ten distinct native passes across
+runs, including final3/3 master/Home/battle regression; 21 native layouts. Initial
+cold World Map activation caused an existing test timeout; it passed unchanged
+with read-only asset warmup, not an increased timeout or performance claim.
+All 3,115 protected files/1,278 monster files unchanged. See docs/game-audio.md,
+docs/audio-music-production.md and Logs/MedievalAudio/2026-10-27/. Source MIDI/JSON,
+renderer/license receipts are tracked; local ignored AudioProduction/ retains
+lossless masters/stems. Human/device listening, Android performance and a new APK
+remain unverified. This supersedes older UI-only audio descriptions.
+
 ## Shared game close control, 2026-10-27
 
 Use CommerceUi.CloseButton for icon-only dismissal controls. Its native teal/gold

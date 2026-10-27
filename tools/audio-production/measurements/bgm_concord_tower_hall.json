@@ -1,0 +1,27 @@
+{
+  "id": "bgm_concord_tower_hall",
+  "durationSeconds": 123.07691666666666,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 20.810000000000002,
+  "encodedLufsI": -22.99,
+  "encodedTruePeakDbtp": -9.09,
+  "loopBoundaryJump": 0.0006826175376772881,
+  "adjacentJumpP999": 0.01788489893078804,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_concord_tower_hall.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_concord_tower_hall__melody.wav",
+    "AudioProduction\\stems\\bgm_concord_tower_hall__harp.wav",
+    "AudioProduction\\stems\\bgm_concord_tower_hall__lute.wav",
+    "AudioProduction\\stems\\bgm_concord_tower_hall__viola.wav",
+    "AudioProduction\\stems\\bgm_concord_tower_hall__bass.wav",
+    "AudioProduction\\stems\\bgm_concord_tower_hall__color.wav"
+  ],
+  "oggBytes": 1776270,
+  "oggSha256": "3978594ef05510b67142dd6b98550f514100cd4299fd7b564f63d585b316b626",
+  "noteCount": 435,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

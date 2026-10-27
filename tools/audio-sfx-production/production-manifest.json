@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "channels": 1,
+  "cues": [
+    {
+      "id": "sfx_ui_focus",
+      "duration_seconds": 0.12,
+      "gesture": "wood",
+      "notes_hz": [
+        360
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.172476594419123,
+      "sha256": "8498bed2f2f8f40f569f0a61d366f1b90f2709aa52099d5228ce1ad2fc81245e",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_tab_switch",
+      "duration_seconds": 0.2,
+      "gesture": "pluck",
+      "notes_hz": [
+        392,
+        523.25
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -21.08839624772196,
+      "sha256": "f44bd4684f291480a96838f140d310c4518741a4b3a6da9eead35b5a7ed3be44",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_scroll_tick",
+      "duration_seconds": 0.1,
+      "gesture": "wood",
+      "notes_hz": [
+        270
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -21.495275866874085,
+      "sha256": "e626ea16156e4f444d08d034678d96e15786a16dc8df3ab3c19651c647f1b56e",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_toggle_on",
+      "duration_seconds": 0.22,
+      "gesture": "wood",
+      "notes_hz": [
+        440,
+        660
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.413000942828294,
+      "sha256": "63f8b332967a6e3d7b4909746fedb7c2622a146060d21deabefbbfbcde4ccfd7",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_toggle_off",
+      "duration_seconds": 0.22,
+      "gesture": "wood",
+      "notes_hz": [
+        440,
+        294
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.470800754014224,
+      "sha256": "abb9efb7e769e0c43e2bc2e3c70ff9806cadfe46f33abc7a5ee5ed16f37ab131",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_slider_release",
+      "duration_seconds": 0.19,
+      "gesture": "pluck",
+      "notes_hz": [
+        392
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -19.593578246658172,
+      "sha256": "6f7d7bb1df2501e3bce041fa18025c4b233a25ca097fb270d3cfeb7e47431788",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_modal_open",
+      "duration_seconds": 0.3,
+      "gesture": "cloth",
+      "notes_hz": [
+        330,
+        440
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -29.315914661027374,
+      "sha256": "eba526a8b38035ce65abf8fd88e3f398f80e5b962f328dad15319f114b9b1b9a",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_modal_close",
+      "duration_seconds": 0.28,
+      "gesture": "cloth",
+      "notes_hz": [
+        330,
+        247
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -28.013500654661463,
+      "sha256": "aee964afa8d6d03dcbcb115da1da1bbf7c1a2731b4934cc06e44604f6e5cba40",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_page_turn",
+      "duration_seconds": 0.33,
+      "gesture": "paper",
+      "notes_hz": [
+        310
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -27.776344353806714,
+      "sha256": "bbf2bb755c41aebcef6bed242c59ec714fa6a696da0b641f59e69d2560c0a9e6",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_ui_long_confirm",
+      "duration_seconds": 0.6,
+      "gesture": "pluck",
+      "notes_hz": [
+        294,
+        392,
+        587
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.977534399930995,
+      "sha256": "6a5b170393b554254e41d13a59a5f8d2f622630f4978ddcf357df3a11c4b81bc",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_step_soft",
+      "duration_seconds": 0.17,
+      "gesture": "step",
+      "notes_hz": [
+        130
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -28.956426301219793,
+      "sha256": "4ec717f65e2baf3feca698a6ba6f30b6a099630a18c2a0c2bce068e3d2dc8c37",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_node_select",
+      "duration_seconds": 0.25,
+      "gesture": "wood",
+      "notes_hz": [
+        392,
+        494
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.143965113967575,
+      "sha256": "6e9020574970323671fb2f1e05c4f4302ac814d449e4bb1aefcf55c75fc6e973",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_route_confirm",
+      "duration_seconds": 0.5,
+      "gesture": "pluck",
+      "notes_hz": [
+        294,
+        440,
+        587
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.70712245378438,
+      "sha256": "5c7b2b833a68c3036f3b2f6b2cc60753475613630bea243703a289a0ad678c52",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_blocked_path",
+      "duration_seconds": 0.3,
+      "gesture": "wood",
+      "notes_hz": [
+        165,
+        147
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -24.033753396322687,
+      "sha256": "b9972bd62a7fb80d9075c80b8f63a0f7acf0928d56b3b637c38598728146bda3",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_treasure_open",
+      "duration_seconds": 1.05,
+      "gesture": "treasure",
+      "notes_hz": [
+        262,
+        392,
+        523,
+        659
+      ],
+      "peak_dbfs": -11.372724716820251,
+      "rms_dbfs": -23.334333441694607,
+      "sha256": "e646212f1099cf8431e96a6dce8567c7c9a07b7a5559ff9122327f372056d052",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_portal",
+      "duration_seconds": 1.2,
+      "gesture": "ether",
+      "notes_hz": [
+        196,
+        294,
+        440
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.44729791670115,
+      "sha256": "72fe6973c3bb99a5341f0566af370b31ff8f392b4a253e9a47a7343901e6992e",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_npc_dialogue_open",
+      "duration_seconds": 0.42,
+      "gesture": "pluck",
+      "notes_hz": [
+        330,
+        440
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.082770261373774,
+      "sha256": "f1227887011d4f4bf1232f92188af228075792df7fc424fe235f5ea89d0f0a66",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_dialogue_advance",
+      "duration_seconds": 0.16,
+      "gesture": "paper",
+      "notes_hz": [
+        380
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -27.539536508184426,
+      "sha256": "c4c44b4c02b8a16eb5e9087fc6741a12e7ca20f26cbf4d55a9484b5abd925c87",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_puzzle_success",
+      "duration_seconds": 0.85,
+      "gesture": "bell",
+      "notes_hz": [
+        294,
+        370,
+        440,
+        587
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.271019818262047,
+      "sha256": "585ec1ae6c095e111e20b78ffd82a7851254c76c5bad5343c127fa2f29a36c6f",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_world_puzzle_incorrect",
+      "duration_seconds": 0.38,
+      "gesture": "wood",
+      "notes_hz": [
+        220,
+        196
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -24.585528425596017,
+      "sha256": "151d69f75eb39d827dcb4d83740e4bddb6453a34a5027634d89b3e66f47c2c7c",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_codex_discovery",
+      "duration_seconds": 0.95,
+      "gesture": "bell",
+      "notes_hz": [
+        330,
+        494,
+        659
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.665640654569877,
+      "sha256": "defe0c5aeffde6f6256363b5bf8de15e364bec0406f894af4aef6797138d38a0",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_monster_card_select",
+      "duration_seconds": 0.25,
+      "gesture": "cloth",
+      "notes_hz": [
+        294,
+        392
+      ],
+      "peak_dbfs": -13.979400086720375,
+      "rms_dbfs": -27.808625413882805,
+      "sha256": "e17728967c06a4cc96436fec3ea7601892ba28a195c04f03fb9855a598d861da",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_inventory_pickup",
+      "duration_seconds": 0.42,
+      "gesture": "pluck",
+      "notes_hz": [
+        440,
+        587
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.408693711067144,
+      "sha256": "07c809d79f44ce6d029689a7700e39619b711e7119735476b395e2d7370382b0",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_inventory_use",
+      "duration_seconds": 0.52,
+      "gesture": "bell",
+      "notes_hz": [
+        392,
+        523
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.20522853545285,
+      "sha256": "72ad323ce497f60f412308fd6f508a81d461627c4c812505732170f48e9a8aba",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_coin_gain",
+      "duration_seconds": 0.45,
+      "gesture": "coin",
+      "notes_hz": [
+        880,
+        1175,
+        1320
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.814752085155384,
+      "sha256": "baa1a1cbe6c76dda4a8df950a5727f78f90736b715e07ceeff7467267f835b8e",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_quest_claim",
+      "duration_seconds": 1.1,
+      "gesture": "pluck",
+      "notes_hz": [
+        262,
+        330,
+        392,
+        523
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -22.795644486245514,
+      "sha256": "f27484da5799dde4b62c3cb078b860a82ec94fa87854e0277e43bde09f7eacad",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_shop_buy_reject",
+      "duration_seconds": 0.29,
+      "gesture": "wood",
+      "notes_hz": [
+        196,
+        175
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.342031419663538,
+      "sha256": "b4c9d783936e94907e4fba3b0c71a5e4fe93085505b06aa7a08ae062fe6f1334",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_rest_camp",
+      "duration_seconds": 1.5,
+      "gesture": "bell",
+      "notes_hz": [
+        262,
+        330,
+        392
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.32495029807976,
+      "sha256": "c9c9c336be85aec27f3c98e91f531189b1c607b369ba3ff422a9109df09a02a9",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_intro_lantern_ignite",
+      "duration_seconds": 0.9,
+      "gesture": "ignite",
+      "notes_hz": [
+        196,
+        392
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -26.17932510815105,
+      "sha256": "9e077d22be718f9e9a0a95de47cbf779bbbbcca220220762b99d427baad040af",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_realm_seal_glow",
+      "duration_seconds": 1.45,
+      "gesture": "ether",
+      "notes_hz": [
+        294,
+        440,
+        587
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -21.051267409892223,
+      "sha256": "255662e8ae960e1fc006a4c21d029bdc6d4a38a2a0975c53003a737e114b5dcc",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_story_choice_commit",
+      "duration_seconds": 0.7,
+      "gesture": "pluck",
+      "notes_hz": [
+        330,
+        392,
+        494
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.53225500412282,
+      "sha256": "9751089b9e5ea2968bc5bbdffe88f8ab1d9b5afeb1c2ec8f4e5c422e434ab17a",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_postgame_floor_clear",
+      "duration_seconds": 1.35,
+      "gesture": "bell",
+      "notes_hz": [
+        294,
+        440,
+        587,
+        740
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -23.225407161696626,
+      "sha256": "fe5ce6029d52d79b7840f9e0a4c01afa95339c637f2daef1f3f40a9a8cd2bd8f",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    },
+    {
+      "id": "sfx_epilogue_resolution",
+      "duration_seconds": 1.8,
+      "gesture": "ether",
+      "notes_hz": [
+        262,
+        330,
+        392,
+        523
+      ],
+      "peak_dbfs": -11.372724716820253,
+      "rms_dbfs": -24.36363149655105,
+      "sha256": "62e548ea3e4ea6115b2d7b379dd4043145e64332f3d7ae2cff10196e3c66583a",
+      "license": "Original procedural composition; no third-party source material",
+      "source": "tools/audio-sfx-production/compose_sfx.py",
+      "subjective_audition": "pending"
+    }
+  ]
+}

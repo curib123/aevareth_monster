@@ -1,0 +1,27 @@
+{
+  "id": "bgm_credits_lanterns_return",
+  "durationSeconds": 147.6923125,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 19.78,
+  "encodedLufsI": -22.98,
+  "encodedTruePeakDbtp": -9.99,
+  "loopBoundaryJump": 0.00034741591662168503,
+  "adjacentJumpP999": 0.01920502446591854,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_credits_lanterns_return.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__melody.wav",
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__harp.wav",
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__lute.wav",
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__viola.wav",
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__bass.wav",
+    "AudioProduction\\stems\\bgm_credits_lanterns_return__color.wav"
+  ],
+  "oggBytes": 2162926,
+  "oggSha256": "5fc7ef50d063313cb132ae4de7f11ad905cd430effa3f9b033bd82b02b67f643",
+  "noteCount": 510,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "bgm_loading_lantern_hum",
+  "durationSeconds": 32.0,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 22.409999999999997,
+  "encodedLufsI": -22.99,
+  "encodedTruePeakDbtp": -7.96,
+  "loopBoundaryJump": 9.433925151824951e-05,
+  "adjacentJumpP999": 0.023978371173143387,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_loading_lantern_hum.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__melody.wav",
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__harp.wav",
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__lute.wav",
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__viola.wav",
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__bass.wav",
+    "AudioProduction\\stems\\bgm_loading_lantern_hum__color.wav"
+  ],
+  "oggBytes": 452203,
+  "oggSha256": "20866f6b91a5b614d621fb3d8568f8ed17457ca15de9630e91a95adb1e14f1ee",
+  "noteCount": 71,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}

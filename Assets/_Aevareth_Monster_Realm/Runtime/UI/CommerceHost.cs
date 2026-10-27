@@ -92,7 +92,7 @@ namespace Aevareth.UI
             _header.SetActive(page=="Inventory");_dock.SetActive(page=="Inventory");
             _inventory=null;_settings=null;_identityPanel=null;_openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;
-            _home?.RefreshPresentationModalState();Fit();RefreshBalance();return true;
+            _home?.RefreshPresentationModalState();Fit();RefreshBalance();AevarethUiRuntime.PlayCue("sfx_ui_modal_open");return true;
         }
         private void BuildChrome()
         {
@@ -148,7 +148,7 @@ namespace Aevareth.UI
         { Close();_cancelFrame=-1;_worldMap?.CommerceNavigationReady();DismissOwnedPages();if(_home!=null)_home.ReturnToTitle();else GildedLoadingScreen.LoadSceneAsync(JourneyStartup.TitleScene,LoadSceneMode.Single); }
         public void Close()
         {
-            if(!IsOpen)return;_overlay.gameObject.SetActive(false);_cancelFrame=Time.frameCount;
+            if(!IsOpen)return;AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_overlay.gameObject.SetActive(false);_cancelFrame=Time.frameCount;
             _home?.RefreshPresentationModalState();_worldMap?.CommerceClosed();
             if(_returnFocus!=null&&_returnFocus.activeInHierarchy&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_returnFocus);
         }

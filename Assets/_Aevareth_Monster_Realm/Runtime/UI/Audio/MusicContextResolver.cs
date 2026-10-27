@@ -1,0 +1,141 @@
+using System;
+using Aevareth.Adventure;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Aevareth.UI
+{
+    /// <summary>Read-only presentation observation; never opens a session or calls a save/gameplay command.</summary>
+    public sealed class MusicContextResolver
+    {
+        public const string FirstJourney = "score_first_journey_8s";
+        public readonly struct Context
+        {
+            public readonly string CueId;
+            public readonly float DuckGain;
+            public readonly bool Suspended;
+            public readonly float StorySeconds;
+            public Context(string cueId, float duckGain = 1f, bool suspended = false, float storySeconds = -1f)
+            { CueId = cueId ?? string.Empty; DuckGain = duckGain; Suspended = suspended; StorySeconds = storySeconds; }
+        }
+        public struct Snapshot
+        {
+            public string SceneName, SavedMapId;
+            public bool TitleVisible, FieldVisible, ModalVisible, TutorialVisible, Loading;
+            public bool IntroPlaying, IntroCanAdvance, ResultCommitted, EpiloguePresented;
+            public float IntroSeconds;
+            public MapDefinition EncounterMap;
+            public MapNodeDefinition EncounterNode;
+        }
+        private Scene _scene;
+        private WorldMapScreen _map;
+        private HomeScreen _home;
+        private BattleScreen _battle;
+        private OnboardingScreen _title;
+        private RealmAdventureHost _homeAdventure;
+        private readonly RealmAdventureCatalog _adventure;
+        public MusicContextResolver() { _adventure = RealmAdventureCatalog.Load(); }
+
+        public void ObserveScene(Scene scene)
+        {
+            _scene = scene; _map = null; _home = null; _battle = null; _title = null; _homeAdventure = null;
+            if (!scene.IsValid() || !scene.isLoaded) return;
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                if (_map == null) _map = root.GetComponentInChildren<WorldMapScreen>(true);
+                if (_home == null) _home = root.GetComponentInChildren<HomeScreen>(true);
+                if (_battle == null) _battle = root.GetComponentInChildren<BattleScreen>(true);
+                if (_title == null) _title = root.GetComponentInChildren<OnboardingScreen>(true);
+            }
+            if (_home != null) _homeAdventure = _home.GetComponent<RealmAdventureHost>();
+        }
+
+        public Snapshot Capture()
+        {
+            var intro = _map != null ? _map.MusicIntroduction : null;
+            var encounter = _battle != null ? _battle.MusicEncounter : null;
+            return new Snapshot
+            {
+                SceneName = _scene.name,
+                TitleVisible = _title != null && _title.isActiveAndEnabled,
+                FieldVisible = _map != null && _map.IsFieldOpen && !_map.IsWorldSelectionOpen,
+                SavedMapId = _map != null ? _map.MusicSession?.Progress?.CurrentMapId : null,
+                ModalVisible = (_map != null && _map.IsModalOpen) || (_home != null && _home.IsCollectionOpen),
+                TutorialVisible = _map != null && _map.MusicTutorialVisible,
+                Loading = GildedLoadingScreen.IsVisible || (_map != null && _map.IsLoading),
+                IntroPlaying = intro != null && intro.isActiveAndEnabled && intro.IsPlaying,
+                IntroCanAdvance = intro != null && intro.CanAdvancePresentation,
+                IntroSeconds = intro != null ? intro.PlaybackSeconds : 0f,
+                EncounterMap = encounter?.Map, EncounterNode = encounter?.Node,
+                ResultCommitted = _battle != null && _battle.MusicResultCommitted,
+                EpiloguePresented = _homeAdventure != null && _homeAdventure.MusicEpiloguePresented
+            };
+        }
+
+        public Context Resolve(Snapshot state) => Resolve(state, _adventure);
+
+        public static Context Resolve(Snapshot state, RealmAdventureCatalog adventure)
+        {
+            if (state.IntroPlaying)
+                return new Context(FirstJourney, 1f, !state.IntroCanAdvance || state.Loading, state.IntroSeconds);
+            string cue;
+            switch (state.SceneName)
+            {
+                case "Character Creation": cue = "bgm_character_oath"; break;
+                case "Starter Selection": cue = "bgm_starter_first_bond"; break;
+                case "Onboarding": cue = state.TitleVisible ? "bgm_title_lanterns_at_dawn" : ""; break;
+                case "Home": cue = state.EpiloguePresented ? "bgm_epilogue_concord_homecoming" : "bgm_home_lanternrest"; break;
+                case "World Map": cue = state.FieldVisible ? WorldCue(state.SavedMapId) : "bgm_atlas_ten_seals"; break;
+                case "Battle": cue = state.ResultCommitted ? "" : BattleCue(state.EncounterMap, state.EncounterNode, adventure); break;
+                default: cue = ""; break;
+            }
+            return new Context(cue, state.Loading ? .35f : state.ModalVisible || state.TutorialVisible ? .48f : 1f);
+        }
+
+        public static string WorldCue(string mapId)
+        {
+            switch (mapId)
+            {
+                case "verdant-reach": return "bgm_world_verdant_reach";
+                case "tideglass-coast": return "bgm_world_tideglass_coast";
+                case "emberfall-peaks": return "bgm_world_emberfall_peaks";
+                case "zephyr-heights": return "bgm_world_zephyr_heights";
+                case "stormforge-reach": return "bgm_world_stormforge_reach";
+                case "frostveil-expanse": return "bgm_world_frostveil_expanse";
+                case "dawnspire-sanctuary": return "bgm_world_dawnspire_sanctuary";
+                case "umbral-hollow": return "bgm_world_umbral_hollow";
+                case "venomfen-marsh": return "bgm_world_venomfen_marsh";
+                case "astral-reverie": return "bgm_world_astral_reverie";
+                default: return "bgm_atlas_ten_seals";
+            }
+        }
+
+        public static string BattleCue(MapDefinition map, MapNodeDefinition node, RealmAdventureCatalog adventure)
+        {
+            if (map == null || node == null) return "";
+            // Challenge classification uses the authored map+node identity, never title/substrings.
+            RealmChallenge matched = null;
+            foreach (var challenge in adventure?.Challenges ?? Array.Empty<RealmChallenge>())
+                if (challenge != null && challenge.MapId == map.Id && challenge.NodeId == node.Id)
+                { matched = challenge; break; }
+            if (matched != null && matched.Superboss) return "bgm_battle_unanswered_star";
+            if (matched != null && (matched.TowerFloor > 0 || IsAuthoredElite(matched.Id))) return "bgm_battle_concord_tower";
+            if (node.Legendary || (matched != null && matched.Legendary)) return "bgm_battle_legendary";
+            if (node.Trigger == NodeTrigger.Boss) return "bgm_battle_guardian";
+            if (node.Trigger == NodeTrigger.Trainer) return "bgm_battle_trainer";
+            return node.Trigger == NodeTrigger.Wild ? "bgm_battle_wild" : "";
+        }
+
+        private static bool IsAuthoredElite(string id)
+        {
+            switch (id)
+            {
+                case "verdant-reach-elite": case "tideglass-coast-elite": case "emberfall-peaks-elite":
+                case "zephyr-heights-elite": case "stormforge-reach-elite": case "frostveil-expanse-elite":
+                case "dawnspire-sanctuary-elite": case "umbral-hollow-elite": case "venomfen-marsh-elite":
+                case "astral-reverie-elite": return true;
+                default: return false;
+            }
+        }
+    }
+}

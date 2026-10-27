@@ -7,6 +7,9 @@ namespace Aevareth.UI
     public sealed partial class WorldMapScreen
     {
         private FirstJourneyFlow _firstJourney;
+        public JourneyIntroductionView MusicIntroduction => _firstJourney != null ? _firstJourney.Introduction : null;
+        public bool MusicTutorialVisible => _firstJourney != null && _firstJourney.IsTutorialVisible;
+        public WorldSession MusicSession => _session;
         private bool IsFirstJourneyBlocking=>(_firstJourney!=null&&_firstJourney.IsBlocking)||
             (_session!=null&&AppRoot.Instance!=null&&AppRoot.Instance.SavedProfile.OnboardingStage>=JourneyOnboardingStage.Introduction&&AppRoot.Instance.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete);
         internal void PrepareFirstJourneyPresentation()

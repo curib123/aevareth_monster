@@ -22,6 +22,7 @@ namespace Aevareth.UI
         private double _lastTick;
         private bool _playing,_finished,_paused,_focusLost;
         public bool IsPlaying=>_playing;
+        public bool CanAdvancePresentation=>_playing&&!_paused&&!_focusLost&&(_canPlay==null||_canPlay());
         public bool HasFinished=>_finished;
         public float PlaybackSeconds=>_elapsed;
         // Legacy serialized timings remain compatible, but can never restore the old long crawl.
@@ -31,6 +32,7 @@ namespace Aevareth.UI
             if(Application.isPlaying)_focusLost=!Application.isFocused;
             _completed=completed;_canPlay=canPlay;_elapsed=0;_lastTick=Time.realtimeSinceStartupAsDouble;_finished=false;_playing=true;
             gameObject.SetActive(true);_failure.SetActive(false);RenderFrame(0);
+            AevarethUiRuntime.PlayCue("sfx_intro_lantern_ignite");
             if(_continue!=null){_continue.gameObject.SetActive(true);_continue.interactable=true;CommerceUi.Focus(_continue);}
         }
         private void OnEnable(){_retry?.onClick.AddListener(Retry);_continue?.onClick.AddListener(Continue);}

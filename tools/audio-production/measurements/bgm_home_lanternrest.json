@@ -1,0 +1,27 @@
+{
+  "id": "bgm_home_lanternrest",
+  "durationSeconds": 147.6923125,
+  "sampleRate": 48000,
+  "masterBitDepth": 24,
+  "loop": true,
+  "masterGainDb": 17.799999999999997,
+  "encodedLufsI": -22.98,
+  "encodedTruePeakDbtp": -8.61,
+  "loopBoundaryJump": 0.0006233882158994675,
+  "adjacentJumpP999": 0.02550736628472805,
+  "noClipping": true,
+  "master": "AudioProduction\\masters\\bgm_home_lanternrest.wav",
+  "stems": [
+    "AudioProduction\\stems\\bgm_home_lanternrest__melody.wav",
+    "AudioProduction\\stems\\bgm_home_lanternrest__harp.wav",
+    "AudioProduction\\stems\\bgm_home_lanternrest__lute.wav",
+    "AudioProduction\\stems\\bgm_home_lanternrest__viola.wav",
+    "AudioProduction\\stems\\bgm_home_lanternrest__bass.wav",
+    "AudioProduction\\stems\\bgm_home_lanternrest__color.wav"
+  ],
+  "oggBytes": 2084624,
+  "oggSha256": "60dd89d9c2a7dc18f677e61e08386238b83e3133984f9a7ee7c9a7fcbbd9968c",
+  "noteCount": 510,
+  "bitexactContainer": true,
+  "containerNormalizationDecodedAudioIdentical": true
+}
