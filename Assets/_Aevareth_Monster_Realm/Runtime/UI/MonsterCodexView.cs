@@ -54,6 +54,9 @@ namespace Aevareth.UI
         private Vector2 _lastDisplay;
         private Canvas _layoutCanvas;
         private CommerceHost _commerceHost;
+        private Text _skillLibraryLabel;
+        private RectTransform _statsGrid;
+        private readonly Text[] _statValues=new Text[4];
         private Vector2 _detailArtGround = new Vector2(540f, 1115f);
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }
@@ -272,40 +275,102 @@ namespace Aevareth.UI
             if(_detail==null)return;
             RectTransform root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             float width=size.x,height=size.y,inner=width-96f;
-            CodexPlace(root,"CodexDetailTitle",width*.5f-70f,height-88f,inner-180f,112f);
-            CodexPlace(root,"CodexDetailBack",width-110f,height-88f,132f,132f);
+            CodexPlace(root,"CodexDetailTitle",width*.5f-58f,height-88f,inner-116f,100f);
+            CodexPlace(root,"CodexDetailBack",width-96f,height-88f,132f,132f);
             CodexPlace(root,"CodexDetailElement",width*.5f,height-176f,inner,48f);
-            float artHeight=Mathf.Clamp(height-1430f,290f,420f),artTop=height-218f,artBottom=artTop-artHeight;
-            CodexPlace(root,"Portrait Disc",width*.5f,(artTop+artBottom)*.5f,artHeight,artHeight);
-            CodexPlace(root,"Codex Alchemy",width*.5f,(artTop+artBottom)*.5f,artHeight-30f,artHeight-30f);
-            _detailArtGround=new Vector2(width*.5f,artBottom+6f);_detailArtMaximum=new Vector2(inner*.65f,artHeight-12f);
-            if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
-            CodexPlace(root,"CodexBackArtButton",width-155f,artBottom+64f,215f,112f);
-            CodexPlace(root,"CodexDetailBody",width*.5f,artBottom-54f,inner,88f);
-            CodexPlace(root,"CodexFormLabel",width*.5f,artBottom-126f,inner,44f);
-            float formWidth=(inner-48f)/5f;
-            for(int i=0;i<_forms.Length;i++)if(_forms[i]!=null)PortraitResponsiveLayout.Place((RectTransform)_forms[i].transform,48f+formWidth*.5f+i*(formWidth+12f),artBottom-200f,formWidth,92f);
-            CodexPlace(root,"CodexDetailStats",width*.5f,artBottom-306f,inner,100f);
-            CodexPlace(root,"CodexEquippedLabel",width*.5f,artBottom-394f,inner,42f);
-            CodexPlace(root,"Codex Equipped Skills",width*.5f,artBottom-552f,inner,264f);
-            if(_equippedRoot!=null)
-                for(int i=0;i<_equippedPanels.Length;i++)if(_equippedPanels[i]!=null)
-                    PortraitResponsiveLayout.Place((RectTransform)_equippedPanels[i].transform,(inner-16f)*.25f+(i%2)*(inner+16f)*.5f,202f-(i/2)*140f,(inner-16f)*.5f,124f);
-            float skillTop=artBottom-748f,bottom=82f;
-            CodexPlace(root,"CodexSkillLibraryLabel",width*.5f,skillTop+34f,inner,42f);
-            CodexPlace(root,"Codex Skill Library",width*.5f,(bottom+skillTop)*.5f,inner,Mathf.Max(1f,skillTop-bottom));
-            CodexPlace(root,"CodexReferenceHint",width*.5f,35f,inner,42f);
-            if(_detailScroll!=null&&_detailScroll.content!=null)
+            if(_detailScroll==null||_detailScroll.content==null)return;
+            var content=_detailScroll.content;
+            // One viewport owns the entire detail flow, including the last skill.
+            // Existing authored objects and bindings are retained; no scene rewrite is needed.
+            string[] sections={"CodexDetailElement","Portrait Disc","Codex Alchemy","CodexMonsterArt","CodexBackArtButton","CodexDetailBody","CodexFormLabel"};
+            int sibling=0;
+            foreach(string section in sections)
             {
-                const float rowHeight=220f,gap=18f;float rowWidth=inner-26f;
-                SetContentSize(_detailScroll.content,_skillPanels.Length*(rowHeight+gap)-gap);
-                for(int i=0;i<_skillPanels.Length;i++)if(_skillPanels[i]!=null)PlaceTop((RectTransform)_skillPanels[i].transform,rowWidth*.5f,i*(rowHeight+gap),rowWidth,rowHeight);
+                var node=root.Find(section)??content.Find(section);
+                if(node!=null){node.SetParent(content,false);node.SetSiblingIndex(sibling++);}
             }
+            foreach(var form in _forms)if(form!=null){form.transform.SetParent(content,false);form.transform.SetSiblingIndex(sibling++);}
+            foreach(string section in new[]{"CodexDetailStats","Codex Stats Grid","CodexEquippedLabel","Codex Equipped Skills","CodexSkillLibraryLabel"})
+            {
+                var node=root.Find(section)??content.Find(section);
+                if(node!=null){node.SetParent(content,false);node.SetSiblingIndex(sibling++);}
+            }
+            var hint=root.Find("CodexReferenceHint");if(hint!=null)hint.gameObject.SetActive(false);
+            CodexPlace(root,"Codex Skill Library",width*.5f,(height-176f+32f)*.5f,inner,height-208f);
+            var scrollFace=_detailScroll.GetComponent<Image>();if(scrollFace!=null)scrollFace.color=Color.clear;
+            Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
+            if(rowWidth<=1)rowWidth=inner-26f;
+            float top=10;
+            DetailText(_detailElement,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+            float artHeight=Mathf.Clamp(height*.21f,270f,380f),artTop=top;
+            PlaceTop(content.Find("Portrait Disc") as RectTransform,rowWidth*.5f,artTop,artHeight,artHeight);
+            PlaceTop(content.Find("Codex Alchemy") as RectTransform,rowWidth*.5f,artTop+15,artHeight-30,artHeight-30);
+            // Art fitting uses coordinates in the content's bottom-left space.
+            top+=artHeight+12;
+            float artBottomTop=artTop+artHeight;
+            if(_backArt!=null)PlaceTop((RectTransform)_backArt.transform,rowWidth-103,artBottomTop-132,194,132);
+            DetailText(_detailBody,content,rowWidth,ref top,28,TextAnchor.UpperLeft);
+            if(_entry!=null&&_entry.Discovered)
+            {
+                DetailText(_formLabel,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+                int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
+                float gap=10,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
+                foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)
+                    PlaceTop((RectTransform)form.transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,132);
+                if(count>0)top+=148;
+                DetailText(_stats,content,rowWidth,ref top,26,TextAnchor.MiddleLeft);
+                if(_statsGrid!=null){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,124);top+=140;}
+                DetailText(_equippedLabel,content,rowWidth,ref top,27,TextAnchor.MiddleLeft);
+                if(_entry.Owned&&_equippedRoot!=null)
+                {
+                    int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
+                    int rows=Mathf.CeilToInt(_equippedPanels.Length/(float)columns);float equippedHeight=rows*144f-12;
+                    PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,equippedHeight);
+                    for(int i=0;i<_equippedPanels.Length;i++)if(_equippedPanels[i]!=null)
+                        PlaceTop((RectTransform)_equippedPanels[i].transform,cardWidth*.5f+(i%columns)*(cardWidth+12),(i/columns)*144,cardWidth,132);
+                    top+=equippedHeight+16;
+                }
+                if(_skillLibraryLabel==null)_skillLibraryLabel=content.Find("CodexSkillLibraryLabel")?.GetComponent<Text>();
+                DetailText(_skillLibraryLabel,content,rowWidth,ref top,29,TextAnchor.MiddleLeft);
+                foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
+                {
+                    float cardHeight=SkillHeight(panel,rowWidth);
+                    PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;
+                }
+            }
+            SetContentSize(content,top+24);
+            _detailArtGround=new Vector2(rowWidth*.5f,content.rect.height-artBottomTop+6);
+            _detailArtMaximum=new Vector2(rowWidth*.70f,artHeight-12);
+            if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
+        }
+        private static void DetailText(Text text,RectTransform parent,float width,ref float top,int size,TextAnchor alignment)
+        {
+            if(text==null||!text.gameObject.activeSelf)return;
+            text.fontSize=size;text.resizeTextForBestFit=false;text.alignment=alignment;
+            PlaceTop(text.rectTransform,width*.5f,top,width,48);
+            float height=Mathf.Max(size*1.35f,text.preferredHeight+8);
+            PlaceTop(text.rectTransform,width*.5f,top,width,height);top+=height+12;
+        }
+        private static float SkillHeight(SkillCardPanel panel,float width)
+        {
+            // The shared card reserves proportional text bands; grow the row for long descriptions/requirements.
+            float height=220;
+            foreach(var text in panel.GetComponentsInChildren<Text>())
+            {
+                if(!text.gameObject.activeSelf)continue;
+                var rect=text.rectTransform;float band=rect.anchorMax.y-rect.anchorMin.y;
+                if(band<=0)continue;
+                float textWidth=width*(rect.anchorMax.x-rect.anchorMin.x);
+                var settings=text.GetGenerationSettings(new Vector2(textWidth,0));
+                float preferred=text.cachedTextGeneratorForLayout.GetPreferredHeight(text.text,settings)/text.pixelsPerUnit;
+                height=Mathf.Max(height,(preferred+8)/band);
+            }
+            return height;
         }
         private static void SetContentSize(RectTransform rect,float height)
         {rect.anchorMin=new Vector2(0,1);rect.anchorMax=Vector2.one;rect.pivot=new Vector2(.5f,1);rect.sizeDelta=new Vector2(0,height);}
         private static void PlaceTop(RectTransform rect,float x,float top,float width,float height)
-        {rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(x,-top);rect.sizeDelta=new Vector2(width,height);}
+        {if(rect==null)return;rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(x,-top);rect.sizeDelta=new Vector2(width,height);}
         private static void CodexPlace(RectTransform parent, string name, float x, float y, float width, float height) =>
             PortraitResponsiveLayout.Place(parent.Find(name) as RectTransform, x, y, width, height);
         private void LateUpdate()

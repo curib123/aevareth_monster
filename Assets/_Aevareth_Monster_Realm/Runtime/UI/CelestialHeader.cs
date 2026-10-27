@@ -62,9 +62,45 @@ namespace Aevareth.UI
         private void FitAvatar()
         {
             if (_avatarButton == null) return;
-            float size = ((RectTransform)transform).rect.height * .75f;
+            var header = (RectTransform)transform;
+            float size = Mathf.Min(header.rect.width * .145f, header.rect.height * .84f);
             var rect = (RectTransform)_avatarButton.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(.085f, .525f);
+            rect.anchorMin = rect.anchorMax = new Vector2(.09f, .525f);
+            rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = Vector2.one * size;
+            FitAction(_bagButton, .76f, size);
+            // The retained settings slot is only a positioning parent; the action itself
+            // gets the same generous target as the avatar and bag on every screen.
+            if (_settingsButton != null && _settingsButton.transform.parent != transform)
+            {
+                var slot = _settingsButton.transform.parent as RectTransform;
+                if (slot != null)
+                {
+                    slot.anchorMin = slot.anchorMax = new Vector2(.92f, .525f);
+                    slot.pivot = Vector2.one * .5f; slot.anchoredPosition = Vector2.zero;
+                    slot.sizeDelta = Vector2.one * size;
+                    PortraitResponsiveLayout.Stretch((RectTransform)_settingsButton.transform);
+                }
+            }
+            else FitAction(_settingsButton, .92f, size);
+            if (_coinBalance != null)
+            {
+                var balance = _coinBalance.transform.parent as RectTransform;
+                if (balance != null)
+                {
+                    balance.anchorMin = new Vector2(.235f, .24f);
+                    balance.anchorMax = new Vector2(.61f, .81f);
+                    balance.offsetMin = balance.offsetMax = Vector2.zero;
+                }
+                _coinBalance.fontSize = _coinBalance.resizeTextMaxSize = 36;
+                _coinBalance.resizeTextMinSize = 30;
+            }
+        }
+        private static void FitAction(Button button, float center, float size)
+        {
+            if (button == null) return;
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(center, .525f);
             rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = Vector2.one * size;
         }

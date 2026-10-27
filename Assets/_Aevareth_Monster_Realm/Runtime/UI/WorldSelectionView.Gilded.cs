@@ -58,12 +58,14 @@ namespace Aevareth.UI
         }
         private void ApplyGildedAtlasLayout(Vector2 size, bool preserveCenter, Vector2 inspectedPoint)
         {
+            _gildedLayout?.SetReferencePlacement(_realmJournalButton != null ? (RectTransform)_realmJournalButton.transform : null,
+                new Rect(20, 174, 174, 126));
             _gildedLayout?.ApplyLayout();
             if (_chromeHeader != null)
             {
-                PlaceNamed(_chromeHeader, "World Selection Heading", size.x * .5f, size.y * (1 - 190f / 1672f), size.x * .72f, 74);
+                PlaceNamed(_chromeHeader, "World Selection Heading", size.x * .5f, size.y * (1 - 228f / 1672f), size.x * .57f, 74);
             }
-            float bottom = size.y * (1 - 1165f / 1672f), top = size.y * (1 - 240f / 1672f);
+            float bottom = size.y * (1 - 1200f / 1672f), top = size.y * (1 - 316f / 1672f);
             if (_worldScroll != null)
             {
                 PortraitResponsiveLayout.Place((RectTransform)_worldScroll.transform, size.x * .5f, (bottom + top) * .5f, size.x, top - bottom);
@@ -73,15 +75,25 @@ namespace Aevareth.UI
             if (_chromeGuide != null)
             {
                 var guide = _chromeGuide.rectTransform;
-                GildedLayout.Place(guide, new Rect(25, 1165, 891, 305), size);
+                GildedLayout.Place(guide, new Rect(25, 1200, 891, 268), size);
                 float w = guide.rect.width, h = guide.rect.height;
-                PortraitResponsiveLayout.Place(_title.rectTransform, w * .58f, h * .79f, w * .72f, h * .20f);
+                PortraitResponsiveLayout.Place(_title.rectTransform, w * .58f, h * .89f, w * .72f, h * .18f);
+                if (_status != null)
+                {
+                    _status.gameObject.SetActive(true);
+                    _status.color = CommerceUi.Ink;
+                    _status.fontSize = _status.resizeTextMaxSize = 26;
+                    _status.resizeTextMinSize = 24;
+                    PortraitResponsiveLayout.Place(_status.rectTransform, w * .58f, h * .75f, w * .72f, h * .12f);
+                }
+                if (_gildedGuideGlyph != null)
+                    CommerceUi.Region(_gildedGuideGlyph.rectTransform, .035f, .70f, .15f, .97f);
                 for (int i = 0; i < _portraits.Length; i++)
                     if (_portraits[i] != null) PortraitResponsiveLayout.Place((RectTransform)_portraits[i].transform.parent,
-                        w * (.30f + i * .145f), h * .50f, w * .125f, h * .30f);
+                        w * (.16f + i * .17f), h * .52f, w * .145f, h * .30f);
             }
             GildedLayout.Place(_enterButton != null ? (RectTransform)_enterButton.transform : null, new Rect(62, 1366, 817, 94), size);
-            GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(828, 174, 80, 80), size);
+            GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(795, 174, 126, 126), size);
             if (_gildedDock != null) GildedLayout.Place(_gildedDock, new Rect(0, 1504, 941, 168), size);
             if (_feedback != null) GildedLayout.Place(_feedback.rectTransform, new Rect(65, 1470, 810, 30), size);
             _lastLayoutSize = size;

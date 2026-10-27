@@ -60,6 +60,16 @@ namespace Aevareth.UI
                 if (i < _markers.Length && _markers[i] != null) _markers[i].gameObject.SetActive(active);
                 if (i < _labels.Length && _labels[i] != null) _labels[i].color = _gilded ? new Color(.063f,.173f,.188f) : active ? ink : paper;
                 if (i < _icons.Length && _icons[i] != null) _icons[i].color = _gilded ? Color.white : active ? ink : gold;
+                if (_gilded && i < _labels.Length && _labels[i] is Text caption)
+                    caption.fontStyle = active ? FontStyle.Bold : FontStyle.Normal;
+                if (_gilded && i < _markers.Length && _markers[i] != null)
+                {
+                    var marker = _markers[i].rectTransform;
+                    marker.anchorMin = new Vector2(.22f, .015f);
+                    marker.anchorMax = new Vector2(.78f, .055f);
+                    marker.offsetMin = marker.offsetMax = Vector2.zero;
+                    marker.localRotation = Quaternion.identity;
+                }
             }
         }
     }

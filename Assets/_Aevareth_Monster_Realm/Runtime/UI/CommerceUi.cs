@@ -42,7 +42,7 @@ namespace Aevareth.UI
             var face=Surface(name,parent,theme,left,bottom,right,top,primary);var button=face.gameObject.AddComponent<Button>();button.targetGraphic=face;
             var text=Text("Label",face.transform,caption,theme,.04f,.08f,.96f,.92f,size,true);if(primary)text.color=new Color(.96f,.89f,.68f);
             if(action!=null)button.onClick.AddListener(()=>action());
-            var colors=button.colors;colors.highlightedColor=colors.selectedColor=new Color(.70f,.95f,1);colors.pressedColor=new Color(.7f,.75f,.72f);colors.disabledColor=new Color(.65f,.65f,.65f,.7f);button.colors=colors;return button;
+            var colors=button.colors;colors.highlightedColor=colors.selectedColor=new Color(.91f,.83f,.65f);colors.pressedColor=new Color(.76f,.68f,.50f);colors.disabledColor=new Color(.65f,.65f,.65f,.7f);button.colors=colors;return button;
         }
         public static ScrollRect Scroll(string name,Transform parent,float left,float bottom,float right,float top,out RectTransform content)
         {

@@ -189,6 +189,10 @@ namespace Aevareth.UI
             bool unlocked = IsUnlocked(map);
             if (_status != null) _status.text = unlocked ? (_session != null && _session.IsWorldCompleted(map) ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
                 _current != null && _current.Id == map.Id ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE") : LockedReason(map);
+            if (_gilded && _status != null)
+                _status.text = Elements.DisplayName(map.Element) + " · " + (!unlocked ? "Locked" :
+                    _session != null && _session.IsWorldCompleted(map) ? "Completed" :
+                    _current != null && _current.Id == map.Id ? "Current realm" : "Available");
             if (_enterButton != null)
             {
                 _enterButton.interactable = unlocked && _available;
@@ -209,7 +213,8 @@ namespace Aevareth.UI
                 }
                 if (i < _names.Length && _names[i] != null) _names[i].text = seen ? monster.DisplayName : "???";
             }
-            if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF 5 DISCOVERED";
+            if (_discovery != null) _discovery.text = "WORLD COMPANIONS  /  " + discovered + " OF " +
+                (map.EncounterPool != null ? map.EncounterPool.Length : 0) + " DISCOVERED";
             FitGildedGuidePortraits();
             ConfigureGildedNavigation();
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInspected(node.Map == map);

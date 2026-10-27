@@ -290,18 +290,24 @@ namespace Aevareth.Tests.EditMode
             RectTransform search=CreateRect("CodexSearch",library,Vector2.one);
             RectTransform list=CreateRect("Codex Monster Scroll",library,Vector2.one);
             RectTransform skills=CreateRect("Codex Skill Library",detail,Vector2.one);
+            var detailScroll=skills.gameObject.AddComponent<ScrollRect>();detailScroll.horizontal=false;
+            RectTransform viewport=CreateRect("Viewport",skills,Vector2.one);PortraitResponsiveLayout.Stretch(viewport);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content=CreateRect("Content",viewport,Vector2.one);detailScroll.viewport=viewport;detailScroll.content=content;
             RectTransform equipped=CreateRect("Codex Equipped Skills",detail,Vector2.one);
             RectTransform close=CreateRect("CodexCloseButton",library,Vector2.one);
             RectTransform modalClose=CreateRect("CodexDetailBack",detail,Vector2.one);
             var codex=root.gameObject.AddComponent<MonsterCodexView>();
-            Assign(codex,"_frame",frame);Assign(codex,"_library",library.gameObject);Assign(codex,"_detail",detail.gameObject);
+            Assign(codex,"_frame",frame);Assign(codex,"_library",library.gameObject);Assign(codex,"_detail",detail.gameObject);Assign(codex,"_detailScroll",detailScroll);Assign(codex,"_equippedRoot",equipped);
             try
             {
                 codex.ApplyLayout();
                 Assert.That(frame.rect.size,Is.EqualTo(new Vector2(width,height)));
-                foreach(var control in new[]{search,list,skills,equipped,close,modalClose})AssertInside(control,frame.rect.size);
+                foreach(var control in new[]{search,list,skills,close,modalClose})AssertInside(control,frame.rect.size);
                 Assert.That(Bounds(search).Overlaps(Bounds(list)),Is.False);
-                Assert.That(Bounds(skills).Overlaps(Bounds(equipped)),Is.False,"Saved equipment stays pinned above the separate skill scroll.");
+                Assert.That(equipped.IsChildOf(content),Is.True,"Saved equipment shares the single complete detail flow.");
+                Assert.That(Bounds(skills).Overlaps(Bounds(modalClose)),Is.False,"The fixed close control remains outside scrolling content.");
+                Assert.That(detail.GetComponentsInChildren<ScrollRect>().Length,Is.EqualTo(1),"Details have one scroll owner.");
                 Assert.That(Bounds(list).yMin,Is.GreaterThanOrEqualTo(180f),"The dock remains outside the library clip.");
                 Assert.That(search.rect.height,Is.GreaterThanOrEqualTo(96f));
                 Assert.That(close.rect.height,Is.GreaterThanOrEqualTo(132f));

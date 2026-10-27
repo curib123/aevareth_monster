@@ -31,7 +31,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetFrontForLevel(10)));
             yield return Click(FindButton("CodexBackArtButton"));Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetBackForLevel(10)));
             yield return CaptureSanctuaryCodex("codex-form-native.png");
-            Assert.That(FindComponent<ScrollRect>("Codex Skill Library").content.GetComponentsInChildren<SkillCardPanel>().Length,Is.EqualTo(120));
+            Assert.That(FindComponent<ScrollRect>("Codex Skill Library").content.GetComponentsInChildren<SkillCardPanel>().Count(p=>p.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             yield return CaptureSanctuaryCodex("codex-skills-native.png");yield return Click(FindButton("CodexDetailBack"));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("CodexEntry_flampio").gameObject));
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return PressCollectionKey(Key.Escape);Assert.That(CodexValue("IsOpen"),Is.False);

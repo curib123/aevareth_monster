@@ -16,11 +16,17 @@ namespace Aevareth.UI
         private Action _closed;
         private int _openedFrame,_cancelFrame=-1;
         private Func<bool> _backHandler;
+        private Vector2 _lastCanvasSize,_lastDisplay;
+        private Rect _lastSafe,_lastOwnerRect;
+        private Matrix4x4 _lastCanvasToOwner;
+        private int _layoutVersion,_revealedLayout=-1;
+        private GameObject _lastFocus;
+        private bool _hasLayout;
         public RectTransform Body {get;private set;}
         public bool IsOpen=>_overlay!=null&&_overlay.gameObject.activeSelf;
         public void Open(string title,CommerceUiTheme theme,Action closed)
         {
-            _canvas=GetComponentInParent<Canvas>();_closed=closed;_backHandler=null;_cancelFrame=-1;
+            _canvas=GetComponentInParent<Canvas>();_closed=closed;_backHandler=null;_cancelFrame=-1;_lastFocus=null;
             if(!IsOpen)_returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
             if(_overlay==null)
             {
@@ -33,16 +39,36 @@ namespace Aevareth.UI
             _close=CommerceUi.Button("Close Realm Panel",_frame,"×",theme,.82f,.89f,.96f,.97f,Close,false,42);
             Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit();
         }
-        private void Fit()
+        private void OnEnable()=>Canvas.willRenderCanvases+=CheckLayout;
+        private void CheckLayout(){if(IsOpen)Fit();}
+        public void ApplyLayout()=>Fit(true);
+        private void Fit(bool force=false)
         {
             if(_canvas==null||_overlay==null)return;
             PortraitResponsiveLayout.GetDisplayBounds(_canvas,out var display,out var safe);
-            PortraitResponsiveLayout.ApplyRoot(_frame,PortraitResponsiveLayout.Calculate(((RectTransform)_canvas.transform).rect.size,display,safe));
+            var canvasRect=(RectTransform)_canvas.transform;var owner=_overlay.parent as RectTransform;
+            if(owner==null)return;
+            var matrix=owner.worldToLocalMatrix*canvasRect.localToWorldMatrix;
+            if(!force&&_hasLayout&&canvasRect.rect.size==_lastCanvasSize&&display==_lastDisplay&&safe==_lastSafe&&owner.rect==_lastOwnerRect&&matrix==_lastCanvasToOwner)return;
+            _lastCanvasSize=canvasRect.rect.size;_lastDisplay=display;_lastSafe=safe;_lastOwnerRect=owner.rect;_lastCanvasToOwner=matrix;_hasLayout=true;_layoutVersion++;
+            // The owner can be a scaled/offset screen. Cover the actual canvas in
+            // owner-local coordinates before applying device-safe portrait bounds.
+            Vector2 localMin=owner.InverseTransformPoint(canvasRect.TransformPoint(canvasRect.rect.min));
+            Vector2 localMax=owner.InverseTransformPoint(canvasRect.TransformPoint(canvasRect.rect.max));
+            _overlay.anchorMin=_overlay.anchorMax=Vector2.zero;_overlay.pivot=Vector2.zero;
+            _overlay.anchoredPosition=localMin-owner.rect.min;_overlay.sizeDelta=localMax-localMin;_overlay.localScale=Vector3.one;
+            PortraitResponsiveLayout.ApplyRoot(_frame,PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe));
         }
         public void SetBackHandler(Func<bool> handler)=>_backHandler=handler;
         public void Back()
         {if(_cancelFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_backHandler?.Invoke()!=true)Close();}
         public void Ready(){CommerceUi.Navigate(_frame);CommerceUi.Focus(_close);}
+        /// <summary>Keep an explicitly restored scroll offset until the player changes focus.</summary>
+        public void PreserveRestoredScroll()
+        {
+            _lastFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
+            _revealedLayout=_layoutVersion;
+        }
         public void Close()
         {
             if(!IsOpen)return;_overlay.gameObject.SetActive(false);var closed=_closed;_closed=null;_backHandler=null;closed?.Invoke();
@@ -70,9 +96,13 @@ namespace Aevareth.UI
             if(_openedFrame!=Time.frameCount&&module?.cancel?.action!=null&&module.cancel.action.WasPerformedThisFrame()){Back();return;}
             var focus=EventSystem.current.currentSelectedGameObject;
             if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_frame)){CommerceUi.Focus(_close);return;}
-            var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);
+            if(focus!=_lastFocus||_revealedLayout!=_layoutVersion)
+            {
+                _lastFocus=focus;_revealedLayout=_layoutVersion;
+                var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);
+            }
         }
         public void OnCancel(BaseEventData data){if(_openedFrame!=Time.frameCount)Back();data.Use();}
-        private void OnDisable(){Close();}
+        private void OnDisable(){Canvas.willRenderCanvases-=CheckLayout;Close();}
     }
 }

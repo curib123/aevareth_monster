@@ -7,6 +7,7 @@ using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -31,22 +32,35 @@ namespace Aevareth.Tests.EditMode
             if(_previous.Any(scene=>scene.isLoaded&&scene.isActive&&!string.IsNullOrEmpty(scene.path)))EditorSceneManager.RestoreSceneManagerSetup(_previous);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         }
-        [Test] public void OwnedDetailsPinTheSavedCrossElementSlotsAboveAllCatalogSkillsWithoutWriting()
+        [Test] public void OwnedDetailsOrderSavedCrossElementSlotsBeforeAllCatalogSkillsWithoutWriting()
         {
             const string slots="\"water-bubble-shot\",\"grass-vine-lash\",\"grass-grove-focus\",\"grass-root-aegis\"";
             File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"water-bubble-shot\"]}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"water-bubble-shot\",\"spent\":7}]}");
             string saved=File.ReadAllText(_path);
             _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");
             Transform equipped=Find("Codex Equipped Skills"),library=Find("Codex Skill Library");
-            Assert.That(equipped,Is.Not.Null,"The four saved slots need their own pinned section.");
+            Assert.That(equipped,Is.Not.Null,"The four saved slots need their own section before the library.");
             Assert.That(library,Is.Not.Null);
             var panels=equipped.GetComponentsInChildren<MonoBehaviour>().Where(c=>c.GetType().Name=="SkillCardPanel").ToArray();
             Assert.That(panels.Length,Is.EqualTo(4));
             Assert.That(panels.Select(p=>((BattleSkill)p.GetType().GetProperty("Skill").GetValue(p)).Id),Is.EqualTo(new[]{"water-bubble-shot","grass-vine-lash","grass-grove-focus","grass-root-aegis"}));
             Assert.That(panels[0].GetComponentsInChildren<Text>().Any(t=>t.text.Replace(" ",string.Empty).Contains("18/25")),Is.True,"Current uses come from the owned companion.");
             Assert.That(library.GetComponent<ScrollRect>(),Is.Not.Null);
-            Assert.That(library.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.EqualTo(120));
-            Assert.That(equipped.IsChildOf(library),Is.False,"Equipped slots must stay above the independently scrolling catalog.");
+            Assert.That(library.GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
+            var scroll=library.GetComponent<ScrollRect>();
+            Assert.That(equipped.IsChildOf(scroll.content),Is.True,"Overview, equipped slots and all skills share one usable viewport.");
+            var first=scroll.content.GetComponentsInChildren<SkillCardPanel>().First(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
+            var final=scroll.content.GetComponentsInChildren<SkillCardPanel>().Last(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
+            Assert.That(((RectTransform)equipped).anchoredPosition.y,Is.GreaterThan(((RectTransform)first.transform).anchoredPosition.y));
+            var lastRect=(RectTransform)final.transform;
+            Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-lastRect.anchoredPosition.y+lastRect.rect.height),"The final skill has a fully scrollable trailing edge.");
+            Assert.That(Find("CodexSkillLibraryLabel").GetComponent<Text>().text,Does.Contain(BattleSkills.All.Count.ToString()));
+            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var progress=new WorldSession(_path).Progress;var stats=progress.GetMonsterStats(monster);
+            Assert.That(Find("Stat HP Value").GetComponent<Text>().text,Is.EqualTo(progress.GetMonsterHp(monster)+" / "+stats.MaxHp));
+            Assert.That(Find("Stat Offence Value").GetComponent<Text>().text,Is.EqualTo(stats.Offence.ToString()));
+            Assert.That(Find("Stat Defence Value").GetComponent<Text>().text,Is.EqualTo(stats.Defence.ToString()));
+            Assert.That(Find("Stat Critical Value").GetComponent<Text>().text,Is.EqualTo((stats.CriticalChance*100f).ToString("0.#")+"%"));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
         [Test] public void UnownedDiscoveryHasReferenceStatsAndNoInventedEquippedLoadout()
@@ -57,7 +71,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(equipped,Is.Not.Null);
             Assert.That(equipped.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(Find("CodexDetailStats").GetComponent<Text>().text,Does.Contain("REFERENCE"));
-            Assert.That(Find("Codex Skill Library").GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.EqualTo(120));
+            Assert.That(Find("Codex Skill Library").GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
         }
         [Test] public void UnknownDetailsConcealFormsAndEverySkillPanel()
         {

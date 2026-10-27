@@ -37,17 +37,17 @@ namespace Aevareth.UI
             }
             if (_compactGilded)
             {
-                Region(_sigil.rectTransform, .02f, .57f, .20f, .97f);
-                Region(_sigilGlyph.rectTransform, .061f, .68f, .161f, .87f);
-                Region(_name.rectTransform, .21f, .64f, .66f, .86f);
+                _sigil.gameObject.SetActive(false);
+                _sigilGlyph.gameObject.SetActive(false);
+                Region(_name.rectTransform, .055f, .64f, .59f, .93f);
                 Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
-                Region(_condition.rectTransform, .21f, .35f, .63f, .54f);
-                _name.fontSize = _name.resizeTextMaxSize = 25;
+                Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
+                _name.fontSize = _name.resizeTextMaxSize = 32;
                 _elementLabel.fontSize = _elementLabel.resizeTextMaxSize = 21;
-                _condition.fontSize = _condition.resizeTextMaxSize = 21;
+                _condition.fontSize = _condition.resizeTextMaxSize = 27;
                 _elementLabel.gameObject.SetActive(false);
                 Region((RectTransform)_healthRoot.transform, .045f, .10f, .955f, .32f);
-                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 22;
+                _healthLabel.fontSize = _healthLabel.resizeTextMaxSize = 28;
                 _condition.color = ink;
             }
             else
@@ -76,15 +76,16 @@ namespace Aevareth.UI
                 }
                 return;
             }
-            _name.resizeTextMinSize = 19; _elementLabel.resizeTextMinSize = 18;
+            _name.resizeTextMinSize = _compactGilded ? 28 : 19; _elementLabel.resizeTextMinSize = 18;
+            if (_compactGilded) _condition.resizeTextMinSize = 24;
             _name.alignment = _elementLabel.alignment = TextAnchor.MiddleLeft;
             if (_portrait == null || _portrait.sprite == null) return;
             Rect bounds = new Rect(0, 0, 1, 1);
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { bounds = _visibleRects[i]; break; }
             MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, bounds,
-                new Vector2(size.x * (_compactGilded ? .75f : .80f), size.y * (_compactGilded ? .27f : .055f)),
-                new Vector2(size.x * (_compactGilded ? .46f : .40f), size.y * (_compactGilded ? .65f : .88f)), _gildedDiscovered ? Color.white : Color.black);
+                new Vector2(size.x * (_compactGilded ? .79f : .80f), size.y * (_compactGilded ? .35f : .055f)),
+                new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .59f : .88f)), _gildedDiscovered ? Color.white : Color.black);
             // The Home art button deliberately shares this image with the portrait fitter.
             if(_portrait.GetComponent<Button>()!=null)_portrait.raycastTarget=true;
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -7,6 +7,7 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using Object=UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
@@ -43,6 +44,78 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(File.ReadAllText(path),Is.EqualTo(saved));
             }
             finally{Object.DestroyImmediate(canvas);Object.DestroyImmediate(catalog);Object.DestroyImmediate(commerce);foreach(var f in Directory.GetFiles(folder))File.Delete(f);Directory.Delete(folder);}
+        }
+        [Test] public void CompactQuestRowsKeepFullLoreInDetailsAndReopenTheSelectedTabWithoutWriting()
+        {
+            string folder=Path.Combine(Path.GetTempPath(),"journal-layout-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);string path=Path.Combine(folder,"world.json");
+            File.WriteAllText(path,"{\"version\":13}");string saved=File.ReadAllText(path);
+            var canvas=new GameObject("Journal Layout Canvas",typeof(RectTransform),typeof(Canvas));canvas.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)canvas.transform).sizeDelta=new Vector2(1080,1280);
+            var catalog=ScriptableObject.CreateInstance<RealmAdventureCatalog>();var commerce=CommerceCatalog.CreateDefaults();
+            GameObject temporaryEvents=null;
+            if(EventSystem.current==null)
+            {
+                temporaryEvents=new GameObject("Journal Focus Events",typeof(EventSystem));
+                typeof(EventSystem).GetMethod("OnEnable",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(temporaryEvents.GetComponent<EventSystem>(),null);
+            }
+            string lore=string.Join(" ",Enumerable.Repeat("The remembered lantern illuminates the complete history of this realm.",60));
+            catalog.Quests=Enumerable.Range(0,12).Select(i=>new RealmQuest{Id="optional-"+i,Title="Optional investigation "+i,Optional=true,Summary=lore,ActivityIds=Array.Empty<string>()}).ToArray();
+            var session=new WorldSession(path);var view=canvas.AddComponent<AdventureJournalView>();
+            try
+            {
+                Action open=()=>view.Open(session,catalog,commerce,"leafkit",Array.Empty<MonsterDefinition>(),null,null,null,true,null,null);
+                open();view.GetComponentsInChildren<Button>().Single(b=>b.name=="Journal Side Quest Tab").onClick.Invoke();
+                var scroll=view.GetComponentsInChildren<ScrollRect>().Single();Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=0;
+                var final=(RectTransform)scroll.content.Find("JournalQuest_optional-11");
+                Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-final.anchoredPosition.y+final.rect.height));
+                Assert.That(view.GetComponentsInChildren<Text>().Any(t=>t.text==lore),Is.False,"The list reserves long lore for quest details.");
+                view.Close();open();scroll=view.GetComponentsInChildren<ScrollRect>().Single();
+                Assert.That(view.GetComponentsInChildren<Button>().Any(b=>b.name=="JournalEvidence_optional-11"),Is.True);
+                Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.02f),"Reopening retains the optional quest list position.");
+                view.ShowEvidence("optional-11");
+                var description=view.GetComponentsInChildren<Text>().Single(t=>t.name=="Full Quest Summary");
+                Assert.That(description.text,Is.EqualTo(lore));
+                Assert.That(description.rectTransform.rect.height,Is.GreaterThanOrEqualTo(description.preferredHeight));
+                scroll.verticalNormalizedPosition=.45f;
+                EventSystem.current.SetSelectedGameObject(view.GetComponentsInChildren<Button>().Single(b=>b.name=="Journal Evidence Back").gameObject);
+                view.Close();open();Assert.That(view.GetComponentsInChildren<Text>().Any(t=>t.name=="Full Quest Summary"&&t.text==lore),Is.True,"Reopening retains the selected quest details.");
+                scroll=view.GetComponentsInChildren<ScrollRect>().Single();
+                typeof(RealmPanel).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view.GetComponent<RealmPanel>(),null);
+                Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(.45f).Within(.02f),"The first update preserves restored detail scroll even when Back has focus.");
+                view.GetComponentsInChildren<Button>().Single(b=>b.name=="Journal Evidence Back").onClick.Invoke();
+                scroll=view.GetComponentsInChildren<ScrollRect>().Single();
+                Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.02f),"Returning from reopened details retains the originating quest list position.");
+                Assert.That(view.GetComponentsInChildren<Button>().Any(b=>b.name=="JournalEvidence_optional-11"),Is.True,"The originating optional tab is retained.");
+                view.Show(true);var claim=view.GetComponentsInChildren<Button>().Single(b=>b.name=="Claim Codex Milestones");
+                Assert.That(claim.interactable,Is.False,"No unearned claim should be offered.");
+                Assert.That(claim.GetComponentInChildren<Text>().text,Does.Contain("Next reward"));
+                Assert.That(File.ReadAllText(path),Is.EqualTo(saved));
+            }
+            finally{if(temporaryEvents!=null){typeof(EventSystem).GetMethod("OnDisable",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(temporaryEvents.GetComponent<EventSystem>(),null);Object.DestroyImmediate(temporaryEvents);}Object.DestroyImmediate(canvas);Object.DestroyImmediate(catalog);Object.DestroyImmediate(commerce);foreach(var file in Directory.GetFiles(folder))File.Delete(file);Directory.Delete(folder);}
+        }
+        [Test] public void SharedRealmPanelFitsTheActualCanvasUnderAnOffsetScaledOwner()
+        {
+            var canvasObject=new GameObject("Nested Modal Canvas",typeof(RectTransform),typeof(Canvas));
+            var canvas=canvasObject.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
+            var canvasRect=(RectTransform)canvas.transform;canvasRect.sizeDelta=new Vector2(1080,1920);
+            var cameraObject=new GameObject("Nested Modal Camera",typeof(Camera));var camera=cameraObject.GetComponent<Camera>();
+            var target=new RenderTexture(720,1280,0);camera.targetTexture=target;canvas.worldCamera=camera;
+            var owner=CommerceUi.Rect("Offset scaled owner",canvasRect);owner.anchorMin=owner.anchorMax=Vector2.one*.5f;owner.sizeDelta=new Vector2(400,500);owner.anchoredPosition=new Vector2(170,260);owner.localScale=Vector3.one*.7f;
+            try
+            {
+                var panel=owner.gameObject.AddComponent<RealmPanel>();panel.Open("Nested Journal",CommerceUiTheme.Load(),null);
+                foreach(var size in new[]{new Vector2(1080,1920),new Vector2(900,1600)})
+                {
+                    canvasRect.sizeDelta=size;panel.ApplyLayout();
+                    foreach(string name in new[]{"Realm Modal Overlay","Realm Safe Portrait"})
+                    {
+                        var rect=owner.GetComponentsInChildren<RectTransform>().Single(r=>r.name==name);var corners=new Vector3[4];rect.GetWorldCorners(corners);
+                        Vector2 min=canvasRect.InverseTransformPoint(corners[0]),max=canvasRect.InverseTransformPoint(corners[2]);
+                        Assert.That(Vector2.Distance(min,canvasRect.rect.min),Is.LessThan(.1f),name+" covers the actual lower canvas corner.");
+                        Assert.That(Vector2.Distance(max,canvasRect.rect.max),Is.LessThan(.1f),name+" covers the actual upper canvas corner.");
+                    }
+                }
+            }
+            finally{camera.targetTexture=null;Object.DestroyImmediate(canvasObject);Object.DestroyImmediate(cameraObject);Object.DestroyImmediate(target);}
         }
     }
 }

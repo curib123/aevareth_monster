@@ -20,7 +20,8 @@ namespace Aevareth.UI
         [SerializeField] private HomeScreen _home;
         [SerializeField] private WorldMapScreen _worldMap;
         private RectTransform _overlay,_frame,_body;
-        private GameObject _returnFocus;
+        private GameObject _header,_dock;
+        private GameObject _returnFocus,_revealedFocus;
         private InventoryShopView _inventory;
         private SharedSettingsView _settings;
         private Text _coins;
@@ -43,18 +44,24 @@ namespace Aevareth.UI
         public void OpenIdentity()
         {
             if(!Prepare("Identity"))return;var root=AppRoot.Instance;var profile=_previewProfile??(root!=null?root.SavedProfile:null);
-            var face=CommerceUi.Surface("Saved Identity",_body,_theme,.035f,.57f,.965f,.91f);
+            var face=CommerceUi.Surface("Saved Identity",_body,_theme,.045f,.08f,.955f,.92f);
+            CommerceUi.Text("Profile Title",face.transform,"Player Profile",_theme,.07f,.89f,.80f,.98f,46,true).alignment=TextAnchor.MiddleLeft;
+            CommerceUi.Button("Close Identity",face.transform,"×",_theme,.82f,.88f,.97f,.98f,Close,false,40);
             string name=profile!=null?(profile.HasCharacterDetails?profile.CharacterName:profile.CharacterId=="wayfarer"?"Wayfarer":"Wanderer"):"Adventurer";
-            CommerceUi.Text("Saved Name",face.transform,name,_theme,.12f,.79f,.88f,.98f,48,true);
             Sprite portrait=profile!=null&&profile.CharacterId=="wayfarer"?_theme.Wayfarer:_theme.Wanderer;
-            Avatar(face.transform,portrait,.06f,.23f,.47f,.79f);
-            CommerceUi.Text("Saved Identity Details",face.transform,"Saved adventurer\n"+(profile!=null&&profile.CharacterAge>0?"Age "+profile.CharacterAge:"Age —"),_theme,.06f,.08f,.47f,.27f,29);
-            MonsterDefinition first=null;foreach(var m in _monsters)if(m!=null&&m.Id==_starter){first=m;break;}
-            var card=CommerceUi.Surface("Permanent First Bond",face.transform,_theme,.51f,.16f,.94f,.77f);
-            CommerceUi.Art("Original First Bond Sprite",card.transform,first?.GetFrontForLevel(1),.05f,.18f,.95f,.95f);
-            CommerceUi.Text("First Bond Name",card.transform,first?.DisplayName??"First bond",_theme,.04f,.03f,.96f,.22f,32,true);
-            CommerceUi.Text("Permanent Choice",face.transform,"Your choices are saved.",_theme,.2f,.005f,.8f,.10f,26);
-            CommerceUi.Button("Close Identity",face.transform,"×",_theme,.89f,.87f,.98f,.98f,Close,false,36);FocusClose();
+            var identity=CommerceUi.Rect("Saved Character",face.transform,.06f,.51f,.94f,.86f);
+            Avatar(identity,portrait,.04f,.14f,.43f,.91f);
+            CommerceUi.Text("Saved Name",identity,name,_theme,.49f,.50f,.96f,.88f,42,true).alignment=TextAnchor.MiddleLeft;
+            string identityDetails=profile!=null&&profile.CharacterId=="wayfarer"?"Wayfarer":"Wanderer";
+            if(profile!=null&&profile.CharacterAge>0)identityDetails+="\nAge "+profile.CharacterAge;
+            CommerceUi.Text("Saved Identity Details",identity,identityDetails,_theme,.49f,.16f,.96f,.48f,30).alignment=TextAnchor.MiddleLeft;
+            string savedStarter=profile!=null?profile.StarterId:_starter;
+            MonsterDefinition first=null;foreach(var m in _monsters)if(m!=null&&m.Id==savedStarter){first=m;break;}
+            var card=CommerceUi.Surface("Permanent First Bond",face.transform,_theme,.06f,.07f,.94f,.46f);
+            CommerceUi.Art("Original First Bond Sprite",card.transform,first?.GetFrontForLevel(1),.035f,.12f,.46f,.90f);
+            CommerceUi.Text("First Bond Label",card.transform,"First bond",_theme,.51f,.65f,.95f,.83f,29).alignment=TextAnchor.MiddleLeft;
+            CommerceUi.Text("First Bond Name",card.transform,first?.DisplayName??"First bond",_theme,.51f,.31f,.95f,.65f,38,true).alignment=TextAnchor.MiddleLeft;
+            FocusClose();
         }
         public void OpenSettings()
         {
@@ -82,21 +89,25 @@ namespace Aevareth.UI
             if(_body!=null){_body.gameObject.SetActive(false);if(Application.isPlaying)Destroy(_body.gameObject);else DestroyImmediate(_body.gameObject);}
             _body=CommerceUi.Rect("Commerce Page "+page,_frame);_body.SetSiblingIndex(1);
             _close.gameObject.SetActive(page=="Inventory");
+            _header.SetActive(page=="Inventory");_dock.SetActive(page=="Inventory");
             _inventory=null;_settings=null;_openedFrame=Time.frameCount;_lastCoins=int.MinValue;
+            _revealedFocus=null;
             _home?.RefreshPresentationModalState();Fit();RefreshBalance();return true;
         }
         private void BuildChrome()
         {
             var header=CommerceUi.Surface("Shared Commerce Header",_frame,_theme,0,.91f,1,1);
-            var app=AppRoot.Instance;var profile=_previewProfile??(app!=null?app.Profile:null);Sprite portrait=profile!=null&&profile.CharacterId=="wayfarer"?_theme.Wayfarer:_theme.Wanderer;
-            var avatar=CommerceUi.Button("Commerce Avatar",header.transform,"",_theme,.015f,.10f,.16f,.90f,OpenIdentity,false);Avatar(avatar.transform,portrait,.03f,.03f,.97f,.97f);
+            _header=header.gameObject;
+            var app=AppRoot.Instance;var profile=_previewProfile??(app!=null?app.SavedProfile:null);Sprite portrait=profile!=null&&profile.CharacterId=="wayfarer"?_theme.Wayfarer:_theme.Wanderer;
+            var avatar=CommerceUi.Button("Commerce Avatar",header.transform,"",_theme,.015f,.04f,.18f,.96f,OpenIdentity,false);Avatar(avatar.transform,portrait,.03f,.03f,.97f,.97f);
             Unframe(avatar);
-            var wallet=CommerceUi.Surface("Real Coin Wallet",header.transform,_theme,.25f,.22f,.65f,.80f);
+            var wallet=CommerceUi.Surface("Real Coin Wallet",header.transform,_theme,.23f,.22f,.62f,.80f);
             CommerceUi.Art("Coin",wallet.transform,_theme.Coin,.025f,.13f,.22f,.87f);_coins=CommerceUi.Text("Saved Coin Balance",wallet.transform,"",_theme,.22f,.1f,.95f,.9f,38);
-            var bag=CommerceUi.Button("Commerce Bag",header.transform,"",_theme,.72f,.18f,.82f,.82f,OpenInventory,false);CommerceUi.Art("Bag Icon",bag.transform,_theme.Bag,.16f,.12f,.84f,.88f);
-            var gear=CommerceUi.Button("Commerce Gear",header.transform,"",_theme,.87f,.18f,.97f,.82f,OpenSettings,false);CommerceUi.Art("Settings Icon",gear.transform,_theme.Gear,.13f,.12f,.87f,.88f);
+            var bag=CommerceUi.Button("Commerce Bag",header.transform,"",_theme,.71f,.04f,.85f,.96f,OpenInventory,false);CommerceUi.Art("Bag Icon",bag.transform,_theme.Bag,.20f,.20f,.80f,.80f);
+            var gear=CommerceUi.Button("Commerce Gear",header.transform,"",_theme,.85f,.04f,.99f,.96f,OpenSettings,false);CommerceUi.Art("Settings Icon",gear.transform,_theme.Gear,.20f,.20f,.80f,.80f);
             Unframe(bag);Unframe(gear);
             var dock=CommerceUi.Surface("Shared Three Destination Dock",_frame,_theme,0,0,1,.10f);
+            _dock=dock.gameObject;
             string[] labels={"Home","Adventure","Codex"};
             for(int i=0;i<3;i++)
             {
@@ -106,11 +117,12 @@ namespace Aevareth.UI
             }
             _close=CommerceUi.Button("Close Commerce",_frame,"×",_theme,.90f,.915f,.985f,.99f,Close,false,42);
             // The close is in the content title band, leaving the one header wallet and gear readable.
-            CommerceUi.Region((RectTransform)_close.transform,.91f,.785f,.985f,.83f);
+            CommerceUi.Region((RectTransform)_close.transform,.83f,.82f,.97f,.90f);
         }
         public static void Avatar(Transform parent,Sprite portrait,float left,float bottom,float right,float top)
         {
-            if(portrait==null)return;var mask=CommerceUi.Rect("Circular Adventurer Frame",parent,left,bottom,right,top);var aspect=mask.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;var circle=mask.gameObject.AddComponent<Image>();circle.sprite=CommerceUiTheme.Load()?.Circle;circle.color=CommerceUi.Gold;circle.raycastTarget=false;mask.gameObject.AddComponent<Mask>().showMaskGraphic=true;
+            // Fit inside a dedicated slot: a fitter on the regional rect itself would expand to its entire parent.
+            if(portrait==null)return;var slot=CommerceUi.Rect("Adventurer Portrait Slot",parent,left,bottom,right,top);var mask=CommerceUi.Rect("Circular Adventurer Frame",slot);var aspect=mask.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;var circle=mask.gameObject.AddComponent<Image>();circle.sprite=CommerceUiTheme.Load()?.Circle;circle.color=CommerceUi.Gold;circle.raycastTarget=false;mask.gameObject.AddComponent<Mask>().showMaskGraphic=true;
             var rect=CommerceUi.Rect("Saved Adventurer Head",mask,.045f,.045f,.955f,.955f);var raw=rect.gameObject.AddComponent<RawImage>();raw.texture=portrait.texture;raw.raycastTarget=false;
             bool wayfarer=portrait.name.ToLowerInvariant().Contains("wayfarer");Rect crop=wayfarer?new Rect(.465f,.793f,.305f,.2033f):new Rect(.350f,.793f,.305f,.2033f);Rect sr=portrait.rect;
             raw.uvRect=new Rect((sr.x+crop.x*sr.width)/portrait.texture.width,(sr.y+crop.y*sr.height)/portrait.texture.height,crop.width*sr.width/portrait.texture.width,crop.height*sr.height/portrait.texture.height);
@@ -147,9 +159,9 @@ namespace Aevareth.UI
         {
             if(_overlay==null)return;var canvas=GetComponent<Canvas>();PortraitResponsiveLayout.GetDisplayBounds(canvas,out var display,out var safe);
             var metrics=PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe);PortraitResponsiveLayout.ApplyRoot(_frame,metrics);
-            // Child coordinates use the same 941 by 1672 reference as the approved art.
-            Vector2 logical=metrics.LogicalSize;float scale=Mathf.Min(logical.x/941f,logical.y/1672f);_frame.sizeDelta=new Vector2(941,1672);_frame.localScale*=scale;
             _lastSize=_overlay.rect.size;_lastSafe=safe;_lastDisplay=display;
+            _inventory?.ApplyLayout();
+            _revealedFocus=null;
         }
         private static void Unframe(Button button)
         {button.image.sprite=null;button.image.color=Color.clear;var border=button.transform.Find("Gilded Frame");if(border!=null)border.gameObject.SetActive(false);var colors=button.colors;colors.normalColor=Color.clear;colors.highlightedColor=colors.selectedColor=new Color(.12f,.35f,.36f,.13f);button.colors=colors;}
@@ -160,7 +172,11 @@ namespace Aevareth.UI
             if(EventSystem.current==null)return;var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
             var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_frame))FocusClose();
-            else{CommerceUi.Reveal(_inventory?.ListScroll,focus);var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);}
+            else if(focus!=_revealedFocus)
+            {
+                // Reveal keyboard/controller movement once, allowing touch dragging and inertia between focus changes.
+                _revealedFocus=focus;var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);
+            }
         }
         private void Cancel(){if(_cancelFrame==Time.frameCount||_openedFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_settings!=null&&_settings.Back())return;if(_inventory!=null&&_inventory.CancelSelection())return;Close();}
         public void OnCancel(BaseEventData data){Cancel();data.Use();}

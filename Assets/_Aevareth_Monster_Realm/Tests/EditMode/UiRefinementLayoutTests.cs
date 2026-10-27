@@ -1,0 +1,157 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    // Native layout regressions run only under the isolated validation save identity.
+    public sealed class UiRefinementLayoutTests
+    {
+        const string Root="Assets/_Aevareth_Monster_Realm";
+        Canvas canvas; RenderTexture target; Camera camera; Rect oldViewport;
+        [SetUp] public void IsolatedIdentityOnly()
+        {
+            Assert.That(PlayerSettings.companyName,Is.EqualTo("CodexValidation"));
+            Assert.That(PlayerSettings.productName,Is.EqualTo("AevarethExplorationValidated"));
+        }
+        [TearDown] public void DisposeSceneAndTarget()
+        {
+            if(camera!=null){camera.targetTexture=null;camera.rect=oldViewport;camera.ResetAspect();}
+            if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+        }
+        void Home(int width,int height)
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity",OpenSceneMode.Single);
+            canvas=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Canvas>(true)).First(c=>c.isRootCanvas);
+            camera=canvas.worldCamera;Assert.That(camera,Is.Not.Null);oldViewport=camera.rect;
+            target=new RenderTexture(width,height,24);target.Create();camera.targetTexture=target;camera.aspect=width/(float)height;
+            var scaler=canvas.GetComponent<CanvasScaler>();scaler.enabled=false;
+            canvas.scaleFactor=Mathf.Sqrt(width/scaler.referenceResolution.x*height/scaler.referenceResolution.y);
+            Canvas.ForceUpdateCanvases();canvas.GetComponent<HomeLayout>()?.ApplyLayout();canvas.GetComponent<HomeHubScreen>()?.ApplyLayout();
+            Canvas.ForceUpdateCanvases();
+        }
+        static T Read<T>(object value,string name) where T:class=>(T)value.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(value);
+        static Button Named(Transform root,string name)=>root.GetComponentsInChildren<Button>(true).Single(b=>b.name==name);
+        WorldSession Session()
+        {
+            var result=new WorldSession();
+            var monsters=Read<MonsterDefinition[]>(canvas.GetComponent<HomeScreen>(),"_monsterCatalog");
+            Assert.That(result.InitializeCompanionSkills("leafkit",monsters),Is.True,result.LastError);
+            result.SelectMap(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/verdant-reach.asset"));
+            return result;
+        }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void KnownCodexArchiveReachesItsLastSkillAndReturnsToTop(int width,int height)
+        {
+            Home(width,height);var codex=Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(),"_codexView");
+            codex.Open(Session(),"leafkit",null);Named(codex.transform,"CodexEntry_leafkit").onClick.Invoke();codex.ApplyLayout();Canvas.ForceUpdateCanvases();
+            Assert.That(codex.IsDetailOpen,Is.True);
+            var scroll=Read<ScrollRect>(codex,"_detailScroll");var skills=Read<SkillCardPanel[]>(codex,"_skillPanels");
+            Assert.That(skills.Length,Is.GreaterThanOrEqualTo(100),"The long canonical archive must be present.");
+            Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
+            scroll.StopMovement();scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
+            Bounds bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,scroll.content);
+            Assert.That(bounds.min.y,Is.EqualTo(scroll.viewport.rect.yMin).Within(4),"Native scroll must reach its bottom.");
+            Rect last=RelativeRect(scroll.viewport,(RectTransform)skills.Last().transform);
+            Assert.That(last.Overlaps(scroll.viewport.rect),Is.True,"The final skill must be physically reachable through the viewport.");
+            scroll.verticalNormalizedPosition=1;Canvas.ForceUpdateCanvases();
+            bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,scroll.content);
+            Assert.That(bounds.max.y,Is.EqualTo(scroll.viewport.rect.yMax).Within(4),"Native scroll must return to its top.");
+        }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void ShopCategoryAndQuantityControlsChangeStateWithoutPurchasing(int width,int height)
+        {
+            Home(width,height);var world=Session();int coins=world.Progress.Coins;
+            var host=canvas.GetComponent<CommerceHost>();host.Preview(world,new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete),1);host.ApplyLayout();Canvas.ForceUpdateCanvases();
+            Named(host.InventoryView.transform,"Shop Monsters Tab").onClick.Invoke();
+            Assert.That(host.InventoryView.GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("ShopMonster_")),Is.GreaterThanOrEqualTo(50));
+            Named(host.InventoryView.transform,"Shop Items Tab").onClick.Invoke();
+            host.InventoryView.SelectItem(CommerceCatalog.Load().Items.First());Canvas.ForceUpdateCanvases();
+            var increase=Named(host.InventoryView.transform,"Increase Quantity");var decrease=Named(host.InventoryView.transform,"Decrease Quantity");
+            Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));Assert.That(decrease.interactable,Is.False);
+            increase.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(2));
+            decrease=Named(host.InventoryView.transform,"Decrease Quantity");Assert.That(decrease.interactable,Is.True);
+            decrease.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));
+            Assert.That(world.Progress.Coins,Is.EqualTo(coins),"Browsing/quantity controls cannot spend coins.");
+            AssertPeersDoNotOverlap(host.InventoryView.transform);
+            host.Close();
+        }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void EmptyInventoryShowsExplanatoryStateAndNoItemActions(int width,int height)
+        {
+            Home(width,height);var host=canvas.GetComponent<CommerceHost>();
+            host.Preview(Session(),new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete),0);host.ApplyLayout();Canvas.ForceUpdateCanvases();
+            Assert.That(host.InventoryView.GetComponentsInChildren<Text>().Any(t=>t.name=="Empty Inventory"&&!string.IsNullOrWhiteSpace(t.text)),Is.True);
+            Assert.That(host.InventoryView.GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("CommerceItem_")),Is.False);
+            Assert.That(host.InventoryView.ListScroll.viewport.rect.height,Is.GreaterThan(0));
+            AssertPeersDoNotOverlap(host.InventoryView.transform);host.Close();
+        }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void ProfileKeepsSavedCharacterFirstBondAndTextInSeparateRegions(int width,int height)
+        {
+            Home(width,height);var host=canvas.GetComponent<CommerceHost>();
+            host.Preview(Session(),new JourneyProfile("wanderer","leafkit","Alexandria Moonwhisper",21,JourneyOnboardingStage.Complete),3);
+            host.ApplyLayout();Canvas.ForceUpdateCanvases();
+            var face=host.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Saved Identity");
+            var character=host.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Saved Character");
+            var first=host.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Permanent First Bond");
+            Rect characterRect=RelativeRect(face,character),firstRect=RelativeRect(face,first);
+            Assert.That(characterRect.Overlaps(firstRect),Is.False,"Character and starter must occupy independent rows.");
+            var slot=host.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Adventurer Portrait Slot");
+            var avatar=host.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="Circular Adventurer Frame");
+            Rect avatarRect=RelativeRect(slot,avatar);
+            Assert.That(avatarRect.xMin,Is.GreaterThanOrEqualTo(slot.rect.xMin-1));
+            Assert.That(avatarRect.xMax,Is.LessThanOrEqualTo(slot.rect.xMax+1));
+            Assert.That(avatarRect.yMin,Is.GreaterThanOrEqualTo(slot.rect.yMin-1));
+            Assert.That(avatarRect.yMax,Is.LessThanOrEqualTo(slot.rect.yMax+1));
+            var name=host.GetComponentsInChildren<Text>().Single(t=>t.name=="Saved Name");
+            Assert.That(name.text,Is.EqualTo("Alexandria Moonwhisper"));
+            Assert.That(RelativeRect(character,name.rectTransform).Overlaps(RelativeRect(character,slot)),Is.False);
+            Assert.That(host.GetComponentsInChildren<Button>().Count(b=>b.name=="Close Identity"),Is.EqualTo(1));
+            Assert.That(host.GetComponentsInChildren<Button>().Any(b=>b.name=="Close Commerce"),Is.False);
+            host.Close();
+        }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void JournalTabsRemainDistinctAndLockedPostgameExplainsItsGate(int width,int height)
+        {
+            Home(width,height);var host=new GameObject("Validation Journal",typeof(RectTransform));host.transform.SetParent(canvas.transform,false);
+            PortraitResponsiveLayout.Stretch((RectTransform)host.transform);
+            var journal=host.AddComponent<AdventureJournalView>();
+            journal.Open(Session(),RealmAdventureCatalog.Load(),CommerceCatalog.Load(),"leafkit",Read<MonsterDefinition[]>(canvas.GetComponent<HomeScreen>(),"_monsterCatalog"),null,null,null,true,null,null);
+            typeof(RealmPanel).GetMethod("Fit",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(host.GetComponent<RealmPanel>(),null);
+            Canvas.ForceUpdateCanvases();
+            var story=Named(host.transform,"Journal Quest Tab");var side=Named(host.transform,"Journal Side Quest Tab");var post=Named(host.transform,"Journal Challenge Tab");
+            Assert.That(story.gameObject.activeInHierarchy&&side.gameObject.activeInHierarchy&&post.gameObject.activeInHierarchy,Is.True);
+            AssertPeersDoNotOverlap(host.transform);post.onClick.Invoke();Canvas.ForceUpdateCanvases();
+            Assert.That(host.GetComponentsInChildren<Text>().Any(t=>t.name=="Postgame Gate Detail"&&t.text.Length>40),Is.True);
+            Assert.That(host.GetComponentsInChildren<Button>().Any(b=>b.name.StartsWith("BeginChallenge_")),Is.False);
+            journal.Close();
+        }
+        static void AssertPeersDoNotOverlap(Transform root)
+        {
+            foreach(var group in root.GetComponentsInChildren<Button>().Where(b=>b.gameObject.activeInHierarchy).GroupBy(b=>b.transform.parent))
+            {
+                var peers=group.ToArray();for(int a=0;a<peers.Length;a++)for(int b=a+1;b<peers.Length;b++)
+                {
+                    Rect left=RelativeRect((RectTransform)group.Key,(RectTransform)peers[a].transform),right=RelativeRect((RectTransform)group.Key,(RectTransform)peers[b].transform);
+                    float overlapX=Mathf.Min(left.xMax,right.xMax)-Mathf.Max(left.xMin,right.xMin),overlapY=Mathf.Min(left.yMax,right.yMax)-Mathf.Max(left.yMin,right.yMin);
+                    Assert.That(overlapX<=2||overlapY<=2,Is.True,"Distinct peer actions overlap: "+peers[a].name+" / "+peers[b].name);
+                }
+            }
+        }
+        static Rect RelativeRect(RectTransform parent,RectTransform child)
+        {
+            var corners=new Vector3[4];child.GetWorldCorners(corners);var points=corners.Select(p=>(Vector2)parent.InverseTransformPoint(p)).ToArray();
+            return Rect.MinMaxRect(points.Min(p=>p.x),points.Min(p=>p.y),points.Max(p=>p.x),points.Max(p=>p.y));
+        }
+    }
+}

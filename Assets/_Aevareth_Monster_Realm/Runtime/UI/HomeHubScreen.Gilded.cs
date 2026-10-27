@@ -14,6 +14,12 @@ namespace Aevareth.UI
         [SerializeField] private Sprite[] _gildedElements;
         private void ApplyGildedLayout()
         {
+            // Shared reference placements adapt inside the existing safe-area root.
+            _gildedLayout.SetReferencePlacement(_nameplate, new Rect(82, 774, 777, 156));
+            _gildedLayout.SetReferencePlacement(_collection, new Rect(32, 950, 877, 292));
+            _gildedLayout.SetReferencePlacement(_quest, new Rect(32, 1258, 877, 112));
+            _gildedLayout.SetReferencePlacement(_continueButton != null ? (RectTransform)_continueButton.transform : null,
+                new Rect(32, 1386, 877, 106));
             _gildedLayout.ApplyLayout(); ApplyHeroLayout();
             if(_collection!=null)
             {
@@ -48,7 +54,14 @@ namespace Aevareth.UI
             string objective=world.GetQuestObjective();int divider=objective.IndexOf(" — ",System.StringComparison.Ordinal);
             if(divider<0)divider=objective.IndexOf(" · ",System.StringComparison.Ordinal);
             if(_gildedQuestTitle!=null)_gildedQuestTitle.text=divider>=0?objective.Substring(0,divider):objective;
-            if(_gildedQuestGoal!=null)_gildedQuestGoal.text=divider>=0?objective.Substring(divider+3):string.Empty;
+            if(_gildedQuestGoal!=null)
+            {
+                string action=divider>=0?objective.Substring(divider+3):string.Empty;
+                int sentence=action.IndexOf(". ",System.StringComparison.Ordinal);
+                _gildedQuestGoal.text=sentence>=0?action.Substring(0,sentence+1):action;
+                _gildedQuestGoal.fontSize=_gildedQuestGoal.resizeTextMaxSize=30;
+                _gildedQuestGoal.resizeTextMinSize=28;
+            }
             int element = (int)monster.Element;
             if (_gildedElement != null && _gildedElements != null && element < _gildedElements.Length)
             { _gildedElement.sprite = _gildedElements[element]; _gildedElement.color = MapElementGraphic.ElementColor(monster.Element); }
