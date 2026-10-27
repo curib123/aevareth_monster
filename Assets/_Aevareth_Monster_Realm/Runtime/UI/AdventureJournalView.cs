@@ -53,7 +53,7 @@ namespace Aevareth.UI
                 {
                     // Reduce 95 campaign entries to the current world's main story.
                     // Optional investigations remain in the explicit Side quests tab.
-                    if(quest==null||quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
+                    if(quest==null||!string.IsNullOrEmpty(quest.MapId)&&quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
                     int completed=0;AdventureActivity next=null;
                     foreach(var id in quest.ActivityIds){if(_session.IsAdventureComplete(id))completed++;else if(next==null)next=_catalog.FindActivity(id);}
                     var face=Row("JournalQuest_"+quest.Id,index++,QuestRowHeight);
