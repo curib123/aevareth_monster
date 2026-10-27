@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_dawnspire_sanctuary",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "08_Light.ogg",
+  "oggSha256": "7ef36c4000ca240d3498557ee19114946293784033c2527799f3a3e8f068359d",
+  "durationSeconds": 41.94174603174603,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -16.05,
+  "truePeakDbtp": -6.23,
+  "catalogGain": 0.4492623246702934,
+  "effectiveLufsI": -23,
+  "bpm": 103,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

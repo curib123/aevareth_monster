@@ -25,8 +25,12 @@ namespace Aevareth.UI
         {
             if (!Application.isPlaying || _instance == null || string.IsNullOrEmpty(id)) return;
             if (id.StartsWith("sfx_", System.StringComparison.Ordinal))
-            { if(_instance._sfx!=null && _instance._sfx.Play(id))_instance._audio?.SuppressIncidental(); }
-            else _instance._audio?.Play(id);
+            {
+                // A semantic event does not fall back to a raw click when its quiet cue is rate-limited.
+                _instance._audio?.SuppressIncidental();_instance._sfx?.Play(id);
+            }
+            else if(_instance._audio!=null && _instance._audio.TryPlay(id) && _instance._audio.PlayingResult)
+                _instance._sfx?.ProtectExternalResult(_instance._audio.CurrentCueSeconds);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

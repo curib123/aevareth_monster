@@ -9,6 +9,38 @@ namespace Aevareth.UI
     public sealed class MusicContextResolver
     {
         public const string FirstJourney = "score_first_journey_8s";
+        public readonly struct Transition
+        {
+            public readonly float FadeOutSeconds, FadeInSeconds;
+            public Transition(float fadeOutSeconds, float fadeInSeconds)
+            { FadeOutSeconds = fadeOutSeconds; FadeInSeconds = fadeInSeconds; }
+        }
+
+        /// <summary>Brief context-sensitive handoffs, never simultaneous unrelated melodies or bar waits.</summary>
+        public static Transition TransitionFor(string cueId, GameMusicCatalog.Cue metadata = null)
+        {
+            if (string.IsNullOrEmpty(cueId)) return new Transition(.45f, 0f);
+            if (cueId == FirstJourney) return new Transition(.12f, .18f);
+            float outgoing = .3f, incoming = .5f;
+            if (cueId.StartsWith("bgm_battle_", StringComparison.Ordinal)) { outgoing = .22f; incoming = .42f; }
+            else if (cueId == "bgm_epilogue_concord_homecoming") { outgoing = .5f; incoming = .75f; }
+            else if (cueId == "bgm_home_lanternrest" || cueId.StartsWith("bgm_world_", StringComparison.Ordinal))
+            { outgoing = .4f; incoming = .7f; }
+            float total = outgoing + incoming;
+            float authored = metadata != null ? metadata.transitionSeconds : 0f;
+            if (float.IsNaN(authored) || float.IsInfinity(authored)) authored = 0f;
+            if (authored <= 0f && metadata != null && metadata.bpm > 0f && !float.IsInfinity(metadata.bpm))
+            {
+                int unit = metadata.beatUnit == 2 || metadata.beatUnit == 8 || metadata.beatUnit == 16 ? metadata.beatUnit : 4;
+                authored = Mathf.Clamp(90f / metadata.bpm * (4f / unit), .6f, 1.2f);
+            }
+            if (authored > 0f)
+            {
+                float ratio = Mathf.Clamp(authored, .3f, 2f) / total;
+                outgoing *= ratio; incoming *= ratio;
+            }
+            return new Transition(outgoing, incoming);
+        }
         public readonly struct Context
         {
             public readonly string CueId;

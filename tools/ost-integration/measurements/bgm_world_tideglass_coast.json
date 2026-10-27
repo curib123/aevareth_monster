@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_tideglass_coast",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "04_Water.ogg",
+  "oggSha256": "0c33d24596932e66cf09ce6bc91b8e1f6d0761db7a7f36d7fa76f07d0084d639",
+  "durationSeconds": 43.2,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -18.76,
+  "truePeakDbtp": -8.47,
+  "catalogGain": 0.6137620051647943,
+  "effectiveLufsI": -23,
+  "bpm": 100,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

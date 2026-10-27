@@ -1,5 +1,11 @@
 # Aevareth original music sources
 
+The active soundtrack is now maintained by [the supplied OST workflow](../ost-integration/README.md).
+This earlier renderer exports to ignored `AudioProduction/LegacyMusicCandidates/`
+and cannot overwrite the preferred recordings or active catalog. Its retained
+measurements describe the earlier delivery, not the current soundtrack.
+
+
 `sessions/` contains the original editable compositions in both Standard MIDI and
 JSON. `compose_music.py` defines the modal phrases, harmony, orchestration,
 microtiming, chamber reflections, mastering and Vorbis exports. No existing song,

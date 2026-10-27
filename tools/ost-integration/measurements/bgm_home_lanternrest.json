@@ -1,0 +1,17 @@
+{
+  "id": "bgm_home_lanternrest",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "01_Home.ogg",
+  "oggSha256": "98b47975c471942bb7a537081bde40a6e34d2c38db900339bc74f3c62fc69436",
+  "durationSeconds": 40.754716553287984,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -19.25,
+  "truePeakDbtp": -8.81,
+  "catalogGain": 0.6493816315762113,
+  "effectiveLufsI": -23,
+  "bpm": 106,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

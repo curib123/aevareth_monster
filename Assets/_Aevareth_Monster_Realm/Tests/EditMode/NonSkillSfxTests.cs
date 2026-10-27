@@ -113,6 +113,39 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void PositiveAndExternalResultsProtectAgainstLaterIncidentalTails()
+        {
+            var policy = new NonSkillSfxVoicePolicy(6);
+            Assert.That(policy.TryAcquire("quest", 2, .6f, .9f, 1f, out _), Is.True);
+            Assert.That(policy.TryAcquire("modal", 0, .2f, .2f, 1.1f, out _), Is.False);
+            Assert.That(policy.TryAcquire("page", 0, .2f, .2f, 1.36f, out _), Is.True);
+            policy.ProtectResult(2f, .5f);
+            Assert.That(policy.TryAcquire("step", 0, .14f, .75f, 2.2f, out _), Is.False);
+            Assert.That(policy.TryAcquire("step", 0, .14f, .75f, 2.51f, out _), Is.True);
+        }
+
+        [Test]
+        public void ExternalResultGuardRetainsIndependentUiAndWorldVolumeSilence()
+        {
+            _root = new GameObject("Isolated non-skill mix");
+            var player = _root.AddComponent<NonSkillSfxPlayer>();
+            player.Configure();
+            player.ProtectExternalResult(.35f);
+            Assert.That(player.Play("sfx_ui_focus"), Is.False);
+            player.StopAll();
+            AevarethUiPreferences.WorldSfxVolume = 0f;
+            Assert.That(player.Play("sfx_world_step_soft"), Is.False);
+            Assert.That(AevarethUiPreferences.UiVolume, Is.EqualTo(1f));
+            AevarethUiPreferences.UiVolume = 0f;
+            Assert.That(player.Play("sfx_ui_focus"), Is.False);
+            AevarethUiPreferences.Muted = true;
+            player.ProtectExternalResult();
+            Assert.That(player.Play("sfx_quest_claim"), Is.False);
+            foreach(var voice in _root.GetComponentsInChildren<AudioSource>())
+                Assert.That(voice.clip, Is.Null);
+        }
+
+        [Test]
         public void CatalogHasThirtyThreeUniqueExistingMonoPcmClips()
         {
             var json = Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource);

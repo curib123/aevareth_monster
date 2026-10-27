@@ -1,0 +1,17 @@
+{
+  "id": "bgm_battle_wild",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "12_Battle.ogg",
+  "oggSha256": "6b1741bc84c3e567b49e8abfcb8fe7ad2856ed787f70568f9e83ef35625fc925",
+  "durationSeconds": 39.452063492063495,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -16.45,
+  "truePeakDbtp": -3.02,
+  "catalogGain": 0.4704354057259761,
+  "effectiveLufsI": -23,
+  "bpm": 146,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 0.65
+}

@@ -15,7 +15,8 @@ import tinysoundfont
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / 'AudioProduction'
 SOURCE = ROOT / 'tools/audio-production/sessions'
-DEST = ROOT / 'Assets/_Aevareth_Monster_Realm/Resources/Aevareth/Audio/Music'
+# Legacy arrangements remain reproducible without overwriting the user's preferred active OST.
+DEST = WORK / 'LegacyMusicCandidates/Music'
 RATE = 48000
 SOUNDFONT = WORK / 'GeneralUser-GS/GeneralUser-GS.sf2'
 MODES = {'dorian':[0,2,3,5,7,9,10], 'minor':[0,2,3,5,7,8,10],

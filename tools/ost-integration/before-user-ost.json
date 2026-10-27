@@ -1,0 +1,191 @@
+{
+  "sourceCommit": "69d1bbf",
+  "cues": [
+    {
+      "id": "bgm_atlas_ten_seals",
+      "sha256": "41d806e0b0ba93502388f78a23b3dbed5e94cc8a8e494908a6a1e51dd007deb9",
+      "bytes": 1692928,
+      "metaSha256": "e6173db63da67d55b571db0eb7a4201f9fd801a7691a2afdd9f1d797d22603eb"
+    },
+    {
+      "id": "bgm_battle_concord_tower",
+      "sha256": "435b4ba4aaad50b0aa6c23663876778382471957d7de44dfb2e02614d3efc6d7",
+      "bytes": 1875798,
+      "metaSha256": "cefbad805ae13d5ab8a89d6a71d4f6069cdc046437120b2d380b97253e6b2bbc"
+    },
+    {
+      "id": "bgm_battle_guardian",
+      "sha256": "517e95811dde16adc28966bf1c9e1bce0ed27995b4e332884f789fd2a3c17ef5",
+      "bytes": 2087454,
+      "metaSha256": "905598b09eb8e618ad85634a7b90b6bddc83ec1a2c05f0b0efaee9782b3bdfc8"
+    },
+    {
+      "id": "bgm_battle_legendary",
+      "sha256": "bbc949dcd8dc17902c2a458694d0a008f15821e13cada20fa7bd2d309767bdc1",
+      "bytes": 1826212,
+      "metaSha256": "c9510aac813c91013457308f3e9ab07e2c089b06a99f540806462c53de6664a9"
+    },
+    {
+      "id": "bgm_battle_trainer",
+      "sha256": "ad29bced6d4e851430d5df93974d41750c17265297c98da4fb5e8c708b5740fe",
+      "bytes": 1686696,
+      "metaSha256": "c1de2e56f875c76731540ab23ed6610f3395a3fe5341e74a52f4347684637802"
+    },
+    {
+      "id": "bgm_battle_unanswered_star",
+      "sha256": "8bc0b13e419e2ee7fd45cfb1c3c15e6f018b1604dced597511f719a9eb0fa0fd",
+      "bytes": 2594995,
+      "metaSha256": "9b7e92e5b044c9b1c0996ecc285d5760eed8996fd28313edc0a41eef2b81b094"
+    },
+    {
+      "id": "bgm_battle_wild",
+      "sha256": "96c433d56ffdf5a8c79c6deec4ec741e71dbc4fafd30a23fa3fe87396c28b3a7",
+      "bytes": 1778054,
+      "metaSha256": "4b714bddb6c8fa4fa6ac018f43344031e49016a0a8b4ae98d9f98c3c302987c2"
+    },
+    {
+      "id": "bgm_character_oath",
+      "sha256": "32395d9c6fb2d009db4f5dd06de25838ec9920298655722d264876dc1ebff816",
+      "bytes": 1498273,
+      "metaSha256": "85f0cc12ee99389a1b0e7292e9db1c775cc0c600295f550f063253f2140f30a6"
+    },
+    {
+      "id": "bgm_codex_pages_of_concord",
+      "sha256": "abcced16c05ac41078bc12ed5ee0e10a5885b9391e4178598f92fab277430432",
+      "bytes": 1508467,
+      "metaSha256": "888199f69b2d17201be3a37e9f712e77554e784feb4bbdb6291ce936ed313adf"
+    },
+    {
+      "id": "bgm_concord_tower_hall",
+      "sha256": "3978594ef05510b67142dd6b98550f514100cd4299fd7b564f63d585b316b626",
+      "bytes": 1776270,
+      "metaSha256": "ab8c861d4c653080285c31a09cebdc26dadaef7097e4c7e919ee644fc9036f32"
+    },
+    {
+      "id": "bgm_credits_lanterns_return",
+      "sha256": "5fc7ef50d063313cb132ae4de7f11ad905cd430effa3f9b033bd82b02b67f643",
+      "bytes": 2162926,
+      "metaSha256": "0ff67a87177cd8dc8ecb699d7129d4f48b337fe062bc5d91c045381eaf14de27"
+    },
+    {
+      "id": "bgm_epilogue_concord_homecoming",
+      "sha256": "5af44c2e6c4d21abecb079078f3f81ba0a649f701a1c0a10af434f7feb76a341",
+      "bytes": 2147953,
+      "metaSha256": "a7ab1c237c12d2dda48826c71e3a94f21ab9e81384d72f3aa8a06b595a208d2c"
+    },
+    {
+      "id": "bgm_home_lanternrest",
+      "sha256": "60dd89d9c2a7dc18f677e61e08386238b83e3133984f9a7ee7c9a7fcbbd9968c",
+      "bytes": 2084624,
+      "metaSha256": "47bc1568e3d4ad12ba020639fa2000f61dd7a88655e797135a08bf146c4697be"
+    },
+    {
+      "id": "bgm_loading_lantern_hum",
+      "sha256": "20866f6b91a5b614d621fb3d8568f8ed17457ca15de9630e91a95adb1e14f1ee",
+      "bytes": 452203,
+      "metaSha256": "9f2ec1fe1e029b82ebd88e0da370c4a0558ee255cf19013751f6baeb5d431871"
+    },
+    {
+      "id": "bgm_starter_first_bond",
+      "sha256": "d94656ec7ce24eb8cc115090871077eecaaef969dabbd2a5b7e20f4bfeb9b95b",
+      "bytes": 1722982,
+      "metaSha256": "4656d15a705f31359aa2dc948f381462e87f3bdf024e2fd4f3666e9c0854a027"
+    },
+    {
+      "id": "bgm_title_lanterns_at_dawn",
+      "sha256": "80e98f41bc546cdb38a9306507966451e5c09ac43a9f02d22e94320edd16fdf2",
+      "bytes": 1805842,
+      "metaSha256": "486746fdc30061ef83875c524b03ff6044fad3458d5cfe50e1298c8fc3b244ab"
+    },
+    {
+      "id": "bgm_world_astral_reverie",
+      "sha256": "042ba8a33db22244c947dc597aaef050d07760898c0bced84cd1ea1a6e73faf3",
+      "bytes": 1972026,
+      "metaSha256": "3f9ad4bfe0fa13445a3cb7af861f0280e58de68109f1eefed6525b56b68e3c27"
+    },
+    {
+      "id": "bgm_world_dawnspire_sanctuary",
+      "sha256": "51bf21b4f3050eb04da746f62c038bd525531c63d7eb6803c6c0035ebde0e1ef",
+      "bytes": 1856090,
+      "metaSha256": "0511bedaa9c603d76f35f07a4ed50e06ca29364aa7d75c4b25c77033231ca457"
+    },
+    {
+      "id": "bgm_world_emberfall_peaks",
+      "sha256": "1fb28b2ab9042816433d675aee0e2a56a1226149e82662a2ab4ecf9d387d6ec9",
+      "bytes": 1810976,
+      "metaSha256": "036c737c3796c7f0a1047d8f498104e24188c0fe1f08953b3a6c7757b07dc2a8"
+    },
+    {
+      "id": "bgm_world_frostveil_expanse",
+      "sha256": "623aac6daa3c753afecc2b8c0dda94f6288a024887666bbfb4d2830728e84d23",
+      "bytes": 1747736,
+      "metaSha256": "4642a948cdf1b2c10d48b4ba1020b4236c51d06c9eb69559bbd84db66fe58304"
+    },
+    {
+      "id": "bgm_world_stormforge_reach",
+      "sha256": "1fc16a286eecbce76441fcd914de7657e96e66ffce67dd611fe45ed387a34335",
+      "bytes": 1837177,
+      "metaSha256": "dd7ca6574a9512defd674a013ccaff654d5e1f2a26425438b8bdc167480772e2"
+    },
+    {
+      "id": "bgm_world_tideglass_coast",
+      "sha256": "ccf6ea004982904e093c8c3a241d514a6a42d768cfc2b2da7a4fc139efca36fe",
+      "bytes": 1939995,
+      "metaSha256": "f85df828a3372ed822988acac5fa56add68613093ed5918289a0a7f2f88d3e31"
+    },
+    {
+      "id": "bgm_world_umbral_hollow",
+      "sha256": "8b9390581536c80032b82200096921cd467f1006b11296c4782380b45584b311",
+      "bytes": 1701662,
+      "metaSha256": "132aaa448758df0657b4a72e794e58af7c626561ee278b5b5d23d91bb2382ede"
+    },
+    {
+      "id": "bgm_world_venomfen_marsh",
+      "sha256": "9b46870985e1faf45b7a3e8e97e5f14ae4c2afc74f73d957192bcb52de4af421",
+      "bytes": 1872004,
+      "metaSha256": "a8eb31280601c25f597cfc0404c55ef1d7eeb93af993cd7041c25b7661b2915b"
+    },
+    {
+      "id": "bgm_world_verdant_reach",
+      "sha256": "9b8158745f06a9d1753e83e2e964bcbecd46010d5d7a9eb9873558a980297362",
+      "bytes": 1734501,
+      "metaSha256": "b834b1d791bdd436c07e5bed46786ebaffa39664dad0e9642e3a6b1ebe898e31"
+    },
+    {
+      "id": "bgm_world_zephyr_heights",
+      "sha256": "2ea97cb86e60d858b4ed1f16c97bcac9f80022b0dcb8578731dfaaf35767bd81",
+      "bytes": 1731875,
+      "metaSha256": "6953c8abdcf0c1dd94991bb9b1ef999a664681220ae95f37c36d72e1c14a5440"
+    },
+    {
+      "id": "score_first_journey_8s",
+      "sha256": "add3dcd1f779591c7774be5c79dcf755fec7872e6f59bc9347368e72e009dd54",
+      "bytes": 104011,
+      "metaSha256": "e6683b23fb63f6d5273b0536d009d949506673be379f7c68c5adc86ed11c89e6"
+    },
+    {
+      "id": "stinger_battle_defeat",
+      "sha256": "b83a87da050f83dc3f7f8329f90d6c65a3b2eb9e0c0b334d1ec1e8d9dc2f0d21",
+      "bytes": 60337,
+      "metaSha256": "4b414185bc6231a044581be889ad4a07dfe1c002dac0900a92e94b18eae44386"
+    },
+    {
+      "id": "stinger_battle_entry",
+      "sha256": "1acf94f6edc37b4ac7c2b24994d322747e40f8f017e1a4b0c0b65539770f3aba",
+      "bytes": 28399,
+      "metaSha256": "45928e26a7eb3c0c5795a85459b6bb22bd6bb3717a36187ef38ec64f07498756"
+    },
+    {
+      "id": "stinger_battle_victory",
+      "sha256": "b2656f5db3b95fbec0b60c6150759e2dff33b2258f92159522b7ce97ac3fab0e",
+      "bytes": 56305,
+      "metaSha256": "b443d64a840065d7779af689a7a49bb8634c388392f678d3d6b2f206f0cf76c7"
+    },
+    {
+      "id": "stinger_realm_unlock",
+      "sha256": "d494734da86d8258aae92d9f2c9bcb4b0f9d3e6e67404afe858568c55bb7dba6",
+      "bytes": 54646,
+      "metaSha256": "248fcabd3a827b93f2e2f23d606f47a92aef0c80470f6456e5b9fd937d1baade"
+    }
+  ]
+}

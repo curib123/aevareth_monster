@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_venomfen_marsh",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "10_Poison.ogg",
+  "oggSha256": "acb1fa09a2817bc5ecec0f6330496c2588778a1398f4e37ee116220388a07440",
+  "durationSeconds": 36.22641723356009,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -19.78,
+  "truePeakDbtp": -8.36,
+  "catalogGain": 0.6902398038402421,
+  "effectiveLufsI": -23,
+  "bpm": 106,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 1.35
+}

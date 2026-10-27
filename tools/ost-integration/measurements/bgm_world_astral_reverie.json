@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_astral_reverie",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "11_Psychic.ogg",
+  "oggSha256": "8efccb45be3f690c17e29b5a00b8bde4dceff840a7956c2cf2f51e0660f58daf",
+  "durationSeconds": 37.64705215419501,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -18.24,
+  "truePeakDbtp": -6.35,
+  "catalogGain": 0.578096047405718,
+  "effectiveLufsI": -23,
+  "bpm": 102,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 1.35
+}

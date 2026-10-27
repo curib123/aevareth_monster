@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_frostveil_expanse",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "05_Ice.ogg",
+  "oggSha256": "b7ea0e5157890e5ac491ea48cddd8da18ac5e621b4df38225003449a0e1b59c4",
+  "durationSeconds": 40.85106575963719,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -20.21,
+  "truePeakDbtp": -7.19,
+  "catalogGain": 0.7252704780912472,
+  "effectiveLufsI": -23,
+  "bpm": 94,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 1.35
+}

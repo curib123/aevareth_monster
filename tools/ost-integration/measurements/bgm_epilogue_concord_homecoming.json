@@ -1,0 +1,28 @@
+{
+  "id": "bgm_epilogue_concord_homecoming",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "01_Home.mid",
+  "oggSha256": "913bd66c142920559bb1e38edc0b33329311606cbbb7688f13d02bde31710b4b",
+  "durationSeconds": 66.66666666666667,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -22.96,
+  "truePeakDbtp": -10.36,
+  "masterGainDb": 9.450000000000003,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_epilogue_concord_homecoming.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__05.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__06.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_epilogue_concord_homecoming__07.wav"
+  ],
+  "bpm": 108,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

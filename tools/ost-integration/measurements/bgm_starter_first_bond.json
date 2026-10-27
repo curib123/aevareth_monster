@@ -1,0 +1,28 @@
+{
+  "id": "bgm_starter_first_bond",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "02_Nature.mid",
+  "oggSha256": "43b5f8bc469e369c49a38aaa12778496d34c4ff0d1545e531ab2ffbadaaa54d9",
+  "durationSeconds": 51.4285625,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -22.97,
+  "truePeakDbtp": -10.6,
+  "masterGainDb": 14.18,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_starter_first_bond.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__05.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__06.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_starter_first_bond__07.wav"
+  ],
+  "bpm": 112,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

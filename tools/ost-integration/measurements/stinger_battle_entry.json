@@ -1,0 +1,26 @@
+{
+  "id": "stinger_battle_entry",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "12_Battle.mid",
+  "oggSha256": "801531977e4a6772526d997a7870ed6ffb2670a031c3375177e58d8423a136f2",
+  "durationSeconds": 2.2,
+  "sampleRate": 48000,
+  "loop": false,
+  "lufsI": -21.0,
+  "truePeakDbtp": -10.45,
+  "masterGainDb": 21.28,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\stinger_battle_entry.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_entry__05.wav"
+  ],
+  "bpm": 146,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 0.3
+}

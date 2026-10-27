@@ -1,0 +1,28 @@
+{
+  "id": "bgm_battle_concord_tower",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "12_Battle.mid",
+  "oggSha256": "0eaeb72f0b4a27fc809ff26f01e47354c4ae0da4a26aabcb57ee41385c6f5b70",
+  "durationSeconds": 64.864875,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -23.04,
+  "truePeakDbtp": -11.62,
+  "masterGainDb": 14.770000000000003,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_battle_concord_tower.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__05.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__06.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_concord_tower__07.wav"
+  ],
+  "bpm": 148,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 0.65
+}

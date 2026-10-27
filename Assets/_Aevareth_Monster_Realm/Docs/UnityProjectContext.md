@@ -22,6 +22,33 @@ Before replacing an Editor scene with `OpenSceneMode.Single`, retain stable asse
 Continue using explicit builders only in disposable projects with the validation save identity; never overwrite an unsaved active main scene or use real player saves. Final evidence: `Logs/AuditFixes/2026-10-27/`; durable details: `docs/gameplay-story-audit.md` and `docs/android-release.md`. Earlier red/partial runs are retained as historical evidence. No physical Android device was connected; device installation/upgrade/touch/FPS/thermals, subjective audio and a human 63–84-hour campaign are not certified.
 <!-- audit-fixes-delivery:end -->
 
+## Preferred supplied OST and mix, 2026-10-27
+
+The supplied Aevareth_OST_Unity_Game_Ready.zip now defines the preferred soundtrack.
+Twelve original OGGs map exactly to Home, ten worlds and ordinary Battle without
+byte changes; nineteen other slots use matching supplied-MIDI-derived arrangements.
+All31 cue IDs/resource paths/GUIDs remain stable; the current library is22m42.087s /
+22.18MiB source. Per-cue gain matches -23LUFS; the importer retains48k player output.
+Do not rebuild the older soundtrack over these assets: its renderer now writes
+only ignored AudioProduction/LegacyMusicCandidates. Use tools/ost-integration for
+current sources; original alternatives/archive/masters remain retained locally.
+
+Music handoffs fade outgoing before starting incoming, preserving the first phrase,
+identical requests, overlays and quick reversions. Tempo metadata is quarter-note
+BPM; meter and total transitionSeconds are explicit, with no gameplay bar wait.
+The8s prologue/Continue contract and read-only state authority remain unchanged.
+Short organic33non-skill cues replace tuned arpeggios. Six fixed voices share
+headroom and protect meaningful results; existing17UI files are unchanged but
+artistically calibrated at playback, with click repetition suppression. Refresh
+SFX preferences at event admission as well as lifecycle/preference events so
+preview hosts and direct key writes cannot use stale cached volume.
+
+Verification:151/151EditMode,14/14native,zero failures/skips; all4,125protected
+inputs/metadata including1,278monster files unchanged. No scene/gameplay/schema
+change, new APK, human/device listening or performance certification is implied.
+See docs/game-audio.md, docs/ost-integration-production.md and
+Logs/OSTRefinement/2026-10-27/. This supersedes the original music slate below.
+
 ## Music and non-skill audio, 2026-10-27
 
 The existing persistent AevarethUiRuntime owns the old UI voice, two lazy-loaded

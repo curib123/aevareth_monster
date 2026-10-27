@@ -46,6 +46,80 @@ namespace Aevareth.Tests.PlayMode
             .GetMethod("StartCue", BindingFlags.Instance | BindingFlags.NonPublic)
             .Invoke(_director, new object[] { new GameMusicCatalog.Cue { id = id, loop = true, gain = 1f }, clip });
 
+        private void AdvanceMusic(float seconds) => typeof(AevarethAudioDirector)
+            .GetMethod("AdvanceMix", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_director, new object[] { seconds });
+
+        [Test] public void DifferentMelodiesHandoffSmoothlyWithoutAudibleOverlapOrEatingTheOpening()
+        {
+            AevarethUiPreferences.Muted = false; AevarethUiPreferences.MusicVolume = 1f;
+            _director.enabled = false; // Deterministic envelope steps; no competing frame clock.
+            Begin("first", _first); AdvanceMusic(1f);
+            var voices = _host.GetComponentsInChildren<AudioSource>();
+            var outgoing = voices[0].clip == _first ? voices[0] : voices[1];
+            var incoming = outgoing == voices[0] ? voices[1] : voices[0];
+            Assert.That(outgoing.volume, Is.EqualTo(1f));
+            Begin("second", _second);
+            Assert.That(incoming.clip, Is.SameAs(_second));
+            Assert.That(incoming.isPlaying, Is.False, "The new opening must wait for outgoing attenuation.");
+            Begin("superseded", _second); Begin("second", _second);
+            Assert.That(outgoing.volume, Is.EqualTo(1f), "Rapid replacement must touch only the silent armed voice.");
+            float priorOutgoing = outgoing.volume, priorIncoming = incoming.volume;
+            for (int sample = 0; sample < 100; sample++)
+            {
+                AdvanceMusic(.01f);
+                Assert.That(outgoing.volume, Is.InRange(0f, 1f));
+                Assert.That(incoming.volume, Is.InRange(0f, 1f));
+                Assert.That(Mathf.Abs(outgoing.volume - priorOutgoing), Is.LessThan(.08f));
+                Assert.That(Mathf.Abs(incoming.volume - priorIncoming), Is.LessThan(.08f));
+                Assert.That(outgoing.volume > .0001f && incoming.volume > .0001f, Is.False,
+                    "Unrelated foreground melodies must never overlap during their handoff.");
+                if (outgoing.volume > 0f) Assert.That(incoming.isPlaying, Is.False);
+                priorOutgoing = outgoing.volume; priorIncoming = incoming.volume;
+            }
+            Assert.That(outgoing.clip, Is.Null);
+            Assert.That(incoming.isPlaying, Is.True);
+            Assert.That(incoming.volume, Is.EqualTo(1f));
+        }
+
+        [Test] public void FocusLossFreezesAnArmedHandoffAndRapidReversionKeepsThePlayingVoice()
+        {
+            AevarethUiPreferences.Muted = false; AevarethUiPreferences.MusicVolume = 1f;
+            _director.enabled = false;
+            Begin("first", _first); AdvanceMusic(1f);
+            var firstVoice = System.Array.Find(_host.GetComponentsInChildren<AudioSource>(), source => source.clip == _first);
+            Begin("second", _second); AdvanceMusic(.1f);
+            float before = firstVoice.volume;
+            _director.SendMessage("OnApplicationFocus", false);
+            AdvanceMusic(2f);
+            Assert.That(firstVoice.volume, Is.EqualTo(before));
+            Assert.That(firstVoice.isPlaying, Is.False);
+            _director.RequestCue("first");
+            _director.SendMessage("OnApplicationFocus", true);
+            AdvanceMusic(1f);
+            Assert.That(_director.CurrentCueId, Is.EqualTo("first"));
+            Assert.That(firstVoice.clip, Is.SameAs(_first));
+            Assert.That(firstVoice.volume, Is.EqualTo(1f));
+            foreach (var voice in _host.GetComponentsInChildren<AudioSource>())
+                if (voice != firstVoice) Assert.That(voice.clip, Is.Null, "The superseded silent opening is retired.");
+        }
+
+        [UnityTest] public IEnumerator PendingMissingLoadCannotReplaceTheLatestResidentCue()
+        {
+            Begin("first", _first);
+            yield return new WaitForSecondsRealtime(.1f);
+            var firstVoice = System.Array.Find(_host.GetComponentsInChildren<AudioSource>(), source => source.clip == _first);
+            _director.SendMessage("OnApplicationFocus", false);
+            _director.RequestCue("missing-clip");
+            yield return null;
+            _director.RequestCue("first");
+            _director.SendMessage("OnApplicationFocus", true);
+            yield return new WaitForSecondsRealtime(.6f);
+            Assert.That(_director.CurrentCueId, Is.EqualTo("first"));
+            Assert.That(_director.RequestedCueId, Is.EqualTo("first"));
+            Assert.That(firstVoice.clip, Is.SameAs(_first));
+            Assert.That(_host.GetComponentsInChildren<AudioSource>().Length, Is.EqualTo(2));
+        }
+
         [UnityTest] public IEnumerator CrossfadeHasTwoVoicesAndIdenticalRequestPreservesPlayhead()
         {
             Begin("first", _first); yield return new WaitForSecondsRealtime(.15f);

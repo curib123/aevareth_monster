@@ -1,0 +1,17 @@
+{
+  "id": "bgm_world_zephyr_heights",
+  "sourceKind": "supplied-ogg-byte-identical",
+  "sourceFile": "09_Air.ogg",
+  "oggSha256": "2f0b13ba76d5e0f9059eddd3a55500be8eec9bfe53920754802389e4a436c055",
+  "durationSeconds": 36.61015873015873,
+  "sampleRate": 44100,
+  "loop": true,
+  "lufsI": -16.61,
+  "truePeakDbtp": -7.05,
+  "catalogGain": 0.47918145290822367,
+  "effectiveLufsI": -23,
+  "bpm": 118,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

@@ -1,5 +1,67 @@
 # Music and non-skill audio delivery
 
+## Preferred supplied OST and sound polish, 27 October 2026
+
+This section supersedes the initial soundtrack description below. The preferred
+Aevareth_OST_Unity_Game_Ready.zip recordings now fill Home, all ten world slots
+and ordinary Battle. All twelve OGG payloads are byte-for-byte identical to the
+supplied archive, retaining their melodies, arrangements and 36-45 second loops.
+Their source loudness varied by about 4.4 LU; per-cue catalog attenuation matches
+the beds to -23 LUFS without another lossy encoding. The existing importer
+provides 48 kHz player output from those 44.1 kHz source recordings.
+
+Nineteen remaining menu, special-battle, story and reserve slots use matching
+arrangements derived from the supplied MIDI material. The current music library
+is 31 cues / 26 loops, 22m42.087s and 22.18 MiB of OGG source. All cue IDs,
+Resources keys and existing metadata/GUIDs remain intact. See the exact mapping,
+source material, rights disclosures and measurements in
+[the production record](ost-integration-production.md) and
+[reproduction sources](../tools/ost-integration/README.md).
+
+Different melodies now use an outgoing-then-incoming smooth handoff rather than
+playing over one another. The incoming first phrase starts when it can be heard;
+rapid superseded requests replace silent armed voices. Identical cues, overlays
+and quick reversions preserve playheads. Catalog tempo is quarter-note BPM with
+explicit meter and total transition duration; gameplay never waits for a bar.
+The prologue remains eight seconds, and Continue still stops its score immediately.
+
+All 33 non-skill effects were shortened and reshaped into restrained paper,
+cloth, damped wood and soft inharmonic metal, avoiding musical arpeggios that
+clash with the new beds. Navigation active-window levels are about -37 to -35
+dBFS at default controls; meaningful feedback is about -32 to -28 dBFS. Travel
+steps are much quieter and rate-limited. A bounded six-voice pool shares headroom
+and ducks incidental tails under actual results. Existing 17 UI files remain
+unchanged; playback uses calibrated .35 ordinary / .32 result gains under the
+unchanged user UI preference, with a short repeated-click guard. Successful
+legacy results protect both layers, and a rate-limited semantic event never
+falls back to a competing raw click. Event-boundary preference refresh also
+honors explicit preview hosts and legacy direct-key changes.
+
+Original music/effect alternatives and the entire supplied archive remain in
+ignored AudioProduction/ backups. The old tools/audio-production renderer now
+exports only to ignored LegacyMusicCandidates, preventing accidental replacement
+of the preferred active OST; its older reports are historical.
+
+Current verification: 151/151 focused EditMode and 14/14 native checks passed,
+zero failures/skips/inconclusive cases, Unity exit 0. Coverage includes exact12
+payload/mapping checks, all31 imports, meter/gain metadata, bounded nonoverlapping
+envelopes, rapid requests/reversion/stale loads, pause/focus/master mute, live
+Home/atlas/field/settings, feedback priority/volume and existing battle save/
+restart and introduction Continue flows. Tests use the isolated validation
+identity and saved-scene asset preparation, not player saves or the active main
+scene. The initial new assertion used an unsupported NUnit API; after its
+correction, a test exposed stale cached SFX gain in explicit preview hosts.
+Refreshing at admission fixed that behavior. Both rejected runs are retained.
+
+All 4,125 protected files/metadata, including 1,278 canonical monster files,
+original UI/skill audio and existing GUIDs, are unchanged. No scenes, gameplay,
+world IDs, packages or save schema changed. Evidence is under
+Logs/OSTRefinement/2026-10-27/. These checks establish source integrity and native
+functional behavior; they do not certify human musical taste, physical-phone
+listening, imported Android loop seams/mix/streaming performance or a new APK.
+
+## Initial audio delivery (historical)
+
 Delivered 27 October 2026 on the existing Unity/uGUI presentation architecture.
 The supplied master plan was treated as a proposal; the user's explicit request
 authorized implementation. Its old 47.2-second unskippable story was superseded

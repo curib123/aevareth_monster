@@ -130,5 +130,38 @@ namespace Aevareth.Tests.EditMode
             Assert.That(invalid.Find("bad"), Is.Null);
             Assert.That(invalid.LoadAsync("missing"), Is.Null);
         }
+
+        [Test] public void LegacyCatalogAndOptionalTempoMetadataHaveSafeTransitionDefaults()
+        {
+            var legacy = GameMusicCatalog.Parse("{\"cues\":[{\"id\":\"old\",\"resource\":\"Aevareth/Audio/Music/old\"}]}").Find("old");
+            Assert.That(legacy.bpm, Is.Zero);
+            Assert.That(legacy.beatsPerBar, Is.EqualTo(4));
+            Assert.That(legacy.beatUnit, Is.EqualTo(4));
+            var bad = GameMusicCatalog.Parse("{\"cues\":[{\"id\":\"bad\",\"resource\":\"Aevareth/Audio/Music/bad\",\"bpm\":-8,\"beatsPerBar\":0,\"beatUnit\":3,\"transitionSeconds\":-2}]}").Find("bad");
+            Assert.That(bad.bpm, Is.Zero); Assert.That(bad.beatsPerBar, Is.EqualTo(4));
+            Assert.That(bad.beatUnit, Is.EqualTo(4)); Assert.That(bad.transitionSeconds, Is.Zero);
+            var authored = new GameMusicCatalog.Cue { bpm = 90, beatsPerBar = 3, beatUnit = 4, transitionSeconds = 1.2f };
+            var transition = MusicContextResolver.TransitionFor("bgm_world_tideglass_coast", authored);
+            Assert.That(transition.FadeOutSeconds + transition.FadeInSeconds, Is.EqualTo(1.2f).Within(.0001f));
+            Assert.That(transition.FadeOutSeconds, Is.GreaterThan(0f));
+            Assert.That(transition.FadeInSeconds, Is.GreaterThan(transition.FadeOutSeconds));
+            Assert.That(MusicContextResolver.TransitionFor(MusicContextResolver.FirstJourney, authored).FadeInSeconds,
+                Is.EqualTo(.18f), "The brief prologue must not wait for a long musical transition.");
+            var compound = MusicContextResolver.TransitionFor("bgm_world_tideglass_coast",
+                new GameMusicCatalog.Cue { bpm = 60f, beatsPerBar = 6, beatUnit = 8 });
+            Assert.That(compound.FadeOutSeconds + compound.FadeInSeconds, Is.EqualTo(.75f).Within(.0001f),
+                "MIDI quarter-note BPM must become eighth-note durations before sizing a 6/8 handoff.");
+        }
+
+        [Test] public void EncounterHandoffsAreQuickerThanSanctuaryAndEpilogue()
+        {
+            var battle = MusicContextResolver.TransitionFor("bgm_battle_guardian");
+            var home = MusicContextResolver.TransitionFor("bgm_home_lanternrest");
+            var epilogue = MusicContextResolver.TransitionFor("bgm_epilogue_concord_homecoming");
+            Assert.That(battle.FadeOutSeconds, Is.LessThan(home.FadeOutSeconds));
+            Assert.That(battle.FadeInSeconds, Is.LessThan(home.FadeInSeconds));
+            Assert.That(epilogue.FadeInSeconds, Is.GreaterThan(home.FadeInSeconds));
+            Assert.That(MusicContextResolver.TransitionFor("").FadeOutSeconds, Is.InRange(.3f, .7f));
+        }
     }
 }

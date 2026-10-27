@@ -1,5 +1,9 @@
 # Original music production, 2026-10-27
 
+This is the historical first soundtrack delivery. The active supplied-OST replacement
+and matching arrangements are documented in [the current production record](ost-integration-production.md).
+Original source sessions, measurements and local masters remain preserved.
+
 The soundtrack candidate contains **31 actual OGG recordings**: 26 looping beds,
 the current **eight-second** first-journey score and four event stingers. Total
 duration is **53 minutes 42.336 seconds**, occupying **47,209,417 bytes

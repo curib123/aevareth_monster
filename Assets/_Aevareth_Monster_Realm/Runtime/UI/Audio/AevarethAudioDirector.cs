@@ -13,13 +13,15 @@ namespace Aevareth.UI
         private readonly float[] _weights = new float[2];
         private readonly float[] _fromWeights = new float[2];
         private readonly float[] _gains = new float[2];
+        private readonly bool[] _started = new bool[2];
         private GameMusicCatalog _catalog;
         private MusicContextResolver _resolver;
         private MusicContextResolver.Context _context;
         private Coroutine _loading;
         private string _requested = "";
         private int _target = -1;
-        private float _fadeClock, _fadeDuration = 1.6f, _duck = 1f, _volume, _preferenceClock;
+        private float _fadeClock, _fadeOutSeconds, _fadeInSeconds = .5f, _duck = 1f, _volume, _preferenceClock;
+        private bool _fadingOut;
         private bool _paused, _focusLost, _sourcesPaused, _muted, _observeScenes = true;
         public string RequestedCueId => _requested;
         public string CurrentCueId => _target >= 0 ? _voiceIds[_target] : "";
@@ -96,6 +98,7 @@ namespace Aevareth.UI
                     if (_voiceIds[i] == MusicContextResolver.FirstJourney)
                     {
                         _voices[i].Stop(); _voices[i].clip = null; _voiceIds[i] = null;
+                        _started[i] = false;
                         _weights[i] = 0f; _fromWeights[i] = 0f;
                         if (_target == i) _target = -1;
                     }
@@ -110,11 +113,16 @@ namespace Aevareth.UI
             cueId = cueId ?? "";
             if (_requested == cueId) return;
             _requested = cueId;
-            if (cueId.Length == 0 || _catalog.Find(cueId) == null)
-            { BeginFade(-1, .65f); return; }
+            var cue = _catalog.Find(cueId);
+            var transition = MusicContextResolver.TransitionFor(cueId, cue);
+            if (cueId.Length == 0 || cue == null)
+            { BeginHandoff(-1, transition); return; }
             for (int i = 0; i < _voices.Length; i++)
                 if (_voiceIds[i] == cueId && _voices[i].clip != null)
-                { BeginFade(i, cueId == MusicContextResolver.FirstJourney ? .2f : 1.6f); return; }
+                { BeginHandoff(i, transition); return; }
+            // Cancel an unstarted superseded melody and attenuate the old context while the stream loads.
+            // A slow load can leave silence, but can never leave a wrong-context melody at full volume.
+            BeginHandoff(-1, transition);
             // Unity requests cannot be cancelled. Serialize them and only accept the latest identity.
             if (_loading == null) _loading = StartCoroutine(LoadLatest());
         }
@@ -127,6 +135,11 @@ namespace Aevareth.UI
             {
                 string id = _requested;
                 var cue = _catalog.Find(id);
+                bool resident = false;
+                for (int i = 0; i < 2; i++)
+                    if (_voiceIds[i] == id && _voices[i].clip != null)
+                    { resident = true; break; }
+                if (resident) break; // A reverted request retains its existing voice and playhead.
                 var request = _catalog.LoadAsync(id);
                 if (request == null) break;
                 yield return request;
@@ -134,12 +147,12 @@ namespace Aevareth.UI
                 if (id != _requested)
                 { _catalog.ReleaseUnused(_voices[0].clip, _voices[1].clip, _requested); continue; }
                 var clip = request.asset as AudioClip;
-                if (clip == null) { BeginFade(-1, .65f); break; }
+                if (clip == null) { BeginHandoff(-1, MusicContextResolver.TransitionFor("")); break; }
                 // The desired bed may have reverted while a different load was in flight.
                 bool alreadyPlaying = false;
                 for (int i = 0; i < 2; i++)
                     if (_voiceIds[i] == id && _voices[i].clip != null)
-                    { BeginFade(i, 1.6f); alreadyPlaying = true; break; }
+                    { BeginHandoff(i, MusicContextResolver.TransitionFor(id, cue)); alreadyPlaying = true; break; }
                 if (alreadyPlaying) break;
                 StartCue(cue, clip);
                 break;
@@ -150,23 +163,45 @@ namespace Aevareth.UI
 
         private void StartCue(GameMusicCatalog.Cue cue, AudioClip clip)
         {
-            // A quick third request steals the quieter voice; the pool can never grow.
+            // Only an empty or silent armed voice is replaced. The audible voice fades before retirement.
             int index = _weights[0] <= _weights[1] ? 0 : 1;
             _voices[index].Stop(); _voices[index].clip = clip;
             _voices[index].loop = cue.loop; _voices[index].volume = 0f;
             _voiceIds[index] = cue.id; _gains[index] = cue.gain; _weights[index] = 0f;
-            if (cue.id == MusicContextResolver.FirstJourney && _context.StorySeconds >= 0f)
-                _voices[index].time = Mathf.Clamp(_context.StorySeconds, 0f, Mathf.Max(0f, clip.length - .02f));
-            _voices[index].Play();
-            if (_sourcesPaused) _voices[index].Pause();
-            BeginFade(index, cue.id == MusicContextResolver.FirstJourney ? .2f : 1.6f);
+            _started[index] = false;
+            BeginHandoff(index, MusicContextResolver.TransitionFor(cue.id, cue));
             _catalog.ReleaseUnused(_voices[0].clip, _voices[1].clip);
         }
 
-        private void BeginFade(int index, float duration)
+        private void BeginHandoff(int index, MusicContextResolver.Transition transition)
         {
-            _target = index; _fadeClock = 0f; _fadeDuration = Mathf.Max(.01f, duration);
-            for (int i = 0; i < 2; i++) _fromWeights[i] = _weights[i];
+            _target = index; _fadeClock = 0f; _fadingOut = false;
+            _fadeOutSeconds = Mathf.Max(.01f, transition.FadeOutSeconds);
+            _fadeInSeconds = Mathf.Max(.01f, transition.FadeInSeconds);
+            for (int i = 0; i < 2; i++)
+            {
+                _fromWeights[i] = _weights[i];
+                if (i == index) continue;
+                if (_weights[i] > 0f) _fadingOut = true;
+                else RetireVoice(i);
+            }
+        }
+
+        private void RetireVoice(int index)
+        {
+            _voices[index].volume = 0f;
+            _voices[index].Stop(); _voices[index].clip = null;
+            _voiceIds[index] = null; _weights[index] = 0f; _started[index] = false;
+        }
+
+        private void StartIncoming()
+        {
+            if (_target < 0 || _started[_target] || _voices[_target].clip == null) return;
+            var voice = _voices[_target];
+            if (_voiceIds[_target] == MusicContextResolver.FirstJourney && _context.StorySeconds >= 0f)
+                voice.time = Mathf.Clamp(_context.StorySeconds, 0f, Mathf.Max(0f, voice.clip.length - .02f));
+            // Begin the first phrase only once it can be heard; never consume it during outgoing attenuation.
+            voice.Play(); _started[_target] = true;
         }
 
         private void AdvanceMix(float delta)
@@ -175,14 +210,25 @@ namespace Aevareth.UI
             if (!_sourcesPaused)
             {
                 _fadeClock += Mathf.Max(0f, delta);
-                float progress = Mathf.Clamp01(_fadeClock / _fadeDuration);
-                for (int i = 0; i < 2; i++)
+                if (_fadingOut)
                 {
-                    _weights[i] = Mathf.Lerp(_fromWeights[i], i == _target ? 1f : 0f, progress);
-                    if (progress >= 1f && i != _target && _voices[i].clip != null)
-                    { _voices[i].Stop(); _voices[i].clip = null; _voiceIds[i] = null; }
+                    float outgoing = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_fadeClock / _fadeOutSeconds));
+                    for (int i = 0; i < 2; i++)
+                        if (i != _target) _weights[i] = _fromWeights[i] * (1f - outgoing);
+                    if (_fadeClock >= _fadeOutSeconds)
+                    {
+                        for (int i = 0; i < 2; i++) if (i != _target) RetireVoice(i);
+                        _fadingOut = false; _fadeClock -= _fadeOutSeconds;
+                    }
                 }
-                if (_target >= 0 && _voiceIds[_target] == MusicContextResolver.FirstJourney && _context.StorySeconds >= 0f)
+                if (!_fadingOut)
+                {
+                    StartIncoming();
+                    float incoming = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_fadeClock / _fadeInSeconds));
+                    if (_target >= 0) _weights[_target] = Mathf.Lerp(_fromWeights[_target], 1f, incoming);
+                    if (incoming >= 1f) _catalog.ReleaseUnused(_voices[0].clip, _voices[1].clip, _requested);
+                }
+                if (_target >= 0 && _started[_target] && _voiceIds[_target] == MusicContextResolver.FirstJourney && _context.StorySeconds >= 0f)
                 {
                     var voice = _voices[_target];
                     // Loading, skip/retry and mobile pauses follow the actual stationary prologue, not a second timer.
@@ -190,7 +236,6 @@ namespace Aevareth.UI
                         voice.time = Mathf.Clamp(_context.StorySeconds, 0f, Mathf.Max(0f, voice.clip.length - .02f));
                 }
                 _duck = Mathf.MoveTowards(_duck, Mathf.Clamp01(_context.DuckGain), delta / .4f);
-                if (progress >= 1f) _catalog.ReleaseUnused(_voices[0].clip, _voices[1].clip, _requested);
             }
             ApplyVolumes();
         }
@@ -200,9 +245,10 @@ namespace Aevareth.UI
             bool suspend = _paused || _focusLost || _context.Suspended;
             if (suspend == _sourcesPaused) return;
             _sourcesPaused = suspend;
-            foreach (var voice in _voices)
+            for (int i = 0; i < 2; i++)
             {
-                if (voice == null || voice.clip == null) continue;
+                var voice = _voices[i];
+                if (voice == null || voice.clip == null || !_started[i]) continue;
                 if (suspend) voice.Pause(); else voice.UnPause();
             }
         }
@@ -220,7 +266,7 @@ namespace Aevareth.UI
             for (int i = 0; i < 2; i++)
             {
                 if (_voices[i] != null) { _voices[i].Stop(); _voices[i].clip = null; _voices[i].volume = 0f; }
-                _voiceIds[i] = null; _weights[i] = 0f; _fromWeights[i] = 0f;
+                _voiceIds[i] = null; _weights[i] = 0f; _fromWeights[i] = 0f; _started[i] = false;
             }
         }
         private void OnDisable()

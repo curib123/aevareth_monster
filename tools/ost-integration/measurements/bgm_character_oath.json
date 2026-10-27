@@ -1,0 +1,26 @@
+{
+  "id": "bgm_character_oath",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "04_Water.mid",
+  "oggSha256": "b86cb147f95b047f739f5ecfa3d0a3d6fe14575c27223ccf1aa2ba6a582d66ea",
+  "durationSeconds": 60.0,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -22.95,
+  "truePeakDbtp": -11.0,
+  "masterGainDb": 12.14,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_character_oath.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_character_oath__05.wav"
+  ],
+  "bpm": 96,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

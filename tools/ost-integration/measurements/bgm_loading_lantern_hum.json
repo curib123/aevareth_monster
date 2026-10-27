@@ -1,0 +1,26 @@
+{
+  "id": "bgm_loading_lantern_hum",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "01_Home.mid",
+  "oggSha256": "584d3cd711dc8a1978bbb653fbefbde987f948082f30b3cc236e38e048a758d1",
+  "durationSeconds": 27.1698125,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -22.99,
+  "truePeakDbtp": -8.99,
+  "masterGainDb": 16.14,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_loading_lantern_hum.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_loading_lantern_hum__05.wav"
+  ],
+  "bpm": 106,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

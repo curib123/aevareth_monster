@@ -1,0 +1,26 @@
+{
+  "id": "stinger_battle_defeat",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "07_Dark.mid",
+  "oggSha256": "618941aae1a3fbcc87ca444dd7beb290801543db22a81f7376327173f37f2922",
+  "durationSeconds": 4.8,
+  "sampleRate": 48000,
+  "loop": false,
+  "lufsI": -20.98,
+  "truePeakDbtp": -9.52,
+  "masterGainDb": 18.200000000000003,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\stinger_battle_defeat.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\stinger_battle_defeat__05.wav"
+  ],
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 0.3
+}

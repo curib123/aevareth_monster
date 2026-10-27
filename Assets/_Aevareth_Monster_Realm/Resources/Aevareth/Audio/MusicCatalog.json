@@ -4,218 +4,342 @@
       "id": "bgm_home_lanternrest",
       "resource": "Aevareth/Audio/Music/bgm_home_lanternrest",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 147.6923125
+      "gain": 0.6493816315762113,
+      "durationSeconds": 40.754716553287984,
+      "bpm": 106,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_verdant_reach",
       "resource": "Aevareth/Audio/Music/bgm_world_verdant_reach",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 123.07691666666666
+      "gain": 0.6753050539950787,
+      "durationSeconds": 39.272721088435375,
+      "bpm": 110,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_battle_wild",
       "resource": "Aevareth/Audio/Music/bgm_battle_wild",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 115.8620625
+      "gain": 0.4704354057259761,
+      "durationSeconds": 39.452063492063495,
+      "bpm": 146,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_title_lanterns_at_dawn",
       "resource": "Aevareth/Audio/Music/bgm_title_lanterns_at_dawn",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 126.31579166666667
+      "durationSeconds": 53.333333333333336,
+      "bpm": 108,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_character_oath",
       "resource": "Aevareth/Audio/Music/bgm_character_oath",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 106.66666666666667
+      "durationSeconds": 60.0,
+      "bpm": 96,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_starter_first_bond",
       "resource": "Aevareth/Audio/Music/bgm_starter_first_bond",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 120.0
+      "durationSeconds": 51.4285625,
+      "bpm": 112,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_atlas_ten_seals",
       "resource": "Aevareth/Audio/Music/bgm_atlas_ten_seals",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 114.28570833333333
+      "durationSeconds": 62.068958333333335,
+      "bpm": 116,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_codex_pages_of_concord",
       "resource": "Aevareth/Audio/Music/bgm_codex_pages_of_concord",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 106.66666666666667
+      "durationSeconds": 56.47058333333333,
+      "bpm": 102,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_tideglass_coast",
       "resource": "Aevareth/Audio/Music/bgm_world_tideglass_coast",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 133.33333333333334
+      "gain": 0.6137620051647943,
+      "durationSeconds": 43.2,
+      "bpm": 100,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_emberfall_peaks",
       "resource": "Aevareth/Audio/Music/bgm_world_emberfall_peaks",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 122.5531875
+      "gain": 0.5069907082747045,
+      "durationSeconds": 45.0,
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_zephyr_heights",
       "resource": "Aevareth/Audio/Music/bgm_world_zephyr_heights",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 117.07316666666667
+      "gain": 0.47918145290822367,
+      "durationSeconds": 36.61015873015873,
+      "bpm": 118,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_stormforge_reach",
       "resource": "Aevareth/Audio/Music/bgm_world_stormforge_reach",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 120.0
+      "gain": 0.4597269885308722,
+      "durationSeconds": 42.35294784580499,
+      "bpm": 136,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_frostveil_expanse",
       "resource": "Aevareth/Audio/Music/bgm_world_frostveil_expanse",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 123.87095833333333
+      "gain": 0.7252704780912472,
+      "durationSeconds": 40.85106575963719,
+      "bpm": 94,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_dawnspire_sanctuary",
       "resource": "Aevareth/Audio/Music/bgm_world_dawnspire_sanctuary",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 129.72972916666666
+      "gain": 0.4492623246702934,
+      "durationSeconds": 41.94174603174603,
+      "bpm": 103,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_umbral_hollow",
       "resource": "Aevareth/Audio/Music/bgm_world_umbral_hollow",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 116.36364583333334
+      "gain": 0.7430191378967015,
+      "durationSeconds": 42.666666666666664,
+      "bpm": 90,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_venomfen_marsh",
       "resource": "Aevareth/Audio/Music/bgm_world_venomfen_marsh",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 133.33333333333334
+      "gain": 0.6902398038402421,
+      "durationSeconds": 36.22641723356009,
+      "bpm": 106,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_world_astral_reverie",
       "resource": "Aevareth/Audio/Music/bgm_world_astral_reverie",
       "loop": true,
-      "gain": 1,
-      "durationSeconds": 137.14285416666667
+      "gain": 0.578096047405718,
+      "durationSeconds": 37.64705215419501,
+      "bpm": 102,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_battle_trainer",
       "resource": "Aevareth/Audio/Music/bgm_battle_trainer",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 111.4285625
+      "durationSeconds": 66.66666666666667,
+      "bpm": 144,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_battle_guardian",
       "resource": "Aevareth/Audio/Music/bgm_battle_guardian",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 129.23077083333334
+      "durationSeconds": 75.0,
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_battle_legendary",
       "resource": "Aevareth/Audio/Music/bgm_battle_legendary",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 125.21739583333333
+      "durationSeconds": 71.11110416666666,
+      "bpm": 108,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_battle_concord_tower",
       "resource": "Aevareth/Audio/Music/bgm_battle_concord_tower",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 124.4444375
+      "durationSeconds": 64.864875,
+      "bpm": 148,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_battle_unanswered_star",
       "resource": "Aevareth/Audio/Music/bgm_battle_unanswered_star",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 160.0
+      "durationSeconds": 84.705875,
+      "bpm": 136,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.65
     },
     {
       "id": "bgm_concord_tower_hall",
       "resource": "Aevareth/Audio/Music/bgm_concord_tower_hall",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 123.07691666666666
+      "durationSeconds": 45.0,
+      "bpm": 128,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_epilogue_concord_homecoming",
       "resource": "Aevareth/Audio/Music/bgm_epilogue_concord_homecoming",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 151.5789375
+      "durationSeconds": 66.66666666666667,
+      "bpm": 108,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_credits_lanterns_return",
       "resource": "Aevareth/Audio/Music/bgm_credits_lanterns_return",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 147.6923125
+      "durationSeconds": 67.92452083333333,
+      "bpm": 106,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "bgm_loading_lantern_hum",
       "resource": "Aevareth/Audio/Music/bgm_loading_lantern_hum",
       "loop": true,
       "gain": 1,
-      "durationSeconds": 32.0
+      "durationSeconds": 27.1698125,
+      "bpm": 106,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 1.35
     },
     {
       "id": "score_first_journey_8s",
       "resource": "Aevareth/Audio/Music/score_first_journey_8s",
       "loop": false,
       "gain": 1,
-      "durationSeconds": 8
+      "durationSeconds": 8.0,
+      "bpm": 106,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 0.3
     },
     {
       "id": "stinger_battle_entry",
       "resource": "Aevareth/Audio/Music/stinger_battle_entry",
       "loop": false,
       "gain": 1,
-      "durationSeconds": 2.2
+      "durationSeconds": 2.2,
+      "bpm": 146,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.3
     },
     {
       "id": "stinger_battle_victory",
       "resource": "Aevareth/Audio/Music/stinger_battle_victory",
       "loop": false,
       "gain": 1,
-      "durationSeconds": 4.5
+      "durationSeconds": 4.5,
+      "bpm": 103,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 0.3
     },
     {
       "id": "stinger_battle_defeat",
       "resource": "Aevareth/Audio/Music/stinger_battle_defeat",
       "loop": false,
       "gain": 1,
-      "durationSeconds": 4.8
+      "durationSeconds": 4.8,
+      "bpm": 90,
+      "beatsPerBar": 4,
+      "beatUnit": 4,
+      "transitionSeconds": 0.3
     },
     {
       "id": "stinger_realm_unlock",
       "resource": "Aevareth/Audio/Music/stinger_realm_unlock",
       "loop": false,
       "gain": 1,
-      "durationSeconds": 4.2
+      "durationSeconds": 4.2,
+      "bpm": 103,
+      "beatsPerBar": 6,
+      "beatUnit": 8,
+      "transitionSeconds": 0.3
     }
   ]
 }

@@ -11,7 +11,10 @@ namespace Aevareth.UI
         private int _priority;
         private bool _paused;
         private int _semanticFrame=-1;
-        private float _protectedUntil;
+        private float _protectedUntil,_incidentalAfter;
+        private float _cueGain=1f;
+        public bool PlayingResult=>_priority>=2 && _voice!=null && _voice.clip!=null;
+        public float CurrentCueSeconds=>_voice!=null&&_voice.clip!=null?_voice.clip.length:0;
 
         public void Configure(AevarethUiTheme theme)
         {
@@ -20,23 +23,30 @@ namespace Aevareth.UI
             RefreshPreferences();
         }
 
-        public void Play(string id)
+        public void Play(string id) => TryPlay(id);
+
+        public bool TryPlay(string id)
         {
-            if (!isActiveAndEnabled || _paused) return;
+            if (!isActiveAndEnabled || _paused) return false;
             EnsureVoice();
             RefreshPreferences();
-            if (_voice.mute || _voice.volume <= 0f) return;
+            if (_voice.mute || _voice.volume <= 0f) return false;
 
             AudioClip clip = _theme != null ? _theme.FindCue(id) : null;
-            if (clip == null) return;
+            if (clip == null) return false;
             int priority = CuePriority(id);
-            if(priority==0 && _semanticFrame==Time.frameCount)return;
-            if (_voice.clip != null && Time.unscaledTime < _protectedUntil && priority < _priority) return;
+            if(priority==0 && (_semanticFrame==Time.frameCount || Time.unscaledTime<_incidentalAfter))return false;
+            if (_voice.clip != null && Time.unscaledTime < _protectedUntil && priority < _priority) return false;
+            // Calibrated against the supplied OST; the user's UI preference still scales this linearly.
+            _cueGain=priority>=2?.32f:.35f;
+            _voice.volume=AevarethUiPreferences.UiVolume*_cueGain;
+            if(priority==0)_incidentalAfter=Time.unscaledTime+.075f;
             _voice.Stop();
             _voice.clip = clip;
             _priority = priority;
             _protectedUntil = Time.unscaledTime + clip.length;
             _voice.Play();
+            return true;
         }
 
         public void SuppressIncidental()
@@ -55,7 +65,7 @@ namespace Aevareth.UI
         {
             if (_voice == null) return;
             _voice.mute = AevarethUiPreferences.Muted;
-            _voice.volume = AevarethUiPreferences.UiVolume;
+            _voice.volume = AevarethUiPreferences.UiVolume*_cueGain;
             if (_voice.mute || _voice.volume <= 0f)
             {
                 _voice.Stop();
@@ -86,7 +96,7 @@ namespace Aevareth.UI
             _voice.Stop();
             _voice.clip = null;
             _priority = 0;
-            _protectedUntil = 0f;
+            _protectedUntil = 0f;_incidentalAfter=0;
         }
 
         private static int CuePriority(string id)

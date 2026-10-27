@@ -1,0 +1,28 @@
+{
+  "id": "bgm_battle_guardian",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "03_Fire.mid",
+  "oggSha256": "6c2d402f146a2de83011ec836cb4070b86fe284078802b2f41904af8067ccda9",
+  "durationSeconds": 75.0,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -23.0,
+  "truePeakDbtp": -11.06,
+  "masterGainDb": 16.54,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_battle_guardian.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__05.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__06.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_battle_guardian__07.wav"
+  ],
+  "bpm": 128,
+  "beatsPerBar": 4,
+  "beatUnit": 4,
+  "transitionSeconds": 0.65
+}

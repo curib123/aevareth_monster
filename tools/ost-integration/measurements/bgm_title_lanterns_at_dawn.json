@@ -1,0 +1,28 @@
+{
+  "id": "bgm_title_lanterns_at_dawn",
+  "sourceKind": "adapted-supplied-midi",
+  "sourceMidi": "01_Home.mid",
+  "oggSha256": "e7f32fbc15589a9e460334929558c8edd92c90c0a2c89698fd25223a3338bd24",
+  "durationSeconds": 53.333333333333336,
+  "sampleRate": 48000,
+  "loop": true,
+  "lufsI": -22.96,
+  "truePeakDbtp": -10.28,
+  "masterGainDb": 9.530000000000001,
+  "catalogGain": 1,
+  "master": "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\masters\\bgm_title_lanterns_at_dawn.wav",
+  "stems": [
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__00.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__01.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__02.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__03.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__04.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__05.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__06.wav",
+    "AudioProduction\\UserOST\\277f194b158eff938d5022942a11da295a97e355e40b75c1c1ba1a3ffad1e2ae\\adapted\\stems\\bgm_title_lanterns_at_dawn__07.wav"
+  ],
+  "bpm": 108,
+  "beatsPerBar": 6,
+  "beatUnit": 8,
+  "transitionSeconds": 1.35
+}

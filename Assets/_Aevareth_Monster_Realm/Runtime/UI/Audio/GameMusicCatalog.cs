@@ -15,6 +15,11 @@ namespace Aevareth.UI
             public bool loop;
             public float gain = 1f;
             public float durationSeconds;
+            // BPM is MIDI quarter-note tempo; beatUnit is the meter denominator, including compound meters.
+            public float bpm;
+            public int beatsPerBar = 4;
+            public int beatUnit = 4;
+            public float transitionSeconds;
         }
         [Serializable] private sealed class Document { public Cue[] cues; }
         private readonly Dictionary<string, Cue> _cues = new Dictionary<string, Cue>(StringComparer.Ordinal);
@@ -42,6 +47,11 @@ namespace Aevareth.UI
                     !cue.resource.StartsWith("Aevareth/Audio/Music/", StringComparison.Ordinal) ||
                     result._cues.ContainsKey(cue.id)) continue;
                 cue.gain = float.IsNaN(cue.gain) || float.IsInfinity(cue.gain) ? 1f : Mathf.Clamp01(cue.gain);
+                cue.bpm = float.IsNaN(cue.bpm) || float.IsInfinity(cue.bpm) || cue.bpm <= 0f ? 0f : Mathf.Clamp(cue.bpm, 20f, 300f);
+                cue.beatsPerBar = Mathf.Clamp(cue.beatsPerBar <= 0 ? 4 : cue.beatsPerBar, 1, 12);
+                if (cue.beatUnit != 2 && cue.beatUnit != 4 && cue.beatUnit != 8 && cue.beatUnit != 16) cue.beatUnit = 4;
+                cue.transitionSeconds = float.IsNaN(cue.transitionSeconds) || float.IsInfinity(cue.transitionSeconds) || cue.transitionSeconds <= 0f
+                    ? 0f : Mathf.Clamp(cue.transitionSeconds, .3f, 2f);
                 result._cues.Add(cue.id, cue);
             }
             return result;

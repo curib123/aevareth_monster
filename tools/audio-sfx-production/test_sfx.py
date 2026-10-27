@@ -11,6 +11,26 @@ ASSET = ROOT / 'Assets/_Aevareth_Monster_Realm/Resources/Aevareth/Audio'
 
 
 class OriginalSfxTests(unittest.TestCase):
+    def test_navigation_and_step_stay_short_quiet_and_rate_limited(self):
+        cues = json.loads((ASSET / 'NonSkillSfxCatalog.json').read_text())['cues']
+        manifest = json.loads((Path(__file__).parent / 'production-manifest.json').read_text())['cues']
+        indexed = {row['id']: row for row in manifest}
+        peaks = []
+        for cue in cues:
+            row = indexed[cue['id']]
+            self.assertLessEqual(cue['gain'], .60)
+            self.assertEqual(1, len(row['resonances_hz']), 'One gesture rather than a tonal arpeggio')
+            peaks.append(10**(row['peak_dbfs']/20)*cue['gain'])
+            if cue['id'].startswith('sfx_ui_') and cue['priority']==0:
+                self.assertLessEqual(row['duration_seconds'], .25)
+                self.assertLessEqual(cue['gain'], .50)
+        step = next(row for row in cues if row['id']=='sfx_world_step_soft')
+        self.assertGreaterEqual(step['cooldown'], .75)
+        self.assertLessEqual(step['gain'], .40)
+        self.assertLessEqual(indexed[step['id']]['duration_seconds'], .16)
+        # Conservative fully aligned six-cue peak with the runtime's active-voice headroom.
+        self.assertLess(sum(sorted(peaks, reverse=True)[:6])/math.sqrt(6), .25)
+
     def test_catalog_and_master_manifest_reconcile(self):
         catalog = json.loads((ASSET / 'NonSkillSfxCatalog.json').read_text())['cues']
         manifest = json.loads((Path(__file__).parent / 'production-manifest.json').read_text())['cues']
