@@ -6,7 +6,8 @@
     "UnityEngine.UI",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Universal.Runtime",
-    "Unity.2D.Sprite.Editor"
+    "Unity.2D.Sprite.Editor",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [
     "Editor"

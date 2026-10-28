@@ -301,9 +301,10 @@ namespace Aevareth.Tests.EditMode
             int first = map.Nodes.Single(n=>n.Id == "wild-meadow").Level;
             Assert.That(map.Nodes.Single(n=>n.Id == "wild-ruins").Level, Is.GreaterThan(first));
             Assert.That(map.Nodes.Single(n=>n.Id == "guardian").Level, Is.GreaterThan(first));
+            var production = ElementalWorldContent.ReadProductionMonsters();
             foreach(var monster in map.EncounterPool)
             {
-                int stages = System.IO.Directory.GetDirectories(Root + "/Art/Monsters/" + monster.Id,"stage_*").Length;
+                int stages = production.Single(family => family.id == monster.Id).finalStage;
                 Assert.That(monster.EvolutionFront.Length, Is.EqualTo(stages),monster.Id);
                 Assert.That(monster.EvolutionBack.Length, Is.EqualTo(monster.EvolutionFront.Length),monster.Id);
                 Assert.That(monster.GetFrontForLevel(20), Is.Not.SameAs(monster.Front),monster.Id);

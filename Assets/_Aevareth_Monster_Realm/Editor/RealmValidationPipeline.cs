@@ -4,6 +4,6 @@ namespace Aevareth.Editor
     public static class RealmValidationPipeline
     {
         public static void AuthorAll()
-        {RealmRulesResourceBuilder.Build();RealmContentBuilder.Build();RealmLevelTuningBuilder.Build();RealmAdventureSceneBuilder.BuildAndRender();}
+        {RealmRulesResourceBuilder.Build();RealmContentBuilder.Build();RealmLevelTuningBuilder.Build();RealmAdventureSceneBuilder.BuildAndRender();StoryDialogueBuilder.Build();}
     }
 }

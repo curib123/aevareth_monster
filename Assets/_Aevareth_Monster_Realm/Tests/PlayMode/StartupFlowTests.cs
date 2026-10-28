@@ -186,18 +186,18 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator TutorialPersistsEachPageAndCompletedJourneysNeverReplayIt()
         {
-            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();yield return Click(FindButton("TutorialContinueButton"));Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
+            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
             yield return DestroyRoots();yield return Launch();yield return WaitTutorial();Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>().Page,Is.EqualTo(1));
-            for(int page=1;page<4;page++){yield return Click(FindButton("TutorialContinueButton"));Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(page+1));}
+            for(int page=1;page<4;page++){yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(page+1));}
             yield return WaitFor(()=>!Object.FindAnyObjectByType<WorldMapScreen>().IsModalOpen,"Tutorial completion restores gameplay.");string saved=File.ReadAllText(ProfilePath);
             yield return DestroyRoots();yield return Launch();Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsFieldOpen,Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));
         }
 
         [UnityTest] public IEnumerator TutorialDuplicateEventsAndViewReenableNeverSkipAPage()
         {
-            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();var button=FindButton("TutorialContinueButton");button.onClick.Invoke();button.onClick.Invoke();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
+            SaveFixture(JourneyOnboardingStage.Tutorial);yield return Launch();yield return WaitTutorial();var dialogue=Object.FindAnyObjectByType<StoryDialogueView>();yield return FinishTutorialPage();dialogue.Advance();dialogue.Advance();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(1));
             var tutorial=Object.FindAnyObjectByType<FirstWorldTutorialView>();tutorial.gameObject.SetActive(false);yield return null;yield return null;Assert.That(tutorial.gameObject.activeInHierarchy,Is.True);Assert.That(tutorial.Page,Is.EqualTo(1));
-            yield return Click(FindButton("TutorialContinueButton"));Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));
+            yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));
         }
 
         [UnityTest] public IEnumerator FailedIntroductionCompletionSaveRetainsTheStoryCheckpointAndCanRetry()
@@ -210,8 +210,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator FailedTutorialSaveRetainsItsPageAndSuccessfulRetryAdvancesOnce()
         {
             SaveFixture(JourneyOnboardingStage.Tutorial,2);yield return Launch();yield return WaitTutorial();string previous=File.ReadAllText(ProfilePath);
-            using(var blocked=BlockProfileWrites()){ExpectSaveError();yield return Click(FindButton("TutorialContinueButton"));Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
-            yield return Click(FindButton("TutorialContinueButton"));Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(3));
+            using(var blocked=BlockProfileWrites()){ExpectSaveError();yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(2));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(previous));}
+            yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(3));
         }
 
         [UnityTest] public IEnumerator ReducedMotionUsesTheSameStationaryPrologueAndCanContinue()

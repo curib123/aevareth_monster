@@ -1,7 +1,7 @@
 {
   "name": "Aevareth.EditModeTests",
   "rootNamespace": "Aevareth.Tests.EditMode",
-  "references": ["Aevareth.Runtime", "Aevareth.Editor", "Unity.InputSystem", "UnityEngine.UI"],
+  "references": ["Aevareth.Runtime", "Aevareth.Editor", "Unity.InputSystem", "UnityEngine.UI", "Unity.TextMeshPro"],
   "optionalUnityReferences": ["TestAssemblies"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],

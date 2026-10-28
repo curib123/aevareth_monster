@@ -388,7 +388,7 @@ namespace Aevareth.Tests.PlayMode
                 PinLegacyFieldRouteWildSelection(map, node);
                 yield return ClickNodeAndWait(node);
                 if (node.Trigger == NodeTrigger.Npc)
-                    yield return Click(FindButton("MapDialogueContinueButton"));
+                    yield return FinishStorySection();
                 else if (node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
                 {
                     BattleState preparedBattle = PrepareLegacyFieldRouteBattle();
@@ -419,11 +419,11 @@ namespace Aevareth.Tests.PlayMode
                     MapNodeDefinition ambient = map.Nodes.Single(stop => stop.Id == "traveler");
                     CurrentMapScreen().GuideTo(ambient.Id);
                     yield return ClickNodeAndWait(ambient);
-                    yield return Click(FindButton("MapDialogueContinueButton"));
+                    yield return FinishStorySection();
                     int coins = AppRoot.Instance.World.Progress.Coins;
                     yield return ClickNodeAndWait(ambient);
                     Assert.That(CurrentMapScreen().IsModalOpen, Is.True, "Ambient greetings repeat after completion.");
-                    yield return Click(FindButton("MapDialogueContinueButton"));
+                    yield return FinishStorySection();
                     Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(coins));
                     yield return ClickNodeAndWait(node);
                 }
@@ -472,7 +472,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
             Assert.That(CurrentMapScreen().PendingNode, Is.SameAs(guide));
             Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.False);
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             yield return WaitFor(() => !CurrentMapScreen().IsModalOpen,
                 "Confirming the dialogue should close it after saving the story node.");
             Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.True);
@@ -1083,7 +1083,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(root.World.Progress.HasCompleted(map.Id, guide.Id), Is.False);
             Vector2 arrivedPosition = SceneComponent<AdventureFieldView>().HeroMapPosition;
             Assert.That((arrivedPosition - startPosition).sqrMagnitude, Is.GreaterThan(0.0001f));
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             yield return WaitFor(() => !screen.IsModalOpen, "Dialogue confirmation should release the map.");
 
             yield return DestroyAppRoots();
@@ -1228,7 +1228,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsModalOpen, Is.True);
             Assert.That(screen.PendingNode, Is.SameAs(guide));
             Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             Assert.That(session.Progress.HasCompleted(map.Id, guide.Id), Is.True);
         }
 
@@ -1315,7 +1315,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(map.Id), Is.EqualTo(guide.Id));
             Assert.That(session.Progress.HasCompleted(map.Id, guide.Id), Is.False);
 
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             yield return WaitFor(() => !screen.IsModalOpen, "Confirming the keeper must close dialogue over the field.");
             WorldProgress saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.HasCompleted(map.Id, guide.Id), Is.True);
@@ -2124,6 +2124,7 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator PressCollectionKey(Key key)
         {
+            if(_keyboard==null||!_keyboard.added)_keyboard=InputSystem.AddDevice<Keyboard>();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
@@ -2656,7 +2657,7 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
-        private IEnumerator Click(Button button, bool requireInteractable = true)
+        private IEnumerator Click(Selectable button, bool requireInteractable = true)
         {
             Assert.That(button.isActiveAndEnabled, Is.True, button.name + " must be visible.");
             if (requireInteractable)

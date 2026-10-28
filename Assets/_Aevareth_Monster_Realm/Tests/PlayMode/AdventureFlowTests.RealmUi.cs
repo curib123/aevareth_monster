@@ -46,11 +46,15 @@ namespace Aevareth.Tests.PlayMode
             var host=SceneComponent<RealmAdventureHost>();var activityView=SceneComponent<AdventureActivityView>();
             Assert.That(host.IsOpen,Is.True);Assert.That(activityView.ActivityId,Is.EqualTo(activity.Id));
             Assert.That(world.AdventureActivityError(activity),Is.Empty,"The native world-map dispatch must register and unlock this authored location.");
+            Object.FindAnyObjectByType<StoryDialogueView>().enabled=false;yield return null;yield return null;
+            Assert.That(host.IsOpen,Is.False,"Interrupted dialogue must release its host controls.");
+            Assert.That(world.IsAdventureComplete(activity.Id),Is.False,"Interruption cannot accept a story choice.");
+            Assert.That(host.OpenActivity(activity),Is.True);yield return null;
             Assert.That(activityView.GetComponentsInChildren<Button>().Count(button=>button.name.StartsWith("AdventureChoice_")),Is.Zero);
-            var correct=activity.Choices.First(c=>c.Correct);yield return Click(ActiveCommerceButton("Continue Adventure Activity"));Assert.That(world.IsAdventureComplete(activity.Id),Is.True);
+            var correct=activity.Choices.First(c=>c.Correct);yield return FinishStorySection();Assert.That(world.IsAdventureComplete(activity.Id),Is.True);
             Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(activity.Id,correct.Id)),Is.True);
             yield return UiAuditRecorder.Capture("realm-puzzle-canon-response");
-            int awarded=world.Progress.Coins;yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
+            int awarded=world.Progress.Coins;yield return FinishStorySection();
             Assert.That(world.Progress.Coins,Is.EqualTo(awarded));Assert.That(host.IsOpen,Is.False);
         }
         [UnityTest] public IEnumerator RealmJournalAndRestAreNativeReachableAndRestoreHomeFocus()

@@ -46,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(System.IO.File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(ExplorationGuidance.NextStep(world,map),Is.SameAs(canon));
             Assert.That(LinearAction(SceneComponent<AdventureFieldView>()).GetComponentInChildren<Text>().text,Is.EqualTo("Talk"));
             yield return Click(LinearAction(SceneComponent<AdventureFieldView>()));Assert.That(screen.IsModalOpen,Is.True);
-            yield return Click(FindButton("MapDialogueContinueButton"));Assert.That(world.Progress.HasCompleted(map.Id,node.Id),Is.True);
+            yield return FinishStorySection();Assert.That(world.Progress.HasCompleted(map.Id,node.Id),Is.True);
         }
 
         [UnityTest]
@@ -104,8 +104,8 @@ namespace Aevareth.Tests.PlayMode
             TestContext.WriteLine("Habitat departure: "+world.GetCurrentNode(map).Id+" -> "+screen.GuidedNextStep()?.Id);
             var camp=world.GetAdventureActivity(map,world.GetCurrentNode(map));Assert.That(camp?.Kind,Is.EqualTo(AdventureKind.Camp));
             yield return Click(LinearAction(SceneComponent<AdventureFieldView>()));
-            yield return Click(ActiveCommerceButton("Continue Adventure Activity"));Assert.That(world.IsAdventureComplete(camp.Id),Is.True);
-            yield return Click(ActiveCommerceButton("Close Realm Panel"));
+            yield return FinishStorySection();Assert.That(world.IsAdventureComplete(camp.Id),Is.True);
+            yield return FinishStorySection();
             yield return WaitFor(()=>!screen.IsModalOpen&&LinearAction(SceneComponent<AdventureFieldView>()).interactable,"The rested camp releases the guided route.");
             yield return Click(LinearAction(SceneComponent<AdventureFieldView>()));yield return WaitForTravel();
             Assert.That(world.GetCurrentNode(map).Id,Is.EqualTo(wild.Id),"The guided return must re-enter the selected habitat.");

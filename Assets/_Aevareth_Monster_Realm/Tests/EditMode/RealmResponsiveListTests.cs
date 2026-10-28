@@ -23,7 +23,7 @@ namespace Aevareth.Tests.EditMode
         {
             _folder=Path.Combine(Path.GetTempPath(),"realm-responsive-lists-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(_folder);_path=Path.Combine(_folder,"world.json");
             _scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Home/Home.unity");
-            _canvas=_scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Canvas>(true)).Single(c=>c.isRootCanvas);
+            _canvas=_scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Canvas>(true)).Single(c=>c.GetComponent<HomeScreen>()!=null);
             _camera=_canvas.worldCamera;_catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
             _monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"Data/Adventure/Monsters"}).Select(g=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
             _quest=_catalog.Quests.First(q=>q.ActivityIds.Length>0&&_catalog.FindActivity(q.ActivityIds[0])?.Choices.Length>0);

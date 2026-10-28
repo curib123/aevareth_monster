@@ -190,9 +190,9 @@ TextureImporter:
       name: back_1
       rect:
         serializedVersion: 2
-        x: 181
+        x: 69
         y: 0
-        width: 1058
+        width: 1170
         height: 1207
       alignment: 0
       pivot: {x: 0, y: 0}

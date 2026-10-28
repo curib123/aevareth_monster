@@ -35,14 +35,14 @@ namespace Aevareth.Tests.PlayMode
             var activity=SceneComponent<AdventureActivityView>();var authored=catalog.Activities.Single(a=>a.Kind==AdventureKind.Epilogue);
             Assert.That(activity.IsOpen,Is.True);Assert.That(activity.ActivityId,Is.EqualTo(authored.Id));
             Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(world.PostgameUnlocked,Is.False);
-            Assert.That(activity.GetComponentsInChildren<Button>().Count(b=>b.name=="Continue Adventure Activity"),Is.EqualTo(1));
+            Assert.That(Object.FindAnyObjectByType<StoryDialogueView>().IsOpen,Is.True);
             yield return UiAuditRecorder.Capture("realm-home-authored-epilogue-choice");
             var choice=authored.Choices.First(c=>c.Correct);
-            yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
+            yield return FinishStorySection();
             Assert.That(world.PostgameUnlocked,Is.True);Assert.That(new WorldSession(WorldPath).PostgameUnlocked,Is.True);
             Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(authored.Id,choice.Id)),Is.True);
-            Assert.That(activity.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(choice.Response)),Is.True);
-            yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
+            Assert.That(Object.FindAnyObjectByType<StoryDialogueView>().CurrentText,Does.Contain(choice.Response));
+            yield return FinishStorySection();
             Assert.That(activity.IsOpen,Is.False,"Continue closes the actual epilogue modal immediately.");
             yield return WaitFor(()=>!SceneComponent<HomeScreen>().IsCollectionOpen&&FindButton("Realm Journal Button",false).interactable,"Epilogue close guard releases Home input and Journal after the closing frame.");
             Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);

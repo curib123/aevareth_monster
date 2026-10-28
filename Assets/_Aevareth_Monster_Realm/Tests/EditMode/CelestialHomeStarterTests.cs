@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
         private static Canvas Open(string sceneName)
         {
             var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/" + sceneName + "/" + sceneName + ".unity");
-            return scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Canvas>(true)).Single();
+            return scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Canvas>(true)).Single(c => c.transform.parent == null);
         }
         [Test] public void PartyRefreshKeepsBothDisplayOnlyCurrenciesAtZero()
         {

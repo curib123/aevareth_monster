@@ -45,6 +45,7 @@ namespace Aevareth.UI
         [SerializeField] private Image[] _poolPortraits = Array.Empty<Image>();
         [SerializeField] private Text[] _poolNames = Array.Empty<Text>();
         [SerializeField] private GameObject _modalRoot;
+        [SerializeField] private StoryDialogueView _storyDialogue;
         [SerializeField] private Text _modalTitle;
         [SerializeField] private Text _modalBody;
         [SerializeField] private Image _modalPortrait;
@@ -81,7 +82,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -179,6 +180,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _storyDialogue?.Close();
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
             _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
@@ -212,6 +214,7 @@ namespace Aevareth.UI
         public void PreviewMap(MapDefinition map)
         {
             if (Application.isPlaying || IsTravelling) return;
+            _storyDialogue?.Close();
             HideLegacyMap();
             if (_worldSelection != null) _worldSelection.Close();
             CancelFocus();
@@ -384,6 +387,7 @@ namespace Aevareth.UI
         public void PreviewWorldSelection(MapDefinition inspected, bool revealMonsters = false)
         {
             if (Application.isPlaying || _worldSelection == null || IsTravelling) return;
+            _storyDialogue?.Close();
             CancelFocus();
             HideLegacyMap();
             if (_fieldView != null) _fieldView.gameObject.SetActive(false);
@@ -711,11 +715,16 @@ namespace Aevareth.UI
         public void ContinueDialogue()
         {
             if(_battleRecoveryRequired){GoHome();return;}
-            if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return;
+            if (_storyDialogue != null && _storyDialogue.IsOpen) _storyDialogue.Advance();
+        }
+
+        private bool CompleteStoryDialogue()
+        {
+            if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return false;
             if (!_session.CompleteNode(_currentMap, _pendingNode))
             {
-                ShowModalError(_session.LastError);
-                return;
+                _storyDialogue.ShowError(_session.LastError);
+                return false;
             }
             string title = _pendingNode.Title;
             AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
@@ -723,6 +732,7 @@ namespace Aevareth.UI
             RefreshPresentation();
             FocusNextUnlocked();
             ShowFeedback(title + " completed. Your progress is saved.");
+            return true;
         }
 
         public void BeginBattle()
@@ -747,6 +757,7 @@ namespace Aevareth.UI
 
         public void MaybeLater()
         {
+            if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null) return;
             if (_session != null && _session.Encounter != null) _session.CancelEncounter();
             CloseModal();
@@ -754,6 +765,7 @@ namespace Aevareth.UI
 
         public void GoHome()
         {
+            if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
             Navigate(_homeScenePath);
@@ -1016,9 +1028,14 @@ namespace Aevareth.UI
             string dialogue = _session.GetNodeDialogue(_currentMap, _pendingNode);
             string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
-            SetModal(_pendingNode.Speaker, string.IsNullOrWhiteSpace(dialogue)
-                ? player + ", a fellow traveler shares a moment with you." : dialogue.Replace("{player}", player), _pendingNode.Portrait, false);
+            if (_storyDialogue == null) { ShowFeedback("The dialogue presentation is unavailable. Your progress is preserved."); return; }
+            string phase = _session.GetActiveStoryPhase(_currentMap, _pendingNode)?.Id ?? "base";
+            _storyDialogue.Open(_storyDialogue.Resolve("node/" + _currentMap.Id + "/" + _pendingNode.Id + "/" + phase,
+                _pendingNode.Speaker, _pendingNode.Portrait, string.IsNullOrWhiteSpace(dialogue)
+                    ? "{player}, a fellow traveler shares a moment with you." : dialogue), CompleteStoryDialogue, player, cancelled: CancelStoryDialogue);
         }
+
+        private void CancelStoryDialogue() { CloseModal(); RefreshPresentation(); }
 
         private void ShowEncounter()
         {
@@ -1119,7 +1136,8 @@ namespace Aevareth.UI
         {
             if (Application.isPlaying || node == null) return;
             _pendingNode = node;
-            SetModal(node.Speaker, node.Dialogue, node.Portrait, false);
+            if (_storyDialogue != null)
+                _storyDialogue.Open(_storyDialogue.Resolve("node/" + _currentMap.Id + "/" + node.Id + "/base", node.Speaker, node.Portrait, node.Dialogue), null);
         }
 
         private void ShowModalError(string text)

@@ -92,7 +92,7 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.8f);
             yield return Click(field.GetStopButton("keeper"));
             yield return WaitForTravel();
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             yield return WaitFor(() => !screen.IsModalOpen, "Keeper dialogue must release the field.");
             yield return new WaitForSecondsRealtime(1f);
             MapNodeDefinition traveler = map.Nodes.Single(node => node.Id == "traveler");
@@ -134,7 +134,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsModalOpen,Is.False,"Arrival waits for the optional Talk action.");
             Assert.That(FindButton("FieldGuideButton").GetComponentInChildren<Text>().text,Is.EqualTo("Talk"));
             yield return Click(FindButton("FieldGuideButton"));
-            yield return Click(FindButton("MapDialogueContinueButton"));
+            yield return FinishStorySection();
             yield return new WaitForSecondsRealtime(1f);
             AssertGuidedSubjectsVisible(field, field.GetNodePosition("keeper"));
             yield return Click(FindButton("FieldGuideButton"));

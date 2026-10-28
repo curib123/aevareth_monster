@@ -97,8 +97,14 @@ namespace Aevareth.Tests.EditMode
         {
             string root = "Assets/_Aevareth_Monster_Realm/Art/Monsters";
             Assert.That(Directory.GetDirectories(root).Length, Is.EqualTo(50));
-            Assert.That(Directory.GetFiles(root, "front.png", SearchOption.AllDirectories).Length, Is.EqualTo(225));
-            Assert.That(Directory.GetFiles(root, "back.png", SearchOption.AllDirectories).Length, Is.EqualTo(225));
+            // Retained extra forms are production content even when the active manifest ends earlier.
+            string[] fronts = Directory.GetFiles(root, "front.png", SearchOption.AllDirectories);
+            string[] backs = Directory.GetFiles(root, "back.png", SearchOption.AllDirectories);
+            Assert.That(fronts.Length, Is.EqualTo(250));
+            Assert.That(backs.Length, Is.EqualTo(250));
+            Assert.That(Array.ConvertAll(fronts, Path.GetDirectoryName), Is.EquivalentTo(Array.ConvertAll(backs, Path.GetDirectoryName)));
+            foreach (string front in fronts) Assert.That(File.Exists(front + ".meta"), Is.True, front);
+            foreach (string back in backs) Assert.That(File.Exists(back + ".meta"), Is.True, back);
             Assert.That(File.Exists(root + "/manifest.json"), Is.True);
         }
         [Test] public void BattleRetreatSavesInjuriesAndTheNextBattleStartsAtThatHp()

@@ -297,3 +297,97 @@ views uses their actual handlers and leaves the synthetic world save unchanged.
 All 1,436 protected files, including 1,278 canonical monster files, are unchanged.
 Evidence: `Logs/GameCloseButton/2026-10-27/`. No new PlayMode suite, APK build or
 physical-device input qualification is claimed for this visual control change.
+
+
+## Story-driven character dialogue, 2026-10-29
+
+The story presentation is now a reusable authored bottom dialogue box, with
+original character portraits above the box, fantasy parchment/brass/teal styling,
+speaker names, named expression sprite overrides, smooth unscaled entry/line
+transitions and a subdued continue indicator. The screen-wide native uGUI target
+supports pointer/touch and keyboard/controller Submit. One admitted gesture
+reveals or advances exactly one step. Long and rich text pages through TMP without
+reflowing words as letters appear; Reduced Motion displays the page immediately.
+
+The shared prefab replaces NPC story display, the dynamically generated activity
+reading/details/Continue controls, and the separate tutorial panel/buttons. The
+four tutorial checkpoints, eligible canon choices, accepted responses, quest
+flags, rewards, return focus and retryable failed writes keep their original
+WorldSession/AppRoot owners. Scene/component interruption releases presentation
+without acknowledging content. Escape/controller Cancel retains intentional NPC
+and activity cancellation; tutorial Cancel remains blocked. Encounter deferral/recovery, the introduction,
+world unlocks, battle/progression cinematics and read-only Journal evidence retain
+their existing purposes.
+
+The serialized catalog migrates 2,678 keys and 59 speaker identities. Exact-content
+verification covers every authored map dialogue, story phase, activity prompt,
+choice response and tutorial page. Original strings and original portrait assets
+are retained. Expression variants are Inspector-configurable sprite slots with a
+safe original-portrait fallback; no new expression artwork was generated.
+
+`StoryDialogueBuilder` explicitly authors the prefab, data and existing scene
+bindings in isolation. The existing author-all pipeline includes the migration.
+Nested scene canvases inherit the existing camera/render mode and use a normalized
+local scale; responsive layout keeps the box and portrait separate across portrait,
+tablet and landscape hosts without changing production orientation settings.
+The existing BattleSerif/DejaVu Serif font supplies a baked 1024-square SDF atlas.
+Only the mobile distance-field shader, its properties include and license were
+copied from installed uGUI's TMP Essential Resources, preserving their GUIDs.
+Provenance hashes are in `Logs/StoryDialogue/2026-10-29/tmp-resource-provenance.json`.
+Packages, original metadata, world/enum IDs, saves, build indices, monster art and
+associated data are preserved.
+
+Validation used Unity 6000.5.6f1 in the disposable filesystem project with the
+CodexValidation/AevarethExplorationValidated save identity. The full native
+PlayMode run passed 207/212 cases; focused rechecks passed 50/52, followed by 2/2
+remaining route cases. The latest result for all **214 distinct native cases is
+passing**, with zero skips. This is combined coverage, not one final full green
+run. `native-latest-results.json` maps each case to its latest XML result; failed
+authoring and earlier test runs remain available rather than being overwritten.
+Coverage includes page/speaker order, whole-screen pointer targeting, duplicate
+submit/multitouch, save-failure retry, optional Cancel, tutorial checkpoint/restart
+and same-frame disable, control restoration, encounter deferral, route/battle
+return, saved epilogue rewards and existing gameplay integrations.
+
+Eight actual Unity Editor camera renders cover Lira and Rowan at 1080x1920,
+1920x1080, 2340x1080 and 1536x2048 in `previews-final/`. Visual inspection confirms
+readable text and clear portraits above the bottom box. The wider dialogue host
+does not change the existing field's portrait composition or production
+orientation. Headless PlayMode capture requests yielded geometry receipts but
+did not finish framebuffer PNGs; those are not runtime screenshot evidence.
+Physical Android touch, a new APK/release build, device performance and main
+Editor post-copy compilation are not qualified by these desktop checks.
+
+The final broad EditMode run passed 1,639/1,649 cases. It caught one new inactive
+Canvas prefab scale issue in addition to nine unchanged monster expectations.
+Authoring beneath a temporary Canvas fixes the saved root scale without runtime
+UI construction. Reauthoring and all five dialogue contract tests pass; the
+affected Home/dialogue/responsive suite then passes **52/52**, zero skips and
+Unity exit 0. Latest coverage is **1,640/1,649 passing Editor cases**, with the
+remaining nine recorded in `unchanged-asset-checks.json`: eight habitat checks
+expect five stages for species whose preserved data has three/four, and the
+sanctuary check expects 225 produced stages versus the current 250. Their test,
+type, monster and data inputs are unchanged from the starting hashes; their
+pre-existing status is inferred from those identical inputs, not a separate
+original-code baseline run. The production library was not altered to satisfy
+those expectations. `editor-latest-results.json` retains the full result mapping.
+
+The final native presenter recheck passes **8/8**, and the final affected Editor
+recheck passes **52/52** after the Canvas-context fix. Unity serializes the
+child-authored Canvas as World Space in the reusable prefab; standalone Open
+explicitly selects Screen Space Overlay, while nested instances preserve their
+authored host camera. Native raycasts cover all corners and the center.
+
+Guarded application copied 19 validated authored/vendor files into `main`, backing
+up replaced files locally first. `application.json` and `preservation-final.json`
+confirm source/candidate asset and code parity, no duplicate GUIDs, no original
+file deletions, and unchanged hashes for all 3,385 protected starting inputs,
+including all 1,303 canonical monster files and 2,736 starting metadata files.
+Only the Home/World Map saved scenes and FirstJourneyExperience prefab were
+migrated; the main Editor's active scene was not operated or saved. The existing
+encounter Back and recovery controls are retained because gameplay still uses
+them. No production save, package, setting or build-order change was applied.
+The repository tooling suite also passes **79/79** using its existing pinned
+requirements in a local ignored dependency directory; the initial system-Python
+run lacked PyYAML and is retained separately. Code/assembly/document whitespace
+checks pass. `validation-summary.json` indexes the final combined evidence.

@@ -8,6 +8,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
+using TMPro;
+using UnityEditor;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -41,6 +43,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.TryInitializeAdventure(_catalog,_commerce,_monster.Id,new[]{_monster}),Is.True);
             _session.GetAdventureActivity(_map,_map.Nodes[0]);
             _view=_root.AddComponent<AdventureActivityView>();
+            var dialogue=Object.Instantiate(Resources.Load<GameObject>("Aevareth/UI/StoryDialogue"),_root.transform).GetComponent<StoryDialogueView>();
+            var binding=new SerializedObject(_view);binding.FindProperty("_dialogue").objectReferenceValue=dialogue;binding.ApplyModifiedPropertiesWithoutUndo();
         }
 
         [TearDown] public void TearDown()
@@ -50,16 +54,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         private void Open() => _view.Open(_session,_catalog,_activity,_monster.Id,new[]{_monster},null,null,null);
-        private Text Reading => _root.GetComponentsInChildren<Text>().Single(t=>t.name=="Authored Activity Prompt");
+        private TextMeshProUGUI Reading => _root.GetComponentsInChildren<TextMeshProUGUI>().Single();
 
-        [Test] public void NonPuzzleConversationIsBriefAndItsFullOriginalStoryCanBeReadWithoutSaving()
+        [Test] public void ConversationPresentsTheFullOriginalStoryWithoutSavingOrDetailsControls()
         {
-            Open();var saved=_session.Progress;
-            Assert.That(Reading.text.Length,Is.LessThan(300));
-            Assert.That(_activity.Prompt,Does.StartWith(Reading.text));
-            var details=_root.GetComponentsInChildren<Button>().SingleOrDefault(b=>b.name=="Activity Story Details");
-            Assert.That(details,Is.Not.Null);details.onClick.Invoke();
+            var saved=_session.Progress;Open();
             Assert.That(Reading.text,Is.EqualTo(_activity.Prompt));
+            Assert.That(_root.GetComponentsInChildren<Button>(),Is.Empty);
             Assert.That(_session.Progress,Is.SameAs(saved));
         }
 
@@ -77,11 +78,11 @@ namespace Aevareth.Tests.EditMode
                 new AdventureChoice{Id="b",RequiredFlags=new[]{"saved-b"},Response="The second road remains your saved road."}};
             typeof(WorldProgress).GetMethod("GrantStoryFlag",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(_session.Progress,new object[]{"saved-b"});
             int coins=_session.Progress.Coins;Open();
-            _root.GetComponentsInChildren<Button>().Single(button=>button.name=="Continue Adventure Activity").onClick.Invoke();
+            _view.Choose(1);
             Assert.That(_session.Progress.HasStoryFlag(AdventureFlags.Choice(_activity.Id,"b")),Is.True);
             Assert.That(_session.Progress.HasStoryFlag(AdventureFlags.Choice(_activity.Id,"a")),Is.False);
             Assert.That(_session.Progress.Coins,Is.EqualTo(coins+10));
-            _root.GetComponentsInChildren<Button>().Single(button=>button.name=="Continue Adventure Activity").onClick.Invoke();
+            _view.Choose(1);
             Assert.That(_session.Progress.Coins,Is.EqualTo(coins+10));
         }
 
@@ -90,7 +91,7 @@ namespace Aevareth.Tests.EditMode
             Open();_view.Choose(0);
             Assert.That(_session.IsAdventureComplete(_activity.Id),Is.True);
             Assert.That(Reading.text,Is.EqualTo(_activity.Choices[0].Response));
-            Assert.That(_root.GetComponentsInChildren<Button>().Any(b=>b.name=="Continue Adventure Activity"),Is.True);
+            Assert.That(_view.IsOpen,Is.True);
         }
 
         [Test] public void FirstJourneyExplainsOptionalTravelBeforeIntroducingBattleControls()
@@ -99,7 +100,7 @@ namespace Aevareth.Tests.EditMode
             var instance=Object.Instantiate(prefab,_root.transform);
             var tutorial=instance.GetComponentInChildren<FirstWorldTutorialView>(true);
             tutorial.Present(2,"Aelia","Leafkit",null,null);
-            string text=string.Join(" ",tutorial.GetComponentsInChildren<Text>().Select(t=>t.text));
+            string text=string.Join(" ",tutorial.GetComponentsInChildren<TextMeshProUGUI>().Select(t=>t.text));
             Assert.That(text,Does.Contain("Side quests").And.Contain("Visit").And.Not.Contain("NEARBY").And.Not.Contain("four equipped moves"));
         }
 

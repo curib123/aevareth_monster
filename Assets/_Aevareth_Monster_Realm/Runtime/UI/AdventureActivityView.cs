@@ -1,123 +1,85 @@
 using System;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using UnityEngine;
-using UnityEngine.UI;
+
 namespace Aevareth.UI
 {
-    /// <summary>Authored activity choices and recovery hints; all completion/rewards use WorldSession transactions.</summary>
-    public sealed class AdventureActivityView:MonoBehaviour
+    /// <summary>Dialogue adapter; WorldSession remains the only activity/reward authority.</summary>
+    public sealed class AdventureActivityView : MonoBehaviour
     {
-        private RealmPanel _panel;
-        private Text _reading;
-        private RectTransform _readingContent;
-        private ScrollRect _readingScroll;
-        private Button _storyDetails;
-        private bool _fullStory;
-        private string _response;
+        [SerializeField] private StoryDialogueView _dialogue;
         private WorldSession _session;
         private RealmAdventureCatalog _catalog;
         private AdventureActivity _activity;
-        private string _starter,_transaction;
+        private string _starter, _transaction;
         private MonsterDefinition[] _monsters;
-        private RectTransform _choices;
-        private CommerceUiTheme _theme;
-        private Action _changed,_rest;
-        private int _lastActionFrame=-1;
-        public bool IsOpen=>_panel!=null&&_panel.IsOpen;
-        public string ActivityId=>_activity?.Id;
-        public void Open(WorldSession session,RealmAdventureCatalog catalog,AdventureActivity activity,string starter,MonsterDefinition[] monsters,Action changed,Action closed,Action rest)
+        private Action _changed, _closed;
+        private bool _open;
+        private int _lastActionFrame = -1;
+        public bool IsOpen => _open && _dialogue != null && _dialogue.IsOpen;
+        public string ActivityId => _activity?.Id;
+
+        public void Open(WorldSession session, RealmAdventureCatalog catalog, AdventureActivity activity, string starter,
+            MonsterDefinition[] monsters, Action changed, Action closed, Action rest)
         {
-            _session=session;_catalog=catalog;_activity=activity;_starter=starter;_monsters=monsters;_changed=changed;_rest=rest;
-            _transaction=Guid.NewGuid().ToString("N");_lastActionFrame=-1;_theme=CommerceUiTheme.Load();
-            _fullStory=false;_response=string.Empty;
-            if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();_panel.Open(AdventureFieldView.CompactStopTitle(activity.Title),_theme,closed);
-            var body=_panel.Body;
-            CommerceUi.Text("Activity Speaker",body,activity.Speaker,_theme,.02f,.91f,.98f,.99f,28,true);
-            _readingScroll=CommerceUi.Scroll("Activity Reading",body,.015f,.52f,.985f,.91f,out var reading);
-            _readingContent=reading;_reading=CommerceUi.Text("Authored Activity Prompt",reading,Opening(activity),_theme,0,0,1,1,32);_reading.alignment=TextAnchor.UpperLeft;
-            reading.sizeDelta=new Vector2(0,640);Canvas.ForceUpdateCanvases();reading.sizeDelta=new Vector2(0,Mathf.Max(640,_reading.preferredHeight+24));
-            _storyDetails=CommerceUi.Button("Activity Story Details",body,"Read full story",_theme,.035f,.43f,.965f,.51f,ToggleStory,false,28);
-            _choices=CommerceUi.Rect("Activity Choices",body,.015f,.005f,.985f,.42f);
-            BuildChoices();_panel.Ready();
+            if (IsOpen) return;
+            _session = session; _catalog = catalog; _activity = activity; _starter = starter; _monsters = monsters;
+            _changed = changed; _closed = closed; _transaction = Guid.NewGuid().ToString("N"); _lastActionFrame = -1; _open = true;
+            Present("activity/" + activity.Id + "/prompt", activity.Prompt, FinishPrompt);
         }
-        private static string Opening(AdventureActivity activity)
+
+        private void Present(string key, string text, Func<bool> completed)
         {
-            string text=activity.Prompt??string.Empty;
-            if(activity.Kind==AdventureKind.Puzzle||text.Length<=280)return text;
-            int sentences=0,lastEnd=0;
-            for(int i=0;i<text.Length;i++)
+            string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
+            _dialogue.Open(_dialogue.Resolve(key, _activity.Speaker, null, text), completed, player, cancelled: Close);
+        }
+
+        private bool FinishPrompt()
+        {
+            if (_activity.Kind != AdventureKind.Camp && _session.IsAdventureComplete(_activity.Id)) { Close(); return true; }
+            string reason = _session.AdventureActivityError(_activity);
+            if (!string.IsNullOrEmpty(reason)) { Present(null, reason, () => { Close(); return true; }); return true; }
+            for (int i = 0; i < (_activity.Choices?.Length ?? 0); i++)
             {
-                if(text[i]!='.'&&text[i]!='!'&&text[i]!='?')continue;
-                if(i+1<text.Length&&!char.IsWhiteSpace(text[i+1]))continue;
-                if(i>=280&&lastEnd>0)break;
-                lastEnd=i+1;if(++sentences==2)break;
+                var choice = _activity.Choices[i];
+                if (choice != null && choice.Correct && PostgameRules.HasFlags(_session.Progress, choice.RequiredFlags))
+                    return ResolveChoice(i);
             }
-            // Keep an unusually long single sentence intact; details never remove evidence.
-            return lastEnd>0?text.Substring(0,lastEnd):text;
+            Present(null, "No eligible response is available yet. Your progress is preserved.", () => { Close(); return true; }); return true;
         }
-        private void ToggleStory()
+
+        public void Choose(int index) { if (IsOpen) ResolveChoice(index); }
+
+        private bool ResolveChoice(int index)
         {
-            _fullStory=!_fullStory;AevarethUiRuntime.PlayCue("sfx_ui_page_turn");
-            SetReading(_fullStory?(_activity.Prompt??string.Empty)+(string.IsNullOrEmpty(_response)?"":"\n\n"+_response)
-                :string.IsNullOrEmpty(_response)?Opening(_activity):_response);
-            _storyDetails.GetComponentInChildren<Text>().text=_fullStory?"Back to conversation":"Read full story";
+            if (_lastActionFrame == Time.frameCount || index < 0 || index >= (_activity.Choices?.Length ?? 0)) return false;
+            _lastActionFrame = Time.frameCount;
+            var choice = _activity.Choices[index];
+            int revision = _session.RecoveryRevision;
+            if (!_session.TryResolveAdventureActivity(_catalog, _activity.Id, choice.Id, _starter, _monsters, _transaction))
+            {
+                _dialogue.ShowError(_session.LastError); AevarethUiRuntime.PlayCue("ui_error");
+                _transaction = Guid.NewGuid().ToString("N"); return false;
+            }
+            if (_session.RecoveryRevision != revision)
+                AevarethUiRuntime.PlayCue(_activity.Kind == AdventureKind.Puzzle ? "sfx_world_puzzle_success" :
+                    _activity.Kind == AdventureKind.Camp ? "sfx_rest_camp" : _activity.Kind == AdventureKind.Discovery ? "sfx_codex_discovery" :
+                    _activity.Kind == AdventureKind.Supply ? "sfx_world_treasure_open" : _activity.Kind == AdventureKind.Quest ? "sfx_quest_claim" :
+                    _activity.Kind == AdventureKind.Epilogue ? "sfx_epilogue_resolution" : "sfx_story_choice_commit");
+            _changed?.Invoke();
+            string response = _session.LastAdventureResponse(_activity.Id);
+            if (string.IsNullOrEmpty(response)) { Close(); return true; }
+            Present("activity/" + _activity.Id + "/response/" + choice.Id, response, () => { Close(); return true; });
+            return true;
         }
-        private void SetReading(string text)
+
+        public void Close()
         {
-            _reading.text=text;
-            Canvas.ForceUpdateCanvases();_readingContent.sizeDelta=new Vector2(0,Mathf.Max(640,_reading.preferredHeight+24));
-            _readingScroll.StopMovement();_readingScroll.verticalNormalizedPosition=1;
+            if (!_open) return;
+            _open = false; _dialogue?.Close(); var closed = _closed; _closed = null; closed?.Invoke();
         }
-        private void BuildChoices()
-        {
-            CommerceUi.Clear(_choices);
-            if(_activity.Kind!=AdventureKind.Camp&&_session.IsAdventureComplete(_activity.Id))
-            {
-                CommerceUi.Button("Continue Adventure Activity",_choices,"Continue",_theme,.05f,.25f,.95f,.65f,Close);
-                return;
-            }
-            string reason=_session.AdventureActivityError(_activity);int selected=-1;
-            for(int i=0;i<(_activity.Choices?.Length??0);i++)
-            {
-                var choice=_activity.Choices[i];if(choice!=null&&choice.Correct&&PostgameRules.HasFlags(_session.Progress,choice.RequiredFlags)){selected=i;break;}
-            }
-            int index=selected;
-            var button=CommerceUi.Button("Continue Adventure Activity",_choices,"Continue",_theme,.05f,.25f,.95f,.65f,()=>Choose(index),true,36);
-            button.interactable=selected>=0&&string.IsNullOrEmpty(reason);
-            if(!string.IsNullOrEmpty(reason))SetReading(Opening(_activity)+"\n\n"+reason);
-        }
-        public void Choose(int index)
-        {
-            if(!IsOpen||_lastActionFrame==Time.frameCount||index<0||index>=_activity.Choices.Length)return;_lastActionFrame=Time.frameCount;
-            var choice=_activity.Choices[index];
-            int revisionBefore=_session.RecoveryRevision;
-            bool saved=_session.TryResolveAdventureActivity(_catalog,_activity.Id,choice.Id,_starter,_monsters,_transaction);
-            string response=_session.LastAdventureResponse(_activity.Id);
-            _response=!string.IsNullOrEmpty(response)?response:_session.LastError;
-            _fullStory=false;
-            SetReading(saved?_response:Opening(_activity)+"\n\n"+_response);
-            _storyDetails.GetComponentInChildren<Text>().text="Read full story";
-            if(saved)
-            {
-                if(_session.RecoveryRevision!=revisionBefore)
-                {
-                    string cue=_activity.Kind==AdventureKind.Puzzle?"sfx_world_puzzle_success":
-                        _activity.Kind==AdventureKind.Camp?"sfx_rest_camp":
-                        _activity.Kind==AdventureKind.Discovery?"sfx_codex_discovery":
-                        _activity.Kind==AdventureKind.Supply?"sfx_world_treasure_open":
-                        _activity.Kind==AdventureKind.Quest?"sfx_quest_claim":
-                        _activity.Kind==AdventureKind.Epilogue?"sfx_epilogue_resolution":"sfx_story_choice_commit";
-                    AevarethUiRuntime.PlayCue(cue);
-                }
-                _changed?.Invoke();BuildChoices();
-            }
-            else
-            {
-                AevarethUiRuntime.PlayCue(_activity.Kind==AdventureKind.Puzzle&&!choice.Correct?"sfx_world_puzzle_incorrect":"ui_error");
-                _transaction=Guid.NewGuid().ToString("N");
-            }
-            _panel.Ready();
-        }
-        public void Close()=>_panel?.Close();
+        private void Update() { if (_open && (_dialogue == null || !_dialogue.IsOpen)) Close(); }
+        private void OnDisable() => Close();
     }
 }

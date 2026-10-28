@@ -1,0 +1,212 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Authored presentation only. Completion stays with the caller's existing save transaction.</summary>
+    public sealed class StoryDialogueView : Selectable, IPointerClickHandler, ISubmitHandler, ICancelHandler
+    {
+        [SerializeField] private StoryDialogueCatalog _catalog;
+        [SerializeField] private Canvas _canvas;
+        [SerializeField] private RectTransform _safeArea, _panel;
+        [SerializeField] private CanvasGroup _fade;
+        [SerializeField] private Image _portrait;
+        [SerializeField] private Text _speaker, _indicator, _error;
+        [SerializeField] private TextMeshProUGUI _body;
+        [SerializeField, Min(1)] private float _charactersPerSecond = 42;
+        [SerializeField, Min(0)] private float _transitionSeconds = .16f;
+        [SerializeField, Min(0)] private float _inputInterval = .12f;
+        private DialogueLine[] _lines;
+        private Func<bool> _completed;
+        private Action _cancelled;
+        private string _player, _starter;
+        private int _line, _page, _pageEnd, _lastFrame = -1, _closedFrame = -1, _version, _pointer = int.MinValue;
+        private float _revealed, _fadeTime, _lastInput = float.NegativeInfinity;
+        private bool _finishing, _paused, _focused = true;
+        private GameObject _returnFocus;
+        private Vector2 _lastSize, _lastDisplay;
+        private Rect _lastSafe;
+        private Vector2 _panelPosition;
+        public bool IsOpen => _lines != null && isActiveAndEnabled;
+        public bool CoversInput => IsOpen || Application.isPlaying && _closedFrame == Time.frameCount;
+        public bool IsTyping => IsOpen && _body.maxVisibleCharacters < _pageEnd;
+        public int LineIndex => _line;
+        public int PageIndex => _page;
+        public int PageCount => _body.textInfo.pageCount;
+        public string CurrentText => _body.text;
+
+        public DialogueLine[] Resolve(string key, string speaker, Sprite portrait, string text) =>
+            _catalog.Resolve(key, speaker, portrait, text);
+
+        public void Open(DialogueLine[] lines, Func<bool> completed, string player = "Traveler", string starter = "your first monster", Action cancelled = null)
+        {
+            if (lines == null || lines.Length == 0) throw new ArgumentException("A conversation requires at least one line.", nameof(lines));
+            if (_lines == null && EventSystem.current != null) _returnFocus = EventSystem.current.currentSelectedGameObject;
+            _version++; _closedFrame = -1; _lines = lines; _completed = completed; _cancelled = cancelled; _player = player; _starter = starter;
+            _line = 0; _finishing = false; _pointer = int.MinValue;
+            _lastFrame = Time.frameCount; _lastInput = Time.unscaledTime;
+            _error.text = string.Empty; enabled = true; gameObject.SetActive(true); transform.SetAsLastSibling();
+            if (_canvas.isRootCanvas) _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            ApplyLayout(); ShowLine();
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
+        }
+
+        private void ShowLine()
+        {
+            var line = _lines[_line];
+            _speaker.text = string.IsNullOrWhiteSpace(line.Speaker) ? "Aevareth" : line.Speaker;
+            _portrait.sprite = _catalog.PortraitFor(line); _portrait.enabled = _portrait.sprite != null;
+            _body.text = (line.Text ?? string.Empty).Replace("{player}", _player ?? "Traveler").Replace("{starter}", _starter ?? "your first monster");
+            _body.pageToDisplay = 1; _body.maxVisibleCharacters = int.MaxValue;
+            _body.ForceMeshUpdate(true); _page = 0; BeginPage();
+            _fadeTime = 0; _fade.alpha = AevarethUiPreferences.ReducedMotion || !Application.isPlaying ? 1 : 0;
+        }
+
+        private void BeginPage()
+        {
+            _body.pageToDisplay = _page + 1;
+            var info = _body.textInfo;
+            int first = info.pageCount > 0 ? info.pageInfo[_page].firstCharacterIndex : 0;
+            _pageEnd = info.characterCount > 0 ? info.pageInfo[_page].lastCharacterIndex + 1 : 0;
+            _revealed = first;
+            _body.maxVisibleCharacters = AevarethUiPreferences.ReducedMotion || !Application.isPlaying ? _pageEnd : first;
+            _indicator.text = "Tap to continue";
+        }
+
+        /// <summary>One accepted gesture either reveals, pages, changes speaker, or commits completion.</summary>
+        public void Advance()
+        {
+            if (!IsOpen || _paused || !_focused || _finishing || _lastFrame == Time.frameCount ||
+                Time.unscaledTime - _lastInput < _inputInterval) return;
+            _lastFrame = Time.frameCount; _lastInput = Time.unscaledTime;
+            if (IsTyping) { _body.maxVisibleCharacters = _pageEnd; _revealed = _pageEnd; return; }
+            AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
+            if (_page + 1 < _body.textInfo.pageCount) { _page++; BeginPage(); return; }
+            if (_line + 1 < _lines.Length) { _line++; ShowLine(); return; }
+            int version = _version; _finishing = true;
+            try
+            {
+                bool accepted = _completed == null || _completed();
+                if (version == _version && accepted) Close();
+            }
+            finally { _finishing = false; }
+        }
+
+        public void ShowError(string message)
+        {
+            _error.text = message; _indicator.text = "Tap to retry";
+        }
+
+        public void Close()
+        {
+            if (_lines != null) _closedFrame = Time.frameCount;
+            _version++; _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
+            gameObject.SetActive(false);
+            if (EventSystem.current != null && _returnFocus != null && _returnFocus.activeInHierarchy)
+                EventSystem.current.SetSelectedGameObject(_returnFocus);
+            else if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
+                EventSystem.current.SetSelectedGameObject(null);
+            _returnFocus = null;
+        }
+
+        public override void OnPointerDown(PointerEventData data)
+        {
+            if (data.button != PointerEventData.InputButton.Left || _pointer != int.MinValue) return;
+            _pointer = data.pointerId; base.OnPointerDown(data);
+        }
+        public void OnPointerClick(PointerEventData data)
+        {
+            if (data.button != PointerEventData.InputButton.Left || data.pointerId != _pointer) return;
+            _pointer = int.MinValue; data.Use(); Advance();
+        }
+        public override void OnPointerUp(PointerEventData data)
+        {
+            base.OnPointerUp(data);
+            if (data.pointerId == _pointer && data.dragging) _pointer = int.MinValue;
+        }
+        public void OnSubmit(BaseEventData data) { data.Use(); Advance(); }
+        public void OnCancel(BaseEventData data)
+        {
+            data.Use();
+            if (!IsOpen || _cancelled == null) return;
+            var cancelled = _cancelled; Close(); cancelled();
+        }
+
+        private void Update()
+        {
+            if (!IsOpen || _paused || !_focused) return;
+            if (AevarethUiPreferences.ReducedMotion) { _body.maxVisibleCharacters = _pageEnd; _fade.alpha = 1; }
+            else
+            {
+                if (IsTyping)
+                {
+                    _revealed = Mathf.Min(_pageEnd, _revealed + Time.unscaledDeltaTime * _charactersPerSecond);
+                    _body.maxVisibleCharacters = Mathf.FloorToInt(_revealed);
+                }
+                _fadeTime += Time.unscaledDeltaTime;
+                float t = _transitionSeconds <= 0 ? 1 : Mathf.Clamp01(_fadeTime / _transitionSeconds);
+                _fade.alpha = Mathf.SmoothStep(0, 1, t);
+                _panel.anchoredPosition = _panelPosition + new Vector2(0, (1 - t) * -12);
+            }
+            _indicator.enabled = !IsTyping;
+            _indicator.color = new Color(.26f, .34f, .30f, AevarethUiPreferences.ReducedMotion ? 1 : .72f + .18f * Mathf.Sin(Time.unscaledTime * 2.3f));
+        }
+
+        private void LateUpdate()
+        {
+            if (!IsOpen) return;
+            PortraitResponsiveLayout.GetDisplayBounds(_canvas.rootCanvas, out var display, out var safe);
+            if (((RectTransform)_canvas.transform).rect.size != _lastSize || display != _lastDisplay || safe != _lastSafe) ApplyLayout();
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != gameObject)
+                EventSystem.current.SetSelectedGameObject(gameObject);
+        }
+
+        public void ApplyLayout()
+        {
+            if (_canvas == null || _panel == null) return;
+            var size = ((RectTransform)_canvas.transform).rect.size;
+            PortraitResponsiveLayout.GetDisplayBounds(_canvas.rootCanvas, out var display, out var safe);
+            if (display.x <= 0 || display.y <= 0 || size.x <= 0 || size.y <= 0) return;
+            _safeArea.anchorMin = new Vector2(safe.xMin / display.x, safe.yMin / display.y);
+            _safeArea.anchorMax = new Vector2(safe.xMax / display.x, safe.yMax / display.y);
+            _safeArea.offsetMin = _safeArea.offsetMax = Vector2.zero;
+            float width = size.x * safe.width / display.x, height = size.y * safe.height / display.y;
+            float scale = Mathf.Sqrt(display.x / 1080f * display.y / 1920f) / Mathf.Max(.001f, _canvas.rootCanvas.scaleFactor);
+            bool wide = width > height;
+            _panel.anchorMin = _panel.anchorMax = new Vector2(.5f, 0);
+            _panel.pivot = new Vector2(.5f, 0);
+            _panel.sizeDelta = new Vector2(Mathf.Min(1500 * scale, width - 48 * scale), Mathf.Clamp(height * (wide ? .31f : .23f), 260 * scale, 410 * scale));
+            _panelPosition = new Vector2(0, 24 * scale); _panel.anchoredPosition = _panelPosition;
+            _portrait.rectTransform.anchorMin = _portrait.rectTransform.anchorMax = new Vector2(.5f, 0);
+            _portrait.rectTransform.pivot = new Vector2(.5f, 0);
+            _portrait.rectTransform.anchoredPosition = new Vector2(0, _panelPosition.y + _panel.sizeDelta.y - 4);
+            _portrait.rectTransform.sizeDelta = new Vector2(Mathf.Min(520 * scale, width * .55f), Mathf.Min(700 * scale, height - _panel.sizeDelta.y - 80 * scale));
+            _body.fontSize = (wide ? 30 : 32) * scale;
+            _speaker.fontSize = Mathf.RoundToInt(34 * scale); _indicator.fontSize = _error.fontSize = Mathf.RoundToInt(22 * scale);
+            _lastSize = size; _lastDisplay = display; _lastSafe = safe;
+            if (_lines != null)
+            {
+                // Resizing preserves the current line; replay its first page so no text can be lost.
+                _body.maxVisibleCharacters = int.MaxValue; _body.pageToDisplay = 1; _body.ForceMeshUpdate(true);
+                _page = 0; BeginPage();
+            }
+        }
+
+        private void OnApplicationPause(bool paused) { _paused = paused; _pointer = int.MinValue; }
+        private void OnApplicationFocus(bool focused) { _focused = focused; _pointer = int.MinValue; }
+        protected override void OnDisable()
+        {
+            base.OnDisable(); _pointer = int.MinValue;
+            if (_lines == null) return;
+            // Interruption releases presentation without acknowledging story or save callbacks.
+            _version++; _lines = null; _completed = null; _cancelled = null;
+            gameObject.SetActive(false);
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
+                EventSystem.current.SetSelectedGameObject(_returnFocus != null && _returnFocus.activeInHierarchy ? _returnFocus : null);
+            _returnFocus = null;
+        }
+    }
+}

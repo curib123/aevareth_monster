@@ -158,17 +158,17 @@ namespace Aevareth.Tests.PlayMode
             if(definition?.Kind==AdventureKind.Camp)
             {
                 int coins=session.Progress.Coins;
-                yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
+                yield return FinishStorySection();
                 Assert.That(session.IsAdventureComplete(definition.Id),Is.True);
                 Assert.That(session.Progress.Coins,Is.EqualTo(coins),"Transit camp recovery remains free.");
-                yield return Click(VisibleLegacyRouteRealmCloseButton());
+                if(activity.IsOpen)yield return FinishStorySection();
                 yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"The completed camp releases the road.");
                 yield break;
             }
             string saved=File.ReadAllText(WorldPath);
             // This is a native cancel of optional presentation during a legacy road test,
             // not injected quest credit or a bypass in the fresh campaign authority.
-            yield return Click(VisibleLegacyRouteRealmCloseButton());
+            yield return PressCollectionKey(UnityEngine.InputSystem.Key.Escape);
             yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Canceling a transit discovery must release native field controls.");
             Assert.That(WithoutSightings(File.ReadAllText(WorldPath)),Is.EqualTo(WithoutSightings(saved)),
                 "Declining a discovery must not accept a choice, grant completion or reward the old road fixture.");

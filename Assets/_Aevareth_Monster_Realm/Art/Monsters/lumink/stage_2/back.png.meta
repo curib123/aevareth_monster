@@ -180,9 +180,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 70
-        y: 80
-        width: 948
-        height: 783
+        y: 58
+        width: 968
+        height: 805
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

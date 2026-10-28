@@ -74,10 +74,19 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator FinalTutorialCommitSurvivesImmediateFlowDisableAndRestoresInputOnReenable()
         {
             SaveFixture(JourneyOnboardingStage.Tutorial,3);yield return Launch();yield return WaitTutorial();
-            var owner=Object.FindAnyObjectByType<WorldMapScreen>();var flow=Object.FindAnyObjectByType<FirstJourneyFlow>();FindButton("TutorialContinueButton").onClick.Invoke();
-            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));flow.gameObject.SetActive(false);yield return null;flow.gameObject.SetActive(true);
-            yield return WaitFor(()=>!owner.IsModalOpen,"Re-enabled completed flow must reconcile its saved completion and release input.",4);
-            Assert.That(owner.GetComponent<CanvasGroup>().interactable,Is.True);Assert.That(owner.IsFieldOpen,Is.True);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+            var owner=Object.FindAnyObjectByType<WorldMapScreen>();var flow=Object.FindAnyObjectByType<FirstJourneyFlow>();
+            bool motion=AevarethUiPreferences.ReducedMotion;
+            try
+            {
+                AevarethUiPreferences.ReducedMotion=true;yield return null;
+                var dialogue=Object.FindAnyObjectByType<StoryDialogueView>();
+                while(dialogue.PageIndex+1<dialogue.PageCount){yield return new WaitForSecondsRealtime(.14f);yield return Click(dialogue);}
+                yield return new WaitForSecondsRealtime(.14f);dialogue.Advance();
+                Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));flow.gameObject.SetActive(false);yield return null;flow.gameObject.SetActive(true);
+                yield return WaitFor(()=>!owner.IsModalOpen,"Re-enabled completed flow must reconcile its saved completion and release input.",4);
+                Assert.That(owner.GetComponent<CanvasGroup>().interactable,Is.True);Assert.That(owner.IsFieldOpen,Is.True);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+            }
+            finally{AevarethUiPreferences.ReducedMotion=motion;}
         }
     }
 }

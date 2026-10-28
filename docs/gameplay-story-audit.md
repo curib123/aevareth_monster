@@ -1,5 +1,54 @@
 # Gameplay, story and exploration audit
 
+<!-- game-issues-current:begin -->
+## Game issue fixes, 2026-10-29
+
+The current bug-fix pass preserves the delivered dialogue system, game rules,
+quests, progression, saves, art and world identities. It does not execute the
+previous prompt-only exploration feature draft.
+
+| Finding | Correction and evidence |
+| --- | --- |
+| Inactive dialogue retained controller selection when its return target disappeared | `StoryDialogueView.Close` clears selection only when the disabled dialogue still owns it and no active return target exists. Missing, inactive and destroyed targets are covered; focus already transferred elsewhere is preserved. The new native regression failed before the two-line fix; all 10 presenter cases pass. |
+| Revised monster art exceeded old sprite crops | Independent source-alpha inspection found 38/450 active views retaining less than 99% of visible pixels; the worst retained 61%. The explicit isolated author expands 64 affected primary rectangles to include current alpha at the existing threshold of 32. All sprite names, GUIDs, local file IDs and spriteIDs are preserved. Structural comparison confirms crop-coordinate changes only; unrelated pivot/root-ID normalization from an earlier candidate pass was rejected before source application. |
+| Cached silhouette bounds still described previous art | Rebaked 26,100 serialized framing bindings for 450 unique sprites across the shared theme, two card prefabs and Home, World Map, Battle and Starter Selection. Current source art drives portrait size and ground alignment; no runtime texture scan or UI generation is added. The cache/crop regressions failed before authoring and passed afterward. |
+| Nine asset checks confused active forms with retained production alternatives | Habitat expectations now follow the canonical manifest's 225 active forms. Preservation separately checks all 250 front/back pairs and metadata. No evolution limit, balance, production alternative or gameplay data was changed. |
+| New authoring evidence guard could write below production Assets | A real guard invocation reproduced acceptance of the production Assets directory. The guard now rejects both production and validation Assets roots, retaining normal external Logs output. All six final artwork/guard cases pass. |
+
+The final broad Editor run passed **1,654/1,654**, followed by **6/6** focused
+artwork/guard cases, zero failures/skips. There are **1,655 distinct passing Editor
+cases** across those runs. The initial guard fixture compile error and actual
+red/green evidence are retained separately. The complete repository tooling
+suite passed **79/79**, including **18/18** Android signing/build checks. The
+fresh native inventory reports **8 scenes, 141 prefabs, 30,887
+components, 10 worlds and 1,337 nodes**, with no reported missing-script/reference
+problems. The configured combat matrix ran **3,672 actual domain battles**,
+1,690 wins/1,982 losses, zero stalls/illegal actions, and 1–14 turns. These are
+deterministic bot observations, not human difficulty or performance certification.
+
+Twenty-four Unity camera renders cover the actual field, atlas, codex and battle
+states at four responsive sizes. Battle portrait/wide and codex portrait renders
+were visually inspected. They demonstrate the retained artwork and corrected
+framing; they are Editor renders rather than physical Android screenshots.
+The complete native gameplay run and new APK verification are still pending.
+
+Guarded application copied **71 validated assets**: 64 crop-only metadata files
+and seven authored framing assets. All **500 canonical PNGs** retain their bytes;
+all **1,303 canonical monster files** remain present and all original GUIDs and
+subasset identities are retained. The other **5,070 protected starting inputs**
+retain their hashes, with no deleted originals or duplicate GUIDs. Source and
+tested-candidate code/assets match. Production data/settings/packages/build
+indices and player saves are unchanged. Candidate-only historical comparison
+sheets and Editor probes were preserved; no current source asset references them.
+
+Only ~2.5 GiB was initially free. Transparent NTFS compression of eight old
+generated validation-player resource files recovered about 15 GiB while retaining
+their paths, logical sizes and SHA-256 hashes. No old APK, production file or
+historical worktree was deleted. Raw evidence and backups are under
+`Logs/GameIssues/2026-10-29/`; `preservation-final.json`, `application.json`,
+`artifact-compression.json` and the original XML/logs retain the checks.
+<!-- game-issues-current:end -->
+
 <!-- audit-fixes-delivery:begin -->
 ## Current delivery — audit fixes and Android 1.0.3, 2026-10-27
 

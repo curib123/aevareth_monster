@@ -1,5 +1,92 @@
 # Unity project context
 
+## Revised monster artwork framing and dialogue focus, 2026-10-29
+
+Art revisions require updating primary sprite crops and the serialized visible
+bounds used by Home, starter cards, codex, field and battle. Run the explicit
+`MonsterPresentationBoundsBuilder.Refresh` only in an idle disposable validation
+project with external `AEVARETH_MONSTER_FRAMING_OUTPUT`. It rejects production and
+validation Assets output, expands only active primary crop rectangles at the
+existing alpha threshold of 32, checks every sprite identity after import, and
+rebakes cached rectangles using stable GUID/local-ID keys across scene changes.
+Do not use complete SpriteRect provider writes for a crop-only repair: they
+normalize unrelated pivots/root IDs. Preserve all other metadata properties,
+unused sprite slices, PNGs, active manifest limits, and the 250 retained pairs.
+Copy only verified changed assets after tests; never operate unsaved main scenes.
+
+`StoryDialogueView.Close` also clears its own disabled selection when a valid
+return target no longer exists, while preserving focus already transferred to
+another view. Native regressions cover absent/inactive/destroyed targets.
+
+The current pass has 1,655 distinct passing Editor cases (1,654 broad plus the
+new guard case), 10 focused native presenter cases, 18 Android-tooling checks,
+a clean native scene/prefab inventory and 3,672 stall-free/legal configured
+combat trials. The full gameplay run/new APK remain pending; final evidence and
+limitations belong in `docs/gameplay-story-audit.md`, `docs/android-release.md`
+and `Logs/GameIssues/2026-10-29/`. Prior receipts below retain their historical
+counts and do not describe this newer source state.
+
+## Tap-to-advance character dialogue, 2026-10-29
+
+NPC speech, expanded-realm activity prompts/responses and the four saved Lira
+checkpoints use one authored `StoryDialogue` prefab and `StoryDialogueCatalog`
+resource. `StoryDialogueView` owns only presentation: ordered speakers, original
+portraits, named expression sprite overrides, native TMP pagination/typewriter,
+unscaled fades, safe-area layout and one screen-wide pointer/submit target.
+A tap reveals the current page; another acknowledges it. Frame/time admission,
+primary-pointer ownership and completion-version guards prevent duplicate events.
+Reduced Motion reveals each page immediately. Optional NPC/activity conversations
+preserve Escape/controller Cancel without accepting a choice; tutorial Cancel is
+consumed. Disable/unload never acknowledges story content and releases the overlay
+and its host controls.
+
+`WorldMapScreen`, `AdventureActivityView` and `FirstWorldTutorialView` retain the
+existing WorldSession/AppRoot completion authorities. Every tutorial checkpoint
+still saves separately. Activity eligibility, permanent choices, rewards and save
+retry remain domain transactions; reading and paging grant nothing. A successful
+activity shows its accepted response before returning control. Locked activities
+show their existing reason and return to exploration. The encounter briefing,
+its Back/defer and recovery actions, the eight-second introduction, unlock reveal,
+battle cinematics and Journal evidence remain separate retained flows.
+
+The new catalog contains 2,678 conversation keys and 59 speaker entries. Original
+map/phase/activity/choice text remains in its original assets and is copied
+verbatim into editable line arrays. Keys are `node/<map>/<node>/<phase-or-base>`,
+`activity/<id>/prompt`, `activity/<id>/response/<choice>`, and `tutorial/<page>`.
+`{player}` and `{starter}` resolve only for display. Match a line's Expression to
+its speaker's named sprite variants; absent variants fall back to the original
+portrait. Existing portrait artwork is retained; the migration does not invent
+new facial-expression art. Authoring appends missing keys without overwriting
+existing Inspector-authored conversations.
+
+Use explicit `StoryDialogueBuilder.BuildAndRender` only in the disposable
+CodexValidation/AevarethExplorationValidated filesystem copy, with preview output
+outside Assets. It refuses the main project and dirty loaded scenes. The existing
+author-all pipeline runs dialogue authoring last. Scene instances nest under the
+existing canvas with its camera/render mode and unit local scale; dialogue layout
+normalizes against that root's scale, including landscape hosts. Platform
+orientation settings remain unchanged. Original resource/scene GUIDs stay intact.
+Author the reusable inactive prefab under a temporary Canvas to retain unit scale;
+standalone Open uses Screen Space Overlay, while nested instances retain the host
+camera. This handles Unity's nested-Canvas serialization without creating UI at runtime.
+The native serif atlas is authored from the existing BattleSerif font and retained
+at build; the mobile SDF shader/include and license come from the already installed
+uGUI package. No package or save-format change is required.
+
+Delivery evidence and limitations belong in `docs/ui-refinement.md` and
+`Logs/StoryDialogue/2026-10-29/`. Never validate against player saves or save the
+main Editor's active scene from memory.
+
+Delivery validation: 214 distinct native PlayMode cases have passing latest
+results; the final presenter recheck is 8/8 and affected Editor recheck is 52/52,
+zero skips. Latest broad/focused Editor coverage is 1,640/1,649; nine unchanged
+monster-stage/habitat expectations remain, documented in the QA record. All
+3,385 protected starting inputs, including 1,303 canonical monster files and
+2,736 starting metadata files, retain their hashes. Nineteen validated authored
+and vendor files were applied with source/candidate parity and no original asset
+deletion or duplicate GUID. Eight responsive Editor camera renders were inspected.
+
+
 <!-- complete-execution-current:begin -->
 ## Nine-phase execution update, 2026-10-28
 

@@ -893,9 +893,9 @@ TextureImporter:
       name: front_29
       rect:
         serializedVersion: 2
-        x: 545
+        x: 228
         y: 47
-        width: 672
+        width: 989
         height: 1171
       alignment: 0
       pivot: {x: 0, y: 0}

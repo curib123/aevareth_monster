@@ -17,7 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _navigationAnchor;
         private RealmAdventureCatalog _catalog;
         private CommerceCatalog _commerce;
-        private AdventureActivityView _activity;
+        [SerializeField] private AdventureActivityView _activity;
         private AdventureJournalView _journal;
         private RealmPanel _rest;
         private WorldSession _activityMusicSession;
@@ -55,8 +55,7 @@ namespace Aevareth.UI
         public bool OpenActivity(AdventureActivity activity)
         {
             if(activity==null||!CanOpen||!ResourcesReady())return false;
-            if(_activity==null)_activity=new GameObject("Adventure Activity",typeof(RectTransform)).AddComponent<AdventureActivityView>();
-            _activity.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_activity.transform);
+            if(_activity==null)return false;
             _activityMusicSession=Session;
             _activity.Open(_activityMusicSession,_catalog,activity,Starter,_monsters,Changed,Closed,OpenRest);Opened();return true;
         }

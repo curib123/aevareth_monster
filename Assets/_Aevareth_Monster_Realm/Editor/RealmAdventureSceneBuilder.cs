@@ -89,6 +89,7 @@ namespace Aevareth.Editor
             var host=canvas.GetComponent<RealmAdventureHost>()??canvas.gameObject.AddComponent<RealmAdventureHost>();
             var home=canvas.GetComponent<HomeScreen>();var world=canvas.GetComponent<WorldMapScreen>();
             Set(host,"_home",home);Set(host,"_worldMap",world);Array(host,"_maps",maps);Array(host,"_monsters",ReadArray<MonsterDefinition>(home!=null?(Object)home:world,"_monsterCatalog"));
+            if(AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Resources/Aevareth/UI/StoryDialogue.prefab")!=null)StoryDialogueBuilder.AuthorScene(host);
             var theme=CommerceUiTheme.Load();
             if(home!=null)
             {

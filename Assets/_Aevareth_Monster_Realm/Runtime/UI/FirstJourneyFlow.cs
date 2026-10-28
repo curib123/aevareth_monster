@@ -73,7 +73,7 @@ namespace Aevareth.UI
             if(!IsBlocking||_root==null||!CanPlay()||_begin!=null)return;
             // External view disable is an interruption, never an acknowledgement.
             if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Introduction&&!_introduction.gameObject.activeSelf)ResumeSavedStage();
-            else if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Tutorial&&!_tutorial.gameObject.activeSelf&&!_introduction.gameObject.activeSelf)ShowTutorial();
+            else if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Tutorial&&!_tutorial.IsDialogueVisible&&!_introduction.gameObject.activeSelf)ShowTutorial();
         }
         private void FinishIntroduction()
         {

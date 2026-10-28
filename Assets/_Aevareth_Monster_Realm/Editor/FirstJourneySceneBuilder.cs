@@ -106,16 +106,7 @@ namespace Aevareth.Editor
             var intro=introRoot.gameObject.AddComponent<JourneyIntroductionView>();AuthorIntroduction(intro);
 
             var tutorialRoot=CreateRect("First World Tutorial",root.transform);Stretch(tutorialRoot);var tutorial=tutorialRoot.gameObject.AddComponent<FirstWorldTutorialView>();
-            var shade=CreateImage("Tutorial Input Veil",tutorialRoot,null);Stretch(shade.rectTransform);shade.color=new Color(.015f,.05f,.06f,.38f);shade.raycastTarget=true;
-            var tutorialSafe=CreateRect("Tutorial Portrait",tutorialRoot);var panel=GildedArtBuilder.Surface("Tutorial Dialogue Panel",tutorialSafe);panel.raycastTarget=true;
-            var guide=CreateImage("Tutorial Lira Portrait",panel.transform,null);Region(guide.rectTransform,.07f,.64f,.32f,.94f);guide.preserveAspect=true;guide.raycastTarget=false;Set(tutorial,"_guide",guide);
-            var speaker=Text("Tutorial Speaker",panel.transform,"Lira",45,true);Region(speaker.rectTransform,.37f,.79f,.89f,.92f);speaker.alignment=TextAnchor.MiddleLeft;
-            var step=Text("Tutorial Page",panel.transform,"1 / 4",24);Region(step.rectTransform,.73f,.68f,.91f,.77f);Set(tutorial,"_step",step);
-            var body=Text("Tutorial Dialogue",panel.transform,string.Empty,32);Region(body.rectTransform,.08f,.27f,.92f,.64f);body.alignment=TextAnchor.UpperLeft;body.lineSpacing=1.18f;Set(tutorial,"_body",body);
-            var error=Text("Tutorial Save Error",panel.transform,string.Empty,23,false,new Color(.61f,.20f,.14f));Region(error.rectTransform,.08f,.19f,.92f,.27f);Set(tutorial,"_error",error);
-            var next=Primary("TutorialContinueButton",panel.transform,"Continue");Region((RectTransform)next.transform,.075f,.055f,.925f,.18f);Set(tutorial,"_continue",next);Set(tutorial,"_continueLabel",next.GetComponentInChildren<Text>());
-            next.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnUp=next,selectOnDown=next,selectOnLeft=next,selectOnRight=next};
-            Layout(tutorial,tutorialSafe,(panel.rectTransform,new Rect(48,929,845,690)));
+            StoryDialogueBuilder.AuthorTutorial(tutorial);
             Set(flow,"_introduction",intro);Set(flow,"_tutorial",tutorial);
             introRoot.gameObject.SetActive(false);tutorialRoot.gameObject.SetActive(false);Layout(canvas,safe);
             PrefabUtility.SaveAsPrefabAsset(root,Root+"Resources/Aevareth/UI/FirstJourneyExperience.prefab");return root;
