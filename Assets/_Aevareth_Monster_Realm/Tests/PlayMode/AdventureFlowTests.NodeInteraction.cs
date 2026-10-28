@@ -21,6 +21,9 @@ namespace Aevareth.Tests.PlayMode
             MoveFixtureToNode(map,keeper); Assert.That(world.CompleteNode(map,keeper),Is.True); yield return ReloadExploration();
             screen=CurrentMapScreen();map=screen.CurrentMap;var field=SceneComponent<AdventureFieldView>();
             yield return new WaitForSecondsRealtime(.7f);
+            var camera=field.GetComponentInChildren<AdventureFieldCamera>();
+            camera.FocusDestinations(field.HeroMapPosition,map.Nodes.Where(n=>world.CanTravelTo(map,n,out _)).Select(n=>field.GetNodePosition(n.Id)).ToArray(),true);
+            camera.SetPaused(true);yield return null;
             var current=field.GetStopButton("keeper");
             var target=map.Nodes.First(n=>n.Id!="keeper"&&world.CanTravelTo(map,n,out _)&&field.GetStopButton(n.Id).transform.parent.parent==field.Scroll.content);
             var hit=(RectTransform)current.transform; hit.sizeDelta=Vector2.one*10000f;current.transform.parent.SetAsLastSibling();yield return null;

@@ -46,6 +46,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(projected.x, Is.EqualTo(960f).Within(.1f), "A narrow painting must not pin the field's subjects to the left edge of a wide host.");
         }
 
+        [Test] public void ExplorationKeepsAReadablePaintedCameraForDistantConnectedRoutes()
+        {
+            _camera.FocusExploration(new Vector2(1600,2200),new[]{new Vector2(1600,5500)},true);
+            Assert.That(_scroll.content.localScale.x,Is.GreaterThanOrEqualTo(.9f));
+            AssertVisible(new Vector2(1600,2200),"The adventurer remains in view; distant routes use authored edge markers.");
+        }
+
         [Test] public void ExplicitFocusCentersTheSubjectsInsideTheUnobscuredViewport()
         {
             var point=new Vector2(1600,2500);_camera.Focus(point,true);
