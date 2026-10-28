@@ -64,14 +64,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(SceneComponent<RealmAdventureHost>().IsOpen,Is.False,"The modal itself closes immediately; its closing frame remains input-covered.");
             yield return WaitFor(()=>!home.IsCollectionOpen&&FindButton("Realm Journal Button",false).interactable,"Home input and Journal control restore after the one-frame close guard.");
             Assert.That(home.IsCollectionOpen,Is.False);
-            yield return Click(ActiveCommerceButton("Realm Rest Button"));
-            Assert.That(home.IsCollectionOpen,Is.True);
-            yield return Click(ActiveCommerceButton("Rest All Companions"));
-            Assert.That(Resources.FindObjectsOfTypeAll<Text>().Any(t=>t.gameObject.activeInHierarchy&&t.text.Contains("restored")),Is.True);
-            yield return Click(ActiveCommerceButton("Close Realm Panel"));
-            Assert.That(SceneComponent<RealmAdventureHost>().IsOpen,Is.False,"The modal itself closes immediately; its closing frame remains input-covered.");
-            yield return WaitFor(()=>!home.IsCollectionOpen&&FindButton("Realm Journal Button",false).interactable,"Home input and Journal control restore after the one-frame close guard.");
-            Assert.That(home.IsCollectionOpen,Is.False);
+            SceneComponent<RealmAdventureHost>().OpenRest();
+            Assert.That(SceneComponent<RealmAdventureHost>().IsOpen,Is.False,"Home has no manual-rest modal.");
         }
     }
 }

@@ -27,7 +27,17 @@ namespace Aevareth.UI
         public void Configure(MapDefinition map, Vector2 enemyGround, Vector2 playerGround)
         {
             _element = map != null ? map.Element : MapElement.Grass;
-            if (_backdrop != null) _backdrop.Configure(enemyGround, playerGround);
+            if (_backdrop != null)
+            {
+                var stage=_owner!=null?_owner.GetComponent<BattleStageLayout>():null;
+                var target=_backdrop.transform as RectTransform;
+                if(stage!=null&&target!=null&&target.rect.width>0&&target.rect.height>0)
+                {
+                    var scale=new Vector2(1080f/target.rect.width,1920f/target.rect.height);
+                    _backdrop.Configure(Vector2.Scale(stage.ProjectToParent(enemyGround,target),scale),Vector2.Scale(stage.ProjectToParent(playerGround,target),scale));
+                }
+                else _backdrop.Configure(enemyGround,playerGround);
+            }
             ConfigureLayer(_distantEffects, false, enemyGround, playerGround);
             ConfigureLayer(_foregroundEffects, true, enemyGround, playerGround);
             ResetMotion();

@@ -9,24 +9,81 @@ namespace Aevareth.UI
     public sealed class SharedSettingsView : MonoBehaviour
     {
         private CommerceUiTheme _theme;
-        private RectTransform _page;
+        [SerializeField] private GameObject _settingsPage,_helpPage;
+        [SerializeField] private Toggle[] _toggles;
+        [SerializeField] private Slider[] _volumes;
+        [SerializeField] private Button _closeSettings,_closeHelp,_helpButton,_backButton,_titleButton;
         private Action _close,_title;
-        private bool _help;
+        private bool _help,_bound;
         public bool IsHelpOpen => _help;
         public void Open(CommerceUiTheme theme,Action close,Action title)
-        { _theme=theme;_close=close;_title=title;_help=false;Build(); }
+        {
+            _theme=theme;_close=close;_title=title;_help=false;
+            if(!_bound)
+            {
+                _closeSettings.onClick.AddListener(()=>_close?.Invoke());_closeHelp.onClick.AddListener(()=>_close?.Invoke());
+                _helpButton.onClick.AddListener(()=>ShowHelp(true));_backButton.onClick.AddListener(()=>ShowHelp(false));_titleButton.onClick.AddListener(()=>_title?.Invoke());
+                _toggles[0].onValueChanged.AddListener(v=>{AevarethUiPreferences.Muted=v;RefreshPreferences();});
+                _toggles[1].onValueChanged.AddListener(v=>{AevarethUiPreferences.ReducedMotion=v;RefreshPreferences();});
+                _toggles[2].onValueChanged.AddListener(v=>{AevarethUiPreferences.ReducedFlash=v;RefreshPreferences();});
+                _volumes[0].onValueChanged.AddListener(v=>{AevarethUiPreferences.MusicVolume=v;RefreshPreferences();});
+                _volumes[1].onValueChanged.AddListener(v=>{AevarethUiPreferences.UiVolume=v;RefreshPreferences();});
+                _volumes[2].onValueChanged.AddListener(v=>{AevarethUiPreferences.WorldSfxVolume=v;RefreshPreferences();});
+                foreach(var slider in _volumes){var feedback=slider.GetComponent<SharedSettingsVolumeFeedback>();slider.onValueChanged.AddListener(_=>feedback.MarkChanged());}
+                foreach(var toggle in _toggles)toggle.onValueChanged.AddListener(v=>AevarethUiRuntime.PlayCue(v?"sfx_ui_toggle_on":"sfx_ui_toggle_off"));
+                _bound=true;
+            }
+            RefreshPreferences();Build();
+        }
+        private void ShowHelp(bool help){_help=help;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         private void Build()
         {
-            CommerceUi.Clear(transform);_page=CommerceUi.Rect("Shared Settings Page",transform);
+            _settingsPage.SetActive(!_help);_helpPage.SetActive(_help);
+            CommerceUi.Navigate(transform);CommerceUi.Focus(_help?_closeHelp:_closeSettings);
+        }
+        private void RefreshPreferences()
+        {
+            bool[] values={AevarethUiPreferences.Muted,AevarethUiPreferences.ReducedMotion,AevarethUiPreferences.ReducedFlash};
+            for(int i=0;i<_toggles.Length;i++)
+            {
+                var toggle=_toggles[i];toggle.SetIsOnWithoutNotify(values[i]);var track=toggle.transform.Find("Preference Track");
+                track.GetComponent<Image>().color=values[i]?CommerceUi.Ink:new Color(.57f,.57f,.51f);
+                CommerceUi.Region((RectTransform)track.Find("Preference On"),values[i]?.52f:.05f,.12f,values[i]?.95f:.48f,.88f);
+            }
+            float[] volumes={AevarethUiPreferences.MusicVolume,AevarethUiPreferences.UiVolume,AevarethUiPreferences.WorldSfxVolume};
+            string[] names={"Music","UI","World SFX"};
+            for(int i=0;i<_volumes.Length;i++)
+            {
+                _volumes[i].SetValueWithoutNotify(volumes[i]);
+                _volumes[i].transform.parent.GetComponentInChildren<Text>().text=names[i]+" Volume - "+Mathf.RoundToInt(volumes[i]*100)+"%";
+            }
+        }
+#if UNITY_EDITOR
+        private RectTransform _page;
+        public void Author(CommerceUiTheme theme)
+        {
+            if(_settingsPage!=null)return;
+            _theme=theme;_help=false;BuildAuthoredPage();_settingsPage=_page.gameObject;_settingsPage.name="Settings Controls";
+            _toggles=_settingsPage.GetComponentsInChildren<Toggle>(true);_volumes=_settingsPage.GetComponentsInChildren<Slider>(true);
+            foreach(var button in _settingsPage.GetComponentsInChildren<Button>(true))
+            {if(button.name=="Close Settings")_closeSettings=button;else if(button.name=="How to Play")_helpButton=button;else if(button.name=="Title Screen")_titleButton=button;}
+            _help=true;BuildAuthoredPage();_helpPage=_page.gameObject;_helpPage.name="Help Content";
+            foreach(var button in _helpPage.GetComponentsInChildren<Button>(true))
+            {if(button.name=="Close Settings")_closeHelp=button;else if(button.name=="Back to Settings")_backButton=button;}
+            _help=false;Build();
+        }
+        private void BuildAuthoredPage()
+        {
+            _page=CommerceUi.Rect("Shared Settings Page",transform);
             var face=CommerceUi.Surface("Shared Settings Panel",_page,_theme,.045f,.135f,.955f,.84f);
             CommerceUi.Text("Settings Title",face.transform,_help?"How to Play":"Settings",_theme,.10f,.84f,.9f,.98f,52,true);
-            CommerceUi.CloseButton("Close Settings",face.transform,_theme,.88f,.90f,.98f,.985f,_close);
+            CommerceUi.CloseButton("Close Settings",face.transform,_theme,.88f,.90f,.98f,.985f,null);
             if(_help)
             {
                 var text=CommerceUi.Text("Actual Journey Help",face.transform,
                     "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nSelect a collection card, or open its artwork to train and manage all 120 skills. Rest at Home or camp restores HP and all learned move uses for free. Journal tracks quests and earned postgame challenges.\n\nINVENTORY & SHOP\nThe bag opens owned items. Shop purchases spend your saved coins after confirmation. Vital Draught targets an eligible owned companion.\n\nIN BATTLE\nChoose one of four equipped moves. Items use one turn. Choose Capture Prisms to inspect ten elemental Prisms. Every Prism can capture any legal wild; health, element and rarity affect its shown chance. An accepted attempt uses one Prism and one turn. Cancel spends nothing. Free resupply at Home or camp prevents an empty bag from blocking capture.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.",_theme,.08f,.17f,.92f,.83f,27);
                 text.alignment=TextAnchor.UpperLeft;
-                CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,()=>{_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
+                CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,null);
             }
             else
             {
@@ -36,8 +93,8 @@ namespace Aevareth.UI
                 Volume(face.transform,"World SFX",.315f,.445f,AevarethUiPreferences.WorldSfxVolume,value=>AevarethUiPreferences.WorldSfxVolume=value);
                 Toggle(face.transform,"Reduce motion",.215f,.31f,AevarethUiPreferences.ReducedMotion,value=>AevarethUiPreferences.ReducedMotion=value);
                 Toggle(face.transform,"Reduce flashes",.115f,.21f,AevarethUiPreferences.ReducedFlash,value=>AevarethUiPreferences.ReducedFlash=value);
-                CommerceUi.Button("How to Play",face.transform,"How to Play",_theme,.05f,.015f,.49f,.105f,()=>{_help=true;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");},true,28);
-                CommerceUi.Button("Title Screen",face.transform,"Title Screen",_theme,.51f,.015f,.95f,.105f,_title,true,28);
+                CommerceUi.Button("How to Play",face.transform,"How to Play",_theme,.05f,.015f,.49f,.105f,null,true,28);
+                CommerceUi.Button("Title Screen",face.transform,"Title Screen",_theme,.51f,.015f,.95f,.105f,null,true,28);
             }
             CommerceUi.Navigate(transform);CommerceUi.Focus(face.GetComponentInChildren<Button>());
         }
@@ -55,7 +112,7 @@ namespace Aevareth.UI
             var handle=CommerceUi.Art("Volume Handle",area,_theme.Circle,0,0,0,1);handle.color=CommerceUi.Gold;handle.raycastTarget=true;
             handle.rectTransform.sizeDelta=new Vector2(45,0);slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;
             var feedback=sliderRect.gameObject.AddComponent<SharedSettingsVolumeFeedback>();
-            slider.SetValueWithoutNotify(value);slider.onValueChanged.AddListener(v=>{changed(v);label.text=caption+" Volume - "+Mathf.RoundToInt(v*100)+"%";feedback.MarkChanged();});
+            slider.SetValueWithoutNotify(value);
         }
         private void Toggle(Transform parent,string caption,float bottom,float top,bool value,Action<bool> changed)
         {
@@ -63,8 +120,9 @@ namespace Aevareth.UI
             var toggle=row.gameObject.AddComponent<Toggle>();toggle.targetGraphic=row;
             var track=CommerceUi.Art("Preference Track",row.transform,_theme.Circle,.79f,.31f,.96f,.69f);track.preserveAspect=false;
             var thumb=CommerceUi.Art("Preference On",track.transform,_theme.Circle,0,0,1,1);thumb.color=CommerceUi.Paper;toggle.graphic=null;
-            Action<bool> display=v=>{track.color=v?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,v?.52f:.05f,.12f,v?.95f:.48f,.88f);};display(value);toggle.SetIsOnWithoutNotify(value);toggle.onValueChanged.AddListener(v=>{display(v);changed(v);AevarethUiRuntime.PlayCue(v?"sfx_ui_toggle_on":"sfx_ui_toggle_off");});
+            track.color=value?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,value?.52f:.05f,.12f,value?.95f:.48f,.88f);toggle.SetIsOnWithoutNotify(value);
         }
+#endif
         public bool Back(){if(!_help)return false;_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");return true;}
     }
 }

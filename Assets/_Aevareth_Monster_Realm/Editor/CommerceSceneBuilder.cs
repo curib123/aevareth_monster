@@ -70,6 +70,7 @@ namespace Aevareth.Editor
             var host=canvas.GetComponent<CommerceHost>()??canvas.gameObject.AddComponent<CommerceHost>();Set(host,"_home",home);Set(host,"_worldMap",world);Set(host,"_theme",theme);Set(host,"_catalog",catalog);
             var monsters=ReadArray<MonsterDefinition>(owner,"_monsterCatalog");var maps=world!=null?ReadArray<MapDefinition>(world,"_maps"):AssetDatabase.FindAssets("t:MapDefinition",new[]{Root+"/Data"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).Where(map=>map!=null).ToArray();
             Array(host,"_monsters",monsters);Array(host,"_maps",maps);Set(owner,"_commerceHost",host);
+            CommerceShellBuilder.Author(host);
             if(home!=null)Set(home,"_editPartyButton",null);
             foreach(var training in canvas.GetComponentsInChildren<CompanionTrainingView>(true))UpgradeTraining(canvas,training,host,home,world);
             foreach(var header in canvas.GetComponentsInChildren<CelestialHeader>(true))WireHeader(header,host,world);

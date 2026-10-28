@@ -41,6 +41,22 @@ namespace Aevareth.Tests.EditMode
         { Assert.That(Query("  AQUA ",1,"Discovered").Count,Is.EqualTo(1));Assert.That(Query("aqua",0).Count,Is.Zero);Assert.That(Query("missing").Count,Is.Zero); }
         [Test] public void ProducedFormsAndHabitatsUseExistingDefinitions()
         { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(5));Assert.That(Value(forms[4],"Level"),Is.EqualTo(80));Assert.That(Value(forms[4],"Stage"),Is.EqualTo(5));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
+        [Test] public void UnreachedEvolutionStagesStayLockedForOwnedAndSeenSpecies()
+        {
+            foreach(string name in new[]{"Leafkit","Aquafin"})
+            {
+                var forms=(IList)Value(Query(name)[0],"Forms");
+                Assert.That(forms[0].GetType().GetProperty("Unlocked"),Is.Not.Null,"Forms need saved-progression visibility.");
+                Assert.That(Value(forms[0],"Unlocked"),Is.True);
+                for(int i=1;i<forms.Count;i++)Assert.That(Value(forms[i],"Unlocked"),Is.False);
+            }
+        }
+        [Test] public void LegacySavedLevelRevealsOnlyItsEarnedEvolutionStages()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            var index=new MonsterCodexIndex(new[]{_land},new[]{_map},new WorldSession(_path).Progress,"leafkit");
+            Assert.That(index.Entries[0].Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,true,false,false,false}));
+        }
         [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
         { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
         [Test] public void CanonicalEncyclopediaIncludesAllFiftyFamiliesAnd225ActualProducedForms()

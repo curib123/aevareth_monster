@@ -1794,7 +1794,7 @@ namespace Aevareth.Tests.PlayMode
             var last=cards.Last();var row=(RectTransform)last.transform;Vector3 center=scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
             Assert.That(scroll.viewport.rect.Contains(center),Is.True,"Directional focus reveals the last owned companion.");
             yield return PressCollectionKey(Key.Enter);Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo(last.Monster.Id));
-            yield return Click(last.DetailsButton);Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
+            yield return Click(last.DetailsButton);yield return Click(FindButton("CodexTrainButton"));Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.DetailsButton.gameObject));Assert.That(FindButton("ExploreButton").interactable,Is.True);
         }

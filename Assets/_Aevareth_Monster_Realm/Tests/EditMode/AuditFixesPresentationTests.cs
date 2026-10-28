@@ -89,6 +89,7 @@ namespace Aevareth.Tests.EditMode
                 var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/flampio.asset");
                 var enemy = map.EncounterPool[0];
                 for (int repeat = 0; repeat < 3; repeat++) screen.PreviewBattle(map, enemy, player, true);
+                Assert.That(screen.GetComponentsInChildren<Image>().Count(image=>image.enabled&&image.sprite==map.BattleArt),Is.EqualTo(1),"Render the arena painting once.");
                 var images = screen.GetComponentsInChildren<Image>(true).Where(image => image.name == "Battle Environment").ToArray();
                 Assert.That(images, Has.Length.EqualTo(1), "A saved scene missing its outer painting must recover once at the presentation boundary.");
                 var backdrop = images[0];

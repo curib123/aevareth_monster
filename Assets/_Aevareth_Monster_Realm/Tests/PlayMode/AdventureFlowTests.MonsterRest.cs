@@ -69,7 +69,7 @@ namespace Aevareth.Tests.PlayMode
             var home = Object.FindAnyObjectByType<HomeScreen>();
             AssertRetiredUiUnavailable("CompanionsButton");yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
             Assert.That(card.GetComponent<Button>().interactable, Is.False);
-            home.CollectionView.TrainingView.Close();
+            SceneComponent<MonsterCodexView>().Close();
             Assert.That(card.GetComponent<Button>().interactable, Is.True);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled, Is.True);
         }

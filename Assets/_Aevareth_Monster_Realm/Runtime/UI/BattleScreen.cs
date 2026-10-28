@@ -239,10 +239,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
             SetText(_enemyName, $"{_encounter.Enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
             SetText(_playerName, $"{player.DisplayName.ToUpperInvariant()}  LV. {_battle.PlayerLevel}");
-            SetText(_message, isBoss ? "The Crown Guardian awaits. Show the strength of your bond."
-                : _encounter.IsTrainer
-                ? "A trainer challenges your companion. Choose your move."
-                : $"A wild {_encounter.Enemy.DisplayName} appeared! Weaken it to improve your capture chance.");
+            SetText(_message, string.Empty);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
             if (_feedback != null) _feedback.gameObject.SetActive(false);
@@ -747,7 +744,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
             SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
             SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
-            SetText(_message, "Choose a skill. Move uses carry between battles; Rest at Home or camp refills them for free.");
+            SetText(_message, string.Empty);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
             ResetArt();
@@ -859,7 +856,8 @@ namespace Aevareth.UI
                 VisualCenter(_enemyArt, _enemyOrigin), progress, skill.PowerPercent);
         }
 
-        private static void SetText(Text target, string value) { if (target != null) target.text = value; }
+        private void SetText(Text target, string value)
+        {if(target==null)return;target.text=value;if(target==_message)GetComponent<GildedBattleView>()?.Apply();}
         private static void SetArt(Image target, Sprite value) { if (target != null) { target.sprite = value; target.enabled = value != null; } }
         private static void SetFill(RectTransform target, int hp, int max)
         {

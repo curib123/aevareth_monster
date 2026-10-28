@@ -3,6 +3,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
@@ -12,6 +13,27 @@ namespace Aevareth.Editor
 {
     internal static class MonsterCodexBuilder
     {
+        [MenuItem("Tools/Aevareth/Author Shared Monster Details (Validation Only)")]
+        public static void AuthorTrainingActions()
+        {
+            CommerceShellBuilder.Guard();
+            var setup=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                foreach(string path in new[]{"Home/Home","World Map/World Map"})
+                {
+                    var scene=EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
+                    var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(view);
+                    if(data.FindProperty("_skillsTab").objectReferenceValue!=null)continue;
+                    var detail=(GameObject)data.FindProperty("_detail").objectReferenceValue;
+                    var button=CommerceUi.Button("CodexTrainButton",detail.transform,"Train & skills",CommerceUiTheme.Load(),0,0,1,1,null);
+                    data.FindProperty("_skillsTab").objectReferenceValue=button;data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+                }
+            }
+            finally{if(setup.Any(item=>item.isLoaded&&item.isActive))EditorSceneManager.RestoreSceneManagerSetup(setup);else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);}
+        }
         internal static MonsterCodexView Build(RectTransform canvas,MonsterDefinition[] catalog)
         {
             Image root=CreateImage("Monster Codex Screen",canvas,null);Stretch(root.rectTransform);root.color=new Color(.006f,.012f,.035f,.99f);root.raycastTarget=true;
@@ -56,6 +78,7 @@ namespace Aevareth.Editor
             var runeRoot=CreateRect("Codex Alchemy",detail);var runes=runeRoot.gameObject.AddComponent<ProgressionCelebrationGraphic>();runes.raycastTarget=false;
             Image monsterArt=CreateImage("CodexMonsterArt",detail,null);monsterArt.raycastTarget=false;
             Button backArt=Button("CodexBackArtButton",detail,"VIEW BACK");
+            Button train=CommerceUi.Button("CodexTrainButton",detail,"Train & skills",CommerceUiTheme.Load(),0,0,1,1,null);
             Text formLabel=Label("CodexFormLabel",detail,string.Empty,24);
             var forms=new Button[5];for(int i=0;i<forms.Length;i++){forms[i]=Button("CodexForm_"+(i+1),detail,"STAGE "+(i+1));forms[i].GetComponentInChildren<Text>().fontSize=22;}
             Text body=Label("CodexDetailBody",detail,string.Empty,26);body.alignment=TextAnchor.MiddleCenter;body.horizontalOverflow=HorizontalWrapMode.Wrap;
@@ -78,6 +101,7 @@ namespace Aevareth.Editor
             Array(serialized,"_maps",maps);
             Set(serialized,"_progress",progress);Set(serialized,"_empty",empty);Set(serialized,"_resultLabel",results);Set(serialized,"_progressFill",fill.rectTransform);
             Set(serialized,"_close",close);Set(serialized,"_clear",clear);Set(serialized,"_detailBack",detailBack);Set(serialized,"_backArt",backArt);
+            Set(serialized,"_skillsTab",train);
             Set(serialized,"_monsterArt",monsterArt);Set(serialized,"_detailTitle",detailTitle);Set(serialized,"_detailElement",detailElement);Set(serialized,"_formLabel",formLabel);Set(serialized,"_detailBody",body);Set(serialized,"_detailScroll",skillScroll);Set(serialized,"_monsterScroll",monsterScroll);Set(serialized,"_runes",runes);
             Set(serialized,"_stats",stats);Set(serialized,"_equippedLabel",equippedLabel);Set(serialized,"_equippedRoot",equippedRoot);Array(serialized,"_equippedPanels",equippedPanels);Array(serialized,"_skillPanels",skillPanels);
             Sprite[] sprites=catalog.SelectMany(m=>new[]{m.Front,m.Back}.Concat(m.EvolutionFront).Concat(m.EvolutionBack)).Where(sprite=>sprite!=null).Distinct().ToArray();

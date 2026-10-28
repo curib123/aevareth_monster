@@ -42,6 +42,7 @@ namespace Aevareth.UI
         private Button _listeningCodexButton;
         private bool _isLoading;
         private bool _directTrainingOpen;
+        private GameObject _monsterDetailsFocus;
         [SerializeField] private CommerceHost _commerceHost;
         public bool CanOpenCommerce => !_isLoading && ((_commerceHost != null && _commerceHost.IsOpen) || !IsCollectionOpen || (_codexView != null && _codexView.IsOpen) || _directTrainingOpen);
 
@@ -116,6 +117,7 @@ namespace Aevareth.UI
         public void OpenCodex()
         {
             if (_isLoading || IsCollectionOpen || _codexView == null) return;
+            _monsterDetailsFocus=_codexButton!=null?_codexButton.gameObject:null;
             AppRoot root=GetRoot();SetControlsInteractable(false);ShowError(string.Empty);
             if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.Scroll.StopMovement();
             _codexView.Open(root.World,root.Profile.StarterId,()=>
@@ -124,7 +126,7 @@ namespace Aevareth.UI
                 if (TryGetComponent<SanctuaryScreen>(out var currentFarm)) currentFarm.RefreshInputState();
                 if(isActiveAndEnabled&&EventSystem.current!=null&&_codexButton!=null)
                     EventSystem.current.SetSelectedGameObject(_codexButton.gameObject);
-            });
+            },OpenMonsterTraining);
             if (farm != null) farm.RefreshInputState();
         }
 
@@ -136,11 +138,25 @@ namespace Aevareth.UI
         }
         public void OpenMonsterDetails(string monsterId)
         {
+            if(_isLoading||IsCollectionOpen||_codexView==null)return;
+            var root=GetRoot();bool owned=false;
+            foreach(var monster in root.World.GetOwnedMonsters(root.Profile.StarterId,_monsterCatalog))if(monster.Id==monsterId){owned=true;break;}
+            if(!owned)return;
+            _monsterDetailsFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
+            SetControlsInteractable(false);
+            _codexView.OpenDetail(root.World,root.Profile.StarterId,monsterId,()=>
+            {
+                RefreshPresentationModalState();
+                if(isActiveAndEnabled&&EventSystem.current!=null&&_monsterDetailsFocus!=null&&_monsterDetailsFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(_monsterDetailsFocus);
+            },OpenMonsterTraining);
+        }
+        public void OpenMonsterTraining(string monsterId)
+        {
             if (_isLoading || IsCollectionOpen || _collectionView == null || _collectionView.TrainingView == null) return;
             AppRoot root=GetRoot();
             bool owned=false;foreach(var monster in root.World.GetOwnedMonsters(root.Profile.StarterId,_monsterCatalog))if(monster.Id==monsterId){owned=true;break;}
             if(!owned)return;
-            GameObject returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
+            GameObject returnFocus=_monsterDetailsFocus!=null&&_monsterDetailsFocus.activeInHierarchy?_monsterDetailsFocus:EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
             _directTrainingOpen = true; SetControlsInteractable(false);
             _collectionView.TrainingView.Open(root.World, root.Profile.StarterId, _monsterCatalog, monsterId, RefreshParty, () =>
             {
@@ -172,6 +188,8 @@ namespace Aevareth.UI
 
         public void Explore()
         {
+            var root=GetRoot();
+            if(root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete&&!string.IsNullOrEmpty(root.World.Progress.CurrentMapId))root.World.RequestExplorationReturn();
             Navigate("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
         }
 

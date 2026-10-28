@@ -35,11 +35,12 @@ namespace Aevareth.UI
             foreach(var button in _resultButtons)Action(button);
             if(_feedbackPlate!=null)
             {
+                _feedbackPlate.gameObject.SetActive(_message!=null&&!string.IsNullOrWhiteSpace(_message.text));
                 float width=_content.rect.width,height=_content.rect.height;
                 float scale=Mathf.Min(width,height*1080f/1760f)/1080f;
                 PortraitResponsiveLayout.Place(_feedbackPlate.rectTransform,width*.5f,584f*scale,984f*scale,48f*scale);
             }
-            if(_message!=null){_message.gameObject.SetActive(true);_message.enabled=true;Format(_message,24,false);}
+            if(_message!=null){_message.gameObject.SetActive(!string.IsNullOrWhiteSpace(_message.text));_message.enabled=true;Format(_message,24,false);}
         }
         private void FitPlate(string prefix,Image plate)
         {

@@ -29,7 +29,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CodexValue("IsDetailOpen"),Is.True);yield return Click(FindButton("CodexForm_2"));
             var definition=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(m=>m.Id=="flampio");
             Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetFrontForLevel(10)));
-            yield return Click(FindButton("CodexBackArtButton"));Assert.That(FindComponent<Image>("CodexMonsterArt").sprite,Is.SameAs(definition.GetBackForLevel(10)));
+            Assert.That(FindComponent<Image>("CodexMonsterArt").color,Is.EqualTo(Color.black));
+            Assert.That(CodexView().GetComponentsInChildren<Button>().Any(button=>button.name=="CodexBackArtButton"),Is.False);
             yield return CaptureSanctuaryCodex("codex-form-native.png");
             Assert.That(FindComponent<ScrollRect>("Codex Skill Library").content.GetComponentsInChildren<SkillCardPanel>().Count(p=>p.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             yield return CaptureSanctuaryCodex("codex-skills-native.png");yield return Click(FindButton("CodexDetailBack"));
@@ -121,7 +122,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath);
             var home=SceneComponent<HomeScreen>();AssertRetiredUiUnavailable("CompanionsButton");yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
             Assert.That(CurrentHomeCard("flampio").GetComponent<Button>().interactable,Is.False);
-            home.CollectionView.TrainingView.Close();
+            SceneComponent<MonsterCodexView>().Close();
             Assert.That(CurrentHomeCard("flampio").GetComponent<Button>().interactable,Is.True,"Closing direct Growth restores inline input synchronously.");
             Assert.That(home.IsCollectionOpen,Is.False);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }

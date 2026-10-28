@@ -54,57 +54,11 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RestHasAReadablePhoneTouchTargetAndDoesNotCoverAnyCompanionName()
+        public void HomeRetainsAutomaticRecoveryWithoutManualRestControls()
         {
-            Camera camera=_canvas.worldCamera;var previousTarget=camera.targetTexture;float aspect=camera.aspect;
-            CanvasScaler scaler=_canvas.GetComponent<CanvasScaler>();bool enabled=scaler.enabled;float scale=_canvas.scaleFactor;
-            var target=new RenderTexture(360,640,24);
-            try
-            {
-                target.Create();camera.targetTexture=target;camera.aspect=360f/640;scaler.enabled=false;
-                _canvas.scaleFactor=Mathf.Sqrt(360f/scaler.referenceResolution.x*640f/scaler.referenceResolution.y);
-                Canvas.ForceUpdateCanvases();_canvas.GetComponent<HomeLayout>().ApplyLayout();Canvas.ForceUpdateCanvases();
-                Assert.That(camera.pixelWidth,Is.EqualTo(360));Assert.That(camera.pixelHeight,Is.EqualTo(640));
-                var rest=Find("Realm Rest Button").GetComponent<Button>();Rect hit=PixelBounds((RectTransform)rest.transform);
-                Assert.That(hit.height,Is.GreaterThanOrEqualTo(44),"The actual 360x640 Rest hit region must be at least 44 pixels high.");
-                Assert.That(rest.targetGraphic.raycastTarget,Is.True);
-                Assert.That(Find("Realm Journal Button").GetComponent<Button>().targetGraphic.raycastTarget,Is.True,"Keep the existing Journal hit-target repair.");
-                var label=rest.GetComponentInChildren<Text>();
-                label.cachedTextGenerator.Invalidate();label.SetAllDirty();Canvas.ForceUpdateCanvases();
-                float transformPixelsPerUnit=PixelBounds(label.rectTransform).height/label.rectTransform.rect.height;
-                Assert.That(label.pixelsPerUnit,Is.GreaterThan(0));
-                // UGUI's TextGenerator applies TextGenerationSettings.scaleFactor=pixelsPerUnit.
-                // As Text.OnPopulateMesh does for generated vertices, divide out that generation
-                // scale before projecting to actual target pixels; otherwise phone scale is applied twice.
-                float generatedFontPixels=label.cachedTextGenerator.fontSizeUsedForBestFit;
-                float renderedFontPixels=generatedFontPixels/label.pixelsPerUnit*transformPixelsPerUnit;
-                TestContext.WriteLine("REST_PHONE_FONT rect="+label.rectTransform.rect.size+" configured="+label.fontSize+" fit="+label.resizeTextMinSize+".."+label.resizeTextMaxSize+
-                    " generated="+generatedFontPixels+" generationScale="+label.pixelsPerUnit+" targetScale="+transformPixelsPerUnit+" actualPixels="+renderedFontPixels);
-                Assert.That(renderedFontPixels,Is.GreaterThanOrEqualTo(12),"Rest stays legible on the small phone.");
-                var home=new UnityEditor.SerializedObject(_canvas.GetComponent<HomeScreen>());
-                var title=home.FindProperty("_starterName").objectReferenceValue as Text;Assert.That(title,Is.Not.Null);
-                var definitions=home.FindProperty("_monsterCatalog");
-                for(int i=0;i<definitions.arraySize;i++)
-                {
-                    var monster=definitions.GetArrayElementAtIndex(i).objectReferenceValue as Aevareth.Adventure.MonsterDefinition;if(monster==null)continue;
-                    title.text=monster.DisplayName;title.SetAllDirty();Canvas.ForceUpdateCanvases();
-                    // Preferred width bounds the visible glyphs. A wrapping/fitted title cannot
-                    // extend farther than its allocated text area; compare its actual ink region.
-                    Rect textRect=title.rectTransform.rect;float glyphWidth=Mathf.Min(title.preferredWidth,textRect.width);
-                    float left=title.alignment==TextAnchor.MiddleLeft||title.alignment==TextAnchor.UpperLeft||title.alignment==TextAnchor.LowerLeft?textRect.xMin:
-                        title.alignment==TextAnchor.MiddleRight||title.alignment==TextAnchor.UpperRight||title.alignment==TextAnchor.LowerRight?textRect.xMax-glyphWidth:textRect.center.x-glyphWidth*.5f;
-                    Vector2 min=RectTransformUtility.WorldToScreenPoint(camera,title.rectTransform.TransformPoint(new Vector3(left,textRect.yMin,0)));
-                    Vector2 max=RectTransformUtility.WorldToScreenPoint(camera,title.rectTransform.TransformPoint(new Vector3(left+glyphWidth,textRect.yMax,0)));
-                    Assert.That(Rect.MinMaxRect(min.x,min.y,max.x,max.y).Overlaps(hit),Is.False,monster.DisplayName+" glyph area must stay clear of Rest.");
-                }
-                Rect PixelBounds(RectTransform rect)
-                {
-                    var corners=new Vector3[4];rect.GetWorldCorners(corners);
-                    Vector2 min=RectTransformUtility.WorldToScreenPoint(camera,corners[0]),max=RectTransformUtility.WorldToScreenPoint(camera,corners[2]);
-                    return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
-                }
-            }
-            finally{camera.targetTexture=previousTarget;camera.aspect=aspect;_canvas.scaleFactor=scale;scaler.enabled=enabled;target.Release();Object.DestroyImmediate(target);}
+            Assert.That(_canvas.GetComponentsInChildren<Button>(true).Any(button=>button.name=="Realm Rest Button"),Is.False);
+            Assert.That(_canvas.GetComponentsInChildren<MonsterRestCollection>(true),Has.Length.EqualTo(1));
+            Assert.That(Find("Realm Journal Button").GetComponent<Button>().targetGraphic.raycastTarget,Is.True);
         }
 
         private Transform Find(string name) => _canvas.GetComponentsInChildren<Transform>(true).FirstOrDefault(item => item.name == name);
@@ -128,11 +82,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(safe, Is.Not.Null);
                 Rect header = Bounds("Hub Header"), quest = Bounds("Realm Journal Button"), action = Bounds("ExploreButton"), dock = Bounds("Hub Navigation");
                 Rect collection = Bounds("Monster Collection Panel"), nameplate = Bounds("Companion Nameplate");
-                var journal=Find("Realm Journal Button").GetComponent<Button>();var rest=Find("Realm Rest Button").GetComponent<Button>();
+                var journal=Find("Realm Journal Button").GetComponent<Button>();
                 Assert.That(_canvas.GetComponent<RealmAdventureHost>(),Is.Not.Null);
-                Assert.That(journal.targetGraphic.raycastTarget&&rest.targetGraphic.raycastTarget,Is.True);
-                Rect restBounds=Bounds("Realm Rest Button");Assert.That(restBounds.width,Is.GreaterThan(0));Assert.That(restBounds.height,Is.GreaterThan(0));
-                Assert.That(nameplate.Contains(restBounds.min)&&nameplate.Contains(restBounds.max),Is.True,"The Rest hit region stays in its nameplate without covering adjacent controls.");
+                Assert.That(journal.targetGraphic.raycastTarget,Is.True);
                 Rect available = new Rect(Vector2.zero, safe.rect.size);
                 foreach (Rect control in new[] { header, quest, action, dock })
                 {

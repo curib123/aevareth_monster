@@ -32,7 +32,7 @@ namespace Aevareth.UI
         private void OnEnable()
         {
             foreach(var button in _journalButtons)if(button!=null)button.onClick.AddListener(OpenJournal);
-            foreach(var button in _restButtons)if(button!=null)button.onClick.AddListener(OpenRest);
+            if(_home==null)foreach(var button in _restButtons)if(button!=null)button.onClick.AddListener(OpenRest);
         }
         private void Start()
         {
@@ -60,9 +60,9 @@ namespace Aevareth.UI
         }
         public void OpenRest()
         {
-            if(!CanOpen||!ResourcesReady())return;
-            if(_rest==null)_rest=new GameObject("Home Rest and Prism Resupply",typeof(RectTransform)).AddComponent<RealmPanel>();_rest.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_rest.transform);
-            var theme=CommerceUiTheme.Load();_rest.Open(_home!=null?"Home Rest":"Camp Rest",theme,Closed);var body=_rest.Body;
+            if(_home!=null||!CanOpen||!ResourcesReady())return;
+            if(_rest==null)_rest=new GameObject("Camp Rest and Prism Resupply",typeof(RectTransform)).AddComponent<RealmPanel>();_rest.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_rest.transform);
+            var theme=CommerceUiTheme.Load();_rest.Open("Camp Rest",theme,Closed);var body=_rest.Body;
             CommerceUi.Text("Rest Guidance",body,"Rest restores every bonded companion's HP and learned move uses for free. Rest also trains earlier companions for your unlocked realms. Choose one Prism for the shared emergency supply. No coins or waiting.",theme,.02f,.79f,.98f,.98f,30);
             CommerceUi.Button("Rest All Companions",body,"Rest all companions",theme,.035f,.68f,.965f,.79f,RestAll,true,33);
             var scroll=CommerceUi.Scroll("Free Prism Resupply",body,.02f,.16f,.98f,.66f,out var items);int index=0;
@@ -119,12 +119,11 @@ namespace Aevareth.UI
             if(_restoreFrame>=0&&Time.frameCount>=_restoreFrame){_restoreFrame=-1;_home?.RefreshPresentationModalState();}
             bool allowed=CanOpen;
             foreach(var b in _journalButtons)if(b!=null)b.interactable=allowed;
-            foreach(var b in _restButtons)if(b!=null)b.interactable=allowed;
-            if(_home!=null&&_navigationAnchor!=null&&_journalButtons.Length>0&&_restButtons.Length>0)
+            if(_home==null)foreach(var b in _restButtons)if(b!=null)b.interactable=allowed;
+            if(_home!=null&&_navigationAnchor!=null&&_journalButtons.Length>0)
             {
-                var journal=_journalButtons[0];var rest=_restButtons[0];var n=_navigationAnchor.navigation;n.mode=Navigation.Mode.Explicit;n.selectOnLeft=rest;n.selectOnRight=journal;_navigationAnchor.navigation=n;
-                rest.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnUp=_navigationAnchor,selectOnDown=journal,selectOnLeft=_navigationAnchor,selectOnRight=journal};
-                journal.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnUp=rest,selectOnDown=_navigationAnchor,selectOnLeft=rest,selectOnRight=_navigationAnchor};
+                var journal=_journalButtons[0];var n=_navigationAnchor.navigation;n.mode=Navigation.Mode.Explicit;n.selectOnLeft=n.selectOnRight=journal;_navigationAnchor.navigation=n;
+                journal.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnDown=_navigationAnchor,selectOnLeft=_navigationAnchor,selectOnRight=_navigationAnchor};
             }
         }
         private void OnDisable()

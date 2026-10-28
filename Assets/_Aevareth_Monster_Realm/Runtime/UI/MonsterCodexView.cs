@@ -43,6 +43,8 @@ namespace Aevareth.UI
         private IReadOnlyList<MonsterCodexEntry> _results=Array.Empty<MonsterCodexEntry>();
         private MonsterCodexEntry _entry;
         private Action _closed;
+        private Action<string> _train;
+        private bool _directDetail;
         private Button _returnCard;
         private int _form,_cancelFrame=-1;
         private Vector2 _libraryOffset;
@@ -72,7 +74,7 @@ namespace Aevareth.UI
             Listen(_close,Close);Listen(_clear,ClearFilters);
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
             Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.Discovered)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
-            Listen(_overview,()=>SetTab(false));Listen(_skillsTab,()=>SetTab(true));
+            Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
             Listen(_readMore,AdvanceReading);
             for(int i=0;i<_forms.Length;i++){int form=i;Listen(_forms[i],()=>SelectForm(form));}
             if(_search!=null)_search.onValueChanged.AddListener(SearchChanged);
@@ -93,9 +95,10 @@ namespace Aevareth.UI
             if(!IsOpen)return;
             IsOpen=false;Action callback=_closed;_closed=null;callback?.Invoke();
         }
-        public void Open(WorldSession session,string starterId,Action closed)
+        public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
+            _train=train;_directDetail=false;
             _closed=closed;IsOpen=true;_entry=null;_popupWasOpen=false;_lastFocus=null;_returnCard=null;
             gameObject.SetActive(true);_library.SetActive(true);_detail.SetActive(false);
             _filtersOpen=false;if(_filterPanel!=null)_filterPanel.SetActive(false);
@@ -103,6 +106,17 @@ namespace Aevareth.UI
             _progress.text=_index.DiscoveredCount+" / "+_index.Entries.Count+" discovered" + (_gilded ? string.Empty : "   ·   "+_index.OwnedCount+" bonded");
             _progressFill.anchorMax=new Vector2(_index.Entries.Count==0?0:(float)_index.DiscoveredCount/_index.Entries.Count,1);
             RefreshResults();ApplyLayout();FocusFirst();if(Application.isPlaying)StartCoroutine(Reveal());else if(_surface!=null)_surface.alpha=1;
+        }
+        public bool OpenDetail(WorldSession session,string starterId,string monsterId,Action closed,Action<string> train=null)
+        {
+            Open(session,starterId,closed,train);
+            foreach(var entry in _index.Entries)if(entry.Id==monsterId){_directDetail=true;OpenEntry(entry);return true;}
+            Close();return false;
+        }
+        private void Train()
+        {
+            if(_entry==null||!_entry.Owned||_train==null)return;
+            var train=_train;string id=_entry.Id;Close();train(id);
         }
         public void Close()
         {
@@ -199,6 +213,7 @@ namespace Aevareth.UI
         }
         public void BackToLibrary()
         {
+            if(_directDetail){Close();return;}
             bool changed=IsDetailOpen;
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
             ConfigureNavigation();
@@ -324,6 +339,11 @@ namespace Aevareth.UI
                 foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)
                     PlaceTop((RectTransform)form.transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,132);
                 if(count>0)top+=148;
+                if(_skillsTab!=null&&_skillsTab.gameObject.activeSelf)
+                {
+                    _skillsTab.transform.SetParent(content,false);
+                    PlaceTop((RectTransform)_skillsTab.transform,rowWidth*.5f,top,rowWidth,132);top+=148;
+                }
                 DetailText(_stats,content,rowWidth,ref top,32,TextAnchor.MiddleLeft);
                 if(_statsGrid!=null){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,124);top+=140;}
                 DetailText(_equippedLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);

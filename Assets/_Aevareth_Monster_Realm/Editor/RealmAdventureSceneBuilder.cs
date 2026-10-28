@@ -18,6 +18,22 @@ namespace Aevareth.Editor
         private static readonly string[] Scenes={"Home/Home","World Map/World Map","Battle/Battle","Starter Selection/Starter Selection"};
         private static readonly (int w,int h,string name)[] Sizes={(360,640,"phone"),(1080,1920,"portrait"),(1080,2400,"tall"),(1536,2048,"tablet"),(1920,1080,"wide")};
         private static string _output;
+        [MenuItem("Tools/Aevareth/Remove Home Manual Rest (Validation Only)")]
+        public static void RemoveHomeManualRest()
+        {
+            CommerceShellBuilder.Guard();
+            var setup=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");
+                var host=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<RealmAdventureHost>(true)).Single();
+                foreach(var button in ReadArray<Button>(host,"_restButtons"))if(button!=null)Object.DestroyImmediate(button.gameObject);
+                Array(host,"_restButtons",System.Array.Empty<Button>());
+                var hub=host.GetComponent<HomeHubScreen>();Array(hub,"_chrome",ReadArray<Button>(hub,"_chrome").Where(button=>button!=null).ToArray());
+                EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+            }
+            finally{if(setup.Any(item=>item.isLoaded&&item.isActive))EditorSceneManager.RestoreSceneManagerSetup(setup);else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);}
+        }
         public static void BuildAndRender()
         {
             Guard();var previous=EditorSceneManager.GetSceneManagerSetup();
@@ -83,9 +99,8 @@ namespace Aevareth.Editor
                 var plate=Read<RectTransform>(hub,"_nameplate");Remove(plate,"Realm Rest Button");var condition=Read<Text>(hub,"_gildedCondition");if(condition!=null)condition.gameObject.SetActive(false);var background=Read<Image>(hub,"_gildedConditionBackground");if(background!=null)background.gameObject.SetActive(false);
                 // Keep the small-phone action at least 44 physical pixels high and clear of every companion name.
                 var companionName=Read<Text>(home,"_starterName");if(companionName!=null)CommerceUi.Region(companionName.rectTransform,.06f,.51f,.69f,.94f);
-                var rest=CommerceUi.Button("Realm Rest Button",plate,"Rest",theme,.72f,.08f,.96f,.92f,null,true,44);
-                Array(host,"_journalButtons",new[]{journal});Array(host,"_restButtons",new[]{rest});Set(host,"_navigationAnchor",Read<Button>(home,"_exploreButton"));
-                Array(hub,"_chrome",ReadArray<Button>(hub,"_chrome").Where(b=>b!=null).Concat(new[]{journal,rest}).Distinct().ToArray());
+                Array(host,"_journalButtons",new[]{journal});Array(host,"_restButtons",System.Array.Empty<Button>());Set(host,"_navigationAnchor",Read<Button>(home,"_exploreButton"));
+                Array(hub,"_chrome",ReadArray<Button>(hub,"_chrome").Where(b=>b!=null).Concat(new[]{journal}).Distinct().ToArray());
             }
             else
             {

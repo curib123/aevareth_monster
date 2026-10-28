@@ -26,7 +26,7 @@ namespace Aevareth.UI
             }
             _backArt.gameObject.SetActive(false);
             if(_overview!=null)_overview.gameObject.SetActive(false);
-            if(_skillsTab!=null)_skillsTab.gameObject.SetActive(false);
+            if(_skillsTab!=null){_skillsTab.gameObject.SetActive(_entry.Owned&&_train!=null);_skillsTab.GetComponentInChildren<Text>().text="Train & skills";}
             if(_readMore!=null)_readMore.gameObject.SetActive(false);
             if(_runes!=null)_runes.gameObject.SetActive(_entry.Discovered);
             if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned);
@@ -48,14 +48,15 @@ namespace Aevareth.UI
                 LayoutDetails(_frame.rect.size);ConfigureNavigation();return;
             }
             var form=_entry.Forms[Mathf.Clamp(_form,0,_entry.Forms.Count-1)];
-            bool hasBack=form.Back!=null&&form.Front!=null&&form.Back!=form.Front;
+            bool hasBack=form.Unlocked&&form.Back!=null&&form.Front!=null&&form.Back!=form.Front;
             if(!hasBack)_back=false;
             _backArt.gameObject.SetActive(hasBack);
             Art(_monsterArt,_back?form.Back:form.Front,Vector2.zero,Vector2.one);
+            _monsterArt.color=form.Unlocked?Color.white:Color.black;
             if(_runes!=null)_runes.SetFrame(_entry.Monster.Element,0,true,true);
             _backArt.GetComponentInChildren<Text>().text=_back?"View front":"View back";
             _formLabel.text=(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
-            _detailBody.text=PassiveRules.Description(_entry.Monster.Passive)+
+            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":PassiveRules.Description(_entry.Monster.Passive)+
                 (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");

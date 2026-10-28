@@ -111,7 +111,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(collection.TrainingView.IsOpen||home.IsCollectionOpen,Is.False);Assert.That(farm.enabled,Is.True);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(beforeDisable));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             int maximum=session.Progress.GetMonsterStats(trainee).MaxHp,coins=session.Progress.Coins;
-            yield return Click(Find<Button>("Realm Rest Button"));yield return Click(Find<Button>("Rest All Companions"));
+            Assert.That(session.TryRecoverCompanions(StarterId,Resources.FindObjectsOfTypeAll<MonsterDefinition>()),Is.True,session.LastError);
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(trainee),Is.EqualTo(maximum));Assert.That(session.Progress.Coins,Is.EqualTo(coins));
             Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(Time.timeScale,Is.EqualTo(timeScale));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -144,7 +144,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)
         {
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId);EventSystem.current.SetSelectedGameObject(card.gameObject);yield return null;yield return null;
-            yield return Click(card.DetailsButton);Assert.That(collection.TrainingView.IsOpen,Is.True);yield return UiAuditRecorder.Capture("training-growth");
+            yield return Click(card.DetailsButton);yield return Click(Find<Button>("CodexTrainButton"));Assert.That(collection.TrainingView.IsOpen,Is.True);yield return UiAuditRecorder.Capture("training-growth");
         }
         private static Button TrainingButton(CompanionCollectionView collection)=>Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId).DetailsButton;
         private static void AssertRetiredTrainingRoutes()

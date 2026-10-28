@@ -16,10 +16,12 @@ namespace Aevareth.UI
         private MapDefinition[] _maps;
         private string _starter, _transaction;
         private Action _changed;
-        private RectTransform _page, _list, _detail;
-        private ScrollRect _scroll,_effectScroll;
-        private Text _title, _status,_effect;
-        private Button _switch, _itemsTab, _monstersTab;
+        [SerializeField] private RectTransform _page, _list, _detail;
+        [SerializeField] private ScrollRect _scroll;
+        [SerializeField] private Text _title, _status;
+        [SerializeField] private Button _switch, _itemsTab, _monstersTab;
+        private ScrollRect _effectScroll;
+        private Text _effect;
         private ItemDefinition _item;
         private MonsterDefinition _monster;
         private int _quantity=1, _lastActionFrame=-1;
@@ -32,16 +34,28 @@ namespace Aevareth.UI
         {
             _session=session;_starter=starter;_monsters=monsters??Array.Empty<MonsterDefinition>();_maps=maps??Array.Empty<MapDefinition>();_catalog=catalog;_theme=theme;_changed=changed;
             _shop=false;_monsterTab=false;_item=null;_monster=null;_quantity=1;_confirmation=false;_targets=false;_lastActionFrame=-1;
-            CommerceUi.Clear(transform);_page=CommerceUi.Rect("Inventory and Shop",transform);
+            _switch.onClick.RemoveListener(SwitchShop);_switch.onClick.AddListener(SwitchShop);
+            _itemsTab.onClick.RemoveListener(ShowItems);_itemsTab.onClick.AddListener(ShowItems);
+            _monstersTab.onClick.RemoveListener(ShowMonsterShop);_monstersTab.onClick.AddListener(ShowMonsterShop);
+            RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);
+        }
+        private void SwitchShop()=>ShowShop(!_shop);
+        private void ShowItems()=>ShowMonsters(false);
+        private void ShowMonsterShop()=>ShowMonsters(true);
+#if UNITY_EDITOR
+        public void Author(CommerceUiTheme theme)
+        {
+            if(_page!=null)return;
+            _theme=theme;_page=CommerceUi.Rect("Inventory and Shop",transform);
             _title=CommerceUi.Text("Commerce Title",_page,"Inventory",theme,.055f,.82f,.57f,.90f,48,true);_title.alignment=TextAnchor.MiddleLeft;
-            _switch=CommerceUi.Button("Inventory Shop Switch",_page,"Shop",theme,.59f,.82f,.82f,.90f,()=>ShowShop(!_shop),false,32);
-            _itemsTab=CommerceUi.Button("Shop Items Tab",_page,"Items",theme,.055f,.735f,.49f,.805f,()=>ShowMonsters(false),false,34);
-            _monstersTab=CommerceUi.Button("Shop Monsters Tab",_page,"Monsters",theme,.51f,.735f,.945f,.805f,()=>ShowMonsters(true),false,34);
+            _switch=CommerceUi.Button("Inventory Shop Switch",_page,"Shop",theme,.59f,.82f,.82f,.90f,null,false,32);
+            _itemsTab=CommerceUi.Button("Shop Items Tab",_page,"Items",theme,.055f,.735f,.49f,.805f,null,false,34);
+            _monstersTab=CommerceUi.Button("Shop Monsters Tab",_page,"Monsters",theme,.51f,.735f,.945f,.805f,null,false,34);
             _scroll=CommerceUi.Scroll("Commerce Products",_page,.045f,.15f,.955f,.72f,out _list);
             _detail=CommerceUi.Rect("Selection Sheet",_page,.025f,.15f,.975f,.50f);
             _status=CommerceUi.Text("Commerce Status",_page,"",theme,.06f,.105f,.94f,.14f,36);
-            RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);
         }
+#endif
         public void ShowShop(bool shop)
         { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         public void ShowMonsters(bool monsters)

@@ -27,7 +27,7 @@ namespace Aevareth.Tests.PlayMode
             var trainee=card.Monster;int points=session.Progress.GetFreeStatPoints(trainee);
             string profile=File.ReadAllText(ProfilePath);
             Assert.That(card.DetailsButton,Is.Not.Null);
-            yield return Click(card.DetailsButton);
+            yield return Click(card.DetailsButton);yield return Click(FindButton("CodexTrainButton"));
             Assert.That(home.CollectionView.TrainingView.IsOpen,Is.True);
             Assert.That(home.IsCollectionOpen,Is.True);
             Assert.That(home.CollectionView.IsOpen,Is.False,"Training is available directly without the removed Companions page.");
@@ -40,7 +40,7 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(home.IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
-            yield return Click(card.DetailsButton);
+            yield return Click(card.DetailsButton);yield return Click(FindButton("CodexTrainButton"));
             yield return Click(FindButton("TrainingStatAdd0"));
             Assert.That(session.Progress.GetAllocation("aquafin").Total,Is.EqualTo(2));
             Assert.That(session.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-2));

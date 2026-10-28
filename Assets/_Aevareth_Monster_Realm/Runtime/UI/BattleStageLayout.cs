@@ -74,7 +74,7 @@ namespace Aevareth.UI
             if (_stageBackground != null)
             {
                 _stageBackground.sprite = map != null ? map.BattleArt : null;
-                _stageBackground.enabled = _stageBackground.sprite != null;
+                _stageBackground.enabled = false;
                 _stageBackground.preserveAspect = false;
                 _stageBackground.raycastTarget = false;
             }
@@ -104,7 +104,7 @@ namespace Aevareth.UI
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
             FitPresentation(arena, content, size, displayBounds, fighters);
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
-            _stageBackground.enabled=!drawerOpen&&_stageBackground.sprite!=null;
+            _stageBackground.enabled=false;
             EnemyGround = enemyGround;
             PlayerGround = playerGround;
             if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, playerGround);
@@ -219,9 +219,9 @@ namespace Aevareth.UI
             var drawer=root.Find("Battle Items Drawer");
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
             foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
-            Place(root, "EnemyName", center, height - 302f * scale, 760f * scale, 54f * scale);
-            Place(root, "Enemy HP Track", center, height - 353f * scale, 680f * scale, 44f * scale);
-            Place(root, "EnemyHp", center + 270f * scale, height - 399f * scale, 150f * scale, 40f * scale);
+            Place(root, "EnemyName", center, height - 140f * scale, 760f * scale, 54f * scale);
+            Place(root, "Enemy HP Track", center, height - 191f * scale, 680f * scale, 44f * scale);
+            Place(root, "EnemyHp", center + 270f * scale, height - 237f * scale, 150f * scale, 40f * scale);
             Place(root, "PlayerName", center, 685f * scale+itemLift, 760f * scale, 54f * scale);
             // Bar and its adjacent count form one centered group, as in the supplied reference.
             Place(root, "Player HP Track", center - 67f * scale, 632f * scale+itemLift, 550f * scale, 44f * scale);

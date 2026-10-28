@@ -14,7 +14,7 @@ namespace Aevareth.UI
         public void CommerceOpened() { CancelFocus(); SetTravelControls(false); }
         public void CommerceClosed() { _gildedReturnFrame = Time.frameCount; SetTravelControls(true); if (IsFieldOpen) _fieldView?.RestoreFocus(); else _worldSelection?.RestoreFocus(); }
         private bool IsGildedModalOpen => (_commerceHost != null && _commerceHost.CoversInput) || (_gildedCodex != null && _gildedCodex.IsOpen) ||
-            (_gildedSettings != null && _gildedSettings.IsOpen) || _gildedReturnFrame == Time.frameCount;
+            (_gildedSettings != null && _gildedSettings.IsOpen) || (_collectionView!=null&&_collectionView.TrainingView!=null&&_collectionView.TrainingView.IsOpen) || _gildedReturnFrame == Time.frameCount;
         public void OpenCodex()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _session == null || _gildedCodex == null) return;
@@ -28,7 +28,14 @@ namespace Aevareth.UI
                 _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
                 if(fromField&&_fieldView!=null&&_fieldView.IsOpen)_fieldView.RestoreFocus();
                 else{_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}
-            });
+            },OpenMonsterTraining);
+        }
+        private void OpenMonsterTraining(string monsterId)
+        {
+            if(_isLoading||IsTravelling||_session==null||_collectionView?.TrainingView==null)return;
+            SetTravelControls(false);
+            _collectionView.TrainingView.Open(_session,AppRoot.Instance.Profile.StarterId,_monsterCatalog,monsterId,RefreshPresentation,()=>
+            {_gildedReturnFrame=Time.frameCount;SetTravelControls(true);if(IsFieldOpen)_fieldView.RestoreFocus();else _worldSelection?.RestoreFocus();});
         }
         public void OpenGildedSettings()
         {

@@ -83,7 +83,7 @@ namespace Aevareth.Adventure
                 int stage=0;
                 for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
                     if(monster.GetEvolutionStage(level)>stage)
-                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level)));}
+                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level),stage==1||owned&&level<=CompanionLevel));}
             }
             Forms=forms.AsReadOnly();
             var skills=new List<BattleSkill>();
@@ -106,6 +106,7 @@ namespace Aevareth.Adventure
         public int Level { get; }
         public Sprite Front { get; }
         public Sprite Back { get; }
-        internal MonsterCodexForm(int stage,int level,Sprite front,Sprite back){Stage=stage;Level=level;Front=front;Back=back;}
+        public bool Unlocked { get; }
+        internal MonsterCodexForm(int stage,int level,Sprite front,Sprite back,bool unlocked){Stage=stage;Level=level;Front=front;Back=back;Unlocked=unlocked;}
     }
 }

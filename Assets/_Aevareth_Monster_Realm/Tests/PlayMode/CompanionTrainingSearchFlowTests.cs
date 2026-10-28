@@ -77,7 +77,7 @@ namespace Aevareth.Tests.PlayMode
                     group.isActiveAndEnabled && group.GetComponent<Canvas>() != null).All(group => group.alpha >= .99f));
             Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name=="CompanionsButton"&&b.isActiveAndEnabled),Is.False);
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id=="leafkit");
-            yield return Click(card.DetailsButton);var home=Object.FindAnyObjectByType<HomeScreen>();var collection=home.CollectionView;
+            yield return Click(card.DetailsButton);yield return Click(Find<Button>("CodexTrainButton"));var home=Object.FindAnyObjectByType<HomeScreen>();var collection=home.CollectionView;
             Assert.That(collection.IsOpen,Is.False,"Growth/Skills opens directly above the inline collection.");
             yield return Click(Find<Button>("CompanionTrainingSkillsTab"));
             InputField search = Find<InputField>("TrainingSearchInput");

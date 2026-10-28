@@ -22,6 +22,29 @@ namespace Aevareth.Editor
         private static readonly Color Ivory = new Color(0.97f, 0.95f, 0.89f);
         private static readonly Color Ink = new Color(0.035f, 0.065f, 0.095f, 0.98f);
 
+        [MenuItem("Tools/Aevareth/Author Single Battle Backdrop (Validation Only)")]
+        public static void AuthorSingleBackdrop()
+        {
+            CommerceShellBuilder.Guard();var setup=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(ScenePath);
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(AdventureUiBuilder.Root+"/Data/Adventure/Maps/verdant-reach.asset");
+                screen.PreparePresentation(map);
+                var data=new SerializedObject(screen);var background=(Image)data.FindProperty("_background").objectReferenceValue;
+                var motion=screen.GetComponent<BattleEnvironmentMotion>();
+                var stage=(Image)new SerializedObject(screen.GetComponent<BattleStageLayout>()).FindProperty("_stageBackground").objectReferenceValue;
+                var old=stage.GetComponent<BattleBackdropMesh>();
+                var backdrop=background.GetComponent<BattleBackdropMesh>()??background.gameObject.AddComponent<BattleBackdropMesh>();
+                if(old!=null){EditorUtility.CopySerialized(old,backdrop);UnityEngine.Object.DestroyImmediate(old);}
+                var fields=new SerializedObject(motion);Set(fields,"_backdrop",backdrop);fields.ApplyModifiedPropertiesWithoutUndo();
+                stage.enabled=false;
+                EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+            }
+            finally{if(setup.Any(item=>item.isLoaded&&item.isActive))EditorSceneManager.RestoreSceneManagerSetup(setup);else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);}
+        }
+
         public static void Build(MonsterDefinition[] monsters)
         {
             if (monsters == null || monsters.Length == 0)
@@ -52,8 +75,7 @@ namespace Aevareth.Editor
                 MonsterDefinition player = Find(monsters, "flampio") ?? monsters[0];
                 MonsterDefinition enemy = map.EncounterPool[0];
 
-                // The arena shares the portrait composition with the fighters; the outer
-                // environment remains an ambient fill for tablet and landscape displays.
+                // One full-screen painting; the arena owns dynamic fighters and effects.
                 background.sprite = map.BattleArt;
                 background.color = Color.white;
                 RectTransform arena = CreateRect("Battle Arena", content);
@@ -61,7 +83,8 @@ namespace Aevareth.Editor
                 Image stageBackground = CreateImage("Battle Stage Environment", arena, map.BattleArt);
                 Stretch(stageBackground.rectTransform);
                 stageBackground.rectTransform.SetAsFirstSibling();
-                var backdrop = stageBackground.gameObject.AddComponent<BattleBackdropMesh>();
+                stageBackground.enabled=false;
+                var backdrop = background.gameObject.AddComponent<BattleBackdropMesh>();
 
                 Image atmosphere = CreateImage("Battle Atmosphere", arena, null);
                 Stretch(atmosphere.rectTransform);

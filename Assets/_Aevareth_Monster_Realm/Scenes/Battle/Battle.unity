@@ -901,6 +901,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1200143159}
   - {fileID: 899553605}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1040,7 +1041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleEnvironmentMotion
   _owner: {fileID: 82881663}
-  _backdrop: {fileID: 368752797}
+  _backdrop: {fileID: 1200143160}
   _distantEffects: {fileID: 834835497}
   _foregroundEffects: {fileID: 1964335863}
   _element: 0
@@ -3839,7 +3840,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
   - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
   - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-  _background: {fileID: 0}
+  _background: {fileID: 1200143161}
   _enemyArt: {fileID: 354901557}
   _playerArt: {fileID: 1832554568}
   _stageLayout: {fileID: 82881662}
@@ -3892,7 +3893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36819258e2a14b6ab06ed67e6b0f7bf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PortraitFrame
-  _background: {fileID: 0}
+  _background: {fileID: 1200143159}
   _content: {fileID: 899553605}
 --- !u!114 &82881665
 MonoBehaviour:
@@ -4505,7 +4506,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1573}
+  m_AnchoredPosition: {x: 540, y: 1735.96}
   m_SizeDelta: {x: 820, y: 172}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &150173946
@@ -5687,7 +5688,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1618}
+  m_AnchoredPosition: {x: 540, y: 1780.96}
   m_SizeDelta: {x: 760, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &341653166
@@ -6136,7 +6137,6 @@ GameObject:
   - component: {fileID: 368752796}
   - component: {fileID: 368752799}
   - component: {fileID: 368752798}
-  - component: {fileID: 368752797}
   m_Layer: 5
   m_Name: Battle Stage Environment
   m_TagString: Untagged
@@ -6163,20 +6163,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &368752797
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 368752795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d662abc3473d004c815c0de4cd16274, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleBackdropMesh
-  _enemyGround: {x: 805, y: 1205}
-  _playerGround: {x: 315, y: 835}
 --- !u!114 &368752798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6184,7 +6170,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 368752795}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -6400,7 +6386,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 810, y: 1521}
+  m_AnchoredPosition: {x: 810, y: 1683.96}
   m_SizeDelta: {x: 150, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &384642013
@@ -8815,7 +8801,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1618.5186}
+  m_AnchoredPosition: {x: 540, y: 1618.9985}
   m_SizeDelta: {x: 830, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &636857321
@@ -10408,7 +10394,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1693.7778}
+  m_AnchoredPosition: {x: 540, y: 1694.2578}
   m_SizeDelta: {x: 850, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &869170603
@@ -10970,7 +10956,7 @@ RectTransform:
   m_GameObject: {fileID: 899553604}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.649519, y: 0.649519, z: 0.649519}
+  m_LocalScale: {x: 0.9997502, y: 0.9997502, z: 0.9997502}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 274257093}
@@ -11008,8 +10994,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 831.3843, y: 623.53827}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_AnchoredPosition: {x: 539.8651, y: 960.2399}
+  m_SizeDelta: {x: 1080, y: 1920.96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &901203978
 GameObject:
@@ -12743,7 +12729,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1510.3334}
+  m_AnchoredPosition: {x: 540, y: 1510.8134}
   m_SizeDelta: {x: 810, y: 116}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1169769520
@@ -12862,6 +12848,96 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1185102431}
+  m_CullTransparentMesh: 1
+--- !u!1 &1200143158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1200143159}
+  - component: {fileID: 1200143162}
+  - component: {fileID: 1200143161}
+  - component: {fileID: 1200143160}
+  m_Layer: 5
+  m_Name: Battle Environment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1200143159
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200143158}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 82881658}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1080.8442, y: 1920.4799}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1200143160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200143158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d662abc3473d004c815c0de4cd16274, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleBackdropMesh
+  _enemyGround: {x: 805, y: 1205}
+  _playerGround: {x: 315, y: 835}
+--- !u!114 &1200143161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200143158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a1bc929f6e66c1c4fb19d0d6a380ffe2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1200143162
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200143158}
   m_CullTransparentMesh: 1
 --- !u!1 &1204981703
 GameObject:
@@ -13412,7 +13488,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1567}
+  m_AnchoredPosition: {x: 540, y: 1729.96}
   m_SizeDelta: {x: 680, y: 44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1263070794
@@ -14519,7 +14595,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1005.1556}
+  m_AnchoredPosition: {x: 540, y: 1005.63556}
   m_SizeDelta: {x: 950, y: 1630}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1437686072
@@ -15977,7 +16053,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 960}
+  m_AnchoredPosition: {x: 540, y: 960.48}
   m_SizeDelta: {x: 1080, y: 1920}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!82 &1610626407
@@ -17899,7 +17975,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 265.73334}
+  m_AnchoredPosition: {x: 540, y: 266.21332}
   m_SizeDelta: {x: 800, y: 132}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1792262081

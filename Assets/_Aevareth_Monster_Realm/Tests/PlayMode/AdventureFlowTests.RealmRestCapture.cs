@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Linq;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -9,13 +9,10 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest] public IEnumerator RealmHomeRestAndResupplyNativeCapture()
         {
-            yield return LoadScene(HomePath);yield return Click(ActiveCommerceButton("Realm Rest Button"));
-            var host=SceneComponent<RealmAdventureHost>();Assert.That(host.IsOpen,Is.True);
-            yield return UiAuditRecorder.Capture("realm-home-rest-and-prism-resupply");
-            yield return Click(ActiveCommerceButton("Rest All Companions"));
-            Assert.That(host.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t=>t.text.Contains("restored")),Is.True);
-            yield return UiAuditRecorder.Capture("realm-home-rest-restored-feedback");
-            yield return Click(ActiveCommerceButton("Close Realm Panel"));Assert.That(host.IsOpen,Is.False);
+            yield return LoadScene(HomePath);
+            var host=SceneComponent<RealmAdventureHost>();host.OpenRest();Assert.That(host.IsOpen,Is.False);
+            Assert.That(host.GetComponentsInChildren<UnityEngine.UI.Button>().Any(button=>button.name=="Realm Rest Button"),Is.False);
+            yield return UiAuditRecorder.Capture("realm-home-with-automatic-recovery");
         }
     }
 }
