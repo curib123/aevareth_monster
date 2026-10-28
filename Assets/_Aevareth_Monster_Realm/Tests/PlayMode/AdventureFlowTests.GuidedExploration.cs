@@ -49,14 +49,8 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.2f);
             if (PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) == 0)
                 Assert.That(Mathf.Abs(halo.rectTransform.localScale.x - before), Is.GreaterThan(.001f));
-            // The persistent Continue action must work even when the landing is outside
-            // the close-up camera frame.
-            var guideField = typeof(AdventureFieldView).GetField("_guideButton",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            Button guideButton = guideField.GetValue(field) as Button;
-            Assert.That(guideButton, Is.Not.Null);
-            yield return Click(guideButton);
-            yield return WaitFor(() => screen.IsTravelling, "Continue must start saved walking.");
+            yield return Click(field.GetStopButton(next.Id));
+            yield return WaitFor(() => screen.IsTravelling, "Tapping the destination must start saved walking.");
             Vector2 destination = field.GetNodePosition(next.Id);
             float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
             while (screen.IsTravelling && Time.realtimeSinceStartup < deadline)
@@ -71,13 +65,18 @@ namespace Aevareth.Tests.PlayMode
 
         private static void AssertGuidedSubjectsVisible(AdventureFieldView field, Vector2 destination)
         {
-            // Distant stops can be offscreen in guided mode. Keep the hero readable
-            // while the always-accessible Continue control advances the saved route.
-            Vector2 position = field.Scroll.content.anchoredPosition +
-                field.HeroMapPosition * field.Scroll.content.localScale.x;
-            Assert.That(position.x, Is.InRange(40f, field.Scroll.viewport.rect.width - 40f));
-            Assert.That(position.y, Is.InRange(285f, field.Scroll.viewport.rect.height - 275f));
-            Assert.That(field.Scroll.content.localScale.x, Is.GreaterThanOrEqualTo(0.84f));
+            var target=CurrentMapScreen().CurrentMap.Nodes.First(n=>field.GetStopButton(n.Id)!=null&&Vector2.Distance(field.GetNodePosition(n.Id),destination)<.1f);
+            var targetRect=(RectTransform)field.GetStopButton(target.Id).transform;
+            Vector2 destinationMarker=(Vector2)field.Scroll.viewport.InverseTransformPoint(targetRect.TransformPoint(targetRect.rect.center))-field.Scroll.viewport.rect.min;
+            foreach (var position in new[] { field.Scroll.content.anchoredPosition + field.HeroMapPosition * field.Scroll.content.localScale.x, destinationMarker })
+            {
+                Assert.That(position.x, Is.InRange(24f, field.Scroll.viewport.rect.width - 24f));
+                Assert.That(position.y, Is.InRange(24f, field.Scroll.viewport.rect.height - 24f));
+            }
+            var avatar = field.GetComponentInChildren<ExplorationAvatarView>();
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(field.Scroll.viewport, avatar.Portrait.rectTransform);
+            Assert.That(bounds.min.y, Is.GreaterThanOrEqualTo(field.Scroll.viewport.rect.yMin));
+            Assert.That(bounds.max.y, Is.LessThanOrEqualTo(field.Scroll.viewport.rect.yMax));
         }
 
         [UnityTest]
@@ -128,16 +127,14 @@ namespace Aevareth.Tests.PlayMode
             CommerceUi.Reveal(entries,visit.gameObject);yield return null;yield return Click(visit);
             Assert.That(screen.IsModalOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
-            yield return Click(FindButton("FieldGuideButton"));
+            yield return Click(field.GetStopButton("traveler"));
             yield return WaitForTravel();
             Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("traveler"));
-            Assert.That(screen.IsModalOpen,Is.False,"Arrival waits for the optional Talk action.");
-            Assert.That(FindButton("FieldGuideButton").GetComponentInChildren<Text>().text,Is.EqualTo("Talk"));
-            yield return Click(FindButton("FieldGuideButton"));
+            Assert.That(screen.IsModalOpen,Is.True,"The optional dialogue opens only after arrival.");
             yield return FinishStorySection();
             yield return new WaitForSecondsRealtime(1f);
             AssertGuidedSubjectsVisible(field, field.GetNodePosition("keeper"));
-            yield return Click(FindButton("FieldGuideButton"));
+            yield return Click(field.GetStopButton("keeper"));
             yield return WaitForTravel();
             Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
         }

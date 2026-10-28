@@ -10,11 +10,15 @@ namespace Aevareth.UI
         [SerializeField, Min(0.01f)] private float _easeTime = 0.24f;
         [SerializeField, Range(1.2f, 1.65f)] private float _guidedZoom = 1.32f;
         [SerializeField, Min(0f)] private float _guidedLookAhead = 100f;
+        [SerializeField] private Vector2 _branchPadding = new Vector2(150f, 190f);
+        [SerializeField, Range(.6f,1.2f)] private float _minimumReadableZoom = .9f;
         private Vector2 _target, _velocity;
         private float _targetScale = 1f, _scaleVelocity;
         private bool _following, _travelFollow, _guidedFollow, _paused;
         private Rect _safeArea;
         private Vector2 _player, _destination;
+        private bool _branchFraming;
+        private Vector2 _branchLower, _branchUpper, _branchClearance;
 
         public void Configure(ScrollRect scroll) { _scroll = scroll; LockManualInput(); }
         private void OnEnable() => LockManualInput();
@@ -26,6 +30,7 @@ namespace Aevareth.UI
             _scroll.StopMovement();
         }
         public void SetSafeArea(Rect area) => _safeArea = area;
+        public Rect UsableArea => _scroll != null && _scroll.viewport != null ? SafeArea(_scroll.viewport.rect.size) : Rect.zero;
         public void SetPaused(bool paused)
         {
             _paused = paused;
@@ -37,15 +42,17 @@ namespace Aevareth.UI
         // Single-point focus remains available for editor terrain previews.
         public void Focus(Vector2 worldPoint, bool immediate = false) => RecenterPair(worldPoint, worldPoint, immediate);
         public void RecenterPair(Vector2 player,Vector2 destination,bool immediate=true)
-        {_travelFollow=false;_guidedFollow=false;Frame(player,destination,immediate,false,true);}
+        {_branchFraming=false;_travelFollow=false;_guidedFollow=false;Frame(player,destination,immediate,false,true);}
         public void FocusPair(Vector2 player, Vector2 destination, bool immediate = false)
         {
+            _branchFraming = false;
             _travelFollow = false;
             _guidedFollow = false;
             Frame(player, destination, immediate, false);
         }
         public void FollowPair(Vector2 player, Vector2 destination)
         {
+            _branchFraming = false;
             _guidedFollow = false;
             Frame(player, destination, false, true);
             _travelFollow = true;
@@ -57,6 +64,7 @@ namespace Aevareth.UI
         // Continue remains available when the next node is outside this view.
         public void FocusGuided(Vector2 player, Vector2 destination, bool immediate = false)
         {
+            _branchFraming = false;
             _travelFollow = false;
             _guidedFollow = true;
             FrameGuided(player, destination, immediate);
@@ -64,9 +72,65 @@ namespace Aevareth.UI
 
         public void FollowGuided(Vector2 player, Vector2 destination)
         {
+            _branchFraming = false;
             _travelFollow = true;
             _guidedFollow = true;
             FrameGuided(player, destination, false);
+        }
+
+        public void FocusDestinations(Vector2 player, Vector2[] destinations, bool immediate = false)
+        {
+            Vector2 lower = player, upper = player;
+            if (destinations != null)
+                foreach (var point in destinations) { lower = Vector2.Min(lower, point); upper = Vector2.Max(upper, point); }
+            FrameDestinations(lower, upper, immediate, false);
+        }
+
+        public void FocusExploration(Vector2 player, Vector2[] destinations, bool immediate = false)
+        {
+            FocusDestinations(player, destinations, immediate);
+            if (_targetScale < _minimumReadableZoom)
+                FocusGuided(player, (_branchLower + _branchUpper) * .5f, immediate);
+        }
+
+        public void FollowDestination(Vector2 player, Vector2 destination) => FollowGuided(player, destination);
+
+        private void FrameDestinations(Vector2 lower, Vector2 upper, bool immediate, bool travelling)
+        {
+            if (_paused || _scroll == null || _scroll.content == null || _scroll.viewport == null) return;
+            LockManualInput();
+            Vector2 viewport = _scroll.viewport.rect.size;
+            Rect safe = SafeArea(viewport);
+            _branchClearance = Vector2.Min(Vector2.Max(Vector2.one * 75f, _branchPadding), safe.size * .24f);
+            Vector2 available = Vector2.Max(Vector2.one, safe.size - _branchClearance * 2f);
+            Vector2 span = upper - lower;
+            float scale = Mathf.Min(_guidedZoom, available.x / Mathf.Max(1f, span.x), available.y / Mathf.Max(1f, span.y));
+            _targetScale = Mathf.Max(.01f, travelling ? Mathf.Min(_targetScale, scale) : scale);
+            _branchLower = lower; _branchUpper = upper;
+            _target = FitDestinations(safe.center - (lower + upper) * (.5f * _targetScale), _targetScale);
+            _branchFraming = true; _guidedFollow = false; _travelFollow = travelling;
+            _following = !immediate;
+            if (!immediate) return;
+            _scroll.content.localScale = Vector3.one * _targetScale;
+            _scroll.content.anchoredPosition = _target;
+            _velocity = Vector2.zero; _scaleVelocity = 0f;
+        }
+
+        private Vector2 FitDestinations(Vector2 position, float scale)
+        {
+            Vector2 viewport = _scroll.viewport.rect.size;
+            Rect safe = SafeArea(viewport);
+            Vector2 lower = _branchLower - _branchClearance / scale, upper = _branchUpper + _branchClearance / scale;
+            Vector2 minimum = safe.min - lower * scale, maximum = safe.max - upper * scale;
+            position.x = Mathf.Clamp(position.x, Mathf.Min(minimum.x,maximum.x), Mathf.Max(minimum.x,maximum.x));
+            position.y = Mathf.Clamp(position.y, Mathf.Min(minimum.y,maximum.y), Mathf.Max(minimum.y,maximum.y));
+            Vector2 terrain = _scroll.content.rect.size * scale;
+            Vector2 covered = new Vector2(Mathf.Clamp(position.x,Mathf.Min(0f,viewport.x-terrain.x),0f),
+                Mathf.Clamp(position.y,Mathf.Min(0f,viewport.y-terrain.y),0f));
+            // Prefer the original painted bounds whenever they also retain every selectable destination.
+            if (terrain.x >= viewport.x && covered.x+lower.x*scale >= safe.xMin && covered.x+upper.x*scale <= safe.xMax) position.x = covered.x;
+            if (terrain.y >= viewport.y && covered.y+lower.y*scale >= safe.yMin && covered.y+upper.y*scale <= safe.yMax) position.y = covered.y;
+            return position;
         }
 
         private void FrameGuided(Vector2 player, Vector2 destination, bool immediate)
@@ -152,7 +216,12 @@ namespace Aevareth.UI
             Vector2 position = Vector2.SmoothDamp(content.anchoredPosition, _target,
                 ref _velocity, _easeTime, Mathf.Infinity, Time.unscaledDeltaTime);
             // Keep the avatar inside the unobscured view even during a long curved walk.
-            if (_travelFollow && !_guidedFollow)
+            if (_branchFraming)
+            {
+                scale = Mathf.Min(scale, _targetScale);
+                position = FitDestinations(position, scale);
+            }
+            else if (_travelFollow && !_guidedFollow)
             {
                 Rect safe=SafeArea(_scroll.viewport.rect.size);
                 Vector2 lower=Vector2.Min(_player,_destination)-new Vector2(90f,100f);

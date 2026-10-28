@@ -169,12 +169,12 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(VisibleLegacyRouteRealmCloseButton());
             yield return WaitFor(() => !screen.IsModalOpen, "The Journey Journal must release the original field after native Close.");
             Assert.That(screen.IsModalOpen, Is.False);
-            yield return Click(FindButton("FieldGuideButton"));
+            yield return Click(field.GetStopButton(entry.Id));
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id,entry.Id), Is.True);
-            Assert.That(FindButton("FieldExplorationButton",false).gameObject.activeInHierarchy,Is.False);
+            Assert.That(field.GetComponentsInChildren<Button>(true).Any(b => b.name == "FieldExplorationButton" && b.gameObject.activeInHierarchy), Is.False);
             saved = File.ReadAllText(WorldPath);
             int coins=AppRoot.Instance.World.Progress.Coins;
-            yield return Click(FindButton("FieldGuideButton"));
+            yield return Click(field.GetStopButton("keeper"));
             yield return WaitForTravel();
             Assert.That(AppRoot.Instance.World.GetCurrentNode(map).Id,Is.EqualTo("keeper"));
             Assert.That(screen.IsModalOpen,Is.True);
@@ -1127,12 +1127,15 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return ScrollAt(scroll, amount);
                 Assert.That(Vector2.Distance(scroll.content.anchoredPosition, initialScroll), Is.LessThan(.01f));
-                Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, scroll.content);
+                Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, FindImage("Exploration Painted Coverage").rectTransform);
                 Bounds quest=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,FindComponent<RectTransform>("FieldJournalButton"));
-                Bounds action=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,FindComponent<RectTransform>("FieldGuideButton"));
-                Assert.That(quest.min.y,Is.GreaterThan(action.max.y),"The painted exploration region remains open between the top quest and bottom action.");
-                Assert.That(bounds.min.y,Is.LessThanOrEqualTo(action.max.y+1f),"Terrain covers the unobscured region above the action.");
-                Assert.That(bounds.max.y,Is.GreaterThanOrEqualTo(quest.min.y-1f),"Terrain covers the unobscured region below the quest.");
+                Bounds dock=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,field.GetComponentInChildren<CelestialNavigation>().transform);
+                Assert.That(quest.min.y,Is.GreaterThanOrEqualTo(scroll.viewport.rect.yMax-1f),"The objective clears the field viewport.");
+                Assert.That(dock.max.y,Is.LessThanOrEqualTo(scroll.viewport.rect.yMin+1f),"Navigation clears the field viewport.");
+                Assert.That(bounds.min.x,Is.LessThanOrEqualTo(scroll.viewport.rect.xMin+1f));
+                Assert.That(bounds.max.x,Is.GreaterThanOrEqualTo(scroll.viewport.rect.xMax-1f));
+                Assert.That(bounds.min.y,Is.LessThanOrEqualTo(scroll.viewport.rect.yMin+1f));
+                Assert.That(bounds.max.y,Is.GreaterThanOrEqualTo(scroll.viewport.rect.yMax-1f));
             }
             Vector2 beforeDrag = scroll.content.anchoredPosition;
             yield return DragMap(scroll, scroll.verticalNormalizedPosition > 0.5f ? 0.3f : -0.3f);
@@ -2233,20 +2236,15 @@ namespace Aevareth.Tests.PlayMode
             {
                 MapNodeDefinition next = route.Pop();
                 yield return RevealNode(next);
-                // Distant markers stay offscreen; select a fixture visit and use the visible action.
                 CurrentMapScreen().GuideTo(next.Id);
-                yield return Click(FindButton("FieldGuideButton"));
+                yield return Click(SceneComponent<AdventureFieldView>().GetStopButton(next.Id));
                 yield return WaitForTravel();
                 Assert.That(AppRoot.Instance.World.GetCurrentNode(map), Is.SameAs(next),
                     "Expected " + next.Id + ", current " + AppRoot.Instance.World.GetCurrentNode(map).Id +
                     "; " + FindText("Field Status").text);
-                if(next!=node&&next.Trigger==NodeTrigger.None&&CurrentMapScreen().IsGuidedVisitAtCurrent)
-                    yield return Click(FindButton("FieldGuideButton"));
-                if (next != node && next.Trigger == NodeTrigger.None && !string.IsNullOrEmpty(next.AdventureId))
+                if (next != node && CurrentMapScreen().IsModalOpen && AppRoot.Instance.World.GetAdventureActivity(map,next) != null)
                     yield return ResolveTransitActivity(next);
             }
-            if(!CurrentMapScreen().IsModalOpen&&(ExplorationGuidance.RequiresContextAction(AppRoot.Instance.World,map,node)||CurrentMapScreen().IsGuidedVisitAtCurrent&&node.Trigger!=NodeTrigger.Wild))
-                yield return Click(FindButton("FieldGuideButton"));
             if (node.Trigger == NodeTrigger.Boss && !AppRoot.Instance.World.Progress.HasCompleted(map.Id, node.Id))
                 Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null,
                     "Guardian interaction: " + FindText("Field Status").text + "; " + AppRoot.Instance.World.LastError);

@@ -59,14 +59,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(settings.FindProperty("_touchTargetSize").vector2Value,Is.EqualTo(new Vector2(176,176)));
         }
 
-        [Test] public void OnlyCurrentAndRecommendedNextStopAppearAndAcceptTaps()
+        [Test] public void CurrentAndEveryVisibleNeighborAppearWithAuthoritativeTapEligibility()
         {
             MapNodeDefinition current = _session.GetCurrentNode(_map);
             MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
             foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.IsNodeVisible(_map, node)))
             {
-                bool onPath = node == current || node == next;
+                bool onPath = node == current || current.NeighborNodeIds.Contains(node.Id) && node.NeighborNodeIds.Contains(current.Id);
                 Button button = _field.GetStopButton(node.Id);
+                if (!onPath) { Assert.That(button, Is.Null, node.Id + " does not need an off-route UI object"); continue; }
                 Assert.That(button.transform.parent.gameObject.activeSelf, Is.EqualTo(onPath), node.Id + " visible");
                 Assert.That(button.interactable, Is.EqualTo(onPath && _session.CanTravelTo(_map, node, out _)),
                     node.Id + " touch eligibility");
@@ -101,27 +102,28 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.IsTravelling, Is.False, "Showing directions must not start walking.");
         }
 
-        [Test] public void SavedOptionalConnectionsRemainAvailableWhileTheFieldIsLinear()
+        [Test] public void SavedOptionalConnectionsRemainVisibleAndTappableAtCrossings()
         {
             _session.VisitNode(_map, _session.GetCurrentNode(_map).Id, 0);
             Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
             Assert.That(_session.ArriveAtNode(), Is.True);
             Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(node => node.Id == "keeper")), Is.True);
             _field.Refresh(_map, _session.GetCurrentNode(_map), null, null);
-            Assert.That(_field.Scroll.content.localScale.x, Is.GreaterThanOrEqualTo(0.85f),
-                "A branching trail must not force a tiny zoomed-out camera.");
+            typeof(AdventureFieldView).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_field, null);
             MapNodeDefinition recommended = ExplorationGuidance.NextStep(_session, _map);
             foreach (MapNodeDefinition node in _map.Nodes.Where(node => _session.CanTravelTo(_map, node, out _)))
             {
                 Button stop = _field.GetStopButton(node.Id);
-                bool guided = node == _session.GetCurrentNode(_map) || node == recommended;
-                Assert.That(stop.transform.parent.gameObject.activeSelf, Is.EqualTo(guided), node.Id);
-                Assert.That(stop.interactable, Is.EqualTo(guided), node.Id + " guided tap");
+                Assert.That(stop.transform.parent.gameObject.activeSelf, Is.True, node.Id);
+                Assert.That(stop.interactable, Is.True, node.Id + " branch tap");
+                var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_field.Scroll.viewport, stop.transform);
+                var root = (RectTransform)_field.transform;
+                Assert.That(bounds.size.x * 360f / Mathf.Min(root.rect.width,root.rect.height), Is.GreaterThanOrEqualTo(44f), node.Id + " mobile touch width");
             }
             Vector2 hero = _field.Scroll.content.anchoredPosition +
                 _field.HeroMapPosition * _field.Scroll.content.localScale.x;
-            Assert.That(hero.x, Is.InRange(45f, 1035f));
-            Assert.That(hero.y, Is.InRange(300f, 1630f));
+            Assert.That(hero.x, Is.InRange(24f, _field.Scroll.viewport.rect.width - 24f));
+            Assert.That(hero.y, Is.InRange(24f, _field.Scroll.viewport.rect.height - 24f));
             typeof(AdventureFieldView).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_field, null);
             MapNodeDefinition guide = ExplorationGuidance.NextStep(_session, _map);
             RectTransform landing = _field.GetStopButton(guide.Id).transform.parent as RectTransform;
@@ -137,7 +139,7 @@ namespace Aevareth.Tests.EditMode
             Transform root = _field.GetStopButton(id).transform.parent;
             Text type = root.Find("Field Location Type").GetComponent<Text>();
             Assert.That(type.gameObject.activeSelf, Is.True);
-            Assert.That(type.text, Does.StartWith("NEXT"));
+            Assert.That(type.text, Does.StartWith(id == _session.GetCurrentNode(_map).Id ? "HERE" : "NEXT"));
             Assert.That(root.Find("Current Location Halo").GetComponent<Image>().enabled, Is.True);
         }
     }

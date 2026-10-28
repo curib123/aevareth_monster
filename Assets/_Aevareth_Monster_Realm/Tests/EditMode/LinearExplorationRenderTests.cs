@@ -24,6 +24,8 @@ namespace Aevareth.Tests.EditMode
         [TestCase("venomfen-marsh",360,640)] [TestCase("astral-reverie",360,640)]
         [TestCase("verdant-reach",1080,1920)] [TestCase("verdant-reach",1080,2400)]
         [TestCase("emberfall-peaks",1080,2400)] [TestCase("astral-reverie",1080,2400)]
+        [TestCase("verdant-reach",640,360)] [TestCase("verdant-reach",1920,1080)]
+        [TestCase("tideglass-coast",1280,800)] [TestCase("astral-reverie",1920,1080)]
         public void NativeGuidedFieldRendersWithUniformTargetsAndAnUnobscuredAvatar(string mapId,int width,int height)
         {
             Assert.That(PlayerSettings.companyName,Is.EqualTo("CodexValidation"));
@@ -55,17 +57,26 @@ namespace Aevareth.Tests.EditMode
                     {
                         foreach(var layout in canvas.GetComponentsInChildren<GildedLayout>())layout.ApplyLayout();
                         field.ApplyLayout();
-                        var next=ExplorationGuidance.NextStep(session,map);
-                        follow.FocusGuided(field.HeroMapPosition,next!=null?field.GetNodePosition(next.Id):field.HeroMapPosition,true);
+                        var destinations=map.Nodes.Where(n=>n!=session.GetCurrentNode(map)&&session.IsNodeVisible(map,n)&&session.CanTravelTo(map,n,out _)).Select(n=>field.GetNodePosition(n.Id)).ToArray();
+                        follow.FocusExploration(field.HeroMapPosition,destinations,true);
                         typeof(AdventureFieldView).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(field,null);
                         var safe=(Rect)typeof(AdventureFieldCamera).GetField("_safeArea",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(follow);
                         Vector2 hero=field.Scroll.content.anchoredPosition+field.HeroMapPosition*field.Scroll.content.localScale.x;
                         Assert.That(safe.Contains(hero),Is.True,mapId+" avatar must clear the actual field overlays.");
-                        Assert.That(field.Scroll.content.localScale.x,Is.EqualTo(1.32f).Within(.001f));
+                        foreach(var node in map.Nodes.Where(n=>n!=session.GetCurrentNode(map)&&session.IsNodeVisible(map,n)&&session.CanTravelTo(map,n,out _)))
+                        {
+                            var button=(RectTransform)field.GetStopButton(node.Id).transform;
+                            Vector2 point=(Vector2)field.Scroll.viewport.InverseTransformPoint(button.TransformPoint(button.rect.center))-field.Scroll.viewport.rect.min;
+                            Assert.That(safe.Contains(point),Is.True,"Every connected destination has a visible landing or edge marker.");
+                        }
+                        var rootRect=(RectTransform)field.transform;
+                        Vector3 rootLeft=canvas.transform.InverseTransformPoint(rootRect.TransformPoint(rootRect.rect.min));
+                        Vector3 rootRight=canvas.transform.InverseTransformPoint(rootRect.TransformPoint(rootRect.rect.max));
+                        Assert.That(rootRight.x-rootLeft.x,Is.GreaterThanOrEqualTo(((RectTransform)canvas.transform).rect.width*.99f),"Exploration uses the full landscape host instead of a narrow portrait strip.");
                         var target=(RectTransform)field.GetStopButton(session.GetCurrentNode(map).Id).transform;
                         Vector2 left=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,target.TransformPoint(new Vector3(target.rect.xMin,0)));
                         Vector2 right=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,target.TransformPoint(new Vector3(target.rect.xMax,0)));
-                        Assert.That(Vector2.Distance(left,right)*360f/width,Is.GreaterThanOrEqualTo(44f),"Logical mobile touch width");
+                        Assert.That(Vector2.Distance(left,right)*360f/Mathf.Min(width,height),Is.GreaterThanOrEqualTo(44f),"Logical mobile touch width in either orientation");
                     })});
                 image=new Texture2D(2,2);Assert.That(image.LoadImage(File.ReadAllBytes(path)),Is.True);
                 Assert.That(image.width,Is.EqualTo(width));Assert.That(image.height,Is.EqualTo(height));

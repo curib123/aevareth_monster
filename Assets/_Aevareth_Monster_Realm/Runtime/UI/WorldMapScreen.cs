@@ -77,6 +77,7 @@ namespace Aevareth.UI
         private bool _battleRecoveryRequired;
         private float _routeHeight = 2900f;
         private float _avatarTime;
+        private int _lastNodeCommandFrame = -1;
         private Button _listeningPrevious, _listeningNext, _listeningHome;
         private Button _listeningContinue, _listeningBattle, _listeningLater;
 
@@ -537,6 +538,7 @@ namespace Aevareth.UI
         public void VisitNode(string nodeId)
         {
             if (_isLoading || IsTravelling || _session == null || _currentMap == null || IsModalOpen ||
+                (Application.isPlaying && _lastNodeCommandFrame == Time.frameCount) ||
                 (_worldSelection != null && !IsFieldOpen)) return;
             MapNodeDefinition node = FindNode(nodeId);
             if (node == null) { ShowFeedback("This location is unavailable."); return; }
@@ -549,6 +551,7 @@ namespace Aevareth.UI
                 }
                 MapNodeDefinition current = _session.GetCurrentNode(_currentMap);
                 if (current == null) { ShowFeedback("This region needs an arrival location."); return; }
+                if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
                 if (current.Id != node.Id)
                 {
                     if (!_session.TryBeginTravel(_currentMap, node.Id))
@@ -584,7 +587,7 @@ namespace Aevareth.UI
             var destination=FindNode(nodeId);
             if(_isLoading||IsTravelling||_session==null||destination==null||!_session.IsNodeVisible(_currentMap,destination)||!_session.IsUnlocked(_currentMap,destination))return;
             _guidedMap=_currentMap;_guidedDestinationId=nodeId;RefreshPresentation();
-            ShowFeedback("Continue to "+destination.Title+". Your story progress is preserved.");
+            ShowFeedback("Tap the highlighted route to "+destination.Title+". Your story progress is preserved.");
         }
 
         private void DispatchNode(MapNodeDefinition node,bool arrived=false)
@@ -592,12 +595,10 @@ namespace Aevareth.UI
             try
             {
                 bool selected=HasGuidedVisit&&_guidedDestinationId==node.Id;
-                if(arrived&&(ExplorationGuidance.RequiresContextAction(_session,_currentMap,node)||selected&&node.Trigger!=NodeTrigger.Wild))
-                {RefreshPresentation();ShowFeedback(node.Title+" · "+(node.Trigger==NodeTrigger.Treasure?"Open":"Talk"));return;}
-                if(arrived&&!selected&&!ExplorationGuidance.HasUnfinishedInteraction(_session,_currentMap,node))
+                var activity=_session.GetAdventureActivity(_currentMap,node);
+                if(arrived&&!selected&&activity?.Kind!=AdventureKind.Camp&&!ExplorationGuidance.HasUnfinishedInteraction(_session,_currentMap,node))
                 {RefreshPresentation();return;}
                 if(selected)_guidedDestinationId=null;
-                var activity=_session.GetAdventureActivity(_currentMap,node);
                 if(activity!=null)
                 {
                     var host=GetComponent<RealmAdventureHost>();
@@ -660,6 +661,7 @@ namespace Aevareth.UI
                 yield return null;
             }
             bool arrived = _session.ArriveAtNode();
+            _lastNodeCommandFrame = Time.frameCount;
             _travelRoutine = null;
             if (_fieldView != null) _fieldView.EndTravel();
             SetTravelControls(true);

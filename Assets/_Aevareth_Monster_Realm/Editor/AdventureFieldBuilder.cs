@@ -33,14 +33,7 @@ namespace Aevareth.Editor
 
         internal static void ConfigureLinearField(AdventureFieldView field)
         {
-            CommerceShellBuilder.Guard(false);var data=new SerializedObject(field);
-            foreach(string key in new[]{"_returnButton","_minimapFrame","_gildedHeader","_navigation","_worldButton","_exploreButton","_companionsButton","_codexButton","_gildedHomeButton","_gildedProfileButton","_gildedBagButton","_gildedSettingsButton"})
-                if(data.FindProperty(key).objectReferenceValue is Component component)component.gameObject.SetActive(false);
-            var journal=(Button)data.FindProperty("_objectiveButton").objectReferenceValue;var guide=(Button)data.FindProperty("_guideButton").objectReferenceValue;
-            var layout=field.GetComponent<GildedLayout>();
-            layout.SetReferencePlacement((RectTransform)journal.transform,new Rect(25,25,891,170));
-            layout.SetReferencePlacement((RectTransform)guide.transform,new Rect(160,1500,621,132));
-            guide.GetComponentInChildren<Text>(true).text="Continue";field.ApplyLayout();
+            ExplorationNodeBuilder.Configure(field);
         }
 
         internal static AdventureFieldView Build(RectTransform parent, WorldMapScreen owner)
@@ -202,6 +195,7 @@ namespace Aevareth.Editor
                     ImportSprite(Root + "/Art/UI/Selection/Enhanced/wayfarer.png")
                 }).Where(sprite => sprite != null).Distinct().ToArray();
             view.ConfigureSpriteBounds(sprites, sprites.Select(VisibleRect).ToArray());
+            ExplorationNodeBuilder.AuthorMarkers(view);
             back.gameObject.SetActive(false);
             compass.gameObject.SetActive(false);
             root.gameObject.SetActive(false);

@@ -36,6 +36,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_scroll.scrollSensitivity, Is.Zero);
         }
 
+        [Test] public void BranchFramingCentersNarrowTerrainInALandscapeViewport()
+        {
+            _scroll.viewport.sizeDelta = new Vector2(1920, 1080);
+            _camera.SetSafeArea(new Rect(24, 24, 1872, 1032));
+            var player = new Vector2(1600, 1200);
+            _camera.FocusDestinations(player, new[] { new Vector2(1600, 4000) }, true);
+            Vector2 projected = _scroll.content.anchoredPosition + player * _scroll.content.localScale.x;
+            Assert.That(projected.x, Is.EqualTo(960f).Within(.1f), "A narrow painting must not pin the field's subjects to the left edge of a wide host.");
+        }
+
         [Test] public void ExplicitFocusCentersTheSubjectsInsideTheUnobscuredViewport()
         {
             var point=new Vector2(1600,2500);_camera.Focus(point,true);

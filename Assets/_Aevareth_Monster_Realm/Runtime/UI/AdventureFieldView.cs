@@ -22,6 +22,7 @@ namespace Aevareth.UI
         [SerializeField] private ExplorationAvatarView _avatar;
         [SerializeField] private RectTransform _content;
         [SerializeField] private Image _environment;
+        [SerializeField] private Image _coverage;
         [SerializeField] private Text _mapTitle;
         [SerializeField] private Text _locationTitle;
         [SerializeField] private Text _status;
@@ -55,8 +56,10 @@ namespace Aevareth.UI
 
         private MapNodeDefinition[] _displayedNodes = Array.Empty<MapNodeDefinition>();
         private UnityAction[] _stopActions = Array.Empty<UnityAction>();
-        private Text[] _stopTypes = Array.Empty<Text>();
-        private Image[] _stopHalos = Array.Empty<Image>();
+        [SerializeField] private Text[] _stopTypes = Array.Empty<Text>();
+        [SerializeField] private Image[] _stopHalos = Array.Empty<Image>();
+        private Vector2[] _availableDestinations = Array.Empty<Vector2>();
+        private readonly List<RectTransform> _depthOrder = new List<RectTransform>();
         private readonly Dictionary<string, MonsterDefinition> _wildModels = new Dictionary<string, MonsterDefinition>();
         private readonly Dictionary<string, int> _wildSeeds = new Dictionary<string, int>();
         private readonly HashSet<string> _reportedWild = new HashSet<string>();
@@ -79,11 +82,10 @@ namespace Aevareth.UI
         public Vector2 HeroMapPosition => _heroRoot != null ? _heroRoot.anchoredPosition : Vector2.zero;
         public ScrollRect Scroll => _scroll;
         private MapNodeDefinition NextStep => _owner!=null ? _owner.GuidedNextStep() : ExplorationGuidance.NextStep(_session,_map);
-        private bool HasContextAction => _owner!=null&&_owner.IsGuidedVisitAtCurrent&&_current?.Trigger!=NodeTrigger.Wild || ExplorationGuidance.RequiresContextAction(_session,_map,_current);
         private Vector2 ContentSize => _content != null ? _content.sizeDelta : new Vector2(FieldWidth, _fieldHeight);
 
         public void ConfigureSession(WorldSession session) => _session = session;
-        public void ApplyLayout() => ApplyOverlayLayout();
+        public void ApplyLayout() { _lastViewport = Vector2.zero; ApplyOverlayLayout(); }
         public void SetFacing(NodeFacing facing)
         {
             if (_avatar != null) _avatar.SetFacing(facing);
@@ -120,7 +122,7 @@ namespace Aevareth.UI
             if (!IsOpen || FindNode(id) == null) return;
             if (_camera == null) return;
             if (!Application.isPlaying) _camera.Focus(GetNodePosition(id), true);
-            else if (CanVisitStop(FindNode(id))) FocusPositions(HeroMapPosition, GetNodePosition(id), immediate);
+            else if (CanVisitStop(FindNode(id))) FocusCurrentAndNext(immediate);
             else FocusCurrentAndNext();
         }
 
@@ -133,19 +135,20 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
-            HideRetiredOverlays();
+            BeginFieldRotation();
+            ConfigureExplorationChrome();
             BindButtons();
             SetInteraction(CanInteract());
         }
 
         private void OnDisable()
         {
+            EndFieldRotation();
             if (_returnButton != null) _returnButton.onClick.RemoveListener(Close);
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(OpenCompanions);
             if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
             if (_objectiveButton != null) _objectiveButton.onClick.RemoveListener(OpenJournal);
-            if (_guideButton != null) _guideButton.onClick.RemoveListener(ShowNextStop);
             for (int i = 0; i < _stopButtons.Length && i < _stopActions.Length; i++)
                 if (_stopButtons[i] != null && _stopActions[i] != null)
                     _stopButtons[i].onClick.RemoveListener(_stopActions[i]);
@@ -243,7 +246,7 @@ namespace Aevareth.UI
             Vector2 direction = _heroRoot.anchoredPosition - previous;
             UpdateMinimap(_heroRoot.anchoredPosition, direction);
             if (_avatar != null && direction.sqrMagnitude > 0.01f) _avatar.SetFacing(Facing(direction));
-            if (_camera != null) _camera.FollowGuided(_heroRoot.anchoredPosition,
+            if (_camera != null) _camera.FollowDestination(_heroRoot.anchoredPosition,
                 _travelDestination != null ? GetNodePosition(_travelDestination.Id) : _heroRoot.anchoredPosition);
             else FocusPositions(_heroRoot.anchoredPosition, _heroRoot.anchoredPosition);
         }
@@ -298,13 +301,16 @@ namespace Aevareth.UI
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
-            if (_guideButton != null) _guideButton.interactable = available &&
-                (HasContextAction||ExplorationGuidance.ShouldReturnHome(_session,_map) || NextStep != null);
+            if (_guideButton != null) _guideButton.interactable = false;
             SetGildedInteraction(available);
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
+                {
                     _stopButtons[i].interactable = available && i < _displayedNodes.Length &&
                         IsPresentedStop(_displayedNodes[i]) && CanVisitStop(_displayedNodes[i]);
+                    var hit = _stopButtons[i].GetComponent<Graphic>();
+                    if (hit != null) hit.raycastTarget = _stopButtons[i].interactable;
+                }
             if (_camera != null) _camera.SetPaused(_owner == null || !_owner.isActiveAndEnabled ||
                 _owner.IsModalOpen || _owner.IsLoading);
             if (_scroll == null) return;
@@ -323,7 +329,6 @@ namespace Aevareth.UI
             Bind(_companionsButton, OpenCompanions);
             Bind(_codexButton,OpenCodex);
             Bind(_objectiveButton, OpenJournal);
-            Bind(_guideButton, ShowNextStop);
             Array.Resize(ref _stopActions, _stopButtons.Length);
             for (int i = 0; i < _stopButtons.Length; i++)
             {
@@ -338,25 +343,34 @@ namespace Aevareth.UI
         private void VisitStop(int index)
         {
             if (!CanInteract() || index < 0 || index >= _displayedNodes.Length || _displayedNodes[index] == null) return;
-            if (!CanVisitStop(_displayedNodes[index])) return;
-            _owner.VisitNode(_displayedNodes[index].Id);
+            string pointer = (_stopButtons[index] as FieldNodeButton)?.PointerNodeId;
+            var node = !string.IsNullOrEmpty(pointer) ? FindNode(pointer) : _displayedNodes[index];
+            if (!CanVisitStop(node)) return;
+            _owner.VisitNode(node.Id);
+        }
+
+        public string ResolvePointerNode(Vector2 screenPosition)
+        {
+            if (!isActiveAndEnabled || !CanInteract()) return null;
+            Camera camera = _layoutCanvas != null ? _layoutCanvas.worldCamera : GetComponentInParent<Canvas>()?.worldCamera;
+            float nearest = float.PositiveInfinity; string selected = null;
+            for (int i = 0; i < _displayedNodes.Length && i < _stopButtons.Length; i++)
+            {
+                var button = _stopButtons[i];
+                if (button == null || !button.gameObject.activeInHierarchy || !button.IsInteractable() || !CanVisitStop(_displayedNodes[i])) continue;
+                var rect = (RectTransform)button.transform;
+                if (!RectTransformUtility.RectangleContainsScreenPoint(rect, screenPosition, camera)) continue;
+                float distance = (RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center)) - screenPosition).sqrMagnitude;
+                if (distance >= nearest) continue;
+                nearest = distance; selected = _displayedNodes[i].Id;
+            }
+            return selected;
         }
 
         private void OpenWorlds() { if (CanInteract()) _owner.OpenWorldSelection(); }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
         private void OpenCodex() {if(CanInteract())_owner.OpenCodex();}
         private void OpenJournal() { if (CanInteract()) _owner.ShowMapDetails(); }
-
-        public void ShowNextStop()
-        {
-            if (!CanInteract()) return;
-            if(HasContextAction){_owner.VisitNode(_current.Id);return;}
-            if ((_owner==null||!_owner.HasGuidedVisit)&&ExplorationGuidance.ShouldReturnHome(_session,_map)) { _owner.GoHome(); return; }
-            MapNodeDefinition next = NextStep;
-            if (next == null) { ShowFeedback("Every open story stop here is explored. Check the Journal or choose another world."); return; }
-            // Use the existing authoritative movement and event flow.
-            if (_owner != null) _owner.VisitNode(next.Id);
-        }
 
         private void RefreshGuidance()
         {
@@ -367,10 +381,8 @@ namespace Aevareth.UI
             if (_objectiveLabel != null)
                 _objectiveLabel.text = home ? "Return Home to your companions."
                     : !string.IsNullOrWhiteSpace(title)
-                    ? (next == _current ? "Continue: " : "Next: ") + CompactStopTitle(title)
+                    ? (next == _current ? "Here: " : "Next: ") + CompactStopTitle(title)
                     : _map != null ? "Explore " + _map.DisplayName : "Your journey";
-            if (_guideLabel != null) _guideLabel.text = HasContextAction
-                ? (_current.Trigger==NodeTrigger.Treasure||_session.GetAdventureActivity(_map,_current)?.Kind==AdventureKind.Supply?"Open":"Talk") : "Continue";
         }
 
         private static void Bind(Button button, UnityAction action)
@@ -398,6 +410,17 @@ namespace Aevareth.UI
             _content.sizeDelta = new Vector2(width, height);
             SetRect(_environment.rectTransform, new Vector2(width * 0.5f, height * 0.5f), ContentSize);
             _environment.preserveAspect = false;
+            if (_coverage != null && _scroll != null && _scroll.viewport != null)
+            {
+                _coverage.sprite = art; _coverage.enabled = art != null;
+                Vector2 viewport = (_coverage.transform.parent as RectTransform)?.rect.size ?? _scroll.viewport.rect.size;
+                float coverWidth = Mathf.Max(viewport.x, viewport.y * aspect);
+                var rect = _coverage.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
+                rect.anchoredPosition = Vector2.zero;
+                rect.sizeDelta = new Vector2(coverWidth, coverWidth / Mathf.Max(.01f, aspect));
+                _coverage.preserveAspect = true;
+            }
             if (_minimapTerrain == null) return;
             _minimapTerrain.sprite = art;
             _minimapTerrain.enabled = art != null;
@@ -409,12 +432,18 @@ namespace Aevareth.UI
         private void BuildStops()
         {
             _nextNode = NextStep;
-            _displayedNodes = _map != null && _map.Nodes != null ? _map.Nodes : Array.Empty<MapNodeDefinition>();
+            var displayed = new List<MapNodeDefinition>();
+            if (_map != null && _map.Nodes != null)
+                foreach (var node in _map.Nodes)
+                    if (IsPresentedStop(node)) displayed.Add(node);
+            _displayedNodes = displayed.ToArray();
             EnsureStopCapacity(_displayedNodes.Length);
+            ResetProjection();
             for (int i = 0; i < _stopRoots.Length; i++)
             {
                 MapNodeDefinition node = i < _displayedNodes.Length ? _displayedNodes[i] : null;
                 if (_stopRoots[i] == null) continue;
+                if (_stopRoots[i].parent != _content) _stopRoots[i].SetParent(_content, false);
                 bool visible = node != null && (_session == null || _session.IsNodeVisible(_map, node)) &&
                     IsPresentedStop(node);
                 _stopRoots[i].gameObject.SetActive(visible);
@@ -424,47 +453,25 @@ namespace Aevareth.UI
                 ConfigureStop(i, node);
             }
             BuildRoutes();
-            // Landmark hit areas take priority where a traced trail passes close to another location.
+            _depthOrder.Clear();
             for (int i = 0; i < _displayedNodes.Length && i < _stopRoots.Length; i++)
-                if (_stopRoots[i] != null && _displayedNodes[i] != null &&
-                    !_displayedNodes[i].Id.StartsWith("trail-", StringComparison.Ordinal))
-                    _stopRoots[i].SetAsLastSibling();
+                if (_stopRoots[i] != null && _stopRoots[i].gameObject.activeSelf) _depthOrder.Add(_stopRoots[i]);
+            _depthOrder.Sort((a,b) => b.anchoredPosition.y.CompareTo(a.anchoredPosition.y));
+            foreach (var marker in _depthOrder) marker.SetAsLastSibling();
             ConfigureNavigation();
             RefreshCaptions();
             if (isActiveAndEnabled) BindButtons();
             PlaceHeroAtCurrent();
+            var destinations = new List<Vector2>();
+            foreach (var node in _displayedNodes)
+                if (node != _current && CanVisitStop(node)) destinations.Add(GetNodePosition(node.Id));
+            _availableDestinations = destinations.ToArray();
         }
 
         private void EnsureStopCapacity(int count)
         {
-            int oldCount = _stopRoots.Length;
-            if (count > oldCount && oldCount > 0 && _stopRoots[0] != null)
-            {
-                RectTransform source = _stopRoots[0];
-                Button button = _stopButtons.Length > 0 ? _stopButtons[0] : null;
-                Text label = _stopLabels.Length > 0 ? _stopLabels[0] : null;
-                Image ring = _stopRings.Length > 0 ? _stopRings[0] : null;
-                Image portrait = _stopPortraits.Length > 0 ? _stopPortraits[0] : null;
-                MapElementGraphic symbol = _stopSymbols.Length > 0 ? _stopSymbols[0] : null;
-                Array.Resize(ref _stopRoots, count);
-                Array.Resize(ref _stopButtons, count);
-                Array.Resize(ref _stopLabels, count);
-                Array.Resize(ref _stopRings, count);
-                Array.Resize(ref _stopPortraits, count);
-                Array.Resize(ref _stopSymbols, count);
-                for (int i = oldCount; i < count; i++)
-                {
-                    RectTransform clone = Instantiate(source, _content, false);
-                    _stopRoots[i] = clone;
-                    _stopButtons[i] = CloneReference(source, button, clone);
-                    _stopLabels[i] = CloneReference(source, label, clone);
-                    _stopRings[i] = CloneReference(source, ring, clone);
-                    _stopPortraits[i] = CloneReference(source, portrait, clone);
-                    _stopSymbols[i] = CloneReference(source, symbol, clone);
-                }
-            }
-            Array.Resize(ref _stopTypes, _stopRoots.Length);
-            Array.Resize(ref _stopHalos, _stopRoots.Length);
+            if (count > _stopRoots.Length)
+                throw new InvalidOperationException("Author enough exploration marker instances for this junction before playing.");
         }
 
         private void ConfigureStop(int index, MapNodeDefinition node)
@@ -474,11 +481,13 @@ namespace Aevareth.UI
             RectTransform root = _stopRoots[index];
             // Identical marker footprint regardless of the stop's trigger or world.
             root.sizeDelta = _nodeStyle != null ? _nodeStyle.MarkerSize : new Vector2(160f,160f);
+            root.anchorMin = root.anchorMax = root.pivot = Vector2.zero;
             root.localScale = Vector3.one;
-            bool unlocked = _owner != null && _owner.IsNodeUnlocked(node);
+            bool completed = _session != null && _session.Progress.HasCompleted(_map.Id, node.Id);
+            bool unlocked = completed || _owner != null && _owner.IsNodeUnlocked(node);
             bool current = _current != null && node.Id == _current.Id;
             bool next = _nextNode != null && node.Id == _nextNode.Id;
-            bool completed = _session != null && _session.Progress.HasCompleted(_map.Id, node.Id);
+            bool available = node != _current && CanVisitStop(node);
             bool hasEvent = _session == null || _session.HasNodeEvent(_map, node);
             if (index < _stopButtons.Length && _stopButtons[index] != null)
             {
@@ -490,8 +499,8 @@ namespace Aevareth.UI
                 foreach (var graphic in root.GetComponentsInChildren<Graphic>(true))
                     graphic.raycastTarget = graphic == hitGraphic;
                 FieldNodeView nodeView = _stopButtons[index].GetComponent<FieldNodeView>();
-                if (nodeView == null) nodeView = _stopButtons[index].gameObject.AddComponent<FieldNodeView>();
-                nodeView.Configure(this, node.Id);
+                if (nodeView != null) nodeView.Configure(this, node.Id);
+                if (_stopButtons[index] is FieldNodeButton pointer) pointer.Configure(this);
                 AevarethUiSkin.ApplyMarkerStatus(_stopButtons[index].transform, _map.Element.ToString(),
                     !unlocked, completed, current || next);
             }
@@ -531,14 +540,15 @@ namespace Aevareth.UI
                 {
                     Transform existing = root.Find("Current Location Halo");
                     _stopHalos[index] = existing != null ? existing.GetComponent<Image>() :
-                        CreateImage("Current Location Halo", root, ring.sprite);
+                        null;
+                    if (_stopHalos[index] == null) throw new InvalidOperationException("Author the exploration marker halo in its prefab.");
                     SetRect(_stopHalos[index].rectTransform, Vector2.zero, new Vector2(113f, 48f));
                     _stopHalos[index].color = new Color(0.25f, 0.91f, 1f, 0.48f);
                     _stopHalos[index].transform.SetSiblingIndex(0);
                 }
-                _stopHalos[index].color = next ? new Color(1f, 0.77f, 0.22f, 0.6f) : new Color(0.25f, 0.91f, 1f, 0.48f);
+                _stopHalos[index].color = !current && (next || available) ? new Color(1f, 0.77f, 0.22f, 0.6f) : new Color(0.25f, 0.91f, 1f, 0.48f);
                 _stopHalos[index].rectTransform.localScale = Vector3.one;
-                _stopHalos[index].enabled = current || next;
+                _stopHalos[index].enabled = current || next || available;
             }
             Transform shadow = root.Find("Landing Edge");
             if (shadow != null) shadow.localScale = Vector3.one * (_nodeStyle != null ? _nodeStyle.RingScale : .9f);
@@ -559,9 +569,11 @@ namespace Aevareth.UI
             if (index < _stopPortraits.Length && _stopPortraits[index] != null)
             {
                 Image portrait = _stopPortraits[index];
-                Vector2 size = new Vector2(104f, 112f);
-                SetGroundedPortrait(portrait, NodePortrait(node), Vector2.zero, size);
-                portrait.enabled = portrait.sprite != null && !current && hasEvent;
+                Vector2 size = _nodeStyle != null ? _nodeStyle.PortraitSize : new Vector2(140f,150f);
+                Vector2 offset = _nodeStyle != null ? _nodeStyle.PortraitOffset : new Vector2(105f,4f);
+                if (root.anchoredPosition.x >= ContentSize.x * .5f) offset.x = -offset.x;
+                SetGroundedPortrait(portrait, NodePortrait(node), offset, size);
+                portrait.enabled = portrait.sprite != null && (hasEvent || node.Trigger == NodeTrigger.Npc || node.Trigger == NodeTrigger.Trainer);
                 MonsterDefinition creature=node.Trigger==NodeTrigger.Wild?WildModel(node):node.Trigger==NodeTrigger.Boss?node.TrainerMonster:null;
                 portrait.color = creature!=null&&_session!=null&&!_session.Progress.HasSeenMonster(creature.Id)?Color.black:
                     unlocked ? Color.white : new Color(0.65f, 0.69f, 0.71f, 0.9f);
@@ -569,17 +581,17 @@ namespace Aevareth.UI
             if (_stopTypes[index] == null && label != null)
             {
                 Transform existing = root.Find("Field Location Type");
-                _stopTypes[index] = existing != null ? existing.GetComponent<Text>() : CreateTypeLabel(root, label);
+                _stopTypes[index] = existing != null ? existing.GetComponent<Text>() : null;
             }
             if (_stopTypes[index] != null)
             {
-                _stopTypes[index].text = next ? (current ? "NEXT · CONTINUE" : "NEXT")
-                    : current ? "YOU ARE HERE" : !unlocked && !completed ? "LOCKED"
-                    : completed ? "VISITED" : NodeType(node);
+                _stopTypes[index].text = current ? (hasEvent ? "HERE · INTERACT" : "YOU ARE HERE")
+                    : !unlocked ? "LOCKED" : next ? "NEXT · TAP TO TRAVEL"
+                    : available ? (completed ? "VISITED · RETURN" : "TAP TO TRAVEL") : NodeType(node);
                 _stopTypes[index].fontSize = _nodeStyle != null ? _nodeStyle.StateFontSize : 24;
                 _stopTypes[index].resizeTextForBestFit = true;
                 _stopTypes[index].resizeTextMinSize = 22; _stopTypes[index].resizeTextMaxSize = _stopTypes[index].fontSize;
-                SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -68f), new Vector2(280f, 28f));
+                SetRect(_stopTypes[index].rectTransform, new Vector2(captionX, -75f), new Vector2(280f, 40f));
                 _stopTypes[index].color = _gilded ? new Color(.20f,.36f,.34f) : current ? new Color(0.6f, 0.95f, 1f) : new Color(0.92f, 0.83f, 0.61f);
             }
         }
@@ -637,15 +649,13 @@ namespace Aevareth.UI
                 navigation.selectOnUp = i + 1 < ordered.Count ? _stopButtons[ordered[i + 1]] : _objectiveButton;
                 navigation.selectOnDown = i > 0 ? _stopButtons[ordered[i - 1]] : _worldButton;
                 navigation.selectOnLeft = _worldButton;
-                navigation.selectOnRight = _guideButton != null ? _guideButton : _objectiveButton;
+                navigation.selectOnRight = _codexButton != null ? _codexButton : _objectiveButton;
                 button.navigation = navigation;
             }
             Button current = _current != null ? GetStopButton(_current.Id)
                 : ordered.Count > 0 ? _stopButtons[ordered[0]] : _worldButton;
             if (_objectiveButton != null) _objectiveButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnLeft = _worldButton, selectOnRight = _guideButton, selectOnDown = current, selectOnUp = _guideButton };
-            if (_guideButton != null) _guideButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnLeft = _objectiveButton, selectOnRight = _worldButton, selectOnDown = current, selectOnUp = _objectiveButton };
+                selectOnLeft = _worldButton, selectOnRight = _codexButton, selectOnDown = current, selectOnUp = _gildedBagButton };
             Button[] footer = { _worldButton, _exploreButton, _codexButton!=null?_codexButton:_companionsButton };
             for (int i = 0; i < footer.Length; i++)
                 if (footer[i] != null) footer[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
@@ -665,8 +675,8 @@ namespace Aevareth.UI
         private void SelectCurrent()
         {
             if (!CanInteract() || EventSystem.current == null) return;
-            if(_guideButton!=null&&_guideButton.IsInteractable()){CommerceUi.Focus(_guideButton);return;}
-            Button current = _current != null ? GetStopButton(_current.Id) : null;
+            Button current = _nextNode != null && CanVisitStop(_nextNode) ? GetStopButton(_nextNode.Id)
+                : _current != null ? GetStopButton(_current.Id) : null;
             if (current != null && current.IsInteractable()) EventSystem.current.SetSelectedGameObject(current.gameObject);
             else if (_worldButton != null && _worldButton.IsInteractable()) EventSystem.current.SetSelectedGameObject(_worldButton.gameObject);
         }
@@ -678,15 +688,13 @@ namespace Aevareth.UI
             for (int i = 0; i < _stopButtons.Length && i < _displayedNodes.Length; i++)
                 if (_stopButtons[i] != null && _stopButtons[i].gameObject == selected && _displayedNodes[i] != null)
                 {
-                    FocusPositions(HeroMapPosition, GetNodePosition(_displayedNodes[i].Id));
+                    FocusCurrentAndNext();
                     return;
                 }
         }
 
-        private bool IsGuidedStop(MapNodeDefinition node) => node != null &&
-            (node == _current || node == _nextNode);
-
-        private bool IsPresentedStop(MapNodeDefinition node) => IsGuidedStop(node);
+        private bool IsPresentedStop(MapNodeDefinition node) => node != null && _current != null &&
+            (node == _current || HasNeighbor(_current, node.Id) && HasNeighbor(node, _current.Id));
 
         private bool CanVisitStop(MapNodeDefinition node)
         {
@@ -699,39 +707,41 @@ namespace Aevareth.UI
         private void FocusCurrentAndNext(bool immediate = false)
         {
             if (_current == null) return;
-            MapNodeDefinition next = NextStep;
-            FocusPositions(HeroMapPosition, next != null ? GetNodePosition(next.Id) : HeroMapPosition, immediate);
+            _camera?.FocusExploration(HeroMapPosition, _availableDestinations, immediate || !Application.isPlaying);
         }
 
         private void FocusPositions(Vector2 first, Vector2 second, bool immediate = false)
         {
             if (_camera == null) return;
-            // Frame the player with a small look-ahead; Continue remains tappable.
-            _camera.FocusGuided(first, second, immediate || !Application.isPlaying);
+            _camera.FocusPair(first, second, immediate || !Application.isPlaying);
         }
 
         private void PulseNextStop()
         {
-            if (_nextNode == null || !_controlsAvailable) return;
+            if (!_controlsAvailable) return;
             bool reduced = PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) != 0;
             float wave = reduced ? 0f : (Mathf.Sin(_idleTime * 3f) + 1f) * 0.5f;
             for (int i = 0; i < _displayedNodes.Length && i < _stopHalos.Length; i++)
-                if (_displayedNodes[i] == _nextNode && _stopHalos[i] != null)
+                if (_displayedNodes[i] != _current && CanVisitStop(_displayedNodes[i]) && _stopHalos[i] != null)
                 {
                     _stopHalos[i].rectTransform.localScale = Vector3.one * (1f + wave * 0.12f);
                     _stopHalos[i].color = new Color(1f, 0.77f, 0.22f, 0.48f + wave * 0.18f);
-                    break;
                 }
         }
 
         private Sprite NodePortrait(MapNodeDefinition node)
         {
-            if (node.Trigger == NodeTrigger.None) return null;
+            var activity = _session?.GetAdventureActivity(_map, node);
+            if (node.Trigger == NodeTrigger.None && activity == null) return null;
             if (node.Trigger == NodeTrigger.Wild)
             {
                 MonsterDefinition wild = WildModel(node);
                 return wild != null ? wild.GetFrontForLevel(node.Level) : null;
             }
+            if (node.Trigger == NodeTrigger.Boss && node.TrainerMonster != null) return node.TrainerMonster.GetFrontForLevel(node.Level);
+            var artwork = _nodeStyle != null ? _nodeStyle.ArtworkFor(node, activity) : null;
+            if (activity?.Kind == AdventureKind.Camp || activity?.Kind == AdventureKind.Supply || activity?.Kind == AdventureKind.Puzzle)
+                return artwork;
             if (node.Portrait != null) return node.Portrait;
             if (node.Trigger == NodeTrigger.Trainer)
             {
@@ -740,7 +750,7 @@ namespace Aevareth.UI
                 foreach (MapNodeDefinition local in _displayedNodes)
                     if (local != null && local.Trigger == NodeTrigger.Npc && local.Portrait != null) return local.Portrait;
             }
-            return node.Trigger == NodeTrigger.Boss && node.TrainerMonster != null ? node.TrainerMonster.GetFrontForLevel(node.Level) : null;
+            return artwork;
         }
 
         private float ResolveCaptionX(MapNodeDefinition node, Vector2 position, float side)
@@ -797,6 +807,7 @@ namespace Aevareth.UI
                 Image portrait = _stopPortraits[i];
                 if (node == null || node.Trigger != NodeTrigger.Wild || portrait == null || !portrait.enabled ||
                     !portrait.gameObject.activeInHierarchy) continue;
+                if (i < _projectedNodes.Length && _projectedNodes[i]) continue;
                 MonsterDefinition monster = WildModel(node);
                 if (monster == null) continue;
                 if (_session.Progress.HasSeenMonster(monster.Id)) { portrait.color=Color.white;_reportedWild.Add(node.Id);continue; }
@@ -825,6 +836,8 @@ namespace Aevareth.UI
         private string NodeType(MapNodeDefinition node)
         {
             if (_session != null && !_session.HasNodeEvent(_map, node)) return "EXPLORED";
+            var activity = _session?.GetAdventureActivity(_map, node);
+            if (activity != null) return activity.Kind == AdventureKind.Camp ? "CAMP · REST" : activity.Kind.ToString().ToUpperInvariant();
             switch (node.Trigger)
             {
                 case NodeTrigger.Wild:
@@ -886,48 +899,6 @@ namespace Aevareth.UI
             portrait.rectTransform.localScale = new Vector3(1f + wave, 1f - wave, 1f);
         }
 
-        private static T CloneReference<T>(RectTransform sourceRoot, T source, RectTransform cloneRoot) where T : Component
-        {
-            if (source == null) return null;
-            if (source.transform == sourceRoot) return cloneRoot.GetComponent<T>();
-            var path = new List<int>();
-            Transform cursor = source.transform;
-            while (cursor != null && cursor != sourceRoot)
-            {
-                path.Add(cursor.GetSiblingIndex());
-                cursor = cursor.parent;
-            }
-            if (cursor == null) return null;
-            cursor = cloneRoot;
-            for (int i = path.Count - 1; i >= 0; i--) cursor = cursor.GetChild(path[i]);
-            return cursor.GetComponent<T>();
-        }
-
-        private static Text CreateTypeLabel(RectTransform root, Text title)
-        {
-            var child = new GameObject("Field Location Type", typeof(RectTransform), typeof(CanvasRenderer));
-            child.layer = root.gameObject.layer;
-            child.transform.SetParent(root, false);
-            Text text = child.AddComponent<Text>();
-            text.font = title.font;
-            text.fontSize = 17;
-            text.fontStyle = FontStyle.Bold;
-            text.alignment = TextAnchor.MiddleCenter;
-            text.raycastTarget = false;
-            return text;
-        }
-
-        private static Image CreateImage(string name, Transform parent, Sprite sprite)
-        {
-            var child = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer));
-            child.layer = parent.gameObject.layer;
-            child.transform.SetParent(parent, false);
-            Image image = child.AddComponent<Image>();
-            image.sprite = sprite;
-            image.raycastTarget = false;
-            return image;
-        }
-
         private static void SetRect(RectTransform rect, Vector2 position, Vector2 size)
         {
             rect.anchorMin = rect.anchorMax = Vector2.zero;
@@ -949,8 +920,7 @@ namespace Aevareth.UI
             {
                 MapNodeDefinition node = _displayedNodes[i];
                 if (node == null || _stopRoots[i] == null) continue;
-                bool visible = node == _nextNode || node.Id == _hoveredNode || node.Id == _focusedNode ||
-                    node == _current;
+                bool visible = node == _current || node == _nextNode || node.Id == _hoveredNode || node.Id == _focusedNode;
                 if (i < _stopLabels.Length && _stopLabels[i] != null) _stopLabels[i].gameObject.SetActive(visible);
                 if (i < _stopTypes.Length && _stopTypes[i] != null) _stopTypes[i].gameObject.SetActive(visible);
                 Transform plate = _stopRoots[i].Find("Field Location Nameplate");
@@ -962,50 +932,67 @@ namespace Aevareth.UI
         {
             if (_scroll == null || _scroll.viewport == null || _content == null) return;
             float scale = Mathf.Max(.01f, _content.localScale.x);
+            float markerScale = Mathf.Max(1f, .85f / scale);
+            if (_heroRoot != null) _heroRoot.localScale = Vector3.one * markerScale;
+            ProjectStops(scale);
+            if (_heroRoot != null)
+            {
+                int target = _content.childCount;
+                foreach (var marker in _depthOrder)
+                    if (marker.parent == _content && marker.anchoredPosition.y < HeroMapPosition.y) { target = marker.GetSiblingIndex(); break; }
+                if (_heroRoot.GetSiblingIndex() < target) target--;
+                if (_heroRoot.GetSiblingIndex() != target) _heroRoot.SetSiblingIndex(target);
+            }
             for (int i = 0; i < _stopRoots.Length && i < _stopLabels.Length; i++)
             {
                 Text label = _stopLabels[i];
                 if (label == null || !label.gameObject.activeInHierarchy || _stopRoots[i] == null) continue;
                 RectTransform plate = _stopRoots[i].Find("Field Location Nameplate") as RectTransform;
-                Vector2 size = plate != null ? plate.rect.size : new Vector2(290f, 80f);
-                float left = (18f - _content.anchoredPosition.x) / scale + size.x * .5f;
-                float right = (_scroll.viewport.rect.width - 18f - _content.anchoredPosition.x) / scale - size.x * .5f;
-                Vector2 node = _stopRoots[i].anchoredPosition;
-                float center = Mathf.Clamp(node.x + label.rectTransform.anchoredPosition.x,
+                bool projected = _stopRoots[i].parent != _content;
+                float nodeScale = _stopRoots[i].localScale.x * (projected ? 1f : scale);
+                Vector2 size = (plate != null ? plate.rect.size : new Vector2(290f, 80f)) * nodeScale;
+                float left = 18f + size.x * .5f;
+                float right = _scroll.viewport.rect.width - 18f - size.x * .5f;
+                Vector2 node = projected ? _stopRoots[i].anchoredPosition : _content.anchoredPosition + _stopRoots[i].anchoredPosition * scale;
+                float center = Mathf.Clamp(node.x + label.rectTransform.anchoredPosition.x * nodeScale,
                     Mathf.Min(left, right), Mathf.Max(left, right));
-                if (CaptionTouchesAvatar(center, node.y - 49f, size))
+                if (CaptionTouchesAvatar(center, node.y - 49f * nodeScale, size))
                 {
-                    float first = Mathf.Clamp(node.x + 245f, Mathf.Min(left, right), Mathf.Max(left, right));
-                    float second = Mathf.Clamp(node.x - 245f, Mathf.Min(left, right), Mathf.Max(left, right));
-                    if (!CaptionTouchesAvatar(first, node.y - 49f, size)) center = first;
-                    else if (!CaptionTouchesAvatar(second, node.y - 49f, size)) center = second;
+                    float first = Mathf.Clamp(node.x + 245f * nodeScale, Mathf.Min(left, right), Mathf.Max(left, right));
+                    float second = Mathf.Clamp(node.x - 245f * nodeScale, Mathf.Min(left, right), Mathf.Max(left, right));
+                    if (!CaptionTouchesAvatar(first, node.y - 49f * nodeScale, size)) center = first;
+                    else if (!CaptionTouchesAvatar(second, node.y - 49f * nodeScale, size)) center = second;
                 }
-                float x = center - node.x;
+                float x = (center - node.x) / nodeScale;
                 Vector2 position = label.rectTransform.anchoredPosition;
                 label.rectTransform.anchoredPosition = new Vector2(x, position.y);
                 if (i < _stopTypes.Length && _stopTypes[i] != null)
-                    _stopTypes[i].rectTransform.anchoredPosition = new Vector2(x, -68f);
+                    _stopTypes[i].rectTransform.anchoredPosition = new Vector2(x, -75f);
                 if (plate != null) plate.anchoredPosition = new Vector2(x, -49f);
             }
         }
 
         private bool CaptionTouchesAvatar(float x, float y, Vector2 size) =>
             new Rect(new Vector2(x, y) - size * .5f, size).Overlaps(
-                new Rect(HeroMapPosition + new Vector2(-76f, -8f), new Vector2(152f, 152f)));
+                new Rect(_content.anchoredPosition + HeroMapPosition * _content.localScale.x +
+                    new Vector2(-76f,-8f) * (_heroRoot != null ? _heroRoot.localScale.x : 1f) * _content.localScale.x,
+                    new Vector2(152f,152f) * (_heroRoot != null ? _heroRoot.localScale.x : 1f) * _content.localScale.x));
 
         private static NodeFacing Facing(Vector2 direction) => Mathf.Abs(direction.x) > Mathf.Abs(direction.y)
             ? direction.x < 0f ? NodeFacing.Left : NodeFacing.Right
             : direction.y < 0f ? NodeFacing.Backward : NodeFacing.Forward;
 
-        private void HideRetiredOverlays()
+        private void ConfigureExplorationChrome()
         {
-            // Keep legacy scene references intact while retiring these exploration controls.
             if (_returnButton != null) _returnButton.gameObject.SetActive(false);
             if (_minimapFrame != null) _minimapFrame.gameObject.SetActive(false);
-            if(_gildedHeader!=null)_gildedHeader.gameObject.SetActive(false);
-            if(_navigation!=null)_navigation.gameObject.SetActive(false);
-            foreach(var button in new[]{_worldButton,_exploreButton,_companionsButton,_codexButton,_gildedHomeButton,_gildedProfileButton,_gildedBagButton,_gildedSettingsButton})
-                if(button!=null)button.gameObject.SetActive(false);
+            if (_guideButton != null) _guideButton.gameObject.SetActive(false);
+            if (_exploreButton != null) _exploreButton.gameObject.SetActive(false);
+            if (_companionsButton != null) _companionsButton.gameObject.SetActive(false);
+            if (_gildedHeader != null) _gildedHeader.gameObject.SetActive(true);
+            if (_navigation != null) _navigation.gameObject.SetActive(true);
+            foreach (var button in new[] { _worldButton, _codexButton, _gildedHomeButton, _gildedProfileButton, _gildedBagButton, _gildedSettingsButton })
+                if (button != null) button.gameObject.SetActive(true);
         }
 
         private void ApplyOverlayLayout()

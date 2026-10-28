@@ -129,7 +129,7 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.5f);
             Vector2 hero=field.HeroMapPosition;world=File.ReadAllText(WorldPath);
             yield return PressCollectionKey(Key.Enter);Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
-            Assert.That(FindButton("FieldGuideButton",false).interactable,Is.False);
+            Assert.That(field.GetComponentsInChildren<FieldNodeView>(true).All(node=>!node.GetComponent<Button>().interactable),Is.True);
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(screen.IsFieldOpen,Is.True);
             Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
