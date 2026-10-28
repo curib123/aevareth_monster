@@ -1,5 +1,45 @@
 # Unity MCP setup
 
+## Connection recheck on PK workstation, 2026-10-28
+
+The existing Unity package remains **10.3.0**; its archive SHA-256 still matches
+the provenance below. Codex retains `unityMCP` at `http://127.0.0.1:8080/mcp`.
+Node 24.18.0 is available. This workstation now has `uv` 0.13.6 and an isolated
+Python 3.12.16 tool environment containing `mcpforunityserver==10.3.0`.
+The user-local runner is `C:/Users/PK/AppData/Roaming/Python/Python314/Scripts/uvx.exe`;
+the installed server executable is `C:/Users/PK/.local/bin/mcp-for-unity.exe`.
+The older `studi` runner path below belongs to the original installation.
+
+The `6000.5.6f1/Editor` installation failed startup because its Package Manager
+executable is missing. Use the existing same-version
+`C:/Program Files/Unity/Hub/Editor/6000.5.6f1-x86_64/Editor/Unity.exe` instead.
+That installation compiled scripts successfully and completed the initial refresh.
+This does not certify builds or the unrelated Unity AI entitlement notices.
+
+[Ponytail](https://github.com/DietrichGebert/ponytail) **5.3.2** was installed using
+the official marketplace and plugin commands. All five requested skills exist;
+the Full Mode instructions and read-only debt skill were loaded manually, and
+the production code/tool scan found no shortcut markers. This is an instruction
+check, not proof of host discovery or automatic lifecycle activation. The installed
+manifest declares SessionStart, SubagentStart and UserPromptSubmit hook events.
+Following the plugin's `INSTALL.md`, review and trust the installed hooks through
+Codex `/hooks`, restart the desktop app, and start a new thread. Do not execute
+untrusted hook scripts manually or edit trust records to simulate approval.
+
+The standalone HTTP MCP probe initialized successfully and listed tools/resources,
+but reported an empty Unity instance list and `no_unity_session` for Editor state.
+The current Codex thread also retained its initial failed MCP handshake. The
+environment is **partially ready**, not verified end to end. In the running
+Editor, open **Window > MCP for Unity**, connect its local HTTP session, then
+verify instances, project root, readiness, active scene/hierarchy, prefab/assets,
+Console and test discovery from the new Codex thread. Evidence is under
+`Logs/UnityMcp/2026-10-28/` (ignored).
+
+No gameplay, scenes, prefabs, packages, saves or monster content were edited.
+The referenced original nine-phase master implementation prompt was not included
+in the setup request and was not located in the searched project documentation;
+obtain that prompt before claiming to execute its phases in order.
+
 Installed 2026-10-21 for Unity 6000.5.6f1.
 
 ## Provider and package
