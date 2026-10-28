@@ -39,15 +39,15 @@ namespace Aevareth.Tests.EditMode
         {_world.SelectMap(_map);Assert.That(_world.VisitNode(_map,"start",1),Is.EqualTo(NodeVisitResult.Battle));return _world.CreateBattle("hero",Monsters,0);}
         private static object Invoke(object target,string name,params object[] args)
         {var method=target.GetType().GetMethod(name,BindingFlags.Public|BindingFlags.Instance);Assert.That(method,Is.Not.Null,"Missing required authority API "+name);return method.Invoke(target,args);}
-        [Test] public void CatalogOffersTenDistinctElementalPrismsAndThreePotions()
+        [Test] public void CatalogOffersTenDistinctElementalPrismsAndSixPotions()
         {
-            Assert.That(_catalog.Items.Count,Is.EqualTo(13));
+            Assert.That(_catalog.Items.Count,Is.EqualTo(16));
             foreach(MapElement element in Elements.All)
             {
                 var method=typeof(CommerceCatalog).GetMethod("PrismFor");Assert.That(method,Is.Not.Null);
                 var prism=(ItemDefinition)method.Invoke(_catalog,new object[]{element});Assert.That(prism,Is.Not.Null);Assert.That(prism.Effect,Is.EqualTo(ItemEffect.Capture));
             }
-            Assert.That(_catalog.Items.Select(i=>i.Id).Distinct().Count(),Is.EqualTo(13));
+            Assert.That(_catalog.Items.Select(i=>i.Id).Distinct().Count(),Is.EqualTo(16));
         }
         [Test] public void BattleBeginsWithDurableCheckpointBeforeAnyItem()
         {var battle=Battle();Assert.That(new WorldSession(_path).HasPendingItemBattle,Is.True);Assert.That(battle.TurnNumber,Is.Zero);}

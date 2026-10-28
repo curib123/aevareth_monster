@@ -35,10 +35,10 @@ namespace Aevareth.Tests.PlayMode
             var activity=SceneComponent<AdventureActivityView>();var authored=catalog.Activities.Single(a=>a.Kind==AdventureKind.Epilogue);
             Assert.That(activity.IsOpen,Is.True);Assert.That(activity.ActivityId,Is.EqualTo(authored.Id));
             Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(world.PostgameUnlocked,Is.False);
-            Assert.That(activity.GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("AdventureChoice_")),Is.EqualTo(authored.Choices.Length));
+            Assert.That(activity.GetComponentsInChildren<Button>().Count(b=>b.name=="Continue Adventure Activity"),Is.EqualTo(1));
             yield return UiAuditRecorder.Capture("realm-home-authored-epilogue-choice");
             var choice=authored.Choices.First(c=>c.Correct);
-            yield return Click(ActiveCommerceButton("AdventureChoice_"+choice.Id));
+            yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
             Assert.That(world.PostgameUnlocked,Is.True);Assert.That(new WorldSession(WorldPath).PostgameUnlocked,Is.True);
             Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(authored.Id,choice.Id)),Is.True);
             Assert.That(activity.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(choice.Response)),Is.True);

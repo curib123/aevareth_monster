@@ -30,9 +30,17 @@ namespace Aevareth.Editor
             {
                 var scene=EditorSceneManager.OpenScene(ScenePath);
                 var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                if(data.FindProperty("_background").objectReferenceValue==null)
+                {
+                    var existing=screen.transform.Find("Battle Environment");
+                    var image=existing!=null?existing.GetComponent<Image>():null;
+                    if(image==null){var root=new GameObject("Battle Environment",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));root.layer=screen.gameObject.layer;root.transform.SetParent(screen.transform,false);image=root.GetComponent<Image>();}
+                    data.FindProperty("_background").objectReferenceValue=image;data.ApplyModifiedPropertiesWithoutUndo();
+                }
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(AdventureUiBuilder.Root+"/Data/Adventure/Maps/verdant-reach.asset");
                 screen.PreparePresentation(map);
-                var data=new SerializedObject(screen);var background=(Image)data.FindProperty("_background").objectReferenceValue;
+                var background=(Image)data.FindProperty("_background").objectReferenceValue;
                 var motion=screen.GetComponent<BattleEnvironmentMotion>();
                 var stage=(Image)new SerializedObject(screen.GetComponent<BattleStageLayout>()).FindProperty("_stageBackground").objectReferenceValue;
                 var old=stage.GetComponent<BattleBackdropMesh>();

@@ -69,7 +69,6 @@ namespace Aevareth.UI
         private string _focusedNode;
         private Vector2[] _travelPath;
         private bool _travelling;
-        private bool _showNearby;
         private bool _controlsAvailable;
         private float _idleTime;
         private Rect _lastSafeArea;
@@ -79,6 +78,8 @@ namespace Aevareth.UI
         public bool IsTravelling => _travelling;
         public Vector2 HeroMapPosition => _heroRoot != null ? _heroRoot.anchoredPosition : Vector2.zero;
         public ScrollRect Scroll => _scroll;
+        private MapNodeDefinition NextStep => _owner!=null ? _owner.GuidedNextStep() : ExplorationGuidance.NextStep(_session,_map);
+        private bool HasContextAction => _owner!=null&&_owner.IsGuidedVisitAtCurrent&&_current?.Trigger!=NodeTrigger.Wild || ExplorationGuidance.RequiresContextAction(_session,_map,_current);
         private Vector2 ContentSize => _content != null ? _content.sizeDelta : new Vector2(FieldWidth, _fieldHeight);
 
         public void ConfigureSession(WorldSession session) => _session = session;
@@ -139,10 +140,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
-            DisableNearby();
             if (_returnButton != null) _returnButton.onClick.RemoveListener(Close);
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
-            if (_exploreButton != null) _exploreButton.onClick.RemoveListener(ResumeExploration);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(OpenCompanions);
             if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
             if (_objectiveButton != null) _objectiveButton.onClick.RemoveListener(OpenJournal);
@@ -159,7 +158,6 @@ namespace Aevareth.UI
 
         public void Open(MapDefinition map, MapNodeDefinition current, Sprite character, MonsterDefinition companion)
         {
-            _showNearby = false;
             Refresh(map, current, character, companion);
             gameObject.SetActive(true);
             FocusCurrentAndNext(true);
@@ -169,7 +167,6 @@ namespace Aevareth.UI
         public void Refresh(MapDefinition map, MapNodeDefinition current, Sprite character, MonsterDefinition companion)
         {
             bool changedLocation = _map != map || _current != current;
-            if (changedLocation) _showNearby = false;
             if (_map != map) { _wildModels.Clear(); _wildSeeds.Clear(); _reportedWild.Clear(); }
             _map = map;
             _current = current;
@@ -262,7 +259,6 @@ namespace Aevareth.UI
             }
             _travelPath = null;
             _travelDestination = null;
-            _showNearby = false;
             BuildStops();
             RefreshGuidance();
             SetInteraction(CanInteract());
@@ -303,7 +299,7 @@ namespace Aevareth.UI
             if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
             if (_guideButton != null) _guideButton.interactable = available &&
-                (ExplorationGuidance.ShouldReturnHome(_session,_map) || ExplorationGuidance.NextStep(_session, _map) != null);
+                (HasContextAction||ExplorationGuidance.ShouldReturnHome(_session,_map) || NextStep != null);
             SetGildedInteraction(available);
             for (int i = 0; i < _stopButtons.Length; i++)
                 if (_stopButtons[i] != null)
@@ -324,7 +320,6 @@ namespace Aevareth.UI
                 _returnButton.onClick.AddListener(Close);
             }
             Bind(_worldButton, OpenWorlds);
-            Bind(_exploreButton, ResumeExploration);
             Bind(_companionsButton, OpenCompanions);
             Bind(_codexButton,OpenCodex);
             Bind(_objectiveButton, OpenJournal);
@@ -348,11 +343,6 @@ namespace Aevareth.UI
         }
 
         private void OpenWorlds() { if (CanInteract()) _owner.OpenWorldSelection(); }
-        private void ResumeExploration()
-        {
-            if (!CanInteract()) return;
-            OpenNearby();
-        }
         private void OpenCompanions() { if (CanInteract()) _owner.OpenCompanions(); }
         private void OpenCodex() {if(CanInteract())_owner.OpenCodex();}
         private void OpenJournal() { if (CanInteract()) _owner.ShowMapDetails(); }
@@ -360,18 +350,18 @@ namespace Aevareth.UI
         public void ShowNextStop()
         {
             if (!CanInteract()) return;
-            if (ExplorationGuidance.ShouldReturnHome(_session,_map)) { _owner.GoHome(); return; }
-            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
+            if(HasContextAction){_owner.VisitNode(_current.Id);return;}
+            if ((_owner==null||!_owner.HasGuidedVisit)&&ExplorationGuidance.ShouldReturnHome(_session,_map)) { _owner.GoHome(); return; }
+            MapNodeDefinition next = NextStep;
             if (next == null) { ShowFeedback("Every open story stop here is explored. Check the Journal or choose another world."); return; }
-            // GO NEXT runs the existing authoritative movement/event flow instead of
-            // only shifting the camera toward a potentially offscreen destination.
+            // Use the existing authoritative movement and event flow.
             if (_owner != null) _owner.VisitNode(next.Id);
         }
 
         private void RefreshGuidance()
         {
-            bool home = ExplorationGuidance.ShouldReturnHome(_session,_map);
-            var next = _nextNode ?? ExplorationGuidance.NextStep(_session,_map);
+            bool home = (_owner==null||!_owner.HasGuidedVisit)&&ExplorationGuidance.ShouldReturnHome(_session,_map);
+            var next = _nextNode ?? NextStep;
             string title = next?.Title;
             if (string.IsNullOrWhiteSpace(title)) title = ExplorationGuidance.Destination(_session,_map)?.Title;
             if (_objectiveLabel != null)
@@ -379,12 +369,8 @@ namespace Aevareth.UI
                     : !string.IsNullOrWhiteSpace(title)
                     ? (next == _current ? "Continue: " : "Next: ") + CompactStopTitle(title)
                     : _map != null ? "Explore " + _map.DisplayName : "Your journey";
-            if (_guideLabel != null) _guideLabel.text = home ? "GO HOME" : next == _current ? "CONTINUE" : "GO NEXT";
-            if (_exploreButton != null)
-            {
-                Text label = _exploreButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = _showNearby ? "GUIDED" : "NEARBY";
-            }
+            if (_guideLabel != null) _guideLabel.text = HasContextAction
+                ? (_current.Trigger==NodeTrigger.Treasure||_session.GetAdventureActivity(_map,_current)?.Kind==AdventureKind.Supply?"Open":"Talk") : "Continue";
         }
 
         private static void Bind(Button button, UnityAction action)
@@ -404,8 +390,10 @@ namespace Aevareth.UI
             _environment.enabled = art != null;
             Vector2 authored = _map != null ? _map.FieldSize : Vector2.zero;
             float width = PositiveFinite(authored.x) ? authored.x : FieldWidth;
+            int world=Array.IndexOf(PostgameRules.WorldIds,_map!=null?_map.Id:null);
             float aspect = art != null && art.rect.height > 0f ? art.rect.width / art.rect.height
                 : PositiveFinite(authored.y) ? width / authored.y : FieldWidth / _fieldHeight;
+            if(world>=0)width=Mathf.Max(width,Mathf.Sqrt(FieldWidth*_fieldHeight*aspect)*(1f+world*.15f));
             float height = width / Mathf.Max(0.01f, aspect);
             _content.sizeDelta = new Vector2(width, height);
             SetRect(_environment.rectTransform, new Vector2(width * 0.5f, height * 0.5f), ContentSize);
@@ -420,7 +408,7 @@ namespace Aevareth.UI
 
         private void BuildStops()
         {
-            _nextNode = ExplorationGuidance.NextStep(_session, _map);
+            _nextNode = NextStep;
             _displayedNodes = _map != null && _map.Nodes != null ? _map.Nodes : Array.Empty<MapNodeDefinition>();
             EnsureStopCapacity(_displayedNodes.Length);
             for (int i = 0; i < _stopRoots.Length; i++)
@@ -429,8 +417,6 @@ namespace Aevareth.UI
                 if (_stopRoots[i] == null) continue;
                 bool visible = node != null && (_session == null || _session.IsNodeVisible(_map, node)) &&
                     IsPresentedStop(node);
-                // Default: current + one next stop. The optional NEARBY control
-                // can reveal immediate reciprocal connections without affecting saves.
                 _stopRoots[i].gameObject.SetActive(visible);
                 if (node == null) continue;
                 _stopRoots[i].name = "FieldLocation_" + node.Id;
@@ -679,6 +665,7 @@ namespace Aevareth.UI
         private void SelectCurrent()
         {
             if (!CanInteract() || EventSystem.current == null) return;
+            if(_guideButton!=null&&_guideButton.IsInteractable()){CommerceUi.Focus(_guideButton);return;}
             Button current = _current != null ? GetStopButton(_current.Id) : null;
             if (current != null && current.IsInteractable()) EventSystem.current.SetSelectedGameObject(current.gameObject);
             else if (_worldButton != null && _worldButton.IsInteractable()) EventSystem.current.SetSelectedGameObject(_worldButton.gameObject);
@@ -699,9 +686,7 @@ namespace Aevareth.UI
         private bool IsGuidedStop(MapNodeDefinition node) => node != null &&
             (node == _current || node == _nextNode);
 
-        private bool IsPresentedStop(MapNodeDefinition node) => IsGuidedStop(node) ||
-            (_showNearby && node != null && _current != null &&
-             HasNeighbor(_current, node.Id) && HasNeighbor(node, _current.Id));
+        private bool IsPresentedStop(MapNodeDefinition node) => IsGuidedStop(node);
 
         private bool CanVisitStop(MapNodeDefinition node)
         {
@@ -714,14 +699,14 @@ namespace Aevareth.UI
         private void FocusCurrentAndNext(bool immediate = false)
         {
             if (_current == null) return;
-            MapNodeDefinition next = ExplorationGuidance.NextStep(_session, _map);
+            MapNodeDefinition next = NextStep;
             FocusPositions(HeroMapPosition, next != null ? GetNodePosition(next.Id) : HeroMapPosition, immediate);
         }
 
         private void FocusPositions(Vector2 first, Vector2 second, bool immediate = false)
         {
             if (_camera == null) return;
-            // Only frame the player with a small look-ahead; GO NEXT remains tappable.
+            // Frame the player with a small look-ahead; Continue remains tappable.
             _camera.FocusGuided(first, second, immediate || !Application.isPlaying);
         }
 
@@ -1017,11 +1002,14 @@ namespace Aevareth.UI
             // Keep legacy scene references intact while retiring these exploration controls.
             if (_returnButton != null) _returnButton.gameObject.SetActive(false);
             if (_minimapFrame != null) _minimapFrame.gameObject.SetActive(false);
+            if(_gildedHeader!=null)_gildedHeader.gameObject.SetActive(false);
+            if(_navigation!=null)_navigation.gameObject.SetActive(false);
+            foreach(var button in new[]{_worldButton,_exploreButton,_companionsButton,_codexButton,_gildedHomeButton,_gildedProfileButton,_gildedBagButton,_gildedSettingsButton})
+                if(button!=null)button.gameObject.SetActive(false);
         }
 
         private void ApplyOverlayLayout()
         {
-            HideRetiredOverlays();
             RectTransform root = transform as RectTransform;
             if(_gilded&&root!=null){ApplyGildedOverlayLayout(root.rect.size);return;}
             if (root == null || Screen.width <= 0 || Screen.height <= 0) return;

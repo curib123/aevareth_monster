@@ -1,5 +1,66 @@
 # Unity project context
 
+<!-- complete-execution-current:begin -->
+## Nine-phase execution update, 2026-10-28
+
+The current delivery supersedes older descriptions of manual Home Rest,
+branch-oriented field chrome and a runtime Battle backdrop fallback. One saved
+CommerceShell owns static commerce/settings/help/profile controls; runtime data,
+transactions and focus bind to those authored controls. Battle's outer painting
+owns its mesh; the disabled inner Image retains arena geometry. Missing painting
+construction belongs only to explicit scene authoring.
+
+Home and Codex share MonsterCodexView, including locked-stage silhouettes and an
+owned-monster Train action. Home Continue Adventure uses the existing saved-field
+return intent. Automatic Home recovery and repeatable camps retain their existing
+save authority; manual Home Rest is unavailable.
+
+The field has a top quest/Journal control and one bottom Continue/Talk/Open action.
+Canon guidance uses the existing connected route and story prerequisites. Wild
+presentation automatically enters battle after 2.5 seconds. Journal Side quests
+can guide optional visits, including trainers and replayable habitats; opening
+the atlas cancels the transient visit. Empty nodes grant no base coins. Existing
+completion transactions, reward claim keys and old-save state remain canonical.
+Field area grows by world order while preserving each painting's aspect ratio.
+
+Three item IDs append existing effects: greater-vital-draught (50% heal),
+empower-elixir (30% offence/five turns), weakening-flask (25% enemy offence
+reduction/five turns). Original catalog entries are preserved. The guarded
+Append Expanded Consumables author appends missing records and reward grants;
+do not use the older full-copy RealmRulesResourceBuilder as a migration command.
+Treasure grants the greater potion through its original one-time claim; main5
+finales retain two matching Prisms and add one elixir/flask. No schema change or
+retroactive grant occurs.
+
+The proven-unreferenced AdventureFieldView.Nearby partial/handlers are removed.
+Inactive serialized controls still used by explicit builders remain retained.
+All monster production content, Data maps, original retained GUIDs, world and
+save numeric values, packages and seven build indices stay protected. The
+original main scene must not be overwritten from unsaved Editor memory.
+
+Current verification: MCP EditMode 1,642 passed/zero failed/two batch-only guards,
+then startup-authoring batch 2/2 passed with zero failures/skips: all 1,644 logical
+Editor cases have passing latest results. Python tooling 79 passed. Focused native gameplay gates passed across commerce,
+details/training, Continue, field actions, optional visits, automatic battles,
+recovery, chest/item/checkpoint persistence and Prism scrolling. The first full
+PlayMode attempt was canceled to update retired-button callers. The full batch
+run then recorded 190/205 passed, 15 failed, zero skips. Corrected focused runs
+now provide passing latest results for all 205 logical gameplay cases; the final
+four route/discovery cases passed 4/4. The original failures and unchanged-budget
+cold-load timeout remain recorded. Signed Android 1.0.4/code 5 succeeded through Unity BuildPipeline, exit 0,
+zero BuildReport errors/warnings. Independent signature, package/version,
+ARM64-only IL2CPP, portrait/non-debuggable, ZIP integrity and 16 KB ZIP/ELF
+alignment checks passed. The actual APK is `Builds/Android/Aevareth-1.0.4-complete-execution-arm64.apk`.
+Final preservation: 4,679 invariant files unchanged, including all 1,278 monster
+files and 2,706 retained original metadata; zero violations or duplicate GUIDs.
+Production source/assets/packages match the tested candidate; only current
+documentation differs. Build restored its validation identity. Main settings,
+packages, build order and player saves remain protected. No physical-device
+install/performance or human full-campaign pacing certification is claimed. Durable phase-by-phase details and actual final evidence belong
+in `docs/ui-refinement.md`; raw receipts are under
+`Logs/CompleteExecution/2026-10-28/`.
+<!-- complete-execution-current:end -->
+
 <!-- audit-fixes-delivery:begin -->
 ## Current audit-fix delivery and Android 1.0.3, 2026-10-27
 

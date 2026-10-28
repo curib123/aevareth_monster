@@ -1,27 +1,44 @@
 # Guided portrait exploration
 
-**Current linear adventure implementation, 2026-10-27.** The normal field shows the
-current landing and one golden NEXT landing. CONTINUE accepts the current event;
-GO NEXT travels through the existing checked movement command and dispatches the
-arrival event. Guidance follows the first unfinished `MainActivityIds` entry in
+Current nine-phase delivery and verification: [UI refinement record](ui-refinement.md).
+
+**Current implementation, 2026-10-28.** The field has a quest panel at the top and
+one Continue, Talk or Open action at the bottom. Continue travels through the
+existing checked movement command and dispatches the canon arrival event.
+Guidance follows the first unfinished `MainActivityIds` entry in
 the session's bound catalog. It resolves required keeper trials, the saved witness
 choice, missing evidence and original road gates before recommending a later
 event. `WorldSession` also rejects resolving a later main activity out of order.
 Reading directions never grants completion, rewards or a different saved choice.
 
 The same guide covers all ten realms, repeat visits to their passages, the Lanterns
-return journey and the final Concord homecoming. GO HOME appears when the existing
-story milestones call for Home. World/node IDs, enum values, save schemas, authored
-positions and paths, battle rules, rewards and all monster production content remain
+return journey and the final Concord homecoming. Continue returns Home when the
+existing story milestones call for it. World/node IDs, enum values, save schemas,
+authored positions and paths, battle rules and all monster production content remain
 unchanged. The expanded acts and optional investigations retain their original
 identities and earned evidence; this does not shorten their saved completion lists.
 
-NEARBY opens a native safe-area sheet for connected locations and current events,
-including camps and destinations outside the close camera. Locked entries remain
-disabled. GUIDED closes the sheet and restores the main route. The sheet owns
-pointer/keyboard focus, freezes the camera and blocks background inventory/settings
-and navigation. A selection reserves input through the closing frame, revalidates
-through the existing travel authority and cancels if the field is disabled.
+The quest panel opens the Journal. Its Side quests tab provides guided Visits to
+optional NPCs, camps, trainers, chests and replayable habitats, including habitats
+on the original story route. Selecting a visit changes only a transient UI target;
+movement, interactions and saves still use `WorldSession`. Unfinished camps or NPC
+interactions along the path still wait for Talk. A depleted habitat first requires
+leaving its landing; normal arrival clears depletion before the return encounter.
+The Journal also retains Home and World Map navigation. Opening World Map cancels
+the pending optional visit and restores canon guidance on return. The superseded Nearby
+popup, its input ownership and branch display state have been removed.
+
+Non-canon conversations wait for Talk; chests wait for Open. A wild presentation
+lasts 2.5 seconds before entering battle, with no Battle or Maybe Later controls.
+Fainted admission offers a focused Return Home action. Canon activities use the
+first eligible correct authored choice through a single Continue action. Existing
+saved alternatives keep their required evidence and eligible resolution.
+Plain empty landings save their completion without awarding node coins; activity
+rewards and existing saved balances retain their separate authority.
+
+Map area increases by world index while retaining each painting's aspect ratio
+and every authored node/path coordinate. The existing camera and chibi movement
+use that field size. No new map manager or save schema is involved.
 
 Every world uses the editable
 `Resources/Aevareth/UI/ExplorationNodeStyle.asset` configuration. Its defaults are
@@ -37,7 +54,7 @@ the catalog, story details and Journal.
 0.24-second easing and 100 terrain units of look-ahead. Distant destinations never
 force zoom-out. Avatar bounds remain clear during easing; boundary framing prefers
 painted terrain whenever the avatar still fits safely. Camera clearance derives
-from the actual guide/footer overlays. The location strip stays compact while idle
+from the actual quest/action overlays. The location strip is hidden while idle
 and expands from measured title/message height for readable feedback. Modal pause
 retains framing and resumes without resetting the journey.
 
@@ -45,11 +62,11 @@ Non-puzzle conversations open with a short introduction and offer **Read full
 story**. Puzzle questions and evidence remain complete. Accepted choices show their
 response without repeating the introduction, while completion and rewards still
 use the original atomic transaction. The saved four-page tutorial introduces the
-golden route and Nearby before battle controls; the first encounter explains those
+Continue and Journal Visits before battle controls; the first encounter explains those
 controls. Existing character, starter and completed onboarding checkpoints remain
 authoritative.
 
-Verification at source commit `855634a`: **1,529/1,529 EditMode** and **79/79 tooling**
+Historical verification at source commit `855634a`: **1,529/1,529 EditMode** and **79/79 tooling**
 checks pass. Two guide-driven ten-world traversals cover both witness choices;
 battle victories are supplied in those routing fixtures, not balance-certified.
 Fourteen actual Unity field renders cover every realm at 360×640, with additional
@@ -58,7 +75,7 @@ touch width. Raw receipts and captures are under
 `Logs/LinearExploration/2026-10-27/`. The preservation baseline contains 4,506 files,
 including all 1,278 canonical monster files and 2,599 original metadata files.
 
-This task ran directly in the requested folder on `main`, with no project copy,
+That October 27 task ran directly in the requested folder on `main`, with no project copy,
 worktree or source-scene builder. Batch tests temporarily use the disposable
 `CodexValidation/AevarethExplorationValidated` identity and restore the original
 settings after exit. Original scene/data/art/metadata hashes remain checked.

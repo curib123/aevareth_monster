@@ -62,7 +62,7 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("realm-controlled-prism-success-saved");
             yield return Click(FindButton("BattleReturnButton"));yield return WaitForScene(MapPath);
             if(CurrentMapScreen().IsWorldUnlockOpen){yield return Click(FindButton("WorldUnlockSkipButton"));yield return null;}
-            yield return Click(FindButton(CurrentMapScreen().IsFieldOpen?"FieldHomeButton":"WorldSelectionHomeButton"));yield return WaitForScene(HomePath);
+            yield return ReturnHomeFromJourney();yield return WaitForScene(HomePath);
             Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(c=>c.Monster!=null&&c.Monster.Id==target.Id),Is.EqualTo(1));
             yield return DestroyAppRoots();yield return LoadScene(HomePath);
             Assert.That(AppRoot.Instance.World.HasPendingBattle,Is.False,"Completed capture must not reopen its checkpoint after process-style reload.");

@@ -1,5 +1,107 @@
 # UI refinement and verification record
 
+<!-- complete-execution-delivery:begin -->
+## Complete execution delivery, 2026-10-28
+
+This delivery implements the supplied nine-phase execution brief in the existing
+project on `main`. The original checkpoint is `3d6d45c`; earlier phase changes
+were subsequently committed in `1b1c6e7`. Explicit project instructions take
+precedence over the brief's conflicting validation-folder policy: source is
+edited in the original repository, while builders and native tests use the
+already-existing disposable `aevareth-gameplay-audit-20261026` project with
+`CodexValidation/AevarethExplorationValidated` identity. No new repository,
+branch, worktree or validation project was created for this delivery. Main's
+unsaved scene and player saves are excluded from authoring and tests.
+
+| Phase | Delivered behavior and ownership |
+| --- | --- |
+| 1. Editor-first UI | One saved CommerceShell prefab supplies Inventory, Shop, Settings, Help and Identity in Home and World Map. Explicit additive authoring owns static controls; existing runtime controllers bind data, purchases, healing and callbacks. Reopening reuses the shell. |
+| 2. Backgrounds | Commerce has one painted surface. Battle's outer Battle Environment owns the painting and its animated mesh; the inner stage retains geometry without a second visible Image. Existing art, arena contacts and VFX remain. |
+| 3. Home recovery | Manual Home Rest controls and admission are removed. Existing automatic recovery and repeatable camp recovery remain authoritative. |
+| 4. Monster details | Home artwork and Codex open the same MonsterCodexView. Locked evolution stages use silhouettes and hide back-art disclosure. Owned-monster Train enters existing training and restores focus on return. |
+| 5. Battle clarity | HP/name reservations protect fighter art. Idle filler is hidden; meaningful results, statuses, counters, four equipped skills, inventory, capture, animations and sounds remain. Prism touch scrolling no longer snaps to the old focus every frame. |
+| 6. Exploration | The authored field exposes quest/Journal above and one Continue/Talk/Open action below. Existing connected-route movement and canon prerequisites determine travel. Wild presentation lasts 2.5 seconds before automatic battle; no Battle/Maybe Later choices remain. Journal Side quests can guide visits to optional NPCs, camps, trainers, treasure and replayable habitats without changing canon progression. Empty stops grant no dialogue, combat or coins. Completion uses existing transactional autosave and claim keys. Field area increases by world order while preserving each painting's aspect ratio. |
+| 7. Continue Adventure | Existing Home entry requests saved exploration return, restoring world/node state. New-game onboarding and pending-battle handling remain on existing startup/save paths. |
+| 8. Items | Three stable IDs extend existing effects: Greater Vital Draught (50% heal, 45 coins), Empower Elixir (30% offence, five turns, 55 coins) and Weakening Flask (25% enemy offence reduction, five turns, 55 coins). Existing item IDs, prices and effects are retained. Shop exposes all 16 items; treasure grants the greater potion once, and each realm's main finale adds one elixir/flask while retaining its two matching Prisms. Existing completed claims receive no retroactive duplicate reward. |
+| 9. Convergence | The unreferenced Nearby runtime UI partial and its metadata are removed after caller/GUID checks and native gates. Runtime fallback painting creation moves into explicit guarded scene authoring. Existing required builders use the shared linear field authoring layout. No broad asset cleanup is performed. |
+
+The initial audit found a hybrid saved-scene/runtime UI, duplicated commerce and
+battle painting, manual Home recovery UI, separate Home detail presentation,
+branch controls and obsolete exploration instructions. The implementation reuses
+WorldSession, WorldProgress, StoryRoute, commerce effects, codex, recovery,
+movement, pooling and save ownership. It adds no dependency, save manager, combat
+effect type, world ID, enum value or parallel controller.
+
+Classification: **KEEP** dynamic products/targets, quest rows, stateful combat,
+VFX/audio, automatic/camp recovery, saved-map data and all monster production
+content. **MIGRATE** static commerce shell, field placement, battle painting and
+Home details into their canonical authored/shared owners. **REMOVE** the proven
+unreferenced Nearby factory/handlers and runtime missing-painting construction.
+Inactive serialized field controls remain because current explicit editor
+builders consume them; they are not visible runtime alternatives. Uncertain
+production assets are retained rather than inferred dead from text search.
+
+Actual Coplay MCP 10.3.0 calls inspected instance/project/scene state, compiled
+source, executed guarded builders, saved/reopened authored assets, rendered
+captures and ran native EditMode/PlayMode tests through the configured port 8080
+server. The bridge was accessed using its installed Python MCP client because
+Unity tools were not exposed directly in this session. No second provider or
+package was installed. Builder operations target only the validation identity.
+Verified authored assets are integrated at their original main-project paths
+without replacing their `.meta` files.
+
+Verification so far: final complete MCP EditMode run **1,642 passed, zero failed,
+two batch-only guarded skips** (1,644 total, 690.36 seconds). The separate
+startup-authoring batch passed **2/2**, zero failures/skips (3.82 seconds), covering
+all **1,644 logical Editor cases** with passing latest results. Python tooling **79/79
+passed**. Focused native gameplay gates cover authored commerce, shared details,
+training, saved Home continuation, linear context actions, automatic wild
+admission, chest persistence, optional visits, recovery focus, replayable habitat
+return, Prism scrolling and accepted item/status checkpoint persistence. The
+first GUI gameplay attempt was canceled after exposing old test callers for the
+retired field World Map button. The subsequent full batch run executed all 205
+cases: **190 passed, 15 failed, zero skipped** (1,941.86 seconds). Follow-ups
+corrected obsolete UI callers/layout assertions and explicitly completed authored
+transit camps through their native UI. The last four-case route/discovery check
+passed **4/4** (161.66 seconds), including the full veteran route, fixed stop
+positions, original rewards, optional replay, free camp recovery and pointer
+travel. **All 205 logical gameplay cases have passing latest results across the
+preserved broad and focused runs**, as recorded in `final-play-coverage.json`.
+This is not a claim that the original full run passed. The earlier cold-load
+180-second timeout passed unchanged in later runs; no timing budget was raised.
+The signed Android 1.0.4/code 5 build succeeded directly through Unity
+BuildPipeline: exit 0, zero BuildReport errors/warnings, 1,324.12 seconds.
+Independent signature, manifest/version, ARM64-only ABI, non-debuggable portrait,
+ZIP integrity and 16 KB ZIP/ELF alignment checks passed. The APK is
+`Builds/Android/Aevareth-1.0.4-complete-execution-arm64.apk`, 811,372,095 bytes;
+SHA-256 `e68e0006398fdd3045bcd3637f4a8f1b915df3cb7bf3f1487102d2a0d23bd492`.
+See [Android release](android-release.md) for actual build/artifact evidence.
+
+Local evidence lives in `Logs/CompleteExecution/2026-10-28/` (ignored):
+`baseline.json`, actual MCP request/results, `final-full-edit-result.json`,
+`tooling-final.txt`, `asset-integration.json`, commerce before/after captures,
+battle before/candidate captures at 960/1200/1024 height, and 14 native field
+renders in `field-current/`. Early Verdant and late Astral 360x640 renders were
+visually inspected: quest/action remain separate, the avatar is visible, and
+retired chrome is absent. Larger late-world maps make existing art softer; no
+new terrain artwork or physical-device performance certification is claimed.
+
+Final preservation (`final-preservation.json`): **4,679 invariant files unchanged**,
+including **all 1,278 canonical monster files** and **2,706 retained original
+metadata files**; zero violations or duplicate GUIDs. The only removed original
+metadata belongs to the proven-unreferenced Nearby partial. Art/audio, Data,
+world enums and save owners, seven build indices, Packages and main settings
+remain protected. Production source/assets/packages matched the tested validation
+candidate before build; post-build parity/identity restoration is recorded in
+`final-candidate-parity.json`. The build-generated URP runtime-debugger-list
+delta was preserved and restored only in the disposable candidate; main never
+changed. Current documentation intentionally differs from the candidate. Ponytail shortcut/debt markers: zero; final diff
+whitespace check passed. Uncertain production alternatives and original licenses
+remain retained.
+No physical Android install/upgrade, touch/FPS/thermals, subjective audio review
+or human full-campaign pacing test is claimed.
+<!-- complete-execution-delivery:end -->
+
 Date: 2026-10-27. Comparison checkpoint: `1aa972e`.
 
 ## Scope and reference evidence

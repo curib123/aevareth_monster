@@ -121,12 +121,15 @@ namespace Aevareth.Tests.PlayMode
                 MedievalAssertSameBed(director, source, clip, "bgm_world_verdant_reach", time, started);
                 yield return Click(ActiveCommerceButton("Close Realm Panel"));
                 yield return WaitFor(() => !screen.IsModalOpen, "Closing Journal restores field input after its close guard.");
+                yield return OpenJourneyWorldSelection();
+                yield return MedievalWaitForMusic(director, "bgm_atlas_ten_seals");
+                source=MedievalMusicVoice(director,"bgm_atlas_ten_seals");clip=source.clip;time=source.time;started=Time.realtimeSinceStartup;
                 yield return Click(VisibleGildedSettingsButton());
                 Assert.That(SceneComponent<CommerceHost>().IsOpen, Is.True);
-                MedievalAssertSameBed(director, source, clip, "bgm_world_verdant_reach", time, started);
+                MedievalAssertSameBed(director, source, clip, "bgm_atlas_ten_seals", time, started);
                 yield return Click(CurrentVisibleUi<Button>("Close Settings"));
-                yield return WaitFor(() => !screen.IsModalOpen, "Closing shared settings restores field input.");
-                MedievalAssertSameBed(director, source, clip, "bgm_world_verdant_reach", time, started);
+                yield return WaitFor(() => !screen.IsModalOpen, "Closing shared settings restores atlas input.");
+                MedievalAssertSameBed(director, source, clip, "bgm_atlas_ten_seals", time, started);
                 Assert.That(File.ReadAllBytes(WorldPath), Is.EqualTo(fieldWorld));
                 Assert.That(File.ReadAllBytes(ProfilePath), Is.EqualTo(profile));
             }

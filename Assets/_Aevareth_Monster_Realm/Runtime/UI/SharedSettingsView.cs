@@ -59,10 +59,15 @@ namespace Aevareth.UI
             }
         }
 #if UNITY_EDITOR
+        private const string HelpText="EXPLORE\nPress Continue to follow the story. Talk opens an optional conversation; Open claims a chest. Open the quest panel for Journal clues, Side quests and guided Visits. Wild encounters enter battle automatically. Progress saves after completed interactions.\n\nAT HOME\nCompanions recover automatically. Open a monster's artwork for shared details, then Train for skills. Camps restore HP and move uses, and resupply Prisms for free.\n\nINVENTORY & SHOP\nThe bag shows owned items. Confirm purchases to spend saved coins. Healing items target an eligible companion.\n\nIN BATTLE\nUse four equipped skills, with finite uses. Accepted items and Prism attempts take one turn. Every Prism can capture a legal wild monster; its shown chance accounts for health, element and rarity. Cancelling the item picker spends nothing.\n\nCONTROLS\nArrows/controller move focus; Enter confirms and Escape goes back. Mouse and touch work too.";
         private RectTransform _page;
         public void Author(CommerceUiTheme theme)
         {
-            if(_settingsPage!=null)return;
+            if(_settingsPage!=null)
+            {
+                foreach(var text in _helpPage.GetComponentsInChildren<Text>(true))if(text.name=="Actual Journey Help")text.text=HelpText;
+                return;
+            }
             _theme=theme;_help=false;BuildAuthoredPage();_settingsPage=_page.gameObject;_settingsPage.name="Settings Controls";
             _toggles=_settingsPage.GetComponentsInChildren<Toggle>(true);_volumes=_settingsPage.GetComponentsInChildren<Slider>(true);
             foreach(var button in _settingsPage.GetComponentsInChildren<Button>(true))
@@ -81,7 +86,7 @@ namespace Aevareth.UI
             if(_help)
             {
                 var text=CommerceUi.Text("Actual Journey Help",face.transform,
-                    "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nSelect a collection card, or open its artwork to train and manage all 120 skills. Rest at Home or camp restores HP and all learned move uses for free. Journal tracks quests and earned postgame challenges.\n\nINVENTORY & SHOP\nThe bag opens owned items. Shop purchases spend your saved coins after confirmation. Vital Draught targets an eligible owned companion.\n\nIN BATTLE\nChoose one of four equipped moves. Items use one turn. Choose Capture Prisms to inspect ten elemental Prisms. Every Prism can capture any legal wild; health, element and rarity affect its shown chance. An accepted attempt uses one Prism and one turn. Cancel spends nothing. Free resupply at Home or camp prevents an empty bag from blocking capture.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.",_theme,.08f,.17f,.92f,.83f,27);
+                    HelpText,_theme,.08f,.17f,.92f,.83f,27);
                 text.alignment=TextAnchor.UpperLeft;
                 CommerceUi.Button("Back to Settings",face.transform,"Back to Settings",_theme,.16f,.045f,.84f,.14f,null);
             }

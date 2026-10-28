@@ -44,13 +44,13 @@ namespace Aevareth.Adventure
 
         internal void GrantNodeCommerceReward(MapDefinition map,MapNodeDefinition node)
         {
-            if(node.Trigger==NodeTrigger.Treasure) GrantCommerceReward("treasure:"+NodeKey(map.Id,node.Id),ItemIds.VitalDraught);
+            if(node.Trigger==NodeTrigger.Treasure) GrantCommerceReward("treasure:"+NodeKey(map.Id,node.Id),ItemIds.VitalDraught,ItemIds.GreaterVitalDraught);
             else if(node.Trigger==NodeTrigger.Boss) GrantCommerceReward("guardian:"+NodeKey(map.Id,node.Id),ItemIds.Prism(map.Element));
         }
-        private void GrantCommerceReward(string source,string item)
+        private void GrantCommerceReward(string source,params string[] items)
         {
             if(_commerceClaims.Contains(source)) return;
-            GrantRewardItem(item,1);
+            foreach(string item in items)GrantRewardItem(item,1);
             _commerceClaims.Add(source);
         }
         /// <summary>Positive rewards never strand committed gameplay when a stack is full.</summary>

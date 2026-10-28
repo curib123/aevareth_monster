@@ -294,6 +294,11 @@ namespace Aevareth.Adventure
                     activity.Rewards=new[]{new ItemGrant{ItemId=ItemIds.VitalDraught,Count=1}};
             }
             AddMainActs(activities,quests,chapters);
+            foreach(string map in WorldIds)
+            {
+                var finale=activities.First(activity=>activity.Id==map+"-main-5");
+                finale.Rewards=finale.Rewards.Concat(new[]{new ItemGrant{ItemId=ItemIds.EmpowerElixir,Count=1},new ItemGrant{ItemId=ItemIds.WeakeningFlask,Count=1}}).ToArray();
+            }
             catalog.Chapters=chapters.ToArray();catalog.Activities=activities.ToArray();catalog.Quests=quests.ToArray();catalog.Challenges=challenges.ToArray();
             return catalog;
         }

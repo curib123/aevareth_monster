@@ -70,6 +70,10 @@ namespace Aevareth.UI
         private Coroutine _worldTravelRoutine;
         private Vector2 _worldTravelOrigin;
         private Coroutine _focusRoutine;
+        private Coroutine _encounterRoutine;
+        private string _guidedDestinationId;
+        private MapDefinition _guidedMap;
+        private bool _battleRecoveryRequired;
         private float _routeHeight = 2900f;
         private float _avatarTime;
         private Button _listeningPrevious, _listeningNext, _listeningHome;
@@ -77,7 +81,7 @@ namespace Aevareth.UI
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (_fieldView != null && _fieldView.NearbyCoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
@@ -175,6 +179,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
+            _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
             CancelFocus();
             bool selectingWorld = _worldTravelRoutine != null;
@@ -364,6 +370,7 @@ namespace Aevareth.UI
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
+            _guidedDestinationId=null;_guidedMap=null;
             CancelFocus();
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
             HideLegacyMap();
@@ -557,10 +564,35 @@ namespace Aevareth.UI
             }
         }
 
-        private void DispatchNode(MapNodeDefinition node)
+        public bool HasGuidedVisit => _guidedMap==_currentMap&&_guidedDestinationId!=null;
+        public bool IsGuidedVisitAtCurrent => HasGuidedVisit&&_session!=null&&_currentMap!=null&&_guidedDestinationId==_session.GetCurrentNode(_currentMap)?.Id;
+        public MapNodeDefinition GuidedNextStep()
+        {
+            var destination=HasGuidedVisit?FindNode(_guidedDestinationId):null;
+            if(destination==null)return ExplorationGuidance.NextStep(_session,_currentMap);
+            if(IsGuidedVisitAtCurrent&&destination.Trigger==NodeTrigger.Wild&&_session.Progress.IsWildDepleted(_currentMap.Id,destination.Id))
+                foreach(var id in destination.NeighborNodeIds??Array.Empty<string>())
+                {var neighbor=FindNode(id);if(neighbor!=null&&_session.CanTravelTo(_currentMap,neighbor,out _))return neighbor;}
+            return ExplorationGuidance.StepTo(_session,_currentMap,destination);
+        }
+        public void GuideTo(string nodeId)
+        {
+            var destination=FindNode(nodeId);
+            if(_isLoading||IsTravelling||_session==null||destination==null||!_session.IsNodeVisible(_currentMap,destination)||!_session.IsUnlocked(_currentMap,destination))return;
+            _guidedMap=_currentMap;_guidedDestinationId=nodeId;RefreshPresentation();
+            ShowFeedback("Continue to "+destination.Title+". Your story progress is preserved.");
+        }
+
+        private void DispatchNode(MapNodeDefinition node,bool arrived=false)
         {
             try
             {
+                bool selected=HasGuidedVisit&&_guidedDestinationId==node.Id;
+                if(arrived&&(ExplorationGuidance.RequiresContextAction(_session,_currentMap,node)||selected&&node.Trigger!=NodeTrigger.Wild))
+                {RefreshPresentation();ShowFeedback(node.Title+" · "+(node.Trigger==NodeTrigger.Treasure?"Open":"Talk"));return;}
+                if(arrived&&!selected&&!ExplorationGuidance.HasUnfinishedInteraction(_session,_currentMap,node))
+                {RefreshPresentation();return;}
+                if(selected)_guidedDestinationId=null;
                 var activity=_session.GetAdventureActivity(_currentMap,node);
                 if(activity!=null)
                 {
@@ -637,7 +669,7 @@ namespace Aevareth.UI
             }
             _encounterSeeds.Remove(_currentMap.Id + "/" + fromNode.Id);
             RefreshPresentation();
-            DispatchNode(destination);
+            DispatchNode(destination,true);
         }
 
         private IEnumerator TravelThroughPortal(MapNodeDefinition portal)
@@ -678,6 +710,7 @@ namespace Aevareth.UI
 
         public void ContinueDialogue()
         {
+            if(_battleRecoveryRequired){GoHome();return;}
             if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return;
             if (!_session.CompleteNode(_currentMap, _pendingNode))
             {
@@ -699,6 +732,13 @@ namespace Aevareth.UI
             var active = ActiveCompanion();
             if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
+                _battleRecoveryRequired=true;
+                if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
+                if(_modalContinueButton!=null)
+                {
+                    _modalContinueButton.gameObject.SetActive(true);_modalContinueButton.interactable=true;
+                    _modalContinueButton.GetComponentInChildren<Text>().text="Return Home";CommerceUi.Focus(_modalContinueButton);
+                }
                 ShowModalError(_session.LastError + " Choose another companion, or return home to recover for free.");
                 return;
             }
@@ -707,14 +747,14 @@ namespace Aevareth.UI
 
         public void MaybeLater()
         {
-            if (_isLoading || IsTravelling || IsFirstJourneyBlocking) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null) return;
             if (_session != null && _session.Encounter != null) _session.CancelEncounter();
             CloseModal();
         }
 
         public void GoHome()
         {
-            if (_isLoading || IsTravelling || IsFirstJourneyBlocking || (_fieldView != null && _fieldView.NearbyCoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
             Navigate(_homeScenePath);
         }
@@ -993,6 +1033,18 @@ namespace Aevareth.UI
                 encounter.Enemy.Front, true);
             // The illustrated map encounter has now shown this species, even if the player leaves.
             _session.RecordEncounterSeen();
+            if(encounter.Node.Trigger==NodeTrigger.Wild&&!encounter.IsTrainer&&Application.isPlaying)
+            {
+                if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
+                if(_encounterRoutine==null)_encounterRoutine=StartCoroutine(EnterWildBattle(encounter));
+            }
+        }
+
+        private IEnumerator EnterWildBattle(EncounterContext encounter)
+        {
+            yield return new WaitForSecondsRealtime(2.5f);
+            _encounterRoutine=null;
+            if(isActiveAndEnabled&&_session?.Encounter==encounter&&!_isLoading)BeginBattle();
         }
 
         private string FirstBattleGuidance()
@@ -1028,8 +1080,11 @@ namespace Aevareth.UI
                 _modalPortrait.rectTransform.sizeDelta = battle
                     ? new Vector2(640f, 690f) : new Vector2(1080f, 1320f);
             }
-            if (_modalContinueButton != null) _modalContinueButton.gameObject.SetActive(!battle);
+            _battleRecoveryRequired=false;
+            if (_modalContinueButton != null){_modalContinueButton.gameObject.SetActive(!battle);_modalContinueButton.GetComponentInChildren<Text>().text="Continue";}
             if (_modalBattleButton != null) _modalBattleButton.gameObject.SetActive(battle);
+            if(_modalBattleButton!=null)_modalBattleButton.GetComponentInChildren<Text>().text="Continue";
+            if(_modalLaterButton!=null)_modalLaterButton.gameObject.SetActive(false);
             if (_modalRoot != null) _modalRoot.SetActive(true);
             Button focus = battle ? _modalBattleButton : _modalContinueButton;
             if (EventSystem.current != null && focus != null) EventSystem.current.SetSelectedGameObject(focus.gameObject);
@@ -1038,6 +1093,7 @@ namespace Aevareth.UI
         private void CloseModal()
         {
             bool wasOpen = IsModalOpen;
+            _battleRecoveryRequired=false;
             _pendingNode = null;
             if (_modalRoot != null) _modalRoot.SetActive(false);
             if (wasOpen && Application.isPlaying && EventSystem.current != null)

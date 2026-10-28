@@ -190,6 +190,7 @@ namespace Aevareth.Tests.EditMode
         {
             _root = new GameObject("Isolated settings", typeof(RectTransform));
             var view = _root.AddComponent<SharedSettingsView>();
+            view.Author(CommerceUiTheme.Load());
             view.Open(CommerceUiTheme.Load(), ()=>{}, ()=>{});
             Slider[] sliders = _root.GetComponentsInChildren<Slider>(true);
             Assert.That(sliders.Length, Is.EqualTo(3));

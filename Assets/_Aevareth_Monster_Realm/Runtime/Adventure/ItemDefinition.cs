@@ -13,6 +13,9 @@ namespace Aevareth.Adventure
         { if(!Elements.IsValid(element))throw new ArgumentOutOfRangeException(nameof(element));return "prism-"+(element==MapElement.Grass?"land":element.ToString().ToLowerInvariant()); }
         public const string EmpowerTonic = "empower-tonic";
         public const string WeakeningVial = "weakening-vial";
+        public const string GreaterVitalDraught = "greater-vital-draught";
+        public const string EmpowerElixir = "empower-elixir";
+        public const string WeakeningFlask = "weakening-flask";
     }
 
     [Serializable]

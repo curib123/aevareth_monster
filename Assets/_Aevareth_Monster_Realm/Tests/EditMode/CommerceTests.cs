@@ -49,6 +49,50 @@ namespace Aevareth.Tests.EditMode
         {Assert.That(_catalog.IsValid,Is.True);var item=_catalog.FindItem(id);Assert.That(item.Price,Is.EqualTo(price));Assert.That(item.Percent,Is.EqualTo(percent));Assert.That(_catalog.MonsterPrice,Is.EqualTo(250));}
         [Test] public void LegacySavesHaveNoStartingGrantAndPreserveTheirCoins()
         {Assert.That(_session.Progress.Inventory,Is.Empty);Assert.That(_session.Progress.Coins,Is.EqualTo(1000));Assert.That(_session.Save(),Is.True);Assert.That(new WorldSession(_path).Progress.Inventory,Is.Empty);}
+        [Test] public void AuthoredEmptyArrivalSavesCompletionWithoutGrantingRewardsOrChangingExistingCoins()
+        {
+            var map=UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var arrival=System.Array.Find(map.Nodes,node=>node.Id=="arrival");
+            Assert.That(arrival.Trigger,Is.EqualTo(NodeTrigger.None));Assert.That(arrival.RewardCoins,Is.GreaterThan(0),"The legacy authored amount remains preserved.");
+            _session.SelectMap(map);Assert.That(_session.VisitNode(map,arrival.Id,0),Is.EqualTo(NodeVisitResult.Empty));
+            var restored=new WorldSession(_path);Assert.That(restored.Progress.HasCompleted(map.Id,arrival.Id),Is.True);
+            Assert.That(restored.Progress.Coins,Is.EqualTo(1000));Assert.That(restored.Progress.Inventory,Is.Empty);
+        }
+        [Test] public void AdditiveCatalogAuthoringPreservesExistingPricesAndDoesNotDuplicateProducts()
+        {
+            _catalog.FindItem(ItemIds.VitalDraught).Price=71;
+            var fields=new UnityEditor.SerializedObject(_catalog);fields.FindProperty("_items").arraySize=3;fields.ApplyModifiedPropertiesWithoutUndo();
+            var defaults=CommerceCatalog.CreateDefaults();
+            try{_catalog.AddMissingDefaults(defaults);_catalog.AddMissingDefaults(defaults);Assert.That(_catalog.Items.Count,Is.EqualTo(16));Assert.That(_catalog.FindItem(ItemIds.VitalDraught).Price,Is.EqualTo(71));Assert.That(_catalog.IsValid,Is.True);}
+            finally{Object.DestroyImmediate(defaults);}
+        }
+        [TestCase("greater-vital-draught",ItemEffect.Heal,50,0)]
+        [TestCase("empower-elixir",ItemEffect.Empower,30,5)]
+        [TestCase("weakening-flask",ItemEffect.Weaken,25,5)]
+        public void ExpandedConsumablesPurchaseAndRestoreThroughTheExistingPipeline(string id,ItemEffect effect,int percent,int duration)
+        {
+            var item=_catalog.FindItem(id);Assert.That(item,Is.Not.Null);Assert.That(item.IsValid,Is.True);
+            Assert.That(item.Effect,Is.EqualTo(effect));Assert.That(item.Percent,Is.EqualTo(percent));Assert.That(item.DurationTurns,Is.EqualTo(duration));
+            Buy(id,2);var reopened=new WorldSession(_path);Assert.That(reopened.Progress.GetItemCount(id),Is.EqualTo(2));
+            var battle=Battle();Assert.That(_session.TryUseBattleItem(battle,item,"expanded-use"),Is.True,_session.LastError);
+            Assert.That(_session.Progress.GetItemCount(id),Is.EqualTo(1));
+            var resumed=new WorldSession(_path);Assert.That(resumed.Progress.GetItemCount(id),Is.EqualTo(1));
+            if(effect==ItemEffect.Heal)Assert.That(battle.PlayerHpAfterPlayerAction,Is.EqualTo(72));
+            else Assert.That(battle.GetStatusTurns(effect==ItemEffect.Weaken,effect==ItemEffect.Empower?StatusKind.Empower:StatusKind.Weaken),Is.EqualTo(4));
+            Assert.That(resumed.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,resumed.LastError);
+            var restored=resumed.CreateBattle("hero",Monsters,999);Assert.That(restored.PlayerHp,Is.EqualTo(battle.PlayerHp));
+            Assert.That(restored.GetStatusTurns(false,StatusKind.Empower),Is.EqualTo(battle.GetStatusTurns(false,StatusKind.Empower)));
+            Assert.That(restored.GetStatusTurns(true,StatusKind.Weaken),Is.EqualTo(battle.GetStatusTurns(true,StatusKind.Weaken)));
+        }
+        [Test] public void NewChestPotionUsesTheExistingOneTimeClaimAndSurvivesReload()
+        {
+            _map.Nodes[0].Trigger=NodeTrigger.Treasure;_session.SelectMap(_map);
+            Assert.That(_session.VisitNode(_map,"start",0),Is.EqualTo(NodeVisitResult.Empty));
+            Assert.That(_session.Progress.GetItemCount(ItemIds.GreaterVitalDraught),Is.EqualTo(1));
+            _session=new WorldSession(_path);_session.SelectMap(_map);_session.VisitNode(_map,"start",0);
+            Assert.That(_session.Progress.GetItemCount(ItemIds.GreaterVitalDraught),Is.EqualTo(1));
+            Assert.That(_session.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(1));
+        }
         [Test] public void PurchaseAndRetryAreOneAtomicTransactionAcrossReload()
         {
             Buy(ItemIds.VitalDraught,3);Assert.That(_session.Progress.Coins,Is.EqualTo(940));Assert.That(_session.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(3));

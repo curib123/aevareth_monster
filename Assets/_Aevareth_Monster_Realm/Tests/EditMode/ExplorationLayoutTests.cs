@@ -17,6 +17,26 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Maps = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
 
+        [Test]
+        public void LaterWorldsGrowWithoutChangingAuthoredLocations()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var field=screen.GetComponentsInChildren<AdventureFieldView>(true).Single();Vector2 previous=Vector2.zero;
+                foreach(string id in PostgameRules.WorldIds)
+                {
+                    var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps+id+".asset");var location=map.Nodes[0].FieldPosition;
+                    screen.PreviewMap(map);Vector2 size=field.Scroll.content.sizeDelta;
+                    Assert.That(size.x*size.y,Is.GreaterThan(previous.x*previous.y),id);
+                    Assert.That(size.x/size.y,Is.EqualTo(map.ExplorationArt.rect.width/map.ExplorationArt.rect.height).Within(.0001f),"Preserve the painting's proportions.");
+                    Assert.That(map.Nodes[0].FieldPosition,Is.EqualTo(location));previous=size;
+                }
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
         [TestCase("emberfall-peaks", 600f,1420f, 520f,143f)]
         [TestCase("zephyr-heights", 510f,1515f, 400f,132f)]
         [TestCase("stormforge-reach", 646f,1590f, 539f,164f)]

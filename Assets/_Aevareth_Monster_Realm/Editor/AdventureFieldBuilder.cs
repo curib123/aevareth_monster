@@ -3,6 +3,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
@@ -13,6 +14,34 @@ namespace Aevareth.Editor
     internal static class AdventureFieldBuilder
     {
         private const string Root = AdventureUiBuilder.Root;
+
+        [MenuItem("Tools/Aevareth/Author Linear Exploration (Validation Only)")]
+        public static void AuthorLinearExploration()
+        {
+            CommerceShellBuilder.Guard();
+            var setup=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
+                var field=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<AdventureFieldView>(true)).Single();
+                ConfigureLinearField(field);
+                EditorSceneManager.SaveScene(scene);
+                AssetDatabase.SaveAssets();
+            }
+            finally {EditorSceneManager.RestoreSceneManagerSetup(setup);}
+        }
+
+        internal static void ConfigureLinearField(AdventureFieldView field)
+        {
+            CommerceShellBuilder.Guard(false);var data=new SerializedObject(field);
+            foreach(string key in new[]{"_returnButton","_minimapFrame","_gildedHeader","_navigation","_worldButton","_exploreButton","_companionsButton","_codexButton","_gildedHomeButton","_gildedProfileButton","_gildedBagButton","_gildedSettingsButton"})
+                if(data.FindProperty(key).objectReferenceValue is Component component)component.gameObject.SetActive(false);
+            var journal=(Button)data.FindProperty("_objectiveButton").objectReferenceValue;var guide=(Button)data.FindProperty("_guideButton").objectReferenceValue;
+            var layout=field.GetComponent<GildedLayout>();
+            layout.SetReferencePlacement((RectTransform)journal.transform,new Rect(25,25,891,170));
+            layout.SetReferencePlacement((RectTransform)guide.transform,new Rect(160,1500,621,132));
+            guide.GetComponentInChildren<Text>(true).text="Continue";field.ApplyLayout();
+        }
 
         internal static AdventureFieldView Build(RectTransform parent, WorldMapScreen owner)
         {

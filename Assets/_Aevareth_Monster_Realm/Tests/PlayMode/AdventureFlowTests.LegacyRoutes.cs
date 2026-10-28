@@ -146,13 +146,25 @@ namespace Aevareth.Tests.PlayMode
         private static Button VisibleLegacyRouteRealmCloseButton()=>Resources.FindObjectsOfTypeAll<Button>().Single(button=>
             button.gameObject.scene==SceneManager.GetActiveScene()&&button.name=="Close Realm Panel"&&button.isActiveAndEnabled&&button.IsInteractable());
 
-        private IEnumerator DeclineAuthoredTransitActivity(MapNodeDefinition stop)
+        private IEnumerator ResolveTransitActivity(MapNodeDefinition stop)
         {
             var activity=Resources.FindObjectsOfTypeAll<AdventureActivityView>().SingleOrDefault(view=>
                 view.gameObject.scene==SceneManager.GetActiveScene()&&view.IsOpen);
             if(activity==null)yield break;
             Assert.That(stop.Trigger,Is.EqualTo(NodeTrigger.None));
             Assert.That(activity.ActivityId,Is.EqualTo(stop.AdventureId));
+            var session=AppRoot.Instance.World;
+            var definition=session.GetAdventureActivity(CurrentMapScreen().CurrentMap,stop);
+            if(definition?.Kind==AdventureKind.Camp)
+            {
+                int coins=session.Progress.Coins;
+                yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
+                Assert.That(session.IsAdventureComplete(definition.Id),Is.True);
+                Assert.That(session.Progress.Coins,Is.EqualTo(coins),"Transit camp recovery remains free.");
+                yield return Click(VisibleLegacyRouteRealmCloseButton());
+                yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"The completed camp releases the road.");
+                yield break;
+            }
             string saved=File.ReadAllText(WorldPath);
             // This is a native cancel of optional presentation during a legacy road test,
             // not injected quest credit or a bypass in the fresh campaign authority.

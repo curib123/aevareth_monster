@@ -69,6 +69,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Reading.text,Is.EqualTo(_activity.Prompt));
         }
 
+        [Test] public void ContinueHonorsTheEligibleAlternativeAlreadyRecordedInAnExistingSave()
+        {
+            _activity.RewardCoins=10;
+            _activity.Choices=new[]{
+                new AdventureChoice{Id="a",RequiredFlags=new[]{"saved-a"}},
+                new AdventureChoice{Id="b",RequiredFlags=new[]{"saved-b"},Response="The second road remains your saved road."}};
+            typeof(WorldProgress).GetMethod("GrantStoryFlag",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(_session.Progress,new object[]{"saved-b"});
+            int coins=_session.Progress.Coins;Open();
+            _root.GetComponentsInChildren<Button>().Single(button=>button.name=="Continue Adventure Activity").onClick.Invoke();
+            Assert.That(_session.Progress.HasStoryFlag(AdventureFlags.Choice(_activity.Id,"b")),Is.True);
+            Assert.That(_session.Progress.HasStoryFlag(AdventureFlags.Choice(_activity.Id,"a")),Is.False);
+            Assert.That(_session.Progress.Coins,Is.EqualTo(coins+10));
+            _root.GetComponentsInChildren<Button>().Single(button=>button.name=="Continue Adventure Activity").onClick.Invoke();
+            Assert.That(_session.Progress.Coins,Is.EqualTo(coins+10));
+        }
+
         [Test] public void AcceptedChoiceShowsItsResponseWithoutRepeatingTheWholeConversation()
         {
             Open();_view.Choose(0);
@@ -84,7 +100,7 @@ namespace Aevareth.Tests.EditMode
             var tutorial=instance.GetComponentInChildren<FirstWorldTutorialView>(true);
             tutorial.Present(2,"Aelia","Leafkit",null,null);
             string text=string.Join(" ",tutorial.GetComponentsInChildren<Text>().Select(t=>t.text));
-            Assert.That(text,Does.Contain("NEARBY").And.Not.Contain("four equipped moves"));
+            Assert.That(text,Does.Contain("Side quests").And.Contain("Visit").And.Not.Contain("NEARBY").And.Not.Contain("four equipped moves"));
         }
 
         [Test] public void EveryEventTypeHasADistinctBoundedNativeIconFromTheSharedStyle()

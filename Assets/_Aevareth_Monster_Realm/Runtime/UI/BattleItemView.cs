@@ -25,7 +25,7 @@ namespace Aevareth.UI
         private WorldSession _previewSession;
         private BattleState _previewBattle;
         private readonly List<Button> _buttons=new List<Button>();
-        private GameObject _returnFocus;
+        private GameObject _returnFocus,_revealedFocus;
         public bool IsOpen=>_drawer!=null&&_drawer.gameObject.activeSelf;
         public bool IsPrismSelection=>IsOpen&&_prisms;
         private void OnEnable(){_launcher?.onClick.AddListener(Open);}
@@ -37,7 +37,7 @@ namespace Aevareth.UI
             if(_owner==null||(_previewSession==null&&!_owner.CanOpenItems)||IsOpen)return;
             if(_theme==null)_theme=CommerceUiTheme.Load();if(_catalog==null)_catalog=CommerceCatalog.Load();if(_theme==null||_catalog==null)return;
             _returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
-            _prisms=prisms;_selected=null;_openedFrame=Time.frameCount;
+            _prisms=prisms;_selected=null;_openedFrame=Time.frameCount;_revealedFocus=null;
             if(_previewSession==null)_owner.SetItemMenuOpen(true);
             if(_drawer==null)_drawer=CommerceUi.Rect("Battle Items Drawer",_content,0,0,1,.52f);else CommerceUi.Clear(_drawer);
             _drawer.gameObject.SetActive(true);_drawer.SetAsLastSibling();_buttons.Clear();
@@ -58,6 +58,7 @@ namespace Aevareth.UI
             _detail=CommerceUi.Rect("Battle Item Detail",face.transform,.02f,.025f,.98f,.33f);
             CommerceUi.Text("Battle Item Guidance",_detail,prisms?"Choose any Prism for this wild monster. Each accepted attempt uses one Prism and your turn.":"Choose an item. Accepted use takes one turn.",_theme,.04f,.12f,.96f,.91f,28);
             _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
+            _revealedFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
         }
         private int Count(ItemDefinition item)=>_previewSession!=null?_previewSession.Progress.GetItemCount(item.Id):AppRoot.Instance!=null?AppRoot.Instance.World.Progress.GetItemCount(item.Id):0;
         public void Select(ItemDefinition item)
@@ -110,7 +111,8 @@ namespace Aevareth.UI
             var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Close();return;}
             var focus=EventSystem.current.currentSelectedGameObject;
-            if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_drawer))CommerceUi.Focus(_close);else CommerceUi.Reveal(_scroll,focus);
+            if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_drawer))CommerceUi.Focus(_close);
+            else if(focus!=_revealedFocus){_revealedFocus=focus;CommerceUi.Reveal(_scroll,focus);}
         }
         public void OnCancel(BaseEventData data){if(_openedFrame!=Time.frameCount)Close();data.Use();}
     }

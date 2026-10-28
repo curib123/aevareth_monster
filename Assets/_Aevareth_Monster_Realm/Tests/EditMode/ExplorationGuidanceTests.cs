@@ -39,6 +39,26 @@ namespace Aevareth.Tests.EditMode
             Assert.That(ExplorationGuidance.NextStep(_session, _map), Is.SameAs(_map.Nodes[0]));
             Assert.That(_session.Progress.HasCompleted(_map.Id, "optional"), Is.False);
         }
+        [TestCase(NodeTrigger.None,"Continue")]
+        [TestCase(NodeTrigger.Npc,"Talk")]
+        [TestCase(NodeTrigger.Treasure,"Open")]
+        [TestCase(NodeTrigger.Wild,"Continue")]
+        [TestCase(NodeTrigger.Trainer,"Continue")]
+        public void LinearActionUsesOnlyContinueTalkOrOpen(NodeTrigger trigger,string expected)
+        {
+            _map.Nodes[0].Trigger=trigger;
+            Assert.That(ExplorationGuidance.ActionLabel(_session,_map,_map.Nodes[0]),Is.EqualTo(expected));
+        }
+        [Test] public void OnlyUnfinishedNonCanonNpcsAndChestsRequireAnExplicitContextAction()
+        {
+            var method=typeof(ExplorationGuidance).GetMethod("RequiresContextAction");Assert.That(method,Is.Not.Null);
+            var node=_map.Nodes[0];node.Trigger=NodeTrigger.Npc;node.IsStory=false;
+            Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.True);
+            node.IsStory=true;Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.False);
+            node.Trigger=NodeTrigger.Treasure;Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.True);
+            SetProgress("Complete",_map,node);
+            Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.False);
+        }
 
         [Test] public void RequiredTrialTakesPriorityOverALaterReadyMainActivity()
         {
@@ -119,22 +139,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Call("NextStep", _session, _map), Is.SameAs(_map.Nodes[2]));
             Assert.That(_session.Progress.HasCompleted(_map.Id,"keeper"), Is.False);
         }
-        [TestCase(NodeTrigger.None,"CONTINUE")]
-        [TestCase(NodeTrigger.Npc,"TALK")]
-        [TestCase(NodeTrigger.Wild,"ENCOUNTER")]
-        [TestCase(NodeTrigger.Trainer,"CHALLENGE")]
-        [TestCase(NodeTrigger.Boss,"CHALLENGE")]
-        [TestCase(NodeTrigger.Treasure,"SEARCH")]
-        [TestCase(NodeTrigger.Portal,"PASSAGE")]
+        [TestCase(NodeTrigger.None,"Continue")]
+        [TestCase(NodeTrigger.Npc,"Talk")]
+        [TestCase(NodeTrigger.Wild,"Continue")]
+        [TestCase(NodeTrigger.Trainer,"Continue")]
+        [TestCase(NodeTrigger.Boss,"Continue")]
+        [TestCase(NodeTrigger.Treasure,"Open")]
+        [TestCase(NodeTrigger.Portal,"Continue")]
         public void CurrentActionNamesItsRealEvent(NodeTrigger trigger,string label)
         {
             _map.Nodes[0].Trigger = trigger;
             Assert.That(Call("ActionLabel",_session,_map,_map.Nodes[0]),Is.EqualTo(label));
         }
-        [Test] public void ExploredStopsOfferRecenterAndHabitatsCountTheirOwnSpecies()
+        [Test] public void ExploredStopsContinueAndHabitatsCountTheirOwnSpecies()
         {
             _session.VisitNode(_map,"arrival",0);
-            Assert.That(Call("ActionLabel",_session,_map,_map.Nodes[0]),Is.EqualTo("RECENTER"));
+            Assert.That(Call("ActionLabel",_session,_map,_map.Nodes[0]),Is.EqualTo("Continue"));
             var one=ScriptableObject.CreateInstance<MonsterDefinition>();
             var two=ScriptableObject.CreateInstance<MonsterDefinition>();
             try

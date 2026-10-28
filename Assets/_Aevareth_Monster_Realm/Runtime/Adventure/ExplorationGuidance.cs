@@ -55,17 +55,30 @@ namespace Aevareth.Adventure
 
         public static string ActionLabel(WorldSession session, MapDefinition map, MapNodeDefinition node)
         {
-            if (session == null || map == null || node == null || !session.HasNodeEvent(map, node)) return "RECENTER";
-            switch (node.Trigger)
-            {
-                case NodeTrigger.Npc: return "TALK";
-                case NodeTrigger.Wild: return "ENCOUNTER";
-                case NodeTrigger.Trainer:
-                case NodeTrigger.Boss: return "CHALLENGE";
-                case NodeTrigger.Treasure: return "SEARCH";
-                case NodeTrigger.Portal: return "PASSAGE";
-                default: return "CONTINUE";
-            }
+            if(!RequiresContextAction(session,map,node))return "Continue";
+            return node.Trigger==NodeTrigger.Treasure||session.GetAdventureActivity(map,node)?.Kind==AdventureKind.Supply?"Open":"Talk";
+        }
+
+        public static bool RequiresContextAction(WorldSession session,MapDefinition map,MapNodeDefinition node)
+        {
+            if(!HasUnfinishedInteraction(session,map,node))return false;
+            var activity=session.GetAdventureActivity(map,node);
+            if(node.Trigger==NodeTrigger.Treasure||activity?.Kind==AdventureKind.Supply)return true;
+            return (node.Trigger==NodeTrigger.Npc||activity!=null)&&!node.IsStory&&MainOrder(session.AdventureCatalog,map.Id,activity?.Id)==int.MaxValue;
+        }
+
+        public static bool HasUnfinishedInteraction(WorldSession session,MapDefinition map,MapNodeDefinition node)
+        {
+            if(session==null||map==null||node==null)return false;
+            var activity=session.GetAdventureActivity(map,node);
+            if(activity?.Kind==AdventureKind.Camp)return !session.IsAdventureComplete(activity.Id);
+            return FreshEvent(session,map,node);
+        }
+
+        public static MapNodeDefinition StepTo(WorldSession session,MapDefinition map,MapNodeDefinition destination)
+        {
+            if(session==null||map?.Nodes==null||destination==null||!session.IsWorldUnlocked(map))return null;
+            return new StoryRoute(session,map).FirstStep(destination);
         }
 
         public static int HabitatSpeciesCount(MapDefinition map, MapNodeDefinition node)

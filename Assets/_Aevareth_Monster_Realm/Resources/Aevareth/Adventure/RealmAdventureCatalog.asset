@@ -752,6 +752,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-land
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: verdant-reach-camp-wild-meadow
     MapId: verdant-reach
@@ -1638,6 +1642,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-water
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: tideglass-coast-camp-wild-meadow
     MapId: tideglass-coast
@@ -2620,6 +2628,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-fire
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: emberfall-peaks-camp-wild-meadow
     MapId: emberfall-peaks
@@ -3573,6 +3585,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-air
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: zephyr-heights-camp-wild-meadow
     MapId: zephyr-heights
@@ -4647,6 +4663,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-electric
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: stormforge-reach-camp-wild-meadow
     MapId: stormforge-reach
@@ -5721,6 +5741,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-ice
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-meadow
     MapId: frostveil-expanse
@@ -6912,6 +6936,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-light
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-wild-meadow
     MapId: dawnspire-sanctuary
@@ -8107,6 +8135,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-dark
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: umbral-hollow-camp-wild-meadow
     MapId: umbral-hollow
@@ -9413,6 +9445,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-poison
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-meadow
     MapId: venomfen-marsh
@@ -10724,6 +10760,10 @@ MonoBehaviour:
     Rewards:
     - ItemId: prism-psychic
       Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
     Postgame: 0
   - Id: astral-reverie-camp-wild-meadow
     MapId: astral-reverie

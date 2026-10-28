@@ -19,7 +19,7 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenWildBattle(Aevareth.Adventure.MapElement.Grass);var screen=SceneComponent<BattleScreen>();
             Assert.That(screen.State.Skills[3].Kind,Is.EqualTo(Aevareth.Adventure.SkillKind.Shield));
             var message=Resources.FindObjectsOfTypeAll<Text>().Single(t=>t.name=="BattleMessage"&&t.gameObject.scene==screen.gameObject.scene);
-            Assert.That(message.gameObject.activeInHierarchy,Is.True);yield return Click(FindButton("BattleMoveButton3"));
+            Assert.That(message.gameObject.activeInHierarchy,Is.False,"Idle battle filler stays hidden.");yield return Click(FindButton("BattleMoveButton3"));
             Assert.That(message.gameObject.activeInHierarchy,Is.True,"Accepted turns must not hide the Gilded action/turn feedback.");
             yield return WaitForBattleAction();Assert.That(screen.State.IsOver,Is.False);Assert.That(message.gameObject.activeInHierarchy,Is.True);
             Assert.That(message.text,Is.EqualTo(screen.State.LastMessage));
@@ -30,13 +30,16 @@ namespace Aevareth.Tests.PlayMode
             var owner=CurrentMapScreen();yield return Click(FindButton("WorldNode_"+WorldMaps()[0].Id));
             yield return WaitFor(()=>owner.IsFieldOpen&&!owner.IsSelectingWorld,"World entry must finish.");
             var field=SceneComponent<AdventureFieldView>();yield return new WaitForSecondsRealtime(.5f);
-            var header=field.GetComponentInChildren<CelestialHeader>();Assert.That(header,Is.Not.Null);
+            Assert.That(field.GetComponentInChildren<CelestialHeader>(),Is.Null);
+            yield return OpenJourneyWorldSelection();
             string profile=File.ReadAllText(ProfilePath),world=File.ReadAllText(WorldPath);Vector2 hero=field.HeroMapPosition;
-            yield return Click(header.GetComponentsInChildren<Button>().Single(b=>b.name=="PresentationSettingsButton"));
+            yield return Click(VisibleGildedSettingsButton());
             Assert.That(SceneComponent<CommerceHost>().IsOpen,Is.True);yield return null;
             Vector2 camera=field.Scroll.content.anchoredPosition;float zoom=field.Scroll.content.localScale.x;
             yield return new WaitForSecondsRealtime(.35f);Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(camera));Assert.That(field.Scroll.content.localScale.x,Is.EqualTo(zoom));
-            yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(owner.IsModalOpen,Is.False);Assert.That(field.Scroll.enabled,Is.True);
+            yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(owner.IsModalOpen,Is.False);Assert.That(field.IsOpen,Is.False);
+            Assert.That(owner.IsWorldSelectionOpen,Is.True);
+            yield return EnterWorld(owner.CurrentMap.Id);Assert.That(field.Scroll.enabled,Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(field.transform),Is.True);
             Assert.That(field.HeroMapPosition,Is.EqualTo(hero));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
         }

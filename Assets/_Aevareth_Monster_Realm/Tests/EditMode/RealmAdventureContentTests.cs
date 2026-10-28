@@ -48,6 +48,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(puzzles.Select(p=>Array.FindIndex(p.Choices,c=>c.Correct)).Distinct().Count(),Is.GreaterThan(1),"Solutions must not always occupy the first UI button.");
         }
 
+        [Test] public void EachRealmAwardsTheNewElixirsThroughExistingQuestRewards()
+        {
+            foreach(string map in RealmAdventureContent.WorldIds)
+            {
+                var finale=_catalog.FindActivity(map+"-main-5");
+                foreach(string id in new[]{ItemIds.EmpowerElixir,ItemIds.WeakeningFlask})Assert.That(finale.Rewards.Count(grant=>grant.ItemId==id&&grant.Count==1),Is.EqualTo(1),map);
+            }
+        }
+
         [TestCase("route-a")][TestCase("route-b")]
         public void EitherMainApproachHasAnActualWitnessBranchAndCompletableSharedResolution(string chosen)
         {
@@ -181,14 +190,14 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void EveryRewardUsesFinitePositiveKnownItemsAndNoCampOffersCurrencyFarming()
         {
-            var known=new HashSet<string>(new[]{ItemIds.VitalDraught,ItemIds.EmpowerTonic,ItemIds.WeakeningVial},StringComparer.Ordinal);
+            var known=new HashSet<string>(new[]{ItemIds.VitalDraught,ItemIds.EmpowerTonic,ItemIds.WeakeningVial,ItemIds.GreaterVitalDraught,ItemIds.EmpowerElixir,ItemIds.WeakeningFlask},StringComparer.Ordinal);
             foreach(string element in new[]{"land","water","fire","air","electric","ice","light","dark","poison","psychic"})known.Add("prism-"+element);
             foreach(var activity in _catalog.Activities)
             {
                 Assert.That(activity.RewardCoins,Is.GreaterThanOrEqualTo(0));Assert.That(activity.RewardExperience,Is.GreaterThanOrEqualTo(0));
                 foreach(var reward in activity.Rewards){Assert.That(known.Contains(reward.ItemId),Is.True,reward.ItemId);Assert.That(reward.Count,Is.GreaterThan(0));}
             }
-            Assert.That(_catalog.Activities.Count(a=>a.Id.EndsWith("-main-5",StringComparison.Ordinal)&&a.Rewards.Single().Count==2),Is.EqualTo(10));
+            Assert.That(_catalog.Activities.Count(a=>a.Id.EndsWith("-main-5",StringComparison.Ordinal)&&a.Rewards.Single(reward=>reward.ItemId.StartsWith("prism-",StringComparison.Ordinal)).Count==2),Is.EqualTo(10));
         }
 
         private MapDefinition[] Copies()

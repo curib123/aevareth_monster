@@ -1,7 +1,64 @@
 # Android release
 
+<!-- complete-execution-release:begin -->
+## Current release 1.0.4, complete execution, 2026-10-28
+
+Local APK: `Builds/Android/Aevareth-1.0.4-complete-execution-arm64.apk`
+(**811,372,095 bytes**). SHA-256:
+`e68e0006398fdd3045bcd3637f4a8f1b915df3cb7bf3f1487102d2a0d23bd492`.
+This contains the saved-file nine-phase implementation described in
+[the delivery record](ui-refinement.md#complete-execution-delivery-2026-10-28).
+The APK and raw evidence are local, ignored artifacts; no upload or store
+publication is claimed.
+
+The actual Unity 6000.5.6f1 BuildPipeline invocation **Succeeded**, process exit
+**0**, **0 BuildReport errors / 0 BuildReport warnings**, in **1,324.12 seconds**.
+No Gradle recovery was needed for this version. The report's totalSize is
+2,323,925,189 bytes across build output; the independently measured APK size is
+811,372,095 bytes. The complete Editor/Gradle diagnostics are retained separately
+from the BuildReport summary; zero report warnings is not a claim that every
+external tool emits no diagnostic notices. Earlier failed/recovered 1.0.3
+receipts below remain historical and have not been rewritten.
+
+Independent artifact checks passed using the installed Android SDK tools and
+binary inspection: package `com.curib123.aevarethmonster`, version **1.0.4 / code
+5**, min SDK **26**, target SDK **36**, IL2CPP **arm64-v8a only**, portrait,
+non-debuggable, ZIP integrity, apksigner signature verification, zipalign 16 KB
+page alignment and every native library's ELF load-segment alignment. The
+retained certificate SHA-256 is
+`7fe2b9cf6560807cae2024d2118c22a345ac22ef1e2d0c62e61052ca2784aeb3`.
+Signing inputs remain outside the repository; the runner verifies continuity
+before building and clears the password environment before BuildPipeline.
+
+Build/test isolation: the existing disposable validation project supplied the
+verified source and all seven unchanged scene entries, Bootstrap first. Its
+validation company/product identity was restored after build exit. Unity also
+removed the RenderingDebuggerRuntimeResources reference from the disposable URP
+asset's runtime list during the release build. That one-line generated delta was
+preserved and the validation asset restored from protected main; its metadata
+was unchanged. The APK retains normal release stripping. Main's settings,
+packages, player saves and unsaved Editor work were not used for build setup. All 1,278 canonical monster files and retained original metadata remain
+preserved. Native validation covers 1,644 logical Editor cases and 205 logical
+gameplay cases with passing latest results across full/focused runs; Python
+checks passed 79/79. See the delivery record for the original broad failures,
+fixture corrections and evidence limits.
+
+Evidence: `Logs/CompleteExecution/2026-10-28/android-release/` contains actual
+`run.json`, `build.json`, `editor.log`, `apk-verification.json`, signature,
+alignment, manifest and badging reports. The checksum file is
+`Builds/Android/SHA256SUMS-complete-execution.txt`. Reproduce with
+`tools/build-android.ps1`, the closed existing validation project, retained
+signing identity, **fresh output/evidence paths**, `-Version '1.0.4'` and
+`-VersionCode 5`.
+
+Physical installation/upgrade, device touch behavior, FPS, thermals, memory,
+subjective audio and human full-campaign pacing were not tested. The 151-second
+cold Editor World Map load in an earlier native run is retained as host-readiness
+evidence, not Android device performance certification.
+<!-- complete-execution-release:end -->
+
 <!-- audit-fixes-delivery:begin -->
-## Current release 1.0.3 — audit fixes, 2026-10-27
+## Previous release 1.0.3 — audit fixes, 2026-10-27
 
 Local APK: `Builds/Android/Aevareth-1.0.3-audit-fixes-arm64.apk` (**797,564,627 bytes**). SHA-256: `f22bf9e1047c57e495401bdf7a7686d90fb72e9eabe3ef06332d351cc0ff6ebf`. This verified local artifact contains the saved-file audit fixes described in [the current audit delivery](gameplay-story-audit.md#current-delivery--audit-fixes-and-android-103-2026-10-27); APK upload or store publication is outside this local verification.
 

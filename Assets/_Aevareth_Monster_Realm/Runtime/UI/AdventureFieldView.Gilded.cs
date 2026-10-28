@@ -20,6 +20,7 @@ namespace Aevareth.UI
             // Existing saved scenes keep their original references. Update this owned placement
             // as well as its typography so later safe-area layout passes retain the readable footer.
             bool hasFeedback=!string.IsNullOrWhiteSpace(message);
+            if(_feedbackRoot!=null)_feedbackRoot.gameObject.SetActive(hasFeedback);
             if(!_readableFeedbackApplied)
             {
                 ConfigureFeedbackText(_locationTitle,44,40,new Vector2(.04f,.60f),new Vector2(.96f,.98f));
@@ -46,11 +47,12 @@ namespace Aevareth.UI
                 // Derive camera clearance from the actual owned overlays, including expanded
                 // recovery errors. The idle location strip no longer reserves a large blank panel.
                 var viewport=_scroll!=null?_scroll.viewport:null;
-                if(viewport!=null&&_feedbackRoot!=null&&_guideButton!=null)
+                if(viewport!=null&&_feedbackRoot!=null&&_guideButton!=null&&_objectiveButton!=null)
                 {
-                    var footer=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,_feedbackRoot);
                     var guide=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,_guideButton.transform);
-                    float bottom=footer.max.y-viewport.rect.yMin+10f,top=guide.min.y-viewport.rect.yMin-10f;
+                    var quest=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,_objectiveButton.transform);
+                    float bottom=guide.max.y-viewport.rect.yMin+24f,top=quest.min.y-viewport.rect.yMin-24f;
+                    if(hasFeedback)bottom=Mathf.Max(bottom,RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,_feedbackRoot).max.y-viewport.rect.yMin+10f);
                     _camera.SetSafeArea(new Rect(viewport.rect.width*.045f,bottom,viewport.rect.width*.91f,Mathf.Max(1f,top-bottom)));
                 }
                 if(_current!=null)FocusCurrentAndNext(!Application.isPlaying);
@@ -86,15 +88,9 @@ namespace Aevareth.UI
         private void ConfigureGildedFieldNavigation(Button current)
         {
             if(!_gilded)return;
-            FieldLink(_gildedHomeButton,_codexButton,_worldButton,current,_gildedProfileButton);
-            FieldLink(_worldButton,_gildedHomeButton,_codexButton,_exploreButton,_objectiveButton);
-            FieldLink(_codexButton,_worldButton,_gildedHomeButton,current,_gildedSettingsButton);
-            FieldLink(_exploreButton,_gildedHomeButton,_codexButton,current,_worldButton);
-            FieldLink(_gildedProfileButton,_gildedHomeButton,_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedHomeButton,_objectiveButton);
-            FieldLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_gildedHomeButton,_objectiveButton);
-            FieldLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_codexButton,_codexButton,_guideButton);
-            FieldLink(_objectiveButton,_worldButton,_guideButton,_gildedProfileButton,current);
-            FieldLink(_guideButton,_objectiveButton,_worldButton,_gildedSettingsButton,current);
+            FieldLink(_objectiveButton,_guideButton,_guideButton,_guideButton,_guideButton);
+            FieldLink(_guideButton,_objectiveButton,_objectiveButton,_objectiveButton,_objectiveButton);
+            FieldLink(current,_guideButton,_guideButton,_objectiveButton,_guideButton);
         }
     }
 }

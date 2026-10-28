@@ -72,7 +72,7 @@ namespace Aevareth.Editor
             var caption=journal.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Field Objective Caption");Set(field,"_mapTitle",caption);
             GildedArtBuilder.Format(caption,23,true);SanctuaryUi.Region(caption.rectTransform,.05f,.59f,.95f,.96f);
             var objective=Read<Text>(field,"_objectiveLabel");GildedArtBuilder.Format(objective,28,true);SanctuaryUi.Region(objective.rectTransform,.05f,.04f,.95f,.60f);
-            GildedArtBuilder.Primary(Read<Button>(field,"_guideButton"),"Next stop");GildedArtBuilder.Primary(action,"Continue");Back(Read<Button>(field,"_returnButton"));
+            GildedArtBuilder.Primary(Read<Button>(field,"_guideButton"),"Continue");GildedArtBuilder.Primary(action,"Continue");Back(Read<Button>(field,"_returnButton"));
             var compass=Read<RectTransform>(field,"_minimapFrame");compass.GetComponent<Image>().color=GildedArtBuilder.Gold;
             var glass=Read<Image>(field,"_minimapTerrain").transform.parent as RectTransform;
             glass.anchorMin=glass.anchorMax=glass.pivot=Vector2.one*.5f;glass.anchoredPosition=Vector2.zero;glass.sizeDelta=new Vector2(98,98);
@@ -81,11 +81,11 @@ namespace Aevareth.Editor
             var status=Read<Text>(field,"_status");GildedArtBuilder.Format(status,42);SanctuaryUi.Region(status.rectTransform,.04f,.04f,.96f,.60f);
             foreach(var plate in field.GetComponentsInChildren<Image>(true).Where(i=>i!=null&&i.name=="Field Location Nameplate").ToArray())GildedArtBuilder.StyleSurface(plate);
             foreach(var label in ReadArray<Text>(field,"_stopLabels"))GildedArtBuilder.Format(label,22,true);
-            Layout(field,root,false,(RectOf(header),new Rect(0,0,941,152)),(RectOf(journal),new Rect(120,174,647,110)),
+            Layout(field,root,false,(RectOf(header),new Rect(0,0,941,152)),(RectOf(journal),new Rect(25,25,891,170)),
                 (RectOf(Read<Button>(field,"_returnButton")),new Rect(25,188,80,80)),(compass,new Rect(806,174,110,110)),
-                (RectOf(Read<Button>(field,"_guideButton")),new Rect(312,300,320,70)),(feedback,new Rect(25,960,891,430)),
+                (RectOf(Read<Button>(field,"_guideButton")),new Rect(160,1500,621,132)),(feedback,new Rect(25,960,891,430)),
                 (RectOf(action),new Rect(180,1400,581,82)),(RectOf(nav),new Rect(0,1504,941,168)));
-            field.ApplyLayout();
+            AdventureFieldBuilder.ConfigureLinearField(field);
         }
         private static void UpgradeMapDialogs(Canvas canvas)
         {

@@ -54,7 +54,7 @@ namespace Aevareth.UI
             FollowPair(worldPoint, worldPoint + direction.normalized * 175f);
 
         // Keep the adventurer readable instead of zooming out to frame distant branches.
-        // The GO NEXT action remains available when the next node is outside this view.
+        // Continue remains available when the next node is outside this view.
         public void FocusGuided(Vector2 player, Vector2 destination, bool immediate = false)
         {
             _travelFollow = false;

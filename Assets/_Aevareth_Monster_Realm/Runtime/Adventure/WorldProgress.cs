@@ -173,7 +173,8 @@ namespace Aevareth.Adventure
             if (!_completedNodes.Contains(key))
             {
                 _completedNodes.Add(key);
-                Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, node.RewardCoins));
+                if(node.Trigger!=NodeTrigger.None)
+                    Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, node.RewardCoins));
                 GrantNodeCommerceReward(map,node);
             }
             if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))

@@ -149,6 +149,7 @@ namespace Aevareth.Editor
                 var body=CommerceUi.Rect("Commerce Page Settings",frame);body.SetSiblingIndex(1);
                 body.gameObject.AddComponent<SharedSettingsView>().Author(theme);body.gameObject.SetActive(false);
             }
+            frame.GetComponentInChildren<SharedSettingsView>(true).Author(theme);
             if(frame.Find("Saved Identity")!=null)return;
             var face=CommerceUi.Surface("Saved Identity",frame,theme,.045f,.11f,.955f,.88f);face.transform.SetSiblingIndex(1);
             CommerceUi.Text("Profile Title",face.transform,"Player Profile",theme,.07f,.86f,.80f,.98f,46,true).alignment=TextAnchor.MiddleLeft;

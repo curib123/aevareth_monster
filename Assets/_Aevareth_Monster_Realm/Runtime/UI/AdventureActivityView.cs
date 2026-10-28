@@ -76,15 +76,14 @@ namespace Aevareth.UI
                 CommerceUi.Button("Continue Adventure Activity",_choices,"Continue",_theme,.05f,.25f,.95f,.65f,Close);
                 return;
             }
-            string reason=_session.AdventureActivityError(_activity);int count=_activity.Choices?.Length??0;
-            for(int i=0;i<count;i++)
+            string reason=_session.AdventureActivityError(_activity);int selected=-1;
+            for(int i=0;i<(_activity.Choices?.Length??0);i++)
             {
-                var choice=_activity.Choices[i];if(choice==null)continue;int index=i;
-                float h=.88f/Mathf.Max(4,count),top=.99f-i*h;
-                var button=CommerceUi.Button("AdventureChoice_"+choice.Id,_choices,choice.Caption,_theme,.015f,top-h+.02f,.985f,top,()=>Choose(index),true,29);
-                bool unlocked=string.IsNullOrEmpty(reason);foreach(var flag in choice.RequiredFlags)unlocked&=_session.Progress.HasStoryFlag(flag);button.interactable=unlocked;
+                var choice=_activity.Choices[i];if(choice!=null&&choice.Correct&&PostgameRules.HasFlags(_session.Progress,choice.RequiredFlags)){selected=i;break;}
             }
-
+            int index=selected;
+            var button=CommerceUi.Button("Continue Adventure Activity",_choices,"Continue",_theme,.05f,.25f,.95f,.65f,()=>Choose(index),true,36);
+            button.interactable=selected>=0&&string.IsNullOrEmpty(reason);
             if(!string.IsNullOrEmpty(reason))SetReading(Opening(_activity)+"\n\n"+reason);
         }
         public void Choose(int index)

@@ -209,7 +209,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.Progress.HasCompleted(map.Id, node.Id), Is.True);
             }
             Assert.That(route.Last().Trigger, Is.EqualTo(NodeTrigger.Boss));
-            Assert.That(session.Progress.Coins - initialCoins, Is.EqualTo(route.Sum(node => node.RewardCoins)));
+            Assert.That(session.Progress.Coins - initialCoins, Is.EqualTo(route.Where(node=>node.Trigger!=NodeTrigger.None).Sum(node => node.RewardCoins)));
             foreach (MapNodeDefinition optional in map.Nodes.Where(node => !node.IsStory && !node.Id.StartsWith("trail-")))
                 Assert.That(session.Progress.HasCompleted(map.Id, optional.Id), Is.False);
         }

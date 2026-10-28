@@ -123,15 +123,15 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.Enter);
             yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"Keyboard realm selection must enter the field.");
             var field=SceneComponent<AdventureFieldView>();
-            yield return NavigateGildedTo(FindButton("FieldCodexButton"));
+            yield return NavigateGildedTo(FindButton("FieldJournalButton"));
             // Native field focus pans the camera and legitimately records newly visible wilds.
             // Freeze the read-only baseline after that existing exploration behavior settles.
             yield return new WaitForSecondsRealtime(.5f);
             Vector2 hero=field.HeroMapPosition;world=File.ReadAllText(WorldPath);
-            yield return PressCollectionKey(Key.Enter);Assert.That(codex.IsOpen,Is.True);
-            Assert.That(FindButton("FieldCodexButton",false).interactable,Is.False);
+            yield return PressCollectionKey(Key.Enter);Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
+            Assert.That(FindButton("FieldGuideButton",false).interactable,Is.False);
             yield return PressCollectionKey(Key.Escape);yield return null;
-            Assert.That(codex.IsOpen,Is.False);Assert.That(screen.IsFieldOpen,Is.True);
+            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(screen.IsFieldOpen,Is.True);
             Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }

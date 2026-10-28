@@ -121,7 +121,7 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(MapPath);var screen=SceneComponent<WorldMapScreen>();string worldId=screen.CurrentMap.Id;
             yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
             var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
-            AssertRetiredTrainingRoutes();yield return Click(Find<Button>("FieldHomeButton"));yield return LoadSceneWait(HomePath);
+            AssertRetiredTrainingRoutes();yield return Click(Find<Button>("FieldJournalButton"));yield return Click(Find<Button>("Journal Return Home"));yield return LoadSceneWait(HomePath);
             var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
             yield return FocusAndClick(Find<Button>("TrainingStatAdd1"));var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,0);
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(cross.Id));
@@ -138,7 +138,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
-            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"Return to the saved field.");
+            if(!screen.IsFieldOpen)yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
             Assert.That(session.Progress.GetCurrentNodeId(worldId),Is.EqualTo(nodeId));Assert.That(session.Progress.Coins,Is.EqualTo(coins));Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)

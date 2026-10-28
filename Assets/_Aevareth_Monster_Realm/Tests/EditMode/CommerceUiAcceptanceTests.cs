@@ -37,7 +37,7 @@ namespace Aevareth.Tests.EditMode
         private InventoryShopView View()
         {
             _viewRoot=new GameObject("Native Inventory Test",typeof(RectTransform));((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(941,1672);
-            _view=_viewRoot.AddComponent<InventoryShopView>();_view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);return _view;
+            _view=_viewRoot.AddComponent<InventoryShopView>();_view.Author(_theme);_view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);return _view;
         }
         [TestCase(false)][TestCase(true)] public void CloseMedallionRetainsExistingActionAfterRepeatedStyling(bool submit)
         {
@@ -96,9 +96,9 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EveryAuthoredItemCanBePurchasedWithItsConfiguredMetadataAndReloaded()
         {
-            File.WriteAllText(_path,"{\"version\":12,\"coins\":1000}");var session=new WorldSession(_path);var catalog=CommerceCatalog.Load();Assert.That(catalog.IsValid,Is.True);
+            File.WriteAllText(_path,"{\"version\":12,\"coins\":10000}");var session=new WorldSession(_path);var catalog=CommerceCatalog.Load();Assert.That(catalog.IsValid,Is.True);
             foreach(var item in catalog.Items){Assert.That(session.TryPurchaseItem(catalog,item.Id,2,"authored-"+item.Id),Is.True,item.Id+": "+session.LastError);Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));}
-            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(1000-catalog.Items.Sum(item=>item.Price*2)));
+            session=new WorldSession(_path);foreach(var item in catalog.Items)Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));Assert.That(session.Progress.Coins,Is.EqualTo(10000-catalog.Items.Sum(item=>item.Price*2)));
         }
         [Test] public void AllTenIndependentBackgroundsAreConfigured()
         {

@@ -23,13 +23,14 @@ namespace Aevareth.Tests.PlayMode
             var products=scroll.content.GetComponentsInChildren<Button>();Assert.That(products.Length,Is.EqualTo(10));
             Assert.That(products.All(p=>p.GetComponentsInChildren<Graphic>().Any(g=>g.GetType().Name=="PrismIconGraphic")),Is.True);
             scroll.verticalNormalizedPosition=0;yield return null;
+            Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01f),"Touch scrolling must remain in place until focus changes.");
             yield return Click(ActiveCommerceButton("BattleItem_prism-psychic"));
             Assert.That(view.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("chance")),Is.True);
             yield return UiAuditRecorder.Capture("realm-ten-prisms-psychic-selection");
             yield return Click(ActiveCommerceButton("Close Battle Items"));
             Assert.That(view.IsOpen,Is.False);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
-        [UnityTest] public IEnumerator RealmPuzzleWrongChoiceShowsHintAndCorrectChoiceCompletesOnce()
+        [UnityTest] public IEnumerator RealmPuzzleContinuesTheCanonChoiceAndCompletesOnce()
         {
             var catalog=RealmAdventureCatalog.Load();var activity=catalog.Activities.First(a=>a.MapId=="verdant-reach"&&a.Kind==AdventureKind.Puzzle);
             // This puzzle UI fixture represents an earned chapter prefix. The complete
@@ -45,11 +46,10 @@ namespace Aevareth.Tests.PlayMode
             var host=SceneComponent<RealmAdventureHost>();var activityView=SceneComponent<AdventureActivityView>();
             Assert.That(host.IsOpen,Is.True);Assert.That(activityView.ActivityId,Is.EqualTo(activity.Id));
             Assert.That(world.AdventureActivityError(activity),Is.Empty,"The native world-map dispatch must register and unlock this authored location.");
-            var wrong=activity.Choices.First(c=>!c.Correct);int coins=world.Progress.Coins;
-            yield return Click(ActiveCommerceButton("AdventureChoice_"+wrong.Id));Assert.That(world.IsAdventureComplete(activity.Id),Is.False);Assert.That(world.Progress.Coins,Is.EqualTo(coins));
-            Assert.That(Resources.FindObjectsOfTypeAll<Text>().Any(t=>t.gameObject.activeInHierarchy&&t.text.Contains(wrong.Response)),Is.True);
-            yield return UiAuditRecorder.Capture("realm-puzzle-recoverable-hint");
-            var correct=activity.Choices.First(c=>c.Correct);yield return Click(ActiveCommerceButton("AdventureChoice_"+correct.Id));Assert.That(world.IsAdventureComplete(activity.Id),Is.True);
+            Assert.That(activityView.GetComponentsInChildren<Button>().Count(button=>button.name.StartsWith("AdventureChoice_")),Is.Zero);
+            var correct=activity.Choices.First(c=>c.Correct);yield return Click(ActiveCommerceButton("Continue Adventure Activity"));Assert.That(world.IsAdventureComplete(activity.Id),Is.True);
+            Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(activity.Id,correct.Id)),Is.True);
+            yield return UiAuditRecorder.Capture("realm-puzzle-canon-response");
             int awarded=world.Progress.Coins;yield return Click(ActiveCommerceButton("Continue Adventure Activity"));
             Assert.That(world.Progress.Coins,Is.EqualTo(awarded));Assert.That(host.IsOpen,Is.False);
         }

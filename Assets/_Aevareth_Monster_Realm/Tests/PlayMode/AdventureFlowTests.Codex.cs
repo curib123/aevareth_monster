@@ -112,7 +112,7 @@ namespace Aevareth.Tests.PlayMode
             yield return RevealCodexEntry("flampio");
             yield return Click(FindButton("CodexEntry_flampio"));
             var library=FindComponent<ScrollRect>("Codex Skill Library");
-            var finalSkill=library.content.GetComponentsInChildren<Selectable>().Last();
+            var finalSkill=library.content.GetComponentsInChildren<SkillCardPanel>().Last().GetComponent<Selectable>();
             EventSystem.current.SetSelectedGameObject(finalSkill.gameObject);yield return null;yield return null;
             Assert.That(library.verticalNormalizedPosition,Is.LessThan(.02f),"Every catalog skill remains reachable through native focus.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(initializedSave));

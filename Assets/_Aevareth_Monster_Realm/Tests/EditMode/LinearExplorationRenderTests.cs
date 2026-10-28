@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
                 var field=screen.GetComponentInChildren<AdventureFieldView>(true);
                 var follow=(AdventureFieldCamera)typeof(AdventureFieldView).GetField("_camera",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(field);
                 var canvas=screen.GetComponent<Canvas>();
-                string directory=Path.Combine(Application.dataPath,"..","Logs","LinearExploration","2026-10-27","Captures");
+                string directory=Path.Combine(Application.dataPath,"..","Logs","LinearExploration",DateTime.UtcNow.ToString("yyyy-MM-dd"),"Captures");
                 Directory.CreateDirectory(directory);
                 string path=Path.Combine(directory,mapId+"-guided-"+width+"x"+height+".png");
                 typeof(StartupSceneBuilder).GetMethod("RenderPreview",BindingFlags.Static|BindingFlags.NonPublic)

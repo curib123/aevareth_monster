@@ -19,9 +19,9 @@ namespace Aevareth.UI
             _page=page;_advance=advance;gameObject.SetActive(true);_error.text=string.Empty;
             _guide.sprite=guide;_guide.enabled=guide!=null;_step.text=(page+1)+" / "+JourneyProfile.TutorialPageCount;
             string[] pages={player+", welcome to Verdant Reach. Your bond with "+starter+" is the first light of a new journey.",
-                "Your adventure follows one golden NEXT stop at a time. Tap the golden marker or GO NEXT to walk there. Complete the event, then follow the next marker.",
-                "After following the main route, choose NEARBY for side quests, camps or a return path. Choose GUIDED to return to the golden story marker. Your character walks automatically when you select a destination.",
-                "Home offers free Rest for your companions. Open the Journal for saved clues, or the Codex for discoveries. Your next encounter will explain battle controls when you need them."};
+                "Press Continue to walk to the next story stop. Talk opens a conversation and Open claims a hidden chest. Your progress saves after each completed interaction.",
+                "Open the quest panel to read your Journal. Choose Side quests, then Visit for camps, habitats and optional discoveries. Continue walks the connected route to your chosen place.",
+                "Your companions recover automatically at Home. The Journal keeps saved clues, and the Codex records discoveries. Your next encounter will explain battle controls when you need them."};
             _body.text=pages[Mathf.Clamp(page,0,pages.Length-1)];_continueLabel.text=page==JourneyProfile.TutorialPageCount-1?"Begin adventure":"Continue";
             _continue.interactable=true;if(EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_continue.gameObject);
         }

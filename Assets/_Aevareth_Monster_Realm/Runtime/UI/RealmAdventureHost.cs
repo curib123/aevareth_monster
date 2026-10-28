@@ -47,9 +47,11 @@ namespace Aevareth.UI
             if(!CanOpen||!ResourcesReady())return;
             if(_journal==null)_journal=new GameObject("Adventure Journal",typeof(RectTransform)).AddComponent<AdventureJournalView>();
             _journal.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_journal.transform);
-            _journal.Open(Session,_catalog,_commerce,Starter,_monsters,LaunchChallenge,Changed,Closed,_home!=null,GoHomeForEpilogue,OpenEpilogue);
+            _journal.Open(Session,_catalog,_commerce,Starter,_monsters,LaunchChallenge,Changed,Closed,_home!=null,GoHomeForEpilogue,OpenEpilogue,_worldMap?.CurrentMap,GuideToNode,ShowWorlds);
             Opened();
         }
+        private void GuideToNode(string id){_closedFrame=-1;_worldMap?.CommerceNavigationReady();_worldMap?.GuideTo(id);}
+        private void ShowWorlds(){_closedFrame=-1;_worldMap?.CommerceNavigationReady();_worldMap?.ShowWorldMap();}
         public bool OpenActivity(AdventureActivity activity)
         {
             if(activity==null||!CanOpen||!ResourcesReady())return false;

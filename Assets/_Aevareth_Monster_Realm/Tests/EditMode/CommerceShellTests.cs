@@ -10,6 +10,13 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class CommerceShellTests
     {
+        [Test] public void SavedHelpExplainsContinueJournalVisitsAndAutomaticHomeRecovery()
+        {
+            var shell=AssetDatabase.LoadAssetAtPath<GameObject>(Aevareth.Editor.CommerceShellBuilder.PrefabPath);
+            string help=shell.GetComponentsInChildren<Text>(true).Single(text=>text.name=="Actual Journey Help").text;
+            Assert.That(help,Does.Contain("Press Continue").And.Contain("guided Visits").And.Contain("recover automatically"));
+            Assert.That(help,Does.Not.Contain("Rest at Home").And.Not.Contain("NEARBY"));
+        }
         private const string Root = "Assets/_Aevareth_Monster_Realm";
 
         [Test]

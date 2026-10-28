@@ -30,29 +30,26 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown() => EditorSceneManager.CloseScene(_scene, true);
 
-        [Test] public void NearbyListsOffscreenDetoursAndReturnsToGuidedWithoutChangingProgress()
+        [Test] public void OptionalGuidedVisitsPreserveTheCanonObjectiveAndUseConnectedSteps()
         {
             _session.VisitNode(_map,"arrival",0);
             Assert.That(_session.TryBeginTravel(_map,"keeper"),Is.True);
             Assert.That(_session.ArriveAtNode(),Is.True);
             Assert.That(_session.CompleteNode(_map,_session.GetCurrentNode(_map)),Is.True);
             _field.Refresh(_map,_session.GetCurrentNode(_map),null,null);
-            var saved=_session.Progress;
-            var next=ExplorationGuidance.NextStep(_session,_map);
-            ((Button)typeof(AdventureFieldView).GetField("_exploreButton",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(_field)).onClick.Invoke();
-            var nearby=_screen.GetComponentsInChildren<Button>().SingleOrDefault(b=>b.name=="NearbyStop_traveler");
-            Assert.That(nearby,Is.Not.Null,"A close camera needs a readable list for valid offscreen detours.");
-            Assert.That(nearby.interactable,Is.True);
-            Assert.That(_screen.IsModalOpen,Is.True);
-            Assert.That(_screen.CanOpenCommerce,Is.False,"The header bag and settings must remain behind Nearby's modal input owner.");
-            _screen.GetComponentsInChildren<Button>().Single(b=>b.name=="NearbyGuidedButton").onClick.Invoke();
-            Assert.That(_session.Progress,Is.SameAs(saved));
-            Assert.That(ExplorationGuidance.NextStep(_session,_map),Is.SameAs(next));
-            foreach(var node in _map.Nodes)
-                Assert.That(_field.GetStopButton(node.Id).transform.parent.gameObject.activeSelf,
-                    Is.EqualTo(node==_session.GetCurrentNode(_map)||node==next),node.Id);
+            var canon=ExplorationGuidance.NextStep(_session,_map);
+            var current=_session.GetCurrentNode(_map);int coins=_session.Progress.Coins;
+            _screen.GuideTo("traveler");
+            Assert.That(_screen.HasGuidedVisit,Is.True);
+            var step=_screen.GuidedNextStep();Assert.That(step,Is.Not.Null);
+            Assert.That(step==current||current.NeighborNodeIds.Contains(step.Id),Is.True);
+            Assert.That(_session.GetCurrentNode(_map),Is.SameAs(current));
+            Assert.That(_session.Progress.Coins,Is.EqualTo(coins));
+            Assert.That(ExplorationGuidance.NextStep(_session,_map),Is.SameAs(canon));
+            _screen.OpenWorldSelection();_screen.PreviewMap(_map);
+            Assert.That(_screen.HasGuidedVisit,Is.False,"Opening the atlas cancels the optional visit before returning to the canon route.");
+            Assert.That(_screen.GuidedNextStep(),Is.SameAs(canon));
         }
-
         [Test] public void AllWorldsShareAnEditableNodeStyleWithGenerousTouchBounds()
         {
             var style=Resources.Load<ScriptableObject>("Aevareth/UI/ExplorationNodeStyle");

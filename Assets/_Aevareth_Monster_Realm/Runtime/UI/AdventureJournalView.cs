@@ -29,7 +29,9 @@ namespace Aevareth.UI
         private bool _challenges;
         private bool _sideQuests;
         private bool _atHome;
-        private Action _goHome,_epilogue;
+        private Action _goHome,_epilogue,_worlds;
+        private MapDefinition _map;
+        private Action<string> _guide;
         private Text _status;
         private int _lastCommandFrame=-1;
         private bool _building,_measuring,_fontMetricsDirty;
@@ -42,8 +44,9 @@ namespace Aevareth.UI
         public void ApplyLayout(){_panel?.ApplyLayout();ReflowRows(true);}
         private void CheckLayout()=>ReflowRows(false);
         public bool IsOpen=>_panel!=null&&_panel.IsOpen;
-        public void Open(WorldSession session,RealmAdventureCatalog catalog,CommerceCatalog commerce,string starter,MonsterDefinition[] monsters,Action<RealmChallenge> launch,Action changed,Action closed,bool atHome,Action goHome,Action epilogue)
+        public void Open(WorldSession session,RealmAdventureCatalog catalog,CommerceCatalog commerce,string starter,MonsterDefinition[] monsters,Action<RealmChallenge> launch,Action changed,Action closed,bool atHome,Action goHome,Action epilogue,MapDefinition map=null,Action<string> guide=null,Action worlds=null)
         {
+            _map=map;_guide=guide;_worlds=worlds;
             _session=session;_catalog=catalog;_commerce=commerce;_starter=starter;_monsters=monsters;_launch=launch;_changed=changed;_theme=CommerceUiTheme.Load();_atHome=atHome;_goHome=goHome;_epilogue=epilogue;
             if(_worldId!=session.Progress.CurrentMapId){_challenges=false;_sideQuests=false;_resumeEvidence=null;_resumeFocusName=null;_worldId=session.Progress.CurrentMapId;for(int i=0;i<3;i++)_tabScroll[i]=1f;}
             if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();
@@ -108,6 +111,14 @@ namespace Aevareth.UI
                 face.color=selected?CommerceUi.Ink:CommerceUi.Paper;
                 _tabs[i].GetComponentInChildren<Text>().color=selected?CommerceUi.Paper:CommerceUi.Ink;
             }
+            if(!_atHome&&_map!=null)
+            {
+                var navigation=Row("Journal Travel",index++,1);float top=18;
+                var home=CommerceUi.Button("Journal Return Home",navigation,"Return Home",_theme,0,0,1,1,()=>{Close();_goHome?.Invoke();},false,38);
+                PlaceRow((RectTransform)home.transform,top,144);top+=162;
+                var worlds=CommerceUi.Button("Journal World Map",navigation,"World Map",_theme,0,0,1,1,()=>{Close();_worlds?.Invoke();},false,38);
+                PlaceRow((RectTransform)worlds.transform,top,144);FinishRow(navigation,top+162);
+            }
             if(_challenges)BuildChallenges(ref index);else
             {
                 string worldId = _session.Progress.CurrentMapId;
@@ -124,6 +135,21 @@ namespace Aevareth.UI
                     var action=CommerceUi.Button("JournalEvidence_"+quest.Id,face,"View quest",_theme,0,0,1,1,()=>ShowEvidence(questId),false,42);
                     PlaceRow((RectTransform)action.transform,top,144);top+=162;FinishRow(face,top);
                 }
+                if(_sideQuests&&_map!=null&&_guide!=null)
+                    foreach(var node in _map.Nodes)
+                    {
+                        if(node==null)continue;
+                        bool habitat=node.Trigger==NodeTrigger.Wild&&node.AllowReplay;
+                        if(node.IsStory&&!habitat||!_session.IsNodeVisible(_map,node)||!_session.IsUnlocked(_map,node)||!habitat&&!_session.HasNodeEvent(_map,node))continue;
+                        var activity=_session.GetAdventureActivity(_map,node);
+                        if(node.Trigger==NodeTrigger.None&&activity==null||node.Trigger==NodeTrigger.Portal)continue;
+                        bool canon=false;foreach(var chapter in _catalog.Chapters)if(chapter!=null&&chapter.MapId==_map.Id&&chapter.MainActivityIds!=null&&Array.IndexOf(chapter.MainActivityIds,activity?.Id)>=0){canon=true;break;}
+                        if(canon)continue;
+                        var face=Row("JournalVisit_"+node.Id,index++,1);float top=18;
+                        RowText("Place Title",face,node.Title,ref top,40,true);
+                        string id=node.Id;var visit=CommerceUi.Button("Visit_"+id,face,"Visit",_theme,0,0,1,1,()=>{Close();_guide(id);},false,38);
+                        PlaceRow((RectTransform)visit.transform,top,144);FinishRow(face,top+162);
+                    }
             }
             if(index==0)
             {

@@ -153,4 +153,34 @@ MonoBehaviour:
     Icon: {fileID: 0}
     IsPrism: 1
     PrismElement: 9
+  - Id: greater-vital-draught
+    DisplayName: Greater Vital Draught
+    Description: Restore 50% max HP. Cannot revive a fainted monster.
+    Price: 45
+    Effect: 0
+    Percent: 50
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: b0b4e25449d9f5247a2fbb771bccd4a4, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: empower-elixir
+    DisplayName: Empower Elixir
+    Description: Gain 30% offence for 5 turns.
+    Price: 55
+    Effect: 2
+    Percent: 30
+    DurationTurns: 5
+    Icon: {fileID: 21300000, guid: 1fc3ed34a05d23d4fae31b1dfa11131d, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: weakening-flask
+    DisplayName: Weakening Flask
+    Description: Lower enemy offence by 25% for 5 turns.
+    Price: 55
+    Effect: 3
+    Percent: 25
+    DurationTurns: 5
+    Icon: {fileID: 21300000, guid: 818e9c59abcf6254aba69323c2101d48, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   _monsterPrice: 250

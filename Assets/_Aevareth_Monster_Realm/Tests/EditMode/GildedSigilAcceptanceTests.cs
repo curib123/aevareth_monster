@@ -59,7 +59,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(nodes.Length, Is.EqualTo(10));
             var buttons = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Button>(true)).ToArray();
             Assert.That(buttons.Where(b => b.name == "WorldSelectionCompanionsButton").Any(), Is.False);
-            Assert.That(buttons.Single(b=>b.name=="FieldCodexButton").gameObject.activeSelf,Is.True,"The replacement must be enabled inside its initially closed field.");
+            Assert.That(buttons.Single(b=>b.name=="FieldCodexButton").gameObject.activeSelf,Is.False,"Field chrome is retired; the atlas keeps the shared Codex launcher.");
         }
 
         [Test]

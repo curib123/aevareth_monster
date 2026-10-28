@@ -80,20 +80,13 @@ namespace Aevareth.UI
         public BattleState State => _battle;
         public bool ReducedMotion => _cinematicPlayer != null && _cinematicPlayer.ReducedMotion;
 
-        /// <summary>Recovers the fullscreen painting in legacy/partially authored scenes without rewriting the saved scene.</summary>
+        /// <summary>Binds the selected world's art to the saved fullscreen painting.</summary>
         public void PreparePresentation(MapDefinition map)
         {
             if (_background == null)
             {
-                var existing = transform.Find("Battle Environment");
-                _background = existing != null ? existing.GetComponent<Image>() : null;
-                if (_background == null)
-                {
-                    var root = new GameObject("Battle Environment", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-                    root.layer = gameObject.layer;
-                    root.transform.SetParent(transform, false);
-                    _background = root.GetComponent<Image>();
-                }
+                Debug.LogError("Bind the authored Battle Environment before presenting battle.",this);
+                return;
             }
             _background.transform.SetAsFirstSibling();
             _background.color = Color.white;

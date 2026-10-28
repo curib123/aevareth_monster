@@ -163,9 +163,12 @@ class ReferenceBattleHudTests(unittest.TestCase):
             sprite = scene.body(scene.component(scene.go(name), 'm_Sprite'))['m_Sprite']
             self.assertIn((sprite['guid'], sprite['fileID']), actual_sprites)
         background = scene.body(stage['_stageBackground']['fileID'])
-        self.assertTrue(background['m_Enabled'])
+        self.assertFalse(background['m_Enabled'])
         self.assertTrue(background['m_Sprite']['guid'])
         self.assertEqual(background['m_Color']['a'], 1)
+        painting = scene.body(screen['_background']['fileID'])
+        self.assertTrue(painting['m_Enabled'])
+        self.assertEqual(painting['m_Sprite']['guid'], background['m_Sprite']['guid'])
 
 
 

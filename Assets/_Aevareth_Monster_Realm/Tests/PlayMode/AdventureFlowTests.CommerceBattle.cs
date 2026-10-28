@@ -13,6 +13,21 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest] public IEnumerator ExpandedFlaskUsesTheExistingBattleDrawerAndSavesItsFiveTurnEffect()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");
+            var catalog=CommerceCatalog.Load();var seed=new WorldSession(WorldPath);
+            Assert.That(seed.TryPurchaseItem(catalog,ItemIds.WeakeningFlask,2,"expanded-native-seed"),Is.True,seed.LastError);
+            yield return OpenWildBattle(MapElement.Grass);var world=AppRoot.Instance.World;var screen=CurrentBattleScreen();int turn=screen.State.TurnNumber;
+            yield return Click(ActiveCommerceButton("BattleItemsButton"));var drawer=SceneComponent<BattleItemView>();
+            var scroll=drawer.GetComponentsInChildren<ScrollRect>().Single(control=>control.name=="Battle Item Products");
+            var flask=ActiveCommerceButton("BattleItem_"+ItemIds.WeakeningFlask);CommerceUi.Reveal(scroll,flask.gameObject);yield return null;
+            yield return Click(flask);yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();
+            Assert.That(screen.State.TurnNumber,Is.EqualTo(turn+1));Assert.That(screen.State.GetStatusTurns(true,StatusKind.Weaken),Is.EqualTo(4));
+            Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(ItemIds.WeakeningFlask),Is.EqualTo(1));
+            yield return UiAuditRecorder.Capture("expanded-flask-accepted");
+        }
+
         [UnityTest] public IEnumerator CommerceBattleCancelThenUsePersistsAndResumesExactlyOnce()
         {
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");
