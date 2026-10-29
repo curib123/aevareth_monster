@@ -11,6 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
         private bool _focused = true, _blocked;
         private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
+        public void BindOwner(WorldMapScreen owner) => _owner = owner;
 
         private void OnEnable()
         {

@@ -5,11 +5,13 @@ namespace Aevareth.UI
 {
     public sealed partial class WorldMapScreen
     {
+        public bool CanProcessPlatformerStory => _session != null && _currentMap != null && !_isLoading &&
+            !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);
+
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
         public bool TryEnterPlatformerLocation(string locationId)
         {
-            if (_isLoading || IsTravelling || _session == null || _currentMap == null || IsModalOpen ||
-                (Application.isPlaying && _lastNodeCommandFrame == Time.frameCount)) return false;
+            if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
             try

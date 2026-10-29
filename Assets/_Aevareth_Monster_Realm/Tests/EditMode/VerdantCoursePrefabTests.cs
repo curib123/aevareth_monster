@@ -9,6 +9,20 @@ namespace Aevareth.Tests.EditMode
     public sealed class VerdantCoursePrefabTests
     {
         [Test]
+        public void KeeperFitsInsideATallPortraitViewWhenHerEncounterStarts()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var camera = prefab.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
+            var player = prefab.GetComponentInChildren<PlatformerMotor>(true).GetComponent<CapsuleCollider2D>();
+            var keeper = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "Keeper Story");
+            var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
+            float firstContact = keeper.transform.localPosition.x - keeper.GetComponent<BoxCollider2D>().size.x * .5f - player.size.x * .5f;
+            float portraitRightEdge = firstContact + camera.orthographicSize * (540f / 1200f);
+            float liraRightEdge = lira.transform.localPosition.x + lira.sprite.bounds.extents.x * lira.transform.localScale.x;
+            Assert.That(liraRightEdge, Is.LessThanOrEqualTo(portraitRightEdge));
+        }
+
+        [Test]
         public void AuthoredCourseBindsPlayerCameraSceneryAndTouchControls()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
@@ -39,6 +53,29 @@ namespace Aevareth.Tests.EditMode
             Assert.That(respawnFields.FindProperty("_spawn").objectReferenceValue, Is.Not.Null);
             Assert.That(prefab.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null);
             Assert.That(prefab.GetComponentsInChildren<BoxCollider2D>(true).Count(), Is.GreaterThanOrEqualTo(3));
+            var adventure = prefab.GetComponent<PlatformerAdventureView>();
+            Assert.That(adventure, Is.Not.Null);
+            var storyFields = new SerializedObject(adventure);
+            Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
+            var points = storyFields.FindProperty("_storyPoints");
+            Assert.That(points.arraySize, Is.EqualTo(2));
+            var ids = new[] { "arrival", "keeper" };
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;
+                Assert.That(point, Is.Not.Null);
+                Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True);
+                var pointFields = new SerializedObject(point);
+                Assert.That(pointFields.FindProperty("_worldId").stringValue, Is.EqualTo("verdant-reach"));
+                Assert.That(pointFields.FindProperty("_locationId").stringValue, Is.EqualTo(ids[i]));
+                Assert.That(pointFields.FindProperty("_player").objectReferenceValue, Is.EqualTo(motor.GetComponent<Rigidbody2D>()));
+            }
+            var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
+            var liraPath = AssetDatabase.GetAssetPath(lira.sprite);
+            Assert.That(liraPath, Does.EndWith("lira-platformer.png"));
+            var liraImporter = (TextureImporter)AssetImporter.GetAtPath(liraPath);
+            Assert.That(liraImporter.mipmapEnabled, Is.True, "The large character texture is minified during portrait gameplay.");
+            Assert.That(liraImporter.filterMode, Is.EqualTo(FilterMode.Trilinear));
         }
     }
 }

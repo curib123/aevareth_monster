@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using System.IO;
 using System.Reflection;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -16,6 +17,45 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class VerdantCourseTests
     {
+        [UnityTest]
+        public IEnumerator BoundCourseCompletesEntryAndReachesTheExistingKeeperEncounter()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            Assert.That(prefab, Is.Not.Null);
+            Assert.That(map, Is.Not.Null);
+            var session = new WorldSession();
+            session.SelectMap(map);
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+            typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, map);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
+                Assert.That(session.Progress.HasCompleted(map.Id, "arrival"), Is.False);
+                course.GetComponent<PlatformerAdventureView>().Bind(owner);
+                for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                Assert.That(session.Progress.HasCompleted(map.Id, "arrival"), Is.True);
+                yield return null;
+                var keeperNode = map.Nodes.Single(n => n.Id == "keeper");
+                Assert.That(session.CanTravelTo(map, keeperNode, out string reason), Is.True, reason);
+                Assert.That(owner.CanProcessPlatformerStory, Is.True);
+                var keeper = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.name == "Keeper Story");
+                body.position = new Vector2(keeper.transform.position.x, body.position.y);
+                body.linearVelocity = Vector2.zero;
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                yield return null;
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
+                Assert.That(owner.PendingNode.Id, Is.EqualTo("keeper"));
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+        }
+
         [UnityTest]
         public IEnumerator CapturePortraitCoursePreview()
         {
@@ -33,8 +73,11 @@ namespace Aevareth.Tests.PlayMode
                 canvas.planeDistance = 1f;
                 scaler.enabled = false;
                 canvas.scaleFactor = .5f;
-                foreach (int height in new[] { 960, 1200 })
+                var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
+                    (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper") };
+                foreach (var shot in shots)
                 {
+                    int height = shot.Height;
                     var target = new RenderTexture(540, height, 24);
                     Texture2D image = null;
                     try
@@ -42,6 +85,11 @@ namespace Aevareth.Tests.PlayMode
                         Assert.That(target.Create(), Is.True);
                         camera.targetTexture = target;
                         camera.aspect = 540f / height;
+                        var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                        body.position = new Vector2(shot.X, body.position.y);
+                        body.linearVelocity = Vector2.zero;
+                        Physics2D.SyncTransforms();
+                        yield return null;
                         course.GetComponentInChildren<PlatformerCamera>().SnapToTarget();
                         yield return null;
                         Canvas.ForceUpdateCanvases();
@@ -59,7 +107,7 @@ namespace Aevareth.Tests.PlayMode
                         image = new Texture2D(540, height, TextureFormat.RGBA32, false);
                         image.ReadPixels(new Rect(0, 0, 540, height), 0, 0);
                         image.Apply();
-                        File.WriteAllBytes(Path.Combine(Application.dataPath, "../Logs/VerdantCoursePreview-" + height + ".png"), image.EncodeToPNG());
+                        File.WriteAllBytes(Path.Combine(Application.dataPath, "../Logs/VerdantCoursePreview-" + shot.Name + ".png"), image.EncodeToPNG());
                     }
                     finally
                     {
@@ -109,7 +157,7 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-                var platforms = course.GetComponentsInChildren<BoxCollider2D>().OrderBy(c => c.bounds.center.x).ToArray();
+                var platforms = course.GetComponentsInChildren<BoxCollider2D>().Where(c => !c.isTrigger).OrderBy(c => c.bounds.center.x).ToArray();
                 var buttons = course.GetComponentsInChildren<PlatformerTouchButton>();
                 var right = buttons.Single(b => b.name == "Right");
                 var jump = buttons.Single(b => b.name == "Jump");

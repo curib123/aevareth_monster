@@ -90,6 +90,7 @@ namespace Aevareth.Editor
                 respawn.FindProperty("_fallHeight").floatValue = -5f;
                 respawn.ApplyModifiedPropertiesWithoutUndo();
                 CreateControls(course.transform, motor, buttonArt);
+                CreateStoryPoints(course, body, ground);
                 course.SetActive(true);
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
                     throw new InvalidOperationException("The Verdant course prefab could not be saved.");
@@ -100,6 +101,77 @@ namespace Aevareth.Editor
                 if (course != null) UnityEngine.Object.DestroyImmediate(course);
                 EditorSceneManager.ClosePreviewScene(preview);
             }
+        }
+
+        [MenuItem("Tools/Aevareth/Add Verdant Story Points")]
+        public static void AddStoryPoints()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring story points.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring story points.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.GetComponent<PlatformerAdventureView>() != null)
+                    throw new InvalidOperationException("The course already has story points; edit them in the Inspector.");
+                var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+                var first = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>();
+                float ground = first.transform.TransformPoint(first.offset + Vector2.up * first.size.y * .5f).y;
+                CreateStoryPoints(course, body, ground);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The course story points could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateStoryPoints(GameObject course, Rigidbody2D body, float ground)
+        {
+            const string liraPath = Root + "Art/UI/Adventure/V2/lira-platformer.png";
+            var importer = AssetImporter.GetAtPath(liraPath) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The Lira sprite is missing.");
+            if (importer.spriteImportMode != SpriteImportMode.Single || importer.textureCompression != TextureImporterCompression.Uncompressed ||
+                !importer.mipmapEnabled || importer.filterMode != FilterMode.Trilinear)
+            {
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.SaveAndReimport();
+            }
+            var lira = AssetDatabase.LoadAssetAtPath<Sprite>(liraPath);
+            if (lira == null) throw new InvalidOperationException("The Lira sprite could not be loaded.");
+            float liraScale = 1.8f / lira.bounds.size.y;
+            Scenery("Lira", course.transform, lira,
+                new Vector3(8.6f, ground + lira.bounds.extents.y * liraScale, 0f),
+                new Vector3(liraScale, liraScale, 1f), 4);
+            var entry = StoryPoint("Entry Story", course.transform, body, "arrival", -2.5f, ground);
+            var keeper = StoryPoint("Keeper Story", course.transform, body, "keeper", 8.1f, ground);
+            var view = new SerializedObject(course.AddComponent<PlatformerAdventureView>());
+            view.FindProperty("_controls").objectReferenceValue = course.GetComponentInChildren<PlatformerTouchControls>(true);
+            var points = view.FindProperty("_storyPoints");
+            points.arraySize = 2;
+            points.GetArrayElementAtIndex(0).objectReferenceValue = entry;
+            points.GetArrayElementAtIndex(1).objectReferenceValue = keeper;
+            view.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static PlatformerStoryPoint StoryPoint(string name, Transform parent, Rigidbody2D player, string location, float x, float ground)
+        {
+            var go = new GameObject(name, typeof(BoxCollider2D), typeof(PlatformerStoryPoint));
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = new Vector3(x, ground + 1f, 0f);
+            var collider = go.GetComponent<BoxCollider2D>();
+            collider.isTrigger = true;
+            collider.size = new Vector2(1.4f, 2.2f);
+            var point = go.GetComponent<PlatformerStoryPoint>();
+            var fields = new SerializedObject(point);
+            fields.FindProperty("_player").objectReferenceValue = player;
+            fields.FindProperty("_worldId").stringValue = "verdant-reach";
+            fields.FindProperty("_locationId").stringValue = location;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return point;
         }
 
         private static T Required<T>(string path) where T : UnityEngine.Object =>
