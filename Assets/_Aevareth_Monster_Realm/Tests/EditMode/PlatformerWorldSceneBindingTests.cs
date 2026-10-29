@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(new SerializedObject(course).FindProperty("_owner").objectReferenceValue, Is.EqualTo(owner));
                 Assert.That(new SerializedObject(course).FindProperty("_controls").objectReferenceValue, Is.Not.Null);
                 var points = new SerializedObject(course).FindProperty("_storyPoints");
-                Assert.That(points.arraySize, Is.EqualTo(17));
+                Assert.That(points.arraySize, Is.EqualTo(29));
                 for (int i = 0; i < points.arraySize; i++)
                     Assert.That(points.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
             }

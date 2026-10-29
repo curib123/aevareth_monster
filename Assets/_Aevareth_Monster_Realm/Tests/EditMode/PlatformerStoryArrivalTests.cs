@@ -91,7 +91,7 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("route-a")]
         [TestCase("route-b")]
-        public void AuthoredRangerRouteSupportsBothOriginalFirstRoadChoices(string routeChoice)
+        public void AuthoredRangerAndWillowRoutesSupportBothOriginalFirstRoadChoices(string routeChoice)
         {
             const string root = "Assets/_Aevareth_Monster_Realm";
             var catalog = RealmAdventureCatalog.Load();
@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
             var chapter = catalog.Chapters.Single(c => c.MapId == _map.Id);
             float previousX = float.NegativeInfinity;
-            foreach (var id in chapter.MainActivityIds.Take(10))
+            foreach (var id in chapter.MainActivityIds.Take(18))
             {
                 var activity = catalog.FindActivity(id);
                 var point = points.Single(p => p.Matches(_map.Id, activity.NodeId));
@@ -123,7 +123,8 @@ namespace Aevareth.Tests.EditMode
                 string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
                 if (trial != null)
                 {
-                    string trialId = "adv-verdant-reach-act-ranger-network-trial-" + trial;
+                    string section = id.Contains("-ranger-network-") ? "ranger-network" : "willow-refuge";
+                    string trialId = "adv-verdant-reach-act-" + section + "-trial-" + trial;
                     foreach (string stop in new[] { trialId + "-camp", trialId })
                     {
                         var trialPoint = points.Single(p => p.Matches(_map.Id, stop));

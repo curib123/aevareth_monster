@@ -550,6 +550,79 @@ namespace Aevareth.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(path) ?? throw new InvalidOperationException("The world decoration could not be loaded: " + file);
         }
 
+        [MenuItem("Tools/Aevareth/Extend Verdant Willow Refuge")]
+        public static void ExtendWillowRefuge()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring Willow Refuge.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring Willow Refuge.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platform 10") != null || course.transform.Find("Willow Witness Story") != null)
+                    throw new InvalidOperationException("Willow Refuge already exists; edit it in the Inspector.");
+                CreateWillowRefuge(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Willow Refuge section could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateWillowRefuge(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            for (int i = 9; i < 15; i++)
+            {
+                var next = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, course.scene);
+                next.name = "Platform " + (i + 1);
+                next.transform.SetParent(course.transform, false);
+                next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+            }
+            var refuge = ImportWorldDecoration("willow-refuge.png");
+            var shelter = ImportWorldDecoration("ranger-camp.png");
+            var marker = ImportWorldDecoration("ranger-trial-marker.png");
+            string[] names = { "Witness", "Record", "Approach", "Mechanism", "Trial A Camp", "Trial A", "Dispute", "Action", "Balance", "Trial B Camp", "Trial B", "Conclusion" };
+            string[] suffixes = { "witness", "record", "approach", "mechanism", "trial-a-camp", "trial-a", "dispute", "action", "balance", "trial-b-camp", "trial-b", "conclusion" };
+            float[] positions = { 77.7f, 83.4f, 87.2f, 92.9f, 96.7f, 102.4f, 106.2f, 111.9f, 115.7f, 121.4f, 125.2f, 130.9f };
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            for (int i = 0; i < names.Length; i++)
+            {
+                var point = StoryPoint("Willow " + names[i] + " Story", course.transform, body,
+                    "adv-verdant-reach-act-willow-refuge-" + suffixes[i], positions[i], ground);
+                var checkpoint = new GameObject("Willow " + names[i] + " Checkpoint").transform;
+                checkpoint.SetParent(course.transform, false);
+                checkpoint.localPosition = new Vector3(positions[i] - 1.3f, ground + .03f, 0f);
+                ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+                points.InsertArrayElementAtIndex(16 + i);
+                points.GetArrayElementAtIndex(16 + i).objectReferenceValue = point;
+                Sprite art = i == 0 || i == 3 || i == 11 ? refuge : i == 4 || i == 9 ? shelter : i == 5 || i == 10 ? marker : null;
+                if (art != null)
+                {
+                    float scale = (art == refuge ? 2.5f : 1.8f) / art.bounds.size.y;
+                    Scenery("Willow Refuge " + names[i], course.transform, art,
+                        new Vector3(positions[i] + .5f, ground + art.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+                }
+            }
+            view.ApplyModifiedPropertiesWithoutUndo();
+            course.transform.Find("Fernbrook Story").localPosition = new Vector3(134.7f, ground + 1f, 0f);
+            course.transform.Find("Fernbrook Checkpoint").localPosition = new Vector3(136.1f, ground + .03f, 0f);
+            var waypoint = course.transform.Find("Fernbrook Waymarker");
+            waypoint.localPosition = new Vector3(135.2f, waypoint.localPosition.y, waypoint.localPosition.z);
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax = 137.1f; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+            var parallax = new SerializedObject(course.GetComponent<PlatformerParallax>());
+            AddMirroredLayer(course, parallax.FindProperty("_layers"), "Forest Canopy", "Forest Canopy Extension 3", 3f, true, new Vector2(.3f, .15f), 10);
+            parallax.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void MoveStoryPoint(GameObject course, string name, float x)
         {
             var point = course.transform.Find(name);
@@ -658,6 +731,7 @@ namespace Aevareth.Editor
             CreateRangerEvidence(course, body, ground);
             CreateRangerInvestigation(course);
             CreateRangerTrials(course);
+            CreateWillowRefuge(course);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)

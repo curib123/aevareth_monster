@@ -224,7 +224,7 @@ namespace Aevareth.Tests.PlayMode
                 var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
                     (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
                     (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 36f, Name: "ranger-route"),
-                    (Height: 960, X: 77f, Name: "fernbrook") };
+                    (Height: 960, X: 93f, Name: "willow"), (Height: 960, X: 134f, Name: "fernbrook") };
                 foreach (var shot in shots)
                 {
                     int height = shot.Height;
