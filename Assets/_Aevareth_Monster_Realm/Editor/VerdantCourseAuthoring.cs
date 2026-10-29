@@ -326,6 +326,264 @@ namespace Aevareth.Editor
             view.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Extend Verdant Ranger Investigation")]
+        public static void ExtendRangerInvestigation()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the ranger investigation.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the ranger investigation.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platform 4") != null || course.transform.Find("Ranger Witness Story") != null)
+                    throw new InvalidOperationException("The ranger investigation already exists; edit it in the Inspector.");
+                CreateRangerInvestigation(course);
+                CreateRangerTrials(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The ranger investigation could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateRangerInvestigation(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+            for (int i = 3; i < 7; i++)
+            {
+                var next = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, course.scene);
+                next.name = "Platform " + (i + 1);
+                next.transform.SetParent(course.transform, false);
+                next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+            }
+            const string path = Root + "Art/Worlds/Platformer/ranger-signal-post.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The ranger signal post is missing.");
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
+                !importer.mipmapEnabled || importer.filterMode != FilterMode.Trilinear || !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+            var signal = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (signal == null) throw new InvalidOperationException("The ranger signal post could not be loaded.");
+            string[] names = { "Witness", "Record", "Approach", "Mechanism", "Dispute", "Action", "Balance", "Conclusion" };
+            string[] suffixes = { "witness", "record", "approach", "mechanism", "dispute", "action", "balance", "conclusion" };
+            float[] positions = { 17.3f, 21.1f, 26.4f, 30.2f, 35.9f, 39.7f, 45.4f, 49.2f };
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            var respawn = course.GetComponent<PlatformerRespawn>();
+            for (int i = 0; i < names.Length; i++)
+            {
+                var point = StoryPoint("Ranger " + names[i] + " Story", course.transform, body,
+                    "adv-verdant-reach-act-ranger-network-" + suffixes[i], positions[i], ground);
+                var checkpoint = new GameObject("Ranger " + names[i] + " Checkpoint").transform;
+                checkpoint.SetParent(course.transform, false);
+                checkpoint.localPosition = new Vector3(positions[i] - 1.3f, ground + .03f, 0f);
+                ConfigureCheckpoint(point, checkpoint, respawn);
+                points.InsertArrayElementAtIndex(3 + i);
+                points.GetArrayElementAtIndex(3 + i).objectReferenceValue = point;
+                if (i % 2 == 0)
+                {
+                    float scale = 2f / signal.bounds.size.y;
+                    Scenery("Ranger Signal " + names[i], course.transform, signal,
+                        new Vector3(positions[i] + .5f, ground + signal.bounds.extents.y * scale, 0f),
+                        new Vector3(scale, scale, 1f), 2);
+                }
+            }
+            var choice = StoryPoint("First Road Choice Story", course.transform, body, "trail-keeper-path-brook-2", 55f, ground);
+            var choiceCheckpoint = new GameObject("First Road Choice Checkpoint").transform;
+            choiceCheckpoint.SetParent(course.transform, false);
+            choiceCheckpoint.localPosition = new Vector3(53.7f, ground + .03f, 0f);
+            ConfigureCheckpoint(choice, choiceCheckpoint, respawn);
+            points.InsertArrayElementAtIndex(11);
+            points.GetArrayElementAtIndex(11).objectReferenceValue = choice;
+            view.ApplyModifiedPropertiesWithoutUndo();
+            course.transform.Find("Fernbrook Story").localPosition = new Vector3(58.5f, ground + 1f, 0f);
+            course.transform.Find("Fernbrook Checkpoint").localPosition = new Vector3(60f, ground + .03f, 0f);
+            var marker = course.transform.Find("Fernbrook Waymarker");
+            marker.localPosition = new Vector3(59.1f, marker.localPosition.y, marker.localPosition.z);
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax = 61.1f; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+            var canopy = course.transform.Find("Forest Canopy");
+            var canopySprite = canopy.GetComponent<SpriteRenderer>().sprite;
+            var mirror = Scenery("Forest Canopy Extension", course.transform, canopySprite,
+                canopy.localPosition + Vector3.right * (canopySprite.bounds.size.x * canopy.localScale.x), canopy.localScale, 10);
+            mirror.GetComponent<SpriteRenderer>().flipX = true;
+            var parallax = new SerializedObject(course.GetComponent<PlatformerParallax>());
+            var layers = parallax.FindProperty("_layers");
+            layers.InsertArrayElementAtIndex(layers.arraySize);
+            var extension = layers.GetArrayElementAtIndex(layers.arraySize - 1);
+            extension.FindPropertyRelative("Transform").objectReferenceValue = mirror;
+            extension.FindPropertyRelative("Factor").vector2Value = new Vector2(.3f, .15f);
+            parallax.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [MenuItem("Tools/Aevareth/Add Ranger Trial Encounters")]
+        public static void AddRangerTrials()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring ranger trials.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring ranger trials.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platform 8") != null || course.transform.Find("Ranger Trial A Story") != null)
+                    throw new InvalidOperationException("The ranger trials already exist; edit them in the Inspector.");
+                CreateRangerTrials(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The ranger trials could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateRangerTrials(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var existing = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = existing.transform.TransformPoint(existing.offset + Vector2.up * existing.size.y * .5f).y;
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            for (int i = 7; i < 9; i++)
+            {
+                var next = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, course.scene);
+                next.name = "Platform " + (i + 1);
+                next.transform.SetParent(course.transform, false);
+                next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+            }
+            MoveStoryPoint(course, "Ranger Dispute Story", 45.4f);
+            MoveStoryPoint(course, "Ranger Action Story", 49.2f);
+            MoveStoryPoint(course, "Ranger Balance Story", 54.9f);
+            MoveStoryPoint(course, "Ranger Conclusion Story", 68.2f);
+            MoveStoryPoint(course, "First Road Choice Story", 73.9f);
+            var disputeSignal = course.transform.Find("Ranger Signal Dispute");
+            disputeSignal.localPosition = new Vector3(45.9f, disputeSignal.localPosition.y, disputeSignal.localPosition.z);
+            var balanceSignal = course.transform.Find("Ranger Signal Balance");
+            balanceSignal.localPosition = new Vector3(55.4f, balanceSignal.localPosition.y, balanceSignal.localPosition.z);
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            AddRangerTrialPoint(course, body, ground, points, 7, "Ranger Trial A Camp", "trial-a-camp", 35.9f);
+            AddRangerTrialPoint(course, body, ground, points, 8, "Ranger Trial A", "trial-a", 39.7f);
+            AddRangerTrialPoint(course, body, ground, points, 12, "Ranger Trial B Camp", "trial-b-camp", 58.7f);
+            AddRangerTrialPoint(course, body, ground, points, 13, "Ranger Trial B", "trial-b", 64.4f);
+            view.ApplyModifiedPropertiesWithoutUndo();
+            course.transform.Find("Fernbrook Story").localPosition = new Vector3(77.4f, ground + 1f, 0f);
+            course.transform.Find("Fernbrook Checkpoint").localPosition = new Vector3(79f, ground + .03f, 0f);
+            var marker = course.transform.Find("Fernbrook Waymarker");
+            marker.localPosition = new Vector3(78f, marker.localPosition.y, marker.localPosition.z);
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax = 80.1f; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+            var parallax = new SerializedObject(course.GetComponent<PlatformerParallax>());
+            var layers = parallax.FindProperty("_layers");
+            AddMirroredLayer(course, layers, "Forest Canopy", "Forest Canopy Extension 2", 2f, false, new Vector2(.3f, .15f), 10);
+            AddMirroredLayer(course, layers, "Distant Valley", "Distant Valley Extension", 1f, true, new Vector2(.8f, .5f), -10);
+            parallax.ApplyModifiedPropertiesWithoutUndo();
+            CreateRangerTrialDecorations(course, ground);
+        }
+
+        [MenuItem("Tools/Aevareth/Add Ranger Trial Decorations")]
+        public static void AddRangerTrialDecorations()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring ranger trial decorations.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring ranger trial decorations.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Ranger Trial A Shelter") != null || course.transform.Find("Ranger Trial A Marker") != null ||
+                    course.transform.Find("Ranger Trial B Shelter") != null || course.transform.Find("Ranger Trial B Marker") != null)
+                    throw new InvalidOperationException("The ranger trial decorations already exist; edit them in the Inspector.");
+                var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+                float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+                CreateRangerTrialDecorations(course, ground);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The ranger trial decorations could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateRangerTrialDecorations(GameObject course, float ground)
+        {
+            var shelter = ImportWorldDecoration("ranger-camp.png");
+            var marker = ImportWorldDecoration("ranger-trial-marker.png");
+            foreach (var item in new[] { ("Ranger Trial A Shelter", shelter, 36.2f, 2f),
+                ("Ranger Trial A Marker", marker, 40.2f, 1.7f), ("Ranger Trial B Shelter", shelter, 59f, 2f),
+                ("Ranger Trial B Marker", marker, 64.9f, 1.7f) })
+            {
+                float scale = item.Item4 / item.Item2.bounds.size.y;
+                Scenery(item.Item1, course.transform, item.Item2,
+                    new Vector3(item.Item3, ground + item.Item2.bounds.extents.y * scale, 0f),
+                    new Vector3(scale, scale, 1f), 2);
+            }
+        }
+
+        private static Sprite ImportWorldDecoration(string file)
+        {
+            string path = Root + "Art/Worlds/Platformer/" + file;
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The world decoration is missing: " + file);
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
+                !importer.mipmapEnabled || importer.filterMode != FilterMode.Trilinear || !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path) ?? throw new InvalidOperationException("The world decoration could not be loaded: " + file);
+        }
+
+        private static void MoveStoryPoint(GameObject course, string name, float x)
+        {
+            var point = course.transform.Find(name);
+            point.localPosition = new Vector3(x, point.localPosition.y, point.localPosition.z);
+            var checkpoint = (Transform)new SerializedObject(point.GetComponent<PlatformerStoryPoint>()).FindProperty("_checkpoint").objectReferenceValue;
+            checkpoint.localPosition = new Vector3(x - 1.3f, checkpoint.localPosition.y, checkpoint.localPosition.z);
+        }
+
+        private static void AddRangerTrialPoint(GameObject course, Rigidbody2D body, float ground, SerializedProperty points,
+            int index, string name, string suffix, float x)
+        {
+            var point = StoryPoint(name + " Story", course.transform, body, "adv-verdant-reach-act-ranger-network-" + suffix, x, ground);
+            var checkpoint = new GameObject(name + " Checkpoint").transform;
+            checkpoint.SetParent(course.transform, false);
+            checkpoint.localPosition = new Vector3(x - 1.3f, ground + .03f, 0f);
+            ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+            points.InsertArrayElementAtIndex(index);
+            points.GetArrayElementAtIndex(index).objectReferenceValue = point;
+        }
+
+        private static void AddMirroredLayer(GameObject course, SerializedProperty layers, string sourceName,
+            string name, float widths, bool flip, Vector2 factor, int order)
+        {
+            var source = course.transform.Find(sourceName);
+            var sprite = source.GetComponent<SpriteRenderer>().sprite;
+            var layer = Scenery(name, course.transform, sprite,
+                source.localPosition + Vector3.right * (sprite.bounds.size.x * source.localScale.x * widths), source.localScale, order);
+            layer.GetComponent<SpriteRenderer>().flipX = flip;
+            layers.InsertArrayElementAtIndex(layers.arraySize);
+            var entry = layers.GetArrayElementAtIndex(layers.arraySize - 1);
+            entry.FindPropertyRelative("Transform").objectReferenceValue = layer;
+            entry.FindPropertyRelative("Factor").vector2Value = factor;
+        }
+
         private static void CreateFeedback(GameObject course)
         {
             var parent = course.transform.Find("Platformer HUD/Safe Controls");
@@ -398,6 +656,8 @@ namespace Aevareth.Editor
             view.ApplyModifiedPropertiesWithoutUndo();
             CreateFernbrook(course, body, ground);
             CreateRangerEvidence(course, body, ground);
+            CreateRangerInvestigation(course);
+            CreateRangerTrials(course);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)

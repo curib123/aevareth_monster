@@ -89,6 +89,58 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase("route-a")]
+        [TestCase("route-b")]
+        public void AuthoredRangerRouteSupportsBothOriginalFirstRoadChoices(string routeChoice)
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm";
+            var catalog = RealmAdventureCatalog.Load();
+            var commerce = CommerceCatalog.Load();
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "/Data/Adventure/Monsters" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            Assert.That(_session.TryInitializeAdventure(catalog, commerce, "leafkit", monsters), Is.True, _session.LastError);
+            Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+            Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
+            Assert.That(_session.ArriveAtNode(), Is.True);
+            Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(n => n.Id == "keeper")), Is.True);
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "/Prefabs/VerdantCourse.prefab");
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var chapter = catalog.Chapters.Single(c => c.MapId == _map.Id);
+            float previousX = float.NegativeInfinity;
+            foreach (var id in chapter.MainActivityIds.Take(10))
+            {
+                var activity = catalog.FindActivity(id);
+                var point = points.Single(p => p.Matches(_map.Id, activity.NodeId));
+                Assert.That(point.transform.localPosition.x, Is.GreaterThan(previousX), id);
+                previousX = point.transform.localPosition.x;
+                Assert.That(_session.TryBeginPlatformerTravel(_map, activity.NodeId), Is.True, _session.LastError);
+                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                Assert.That(_session.GetAdventureActivity(_map, _map.Nodes.Single(n => n.Id == activity.NodeId)), Is.Not.Null);
+                var choice = activity.Choices.FirstOrDefault(c => c.Id == routeChoice && c.Correct && c.RequiredFlags.All(_session.Progress.HasStoryFlag)) ??
+                    activity.Choices.First(c => c.Correct && c.RequiredFlags.All(_session.Progress.HasStoryFlag));
+                Assert.That(_session.TryResolveAdventureActivity(catalog, activity.Id, choice.Id, "leafkit", monsters, System.Guid.NewGuid().ToString("N")), Is.True, id + ": " + _session.LastError);
+                Assert.That(_session.IsAdventureComplete(id), Is.True);
+                string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
+                if (trial != null)
+                {
+                    string trialId = "adv-verdant-reach-act-ranger-network-trial-" + trial;
+                    foreach (string stop in new[] { trialId + "-camp", trialId })
+                    {
+                        var trialPoint = points.Single(p => p.Matches(_map.Id, stop));
+                        Assert.That(trialPoint.transform.localPosition.x, Is.GreaterThan(previousX), stop);
+                        previousX = trialPoint.transform.localPosition.x;
+                        Assert.That(_session.TryBeginPlatformerTravel(_map, stop), Is.True, stop + ": " + _session.LastError);
+                        Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                    }
+                    Assert.That(_session.VisitNode(_map, trialId, 19), Is.EqualTo(NodeVisitResult.Battle));
+                    Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
+                    Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
+                }
+            }
+            Assert.That(_session.Progress.HasStoryFlag("adventure-choice-verdant-reach-main-2-" + routeChoice), Is.True);
+            Assert.That(_session.CanReachPlatformerLocation(_map, _map.Nodes.Single(n => n.Id == "path-brook"), out _), Is.True);
+        }
+
         [Test]
         public void PhysicalArrivalDoesNotRequireAnObsoleteMapEdge()
         {

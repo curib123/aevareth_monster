@@ -223,7 +223,8 @@ namespace Aevareth.Tests.PlayMode
                 canvas.scaleFactor = .5f;
                 var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
                     (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
-                    (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 18f, Name: "fernbrook") };
+                    (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 36f, Name: "ranger-route"),
+                    (Height: 960, X: 77f, Name: "fernbrook") };
                 foreach (var shot in shots)
                 {
                     int height = shot.Height;
@@ -297,7 +298,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator TouchControlsMoveThePlayerAcrossTheFirstGap()
+        public IEnumerator TouchControlsMoveThePlayerAcrossEveryAuthoredGap()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
             Assert.That(prefab, Is.Not.Null);
@@ -313,20 +314,23 @@ namespace Aevareth.Tests.PlayMode
                 var pointer = new PointerEventData(events) { pointerId = 1 };
                 var jumpPointer = new PointerEventData(events) { pointerId = 2 };
                 Physics2D.SyncTransforms();
-                body.position = new Vector2(platforms[0].bounds.max.x - 1.1f, platforms[0].bounds.max.y + .02f);
-                body.linearVelocity = Vector2.zero;
-                Physics2D.SyncTransforms();
-                for (int i = 0; i < 6; i++) yield return new WaitForFixedUpdate();
-                right.OnPointerDown(pointer);
-                jump.OnPointerDown(jumpPointer);
-                yield return null;
-                for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
-                right.OnPointerUp(pointer);
-                jump.OnPointerUp(jumpPointer);
-                yield return null;
-                for (int i = 0; i < 15; i++) yield return new WaitForFixedUpdate();
-                Assert.That(body.position.x, Is.GreaterThan(platforms[1].bounds.min.x));
-                Assert.That(body.position.y, Is.EqualTo(platforms[1].bounds.max.y).Within(.1f));
+                for (int gap = 0; gap < platforms.Length - 1; gap++)
+                {
+                    body.position = new Vector2(platforms[gap].bounds.max.x - 1.1f, platforms[gap].bounds.max.y + .02f);
+                    body.linearVelocity = Vector2.zero;
+                    Physics2D.SyncTransforms();
+                    for (int i = 0; i < 6; i++) yield return new WaitForFixedUpdate();
+                    right.OnPointerDown(pointer);
+                    jump.OnPointerDown(jumpPointer);
+                    yield return null;
+                    for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
+                    right.OnPointerUp(pointer);
+                    jump.OnPointerUp(jumpPointer);
+                    yield return null;
+                    for (int i = 0; i < 15; i++) yield return new WaitForFixedUpdate();
+                    Assert.That(body.position.x, Is.GreaterThan(platforms[gap + 1].bounds.min.x), "Gap " + gap);
+                    Assert.That(body.position.y, Is.EqualTo(platforms[gap + 1].bounds.max.y).Within(.1f), "Gap " + gap);
+                }
             }
             finally { Object.Destroy(course); Object.Destroy(events.gameObject); }
         }
