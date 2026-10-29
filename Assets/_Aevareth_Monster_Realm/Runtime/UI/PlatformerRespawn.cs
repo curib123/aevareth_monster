@@ -6,6 +6,7 @@ namespace Aevareth.UI
     public sealed class PlatformerRespawn : MonoBehaviour
     {
         [SerializeField] private Rigidbody2D _player;
+        [SerializeField] private PlatformerTouchControls _controls;
         [SerializeField] private Transform _spawn;
         [SerializeField] private float _fallHeight = -5f;
 
@@ -17,6 +18,7 @@ namespace Aevareth.UI
         public bool ReturnToCheckpoint()
         {
             if (_player == null || _spawn == null) return false;
+            if (_controls != null) _controls.CancelHeldInput();
             _player.linearVelocity = Vector2.zero;
             _player.angularVelocity = 0f;
             _player.position = _spawn.position;

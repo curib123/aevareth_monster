@@ -50,6 +50,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(respawn, Is.Not.Null);
             var respawnFields = new SerializedObject(respawn);
             Assert.That(respawnFields.FindProperty("_player").objectReferenceValue, Is.EqualTo(motor.GetComponent<Rigidbody2D>()));
+            Assert.That(respawnFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(respawnFields.FindProperty("_spawn").objectReferenceValue, Is.Not.Null);
             Assert.That(prefab.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null);
             Assert.That(prefab.GetComponentsInChildren<BoxCollider2D>(true).Count(), Is.GreaterThanOrEqualTo(3));

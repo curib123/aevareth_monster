@@ -574,6 +574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerRespawn
   _player: {fileID: 5222423993139115301}
+  _controls: {fileID: 7508718033454428314}
   _spawn: {fileID: 3736194722130672372}
   _fallHeight: -5
 --- !u!114 &2754772347860227595

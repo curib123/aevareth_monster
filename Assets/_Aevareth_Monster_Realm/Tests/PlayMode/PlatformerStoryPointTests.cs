@@ -4,6 +4,7 @@ using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -48,11 +49,23 @@ namespace Aevareth.Tests.PlayMode
             var body = player.AddComponent<Rigidbody2D>();
             body.gravityScale = 0f;
             player.AddComponent<BoxCollider2D>();
+            var motor = player.AddComponent<PlatformerMotor>();
+            var controlsObject = new GameObject("Controls");
+            controlsObject.SetActive(false);
+            var controls = controlsObject.AddComponent<PlatformerTouchControls>();
+            var right = new GameObject("Right").AddComponent<PlatformerTouchButton>();
+            right.transform.SetParent(controlsObject.transform);
+            Set(controls, "_motor", motor);
+            Set(controls, "_right", right);
+            controlsObject.SetActive(true);
+            var events = new GameObject("EventSystem").AddComponent<EventSystem>();
+            var pointer = new PointerEventData(events) { pointerId = 1 };
             var recovery = new GameObject("Recovery");
             recovery.SetActive(false);
             var respawn = recovery.AddComponent<PlatformerRespawn>();
             Set(respawn, "_player", body);
             Set(respawn, "_spawn", checkpoint);
+            Set(respawn, "_controls", controls);
             recovery.SetActive(true);
             var point = new GameObject("Locked story point");
             point.SetActive(false);
@@ -66,6 +79,10 @@ namespace Aevareth.Tests.PlayMode
             point.SetActive(true);
             try
             {
+                right.OnPointerDown(pointer);
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
                 body.position = Vector2.zero;
                 Physics2D.SyncTransforms();
                 yield return new WaitForFixedUpdate();
@@ -76,12 +93,22 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(feedback.GetComponent<Text>().text, Is.Not.Empty);
                 Assert.That(notice.activeSelf, Is.True);
                 Assert.That(notice.GetComponent<Text>().text, Is.EqualTo(feedback.GetComponent<Text>().text));
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(right.IsPressed, Is.False, "A touch held through the gate must not keep moving the player.");
+                Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
+                right.OnPointerUp(pointer);
+                right.OnPointerDown(pointer);
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f), "Movement should resume after a fresh press.");
             }
             finally
             {
                 Object.Destroy(point); Object.Destroy(recovery); Object.Destroy(player); Object.Destroy(checkpoint.gameObject);
                 Object.Destroy(feedback); Object.Destroy(ownerObject); Object.Destroy(map);
                 Object.Destroy(viewObject);
+                Object.Destroy(controlsObject); Object.Destroy(events.gameObject);
             }
         }
 

@@ -9,9 +9,16 @@ namespace Aevareth.UI
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private PlatformerMotor _motor;
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
-        private bool _focused = true, _blocked;
+        private bool _focused = true, _blocked, _waitForKeyboardRelease;
         private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
         public void BindOwner(WorldMapScreen owner) => _owner = owner;
+
+        public void CancelHeldInput()
+        {
+            ClearButtons();
+            _waitForKeyboardRelease = true;
+            if (_motor != null) _motor.ClearInput();
+        }
 
         private void OnEnable()
         {
@@ -47,12 +54,16 @@ namespace Aevareth.UI
             }
             if (_blocked) return;
             var keyboard = Keyboard.current;
+            bool keyboardHeld = keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed ||
+                keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed || keyboard.upArrowKey.isPressed);
+            if (_waitForKeyboardRelease && !keyboardHeld) _waitForKeyboardRelease = false;
+            bool keyboardEnabled = !_waitForKeyboardRelease && keyboard != null;
             bool left = _focused && ((_left != null && _left.IsPressed) ||
-                (keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
+                (keyboardEnabled && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
             bool right = _focused && ((_right != null && _right.IsPressed) ||
-                (keyboard != null && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed)));
+                (keyboardEnabled && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed)));
             _motor.SetMove((right ? 1f : 0f) - (left ? 1f : 0f));
-            if (_focused && keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
+            if (_focused && keyboardEnabled && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
                 _motor.RequestJump();
         }
 

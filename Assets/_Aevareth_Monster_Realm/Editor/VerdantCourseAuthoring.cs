@@ -90,6 +90,7 @@ namespace Aevareth.Editor
                 respawn.FindProperty("_fallHeight").floatValue = -5f;
                 respawn.ApplyModifiedPropertiesWithoutUndo();
                 CreateControls(course.transform, motor, buttonArt);
+                ConfigureRespawnControls(course);
                 CreateStoryPoints(course, body, ground);
                 CreateFeedback(course);
                 course.SetActive(true);
@@ -179,6 +180,37 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The course feedback could not be saved.");
             }
             finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        [MenuItem("Tools/Aevareth/Bind Verdant Respawn Controls")]
+        public static void BindRespawnControls()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before binding respawn controls.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before binding respawn controls.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var respawn = course.GetComponent<PlatformerRespawn>();
+                if (respawn == null || new SerializedObject(respawn).FindProperty("_controls").objectReferenceValue != null)
+                    throw new InvalidOperationException("The respawn is missing or already has controls; edit it in the Inspector.");
+                ConfigureRespawnControls(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The respawn controls could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void ConfigureRespawnControls(GameObject course)
+        {
+            var respawn = course.GetComponent<PlatformerRespawn>();
+            var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
+            if (respawn == null || controls == null) throw new InvalidOperationException("The course respawn or controls are missing.");
+            var fields = new SerializedObject(respawn);
+            fields.FindProperty("_controls").objectReferenceValue = controls;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void CreateFeedback(GameObject course)

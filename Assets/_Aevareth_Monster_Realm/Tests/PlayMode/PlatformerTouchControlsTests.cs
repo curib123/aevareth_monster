@@ -4,12 +4,57 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 
 namespace Aevareth.Tests.PlayMode
 {
     public sealed class PlatformerTouchControlsTests
     {
+        [Test]
+        public void CancelHeldInputWaitsForKeyboardReleaseBeforeMovingAgain()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var player = new GameObject("Player");
+            var body = player.AddComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            var motor = player.AddComponent<PlatformerMotor>();
+            var controlsObject = new GameObject("Controls");
+            controlsObject.SetActive(false);
+            var controls = controlsObject.AddComponent<PlatformerTouchControls>();
+            Set(controls, "_motor", motor);
+            controlsObject.SetActive(true);
+            try
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D));
+                InputSystem.Update();
+                Assert.That(Keyboard.current, Is.EqualTo(keyboard));
+                Assert.That(keyboard.dKey.isPressed, Is.True, "The synthetic keyboard must receive the press.");
+                controls.SendMessage("Update");
+                motor.SendMessage("FixedUpdate");
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
+                controls.CancelHeldInput();
+                controls.SendMessage("Update");
+                motor.SendMessage("FixedUpdate");
+                Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                InputSystem.Update();
+                controls.SendMessage("Update");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D));
+                InputSystem.Update();
+                controls.SendMessage("Update");
+                motor.SendMessage("FixedUpdate");
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+                Object.Destroy(controlsObject);
+                Object.Destroy(player);
+            }
+        }
+
         [UnityTest]
         public IEnumerator ReleasingOneDirectionKeepsTheOtherHeldAndDisablingStopsMovement()
         {

@@ -29,6 +29,11 @@ namespace Aevareth.UI
         {
             _inputEnabled = enabled;
             if (enabled) return;
+            ClearInput();
+        }
+
+        public void ClearInput()
+        {
             _move = 0f;
             _jumpRequested = false;
             StopHorizontal();
