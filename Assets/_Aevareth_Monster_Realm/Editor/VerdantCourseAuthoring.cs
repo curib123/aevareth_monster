@@ -1,0 +1,178 @@
+﻿using System;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Authors one Verdant traversal prefab without changing any open scene.</summary>
+    public static class VerdantCourseAuthoring
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        private const string Output = Root + "Prefabs/VerdantCourse.prefab";
+
+        [MenuItem("Tools/Aevareth/Author Verdant Course Prefab")]
+        public static void Author()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the course.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the course.");
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(Output) != null)
+                throw new InvalidOperationException("The course already exists; edit it in the Inspector.");
+            var playerAsset = Required<GameObject>("Prefabs/PlatformerPlayer.prefab");
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            var distant = Required<Sprite>("Art/Worlds/Platformer/verdant-reach-distant.png");
+            var canopy = Required<Sprite>("Art/Worlds/Platformer/verdant-reach-canopy.png");
+            var buttonArt = Required<Sprite>("Art/UI/Generated/Buttons/button_round.png");
+
+            var preview = EditorSceneManager.NewPreviewScene();
+            GameObject course = null;
+            try
+            {
+                course = new GameObject("Verdant Course");
+                SceneManager.MoveGameObjectToScene(course, preview);
+                course.SetActive(false);
+                BoxCollider2D first = null;
+                for (int i = 0; i < 3; i++)
+                {
+                    var platform = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, preview);
+                    platform.name = "Platform " + (i + 1);
+                    platform.transform.SetParent(course.transform, false);
+                    platform.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+                    if (i == 0) first = platform.GetComponent<BoxCollider2D>();
+                }
+                float ground = first.transform.TransformPoint(first.offset + Vector2.up * first.size.y * .5f).y;
+                var spawn = new GameObject("Entry Spawn").transform;
+                spawn.SetParent(course.transform, false);
+                spawn.localPosition = new Vector3(-2.5f, ground + .03f, 0f);
+                var player = (GameObject)PrefabUtility.InstantiatePrefab(playerAsset, preview);
+                player.name = "Adventurer";
+                player.transform.SetParent(course.transform, false);
+                player.transform.localPosition = spawn.localPosition;
+                var motor = player.GetComponent<PlatformerMotor>();
+                var body = player.GetComponent<Rigidbody2D>();
+
+                var cameraObject = new GameObject("Platformer Camera", typeof(Camera), typeof(PlatformerCamera));
+                cameraObject.transform.SetParent(course.transform, false);
+                cameraObject.transform.localPosition = new Vector3(0f, 2f, -10f);
+                var camera = cameraObject.GetComponent<Camera>();
+                camera.orthographic = true;
+                camera.orthographicSize = 5.5f;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color(.38f, .68f, .78f);
+                var follow = new SerializedObject(cameraObject.GetComponent<PlatformerCamera>());
+                follow.FindProperty("_target").objectReferenceValue = player.transform;
+                follow.FindProperty("_offset").vector2Value = new Vector2(0f, 2f);
+                follow.FindProperty("_bounds").rectValue = new Rect(-4.4f, -5.5f, 27.8f, 14f);
+                follow.ApplyModifiedPropertiesWithoutUndo();
+
+                var farLayer = Scenery("Distant Valley", course.transform, distant, new Vector3(0f, 1.5f, 1f), new Vector3(1.8f, 1.8f, 1f), -10);
+                var canopyLayer = Scenery("Forest Canopy", course.transform, canopy, new Vector3(0f, 8f, 0f), new Vector3(2f, .8f, 1f), 10);
+                var parallax = course.AddComponent<PlatformerParallax>();
+                var parallaxFields = new SerializedObject(parallax);
+                parallaxFields.FindProperty("_camera").objectReferenceValue = cameraObject.transform;
+                var layers = parallaxFields.FindProperty("_layers");
+                layers.arraySize = 2;
+                layers.GetArrayElementAtIndex(0).FindPropertyRelative("Transform").objectReferenceValue = farLayer;
+                layers.GetArrayElementAtIndex(0).FindPropertyRelative("Factor").vector2Value = new Vector2(.8f, .5f);
+                layers.GetArrayElementAtIndex(1).FindPropertyRelative("Transform").objectReferenceValue = canopyLayer;
+                layers.GetArrayElementAtIndex(1).FindPropertyRelative("Factor").vector2Value = new Vector2(.3f, .15f);
+                parallaxFields.ApplyModifiedPropertiesWithoutUndo();
+
+                var respawn = new SerializedObject(course.AddComponent<PlatformerRespawn>());
+                respawn.FindProperty("_player").objectReferenceValue = body;
+                respawn.FindProperty("_spawn").objectReferenceValue = spawn;
+                respawn.FindProperty("_fallHeight").floatValue = -5f;
+                respawn.ApplyModifiedPropertiesWithoutUndo();
+                CreateControls(course.transform, motor, buttonArt);
+                course.SetActive(true);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Verdant course prefab could not be saved.");
+                Debug.Log("Authored " + Output);
+            }
+            finally
+            {
+                if (course != null) UnityEngine.Object.DestroyImmediate(course);
+                EditorSceneManager.ClosePreviewScene(preview);
+            }
+        }
+
+        private static T Required<T>(string path) where T : UnityEngine.Object =>
+            AssetDatabase.LoadAssetAtPath<T>(Root + path) ?? throw new InvalidOperationException("Missing asset: " + path);
+
+        private static Transform Scenery(string name, Transform parent, Sprite sprite, Vector3 position, Vector3 scale, int order)
+        {
+            var go = new GameObject(name, typeof(SpriteRenderer));
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.transform.localScale = scale;
+            var renderer = go.GetComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = order;
+            return go.transform;
+        }
+
+        private static void CreateControls(Transform parent, PlatformerMotor motor, Sprite artwork)
+        {
+            var canvasObject = new GameObject("Platformer HUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvasObject.layer = 5;
+            canvasObject.transform.SetParent(parent, false);
+            var canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 20;
+            var scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080f, 1920f);
+            scaler.matchWidthOrHeight = 0f;
+            var safe = new GameObject("Safe Controls", typeof(RectTransform), typeof(AevarethSafeArea), typeof(PlatformerTouchControls));
+            safe.layer = 5;
+            safe.transform.SetParent(canvasObject.transform, false);
+            var safeRect = (RectTransform)safe.transform;
+            safeRect.anchorMin = Vector2.zero; safeRect.anchorMax = Vector2.one;
+            safeRect.offsetMin = safeRect.offsetMax = Vector2.zero;
+            var left = Control("Left", "<", safe.transform, artwork, new Vector2(0f, 0f), new Vector2(120f, 150f));
+            var right = Control("Right", ">", safe.transform, artwork, new Vector2(0f, 0f), new Vector2(300f, 150f));
+            var jump = Control("Jump", "^", safe.transform, artwork, new Vector2(1f, 0f), new Vector2(-130f, 150f));
+            var fields = new SerializedObject(safe.GetComponent<PlatformerTouchControls>());
+            fields.FindProperty("_motor").objectReferenceValue = motor;
+            fields.FindProperty("_left").objectReferenceValue = left;
+            fields.FindProperty("_right").objectReferenceValue = right;
+            fields.FindProperty("_jump").objectReferenceValue = jump;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static PlatformerTouchButton Control(string name, string label, Transform parent, Sprite artwork, Vector2 anchor, Vector2 position)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(PlatformerTouchButton));
+            go.layer = 5;
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
+            rect.pivot = Vector2.one * .5f;
+            rect.anchoredPosition = position;
+            rect.sizeDelta = new Vector2(160f, 160f);
+            var image = go.GetComponent<Image>();
+            image.sprite = artwork;
+            image.preserveAspect = true;
+            var textObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textObject.layer = 5;
+            textObject.transform.SetParent(go.transform, false);
+            var textRect = (RectTransform)textObject.transform;
+            textRect.anchorMin = Vector2.zero; textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+            var text = textObject.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.text = label;
+            text.fontSize = 74;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = new Color(.98f, .88f, .58f);
+            text.raycastTarget = false;
+            return go.GetComponent<PlatformerTouchButton>();
+        }
+    }
+}
