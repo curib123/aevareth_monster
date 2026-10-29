@@ -14,12 +14,18 @@ namespace Aevareth.UI
             if (checkpoint != null) _spawn = checkpoint;
         }
 
-        private void FixedUpdate()
+        public bool ReturnToCheckpoint()
         {
-            if (_player == null || _spawn == null || _player.position.y >= _fallHeight) return;
+            if (_player == null || _spawn == null) return false;
             _player.linearVelocity = Vector2.zero;
             _player.angularVelocity = 0f;
             _player.position = _spawn.position;
+            return true;
+        }
+
+        private void FixedUpdate()
+        {
+            if (_player != null && _player.position.y < _fallHeight) ReturnToCheckpoint();
         }
     }
 }
