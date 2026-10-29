@@ -213,6 +213,63 @@ namespace Aevareth.Editor
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Add Fernbrook Story Stop")]
+        public static void AddFernbrook()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring Fernbrook.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring Fernbrook.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Fernbrook Story") != null || course.transform.Find("Fernbrook Checkpoint") != null ||
+                    course.transform.Find("Fernbrook Waymarker") != null)
+                    throw new InvalidOperationException("Fernbrook already exists; edit it in the Inspector.");
+                var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+                var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+                float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+                CreateFernbrook(course, body, ground);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Fernbrook story stop could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateFernbrook(GameObject course, Rigidbody2D body, float ground)
+        {
+            const string path = Root + "Art/Worlds/Platformer/fernbrook-waymarker.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The Fernbrook waymarker is missing.");
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
+                !importer.mipmapEnabled || importer.filterMode != FilterMode.Trilinear || !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) throw new InvalidOperationException("The Fernbrook waymarker could not be loaded.");
+            float scale = 2.3f / sprite.bounds.size.y;
+            Scenery("Fernbrook Waymarker", course.transform, sprite,
+                new Vector3(19.4f, ground + sprite.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+            var point = StoryPoint("Fernbrook Story", course.transform, body, "path-brook", 18.8f, ground);
+            var checkpoint = new GameObject("Fernbrook Checkpoint").transform;
+            checkpoint.SetParent(course.transform, false);
+            checkpoint.localPosition = new Vector3(20.6f, ground + .03f, 0f);
+            ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            int index = points.arraySize;
+            points.InsertArrayElementAtIndex(index);
+            points.GetArrayElementAtIndex(index).objectReferenceValue = point;
+            view.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void CreateFeedback(GameObject course)
         {
             var parent = course.transform.Find("Platformer HUD/Safe Controls");
@@ -283,6 +340,7 @@ namespace Aevareth.Editor
             points.GetArrayElementAtIndex(0).objectReferenceValue = entry;
             points.GetArrayElementAtIndex(1).objectReferenceValue = keeper;
             view.ApplyModifiedPropertiesWithoutUndo();
+            CreateFernbrook(course, body, ground);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)

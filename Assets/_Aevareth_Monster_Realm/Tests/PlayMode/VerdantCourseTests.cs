@@ -18,6 +18,49 @@ namespace Aevareth.Tests.PlayMode
     public sealed class VerdantCourseTests
     {
         [UnityTest]
+        public IEnumerator ReachingFernbrookCompletesTheExistingStoryStopAndRestoresItsCheckpoint()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var session = new WorldSession();
+            session.SelectMap(map);
+            Assert.That(session.VisitNode(map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+            Assert.That(session.TryBeginTravel(map, "keeper"), Is.True);
+            Assert.That(session.ArriveAtNode(), Is.True);
+            Assert.That(session.CompleteNode(map, map.Nodes.Single(n => n.Id == "keeper")), Is.True);
+            int coins = session.Progress.Coins;
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+            typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, map);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                var brook = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.name == "Fernbrook Story");
+                view.Bind(owner);
+                body.position = new Vector2(brook.transform.position.x, body.position.y);
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("path-brook"));
+                Assert.That(session.Progress.HasCompleted(map.Id, "path-brook"), Is.True);
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins), "A path stop must preserve the existing reward rules.");
+                var checkpoint = course.transform.Find("Fernbrook Checkpoint");
+                Assert.That(checkpoint, Is.Not.Null);
+                body.position = new Vector2(15f, -20f);
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
+                body.position = new Vector2(-2f, 5f);
+                Assert.That(view.TryRestoreSavedLocation(), Is.True);
+                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.01f));
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+        }
+
+        [UnityTest]
         public IEnumerator BoundCourseCompletesEntryAndReachesTheExistingKeeperEncounter()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
@@ -147,7 +190,8 @@ namespace Aevareth.Tests.PlayMode
                 scaler.enabled = false;
                 canvas.scaleFactor = .5f;
                 var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
-                    (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper") };
+                    (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
+                    (Height: 960, X: 18f, Name: "fernbrook") };
                 foreach (var shot in shots)
                 {
                     int height = shot.Height;

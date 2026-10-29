@@ -66,8 +66,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            Assert.That(points.arraySize, Is.EqualTo(2));
-            var ids = new[] { "arrival", "keeper" };
+            Assert.That(points.arraySize, Is.EqualTo(3));
+            var ids = new[] { "arrival", "keeper", "path-brook" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;
@@ -81,6 +81,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(pointFields.FindProperty("_respawn").objectReferenceValue, Is.EqualTo(respawn));
             }
             var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
+            var waymarker = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Fernbrook Waymarker");
+            Assert.That(AssetDatabase.GetAssetPath(waymarker.sprite), Does.EndWith("fernbrook-waymarker.png"));
             var liraPath = AssetDatabase.GetAssetPath(lira.sprite);
             Assert.That(liraPath, Does.EndWith("lira-platformer.png"));
             var liraImporter = (TextureImporter)AssetImporter.GetAtPath(liraPath);
