@@ -1954,8 +1954,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
-    Position: {x: 0.42657876, y: 0.48385724}
-    FieldPosition: {x: 0.42657876, y: 0.48385724}
+    Position: {x: 0.4512589, y: 0.45162717}
+    FieldPosition: {x: 0.4512589, y: 0.45162717}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1986,8 +1986,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-a
     Title: Secure the lower rope anchors
-    Position: {x: 0.5990272, y: 0.1980942}
-    FieldPosition: {x: 0.5990272, y: 0.1980942}
+    Position: {x: 0.5899781, y: 0.12547185}
+    FieldPosition: {x: 0.5899781, y: 0.12547185}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2018,8 +2018,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-b
     Title: Repair the upper bell framework
-    Position: {x: 0.6690272, y: 0.1980942}
-    FieldPosition: {x: 0.6690272, y: 0.1980942}
+    Position: {x: 0.56197464, y: 0.26879695}
+    FieldPosition: {x: 0.56197464, y: 0.26879695}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2050,8 +2050,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-witness
     Title: 'Act I: The Pilgrims'' Anchor Court: Hear the Witness'
-    Position: {x: 0.57905984, y: 0.18295346}
-    FieldPosition: {x: 0.57905984, y: 0.18295346}
+    Position: {x: 0.62482756, y: 0.23383893}
+    FieldPosition: {x: 0.62482756, y: 0.23383893}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2083,8 +2083,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-record
     Title: 'Act I: The Pilgrims'' Anchor Court: Inspect the Independent Record'
-    Position: {x: 0.5377593, y: 0.22582571}
-    FieldPosition: {x: 0.5377593, y: 0.22582571}
+    Position: {x: 0.5763899, y: 0.2578874}
+    FieldPosition: {x: 0.5763899, y: 0.2578874}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2116,8 +2116,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-approach
     Title: 'Act I: The Pilgrims'' Anchor Court: Choose Your Investigation'
-    Position: {x: 0.47987837, y: 0.27424344}
-    FieldPosition: {x: 0.47987837, y: 0.27424344}
+    Position: {x: 0.48951128, y: 0.30154434}
+    FieldPosition: {x: 0.48951128, y: 0.30154434}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2149,8 +2149,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-mechanism
     Title: 'Act I: The Pilgrims'' Anchor Court: Restore the Working Mechanism'
-    Position: {x: 0.42168742, y: 0.21544981}
-    FieldPosition: {x: 0.42168742, y: 0.21544981}
+    Position: {x: 0.43884525, y: 0.31271353}
+    FieldPosition: {x: 0.43884525, y: 0.31271353}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2183,8 +2183,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-dispute
     Title: 'Act I: The Pilgrims'' Anchor Court: Test the Contradiction'
-    Position: {x: 0.33880422, y: 0.20556863}
-    FieldPosition: {x: 0.33880422, y: 0.20556863}
+    Position: {x: 0.3885304, y: 0.32082883}
+    FieldPosition: {x: 0.3885304, y: 0.32082883}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2218,8 +2218,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-action
     Title: 'Act I: The Pilgrims'' Anchor Court: Act on the Finding'
-    Position: {x: 0.29531902, y: 0.18081966}
-    FieldPosition: {x: 0.29531902, y: 0.18081966}
+    Position: {x: 0.5136846, y: 0.2941769}
+    FieldPosition: {x: 0.5136846, y: 0.2941769}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2251,8 +2251,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-balance
     Title: 'Act I: The Pilgrims'' Anchor Court: Protect the Next Traveler'
-    Position: {x: 0.24964882, y: 0.13724793}
-    FieldPosition: {x: 0.24964882, y: 0.13724793}
+    Position: {x: 0.50768334, y: 0.01910783}
+    FieldPosition: {x: 0.50768334, y: 0.01910783}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2285,8 +2285,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-extension-1
     Title: 'Act I: The Pilgrims'' Anchor Court: The Overlooked Margin'
-    Position: {x: 0.20246655, y: 0.09089309}
-    FieldPosition: {x: 0.20246655, y: 0.09089309}
+    Position: {x: 0.55586565, y: 0.046287607}
+    FieldPosition: {x: 0.55586565, y: 0.046287607}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2320,8 +2320,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-extension-2
     Title: 'Act I: The Pilgrims'' Anchor Court: Read the Margin''s Requirement'
-    Position: {x: 0.15142915, y: 0.065676026}
-    FieldPosition: {x: 0.15142915, y: 0.065676026}
+    Position: {x: 0.5904867, y: 0.07219547}
+    FieldPosition: {x: 0.5904867, y: 0.07219547}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2353,8 +2353,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-extension-3
     Title: 'Act I: The Pilgrims'' Anchor Court: Who Can Verify the Correction?'
-    Position: {x: 0.092121616, y: 0.08164691}
-    FieldPosition: {x: 0.092121616, y: 0.08164691}
+    Position: {x: 0.3689365, y: 0.33346942}
+    FieldPosition: {x: 0.3689365, y: 0.33346942}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2386,8 +2386,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-conclusion
     Title: 'Act I: The Pilgrims'' Anchor Court: The Lasting Resolution'
-    Position: {x: 0.06483506, y: 0.108458504}
-    FieldPosition: {x: 0.06483506, y: 0.108458504}
+    Position: {x: 0.41368786, y: 0.31677118}
+    FieldPosition: {x: 0.41368786, y: 0.31677118}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2419,8 +2419,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Position: {x: 0.38068753, y: 0.18513875}
-    FieldPosition: {x: 0.38068753, y: 0.18513875}
+    Position: {x: 0.5392713, y: 0.2837096}
+    FieldPosition: {x: 0.5392713, y: 0.2837096}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2452,8 +2452,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-trial-a
     Title: 'Act I: The Pilgrims'' Anchor Court: The Mechanism Keeper''s Trial'
-    Position: {x: 0.42614985, y: 0.14146666}
-    FieldPosition: {x: 0.42614985, y: 0.14146666}
+    Position: {x: 0.59043247, y: 0.13313965}
+    FieldPosition: {x: 0.59043247, y: 0.13313965}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2487,8 +2487,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Position: {x: 0.19633307, y: 0.19022958}
-    FieldPosition: {x: 0.19633307, y: 0.19022958}
+    Position: {x: 0.36055145, y: 0.33905947}
+    FieldPosition: {x: 0.36055145, y: 0.33905947}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2520,8 +2520,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-trial-b
     Title: 'Act I: The Pilgrims'' Anchor Court: The Neighbor''s Changed Pattern'
-    Position: {x: 0.27018535, y: 0.18053137}
-    FieldPosition: {x: 0.27018535, y: 0.18053137}
+    Position: {x: 0.45865816, y: 0.30876142}
+    FieldPosition: {x: 0.45865816, y: 0.30876142}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2555,8 +2555,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-witness
     Title: 'Act II: The Bellwright''s False Calm: Hear the Witness'
-    Position: {x: 0.6830655, y: 0.23561282}
-    FieldPosition: {x: 0.6830655, y: 0.23561282}
+    Position: {x: 0.48308155, y: 0.30304834}
+    FieldPosition: {x: 0.48308155, y: 0.30304834}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2588,8 +2588,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-record
     Title: 'Act II: The Bellwright''s False Calm: Inspect the Independent Record'
-    Position: {x: 0.72161764, y: 0.2748172}
-    FieldPosition: {x: 0.72161764, y: 0.2748172}
+    Position: {x: 0.60557747, y: 0.24381112}
+    FieldPosition: {x: 0.60557747, y: 0.24381112}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2621,8 +2621,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-approach
     Title: 'Act II: The Bellwright''s False Calm: Choose Your Investigation'
-    Position: {x: 0.7638321, y: 0.29805055}
-    FieldPosition: {x: 0.7638321, y: 0.29805055}
+    Position: {x: 0.6467884, y: 0.21919838}
+    FieldPosition: {x: 0.6467884, y: 0.21919838}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2654,8 +2654,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-mechanism
     Title: 'Act II: The Bellwright''s False Calm: Restore the Working Mechanism'
-    Position: {x: 0.8140525, y: 0.2862212}
-    FieldPosition: {x: 0.8140525, y: 0.2862212}
+    Position: {x: 0.6366791, y: 0.18590578}
+    FieldPosition: {x: 0.6366791, y: 0.18590578}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2688,8 +2688,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-dispute
     Title: 'Act II: The Bellwright''s False Calm: Test the Contradiction'
-    Position: {x: 0.8770229, y: 0.23345806}
-    FieldPosition: {x: 0.8770229, y: 0.23345806}
+    Position: {x: 0.59986544, y: 0.24656586}
+    FieldPosition: {x: 0.59986544, y: 0.24656586}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2723,8 +2723,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-action
     Title: 'Act II: The Bellwright''s False Calm: Act on the Finding'
-    Position: {x: 0.9109771, y: 0.19859122}
-    FieldPosition: {x: 0.9109771, y: 0.19859122}
+    Position: {x: 0.6006123, y: 0.15270077}
+    FieldPosition: {x: 0.6006123, y: 0.15270077}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2756,8 +2756,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-balance
     Title: 'Act II: The Bellwright''s False Calm: Protect the Next Traveler'
-    Position: {x: 0.961336, y: 0.16127682}
-    FieldPosition: {x: 0.961336, y: 0.16127682}
+    Position: {x: 0.652249, y: 0.21284385}
+    FieldPosition: {x: 0.652249, y: 0.21284385}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2790,8 +2790,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-extension-1
     Title: 'Act II: The Bellwright''s False Calm: The Overlooked Margin'
-    Position: {x: 0.975, y: 0.14228325}
-    FieldPosition: {x: 0.975, y: 0.14228325}
+    Position: {x: 0.6048788, y: 0.103208825}
+    FieldPosition: {x: 0.6048788, y: 0.103208825}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2825,8 +2825,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-extension-2
     Title: 'Act II: The Bellwright''s False Calm: Read the Margin''s Requirement'
-    Position: {x: 0.975, y: 0.08440749}
-    FieldPosition: {x: 0.975, y: 0.08440749}
+    Position: {x: 0.6287261, y: 0.1795434}
+    FieldPosition: {x: 0.6287261, y: 0.1795434}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2858,8 +2858,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-extension-3
     Title: 'Act II: The Bellwright''s False Calm: Who Can Verify the Correction?'
-    Position: {x: 0.975, y: 0.04680077}
-    FieldPosition: {x: 0.975, y: 0.04680077}
+    Position: {x: 0.5853376, y: 0.06815692}
+    FieldPosition: {x: 0.5853376, y: 0.06815692}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2891,8 +2891,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-conclusion
     Title: 'Act II: The Bellwright''s False Calm: The Lasting Resolution'
-    Position: {x: 0.975, y: 0.025}
-    FieldPosition: {x: 0.975, y: 0.025}
+    Position: {x: 0.5945044, y: 0.1409641}
+    FieldPosition: {x: 0.5945044, y: 0.1409641}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2924,8 +2924,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-trial-a-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Position: {x: 0.7536479, y: 0.31955317}
-    FieldPosition: {x: 0.7536479, y: 0.31955317}
+    Position: {x: 0.60309166, y: 0.39427722}
+    FieldPosition: {x: 0.60309166, y: 0.39427722}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2957,8 +2957,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-trial-a
     Title: 'Act II: The Bellwright''s False Calm: The Mechanism Keeper''s Trial'
-    Position: {x: 0.7937193, y: 0.35127398}
-    FieldPosition: {x: 0.7937193, y: 0.35127398}
+    Position: {x: 0.5544457, y: 0.37471685}
+    FieldPosition: {x: 0.5544457, y: 0.37471685}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2992,8 +2992,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-trial-b-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Position: {x: 0.9112471, y: 0.12336181}
-    FieldPosition: {x: 0.9112471, y: 0.12336181}
+    Position: {x: 0.57851297, y: 0.06280432}
+    FieldPosition: {x: 0.57851297, y: 0.06280432}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3025,8 +3025,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-trial-b
     Title: 'Act II: The Bellwright''s False Calm: The Neighbor''s Changed Pattern'
-    Position: {x: 0.952489, y: 0.11277294}
-    FieldPosition: {x: 0.952489, y: 0.11277294}
+    Position: {x: 0.58442426, y: 0.25401267}
+    FieldPosition: {x: 0.58442426, y: 0.25401267}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3060,8 +3060,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-witness
     Title: 'Act III: The Monastery''s Lower Door: Hear the Witness'
-    Position: {x: 0.3500054, y: 0.37806663}
-    FieldPosition: {x: 0.3500054, y: 0.37806663}
+    Position: {x: 0.45850876, y: 0.43531495}
+    FieldPosition: {x: 0.45850876, y: 0.43531495}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3093,8 +3093,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-record
     Title: 'Act III: The Monastery''s Lower Door: Inspect the Independent Record'
-    Position: {x: 0.29495937, y: 0.39525902}
-    FieldPosition: {x: 0.29495937, y: 0.39525902}
+    Position: {x: 0.4425826, y: 0.3568772}
+    FieldPosition: {x: 0.4425826, y: 0.3568772}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3126,8 +3126,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-approach
     Title: 'Act III: The Monastery''s Lower Door: Choose Your Investigation'
-    Position: {x: 0.23031583, y: 0.3824369}
-    FieldPosition: {x: 0.23031583, y: 0.3824369}
+    Position: {x: 0.36804417, y: 0.34379667}
+    FieldPosition: {x: 0.36804417, y: 0.34379667}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3159,8 +3159,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-mechanism
     Title: 'Act III: The Monastery''s Lower Door: Restore the Working Mechanism'
-    Position: {x: 0.16076386, y: 0.3342544}
-    FieldPosition: {x: 0.16076386, y: 0.3342544}
+    Position: {x: 0.46553385, y: 0.30715308}
+    FieldPosition: {x: 0.46553385, y: 0.30715308}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3193,8 +3193,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-dispute
     Title: 'Act III: The Monastery''s Lower Door: Test the Contradiction'
-    Position: {x: 0.08934502, y: 0.26329768}
-    FieldPosition: {x: 0.08934502, y: 0.26329768}
+    Position: {x: 0.4196875, y: 0.35275197}
+    FieldPosition: {x: 0.4196875, y: 0.35275197}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3228,8 +3228,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-action
     Title: 'Act III: The Monastery''s Lower Door: Act on the Finding'
-    Position: {x: 0.061228003, y: 0.23462749}
-    FieldPosition: {x: 0.061228003, y: 0.23462749}
+    Position: {x: 0.47120142, y: 0.36203375}
+    FieldPosition: {x: 0.47120142, y: 0.36203375}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3261,8 +3261,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-balance
     Title: 'Act III: The Monastery''s Lower Door: Protect the Next Traveler'
-    Position: {x: 0.028640633, y: 0.22103018}
-    FieldPosition: {x: 0.028640633, y: 0.22103018}
+    Position: {x: 0.5537296, y: 0.27524137}
+    FieldPosition: {x: 0.5537296, y: 0.27524137}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3295,8 +3295,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-extension-1
     Title: 'Act III: The Monastery''s Lower Door: The Overlooked Margin'
-    Position: {x: 0.025, y: 0.24215741}
-    FieldPosition: {x: 0.025, y: 0.24215741}
+    Position: {x: 0.37952468, y: 0.34577605}
+    FieldPosition: {x: 0.37952468, y: 0.34577605}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3330,8 +3330,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-extension-2
     Title: 'Act III: The Monastery''s Lower Door: Read the Margin''s Requirement'
-    Position: {x: 0.025, y: 0.29355803}
-    FieldPosition: {x: 0.025, y: 0.29355803}
+    Position: {x: 0.43113506, y: 0.3548146}
+    FieldPosition: {x: 0.43113506, y: 0.3548146}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3363,8 +3363,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-extension-3
     Title: 'Act III: The Monastery''s Lower Door: Who Can Verify the Correction?'
-    Position: {x: 0.025, y: 0.36446077}
-    FieldPosition: {x: 0.025, y: 0.36446077}
+    Position: {x: 0.33607447, y: 0.5446906}
+    FieldPosition: {x: 0.33607447, y: 0.5446906}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3396,8 +3396,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-conclusion
     Title: 'Act III: The Monastery''s Lower Door: The Lasting Resolution'
-    Position: {x: 0.025, y: 0.39127234}
-    FieldPosition: {x: 0.025, y: 0.39127234}
+    Position: {x: 0.38049948, y: 0.52566826}
+    FieldPosition: {x: 0.38049948, y: 0.52566826}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3429,8 +3429,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-trial-a-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Position: {x: 0.08679309, y: 0.33857906}
-    FieldPosition: {x: 0.08679309, y: 0.33857906}
+    Position: {x: 0.48264897, y: 0.3640964}
+    FieldPosition: {x: 0.48264897, y: 0.3640964}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3462,8 +3462,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-trial-a
     Title: 'Act III: The Monastery''s Lower Door: The Mechanism Keeper''s Trial'
-    Position: {x: 0.14772893, y: 0.29991063}
-    FieldPosition: {x: 0.14772893, y: 0.29991063}
+    Position: {x: 0.4817789, y: 0.43120554}
+    FieldPosition: {x: 0.4817789, y: 0.43120554}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3497,8 +3497,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-trial-b-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Position: {x: 0.025, y: 0.188141}
-    FieldPosition: {x: 0.025, y: 0.188141}
+    Position: {x: 0.5173198, y: 0.024543785}
+    FieldPosition: {x: 0.5173198, y: 0.024543785}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3530,8 +3530,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-trial-b
     Title: 'Act III: The Monastery''s Lower Door: The Neighbor''s Changed Pattern'
-    Position: {x: 0.07250852, y: 0.14606367}
-    FieldPosition: {x: 0.07250852, y: 0.14606367}
+    Position: {x: 0.56254804, y: 0.050282788}
+    FieldPosition: {x: 0.56254804, y: 0.050282788}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3565,8 +3565,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-courier-testimony-evidence
     Title: 'Letters Across the Cloud Sea: Evidence'
-    Position: {x: 0.5687156, y: 0.2300604}
-    FieldPosition: {x: 0.5687156, y: 0.2300604}
+    Position: {x: 0.6167967, y: 0.16999984}
+    FieldPosition: {x: 0.6167967, y: 0.16999984}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3597,8 +3597,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-courier-testimony-mechanism
     Title: 'Letters Across the Cloud Sea: Test the Evidence'
-    Position: {x: 0.5173276, y: 0.19538793}
-    FieldPosition: {x: 0.5173276, y: 0.19538793}
+    Position: {x: 0.6032739, y: 0.09883195}
+    FieldPosition: {x: 0.6032739, y: 0.09883195}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3630,8 +3630,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-courier-testimony-resolution
     Title: 'Letters Across the Cloud Sea: Your Resolution'
-    Position: {x: 0.46411818, y: 0.142396}
-    FieldPosition: {x: 0.46411818, y: 0.142396}
+    Position: {x: 0.57307434, y: 0.058538727}
+    FieldPosition: {x: 0.57307434, y: 0.058538727}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3663,8 +3663,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-bell-history-evidence
     Title: 'The Unstruck Bell: Evidence'
-    Position: {x: 0.59992915, y: 0.34823108}
-    FieldPosition: {x: 0.59992915, y: 0.34823108}
+    Position: {x: 0.5710125, y: 0.3809971}
+    FieldPosition: {x: 0.5710125, y: 0.3809971}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3695,8 +3695,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-bell-history-mechanism
     Title: 'The Unstruck Bell: Test the Evidence'
-    Position: {x: 0.6462055, y: 0.3602018}
-    FieldPosition: {x: 0.6462055, y: 0.3602018}
+    Position: {x: 0.6128969, y: 0.4051719}
+    FieldPosition: {x: 0.6128969, y: 0.4051719}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3728,8 +3728,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-bell-history-resolution
     Title: 'The Unstruck Bell: Your Resolution'
-    Position: {x: 0.69674116, y: 0.3971033}
-    FieldPosition: {x: 0.69674116, y: 0.3971033}
+    Position: {x: 0.5627952, y: 0.42052877}
+    FieldPosition: {x: 0.5627952, y: 0.42052877}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3761,8 +3761,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lower-gardens-evidence
     Title: 'A Path for Grounded Wings: Evidence'
-    Position: {x: 0.3915528, y: 0.44868973}
-    FieldPosition: {x: 0.3915528, y: 0.44868973}
+    Position: {x: 0.49423745, y: 0.42954436}
+    FieldPosition: {x: 0.49423745, y: 0.42954436}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3793,8 +3793,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lower-gardens-mechanism
     Title: 'A Path for Grounded Wings: Test the Evidence'
-    Position: {x: 0.30881503, y: 0.46345147}
-    FieldPosition: {x: 0.30881503, y: 0.46345147}
+    Position: {x: 0.36145908, y: 0.5319983}
+    FieldPosition: {x: 0.36145908, y: 0.5319983}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3826,8 +3826,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lower-gardens-resolution
     Title: 'A Path for Grounded Wings: Your Resolution'
-    Position: {x: 0.26293933, y: 0.44865987}
-    FieldPosition: {x: 0.26293933, y: 0.44865987}
+    Position: {x: 0.41232175, y: 0.517987}
+    FieldPosition: {x: 0.41232175, y: 0.517987}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3859,8 +3859,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-wind-sails-evidence
     Title: 'Sails Without a Race: Evidence'
-    Position: {x: 0.4898489, y: 0.6641517}
-    FieldPosition: {x: 0.4898489, y: 0.6641517}
+    Position: {x: 0.51306707, y: 0.62281597}
+    FieldPosition: {x: 0.51306707, y: 0.62281597}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3891,8 +3891,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-wind-sails-mechanism
     Title: 'Sails Without a Race: Test the Evidence'
-    Position: {x: 0.560481, y: 0.62108296}
-    FieldPosition: {x: 0.560481, y: 0.62108296}
+    Position: {x: 0.5406978, y: 0.6513893}
+    FieldPosition: {x: 0.5406978, y: 0.6513893}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3924,8 +3924,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-wind-sails-resolution
     Title: 'Sails Without a Race: Your Resolution'
-    Position: {x: 0.64339155, y: 0.6124302}
-    FieldPosition: {x: 0.64339155, y: 0.6124302}
+    Position: {x: 0.49704137, y: 0.6699261}
+    FieldPosition: {x: 0.49704137, y: 0.6699261}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3957,8 +3957,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Zephyr Heights
-    Position: {x: 0.45093292, y: 0.9462959}
-    FieldPosition: {x: 0.45093292, y: 0.9462959}
+    Position: {x: 0.3825343, y: 0.86379963}
+    FieldPosition: {x: 0.3825343, y: 0.86379963}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3989,8 +3989,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Position: {x: 0.47704756, y: 0.504591}
-    FieldPosition: {x: 0.47704756, y: 0.504591}
+    Position: {x: 0.537715, y: 0.4763124}
+    FieldPosition: {x: 0.537715, y: 0.4763124}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4022,8 +4022,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Position: {x: 0.4465879, y: 0.9175208}
-    FieldPosition: {x: 0.4465879, y: 0.9175208}
+    Position: {x: 0.41087237, y: 0.8314848}
+    FieldPosition: {x: 0.41087237, y: 0.8314848}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4055,8 +4055,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
-    Position: {x: 0.3253174, y: 0.9736608}
-    FieldPosition: {x: 0.3253174, y: 0.9736608}
+    Position: {x: 0.46494672, y: 0.82203084}
+    FieldPosition: {x: 0.46494672, y: 0.82203084}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4088,8 +4088,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion
     Title: 'Zephyr Heights: Champion''s Accord'
-    Position: {x: 0.3867338, y: 0.975}
-    FieldPosition: {x: 0.3867338, y: 0.975}
+    Position: {x: 0.42177755, y: 0.87619376}
+    FieldPosition: {x: 0.42177755, y: 0.87619376}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4123,8 +4123,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
-    Position: {x: 0.36447343, y: 0.8904204}
-    FieldPosition: {x: 0.36447343, y: 0.8904204}
+    Position: {x: 0.44223374, y: 0.7822868}
+    FieldPosition: {x: 0.44223374, y: 0.7822868}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4156,8 +4156,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite
     Title: 'Zephyr Heights: The Hidden Trial'
-    Position: {x: 0.39888978, y: 0.8639406}
-    FieldPosition: {x: 0.39888978, y: 0.8639406}
+    Position: {x: 0.3944072, y: 0.8668149}
+    FieldPosition: {x: 0.3944072, y: 0.8668149}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4192,8 +4192,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Position: {x: 0.33431736, y: 0.8631156}
-    FieldPosition: {x: 0.33431736, y: 0.8631156}
+    Position: {x: 0.45984855, y: 0.749374}
+    FieldPosition: {x: 0.45984855, y: 0.749374}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4225,8 +4225,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Zephyr Heights
-    Position: {x: 0.40061772, y: 0.80523354}
-    FieldPosition: {x: 0.40061772, y: 0.80523354}
+    Position: {x: 0.4228723, y: 0.82934207}
+    FieldPosition: {x: 0.4228723, y: 0.82934207}
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4263,8 +4263,8 @@ MonoBehaviour:
     Legendary: 1
   - Id: adv-concord-tower-04-camp
     Title: Tower 4 Rest Landing
-    Position: {x: 0.34829512, y: 0.95763427}
-    FieldPosition: {x: 0.34829512, y: 0.95763427}
+    Position: {x: 0.51374584, y: 0.7366653}
+    FieldPosition: {x: 0.51374584, y: 0.7366653}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4296,8 +4296,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-04
     Title: 'Concord Tower 4: Preserve Your Uses'
-    Position: {x: 0.4112417, y: 0.975}
-    FieldPosition: {x: 0.4112417, y: 0.975}
+    Position: {x: 0.41221657, y: 0.87133795}
+    FieldPosition: {x: 0.41221657, y: 0.87133795}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4331,8 +4331,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-14-camp
     Title: Tower 14 Rest Landing
-    Position: {x: 0.33579183, y: 0.9329884}
-    FieldPosition: {x: 0.33579183, y: 0.9329884}
+    Position: {x: 0.4412061, y: 0.70180947}
+    FieldPosition: {x: 0.4412061, y: 0.70180947}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4364,8 +4364,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-14
     Title: 'Concord Tower 14: Preserve Your Uses'
-    Position: {x: 0.39995256, y: 0.9524608}
-    FieldPosition: {x: 0.39995256, y: 0.9524608}
+    Position: {x: 0.37132132, y: 0.8598957}
+    FieldPosition: {x: 0.37132132, y: 0.8598957}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4771,437 +4771,1864 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4512589, y: 0.45162717}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.33607447, y: 0.5446906}
+    - {x: 0.3330078, y: 0.54622394}
     - {x: 0.3330078, y: 0.5554975}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.5990272, y: 0.1980942}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.6690272, y: 0.1980942}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-zephyr-heights-act-anchor-rights-witness
     Waypoints:
     - {x: 0.6048672, y: 0.16045626}
-    - {x: 0.57905984, y: 0.18295346}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-witness
     ToNodeId: adv-zephyr-heights-act-anchor-rights-record
     Waypoints:
-    - {x: 0.57905984, y: 0.18295346}
-    - {x: 0.5377593, y: 0.22582571}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-record
     ToNodeId: adv-zephyr-heights-act-anchor-rights-approach
     Waypoints:
-    - {x: 0.5377593, y: 0.22582571}
-    - {x: 0.47987837, y: 0.27424344}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-approach
     ToNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     Waypoints:
-    - {x: 0.47987837, y: 0.27424344}
-    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     Waypoints:
-    - {x: 0.42168742, y: 0.21544981}
-    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     ToNodeId: adv-zephyr-heights-act-anchor-rights-action
     Waypoints:
-    - {x: 0.33880422, y: 0.20556863}
-    - {x: 0.29531902, y: 0.18081966}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-action
     ToNodeId: adv-zephyr-heights-act-anchor-rights-balance
     Waypoints:
-    - {x: 0.29531902, y: 0.18081966}
-    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.50768334, y: 0.01910783}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     Waypoints:
-    - {x: 0.24964882, y: 0.13724793}
-    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.50768334, y: 0.01910783}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
     Waypoints:
-    - {x: 0.20246655, y: 0.09089309}
-    - {x: 0.15142915, y: 0.065676026}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
     Waypoints:
-    - {x: 0.15142915, y: 0.065676026}
-    - {x: 0.092121616, y: 0.08164691}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
     ToNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
     Waypoints:
-    - {x: 0.092121616, y: 0.08164691}
-    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
     - {x: 0.64598155, y: 0.20114465}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     Waypoints:
-    - {x: 0.42168742, y: 0.21544981}
-    - {x: 0.38068753, y: 0.18513875}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
     Waypoints:
-    - {x: 0.38068753, y: 0.18513875}
-    - {x: 0.42614985, y: 0.14146666}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
     ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     Waypoints:
-    - {x: 0.42614985, y: 0.14146666}
-    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     Waypoints:
-    - {x: 0.24964882, y: 0.13724793}
-    - {x: 0.19633307, y: 0.19022958}
+    - {x: 0.50768334, y: 0.01910783}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
     Waypoints:
-    - {x: 0.19633307, y: 0.19022958}
-    - {x: 0.27018535, y: 0.18053137}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     Waypoints:
-    - {x: 0.27018535, y: 0.18053137}
-    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-zephyr-heights-act-weather-record-witness
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.6830655, y: 0.23561282}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
   - FromNodeId: adv-zephyr-heights-act-weather-record-witness
     ToNodeId: adv-zephyr-heights-act-weather-record-record
     Waypoints:
-    - {x: 0.6830655, y: 0.23561282}
-    - {x: 0.72161764, y: 0.2748172}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
   - FromNodeId: adv-zephyr-heights-act-weather-record-record
     ToNodeId: adv-zephyr-heights-act-weather-record-approach
     Waypoints:
-    - {x: 0.72161764, y: 0.2748172}
-    - {x: 0.7638321, y: 0.29805055}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
   - FromNodeId: adv-zephyr-heights-act-weather-record-approach
     ToNodeId: adv-zephyr-heights-act-weather-record-mechanism
     Waypoints:
-    - {x: 0.7638321, y: 0.29805055}
-    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
   - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
     ToNodeId: adv-zephyr-heights-act-weather-record-dispute
     Waypoints:
-    - {x: 0.8140525, y: 0.2862212}
-    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
   - FromNodeId: adv-zephyr-heights-act-weather-record-dispute
     ToNodeId: adv-zephyr-heights-act-weather-record-action
     Waypoints:
-    - {x: 0.8770229, y: 0.23345806}
-    - {x: 0.9109771, y: 0.19859122}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
   - FromNodeId: adv-zephyr-heights-act-weather-record-action
     ToNodeId: adv-zephyr-heights-act-weather-record-balance
     Waypoints:
-    - {x: 0.9109771, y: 0.19859122}
-    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
   - FromNodeId: adv-zephyr-heights-act-weather-record-balance
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
     Waypoints:
-    - {x: 0.961336, y: 0.16127682}
-    - {x: 0.975, y: 0.14228325}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-1
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-2
     Waypoints:
-    - {x: 0.975, y: 0.14228325}
-    - {x: 0.975, y: 0.08440749}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-2
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-3
     Waypoints:
-    - {x: 0.975, y: 0.08440749}
-    - {x: 0.975, y: 0.04680077}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-3
     ToNodeId: adv-zephyr-heights-act-weather-record-conclusion
     Waypoints:
-    - {x: 0.975, y: 0.04680077}
-    - {x: 0.975, y: 0.025}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
   - FromNodeId: adv-zephyr-heights-act-weather-record-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.025}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
     - {x: 0.39100522, y: 0.34775546}
   - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     Waypoints:
-    - {x: 0.8140525, y: 0.2862212}
-    - {x: 0.7536479, y: 0.31955317}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-a
     Waypoints:
-    - {x: 0.7536479, y: 0.31955317}
-    - {x: 0.7937193, y: 0.35127398}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a
     ToNodeId: adv-zephyr-heights-act-weather-record-dispute
     Waypoints:
-    - {x: 0.7937193, y: 0.35127398}
-    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
   - FromNodeId: adv-zephyr-heights-act-weather-record-balance
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     Waypoints:
-    - {x: 0.961336, y: 0.16127682}
-    - {x: 0.9112471, y: 0.12336181}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.57851297, y: 0.06280432}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-b
     Waypoints:
-    - {x: 0.9112471, y: 0.12336181}
-    - {x: 0.952489, y: 0.11277294}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
     Waypoints:
-    - {x: 0.952489, y: 0.11277294}
-    - {x: 0.975, y: 0.14228325}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-zephyr-heights-act-garden-access-witness
     Waypoints:
     - {x: 0.39100522, y: 0.34775546}
-    - {x: 0.3500054, y: 0.37806663}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45850876, y: 0.43531495}
   - FromNodeId: adv-zephyr-heights-act-garden-access-witness
     ToNodeId: adv-zephyr-heights-act-garden-access-record
     Waypoints:
-    - {x: 0.3500054, y: 0.37806663}
-    - {x: 0.29495937, y: 0.39525902}
+    - {x: 0.45850876, y: 0.43531495}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
   - FromNodeId: adv-zephyr-heights-act-garden-access-record
     ToNodeId: adv-zephyr-heights-act-garden-access-approach
     Waypoints:
-    - {x: 0.29495937, y: 0.39525902}
-    - {x: 0.23031583, y: 0.3824369}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
   - FromNodeId: adv-zephyr-heights-act-garden-access-approach
     ToNodeId: adv-zephyr-heights-act-garden-access-mechanism
     Waypoints:
-    - {x: 0.23031583, y: 0.3824369}
-    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
   - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
     ToNodeId: adv-zephyr-heights-act-garden-access-dispute
     Waypoints:
-    - {x: 0.16076386, y: 0.3342544}
-    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
   - FromNodeId: adv-zephyr-heights-act-garden-access-dispute
     ToNodeId: adv-zephyr-heights-act-garden-access-action
     Waypoints:
-    - {x: 0.08934502, y: 0.26329768}
-    - {x: 0.061228003, y: 0.23462749}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
   - FromNodeId: adv-zephyr-heights-act-garden-access-action
     ToNodeId: adv-zephyr-heights-act-garden-access-balance
     Waypoints:
-    - {x: 0.061228003, y: 0.23462749}
-    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5537296, y: 0.27524137}
   - FromNodeId: adv-zephyr-heights-act-garden-access-balance
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
     Waypoints:
-    - {x: 0.028640633, y: 0.22103018}
-    - {x: 0.025, y: 0.24215741}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-1
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.24215741}
-    - {x: 0.025, y: 0.29355803}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-2
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-3
     Waypoints:
-    - {x: 0.025, y: 0.29355803}
-    - {x: 0.025, y: 0.36446077}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.33607447, y: 0.5446906}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-3
     ToNodeId: adv-zephyr-heights-act-garden-access-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.36446077}
-    - {x: 0.025, y: 0.39127234}
+    - {x: 0.33607447, y: 0.5446906}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.38049948, y: 0.52566826}
   - FromNodeId: adv-zephyr-heights-act-garden-access-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.39127234}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
     - {x: 0.4623862, y: 0.45514566}
   - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     Waypoints:
-    - {x: 0.16076386, y: 0.3342544}
-    - {x: 0.08679309, y: 0.33857906}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-a
     Waypoints:
-    - {x: 0.08679309, y: 0.33857906}
-    - {x: 0.14772893, y: 0.29991063}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a
     ToNodeId: adv-zephyr-heights-act-garden-access-dispute
     Waypoints:
-    - {x: 0.14772893, y: 0.29991063}
-    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
   - FromNodeId: adv-zephyr-heights-act-garden-access-balance
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     Waypoints:
-    - {x: 0.028640633, y: 0.22103018}
-    - {x: 0.025, y: 0.188141}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5173198, y: 0.024543785}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.188141}
-    - {x: 0.07250852, y: 0.14606367}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.56254804, y: 0.050282788}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
     Waypoints:
-    - {x: 0.07250852, y: 0.14606367}
-    - {x: 0.025, y: 0.24215741}
+    - {x: 0.56254804, y: 0.050282788}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
   - FromNodeId: path-brook
     ToNodeId: adv-courier-testimony-evidence
     Waypoints:
     - {x: 0.6153067, y: 0.23911905}
-    - {x: 0.5687156, y: 0.2300604}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
   - FromNodeId: adv-courier-testimony-evidence
     ToNodeId: adv-courier-testimony-mechanism
     Waypoints:
-    - {x: 0.5687156, y: 0.2300604}
-    - {x: 0.5173276, y: 0.19538793}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
   - FromNodeId: adv-courier-testimony-mechanism
     ToNodeId: adv-courier-testimony-resolution
     Waypoints:
-    - {x: 0.5173276, y: 0.19538793}
-    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
   - FromNodeId: adv-courier-testimony-resolution
     ToNodeId: path-bridge
     Waypoints:
-    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
     - {x: 0.5174535, y: 0.36898947}
   - FromNodeId: path-bridge
     ToNodeId: adv-bell-history-evidence
     Waypoints:
     - {x: 0.5174535, y: 0.36898947}
-    - {x: 0.59992915, y: 0.34823108}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
   - FromNodeId: adv-bell-history-evidence
     ToNodeId: adv-bell-history-mechanism
     Waypoints:
-    - {x: 0.59992915, y: 0.34823108}
-    - {x: 0.6462055, y: 0.3602018}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
   - FromNodeId: adv-bell-history-mechanism
     ToNodeId: adv-bell-history-resolution
     Waypoints:
-    - {x: 0.6462055, y: 0.3602018}
-    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
   - FromNodeId: adv-bell-history-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
     - {x: 0.45386526, y: 0.5106687}
   - FromNodeId: lorekeeper
     ToNodeId: adv-lower-gardens-evidence
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.3915528, y: 0.44868973}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
   - FromNodeId: adv-lower-gardens-evidence
     ToNodeId: adv-lower-gardens-mechanism
     Waypoints:
-    - {x: 0.3915528, y: 0.44868973}
-    - {x: 0.30881503, y: 0.46345147}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.41232175, y: 0.517987}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36145908, y: 0.5319983}
   - FromNodeId: adv-lower-gardens-mechanism
     ToNodeId: adv-lower-gardens-resolution
     Waypoints:
-    - {x: 0.30881503, y: 0.46345147}
-    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.36145908, y: 0.5319983}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.41232175, y: 0.517987}
   - FromNodeId: adv-lower-gardens-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.41232175, y: 0.517987}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36145908, y: 0.5319983}
+    - {x: 0.34178114, y: 0.5418373}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.358482, y: 0.5679917}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.41752234, y: 0.5792691}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+    - {x: 0.49804688, y: 0.60091144}
+    - {x: 0.51306707, y: 0.62281597}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.49704137, y: 0.6699261}
     - {x: 0.44849166, y: 0.6769879}
   - FromNodeId: path-rise
     ToNodeId: adv-wind-sails-evidence
     Waypoints:
     - {x: 0.44849166, y: 0.6769879}
-    - {x: 0.4898489, y: 0.6641517}
+    - {x: 0.49704137, y: 0.6699261}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.51306707, y: 0.62281597}
   - FromNodeId: adv-wind-sails-evidence
     ToNodeId: adv-wind-sails-mechanism
     Waypoints:
-    - {x: 0.4898489, y: 0.6641517}
-    - {x: 0.560481, y: 0.62108296}
+    - {x: 0.51306707, y: 0.62281597}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5406978, y: 0.6513893}
   - FromNodeId: adv-wind-sails-mechanism
     ToNodeId: adv-wind-sails-resolution
     Waypoints:
-    - {x: 0.560481, y: 0.62108296}
-    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.49704137, y: 0.6699261}
   - FromNodeId: adv-wind-sails-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.49704137, y: 0.6699261}
+    - {x: 0.4484917, y: 0.6769879}
+    - {x: 0.44335938, y: 0.6777344}
+    - {x: 0.41210938, y: 0.6875}
+    - {x: 0.4375, y: 0.7011719}
+    - {x: 0.4412061, y: 0.70180947}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
     - {x: 0.3868725, y: 0.83577055}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.45093292, y: 0.9462959}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.47704756, y: 0.504591}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.4465879, y: 0.9175208}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.3253174, y: 0.9736608}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.3253174, y: 0.9736608}
-    - {x: 0.3867338, y: 0.975}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.42177755, y: 0.87619376}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.36447343, y: 0.8904204}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.36447343, y: 0.8904204}
-    - {x: 0.39888978, y: 0.8639406}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.33431736, y: 0.8631156}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.33431736, y: 0.8631156}
-    - {x: 0.40061772, y: 0.80523354}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-04-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.34829512, y: 0.95763427}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.51374584, y: 0.7366653}
   - FromNodeId: adv-concord-tower-04-camp
     ToNodeId: adv-concord-tower-04
     Waypoints:
-    - {x: 0.34829512, y: 0.95763427}
-    - {x: 0.4112417, y: 0.975}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.41221657, y: 0.87133795}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-14-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.33579183, y: 0.9329884}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.4412061, y: 0.70180947}
   - FromNodeId: adv-concord-tower-14-camp
     ToNodeId: adv-concord-tower-14
     Waypoints:
-    - {x: 0.33579183, y: 0.9329884}
-    - {x: 0.39995256, y: 0.9524608}
+    - {x: 0.4412061, y: 0.70180947}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -5576,437 +7003,1864 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4512589, y: 0.45162717}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.42657876, y: 0.48385724}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.33607447, y: 0.5446906}
+    - {x: 0.3330078, y: 0.54622394}
     - {x: 0.3330078, y: 0.5554975}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.5990272, y: 0.1980942}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.6690272, y: 0.1980942}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-zephyr-heights-act-anchor-rights-witness
     Waypoints:
     - {x: 0.6048672, y: 0.16045626}
-    - {x: 0.57905984, y: 0.18295346}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-witness
     ToNodeId: adv-zephyr-heights-act-anchor-rights-record
     Waypoints:
-    - {x: 0.57905984, y: 0.18295346}
-    - {x: 0.5377593, y: 0.22582571}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-record
     ToNodeId: adv-zephyr-heights-act-anchor-rights-approach
     Waypoints:
-    - {x: 0.5377593, y: 0.22582571}
-    - {x: 0.47987837, y: 0.27424344}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-approach
     ToNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     Waypoints:
-    - {x: 0.47987837, y: 0.27424344}
-    - {x: 0.42168742, y: 0.21544981}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     Waypoints:
-    - {x: 0.42168742, y: 0.21544981}
-    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     ToNodeId: adv-zephyr-heights-act-anchor-rights-action
     Waypoints:
-    - {x: 0.33880422, y: 0.20556863}
-    - {x: 0.29531902, y: 0.18081966}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-action
     ToNodeId: adv-zephyr-heights-act-anchor-rights-balance
     Waypoints:
-    - {x: 0.29531902, y: 0.18081966}
-    - {x: 0.24964882, y: 0.13724793}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.50768334, y: 0.01910783}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     Waypoints:
-    - {x: 0.24964882, y: 0.13724793}
-    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.50768334, y: 0.01910783}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
     Waypoints:
-    - {x: 0.20246655, y: 0.09089309}
-    - {x: 0.15142915, y: 0.065676026}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-2
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
     Waypoints:
-    - {x: 0.15142915, y: 0.065676026}
-    - {x: 0.092121616, y: 0.08164691}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-extension-3
     ToNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
     Waypoints:
-    - {x: 0.092121616, y: 0.08164691}
-    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.06483506, y: 0.108458504}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
     - {x: 0.64598155, y: 0.20114465}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     Waypoints:
-    - {x: 0.42168742, y: 0.21544981}
-    - {x: 0.38068753, y: 0.18513875}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
     Waypoints:
-    - {x: 0.38068753, y: 0.18513875}
-    - {x: 0.42614985, y: 0.14146666}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-a
     ToNodeId: adv-zephyr-heights-act-anchor-rights-dispute
     Waypoints:
-    - {x: 0.42614985, y: 0.14146666}
-    - {x: 0.33880422, y: 0.20556863}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-balance
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     Waypoints:
-    - {x: 0.24964882, y: 0.13724793}
-    - {x: 0.19633307, y: 0.19022958}
+    - {x: 0.50768334, y: 0.01910783}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
     Waypoints:
-    - {x: 0.19633307, y: 0.19022958}
-    - {x: 0.27018535, y: 0.18053137}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.45865816, y: 0.30876142}
   - FromNodeId: adv-zephyr-heights-act-anchor-rights-trial-b
     ToNodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     Waypoints:
-    - {x: 0.27018535, y: 0.18053137}
-    - {x: 0.20246655, y: 0.09089309}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-zephyr-heights-act-weather-record-witness
     Waypoints:
     - {x: 0.64598155, y: 0.20114465}
-    - {x: 0.6830655, y: 0.23561282}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
   - FromNodeId: adv-zephyr-heights-act-weather-record-witness
     ToNodeId: adv-zephyr-heights-act-weather-record-record
     Waypoints:
-    - {x: 0.6830655, y: 0.23561282}
-    - {x: 0.72161764, y: 0.2748172}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.60557747, y: 0.24381112}
   - FromNodeId: adv-zephyr-heights-act-weather-record-record
     ToNodeId: adv-zephyr-heights-act-weather-record-approach
     Waypoints:
-    - {x: 0.72161764, y: 0.2748172}
-    - {x: 0.7638321, y: 0.29805055}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
   - FromNodeId: adv-zephyr-heights-act-weather-record-approach
     ToNodeId: adv-zephyr-heights-act-weather-record-mechanism
     Waypoints:
-    - {x: 0.7638321, y: 0.29805055}
-    - {x: 0.8140525, y: 0.2862212}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
   - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
     ToNodeId: adv-zephyr-heights-act-weather-record-dispute
     Waypoints:
-    - {x: 0.8140525, y: 0.2862212}
-    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
   - FromNodeId: adv-zephyr-heights-act-weather-record-dispute
     ToNodeId: adv-zephyr-heights-act-weather-record-action
     Waypoints:
-    - {x: 0.8770229, y: 0.23345806}
-    - {x: 0.9109771, y: 0.19859122}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
   - FromNodeId: adv-zephyr-heights-act-weather-record-action
     ToNodeId: adv-zephyr-heights-act-weather-record-balance
     Waypoints:
-    - {x: 0.9109771, y: 0.19859122}
-    - {x: 0.961336, y: 0.16127682}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
   - FromNodeId: adv-zephyr-heights-act-weather-record-balance
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
     Waypoints:
-    - {x: 0.961336, y: 0.16127682}
-    - {x: 0.975, y: 0.14228325}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-1
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-2
     Waypoints:
-    - {x: 0.975, y: 0.14228325}
-    - {x: 0.975, y: 0.08440749}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-2
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-3
     Waypoints:
-    - {x: 0.975, y: 0.08440749}
-    - {x: 0.975, y: 0.04680077}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
   - FromNodeId: adv-zephyr-heights-act-weather-record-extension-3
     ToNodeId: adv-zephyr-heights-act-weather-record-conclusion
     Waypoints:
-    - {x: 0.975, y: 0.04680077}
-    - {x: 0.975, y: 0.025}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
   - FromNodeId: adv-zephyr-heights-act-weather-record-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.025}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
     - {x: 0.39100522, y: 0.34775546}
   - FromNodeId: adv-zephyr-heights-act-weather-record-mechanism
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     Waypoints:
-    - {x: 0.8140525, y: 0.2862212}
-    - {x: 0.7536479, y: 0.31955317}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-a
     Waypoints:
-    - {x: 0.7536479, y: 0.31955317}
-    - {x: 0.7937193, y: 0.35127398}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-a
     ToNodeId: adv-zephyr-heights-act-weather-record-dispute
     Waypoints:
-    - {x: 0.7937193, y: 0.35127398}
-    - {x: 0.8770229, y: 0.23345806}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
   - FromNodeId: adv-zephyr-heights-act-weather-record-balance
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     Waypoints:
-    - {x: 0.961336, y: 0.16127682}
-    - {x: 0.9112471, y: 0.12336181}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.57851297, y: 0.06280432}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-weather-record-trial-b
     Waypoints:
-    - {x: 0.9112471, y: 0.12336181}
-    - {x: 0.952489, y: 0.11277294}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.58442426, y: 0.25401267}
   - FromNodeId: adv-zephyr-heights-act-weather-record-trial-b
     ToNodeId: adv-zephyr-heights-act-weather-record-extension-1
     Waypoints:
-    - {x: 0.952489, y: 0.11277294}
-    - {x: 0.975, y: 0.14228325}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-zephyr-heights-act-garden-access-witness
     Waypoints:
     - {x: 0.39100522, y: 0.34775546}
-    - {x: 0.3500054, y: 0.37806663}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.45850876, y: 0.43531495}
   - FromNodeId: adv-zephyr-heights-act-garden-access-witness
     ToNodeId: adv-zephyr-heights-act-garden-access-record
     Waypoints:
-    - {x: 0.3500054, y: 0.37806663}
-    - {x: 0.29495937, y: 0.39525902}
+    - {x: 0.45850876, y: 0.43531495}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
   - FromNodeId: adv-zephyr-heights-act-garden-access-record
     ToNodeId: adv-zephyr-heights-act-garden-access-approach
     Waypoints:
-    - {x: 0.29495937, y: 0.39525902}
-    - {x: 0.23031583, y: 0.3824369}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
   - FromNodeId: adv-zephyr-heights-act-garden-access-approach
     ToNodeId: adv-zephyr-heights-act-garden-access-mechanism
     Waypoints:
-    - {x: 0.23031583, y: 0.3824369}
-    - {x: 0.16076386, y: 0.3342544}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
   - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
     ToNodeId: adv-zephyr-heights-act-garden-access-dispute
     Waypoints:
-    - {x: 0.16076386, y: 0.3342544}
-    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
   - FromNodeId: adv-zephyr-heights-act-garden-access-dispute
     ToNodeId: adv-zephyr-heights-act-garden-access-action
     Waypoints:
-    - {x: 0.08934502, y: 0.26329768}
-    - {x: 0.061228003, y: 0.23462749}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
   - FromNodeId: adv-zephyr-heights-act-garden-access-action
     ToNodeId: adv-zephyr-heights-act-garden-access-balance
     Waypoints:
-    - {x: 0.061228003, y: 0.23462749}
-    - {x: 0.028640633, y: 0.22103018}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5537296, y: 0.27524137}
   - FromNodeId: adv-zephyr-heights-act-garden-access-balance
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
     Waypoints:
-    - {x: 0.028640633, y: 0.22103018}
-    - {x: 0.025, y: 0.24215741}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.50714725, y: 0.29685125}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.48951128, y: 0.30154434}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-1
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.24215741}
-    - {x: 0.025, y: 0.29355803}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-2
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-3
     Waypoints:
-    - {x: 0.025, y: 0.29355803}
-    - {x: 0.025, y: 0.36446077}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.33607447, y: 0.5446906}
   - FromNodeId: adv-zephyr-heights-act-garden-access-extension-3
     ToNodeId: adv-zephyr-heights-act-garden-access-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.36446077}
-    - {x: 0.025, y: 0.39127234}
+    - {x: 0.33607447, y: 0.5446906}
+    - {x: 0.34553775, y: 0.53995895}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36937693, y: 0.52835304}
+    - {x: 0.38049948, y: 0.52566826}
   - FromNodeId: adv-zephyr-heights-act-garden-access-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.39127234}
+    - {x: 0.38049948, y: 0.52566826}
+    - {x: 0.39718327, y: 0.52164114}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.42499667, y: 0.5149455}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
     - {x: 0.4623862, y: 0.45514566}
   - FromNodeId: adv-zephyr-heights-act-garden-access-mechanism
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     Waypoints:
-    - {x: 0.16076386, y: 0.3342544}
-    - {x: 0.08679309, y: 0.33857906}
+    - {x: 0.46553385, y: 0.30715308}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-a
     Waypoints:
-    - {x: 0.08679309, y: 0.33857906}
-    - {x: 0.14772893, y: 0.29991063}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-a
     ToNodeId: adv-zephyr-heights-act-garden-access-dispute
     Waypoints:
-    - {x: 0.14772893, y: 0.29991063}
-    - {x: 0.08934502, y: 0.26329768}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5174535, y: 0.36898947}
+    - {x: 0.48535156, y: 0.36458334}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4196875, y: 0.35275197}
   - FromNodeId: adv-zephyr-heights-act-garden-access-balance
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     Waypoints:
-    - {x: 0.028640633, y: 0.22103018}
-    - {x: 0.025, y: 0.188141}
+    - {x: 0.5537296, y: 0.27524137}
+    - {x: 0.56197464, y: 0.26879695}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.58442426, y: 0.25401267}
+    - {x: 0.59986544, y: 0.24656586}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5173198, y: 0.024543785}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     ToNodeId: adv-zephyr-heights-act-garden-access-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.188141}
-    - {x: 0.07250852, y: 0.14606367}
+    - {x: 0.5173198, y: 0.024543785}
+    - {x: 0.55586565, y: 0.046287607}
+    - {x: 0.5615234, y: 0.049479168}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.56254804, y: 0.050282788}
   - FromNodeId: adv-zephyr-heights-act-garden-access-trial-b
     ToNodeId: adv-zephyr-heights-act-garden-access-extension-1
     Waypoints:
-    - {x: 0.07250852, y: 0.14606367}
-    - {x: 0.025, y: 0.24215741}
+    - {x: 0.56254804, y: 0.050282788}
+    - {x: 0.57851297, y: 0.06280432}
+    - {x: 0.5904867, y: 0.07219547}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6048788, y: 0.103208825}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
   - FromNodeId: path-brook
     ToNodeId: adv-courier-testimony-evidence
     Waypoints:
     - {x: 0.6153067, y: 0.23911905}
-    - {x: 0.5687156, y: 0.2300604}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6167967, y: 0.16999984}
   - FromNodeId: adv-courier-testimony-evidence
     ToNodeId: adv-courier-testimony-mechanism
     Waypoints:
-    - {x: 0.5687156, y: 0.2300604}
-    - {x: 0.5173276, y: 0.19538793}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.6032739, y: 0.09883195}
   - FromNodeId: adv-courier-testimony-mechanism
     ToNodeId: adv-courier-testimony-resolution
     Waypoints:
-    - {x: 0.5173276, y: 0.19538793}
-    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.57307434, y: 0.058538727}
   - FromNodeId: adv-courier-testimony-resolution
     ToNodeId: path-bridge
     Waypoints:
-    - {x: 0.46411818, y: 0.142396}
+    - {x: 0.57307434, y: 0.058538727}
+    - {x: 0.5853376, y: 0.06815692}
+    - {x: 0.59472656, y: 0.075520836}
+    - {x: 0.6032739, y: 0.09883195}
+    - {x: 0.6054687, y: 0.10481771}
+    - {x: 0.5983117, y: 0.11436043}
+    - {x: 0.5899781, y: 0.12547185}
+    - {x: 0.58789057, y: 0.1282552}
+    - {x: 0.59043247, y: 0.13313965}
+    - {x: 0.5945044, y: 0.1409641}
+    - {x: 0.6006123, y: 0.15270077}
+    - {x: 0.6044922, y: 0.16015625}
+    - {x: 0.6048672, y: 0.16045626}
+    - {x: 0.6167967, y: 0.16999984}
+    - {x: 0.6287261, y: 0.1795434}
+    - {x: 0.6366791, y: 0.18590578}
+    - {x: 0.6386719, y: 0.1875}
+    - {x: 0.64598155, y: 0.20114465}
+    - {x: 0.652249, y: 0.21284385}
+    - {x: 0.6533203, y: 0.21484375}
+    - {x: 0.6467884, y: 0.21919838}
+    - {x: 0.62482756, y: 0.23383893}
+    - {x: 0.62109375, y: 0.23632812}
+    - {x: 0.6153067, y: 0.23911904}
+    - {x: 0.60557747, y: 0.24381112}
+    - {x: 0.5909837, y: 0.25084925}
+    - {x: 0.5763899, y: 0.2578874}
+    - {x: 0.5751953, y: 0.25846353}
+    - {x: 0.56835955, y: 0.2638064}
+    - {x: 0.5488782, y: 0.27903324}
+    - {x: 0.546875, y: 0.28059897}
+    - {x: 0.5392713, y: 0.2837096}
+    - {x: 0.5239192, y: 0.28998998}
+    - {x: 0.5136846, y: 0.2941769}
+    - {x: 0.50390625, y: 0.2981771}
+    - {x: 0.49773556, y: 0.2996205}
+    - {x: 0.48308155, y: 0.30304834}
+    - {x: 0.47331217, y: 0.30533358}
+    - {x: 0.45865816, y: 0.30876142}
+    - {x: 0.44888878, y: 0.31104666}
+    - {x: 0.4482422, y: 0.3111979}
+    - {x: 0.43884525, y: 0.31271353}
+    - {x: 0.4237508, y: 0.31514812}
+    - {x: 0.41368786, y: 0.31677118}
+    - {x: 0.39859337, y: 0.3192058}
+    - {x: 0.3885304, y: 0.32082883}
+    - {x: 0.3876953, y: 0.32096353}
+    - {x: 0.37732157, y: 0.3278794}
+    - {x: 0.3689365, y: 0.33346942}
+    - {x: 0.36055145, y: 0.33905947}
+    - {x: 0.3564453, y: 0.34179688}
+    - {x: 0.36804417, y: 0.34379667}
+    - {x: 0.37952468, y: 0.34577605}
+    - {x: 0.39100522, y: 0.34775546}
+    - {x: 0.41308594, y: 0.3515625}
+    - {x: 0.4196875, y: 0.35275197}
+    - {x: 0.43113506, y: 0.3548146}
+    - {x: 0.4425826, y: 0.3568772}
+    - {x: 0.45403013, y: 0.35893983}
+    - {x: 0.47120142, y: 0.36203375}
+    - {x: 0.48264897, y: 0.3640964}
+    - {x: 0.48535156, y: 0.36458334}
     - {x: 0.5174535, y: 0.36898947}
   - FromNodeId: path-bridge
     ToNodeId: adv-bell-history-evidence
     Waypoints:
     - {x: 0.5174535, y: 0.36898947}
-    - {x: 0.59992915, y: 0.34823108}
+    - {x: 0.5517578, y: 0.3736979}
+    - {x: 0.5544457, y: 0.37471685}
+    - {x: 0.5710125, y: 0.3809971}
   - FromNodeId: adv-bell-history-evidence
     ToNodeId: adv-bell-history-mechanism
     Waypoints:
-    - {x: 0.59992915, y: 0.34823108}
-    - {x: 0.6462055, y: 0.3602018}
+    - {x: 0.5710125, y: 0.3809971}
+    - {x: 0.6015625, y: 0.39257812}
+    - {x: 0.60309166, y: 0.39427722}
+    - {x: 0.6128969, y: 0.4051719}
   - FromNodeId: adv-bell-history-mechanism
     ToNodeId: adv-bell-history-resolution
     Waypoints:
-    - {x: 0.6462055, y: 0.3602018}
-    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.6128969, y: 0.4051719}
+    - {x: 0.6191406, y: 0.41210938}
+    - {x: 0.6061871, y: 0.41404498}
+    - {x: 0.5627952, y: 0.42052877}
   - FromNodeId: adv-bell-history-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.69674116, y: 0.3971033}
+    - {x: 0.5627952, y: 0.42052877}
+    - {x: 0.5625, y: 0.4205729}
+    - {x: 0.5078125, y: 0.42773438}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
     - {x: 0.45386526, y: 0.5106687}
   - FromNodeId: lorekeeper
     ToNodeId: adv-lower-gardens-evidence
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.3915528, y: 0.44868973}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.49423745, y: 0.42954436}
   - FromNodeId: adv-lower-gardens-evidence
     ToNodeId: adv-lower-gardens-mechanism
     Waypoints:
-    - {x: 0.3915528, y: 0.44868973}
-    - {x: 0.30881503, y: 0.46345147}
+    - {x: 0.49423745, y: 0.42954436}
+    - {x: 0.4817789, y: 0.43120554}
+    - {x: 0.46932036, y: 0.43286663}
+    - {x: 0.45898438, y: 0.43424478}
+    - {x: 0.4512589, y: 0.45162717}
+    - {x: 0.45117188, y: 0.4518229}
+    - {x: 0.4623862, y: 0.45514566}
+    - {x: 0.4951172, y: 0.46484375}
+    - {x: 0.5085574, y: 0.46846226}
+    - {x: 0.537715, y: 0.4763124}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.45386526, y: 0.5106687}
+    - {x: 0.4248047, y: 0.51497394}
+    - {x: 0.41232175, y: 0.517987}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36145908, y: 0.5319983}
   - FromNodeId: adv-lower-gardens-mechanism
     ToNodeId: adv-lower-gardens-resolution
     Waypoints:
-    - {x: 0.30881503, y: 0.46345147}
-    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.36145908, y: 0.5319983}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.41232175, y: 0.517987}
   - FromNodeId: adv-lower-gardens-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.26293933, y: 0.44865987}
+    - {x: 0.41232175, y: 0.517987}
+    - {x: 0.39497563, y: 0.522174}
+    - {x: 0.36816406, y: 0.5286458}
+    - {x: 0.36145908, y: 0.5319983}
+    - {x: 0.34178114, y: 0.5418373}
+    - {x: 0.3330078, y: 0.54622394}
+    - {x: 0.3330078, y: 0.56184894}
+    - {x: 0.358482, y: 0.5679917}
+    - {x: 0.37890625, y: 0.5729167}
+    - {x: 0.41752234, y: 0.5792691}
+    - {x: 0.45410156, y: 0.58528644}
+    - {x: 0.4751167, y: 0.5927585}
+    - {x: 0.49804688, y: 0.60091144}
+    - {x: 0.51306707, y: 0.62281597}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.49704137, y: 0.6699261}
     - {x: 0.44849166, y: 0.6769879}
   - FromNodeId: path-rise
     ToNodeId: adv-wind-sails-evidence
     Waypoints:
     - {x: 0.44849166, y: 0.6769879}
-    - {x: 0.4898489, y: 0.6641517}
+    - {x: 0.49704137, y: 0.6699261}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.51306707, y: 0.62281597}
   - FromNodeId: adv-wind-sails-evidence
     ToNodeId: adv-wind-sails-mechanism
     Waypoints:
-    - {x: 0.4898489, y: 0.6641517}
-    - {x: 0.560481, y: 0.62108296}
+    - {x: 0.51306707, y: 0.62281597}
+    - {x: 0.5136719, y: 0.62369794}
+    - {x: 0.5216903, y: 0.6286872}
+    - {x: 0.54296875, y: 0.64192706}
+    - {x: 0.5406978, y: 0.6513893}
   - FromNodeId: adv-wind-sails-mechanism
     ToNodeId: adv-wind-sails-resolution
     Waypoints:
-    - {x: 0.560481, y: 0.62108296}
-    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.5406978, y: 0.6513893}
+    - {x: 0.5390625, y: 0.6582031}
+    - {x: 0.5199619, y: 0.66353357}
+    - {x: 0.4970703, y: 0.6699219}
+    - {x: 0.49704137, y: 0.6699261}
   - FromNodeId: adv-wind-sails-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.64339155, y: 0.6124302}
+    - {x: 0.49704137, y: 0.6699261}
+    - {x: 0.4484917, y: 0.6769879}
+    - {x: 0.44335938, y: 0.6777344}
+    - {x: 0.41210938, y: 0.6875}
+    - {x: 0.4375, y: 0.7011719}
+    - {x: 0.4412061, y: 0.70180947}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
     - {x: 0.3868725, y: 0.83577055}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.45093292, y: 0.9462959}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.45386526, y: 0.5106687}
-    - {x: 0.47704756, y: 0.504591}
+    - {x: 0.48632812, y: 0.5058594}
+    - {x: 0.50254583, y: 0.5023338}
+    - {x: 0.53125, y: 0.49609375}
+    - {x: 0.5410217, y: 0.48436773}
+    - {x: 0.54589844, y: 0.47851562}
+    - {x: 0.537715, y: 0.4763124}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.4465879, y: 0.9175208}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.3253174, y: 0.9736608}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.3253174, y: 0.9736608}
-    - {x: 0.3867338, y: 0.975}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.42177755, y: 0.87619376}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.36447343, y: 0.8904204}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.36447343, y: 0.8904204}
-    - {x: 0.39888978, y: 0.8639406}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.33431736, y: 0.8631156}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.33431736, y: 0.8631156}
-    - {x: 0.40061772, y: 0.80523354}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-04-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.34829512, y: 0.95763427}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.51374584, y: 0.7366653}
   - FromNodeId: adv-concord-tower-04-camp
     ToNodeId: adv-concord-tower-04
     Waypoints:
-    - {x: 0.34829512, y: 0.95763427}
-    - {x: 0.4112417, y: 0.975}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.41221657, y: 0.87133795}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-14-camp
     Waypoints:
     - {x: 0.390625, y: 0.9140625}
-    - {x: 0.33579183, y: 0.9329884}
+    - {x: 0.37890625, y: 0.91341144}
+    - {x: 0.34570312, y: 0.9088542}
+    - {x: 0.3515625, y: 0.89973956}
+    - {x: 0.39160156, y: 0.89192706}
+    - {x: 0.42668012, y: 0.88307846}
+    - {x: 0.42773438, y: 0.8828125}
+    - {x: 0.42177755, y: 0.87619376}
+    - {x: 0.4189453, y: 0.8730469}
+    - {x: 0.41221657, y: 0.87133795}
+    - {x: 0.3944072, y: 0.8668149}
+    - {x: 0.3825343, y: 0.86379963}
+    - {x: 0.3779297, y: 0.8626302}
+    - {x: 0.37132132, y: 0.8598957}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.4412061, y: 0.70180947}
   - FromNodeId: adv-concord-tower-14-camp
     ToNodeId: adv-concord-tower-14
     Waypoints:
-    - {x: 0.33579183, y: 0.9329884}
-    - {x: 0.39995256, y: 0.9524608}
+    - {x: 0.4412061, y: 0.70180947}
+    - {x: 0.49804688, y: 0.71158856}
+    - {x: 0.5026228, y: 0.7126054}
+    - {x: 0.5361328, y: 0.72005206}
+    - {x: 0.5205078, y: 0.73502606}
+    - {x: 0.51374584, y: 0.7366653}
+    - {x: 0.47753906, y: 0.7454427}
+    - {x: 0.45984855, y: 0.749374}
+    - {x: 0.4477953, y: 0.75205255}
+    - {x: 0.42773438, y: 0.75651044}
+    - {x: 0.41308594, y: 0.7701823}
+    - {x: 0.4404297, y: 0.78190106}
+    - {x: 0.44223374, y: 0.7822868}
+    - {x: 0.4540631, y: 0.7848164}
+    - {x: 0.4921875, y: 0.79296875}
+    - {x: 0.5, y: 0.8066406}
+    - {x: 0.48242188, y: 0.81901044}
+    - {x: 0.4769721, y: 0.81995237}
+    - {x: 0.46494672, y: 0.82203084}
+    - {x: 0.4296875, y: 0.828125}
+    - {x: 0.4228723, y: 0.82934207}
+    - {x: 0.41087237, y: 0.8314848}
+    - {x: 0.3868725, y: 0.83577055}
+    - {x: 0.375, y: 0.8378906}
+    - {x: 0.34960938, y: 0.85091144}
+    - {x: 0.37132132, y: 0.8598957}
   AdventureChapter: The Wind Organ's Promise
   EstimatedMinHours: 5.5
   EstimatedMaxHours: 7.5

@@ -1499,8 +1499,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: sigil-passage
     Title: The Road to Emberfall
-    Position: {x: 0.76310307, y: 0.87452155}
-    FieldPosition: {x: 0.76310307, y: 0.87452155}
+    Position: {x: 0.88597006, y: 0.8866133}
+    FieldPosition: {x: 0.88597006, y: 0.8866133}
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1535,8 +1535,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
-    Position: {x: 0.47749564, y: 0.33443257}
-    FieldPosition: {x: 0.47749564, y: 0.33443257}
+    Position: {x: 0.502889, y: 0.30399397}
+    FieldPosition: {x: 0.502889, y: 0.30399397}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1567,8 +1567,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-rival
     Title: Shelter before rival
-    Position: {x: 0.7540899, y: 0.78077203}
-    FieldPosition: {x: 0.7540899, y: 0.78077203}
+    Position: {x: 0.72688806, y: 0.790602}
+    FieldPosition: {x: 0.72688806, y: 0.790602}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1599,8 +1599,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-a
     Title: Explore the diver's reef path
-    Position: {x: 0.43564197, y: 0.35388488}
-    FieldPosition: {x: 0.43564197, y: 0.35388488}
+    Position: {x: 0.4603669, y: 0.37790856}
+    FieldPosition: {x: 0.4603669, y: 0.37790856}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1631,8 +1631,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-b
     Title: Survey the pilot's causeway
-    Position: {x: 0.55964196, y: 0.35388488}
-    FieldPosition: {x: 0.55964196, y: 0.35388488}
+    Position: {x: 0.5688735, y: 0.35627317}
+    FieldPosition: {x: 0.5688735, y: 0.35627317}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1663,8 +1663,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-witness
     Title: 'Act I: The Harbor''s Two Ledgers: Hear the Witness'
-    Position: {x: 0.48096272, y: 0.29468247}
-    FieldPosition: {x: 0.48096272, y: 0.29468247}
+    Position: {x: 0.44186252, y: 0.2835965}
+    FieldPosition: {x: 0.44186252, y: 0.2835965}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1696,8 +1696,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-record
     Title: 'Act I: The Harbor''s Two Ledgers: Inspect the Independent Record'
-    Position: {x: 0.4270741, y: 0.26975578}
-    FieldPosition: {x: 0.4270741, y: 0.26975578}
+    Position: {x: 0.45634705, y: 0.24865736}
+    FieldPosition: {x: 0.45634705, y: 0.24865736}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1729,8 +1729,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-approach
     Title: 'Act I: The Harbor''s Two Ledgers: Choose Your Investigation'
-    Position: {x: 0.36919317, y: 0.31817353}
-    FieldPosition: {x: 0.36919317, y: 0.31817353}
+    Position: {x: 0.3690861, y: 0.31603667}
+    FieldPosition: {x: 0.3690861, y: 0.31603667}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1762,8 +1762,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-mechanism
     Title: 'Act I: The Harbor''s Two Ledgers: Restore the Working Mechanism'
-    Position: {x: 0.2966978, y: 0.3482324}
-    FieldPosition: {x: 0.2966978, y: 0.3482324}
+    Position: {x: 0.3498827, y: 0.37500638}
+    FieldPosition: {x: 0.3498827, y: 0.37500638}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1796,8 +1796,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-dispute
     Title: 'Act I: The Harbor''s Two Ledgers: Test the Contradiction'
-    Position: {x: 0.21381459, y: 0.3383512}
-    FieldPosition: {x: 0.21381459, y: 0.3383512}
+    Position: {x: 0.2940585, y: 0.4028543}
+    FieldPosition: {x: 0.2940585, y: 0.4028543}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1831,8 +1831,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-action
     Title: 'Act I: The Harbor''s Two Ledgers: Act on the Finding'
-    Position: {x: 0.17032938, y: 0.3136022}
-    FieldPosition: {x: 0.17032938, y: 0.3136022}
+    Position: {x: 0.3375687, y: 0.2917101}
+    FieldPosition: {x: 0.3375687, y: 0.2917101}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1864,8 +1864,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-balance
     Title: 'Act I: The Harbor''s Two Ledgers: Protect the Next Traveler'
-    Position: {x: 0.12465917, y: 0.27003047}
-    FieldPosition: {x: 0.12465917, y: 0.27003047}
+    Position: {x: 0.3727086, y: 0.3239137}
+    FieldPosition: {x: 0.3727086, y: 0.3239137}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1898,8 +1898,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-extension-1
     Title: 'Act I: The Harbor''s Two Ledgers: The Overlooked Margin'
-    Position: {x: 0.07747689, y: 0.22367562}
-    FieldPosition: {x: 0.07747689, y: 0.22367562}
+    Position: {x: 0.40733257, y: 0.29467297}
+    FieldPosition: {x: 0.40733257, y: 0.29467297}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1933,8 +1933,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-conclusion
     Title: 'Act I: The Harbor''s Two Ledgers: The Lasting Resolution'
-    Position: {x: 0.026439488, y: 0.19845855}
-    FieldPosition: {x: 0.026439488, y: 0.19845855}
+    Position: {x: 0.34006375, y: 0.28348437}
+    FieldPosition: {x: 0.34006375, y: 0.28348437}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1966,8 +1966,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
-    Position: {x: 0.2556979, y: 0.3179213}
-    FieldPosition: {x: 0.2556979, y: 0.3179213}
+    Position: {x: 0.42210034, y: 0.2937285}
+    FieldPosition: {x: 0.42210034, y: 0.2937285}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1999,8 +1999,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-trial-a
     Title: 'Act I: The Harbor''s Two Ledgers: The Mechanism Keeper''s Trial'
-    Position: {x: 0.30116022, y: 0.27424923}
-    FieldPosition: {x: 0.30116022, y: 0.27424923}
+    Position: {x: 0.37382874, y: 0.33231947}
+    FieldPosition: {x: 0.37382874, y: 0.33231947}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2034,8 +2034,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
-    Position: {x: 0.07134341, y: 0.3230121}
-    FieldPosition: {x: 0.07134341, y: 0.3230121}
+    Position: {x: 0.17447689, y: 0.4313026}
+    FieldPosition: {x: 0.17447689, y: 0.4313026}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2067,8 +2067,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-harbor-ledger-trial-b
     Title: 'Act I: The Harbor''s Two Ledgers: The Neighbor''s Changed Pattern'
-    Position: {x: 0.1451957, y: 0.3133139}
-    FieldPosition: {x: 0.1451957, y: 0.3133139}
+    Position: {x: 0.23519258, y: 0.4186488}
+    FieldPosition: {x: 0.23519258, y: 0.4186488}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2102,8 +2102,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-witness
     Title: 'Act II: The Reef''s Breathing Stair: Hear the Witness'
-    Position: {x: 0.5390263, y: 0.33047107}
-    FieldPosition: {x: 0.5390263, y: 0.33047107}
+    Position: {x: 0.5054872, y: 0.35350677}
+    FieldPosition: {x: 0.5054872, y: 0.35350677}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2135,8 +2135,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-record
     Title: 'Act II: The Reef''s Breathing Stair: Inspect the Independent Record'
-    Position: {x: 0.5775785, y: 0.36967543}
-    FieldPosition: {x: 0.5775785, y: 0.36967543}
+    Position: {x: 0.5785687, y: 0.37591305}
+    FieldPosition: {x: 0.5785687, y: 0.37591305}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2168,8 +2168,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-approach
     Title: 'Act II: The Reef''s Breathing Stair: Choose Your Investigation'
-    Position: {x: 0.61979294, y: 0.39290878}
-    FieldPosition: {x: 0.61979294, y: 0.39290878}
+    Position: {x: 0.63803536, y: 0.37796676}
+    FieldPosition: {x: 0.63803536, y: 0.37796676}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2201,8 +2201,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-mechanism
     Title: 'Act II: The Reef''s Breathing Stair: Restore the Working Mechanism'
-    Position: {x: 0.67001337, y: 0.38107944}
-    FieldPosition: {x: 0.67001337, y: 0.38107944}
+    Position: {x: 0.69670266, y: 0.39260015}
+    FieldPosition: {x: 0.69670266, y: 0.39260015}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2235,8 +2235,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-dispute
     Title: 'Act II: The Reef''s Breathing Stair: Test the Contradiction'
-    Position: {x: 0.73298377, y: 0.3283163}
-    FieldPosition: {x: 0.73298377, y: 0.3283163}
+    Position: {x: 0.63758194, y: 0.29207557}
+    FieldPosition: {x: 0.63758194, y: 0.29207557}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2270,8 +2270,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-action
     Title: 'Act II: The Reef''s Breathing Stair: Act on the Finding'
-    Position: {x: 0.766938, y: 0.29344946}
-    FieldPosition: {x: 0.766938, y: 0.29344946}
+    Position: {x: 0.7606825, y: 0.2521081}
+    FieldPosition: {x: 0.7606825, y: 0.2521081}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2303,8 +2303,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-balance
     Title: 'Act II: The Reef''s Breathing Stair: Protect the Next Traveler'
-    Position: {x: 0.81729686, y: 0.25613508}
-    FieldPosition: {x: 0.81729686, y: 0.25613508}
+    Position: {x: 0.8193058, y: 0.23959117}
+    FieldPosition: {x: 0.8193058, y: 0.23959117}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2337,8 +2337,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-extension-1
     Title: 'Act II: The Reef''s Breathing Stair: The Overlooked Margin'
-    Position: {x: 0.8814998, y: 0.2371415}
-    FieldPosition: {x: 0.8814998, y: 0.2371415}
+    Position: {x: 0.6973761, y: 0.26082754}
+    FieldPosition: {x: 0.6973761, y: 0.26082754}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2372,8 +2372,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-conclusion
     Title: 'Act II: The Reef''s Breathing Stair: The Lasting Resolution'
-    Position: {x: 0.9550349, y: 0.25423157}
-    FieldPosition: {x: 0.9550349, y: 0.25423157}
+    Position: {x: 0.9202191, y: 0.38919917}
+    FieldPosition: {x: 0.9202191, y: 0.38919917}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2405,8 +2405,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-trial-a-camp
     Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
-    Position: {x: 0.60960877, y: 0.4144114}
-    FieldPosition: {x: 0.60960877, y: 0.4144114}
+    Position: {x: 0.56810164, y: 0.37574473}
+    FieldPosition: {x: 0.56810164, y: 0.37574473}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2438,8 +2438,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-trial-a
     Title: 'Act II: The Reef''s Breathing Stair: The Mechanism Keeper''s Trial'
-    Position: {x: 0.64968014, y: 0.4461322}
-    FieldPosition: {x: 0.64968014, y: 0.4461322}
+    Position: {x: 0.6302462, y: 0.37674403}
+    FieldPosition: {x: 0.6302462, y: 0.37674403}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2473,8 +2473,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-trial-b-camp
     Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
-    Position: {x: 0.7672079, y: 0.21822007}
-    FieldPosition: {x: 0.7672079, y: 0.21822007}
+    Position: {x: 0.63234544, y: 0.25611624}
+    FieldPosition: {x: 0.63234544, y: 0.25611624}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2506,8 +2506,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-reef-air-trial-b
     Title: 'Act II: The Reef''s Breathing Stair: The Neighbor''s Changed Pattern'
-    Position: {x: 0.8215679, y: 0.16556154}
-    FieldPosition: {x: 0.8215679, y: 0.16556154}
+    Position: {x: 0.5664915, y: 0.2519698}
+    FieldPosition: {x: 0.5664915, y: 0.2519698}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2541,8 +2541,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-witness
     Title: 'Act III: The Wreck''s Unheard Crew: Hear the Witness'
-    Position: {x: 0.46020228, y: 0.40918508}
-    FieldPosition: {x: 0.46020228, y: 0.40918508}
+    Position: {x: 0.43520463, y: 0.3868379}
+    FieldPosition: {x: 0.43520463, y: 0.3868379}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2574,8 +2574,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-record
     Title: 'Act III: The Wreck''s Unheard Crew: Inspect the Independent Record'
-    Position: {x: 0.40515625, y: 0.42637748}
-    FieldPosition: {x: 0.40515625, y: 0.42637748}
+    Position: {x: 0.37838832, y: 0.397127}
+    FieldPosition: {x: 0.37838832, y: 0.397127}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2607,8 +2607,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-approach
     Title: 'Act III: The Wreck''s Unheard Crew: Choose Your Investigation'
-    Position: {x: 0.34051272, y: 0.41355535}
-    FieldPosition: {x: 0.34051272, y: 0.41355535}
+    Position: {x: 0.32186317, y: 0.40791127}
+    FieldPosition: {x: 0.32186317, y: 0.40791127}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2640,8 +2640,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-mechanism
     Title: 'Act III: The Wreck''s Unheard Crew: Restore the Working Mechanism'
-    Position: {x: 0.27096075, y: 0.36537287}
-    FieldPosition: {x: 0.27096075, y: 0.36537287}
+    Position: {x: 0.249371, y: 0.4168603}
+    FieldPosition: {x: 0.249371, y: 0.4168603}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2674,8 +2674,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-dispute
     Title: 'Act III: The Wreck''s Unheard Crew: Test the Contradiction'
-    Position: {x: 0.19954191, y: 0.29441613}
-    FieldPosition: {x: 0.19954191, y: 0.29441613}
+    Position: {x: 0.3421263, y: 0.29580614}
+    FieldPosition: {x: 0.3421263, y: 0.29580614}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2709,8 +2709,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-action
     Title: 'Act III: The Wreck''s Unheard Crew: Act on the Finding'
-    Position: {x: 0.1714249, y: 0.26574594}
-    FieldPosition: {x: 0.1714249, y: 0.26574594}
+    Position: {x: 0.37494892, y: 0.34072524}
+    FieldPosition: {x: 0.37494892, y: 0.34072524}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2742,8 +2742,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-balance
     Title: 'Act III: The Wreck''s Unheard Crew: Protect the Next Traveler'
-    Position: {x: 0.13883753, y: 0.25214863}
-    FieldPosition: {x: 0.13883753, y: 0.25214863}
+    Position: {x: 0.43464452, y: 0.2909086}
+    FieldPosition: {x: 0.43464452, y: 0.2909086}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2776,8 +2776,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-extension-1
     Title: 'Act III: The Wreck''s Unheard Crew: The Overlooked Margin'
-    Position: {x: 0.097183764, y: 0.2694036}
-    FieldPosition: {x: 0.097183764, y: 0.2694036}
+    Position: {x: 0.3511129, y: 0.30254966}
+    FieldPosition: {x: 0.3511129, y: 0.30254966}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2811,8 +2811,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-conclusion
     Title: 'Act III: The Wreck''s Unheard Crew: The Lasting Resolution'
-    Position: {x: 0.041894, y: 0.3208042}
-    FieldPosition: {x: 0.041894, y: 0.3208042}
+    Position: {x: 0.1617325, y: 0.4352304}
+    FieldPosition: {x: 0.1617325, y: 0.4352304}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2844,8 +2844,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
-    Position: {x: 0.19698998, y: 0.3696975}
-    FieldPosition: {x: 0.19698998, y: 0.3696975}
+    Position: {x: 0.18722126, y: 0.42737484}
+    FieldPosition: {x: 0.18722126, y: 0.42737484}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2877,8 +2877,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-trial-a
     Title: 'Act III: The Wreck''s Unheard Crew: The Mechanism Keeper''s Trial'
-    Position: {x: 0.2670535, y: 0.29891405}
-    FieldPosition: {x: 0.2670535, y: 0.29891405}
+    Position: {x: 0.33942682, y: 0.38104185}
+    FieldPosition: {x: 0.33942682, y: 0.38104185}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2912,8 +2912,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
-    Position: {x: 0.09973323, y: 0.21925946}
-    FieldPosition: {x: 0.09973323, y: 0.21925946}
+    Position: {x: 0.4473186, y: 0.25530198}
+    FieldPosition: {x: 0.4473186, y: 0.25530198}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2945,8 +2945,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-tideglass-coast-act-wreck-voices-trial-b
     Title: 'Act III: The Wreck''s Unheard Crew: The Neighbor''s Changed Pattern'
-    Position: {x: 0.14724176, y: 0.17718212}
-    FieldPosition: {x: 0.14724176, y: 0.17718212}
+    Position: {x: 0.5079703, y: 0.23185804}
+    FieldPosition: {x: 0.5079703, y: 0.23185804}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2980,8 +2980,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-diver-salvage-evidence
     Title: 'The Diver''s Unclaimed Bell: Evidence'
-    Position: {x: 0.45819104, y: 0.31091744}
-    FieldPosition: {x: 0.45819104, y: 0.31091744}
+    Position: {x: 0.4431456, y: 0.27541882}
+    FieldPosition: {x: 0.4431456, y: 0.27541882}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3012,8 +3012,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-diver-salvage-mechanism
     Title: 'The Diver''s Unclaimed Bell: Test the Evidence'
-    Position: {x: 0.4068031, y: 0.27624497}
-    FieldPosition: {x: 0.4068031, y: 0.27624497}
+    Position: {x: 0.3925648, y: 0.29561743}
+    FieldPosition: {x: 0.3925648, y: 0.29561743}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3045,8 +3045,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-diver-salvage-resolution
     Title: 'The Diver''s Unclaimed Bell: Your Resolution'
-    Position: {x: 0.35359368, y: 0.22325304}
-    FieldPosition: {x: 0.35359368, y: 0.22325304}
+    Position: {x: 0.47824466, y: 0.24820574}
+    FieldPosition: {x: 0.47824466, y: 0.24820574}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3078,8 +3078,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lens-keeper-evidence
     Title: 'The Lens That Faces Home: Evidence'
-    Position: {x: 0.5925713, y: 0.53845215}
-    FieldPosition: {x: 0.5925713, y: 0.53845215}
+    Position: {x: 0.5265297, y: 0.5176648}
+    FieldPosition: {x: 0.5265297, y: 0.5176648}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3110,8 +3110,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lens-keeper-mechanism
     Title: 'The Lens That Faces Home: Test the Evidence'
-    Position: {x: 0.63884765, y: 0.55042285}
-    FieldPosition: {x: 0.63884765, y: 0.55042285}
+    Position: {x: 0.54011136, y: 0.4804096}
+    FieldPosition: {x: 0.54011136, y: 0.4804096}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3143,8 +3143,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lens-keeper-resolution
     Title: 'The Lens That Faces Home: Your Resolution'
-    Position: {x: 0.6893833, y: 0.5873243}
-    FieldPosition: {x: 0.6893833, y: 0.5873243}
+    Position: {x: 0.6903204, y: 0.67997}
+    FieldPosition: {x: 0.6903204, y: 0.67997}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3176,8 +3176,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-convoy-current-evidence
     Title: 'The Quiet Current: Evidence'
-    Position: {x: 0.7655303, y: 0.6760593}
-    FieldPosition: {x: 0.7655303, y: 0.6760593}
+    Position: {x: 0.7650212, y: 0.6818364}
+    FieldPosition: {x: 0.7650212, y: 0.6818364}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3208,8 +3208,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-convoy-current-mechanism
     Title: 'The Quiet Current: Test the Evidence'
-    Position: {x: 0.7015001, y: 0.6182629}
-    FieldPosition: {x: 0.7015001, y: 0.6182629}
+    Position: {x: 0.6978224, y: 0.6801884}
+    FieldPosition: {x: 0.6978224, y: 0.6801884}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3241,8 +3241,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-convoy-current-resolution
     Title: 'The Quiet Current: Your Resolution'
-    Position: {x: 0.65562445, y: 0.6034713}
-    FieldPosition: {x: 0.65562445, y: 0.6034713}
+    Position: {x: 0.6380663, y: 0.67942584}
+    FieldPosition: {x: 0.6380663, y: 0.67942584}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3274,8 +3274,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Tideglass Coast
-    Position: {x: 0.91038966, y: 0.9263332}
-    FieldPosition: {x: 0.91038966, y: 0.9263332}
+    Position: {x: 0.88334787, y: 0.84192103}
+    FieldPosition: {x: 0.88334787, y: 0.84192103}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3306,8 +3306,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Position: {x: 0.5577058, y: 0.62044054}
-    FieldPosition: {x: 0.5577058, y: 0.62044054}
+    Position: {x: 0.5021186, y: 0.590561}
+    FieldPosition: {x: 0.5021186, y: 0.590561}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3339,8 +3339,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Position: {x: 0.92514056, y: 0.87796444}
-    FieldPosition: {x: 0.92514056, y: 0.87796444}
+    Position: {x: 0.8364486, y: 0.81992525}
+    FieldPosition: {x: 0.8364486, y: 0.81992525}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3372,8 +3372,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
-    Position: {x: 0.85022926, y: 0.9160041}
-    FieldPosition: {x: 0.85022926, y: 0.9160041}
+    Position: {x: 0.7774351, y: 0.79077286}
+    FieldPosition: {x: 0.7774351, y: 0.79077286}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3405,8 +3405,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion
     Title: 'Tideglass Coast: Champion''s Accord'
-    Position: {x: 0.9094097, y: 0.961434}
-    FieldPosition: {x: 0.9094097, y: 0.961434}
+    Position: {x: 0.88801223, y: 0.863491}
+    FieldPosition: {x: 0.88801223, y: 0.863491}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3440,8 +3440,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
-    Position: {x: 0.8198488, y: 0.96118194}
-    FieldPosition: {x: 0.8198488, y: 0.96118194}
+    Position: {x: 0.7121697, y: 0.7892842}
+    FieldPosition: {x: 0.7121697, y: 0.7892842}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3473,8 +3473,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite
     Title: 'Tideglass Coast: The Hidden Trial'
-    Position: {x: 0.8826648, y: 0.975}
-    FieldPosition: {x: 0.8826648, y: 0.975}
+    Position: {x: 0.88770765, y: 0.8504788}
+    FieldPosition: {x: 0.88770765, y: 0.8504788}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3509,8 +3509,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Position: {x: 0.8554095, y: 0.8717571}
-    FieldPosition: {x: 0.8554095, y: 0.8717571}
+    Position: {x: 0.8087815, y: 0.7557389}
+    FieldPosition: {x: 0.8087815, y: 0.7557389}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3542,8 +3542,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Tideglass Coast
-    Position: {x: 0.9109735, y: 0.86000454}
-    FieldPosition: {x: 0.9109735, y: 0.86000454}
+    Position: {x: 0.89222556, y: 0.8466649}
+    FieldPosition: {x: 0.89222556, y: 0.8466649}
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3580,8 +3580,8 @@ MonoBehaviour:
     Legendary: 1
   - Id: adv-concord-tower-02-camp
     Title: Tower 2 Rest Landing
-    Position: {x: 0.8349839, y: 0.8511036}
-    FieldPosition: {x: 0.8349839, y: 0.8511036}
+    Position: {x: 0.65337855, y: 0.7837351}
+    FieldPosition: {x: 0.65337855, y: 0.7837351}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3613,8 +3613,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-02
     Title: 'Concord Tower 2: Guard the Recovery'
-    Position: {x: 0.9074793, y: 0.8210451}
-    FieldPosition: {x: 0.9074793, y: 0.8210451}
+    Position: {x: 0.87623006, y: 0.83858275}
+    FieldPosition: {x: 0.87623006, y: 0.83858275}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3649,8 +3649,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-12-camp
     Title: Tower 12 Rest Landing
-    Position: {x: 0.82039094, y: 0.9306503}
-    FieldPosition: {x: 0.82039094, y: 0.9306503}
+    Position: {x: 0.5940101, y: 0.7815473}
+    FieldPosition: {x: 0.5940101, y: 0.7815473}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3682,8 +3682,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-12
     Title: 'Concord Tower 12: Guard the Recovery'
-    Position: {x: 0.87039286, y: 0.9295341}
-    FieldPosition: {x: 0.87039286, y: 0.9295341}
+    Position: {x: 0.8591809, y: 0.83058673}
+    FieldPosition: {x: 0.8591809, y: 0.83058673}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4075,403 +4075,1255 @@ MonoBehaviour:
   - FromNodeId: guardian
     ToNodeId: sigil-passage
     Waypoints:
-    - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.76310307, y: 0.87452155}
+    - {x: 0.88310313, y: 0.8995215}
+    - {x: 0.88597006, y: 0.8866133}
   - FromNodeId: wild-meadow
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.50478214, y: 0.36124402}
-    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.63803536, y: 0.37796676}
+    - {x: 0.6928799, y: 0.39174643}
     - {x: 0.75982994, y: 0.40669855}
   - FromNodeId: sentinel
     ToNodeId: adv-camp-rival
     Waypoints:
     - {x: 0.78639746, y: 0.79066986}
-    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
   - FromNodeId: adv-camp-rival
     ToNodeId: rival
     Waypoints:
-    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5940101, y: 0.7815473}
     - {x: 0.5717322, y: 0.7805024}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.43564197, y: 0.35388488}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.4603669, y: 0.37790856}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.55964196, y: 0.35388488}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-witness
     Waypoints:
     - {x: 0.5067701, y: 0.27218527}
-    - {x: 0.48096272, y: 0.29468247}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-witness
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-record
     Waypoints:
-    - {x: 0.48096272, y: 0.29468247}
-    - {x: 0.4270741, y: 0.26975578}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-record
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-approach
     Waypoints:
-    - {x: 0.4270741, y: 0.26975578}
-    - {x: 0.36919317, y: 0.31817353}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-approach
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     Waypoints:
-    - {x: 0.36919317, y: 0.31817353}
-    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     Waypoints:
-    - {x: 0.2966978, y: 0.3482324}
-    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-action
     Waypoints:
-    - {x: 0.21381459, y: 0.3383512}
-    - {x: 0.17032938, y: 0.3136022}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-action
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     Waypoints:
-    - {x: 0.17032938, y: 0.3136022}
-    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     Waypoints:
-    - {x: 0.12465917, y: 0.27003047}
-    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
     Waypoints:
-    - {x: 0.07747689, y: 0.22367562}
-    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
     - {x: 0.5019424, y: 0.2960029}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     Waypoints:
-    - {x: 0.2966978, y: 0.3482324}
-    - {x: 0.2556979, y: 0.3179213}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
     Waypoints:
-    - {x: 0.2556979, y: 0.3179213}
-    - {x: 0.30116022, y: 0.27424923}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     Waypoints:
-    - {x: 0.30116022, y: 0.27424923}
-    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     Waypoints:
-    - {x: 0.12465917, y: 0.27003047}
-    - {x: 0.07134341, y: 0.3230121}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.17447689, y: 0.4313026}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
     Waypoints:
-    - {x: 0.07134341, y: 0.3230121}
-    - {x: 0.1451957, y: 0.3133139}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     Waypoints:
-    - {x: 0.1451957, y: 0.3133139}
-    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-tideglass-coast-act-reef-air-witness
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.5390263, y: 0.33047107}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
   - FromNodeId: adv-tideglass-coast-act-reef-air-witness
     ToNodeId: adv-tideglass-coast-act-reef-air-record
     Waypoints:
-    - {x: 0.5390263, y: 0.33047107}
-    - {x: 0.5775785, y: 0.36967543}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5785687, y: 0.37591305}
   - FromNodeId: adv-tideglass-coast-act-reef-air-record
     ToNodeId: adv-tideglass-coast-act-reef-air-approach
     Waypoints:
-    - {x: 0.5775785, y: 0.36967543}
-    - {x: 0.61979294, y: 0.39290878}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.6302462, y: 0.37674403}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63803536, y: 0.37796676}
   - FromNodeId: adv-tideglass-coast-act-reef-air-approach
     ToNodeId: adv-tideglass-coast-act-reef-air-mechanism
     Waypoints:
-    - {x: 0.61979294, y: 0.39290878}
-    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.63803536, y: 0.37796676}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.69670266, y: 0.39260015}
   - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
     ToNodeId: adv-tideglass-coast-act-reef-air-dispute
     Waypoints:
-    - {x: 0.67001337, y: 0.38107944}
-    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
   - FromNodeId: adv-tideglass-coast-act-reef-air-dispute
     ToNodeId: adv-tideglass-coast-act-reef-air-action
     Waypoints:
-    - {x: 0.73298377, y: 0.3283163}
-    - {x: 0.766938, y: 0.29344946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.7606825, y: 0.2521081}
   - FromNodeId: adv-tideglass-coast-act-reef-air-action
     ToNodeId: adv-tideglass-coast-act-reef-air-balance
     Waypoints:
-    - {x: 0.766938, y: 0.29344946}
-    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.8193058, y: 0.23959117}
   - FromNodeId: adv-tideglass-coast-act-reef-air-balance
     ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
     Waypoints:
-    - {x: 0.81729686, y: 0.25613508}
-    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.8193058, y: 0.23959117}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
   - FromNodeId: adv-tideglass-coast-act-reef-air-extension-1
     ToNodeId: adv-tideglass-coast-act-reef-air-conclusion
     Waypoints:
-    - {x: 0.8814998, y: 0.2371415}
-    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+    - {x: 0.9202191, y: 0.38919917}
   - FromNodeId: adv-tideglass-coast-act-reef-air-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.9202191, y: 0.38919917}
+    - {x: 0.90860784, y: 0.3839713}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
     - {x: 0.5012021, y: 0.3788739}
   - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
     Waypoints:
-    - {x: 0.67001337, y: 0.38107944}
-    - {x: 0.60960877, y: 0.4144114}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-a
     Waypoints:
-    - {x: 0.60960877, y: 0.4144114}
-    - {x: 0.64968014, y: 0.4461322}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.6302462, y: 0.37674403}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a
     ToNodeId: adv-tideglass-coast-act-reef-air-dispute
     Waypoints:
-    - {x: 0.64968014, y: 0.4461322}
-    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.6302462, y: 0.37674403}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
   - FromNodeId: adv-tideglass-coast-act-reef-air-balance
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
     Waypoints:
-    - {x: 0.81729686, y: 0.25613508}
-    - {x: 0.7672079, y: 0.21822007}
+    - {x: 0.8193058, y: 0.23959117}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-b
     Waypoints:
-    - {x: 0.7672079, y: 0.21822007}
-    - {x: 0.8215679, y: 0.16556154}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b
     ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
     Waypoints:
-    - {x: 0.8215679, y: 0.16556154}
-    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-tideglass-coast-act-wreck-voices-witness
     Waypoints:
     - {x: 0.5012021, y: 0.3788739}
-    - {x: 0.46020228, y: 0.40918508}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.4603669, y: 0.37790856}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.43520463, y: 0.3868379}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-witness
     ToNodeId: adv-tideglass-coast-act-wreck-voices-record
     Waypoints:
-    - {x: 0.46020228, y: 0.40918508}
-    - {x: 0.40515625, y: 0.42637748}
+    - {x: 0.43520463, y: 0.3868379}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.37838832, y: 0.397127}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-record
     ToNodeId: adv-tideglass-coast-act-wreck-voices-approach
     Waypoints:
-    - {x: 0.40515625, y: 0.42637748}
-    - {x: 0.34051272, y: 0.41355535}
+    - {x: 0.37838832, y: 0.397127}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.32186317, y: 0.40791127}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-approach
     ToNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     Waypoints:
-    - {x: 0.34051272, y: 0.41355535}
-    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.32186317, y: 0.40791127}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     Waypoints:
-    - {x: 0.27096075, y: 0.36537287}
-    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     ToNodeId: adv-tideglass-coast-act-wreck-voices-action
     Waypoints:
-    - {x: 0.19954191, y: 0.29441613}
-    - {x: 0.1714249, y: 0.26574594}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-action
     ToNodeId: adv-tideglass-coast-act-wreck-voices-balance
     Waypoints:
-    - {x: 0.1714249, y: 0.26574594}
-    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
     ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     Waypoints:
-    - {x: 0.13883753, y: 0.25214863}
-    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     ToNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
     Waypoints:
-    - {x: 0.097183764, y: 0.2694036}
-    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.1617325, y: 0.4352304}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.1617325, y: 0.4352304}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.32186317, y: 0.40791127}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.37838832, y: 0.397127}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.43520463, y: 0.3868379}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.4603669, y: 0.37790856}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
     - {x: 0.5058348, y: 0.57887405}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     Waypoints:
-    - {x: 0.27096075, y: 0.36537287}
-    - {x: 0.19698998, y: 0.3696975}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
     Waypoints:
-    - {x: 0.19698998, y: 0.3696975}
-    - {x: 0.2670535, y: 0.29891405}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
     ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     Waypoints:
-    - {x: 0.2670535, y: 0.29891405}
-    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     Waypoints:
-    - {x: 0.13883753, y: 0.25214863}
-    - {x: 0.09973323, y: 0.21925946}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
     Waypoints:
-    - {x: 0.09973323, y: 0.21925946}
-    - {x: 0.14724176, y: 0.17718212}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.23185804}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
     ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     Waypoints:
-    - {x: 0.14724176, y: 0.17718212}
-    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.5079703, y: 0.23185804}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
   - FromNodeId: path-brook
     ToNodeId: adv-diver-salvage-evidence
     Waypoints:
     - {x: 0.50478214, y: 0.3199761}
-    - {x: 0.45819104, y: 0.31091744}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
   - FromNodeId: adv-diver-salvage-evidence
     ToNodeId: adv-diver-salvage-mechanism
     Waypoints:
-    - {x: 0.45819104, y: 0.31091744}
-    - {x: 0.4068031, y: 0.27624497}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
   - FromNodeId: adv-diver-salvage-mechanism
     ToNodeId: adv-diver-salvage-resolution
     Waypoints:
-    - {x: 0.4068031, y: 0.27624497}
-    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
   - FromNodeId: adv-diver-salvage-resolution
     ToNodeId: wild-canopy
     Waypoints:
-    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
     - {x: 0.51009566, y: 0.55921054}
   - FromNodeId: wild-canopy
     ToNodeId: adv-lens-keeper-evidence
     Waypoints:
     - {x: 0.51009566, y: 0.55921054}
-    - {x: 0.5925713, y: 0.53845215}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.5265297, y: 0.5176648}
   - FromNodeId: adv-lens-keeper-evidence
     ToNodeId: adv-lens-keeper-mechanism
     Waypoints:
-    - {x: 0.5925713, y: 0.53845215}
-    - {x: 0.63884765, y: 0.55042285}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.54011136, y: 0.4804096}
   - FromNodeId: adv-lens-keeper-mechanism
     ToNodeId: adv-lens-keeper-resolution
     Waypoints:
-    - {x: 0.63884765, y: 0.55042285}
-    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5058348, y: 0.57887405}
+    - {x: 0.50478214, y: 0.58373207}
+    - {x: 0.5021186, y: 0.590561}
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.6903204, y: 0.67997}
   - FromNodeId: adv-lens-keeper-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.6903204, y: 0.67997}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.90754515, y: 0.6931818}
+    - {x: 0.90648246, y: 0.67882776}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
     - {x: 0.8278427, y: 0.7380383}
   - FromNodeId: path-rise
     ToNodeId: adv-convoy-current-evidence
     Waypoints:
     - {x: 0.8278427, y: 0.7380383}
-    - {x: 0.7655303, y: 0.6760593}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.7650212, y: 0.6818364}
   - FromNodeId: adv-convoy-current-evidence
     ToNodeId: adv-convoy-current-mechanism
     Waypoints:
-    - {x: 0.7655303, y: 0.6760593}
-    - {x: 0.7015001, y: 0.6182629}
+    - {x: 0.7650212, y: 0.6818364}
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.6978224, y: 0.6801884}
   - FromNodeId: adv-convoy-current-mechanism
     ToNodeId: adv-convoy-current-resolution
     Waypoints:
-    - {x: 0.7015001, y: 0.6182629}
-    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.6978224, y: 0.6801884}
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.6380663, y: 0.67942584}
   - FromNodeId: adv-convoy-current-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.6380663, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6978224, y: 0.6801884}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7650212, y: 0.6818364}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.8278427, y: 0.7380383}
+    - {x: 0.8087815, y: 0.7557389}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
     - {x: 0.879915, y: 0.8570574}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.91038966, y: 0.9263332}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.5069075, y: 0.6566986}
-    - {x: 0.5577058, y: 0.62044054}
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.5021186, y: 0.590561}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.92514056, y: 0.87796444}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8364486, y: 0.81992525}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.85022926, y: 0.9160041}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7774351, y: 0.79077286}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.85022926, y: 0.9160041}
-    - {x: 0.9094097, y: 0.961434}
+    - {x: 0.7774351, y: 0.79077286}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88801223, y: 0.863491}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8198488, y: 0.96118194}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.8198488, y: 0.96118194}
-    - {x: 0.8826648, y: 0.975}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8554095, y: 0.8717571}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8087815, y: 0.7557389}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.8554095, y: 0.8717571}
-    - {x: 0.9109735, y: 0.86000454}
+    - {x: 0.8087815, y: 0.7557389}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-02-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8349839, y: 0.8511036}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
   - FromNodeId: adv-concord-tower-02-camp
     ToNodeId: adv-concord-tower-02
     Waypoints:
-    - {x: 0.8349839, y: 0.8511036}
-    - {x: 0.9074793, y: 0.8210451}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-12-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.82039094, y: 0.9306503}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5940101, y: 0.7815473}
   - FromNodeId: adv-concord-tower-12-camp
     ToNodeId: adv-concord-tower-12
     Waypoints:
-    - {x: 0.82039094, y: 0.9306503}
-    - {x: 0.87039286, y: 0.9295341}
+    - {x: 0.5940101, y: 0.7815473}
+    - {x: 0.5717322, y: 0.7805024}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.7774351, y: 0.79077286}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.8591809, y: 0.83058673}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -4832,403 +5684,1255 @@ MonoBehaviour:
   - FromNodeId: guardian
     ToNodeId: sigil-passage
     Waypoints:
-    - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.76310307, y: 0.87452155}
+    - {x: 0.88310313, y: 0.8995215}
+    - {x: 0.88597006, y: 0.8866133}
   - FromNodeId: wild-meadow
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.50478214, y: 0.36124402}
-    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.47749564, y: 0.33443257}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.63803536, y: 0.37796676}
+    - {x: 0.6928799, y: 0.39174643}
     - {x: 0.75982994, y: 0.40669855}
   - FromNodeId: sentinel
     ToNodeId: adv-camp-rival
     Waypoints:
     - {x: 0.78639746, y: 0.79066986}
-    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
   - FromNodeId: adv-camp-rival
     ToNodeId: rival
     Waypoints:
-    - {x: 0.7540899, y: 0.78077203}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5940101, y: 0.7815473}
     - {x: 0.5717322, y: 0.7805024}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.43564197, y: 0.35388488}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.4603669, y: 0.37790856}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.55964196, y: 0.35388488}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-witness
     Waypoints:
     - {x: 0.5067701, y: 0.27218527}
-    - {x: 0.48096272, y: 0.29468247}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-witness
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-record
     Waypoints:
-    - {x: 0.48096272, y: 0.29468247}
-    - {x: 0.4270741, y: 0.26975578}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-record
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-approach
     Waypoints:
-    - {x: 0.4270741, y: 0.26975578}
-    - {x: 0.36919317, y: 0.31817353}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-approach
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     Waypoints:
-    - {x: 0.36919317, y: 0.31817353}
-    - {x: 0.2966978, y: 0.3482324}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     Waypoints:
-    - {x: 0.2966978, y: 0.3482324}
-    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-action
     Waypoints:
-    - {x: 0.21381459, y: 0.3383512}
-    - {x: 0.17032938, y: 0.3136022}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-action
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     Waypoints:
-    - {x: 0.17032938, y: 0.3136022}
-    - {x: 0.12465917, y: 0.27003047}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     Waypoints:
-    - {x: 0.12465917, y: 0.27003047}
-    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
     Waypoints:
-    - {x: 0.07747689, y: 0.22367562}
-    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.026439488, y: 0.19845855}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
     - {x: 0.5019424, y: 0.2960029}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     Waypoints:
-    - {x: 0.2966978, y: 0.3482324}
-    - {x: 0.2556979, y: 0.3179213}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
     Waypoints:
-    - {x: 0.2556979, y: 0.3179213}
-    - {x: 0.30116022, y: 0.27424923}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-a
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     Waypoints:
-    - {x: 0.30116022, y: 0.27424923}
-    - {x: 0.21381459, y: 0.3383512}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-balance
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     Waypoints:
-    - {x: 0.12465917, y: 0.27003047}
-    - {x: 0.07134341, y: 0.3230121}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.17447689, y: 0.4313026}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
     Waypoints:
-    - {x: 0.07134341, y: 0.3230121}
-    - {x: 0.1451957, y: 0.3133139}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
   - FromNodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
     ToNodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     Waypoints:
-    - {x: 0.1451957, y: 0.3133139}
-    - {x: 0.07747689, y: 0.22367562}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-tideglass-coast-act-reef-air-witness
     Waypoints:
     - {x: 0.5019424, y: 0.2960029}
-    - {x: 0.5390263, y: 0.33047107}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
   - FromNodeId: adv-tideglass-coast-act-reef-air-witness
     ToNodeId: adv-tideglass-coast-act-reef-air-record
     Waypoints:
-    - {x: 0.5390263, y: 0.33047107}
-    - {x: 0.5775785, y: 0.36967543}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5785687, y: 0.37591305}
   - FromNodeId: adv-tideglass-coast-act-reef-air-record
     ToNodeId: adv-tideglass-coast-act-reef-air-approach
     Waypoints:
-    - {x: 0.5775785, y: 0.36967543}
-    - {x: 0.61979294, y: 0.39290878}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.6302462, y: 0.37674403}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63803536, y: 0.37796676}
   - FromNodeId: adv-tideglass-coast-act-reef-air-approach
     ToNodeId: adv-tideglass-coast-act-reef-air-mechanism
     Waypoints:
-    - {x: 0.61979294, y: 0.39290878}
-    - {x: 0.67001337, y: 0.38107944}
+    - {x: 0.63803536, y: 0.37796676}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.69670266, y: 0.39260015}
   - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
     ToNodeId: adv-tideglass-coast-act-reef-air-dispute
     Waypoints:
-    - {x: 0.67001337, y: 0.38107944}
-    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
   - FromNodeId: adv-tideglass-coast-act-reef-air-dispute
     ToNodeId: adv-tideglass-coast-act-reef-air-action
     Waypoints:
-    - {x: 0.73298377, y: 0.3283163}
-    - {x: 0.766938, y: 0.29344946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.7606825, y: 0.2521081}
   - FromNodeId: adv-tideglass-coast-act-reef-air-action
     ToNodeId: adv-tideglass-coast-act-reef-air-balance
     Waypoints:
-    - {x: 0.766938, y: 0.29344946}
-    - {x: 0.81729686, y: 0.25613508}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.8193058, y: 0.23959117}
   - FromNodeId: adv-tideglass-coast-act-reef-air-balance
     ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
     Waypoints:
-    - {x: 0.81729686, y: 0.25613508}
-    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.8193058, y: 0.23959117}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
   - FromNodeId: adv-tideglass-coast-act-reef-air-extension-1
     ToNodeId: adv-tideglass-coast-act-reef-air-conclusion
     Waypoints:
-    - {x: 0.8814998, y: 0.2371415}
-    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.90860784, y: 0.3839713}
+    - {x: 0.9202191, y: 0.38919917}
   - FromNodeId: adv-tideglass-coast-act-reef-air-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.9550349, y: 0.25423157}
+    - {x: 0.9202191, y: 0.38919917}
+    - {x: 0.90860784, y: 0.3839713}
+    - {x: 0.9351753, y: 0.39593303}
+    - {x: 0.9351753, y: 0.40789473}
+    - {x: 0.87672687, y: 0.41866028}
+    - {x: 0.8129649, y: 0.41985643}
+    - {x: 0.75982994, y: 0.40669855}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
     - {x: 0.5012021, y: 0.3788739}
   - FromNodeId: adv-tideglass-coast-act-reef-air-mechanism
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
     Waypoints:
-    - {x: 0.67001337, y: 0.38107944}
-    - {x: 0.60960877, y: 0.4144114}
+    - {x: 0.69670266, y: 0.39260015}
+    - {x: 0.6928799, y: 0.39174643}
+    - {x: 0.63336873, y: 0.37679425}
+    - {x: 0.56810164, y: 0.37574473}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-a
     Waypoints:
-    - {x: 0.60960877, y: 0.4144114}
-    - {x: 0.64968014, y: 0.4461322}
+    - {x: 0.56810164, y: 0.37574473}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5688735, y: 0.35627317}
+    - {x: 0.5770457, y: 0.340311}
+    - {x: 0.6110521, y: 0.31578946}
+    - {x: 0.63758194, y: 0.29207557}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.6302462, y: 0.37674403}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-a
     ToNodeId: adv-tideglass-coast-act-reef-air-dispute
     Waypoints:
-    - {x: 0.64968014, y: 0.4461322}
-    - {x: 0.73298377, y: 0.3283163}
+    - {x: 0.6302462, y: 0.37674403}
+    - {x: 0.5785687, y: 0.37591305}
+    - {x: 0.5589798, y: 0.37559807}
+    - {x: 0.5069075, y: 0.38337323}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.64718384, y: 0.28349283}
+    - {x: 0.63758194, y: 0.29207557}
   - FromNodeId: adv-tideglass-coast-act-reef-air-balance
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
     Waypoints:
-    - {x: 0.81729686, y: 0.25613508}
-    - {x: 0.7672079, y: 0.21822007}
+    - {x: 0.8193058, y: 0.23959117}
+    - {x: 0.78214663, y: 0.25059807}
+    - {x: 0.7606825, y: 0.2521081}
+    - {x: 0.7396387, y: 0.25358853}
+    - {x: 0.6973761, y: 0.26082754}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.63234544, y: 0.25611624}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-reef-air-trial-b
     Waypoints:
-    - {x: 0.7672079, y: 0.21822007}
-    - {x: 0.8215679, y: 0.16556154}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.5664915, y: 0.2519698}
   - FromNodeId: adv-tideglass-coast-act-reef-air-trial-b
     ToNodeId: adv-tideglass-coast-act-reef-air-extension-1
     Waypoints:
-    - {x: 0.8215679, y: 0.16556154}
-    - {x: 0.8814998, y: 0.2371415}
+    - {x: 0.5664915, y: 0.2519698}
+    - {x: 0.5823592, y: 0.25299042}
+    - {x: 0.63234544, y: 0.25611624}
+    - {x: 0.63974494, y: 0.25657895}
+    - {x: 0.69075453, y: 0.26196173}
+    - {x: 0.6973761, y: 0.26082754}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-tideglass-coast-act-wreck-voices-witness
     Waypoints:
     - {x: 0.5012021, y: 0.3788739}
-    - {x: 0.46020228, y: 0.40918508}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.4603669, y: 0.37790856}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.43520463, y: 0.3868379}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-witness
     ToNodeId: adv-tideglass-coast-act-wreck-voices-record
     Waypoints:
-    - {x: 0.46020228, y: 0.40918508}
-    - {x: 0.40515625, y: 0.42637748}
+    - {x: 0.43520463, y: 0.3868379}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.37838832, y: 0.397127}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-record
     ToNodeId: adv-tideglass-coast-act-wreck-voices-approach
     Waypoints:
-    - {x: 0.40515625, y: 0.42637748}
-    - {x: 0.34051272, y: 0.41355535}
+    - {x: 0.37838832, y: 0.397127}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.32186317, y: 0.40791127}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-approach
     ToNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     Waypoints:
-    - {x: 0.34051272, y: 0.41355535}
-    - {x: 0.27096075, y: 0.36537287}
+    - {x: 0.32186317, y: 0.40791127}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     Waypoints:
-    - {x: 0.27096075, y: 0.36537287}
-    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     ToNodeId: adv-tideglass-coast-act-wreck-voices-action
     Waypoints:
-    - {x: 0.19954191, y: 0.29441613}
-    - {x: 0.1714249, y: 0.26574594}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-action
     ToNodeId: adv-tideglass-coast-act-wreck-voices-balance
     Waypoints:
-    - {x: 0.1714249, y: 0.26574594}
-    - {x: 0.13883753, y: 0.25214863}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
     ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     Waypoints:
-    - {x: 0.13883753, y: 0.25214863}
-    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     ToNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
     Waypoints:
-    - {x: 0.097183764, y: 0.2694036}
-    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.1617325, y: 0.4352304}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.041894, y: 0.3208042}
+    - {x: 0.1617325, y: 0.4352304}
+    - {x: 0.17447689, y: 0.4313026}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.32186317, y: 0.40791127}
+    - {x: 0.32199788, y: 0.40789473}
+    - {x: 0.37838832, y: 0.397127}
+    - {x: 0.381509, y: 0.3965311}
+    - {x: 0.43520463, y: 0.3868379}
+    - {x: 0.43783206, y: 0.3863636}
+    - {x: 0.4603669, y: 0.37790856}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5054872, y: 0.35350677}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
     - {x: 0.5058348, y: 0.57887405}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     Waypoints:
-    - {x: 0.27096075, y: 0.36537287}
-    - {x: 0.19698998, y: 0.3696975}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.18722126, y: 0.42737484}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
     Waypoints:
-    - {x: 0.19698998, y: 0.3696975}
-    - {x: 0.2670535, y: 0.29891405}
+    - {x: 0.18722126, y: 0.42737484}
+    - {x: 0.20191287, y: 0.42284688}
+    - {x: 0.23519258, y: 0.4186488}
+    - {x: 0.249371, y: 0.4168603}
+    - {x: 0.26354942, y: 0.41507176}
+    - {x: 0.2940585, y: 0.4028543}
+    - {x: 0.31880978, y: 0.39294258}
+    - {x: 0.33942682, y: 0.38104185}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-a
     ToNodeId: adv-tideglass-coast-act-wreck-voices-dispute
     Waypoints:
-    - {x: 0.2670535, y: 0.29891405}
-    - {x: 0.19954191, y: 0.29441613}
+    - {x: 0.33942682, y: 0.38104185}
+    - {x: 0.3498827, y: 0.37500638}
+    - {x: 0.36025506, y: 0.36901915}
+    - {x: 0.37513283, y: 0.34210527}
+    - {x: 0.37494892, y: 0.34072524}
+    - {x: 0.37382874, y: 0.33231947}
+    - {x: 0.3727086, y: 0.3239137}
+    - {x: 0.37194473, y: 0.3181818}
+    - {x: 0.3690861, y: 0.31603667}
+    - {x: 0.3511129, y: 0.30254966}
+    - {x: 0.3421263, y: 0.29580614}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-balance
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     Waypoints:
-    - {x: 0.13883753, y: 0.25214863}
-    - {x: 0.09973323, y: 0.21925946}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     ToNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
     Waypoints:
-    - {x: 0.09973323, y: 0.21925946}
-    - {x: 0.14724176, y: 0.17718212}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.23185804}
   - FromNodeId: adv-tideglass-coast-act-wreck-voices-trial-b
     ToNodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     Waypoints:
-    - {x: 0.14724176, y: 0.17718212}
-    - {x: 0.097183764, y: 0.2694036}
+    - {x: 0.5079703, y: 0.23185804}
+    - {x: 0.5079703, y: 0.24043062}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.3857598, y: 0.29605263}
+    - {x: 0.33687568, y: 0.29366028}
+    - {x: 0.3375687, y: 0.2917101}
+    - {x: 0.34006375, y: 0.284689}
+    - {x: 0.34006375, y: 0.28348437}
+    - {x: 0.34006375, y: 0.2751196}
+    - {x: 0.34006375, y: 0.2942584}
+    - {x: 0.3421263, y: 0.29580614}
+    - {x: 0.3511129, y: 0.30254966}
   - FromNodeId: path-brook
     ToNodeId: adv-diver-salvage-evidence
     Waypoints:
     - {x: 0.50478214, y: 0.3199761}
-    - {x: 0.45819104, y: 0.31091744}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4431456, y: 0.27541882}
   - FromNodeId: adv-diver-salvage-evidence
     ToNodeId: adv-diver-salvage-mechanism
     Waypoints:
-    - {x: 0.45819104, y: 0.31091744}
-    - {x: 0.4068031, y: 0.27624497}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.3925648, y: 0.29561743}
   - FromNodeId: adv-diver-salvage-mechanism
     ToNodeId: adv-diver-salvage-resolution
     Waypoints:
-    - {x: 0.4068031, y: 0.27624497}
-    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.3925648, y: 0.29561743}
+    - {x: 0.40733257, y: 0.29467297}
+    - {x: 0.42210034, y: 0.2937285}
+    - {x: 0.4325186, y: 0.2930622}
+    - {x: 0.43464452, y: 0.2909086}
+    - {x: 0.44186252, y: 0.2835965}
+    - {x: 0.4431456, y: 0.28229666}
+    - {x: 0.4431456, y: 0.27541882}
+    - {x: 0.4431456, y: 0.2583732}
+    - {x: 0.4473186, y: 0.25530198}
+    - {x: 0.45634705, y: 0.24865736}
+    - {x: 0.45696068, y: 0.24820574}
+    - {x: 0.47824466, y: 0.24820574}
   - FromNodeId: adv-diver-salvage-resolution
     ToNodeId: wild-canopy
     Waypoints:
-    - {x: 0.35359368, y: 0.22325304}
+    - {x: 0.47824466, y: 0.24820574}
+    - {x: 0.5079703, y: 0.24820574}
+    - {x: 0.5079703, y: 0.2673445}
+    - {x: 0.5067701, y: 0.27218527}
+    - {x: 0.50159407, y: 0.2930622}
+    - {x: 0.5019424, y: 0.2960029}
+    - {x: 0.502889, y: 0.30399397}
+    - {x: 0.50478214, y: 0.3199761}
+    - {x: 0.5069075, y: 0.33791867}
+    - {x: 0.50669074, y: 0.34060296}
+    - {x: 0.50584483, y: 0.35107654}
+    - {x: 0.50478214, y: 0.36124402}
+    - {x: 0.5012021, y: 0.3788739}
+    - {x: 0.5005314, y: 0.382177}
+    - {x: 0.49690783, y: 0.39645213}
+    - {x: 0.49628055, y: 0.39892346}
+    - {x: 0.5079703, y: 0.4126794}
+    - {x: 0.49734324, y: 0.4401914}
+    - {x: 0.5207226, y: 0.46949762}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
     - {x: 0.51009566, y: 0.55921054}
   - FromNodeId: wild-canopy
     ToNodeId: adv-lens-keeper-evidence
     Waypoints:
     - {x: 0.51009566, y: 0.55921054}
-    - {x: 0.5925713, y: 0.53845215}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.5265297, y: 0.5176648}
   - FromNodeId: adv-lens-keeper-evidence
     ToNodeId: adv-lens-keeper-mechanism
     Waypoints:
-    - {x: 0.5925713, y: 0.53845215}
-    - {x: 0.63884765, y: 0.55042285}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.54011136, y: 0.4804096}
   - FromNodeId: adv-lens-keeper-mechanism
     ToNodeId: adv-lens-keeper-resolution
     Waypoints:
-    - {x: 0.63884765, y: 0.55042285}
-    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.54011136, y: 0.4804096}
+    - {x: 0.55068076, y: 0.486358}
+    - {x: 0.5568544, y: 0.48983255}
+    - {x: 0.5366631, y: 0.5119617}
+    - {x: 0.5265297, y: 0.5176648}
+    - {x: 0.5079703, y: 0.52811}
+    - {x: 0.50478214, y: 0.54425836}
+    - {x: 0.51009566, y: 0.55921054}
+    - {x: 0.5058348, y: 0.57887405}
+    - {x: 0.50478214, y: 0.58373207}
+    - {x: 0.5021186, y: 0.590561}
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6566986}
+    - {x: 0.5536663, y: 0.6752392}
+    - {x: 0.62167907, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.6903204, y: 0.67997}
   - FromNodeId: adv-lens-keeper-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.6893833, y: 0.5873243}
+    - {x: 0.6903204, y: 0.67997}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.90754515, y: 0.6931818}
+    - {x: 0.90648246, y: 0.67882776}
+    - {x: 0.8756641, y: 0.6716507}
+    - {x: 0.8395325, y: 0.6782297}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
     - {x: 0.8278427, y: 0.7380383}
   - FromNodeId: path-rise
     ToNodeId: adv-convoy-current-evidence
     Waypoints:
     - {x: 0.8278427, y: 0.7380383}
-    - {x: 0.7655303, y: 0.6760593}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.7650212, y: 0.6818364}
   - FromNodeId: adv-convoy-current-evidence
     ToNodeId: adv-convoy-current-mechanism
     Waypoints:
-    - {x: 0.7655303, y: 0.6760593}
-    - {x: 0.7015001, y: 0.6182629}
+    - {x: 0.7650212, y: 0.6818364}
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.6978224, y: 0.6801884}
   - FromNodeId: adv-convoy-current-mechanism
     ToNodeId: adv-convoy-current-resolution
     Waypoints:
-    - {x: 0.7015001, y: 0.6182629}
-    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.6978224, y: 0.6801884}
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.6380663, y: 0.67942584}
   - FromNodeId: adv-convoy-current-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.65562445, y: 0.6034713}
+    - {x: 0.6380663, y: 0.67942584}
+    - {x: 0.6716259, y: 0.67942584}
+    - {x: 0.67543066, y: 0.6795366}
+    - {x: 0.6978224, y: 0.6801884}
+    - {x: 0.7332625, y: 0.6812201}
+    - {x: 0.7351434, y: 0.6812566}
+    - {x: 0.7650212, y: 0.6818364}
+    - {x: 0.79489905, y: 0.68241626}
+    - {x: 0.83971196, y: 0.6952206}
+    - {x: 0.8639745, y: 0.7021531}
+    - {x: 0.85211694, y: 0.7132755}
+    - {x: 0.8480341, y: 0.71710527}
+    - {x: 0.8278427, y: 0.7380383}
+    - {x: 0.8087815, y: 0.7557389}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
     - {x: 0.879915, y: 0.8570574}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.91038966, y: 0.9263332}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.5069075, y: 0.6566986}
-    - {x: 0.5577058, y: 0.62044054}
+    - {x: 0.5069075, y: 0.6368894}
+    - {x: 0.5069075, y: 0.6351675}
+    - {x: 0.49927628, y: 0.6175975}
+    - {x: 0.49521786, y: 0.6082536}
+    - {x: 0.49909997, y: 0.5983004}
+    - {x: 0.5021186, y: 0.590561}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.92514056, y: 0.87796444}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8364486, y: 0.81992525}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.85022926, y: 0.9160041}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7774351, y: 0.79077286}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.85022926, y: 0.9160041}
-    - {x: 0.9094097, y: 0.961434}
+    - {x: 0.7774351, y: 0.79077286}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.8591809, y: 0.83058673}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.87623006, y: 0.83858275}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88801223, y: 0.863491}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8198488, y: 0.96118194}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.8198488, y: 0.96118194}
-    - {x: 0.8826648, y: 0.975}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8554095, y: 0.8717571}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8087815, y: 0.7557389}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.8554095, y: 0.8717571}
-    - {x: 0.9109735, y: 0.86000454}
+    - {x: 0.8087815, y: 0.7557389}
+    - {x: 0.80658877, y: 0.7577751}
+    - {x: 0.8025818, y: 0.763225}
+    - {x: 0.79383636, y: 0.77511966}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-02-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.8349839, y: 0.8511036}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
   - FromNodeId: adv-concord-tower-02-camp
     ToNodeId: adv-concord-tower-02
     Waypoints:
-    - {x: 0.8349839, y: 0.8511036}
-    - {x: 0.9074793, y: 0.8210451}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.89222556, y: 0.8466649}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.87623006, y: 0.83858275}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-12-camp
     Waypoints:
     - {x: 0.8831031, y: 0.8995215}
-    - {x: 0.82039094, y: 0.9306503}
+    - {x: 0.8862912, y: 0.8851675}
+    - {x: 0.8933337, y: 0.87688017}
+    - {x: 0.89798087, y: 0.87141144}
+    - {x: 0.88801223, y: 0.863491}
+    - {x: 0.879915, y: 0.8570574}
+    - {x: 0.88770765, y: 0.8504788}
+    - {x: 0.8926674, y: 0.84629184}
+    - {x: 0.88334787, y: 0.84192103}
+    - {x: 0.8671594, y: 0.8343287}
+    - {x: 0.8607864, y: 0.83133966}
+    - {x: 0.8239904, y: 0.8140824}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.72688806, y: 0.790602}
+    - {x: 0.7121697, y: 0.7892842}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.65337855, y: 0.7837351}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.5940101, y: 0.7815473}
   - FromNodeId: adv-concord-tower-12-camp
     ToNodeId: adv-concord-tower-12
     Waypoints:
-    - {x: 0.82039094, y: 0.9306503}
-    - {x: 0.87039286, y: 0.9295341}
+    - {x: 0.5940101, y: 0.7815473}
+    - {x: 0.5717322, y: 0.7805024}
+    - {x: 0.597237, y: 0.78169864}
+    - {x: 0.63868225, y: 0.78229666}
+    - {x: 0.6875664, y: 0.78708136}
+    - {x: 0.7343252, y: 0.79126793}
+    - {x: 0.7774351, y: 0.79077286}
+    - {x: 0.78639746, y: 0.79066986}
+    - {x: 0.81615305, y: 0.8104066}
+    - {x: 0.8364486, y: 0.81992525}
+    - {x: 0.8591809, y: 0.83058673}
   AdventureChapter: The Harbor That Remembers
   EstimatedMinHours: 4.5
   EstimatedMaxHours: 6

@@ -1502,8 +1502,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
-    Position: {x: 0.47962102, y: 0.3081168}
-    FieldPosition: {x: 0.47962102, y: 0.3081168}
+    Position: {x: 0.505937, y: 0.2577771}
+    FieldPosition: {x: 0.505937, y: 0.2577771}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1534,8 +1534,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-rival
     Title: Shelter before rival
-    Position: {x: 0.181295, y: 0.78077203}
-    FieldPosition: {x: 0.181295, y: 0.78077203}
+    Position: {x: 0.19668724, y: 0.712927}
+    FieldPosition: {x: 0.19668724, y: 0.712927}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1566,8 +1566,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-root-warden
     Title: Shelter before root warden
-    Position: {x: 0.48824948, y: 0.9079205}
-    FieldPosition: {x: 0.48824948, y: 0.9079205}
+    Position: {x: 0.5082252, y: 0.85213643}
+    FieldPosition: {x: 0.5082252, y: 0.85213643}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1598,8 +1598,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-a
     Title: Reach Fern Refuge first
-    Position: {x: 0.45516023, y: 0.27374882}
-    FieldPosition: {x: 0.45516023, y: 0.27374882}
+    Position: {x: 0.50404906, y: 0.28291243}
+    FieldPosition: {x: 0.50404906, y: 0.28291243}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1630,8 +1630,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-b
     Title: Stabilize Willow Bridge first
-    Position: {x: 0.56116027, y: 0.27374882}
-    FieldPosition: {x: 0.56116027, y: 0.27374882}
+    Position: {x: 0.5058931, y: 0.31646824}
+    FieldPosition: {x: 0.5058931, y: 0.31646824}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1662,8 +1662,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-witness
     Title: 'Act I: The Rangers'' Broken Circle: Hear the Witness'
-    Position: {x: 0.48104933, y: 0.21870142}
-    FieldPosition: {x: 0.48104933, y: 0.21870142}
+    Position: {x: 0.5051076, y: 0.26493502}
+    FieldPosition: {x: 0.5051076, y: 0.26493502}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1695,8 +1695,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-record
     Title: 'Act I: The Rangers'' Broken Circle: Inspect the Independent Record'
-    Position: {x: 0.4271607, y: 0.19377473}
-    FieldPosition: {x: 0.4271607, y: 0.19377473}
+    Position: {x: 0.49037498, y: 0.16359651}
+    FieldPosition: {x: 0.49037498, y: 0.16359651}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1728,8 +1728,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-approach
     Title: 'Act I: The Rangers'' Broken Circle: Choose Your Investigation'
-    Position: {x: 0.36927977, y: 0.24219248}
-    FieldPosition: {x: 0.36927977, y: 0.24219248}
+    Position: {x: 0.5054397, y: 0.23040193}
+    FieldPosition: {x: 0.5054397, y: 0.23040193}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1761,8 +1761,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-mechanism
     Title: 'Act I: The Rangers'' Broken Circle: Restore the Working Mechanism'
-    Position: {x: 0.2967844, y: 0.27225134}
-    FieldPosition: {x: 0.2967844, y: 0.27225134}
+    Position: {x: 0.50375754, y: 0.27658486}
+    FieldPosition: {x: 0.50375754, y: 0.27658486}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1795,8 +1795,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-dispute
     Title: 'Act I: The Rangers'' Broken Circle: Test the Contradiction'
-    Position: {x: 0.21390119, y: 0.26237014}
-    FieldPosition: {x: 0.21390119, y: 0.26237014}
+    Position: {x: 0.50592005, y: 0.3115857}
+    FieldPosition: {x: 0.50592005, y: 0.3115857}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1830,8 +1830,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-action
     Title: 'Act I: The Rangers'' Broken Circle: Act on the Finding'
-    Position: {x: 0.17041598, y: 0.23762117}
-    FieldPosition: {x: 0.17041598, y: 0.23762117}
+    Position: {x: 0.5051278, y: 0.24064814}
+    FieldPosition: {x: 0.5051278, y: 0.24064814}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1863,8 +1863,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-balance
     Title: 'Act I: The Rangers'' Broken Circle: Protect the Next Traveler'
-    Position: {x: 0.12474578, y: 0.19404945}
-    FieldPosition: {x: 0.12474578, y: 0.19404945}
+    Position: {x: 0.49412858, y: 0.17865182}
+    FieldPosition: {x: 0.49412858, y: 0.17865182}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1897,8 +1897,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-conclusion
     Title: 'Act I: The Rangers'' Broken Circle: The Lasting Resolution'
-    Position: {x: 0.077563494, y: 0.1476946}
-    FieldPosition: {x: 0.077563494, y: 0.1476946}
+    Position: {x: 0.49773124, y: 0.14385188}
+    FieldPosition: {x: 0.49773124, y: 0.14385188}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1932,8 +1932,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-a-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
-    Position: {x: 0.2557845, y: 0.24194027}
-    FieldPosition: {x: 0.2557845, y: 0.24194027}
+    Position: {x: 0.49755925, y: 0.18319483}
+    FieldPosition: {x: 0.49755925, y: 0.18319483}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1965,8 +1965,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-a
     Title: 'Act I: The Rangers'' Broken Circle: The Mechanism Keeper''s Trial'
-    Position: {x: 0.30124682, y: 0.19826819}
-    FieldPosition: {x: 0.30124682, y: 0.19826819}
+    Position: {x: 0.5016724, y: 0.136064}
+    FieldPosition: {x: 0.5016724, y: 0.136064}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2000,8 +2000,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-b-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
-    Position: {x: 0.07143001, y: 0.2470311}
-    FieldPosition: {x: 0.07143001, y: 0.2470311}
+    Position: {x: 0.30171177, y: 0.42822963}
+    FieldPosition: {x: 0.30171177, y: 0.42822963}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2033,8 +2033,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-b
     Title: 'Act I: The Rangers'' Broken Circle: The Neighbor''s Changed Pattern'
-    Position: {x: 0.1452823, y: 0.23733288}
-    FieldPosition: {x: 0.1452823, y: 0.23733288}
+    Position: {x: 0.50448126, y: 0.27033982}
+    FieldPosition: {x: 0.50448126, y: 0.27033982}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2068,8 +2068,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-witness
     Title: 'Act II: The Willow Refuge Hearing: Hear the Witness'
-    Position: {x: 0.5419365, y: 0.25727013}
-    FieldPosition: {x: 0.5419365, y: 0.25727013}
+    Position: {x: 0.5547592, y: 0.33623555}
+    FieldPosition: {x: 0.5547592, y: 0.33623555}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2101,8 +2101,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-record
     Title: 'Act II: The Willow Refuge Hearing: Inspect the Independent Record'
-    Position: {x: 0.5804887, y: 0.2964745}
-    FieldPosition: {x: 0.5804887, y: 0.2964745}
+    Position: {x: 0.5060191, y: 0.29917714}
+    FieldPosition: {x: 0.5060191, y: 0.29917714}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2134,8 +2134,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-approach
     Title: 'Act II: The Willow Refuge Hearing: Choose Your Investigation'
-    Position: {x: 0.62270314, y: 0.31970784}
-    FieldPosition: {x: 0.62270314, y: 0.31970784}
+    Position: {x: 0.61563593, y: 0.33789873}
+    FieldPosition: {x: 0.61563593, y: 0.33789873}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2167,8 +2167,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-mechanism
     Title: 'Act II: The Willow Refuge Hearing: Restore the Working Mechanism'
-    Position: {x: 0.67292356, y: 0.3078785}
-    FieldPosition: {x: 0.67292356, y: 0.3078785}
+    Position: {x: 0.66864127, y: 0.35321745}
+    FieldPosition: {x: 0.66864127, y: 0.35321745}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2201,8 +2201,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-dispute
     Title: 'Act II: The Willow Refuge Hearing: Test the Contradiction'
-    Position: {x: 0.73589396, y: 0.25511536}
-    FieldPosition: {x: 0.73589396, y: 0.25511536}
+    Position: {x: 0.7885037, y: 0.34895593}
+    FieldPosition: {x: 0.7885037, y: 0.34895593}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2236,8 +2236,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-action
     Title: 'Act II: The Willow Refuge Hearing: Act on the Finding'
-    Position: {x: 0.76984817, y: 0.22024852}
-    FieldPosition: {x: 0.76984817, y: 0.22024852}
+    Position: {x: 0.7269181, y: 0.36029086}
+    FieldPosition: {x: 0.7269181, y: 0.36029086}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2269,8 +2269,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-balance
     Title: 'Act II: The Willow Refuge Hearing: Protect the Next Traveler'
-    Position: {x: 0.82020706, y: 0.18293412}
-    FieldPosition: {x: 0.82020706, y: 0.18293412}
+    Position: {x: 0.50661325, y: 0.2030271}
+    FieldPosition: {x: 0.50661325, y: 0.2030271}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2303,8 +2303,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-conclusion
     Title: 'Act II: The Willow Refuge Hearing: The Lasting Resolution'
-    Position: {x: 0.88441, y: 0.16394055}
-    FieldPosition: {x: 0.88441, y: 0.16394055}
+    Position: {x: 0.81138945, y: 0.34436145}
+    FieldPosition: {x: 0.81138945, y: 0.34436145}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2338,8 +2338,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-a-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
-    Position: {x: 0.61251897, y: 0.34121045}
-    FieldPosition: {x: 0.61251897, y: 0.34121045}
+    Position: {x: 0.54115915, y: 0.335864}
+    FieldPosition: {x: 0.54115915, y: 0.335864}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2371,8 +2371,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-a
     Title: 'Act II: The Willow Refuge Hearing: The Mechanism Keeper''s Trial'
-    Position: {x: 0.65259033, y: 0.37293127}
-    FieldPosition: {x: 0.65259033, y: 0.37293127}
+    Position: {x: 0.60670245, y: 0.33765468}
+    FieldPosition: {x: 0.60670245, y: 0.33765468}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2406,8 +2406,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-b-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
-    Position: {x: 0.7701181, y: 0.14501911}
-    FieldPosition: {x: 0.7701181, y: 0.14501911}
+    Position: {x: 0.50481343, y: 0.124042824}
+    FieldPosition: {x: 0.50481343, y: 0.124042824}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2439,8 +2439,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-willow-refuge-trial-b
     Title: 'Act II: The Willow Refuge Hearing: The Neighbor''s Changed Pattern'
-    Position: {x: 0.8244781, y: 0.09236058}
-    FieldPosition: {x: 0.8244781, y: 0.09236058}
+    Position: {x: 0.6289484, y: 0.3416011}
+    FieldPosition: {x: 0.6289484, y: 0.3416011}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2474,8 +2474,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-witness
     Title: 'Act III: The Hollow Heart''s Witness: Hear the Witness'
-    Position: {x: 0.4538929, y: 0.3905988}
-    FieldPosition: {x: 0.4538929, y: 0.3905988}
+    Position: {x: 0.4569209, y: 0.4276316}
+    FieldPosition: {x: 0.4569209, y: 0.4276316}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2507,8 +2507,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-record
     Title: 'Act III: The Hollow Heart''s Witness: Inspect the Independent Record'
-    Position: {x: 0.39884686, y: 0.4077912}
-    FieldPosition: {x: 0.39884686, y: 0.4077912}
+    Position: {x: 0.39105392, y: 0.42798525}
+    FieldPosition: {x: 0.39105392, y: 0.42798525}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2540,8 +2540,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-approach
     Title: 'Act III: The Hollow Heart''s Witness: Choose Your Investigation'
-    Position: {x: 0.33420333, y: 0.39496908}
-    FieldPosition: {x: 0.33420333, y: 0.39496908}
+    Position: {x: 0.33155596, y: 0.42822963}
+    FieldPosition: {x: 0.33155596, y: 0.42822963}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2573,8 +2573,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-mechanism
     Title: 'Act III: The Hollow Heart''s Witness: Restore the Working Mechanism'
-    Position: {x: 0.26465136, y: 0.3467866}
-    FieldPosition: {x: 0.26465136, y: 0.3467866}
+    Position: {x: 0.49603888, y: 0.35480806}
+    FieldPosition: {x: 0.49603888, y: 0.35480806}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2607,8 +2607,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-dispute
     Title: 'Act III: The Hollow Heart''s Witness: Test the Contradiction'
-    Position: {x: 0.19323252, y: 0.27582985}
-    FieldPosition: {x: 0.19323252, y: 0.27582985}
+    Position: {x: 0.5052016, y: 0.3038848}
+    FieldPosition: {x: 0.5052016, y: 0.3038848}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2642,8 +2642,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-action
     Title: 'Act III: The Hollow Heart''s Witness: Act on the Finding'
-    Position: {x: 0.15979715, y: 0.31053108}
-    FieldPosition: {x: 0.15979715, y: 0.31053108}
+    Position: {x: 0.3092424, y: 0.42822963}
+    FieldPosition: {x: 0.3092424, y: 0.42822963}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2675,8 +2675,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-balance
     Title: 'Act III: The Hollow Heart''s Witness: Protect the Next Traveler'
-    Position: {x: 0.12720978, y: 0.29693377}
-    FieldPosition: {x: 0.12720978, y: 0.29693377}
+    Position: {x: 0.36874527, y: 0.42822963}
+    FieldPosition: {x: 0.36874527, y: 0.42822963}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2709,8 +2709,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-conclusion
     Title: 'Act III: The Hollow Heart''s Witness: The Lasting Resolution'
-    Position: {x: 0.085556015, y: 0.31418875}
-    FieldPosition: {x: 0.085556015, y: 0.31418875}
+    Position: {x: 0.42822248, y: 0.42791858}
+    FieldPosition: {x: 0.42822248, y: 0.42791858}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2744,8 +2744,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-a-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
-    Position: {x: 0.1906806, y: 0.35111123}
-    FieldPosition: {x: 0.1906806, y: 0.35111123}
+    Position: {x: 0.40518397, y: 0.4278045}
+    FieldPosition: {x: 0.40518397, y: 0.4278045}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2777,8 +2777,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-a
     Title: 'Act III: The Hollow Heart''s Witness: The Mechanism Keeper''s Trial'
-    Position: {x: 0.25161645, y: 0.3124428}
-    FieldPosition: {x: 0.25161645, y: 0.3124428}
+    Position: {x: 0.5043696, y: 0.39159602}
+    FieldPosition: {x: 0.5043696, y: 0.39159602}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2812,8 +2812,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-b-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
-    Position: {x: 0.088105485, y: 0.26404458}
-    FieldPosition: {x: 0.088105485, y: 0.26404458}
+    Position: {x: 0.5053223, y: 0.21520253}
+    FieldPosition: {x: 0.5053223, y: 0.21520253}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2845,8 +2845,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-trial-b
     Title: 'Act III: The Hollow Heart''s Witness: The Neighbor''s Changed Pattern'
-    Position: {x: 0.12098052, y: 0.2475506}
-    FieldPosition: {x: 0.12098052, y: 0.2475506}
+    Position: {x: 0.4919083, y: 0.15554231}
+    FieldPosition: {x: 0.4919083, y: 0.15554231}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2880,8 +2880,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lost-cartographer-evidence
     Title: 'The Map Beneath the Moss: Evidence'
-    Position: {x: 0.46031642, y: 0.24034326}
-    FieldPosition: {x: 0.46031642, y: 0.24034326}
+    Position: {x: 0.5020589, y: 0.18915352}
+    FieldPosition: {x: 0.5020589, y: 0.18915352}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2912,8 +2912,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lost-cartographer-mechanism
     Title: 'The Map Beneath the Moss: Test the Evidence'
-    Position: {x: 0.40892848, y: 0.20567079}
-    FieldPosition: {x: 0.40892848, y: 0.20567079}
+    Position: {x: 0.50641376, y: 0.32325697}
+    FieldPosition: {x: 0.50641376, y: 0.32325697}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2945,8 +2945,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-lost-cartographer-resolution
     Title: 'The Map Beneath the Moss: Your Resolution'
-    Position: {x: 0.35571906, y: 0.15267886}
-    FieldPosition: {x: 0.35571906, y: 0.15267886}
+    Position: {x: 0.5635022, y: 0.33647442}
+    FieldPosition: {x: 0.5635022, y: 0.33647442}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2978,8 +2978,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-grove-boundary-evidence
     Title: 'A Line Through the Grove: Evidence'
-    Position: {x: 0.6053237, y: 0.5563947}
-    FieldPosition: {x: 0.6053237, y: 0.5563947}
+    Position: {x: 0.58623666, y: 0.5974851}
+    FieldPosition: {x: 0.58623666, y: 0.5974851}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3010,8 +3010,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-grove-boundary-mechanism
     Title: 'A Line Through the Grove: Test the Evidence'
-    Position: {x: 0.6516, y: 0.5683654}
-    FieldPosition: {x: 0.6516, y: 0.5683654}
+    Position: {x: 0.6497037, y: 0.6072267}
+    FieldPosition: {x: 0.6497037, y: 0.6072267}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3043,8 +3043,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-grove-boundary-resolution
     Title: 'A Line Through the Grove: Your Resolution'
-    Position: {x: 0.7021357, y: 0.60526687}
-    FieldPosition: {x: 0.7021357, y: 0.60526687}
+    Position: {x: 0.7127592, y: 0.61777943}
+    FieldPosition: {x: 0.7127592, y: 0.61777943}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3076,8 +3076,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Verdant Reach
-    Position: {x: 0.14169772, y: 0.9163716}
-    FieldPosition: {x: 0.14169772, y: 0.9163716}
+    Position: {x: 0.23195587, y: 0.8284792}
+    FieldPosition: {x: 0.23195587, y: 0.8284792}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3108,8 +3108,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Position: {x: 0.45791376, y: 0.582693}
-    FieldPosition: {x: 0.45791376, y: 0.582693}
+    Position: {x: 0.51073396, y: 0.63328224}
+    FieldPosition: {x: 0.51073396, y: 0.63328224}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3141,8 +3141,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Position: {x: 0.12218795, y: 0.8544314}
-    FieldPosition: {x: 0.12218795, y: 0.8544314}
+    Position: {x: 0.20339888, y: 0.7845444}
+    FieldPosition: {x: 0.20339888, y: 0.7845444}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3174,8 +3174,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
-    Position: {x: 0.16501641, y: 0.85532045}
-    FieldPosition: {x: 0.16501641, y: 0.85532045}
+    Position: {x: 0.29256716, y: 0.83029836}
+    FieldPosition: {x: 0.29256716, y: 0.83029836}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3207,8 +3207,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion
     Title: 'Verdant Reach: Champion''s Accord'
-    Position: {x: 0.19754075, y: 0.8424562}
-    FieldPosition: {x: 0.19754075, y: 0.8424562}
+    Position: {x: 0.22890262, y: 0.84912956}
+    FieldPosition: {x: 0.22890262, y: 0.84912956}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3242,8 +3242,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
-    Position: {x: 0.15323274, y: 0.8969372}
-    FieldPosition: {x: 0.15323274, y: 0.8969372}
+    Position: {x: 0.35888603, y: 0.81731987}
+    FieldPosition: {x: 0.35888603, y: 0.81731987}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3275,8 +3275,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite
     Title: 'Verdant Reach: The Hidden Trial'
-    Position: {x: 0.22318293, y: 0.94337815}
-    FieldPosition: {x: 0.22318293, y: 0.94337815}
+    Position: {x: 0.22367619, y: 0.8570346}
+    FieldPosition: {x: 0.22367619, y: 0.8570346}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3311,8 +3311,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Position: {x: 0.13086191, y: 0.83041483}
-    FieldPosition: {x: 0.13086191, y: 0.83041483}
+    Position: {x: 0.16612835, y: 0.7497151}
+    FieldPosition: {x: 0.16612835, y: 0.7497151}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3344,8 +3344,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Verdant Reach
-    Position: {x: 0.17745303, y: 0.82135624}
-    FieldPosition: {x: 0.17745303, y: 0.82135624}
+    Position: {x: 0.22169957, y: 0.81269485}
+    FieldPosition: {x: 0.22169957, y: 0.81269485}
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3382,8 +3382,8 @@ MonoBehaviour:
     Legendary: 1
   - Id: adv-concord-tower-01-camp
     Title: Tower 1 Rest Landing
-    Position: {x: 0.17146263, y: 0.884842}
-    FieldPosition: {x: 0.17146263, y: 0.884842}
+    Position: {x: 0.41420245, y: 0.80388683}
+    FieldPosition: {x: 0.41420245, y: 0.80388683}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3415,8 +3415,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-01
     Title: 'Concord Tower 1: Read the Opening'
-    Position: {x: 0.2253512, y: 0.9097689}
-    FieldPosition: {x: 0.2253512, y: 0.9097689}
+    Position: {x: 0.23136386, y: 0.8534925}
+    FieldPosition: {x: 0.23136386, y: 0.8534925}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3449,8 +3449,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-11-camp
     Title: Tower 11 Rest Landing
-    Position: {x: 0.14883372, y: 0.87018067}
-    FieldPosition: {x: 0.14883372, y: 0.87018067}
+    Position: {x: 0.20418338, y: 0.7057482}
+    FieldPosition: {x: 0.20418338, y: 0.7057482}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3482,8 +3482,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-11
     Title: 'Concord Tower 11: Read the Opening'
-    Position: {x: 0.1998008, y: 0.90600526}
-    FieldPosition: {x: 0.1998008, y: 0.90600526}
+    Position: {x: 0.23522824, y: 0.84629464}
+    FieldPosition: {x: 0.23522824, y: 0.84629464}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3517,8 +3517,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-epilogue
     Title: The Concord Comes Home
-    Position: {x: 0.4559255, y: 0.13718249}
-    FieldPosition: {x: 0.4559255, y: 0.13718249}
+    Position: {x: 0.50674635, y: 0.3284423}
+    FieldPosition: {x: 0.50674635, y: 0.3284423}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3880,377 +3880,1224 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.5069075, y: 0.33492824}
-    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
     - {x: 0.2869288, y: 0.42822966}
   - FromNodeId: sentinel
     ToNodeId: adv-camp-rival
     Waypoints:
     - {x: 0.21360256, y: 0.79066986}
-    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.19668724, y: 0.712927}
   - FromNodeId: adv-camp-rival
     ToNodeId: rival
     Waypoints:
-    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.35888603, y: 0.81731987}
+    - {x: 0.40382573, y: 0.8044259}
     - {x: 0.47290117, y: 0.80083734}
   - FromNodeId: heart-tree
     ToNodeId: adv-camp-root-warden
     Waypoints:
     - {x: 0.5302869, y: 0.8863636}
-    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.51009566, y: 0.86722493}
+    - {x: 0.5082252, y: 0.85213643}
   - FromNodeId: adv-camp-root-warden
     ToNodeId: root-warden
     Waypoints:
-    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.5082252, y: 0.85213643}
+    - {x: 0.5069075, y: 0.8415072}
+    - {x: 0.51115835, y: 0.8133971}
+    - {x: 0.47290117, y: 0.80083734}
+    - {x: 0.40382573, y: 0.8044259}
     - {x: 0.34962806, y: 0.8199761}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.45516023, y: 0.27374882}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.56116027, y: 0.27374882}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-verdant-reach-act-ranger-network-witness
     Waypoints:
     - {x: 0.5068567, y: 0.19620422}
-    - {x: 0.48104933, y: 0.21870142}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
   - FromNodeId: adv-verdant-reach-act-ranger-network-witness
     ToNodeId: adv-verdant-reach-act-ranger-network-record
     Waypoints:
-    - {x: 0.48104933, y: 0.21870142}
-    - {x: 0.4271607, y: 0.19377473}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
   - FromNodeId: adv-verdant-reach-act-ranger-network-record
     ToNodeId: adv-verdant-reach-act-ranger-network-approach
     Waypoints:
-    - {x: 0.4271607, y: 0.19377473}
-    - {x: 0.36927977, y: 0.24219248}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
   - FromNodeId: adv-verdant-reach-act-ranger-network-approach
     ToNodeId: adv-verdant-reach-act-ranger-network-mechanism
     Waypoints:
-    - {x: 0.36927977, y: 0.24219248}
-    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
   - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
     ToNodeId: adv-verdant-reach-act-ranger-network-dispute
     Waypoints:
-    - {x: 0.2967844, y: 0.27225134}
-    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
   - FromNodeId: adv-verdant-reach-act-ranger-network-dispute
     ToNodeId: adv-verdant-reach-act-ranger-network-action
     Waypoints:
-    - {x: 0.21390119, y: 0.26237014}
-    - {x: 0.17041598, y: 0.23762117}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
   - FromNodeId: adv-verdant-reach-act-ranger-network-action
     ToNodeId: adv-verdant-reach-act-ranger-network-balance
     Waypoints:
-    - {x: 0.17041598, y: 0.23762117}
-    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
   - FromNodeId: adv-verdant-reach-act-ranger-network-balance
     ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
     Waypoints:
-    - {x: 0.12474578, y: 0.19404945}
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
   - FromNodeId: adv-verdant-reach-act-ranger-network-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
     - {x: 0.5048526, y: 0.22280194}
   - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
     Waypoints:
-    - {x: 0.2967844, y: 0.27225134}
-    - {x: 0.2557845, y: 0.24194027}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-a
     Waypoints:
-    - {x: 0.2557845, y: 0.24194027}
-    - {x: 0.30124682, y: 0.19826819}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.5016724, y: 0.136064}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a
     ToNodeId: adv-verdant-reach-act-ranger-network-dispute
     Waypoints:
-    - {x: 0.30124682, y: 0.19826819}
-    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
   - FromNodeId: adv-verdant-reach-act-ranger-network-balance
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
     Waypoints:
-    - {x: 0.12474578, y: 0.19404945}
-    - {x: 0.07143001, y: 0.2470311}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.30171177, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-b
     Waypoints:
-    - {x: 0.07143001, y: 0.2470311}
-    - {x: 0.1452823, y: 0.23733288}
+    - {x: 0.30171177, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b
     ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
     Waypoints:
-    - {x: 0.1452823, y: 0.23733288}
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-verdant-reach-act-willow-refuge-witness
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.5419365, y: 0.25727013}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5547592, y: 0.33623555}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-witness
     ToNodeId: adv-verdant-reach-act-willow-refuge-record
     Waypoints:
-    - {x: 0.5419365, y: 0.25727013}
-    - {x: 0.5804887, y: 0.2964745}
+    - {x: 0.5547592, y: 0.33623555}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5060191, y: 0.29917714}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-record
     ToNodeId: adv-verdant-reach-act-willow-refuge-approach
     Waypoints:
-    - {x: 0.5804887, y: 0.2964745}
-    - {x: 0.62270314, y: 0.31970784}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-approach
     ToNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     Waypoints:
-    - {x: 0.62270314, y: 0.31970784}
-    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
     Waypoints:
-    - {x: 0.67292356, y: 0.3078785}
-    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.7885037, y: 0.34895593}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-dispute
     ToNodeId: adv-verdant-reach-act-willow-refuge-action
     Waypoints:
-    - {x: 0.73589396, y: 0.25511536}
-    - {x: 0.76984817, y: 0.22024852}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.7269181, y: 0.36029086}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-action
     ToNodeId: adv-verdant-reach-act-willow-refuge-balance
     Waypoints:
-    - {x: 0.76984817, y: 0.22024852}
-    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
     ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     Waypoints:
-    - {x: 0.82020706, y: 0.18293412}
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5547592, y: 0.33623555}
+    - {x: 0.60670245, y: 0.33765468}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.81138945, y: 0.34436145}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
     - {x: 0.49489272, y: 0.36028764}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
     Waypoints:
-    - {x: 0.67292356, y: 0.3078785}
-    - {x: 0.61251897, y: 0.34121045}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a
     Waypoints:
-    - {x: 0.61251897, y: 0.34121045}
-    - {x: 0.65259033, y: 0.37293127}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.60670245, y: 0.33765468}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a
     ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
     Waypoints:
-    - {x: 0.65259033, y: 0.37293127}
-    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.60670245, y: 0.33765468}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.7885037, y: 0.34895593}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
     Waypoints:
-    - {x: 0.82020706, y: 0.18293412}
-    - {x: 0.7701181, y: 0.14501911}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50481343, y: 0.124042824}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b
     Waypoints:
-    - {x: 0.7701181, y: 0.14501911}
-    - {x: 0.8244781, y: 0.09236058}
+    - {x: 0.50481343, y: 0.124042824}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b
     ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     Waypoints:
-    - {x: 0.8244781, y: 0.09236058}
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-verdant-reach-act-hollow-witness-witness
     Waypoints:
     - {x: 0.49489272, y: 0.36028764}
-    - {x: 0.4538929, y: 0.3905988}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-witness
     ToNodeId: adv-verdant-reach-act-hollow-witness-record
     Waypoints:
-    - {x: 0.4538929, y: 0.3905988}
-    - {x: 0.39884686, y: 0.4077912}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.30171177, y: 0.42822963}
+    - {x: 0.2869288, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-record
     ToNodeId: adv-verdant-reach-act-hollow-witness-approach
     Waypoints:
-    - {x: 0.39884686, y: 0.4077912}
-    - {x: 0.33420333, y: 0.39496908}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-approach
     ToNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     Waypoints:
-    - {x: 0.33420333, y: 0.39496908}
-    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
     Waypoints:
-    - {x: 0.26465136, y: 0.3467866}
-    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-dispute
     ToNodeId: adv-verdant-reach-act-hollow-witness-action
     Waypoints:
-    - {x: 0.19323252, y: 0.27582985}
-    - {x: 0.15979715, y: 0.31053108}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-action
     ToNodeId: adv-verdant-reach-act-hollow-witness-balance
     Waypoints:
-    - {x: 0.15979715, y: 0.31053108}
-    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.3092424, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
     ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     Waypoints:
-    - {x: 0.12720978, y: 0.29693377}
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50584483, y: 0.43301436}
+    - {x: 0.503564, y: 0.44167915}
+    - {x: 0.50159407, y: 0.4491627}
+    - {x: 0.50371945, y: 0.47069377}
     - {x: 0.50461566, y: 0.4949048}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
     Waypoints:
-    - {x: 0.26465136, y: 0.3467866}
-    - {x: 0.1906806, y: 0.35111123}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a
     Waypoints:
-    - {x: 0.1906806, y: 0.35111123}
-    - {x: 0.25161645, y: 0.3124428}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.5043696, y: 0.39159602}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a
     ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
     Waypoints:
-    - {x: 0.25161645, y: 0.3124428}
-    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
     Waypoints:
-    - {x: 0.12720978, y: 0.29693377}
-    - {x: 0.088105485, y: 0.26404458}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b
     Waypoints:
-    - {x: 0.088105485, y: 0.26404458}
-    - {x: 0.12098052, y: 0.2475506}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b
     ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     Waypoints:
-    - {x: 0.12098052, y: 0.2475506}
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
   - FromNodeId: path-brook
     ToNodeId: adv-lost-cartographer-evidence
     Waypoints:
     - {x: 0.5069075, y: 0.24940191}
-    - {x: 0.46031642, y: 0.24034326}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
   - FromNodeId: adv-lost-cartographer-evidence
     ToNodeId: adv-lost-cartographer-mechanism
     Waypoints:
-    - {x: 0.46031642, y: 0.24034326}
-    - {x: 0.40892848, y: 0.20567079}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
   - FromNodeId: adv-lost-cartographer-mechanism
     ToNodeId: adv-lost-cartographer-resolution
     Waypoints:
-    - {x: 0.40892848, y: 0.20567079}
-    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
   - FromNodeId: adv-lost-cartographer-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50584483, y: 0.43301436}
+    - {x: 0.503564, y: 0.44167915}
+    - {x: 0.50159407, y: 0.4491627}
+    - {x: 0.50371945, y: 0.47069377}
+    - {x: 0.50461566, y: 0.4949048}
+    - {x: 0.50478214, y: 0.49940193}
+    - {x: 0.49476868, y: 0.5182976}
+    - {x: 0.48671627, y: 0.5334928}
+    - {x: 0.48393697, y: 0.54170483}
+    - {x: 0.47821465, y: 0.55861247}
+    - {x: 0.48822853, y: 0.5627722}
     - {x: 0.522848, y: 0.5771531}
   - FromNodeId: lorekeeper
     ToNodeId: adv-grove-boundary-evidence
     Waypoints:
     - {x: 0.522848, y: 0.5771531}
-    - {x: 0.6053237, y: 0.5563947}
+    - {x: 0.5823592, y: 0.59689}
+    - {x: 0.58623666, y: 0.5974851}
   - FromNodeId: adv-grove-boundary-evidence
     ToNodeId: adv-grove-boundary-mechanism
     Waypoints:
-    - {x: 0.6053237, y: 0.5563947}
-    - {x: 0.6516, y: 0.5683654}
+    - {x: 0.58623666, y: 0.5974851}
+    - {x: 0.6497037, y: 0.6072267}
   - FromNodeId: adv-grove-boundary-mechanism
     ToNodeId: adv-grove-boundary-resolution
     Waypoints:
-    - {x: 0.6516, y: 0.5683654}
-    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.6497037, y: 0.6072267}
+    - {x: 0.65249735, y: 0.6076555}
+    - {x: 0.7127592, y: 0.61777943}
   - FromNodeId: adv-grove-boundary-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.7127592, y: 0.61777943}
+    - {x: 0.7236982, y: 0.6196172}
+    - {x: 0.76620615, y: 0.63098085}
+    - {x: 0.7693943, y: 0.64892346}
+    - {x: 0.74388945, y: 0.666866}
+    - {x: 0.7056323, y: 0.67763156}
+    - {x: 0.63230604, y: 0.67763156}
+    - {x: 0.5621679, y: 0.6812201}
+    - {x: 0.50478214, y: 0.6883971}
+    - {x: 0.45696068, y: 0.67942584}
+    - {x: 0.38917476, y: 0.6767393}
+    - {x: 0.381509, y: 0.6764354}
+    - {x: 0.29649308, y: 0.6752392}
+    - {x: 0.27119136, y: 0.67755735}
+    - {x: 0.25079703, y: 0.67942584}
+    - {x: 0.21997875, y: 0.6901914}
+    - {x: 0.20418338, y: 0.7057482}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
     - {x: 0.23591924, y: 0.8385168}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.14169772, y: 0.9163716}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.522848, y: 0.5771531}
-    - {x: 0.45791376, y: 0.582693}
+    - {x: 0.52362984, y: 0.60003304}
+    - {x: 0.52391076, y: 0.6082536}
+    - {x: 0.51650965, y: 0.6223116}
+    - {x: 0.51073396, y: 0.63328224}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.12218795, y: 0.8544314}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.16501641, y: 0.85532045}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.29256716, y: 0.83029836}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.16501641, y: 0.85532045}
-    - {x: 0.19754075, y: 0.8424562}
+    - {x: 0.29256716, y: 0.83029836}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.22890262, y: 0.84912956}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.15323274, y: 0.8969372}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.35888603, y: 0.81731987}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.15323274, y: 0.8969372}
-    - {x: 0.22318293, y: 0.94337815}
+    - {x: 0.35888603, y: 0.81731987}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.13086191, y: 0.83041483}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.13086191, y: 0.83041483}
-    - {x: 0.17745303, y: 0.82135624}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-01-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.17146263, y: 0.884842}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.22890262, y: 0.84912956}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.40382573, y: 0.8044259}
+    - {x: 0.41420245, y: 0.80388683}
   - FromNodeId: adv-concord-tower-01-camp
     ToNodeId: adv-concord-tower-01
     Waypoints:
-    - {x: 0.17146263, y: 0.884842}
-    - {x: 0.2253512, y: 0.9097689}
+    - {x: 0.41420245, y: 0.80388683}
+    - {x: 0.40382573, y: 0.8044259}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.22890262, y: 0.84912956}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-11-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.14883372, y: 0.87018067}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.20418338, y: 0.7057482}
   - FromNodeId: adv-concord-tower-11-camp
     ToNodeId: adv-concord-tower-11
     Waypoints:
-    - {x: 0.14883372, y: 0.87018067}
-    - {x: 0.1998008, y: 0.90600526}
+    - {x: 0.20418338, y: 0.7057482}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
   - FromNodeId: keeper
     ToNodeId: adv-concord-epilogue
     Waypoints:
     - {x: 0.48884165, y: 0.17165072}
-    - {x: 0.4559255, y: 0.13718249}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -4582,377 +5429,1224 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.5069075, y: 0.33492824}
-    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.47962102, y: 0.3081168}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
     - {x: 0.2869288, y: 0.42822966}
   - FromNodeId: sentinel
     ToNodeId: adv-camp-rival
     Waypoints:
     - {x: 0.21360256, y: 0.79066986}
-    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.19668724, y: 0.712927}
   - FromNodeId: adv-camp-rival
     ToNodeId: rival
     Waypoints:
-    - {x: 0.181295, y: 0.78077203}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.35888603, y: 0.81731987}
+    - {x: 0.40382573, y: 0.8044259}
     - {x: 0.47290117, y: 0.80083734}
   - FromNodeId: heart-tree
     ToNodeId: adv-camp-root-warden
     Waypoints:
     - {x: 0.5302869, y: 0.8863636}
-    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.51009566, y: 0.86722493}
+    - {x: 0.5082252, y: 0.85213643}
   - FromNodeId: adv-camp-root-warden
     ToNodeId: root-warden
     Waypoints:
-    - {x: 0.48824948, y: 0.9079205}
+    - {x: 0.5082252, y: 0.85213643}
+    - {x: 0.5069075, y: 0.8415072}
+    - {x: 0.51115835, y: 0.8133971}
+    - {x: 0.47290117, y: 0.80083734}
+    - {x: 0.40382573, y: 0.8044259}
     - {x: 0.34962806, y: 0.8199761}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.45516023, y: 0.27374882}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.56116027, y: 0.27374882}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-verdant-reach-act-ranger-network-witness
     Waypoints:
     - {x: 0.5068567, y: 0.19620422}
-    - {x: 0.48104933, y: 0.21870142}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
   - FromNodeId: adv-verdant-reach-act-ranger-network-witness
     ToNodeId: adv-verdant-reach-act-ranger-network-record
     Waypoints:
-    - {x: 0.48104933, y: 0.21870142}
-    - {x: 0.4271607, y: 0.19377473}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
   - FromNodeId: adv-verdant-reach-act-ranger-network-record
     ToNodeId: adv-verdant-reach-act-ranger-network-approach
     Waypoints:
-    - {x: 0.4271607, y: 0.19377473}
-    - {x: 0.36927977, y: 0.24219248}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
   - FromNodeId: adv-verdant-reach-act-ranger-network-approach
     ToNodeId: adv-verdant-reach-act-ranger-network-mechanism
     Waypoints:
-    - {x: 0.36927977, y: 0.24219248}
-    - {x: 0.2967844, y: 0.27225134}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
   - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
     ToNodeId: adv-verdant-reach-act-ranger-network-dispute
     Waypoints:
-    - {x: 0.2967844, y: 0.27225134}
-    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
   - FromNodeId: adv-verdant-reach-act-ranger-network-dispute
     ToNodeId: adv-verdant-reach-act-ranger-network-action
     Waypoints:
-    - {x: 0.21390119, y: 0.26237014}
-    - {x: 0.17041598, y: 0.23762117}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
   - FromNodeId: adv-verdant-reach-act-ranger-network-action
     ToNodeId: adv-verdant-reach-act-ranger-network-balance
     Waypoints:
-    - {x: 0.17041598, y: 0.23762117}
-    - {x: 0.12474578, y: 0.19404945}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
   - FromNodeId: adv-verdant-reach-act-ranger-network-balance
     ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
     Waypoints:
-    - {x: 0.12474578, y: 0.19404945}
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
   - FromNodeId: adv-verdant-reach-act-ranger-network-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
     - {x: 0.5048526, y: 0.22280194}
   - FromNodeId: adv-verdant-reach-act-ranger-network-mechanism
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
     Waypoints:
-    - {x: 0.2967844, y: 0.27225134}
-    - {x: 0.2557845, y: 0.24194027}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-a
     Waypoints:
-    - {x: 0.2557845, y: 0.24194027}
-    - {x: 0.30124682, y: 0.19826819}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.5016724, y: 0.136064}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-a
     ToNodeId: adv-verdant-reach-act-ranger-network-dispute
     Waypoints:
-    - {x: 0.30124682, y: 0.19826819}
-    - {x: 0.21390119, y: 0.26237014}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
   - FromNodeId: adv-verdant-reach-act-ranger-network-balance
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
     Waypoints:
-    - {x: 0.12474578, y: 0.19404945}
-    - {x: 0.07143001, y: 0.2470311}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.30171177, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
     ToNodeId: adv-verdant-reach-act-ranger-network-trial-b
     Waypoints:
-    - {x: 0.07143001, y: 0.2470311}
-    - {x: 0.1452823, y: 0.23733288}
+    - {x: 0.30171177, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
   - FromNodeId: adv-verdant-reach-act-ranger-network-trial-b
     ToNodeId: adv-verdant-reach-act-ranger-network-conclusion
     Waypoints:
-    - {x: 0.1452823, y: 0.23733288}
-    - {x: 0.077563494, y: 0.1476946}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-verdant-reach-act-willow-refuge-witness
     Waypoints:
     - {x: 0.5048526, y: 0.22280194}
-    - {x: 0.5419365, y: 0.25727013}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5547592, y: 0.33623555}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-witness
     ToNodeId: adv-verdant-reach-act-willow-refuge-record
     Waypoints:
-    - {x: 0.5419365, y: 0.25727013}
-    - {x: 0.5804887, y: 0.2964745}
+    - {x: 0.5547592, y: 0.33623555}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5060191, y: 0.29917714}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-record
     ToNodeId: adv-verdant-reach-act-willow-refuge-approach
     Waypoints:
-    - {x: 0.5804887, y: 0.2964745}
-    - {x: 0.62270314, y: 0.31970784}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-approach
     ToNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     Waypoints:
-    - {x: 0.62270314, y: 0.31970784}
-    - {x: 0.67292356, y: 0.3078785}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
     Waypoints:
-    - {x: 0.67292356, y: 0.3078785}
-    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.7885037, y: 0.34895593}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-dispute
     ToNodeId: adv-verdant-reach-act-willow-refuge-action
     Waypoints:
-    - {x: 0.73589396, y: 0.25511536}
-    - {x: 0.76984817, y: 0.22024852}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.7269181, y: 0.36029086}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-action
     ToNodeId: adv-verdant-reach-act-willow-refuge-balance
     Waypoints:
-    - {x: 0.76984817, y: 0.22024852}
-    - {x: 0.82020706, y: 0.18293412}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
     ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     Waypoints:
-    - {x: 0.82020706, y: 0.18293412}
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5547592, y: 0.33623555}
+    - {x: 0.60670245, y: 0.33765468}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.81138945, y: 0.34436145}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
     - {x: 0.49489272, y: 0.36028764}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-mechanism
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
     Waypoints:
-    - {x: 0.67292356, y: 0.3078785}
-    - {x: 0.61251897, y: 0.34121045}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-a
     Waypoints:
-    - {x: 0.61251897, y: 0.34121045}
-    - {x: 0.65259033, y: 0.37293127}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
+    - {x: 0.7970245, y: 0.34210527}
+    - {x: 0.7885037, y: 0.34895593}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.60670245, y: 0.33765468}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-a
     ToNodeId: adv-verdant-reach-act-willow-refuge-dispute
     Waypoints:
-    - {x: 0.65259033, y: 0.37293127}
-    - {x: 0.73589396, y: 0.25511536}
+    - {x: 0.60670245, y: 0.33765468}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6758768, y: 0.35705742}
+    - {x: 0.76726884, y: 0.3660287}
+    - {x: 0.7885037, y: 0.34895593}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-balance
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
     Waypoints:
-    - {x: 0.82020706, y: 0.18293412}
-    - {x: 0.7701181, y: 0.14501911}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50481343, y: 0.124042824}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
     ToNodeId: adv-verdant-reach-act-willow-refuge-trial-b
     Waypoints:
-    - {x: 0.7701181, y: 0.14501911}
-    - {x: 0.8244781, y: 0.09236058}
+    - {x: 0.50481343, y: 0.124042824}
+    - {x: 0.5016724, y: 0.136064}
+    - {x: 0.50159407, y: 0.13636364}
+    - {x: 0.49773124, y: 0.14385188}
+    - {x: 0.49202976, y: 0.1549043}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.61563593, y: 0.33789873}
+    - {x: 0.61636555, y: 0.33791867}
+    - {x: 0.6289484, y: 0.3416011}
   - FromNodeId: adv-verdant-reach-act-willow-refuge-trial-b
     ToNodeId: adv-verdant-reach-act-willow-refuge-conclusion
     Waypoints:
-    - {x: 0.8244781, y: 0.09236058}
-    - {x: 0.88441, y: 0.16394055}
+    - {x: 0.6289484, y: 0.3416011}
+    - {x: 0.66864127, y: 0.35321745}
+    - {x: 0.6695005, y: 0.3534689}
+    - {x: 0.7269181, y: 0.36029086}
+    - {x: 0.76514345, y: 0.36483258}
+    - {x: 0.805526, y: 0.3881579}
+    - {x: 0.8278427, y: 0.38277513}
+    - {x: 0.8522848, y: 0.36662677}
+    - {x: 0.8427205, y: 0.3492823}
+    - {x: 0.81138945, y: 0.34436145}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-verdant-reach-act-hollow-witness-witness
     Waypoints:
     - {x: 0.49489272, y: 0.36028764}
-    - {x: 0.4538929, y: 0.3905988}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-witness
     ToNodeId: adv-verdant-reach-act-hollow-witness-record
     Waypoints:
-    - {x: 0.4538929, y: 0.3905988}
-    - {x: 0.39884686, y: 0.4077912}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.30171177, y: 0.42822963}
+    - {x: 0.2869288, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-record
     ToNodeId: adv-verdant-reach-act-hollow-witness-approach
     Waypoints:
-    - {x: 0.39884686, y: 0.4077912}
-    - {x: 0.33420333, y: 0.39496908}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-approach
     ToNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     Waypoints:
-    - {x: 0.33420333, y: 0.39496908}
-    - {x: 0.26465136, y: 0.3467866}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49603888, y: 0.35480806}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
     Waypoints:
-    - {x: 0.26465136, y: 0.3467866}
-    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-dispute
     ToNodeId: adv-verdant-reach-act-hollow-witness-action
     Waypoints:
-    - {x: 0.19323252, y: 0.27582985}
-    - {x: 0.15979715, y: 0.31053108}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.3092424, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-action
     ToNodeId: adv-verdant-reach-act-hollow-witness-balance
     Waypoints:
-    - {x: 0.15979715, y: 0.31053108}
-    - {x: 0.12720978, y: 0.29693377}
+    - {x: 0.3092424, y: 0.42822963}
+    - {x: 0.33155596, y: 0.42822963}
+    - {x: 0.36874527, y: 0.42822963}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
     ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     Waypoints:
-    - {x: 0.12720978, y: 0.29693377}
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50584483, y: 0.43301436}
+    - {x: 0.503564, y: 0.44167915}
+    - {x: 0.50159407, y: 0.4491627}
+    - {x: 0.50371945, y: 0.47069377}
     - {x: 0.50461566, y: 0.4949048}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-mechanism
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
     Waypoints:
-    - {x: 0.26465136, y: 0.3467866}
-    - {x: 0.1906806, y: 0.35111123}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.40518397, y: 0.4278045}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-a
     Waypoints:
-    - {x: 0.1906806, y: 0.35111123}
-    - {x: 0.25161645, y: 0.3124428}
+    - {x: 0.40518397, y: 0.4278045}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.4569209, y: 0.4276316}
+    - {x: 0.50371945, y: 0.4276316}
+    - {x: 0.50478214, y: 0.39294258}
+    - {x: 0.5043696, y: 0.39159602}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-a
     ToNodeId: adv-verdant-reach-act-hollow-witness-dispute
     Waypoints:
-    - {x: 0.25161645, y: 0.3124428}
-    - {x: 0.19323252, y: 0.27582985}
+    - {x: 0.5043696, y: 0.39159602}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49603888, y: 0.35480806}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-balance
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
     Waypoints:
-    - {x: 0.12720978, y: 0.29693377}
-    - {x: 0.088105485, y: 0.26404458}
+    - {x: 0.36874527, y: 0.42822963}
+    - {x: 0.37194473, y: 0.42822963}
+    - {x: 0.39105392, y: 0.42798525}
+    - {x: 0.4187035, y: 0.4276316}
+    - {x: 0.42822248, y: 0.42791858}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
     ToNodeId: adv-verdant-reach-act-hollow-witness-trial-b
     Waypoints:
-    - {x: 0.088105485, y: 0.26404458}
-    - {x: 0.12098052, y: 0.2475506}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.4919083, y: 0.15554231}
   - FromNodeId: adv-verdant-reach-act-hollow-witness-trial-b
     ToNodeId: adv-verdant-reach-act-hollow-witness-conclusion
     Waypoints:
-    - {x: 0.12098052, y: 0.2475506}
-    - {x: 0.085556015, y: 0.31418875}
+    - {x: 0.4919083, y: 0.15554231}
+    - {x: 0.49037498, y: 0.16359651}
+    - {x: 0.48884165, y: 0.17165072}
+    - {x: 0.49412858, y: 0.17865182}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.47821465, y: 0.42942587}
+    - {x: 0.42822248, y: 0.42791858}
   - FromNodeId: path-brook
     ToNodeId: adv-lost-cartographer-evidence
     Waypoints:
     - {x: 0.5069075, y: 0.24940191}
-    - {x: 0.46031642, y: 0.24034326}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5020589, y: 0.18915352}
   - FromNodeId: adv-lost-cartographer-evidence
     ToNodeId: adv-lost-cartographer-mechanism
     Waypoints:
-    - {x: 0.46031642, y: 0.24034326}
-    - {x: 0.40892848, y: 0.20567079}
+    - {x: 0.5020589, y: 0.18915352}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.5068567, y: 0.19620422}
+    - {x: 0.5053223, y: 0.21520253}
+    - {x: 0.50478214, y: 0.22188996}
+    - {x: 0.5048526, y: 0.22280194}
+    - {x: 0.5054397, y: 0.23040193}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
   - FromNodeId: adv-lost-cartographer-mechanism
     ToNodeId: adv-lost-cartographer-resolution
     Waypoints:
-    - {x: 0.40892848, y: 0.20567079}
-    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5635022, y: 0.33647442}
   - FromNodeId: adv-lost-cartographer-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.35571906, y: 0.15267886}
+    - {x: 0.5635022, y: 0.33647442}
+    - {x: 0.54115915, y: 0.335864}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.5058931, y: 0.31646824}
+    - {x: 0.5052016, y: 0.3038848}
+    - {x: 0.50404906, y: 0.28291243}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.50448126, y: 0.27033982}
+    - {x: 0.505937, y: 0.2577771}
+    - {x: 0.5069075, y: 0.24940191}
+    - {x: 0.5051076, y: 0.26493502}
+    - {x: 0.50375754, y: 0.27658486}
+    - {x: 0.50371945, y: 0.27691388}
+    - {x: 0.5047033, y: 0.29214022}
+    - {x: 0.50584483, y: 0.3098086}
+    - {x: 0.50592005, y: 0.3115857}
+    - {x: 0.50641376, y: 0.32325697}
+    - {x: 0.5069075, y: 0.33492824}
+    - {x: 0.49415517, y: 0.3582536}
+    - {x: 0.49489272, y: 0.36028764}
+    - {x: 0.50430113, y: 0.38623336}
+    - {x: 0.50478214, y: 0.38755983}
+    - {x: 0.50371945, y: 0.4126794}
+    - {x: 0.50584483, y: 0.43301436}
+    - {x: 0.503564, y: 0.44167915}
+    - {x: 0.50159407, y: 0.4491627}
+    - {x: 0.50371945, y: 0.47069377}
+    - {x: 0.50461566, y: 0.4949048}
+    - {x: 0.50478214, y: 0.49940193}
+    - {x: 0.49476868, y: 0.5182976}
+    - {x: 0.48671627, y: 0.5334928}
+    - {x: 0.48393697, y: 0.54170483}
+    - {x: 0.47821465, y: 0.55861247}
+    - {x: 0.48822853, y: 0.5627722}
     - {x: 0.522848, y: 0.5771531}
   - FromNodeId: lorekeeper
     ToNodeId: adv-grove-boundary-evidence
     Waypoints:
     - {x: 0.522848, y: 0.5771531}
-    - {x: 0.6053237, y: 0.5563947}
+    - {x: 0.5823592, y: 0.59689}
+    - {x: 0.58623666, y: 0.5974851}
   - FromNodeId: adv-grove-boundary-evidence
     ToNodeId: adv-grove-boundary-mechanism
     Waypoints:
-    - {x: 0.6053237, y: 0.5563947}
-    - {x: 0.6516, y: 0.5683654}
+    - {x: 0.58623666, y: 0.5974851}
+    - {x: 0.6497037, y: 0.6072267}
   - FromNodeId: adv-grove-boundary-mechanism
     ToNodeId: adv-grove-boundary-resolution
     Waypoints:
-    - {x: 0.6516, y: 0.5683654}
-    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.6497037, y: 0.6072267}
+    - {x: 0.65249735, y: 0.6076555}
+    - {x: 0.7127592, y: 0.61777943}
   - FromNodeId: adv-grove-boundary-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.7021357, y: 0.60526687}
+    - {x: 0.7127592, y: 0.61777943}
+    - {x: 0.7236982, y: 0.6196172}
+    - {x: 0.76620615, y: 0.63098085}
+    - {x: 0.7693943, y: 0.64892346}
+    - {x: 0.74388945, y: 0.666866}
+    - {x: 0.7056323, y: 0.67763156}
+    - {x: 0.63230604, y: 0.67763156}
+    - {x: 0.5621679, y: 0.6812201}
+    - {x: 0.50478214, y: 0.6883971}
+    - {x: 0.45696068, y: 0.67942584}
+    - {x: 0.38917476, y: 0.6767393}
+    - {x: 0.381509, y: 0.6764354}
+    - {x: 0.29649308, y: 0.6752392}
+    - {x: 0.27119136, y: 0.67755735}
+    - {x: 0.25079703, y: 0.67942584}
+    - {x: 0.21997875, y: 0.6901914}
+    - {x: 0.20418338, y: 0.7057482}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
     - {x: 0.23591924, y: 0.8385168}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.14169772, y: 0.9163716}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.522848, y: 0.5771531}
-    - {x: 0.45791376, y: 0.582693}
+    - {x: 0.52362984, y: 0.60003304}
+    - {x: 0.52391076, y: 0.6082536}
+    - {x: 0.51650965, y: 0.6223116}
+    - {x: 0.51073396, y: 0.63328224}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.12218795, y: 0.8544314}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.16501641, y: 0.85532045}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.29256716, y: 0.83029836}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.16501641, y: 0.85532045}
-    - {x: 0.19754075, y: 0.8424562}
+    - {x: 0.29256716, y: 0.83029836}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.22890262, y: 0.84912956}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.15323274, y: 0.8969372}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.35888603, y: 0.81731987}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.15323274, y: 0.8969372}
-    - {x: 0.22318293, y: 0.94337815}
+    - {x: 0.35888603, y: 0.81731987}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23910733, y: 0.8217703}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.13086191, y: 0.83041483}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.13086191, y: 0.83041483}
-    - {x: 0.17745303, y: 0.82135624}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-01-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.17146263, y: 0.884842}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.22890262, y: 0.84912956}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.40382573, y: 0.8044259}
+    - {x: 0.41420245, y: 0.80388683}
   - FromNodeId: adv-concord-tower-01-camp
     ToNodeId: adv-concord-tower-01
     Waypoints:
-    - {x: 0.17146263, y: 0.884842}
-    - {x: 0.2253512, y: 0.9097689}
+    - {x: 0.41420245, y: 0.80388683}
+    - {x: 0.40382573, y: 0.8044259}
+    - {x: 0.34962806, y: 0.8199761}
+    - {x: 0.2901169, y: 0.83074164}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.22890262, y: 0.84912956}
+    - {x: 0.22367619, y: 0.8570346}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.19447397, y: 0.8863636}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-11-camp
     Waypoints:
     - {x: 0.19447397, y: 0.8863636}
-    - {x: 0.14883372, y: 0.87018067}
+    - {x: 0.20616366, y: 0.8773923}
+    - {x: 0.21891603, y: 0.86423445}
+    - {x: 0.22002567, y: 0.86327684}
+    - {x: 0.23136386, y: 0.8534925}
+    - {x: 0.23485653, y: 0.85047853}
+    - {x: 0.23522824, y: 0.84629464}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.20418338, y: 0.7057482}
   - FromNodeId: adv-concord-tower-11-camp
     ToNodeId: adv-concord-tower-11
     Waypoints:
-    - {x: 0.14883372, y: 0.87018067}
-    - {x: 0.1998008, y: 0.90600526}
+    - {x: 0.20418338, y: 0.7057482}
+    - {x: 0.20297556, y: 0.7069378}
+    - {x: 0.19668724, y: 0.712927}
+    - {x: 0.18916047, y: 0.7200957}
+    - {x: 0.1668438, y: 0.7380383}
+    - {x: 0.16612835, y: 0.7497151}
+    - {x: 0.16578108, y: 0.7553828}
+    - {x: 0.16813277, y: 0.7577652}
+    - {x: 0.18172157, y: 0.7715311}
+    - {x: 0.20339888, y: 0.7845444}
+    - {x: 0.21360256, y: 0.79066986}
+    - {x: 0.21147715, y: 0.8050239}
+    - {x: 0.21439148, y: 0.80721086}
+    - {x: 0.22169957, y: 0.81269485}
+    - {x: 0.22741765, y: 0.8169856}
+    - {x: 0.22931364, y: 0.8217874}
+    - {x: 0.23195587, y: 0.8284792}
+    - {x: 0.23591922, y: 0.8385168}
+    - {x: 0.23522824, y: 0.84629464}
   - FromNodeId: keeper
     ToNodeId: adv-concord-epilogue
     Waypoints:
     - {x: 0.48884165, y: 0.17165072}
-    - {x: 0.4559255, y: 0.13718249}
+    - {x: 0.49755925, y: 0.18319483}
+    - {x: 0.5069075, y: 0.19557416}
+    - {x: 0.50661325, y: 0.2030271}
+    - {x: 0.5051278, y: 0.24064814}
+    - {x: 0.50478214, y: 0.24940191}
+    - {x: 0.5060191, y: 0.29917714}
+    - {x: 0.50674635, y: 0.3284423}
   AdventureChapter: The Refuge Beneath the Roots
   EstimatedMinHours: 4
   EstimatedMaxHours: 5

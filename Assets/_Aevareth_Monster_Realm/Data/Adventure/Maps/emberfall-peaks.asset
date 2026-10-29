@@ -1963,8 +1963,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
-    Position: {x: 0.13903515, y: 0.5059301}
-    FieldPosition: {x: 0.13903515, y: 0.5059301}
+    Position: {x: 0.23016122, y: 0.47579494}
+    FieldPosition: {x: 0.23016122, y: 0.47579494}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1995,8 +1995,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-a
     Title: Warm the miners' refuge
-    Position: {x: 0.39799017, y: 0.13564417}
-    FieldPosition: {x: 0.39799017, y: 0.13564417}
+    Position: {x: 0.51660156, y: 0.13517088}
+    FieldPosition: {x: 0.51660156, y: 0.13517088}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2027,8 +2027,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-b
     Title: Warm the upper nursery
-    Position: {x: 0.5266051, y: 0.24168354}
-    FieldPosition: {x: 0.5266051, y: 0.24168354}
+    Position: {x: 0.37012944, y: 0.25191107}
+    FieldPosition: {x: 0.37012944, y: 0.25191107}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2059,8 +2059,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-witness
     Title: 'Act I: The Mine That Must Breathe: Hear the Witness'
-    Position: {x: 0.44888535, y: 0.17909126}
-    FieldPosition: {x: 0.44888535, y: 0.17909126}
+    Position: {x: 0.41821352, y: 0.22894257}
+    FieldPosition: {x: 0.41821352, y: 0.22894257}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2092,8 +2092,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-record
     Title: 'Act I: The Mine That Must Breathe: Inspect the Independent Record'
-    Position: {x: 0.41676903, y: 0.17297934}
-    FieldPosition: {x: 0.41676903, y: 0.17297934}
+    Position: {x: 0.5235491, y: 0.12850043}
+    FieldPosition: {x: 0.5235491, y: 0.12850043}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2125,8 +2125,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-approach
     Title: 'Act I: The Mine That Must Breathe: Choose Your Investigation'
-    Position: {x: 0.3588881, y: 0.22139709}
-    FieldPosition: {x: 0.3588881, y: 0.22139709}
+    Position: {x: 0.34135062, y: 0.28386432}
+    FieldPosition: {x: 0.34135062, y: 0.28386432}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2158,8 +2158,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-mechanism
     Title: 'Act I: The Mine That Must Breathe: Restore the Working Mechanism'
-    Position: {x: 0.28639272, y: 0.25145593}
-    FieldPosition: {x: 0.28639272, y: 0.25145593}
+    Position: {x: 0.38517112, y: 0.2446688}
+    FieldPosition: {x: 0.38517112, y: 0.2446688}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2192,8 +2192,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-dispute
     Title: 'Act I: The Mine That Must Breathe: Test the Contradiction'
-    Position: {x: 0.20350951, y: 0.24157475}
-    FieldPosition: {x: 0.20350951, y: 0.24157475}
+    Position: {x: 0.32294726, y: 0.33121267}
+    FieldPosition: {x: 0.32294726, y: 0.33121267}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2227,8 +2227,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-action
     Title: 'Act I: The Mine That Must Breathe: Act on the Finding'
-    Position: {x: 0.1600243, y: 0.21682578}
-    FieldPosition: {x: 0.1600243, y: 0.21682578}
+    Position: {x: 0.33354053, y: 0.29533303}
+    FieldPosition: {x: 0.33354053, y: 0.29533303}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2260,8 +2260,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-balance
     Title: 'Act I: The Mine That Must Breathe: Protect the Next Traveler'
-    Position: {x: 0.1143541, y: 0.17325406}
-    FieldPosition: {x: 0.1143541, y: 0.17325406}
+    Position: {x: 0.40078998, y: 0.23717034}
+    FieldPosition: {x: 0.40078998, y: 0.23717034}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2294,8 +2294,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-extension-1
     Title: 'Act I: The Mine That Must Breathe: The Overlooked Margin'
-    Position: {x: 0.06717181, y: 0.12689921}
-    FieldPosition: {x: 0.06717181, y: 0.12689921}
+    Position: {x: 0.44691634, y: 0.2151988}
+    FieldPosition: {x: 0.44691634, y: 0.2151988}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2329,8 +2329,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-extension-2
     Title: 'Act I: The Mine That Must Breathe: Read the Margin''s Requirement'
-    Position: {x: 0.025, y: 0.10168215}
-    FieldPosition: {x: 0.025, y: 0.10168215}
+    Position: {x: 0.32604748, y: 0.3069012}
+    FieldPosition: {x: 0.32604748, y: 0.3069012}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2362,8 +2362,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-conclusion
     Title: 'Act I: The Mine That Must Breathe: The Lasting Resolution'
-    Position: {x: 0.025, y: 0.1366364}
-    FieldPosition: {x: 0.025, y: 0.1366364}
+    Position: {x: 0.3250814, y: 0.3437327}
+    FieldPosition: {x: 0.3250814, y: 0.3437327}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2395,8 +2395,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
-    Position: {x: 0.24539283, y: 0.22114487}
-    FieldPosition: {x: 0.24539283, y: 0.22114487}
+    Position: {x: 0.43677843, y: 0.22017582}
+    FieldPosition: {x: 0.43677843, y: 0.22017582}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2428,8 +2428,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-a
     Title: 'Act I: The Mine That Must Breathe: The Mechanism Keeper''s Trial'
-    Position: {x: 0.29085514, y: 0.17747279}
-    FieldPosition: {x: 0.29085514, y: 0.17747279}
+    Position: {x: 0.47979122, y: 0.19562776}
+    FieldPosition: {x: 0.47979122, y: 0.19562776}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2463,8 +2463,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
-    Position: {x: 0.061038334, y: 0.2262357}
-    FieldPosition: {x: 0.061038334, y: 0.2262357}
+    Position: {x: 0.3435905, y: 0.35487607}
+    FieldPosition: {x: 0.3435905, y: 0.35487607}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2496,8 +2496,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-b
     Title: 'Act I: The Mine That Must Breathe: The Neighbor''s Changed Pattern'
-    Position: {x: 0.13489062, y: 0.21653749}
-    FieldPosition: {x: 0.13489062, y: 0.21653749}
+    Position: {x: 0.38668427, y: 0.37944457}
+    FieldPosition: {x: 0.38668427, y: 0.37944457}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2531,8 +2531,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-witness
     Title: 'Act II: The Ashflower Cradle: Hear the Witness'
-    Position: {x: 0.5028656, y: 0.23852745}
-    FieldPosition: {x: 0.5028656, y: 0.23852745}
+    Position: {x: 0.5512682, y: 0.10593251}
+    FieldPosition: {x: 0.5512682, y: 0.10593251}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2564,8 +2564,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-record
     Title: 'Act II: The Ashflower Cradle: Inspect the Independent Record'
-    Position: {x: 0.5414178, y: 0.2777318}
-    FieldPosition: {x: 0.5414178, y: 0.2777318}
+    Position: {x: 0.5022105, y: 0.17030914}
+    FieldPosition: {x: 0.5022105, y: 0.17030914}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2597,8 +2597,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-approach
     Title: 'Act II: The Ashflower Cradle: Choose Your Investigation'
-    Position: {x: 0.58363223, y: 0.30096516}
-    FieldPosition: {x: 0.58363223, y: 0.30096516}
+    Position: {x: 0.456349, y: 0.20962904}
+    FieldPosition: {x: 0.456349, y: 0.20962904}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2630,8 +2630,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-mechanism
     Title: 'Act II: The Ashflower Cradle: Restore the Working Mechanism'
-    Position: {x: 0.63385266, y: 0.2891358}
-    FieldPosition: {x: 0.63385266, y: 0.2891358}
+    Position: {x: 0.527716, y: 0.12513325}
+    FieldPosition: {x: 0.527716, y: 0.12513325}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2664,8 +2664,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-dispute
     Title: 'Act II: The Ashflower Cradle: Test the Contradiction'
-    Position: {x: 0.69682306, y: 0.23637266}
-    FieldPosition: {x: 0.69682306, y: 0.23637266}
+    Position: {x: 0.5084978, y: 0.16302916}
+    FieldPosition: {x: 0.5084978, y: 0.16302916}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2699,8 +2699,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-action
     Title: 'Act II: The Ashflower Cradle: Act on the Finding'
-    Position: {x: 0.73077726, y: 0.20150582}
-    FieldPosition: {x: 0.73077726, y: 0.20150582}
+    Position: {x: 0.5630642, y: 0.0955851}
+    FieldPosition: {x: 0.5630642, y: 0.0955851}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2732,8 +2732,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-balance
     Title: 'Act II: The Ashflower Cradle: Protect the Next Traveler'
-    Position: {x: 0.78113616, y: 0.16419142}
-    FieldPosition: {x: 0.78113616, y: 0.16419142}
+    Position: {x: 0.40670112, y: 0.39443445}
+    FieldPosition: {x: 0.40670112, y: 0.39443445}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2766,8 +2766,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Title: 'Act II: The Ashflower Cradle: The Overlooked Margin'
-    Position: {x: 0.8453391, y: 0.14519785}
-    FieldPosition: {x: 0.8453391, y: 0.14519785}
+    Position: {x: 0.514785, y: 0.15574919}
+    FieldPosition: {x: 0.514785, y: 0.15574919}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2801,8 +2801,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-extension-2
     Title: 'Act II: The Ashflower Cradle: Read the Margin''s Requirement'
-    Position: {x: 0.9188742, y: 0.16228792}
-    FieldPosition: {x: 0.9188742, y: 0.16228792}
+    Position: {x: 0.57831305, y: 0.082208924}
+    FieldPosition: {x: 0.57831305, y: 0.082208924}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2834,8 +2834,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-conclusion
     Title: 'Act II: The Ashflower Cradle: The Lasting Resolution'
-    Position: {x: 0.975, y: 0.2189906}
-    FieldPosition: {x: 0.975, y: 0.2189906}
+    Position: {x: 0.5437536, y: 0.112173535}
+    FieldPosition: {x: 0.5437536, y: 0.112173535}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2867,8 +2867,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
-    Position: {x: 0.57344806, y: 0.32246777}
-    FieldPosition: {x: 0.57344806, y: 0.32246777}
+    Position: {x: 0.4076928, y: 0.4028088}
+    FieldPosition: {x: 0.4076928, y: 0.4028088}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2900,8 +2900,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a
     Title: 'Act II: The Ashflower Cradle: The Mechanism Keeper''s Trial'
-    Position: {x: 0.61351943, y: 0.3541886}
-    FieldPosition: {x: 0.61351943, y: 0.3541886}
+    Position: {x: 0.37711716, y: 0.37397766}
+    FieldPosition: {x: 0.37711716, y: 0.37397766}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2935,8 +2935,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
-    Position: {x: 0.7310472, y: 0.12627642}
-    FieldPosition: {x: 0.7310472, y: 0.12627642}
+    Position: {x: 0.48622435, y: 0.18840463}
+    FieldPosition: {x: 0.48622435, y: 0.18840463}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2968,8 +2968,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-b
     Title: 'Act II: The Ashflower Cradle: The Neighbor''s Changed Pattern'
-    Position: {x: 0.7854072, y: 0.07361788}
-    FieldPosition: {x: 0.7854072, y: 0.07361788}
+    Position: {x: 0.53946066, y: 0.115642555}
+    FieldPosition: {x: 0.53946066, y: 0.115642555}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3003,8 +3003,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-witness
     Title: 'Act III: The Caldera''s Public Flue: Hear the Witness'
-    Position: {x: 0.2930095, y: 0.3797313}
-    FieldPosition: {x: 0.2930095, y: 0.3797313}
+    Position: {x: 0.33333886, y: 0.44445407}
+    FieldPosition: {x: 0.33333886, y: 0.44445407}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3036,8 +3036,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-record
     Title: 'Act III: The Caldera''s Public Flue: Inspect the Independent Record'
-    Position: {x: 0.23796345, y: 0.3969237}
-    FieldPosition: {x: 0.23796345, y: 0.3969237}
+    Position: {x: 0.20201957, y: 0.48816434}
+    FieldPosition: {x: 0.20201957, y: 0.48816434}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3069,8 +3069,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-approach
     Title: 'Act III: The Caldera''s Public Flue: Choose Your Investigation'
-    Position: {x: 0.17331992, y: 0.38410157}
-    FieldPosition: {x: 0.17331992, y: 0.38410157}
+    Position: {x: 0.35317168, y: 0.360332}
+    FieldPosition: {x: 0.35317168, y: 0.360332}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3102,8 +3102,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-mechanism
     Title: 'Act III: The Caldera''s Public Flue: Restore the Working Mechanism'
-    Position: {x: 0.10376794, y: 0.33591908}
-    FieldPosition: {x: 0.10376794, y: 0.33591908}
+    Position: {x: 0.29293916, y: 0.45624545}
+    FieldPosition: {x: 0.29293916, y: 0.45624545}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3136,8 +3136,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-dispute
     Title: 'Act III: The Caldera''s Public Flue: Test the Contradiction'
-    Position: {x: 0.032349102, y: 0.26496235}
-    FieldPosition: {x: 0.032349102, y: 0.26496235}
+    Position: {x: 0.18509278, y: 0.49822894}
+    FieldPosition: {x: 0.18509278, y: 0.49822894}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3171,8 +3171,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-action
     Title: 'Act III: The Caldera''s Public Flue: Act on the Finding'
-    Position: {x: 0.025, y: 0.23629215}
-    FieldPosition: {x: 0.025, y: 0.23629215}
+    Position: {x: 0.34491032, y: 0.44112894}
+    FieldPosition: {x: 0.34491032, y: 0.44112894}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3204,8 +3204,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-balance
     Title: 'Act III: The Caldera''s Public Flue: Protect the Next Traveler'
-    Position: {x: 0.025, y: 0.19341701}
-    FieldPosition: {x: 0.025, y: 0.19341701}
+    Position: {x: 0.40868452, y: 0.41118312}
+    FieldPosition: {x: 0.40868452, y: 0.41118312}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3238,8 +3238,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-extension-1
     Title: 'Act III: The Caldera''s Public Flue: The Overlooked Margin'
-    Position: {x: 0.025, y: 0.21454425}
-    FieldPosition: {x: 0.025, y: 0.21454425}
+    Position: {x: 0.17736062, y: 0.5035593}
+    FieldPosition: {x: 0.17736062, y: 0.5035593}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3273,8 +3273,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-extension-2
     Title: 'Act III: The Caldera''s Public Flue: Read the Margin''s Requirement'
-    Position: {x: 0.025, y: 0.15789056}
-    FieldPosition: {x: 0.025, y: 0.15789056}
+    Position: {x: 0.30446976, y: 0.45285794}
+    FieldPosition: {x: 0.30446976, y: 0.45285794}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3306,8 +3306,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-conclusion
     Title: 'Act III: The Caldera''s Public Flue: The Lasting Resolution'
-    Position: {x: 0.025, y: 0.07489566}
-    FieldPosition: {x: 0.025, y: 0.07489566}
+    Position: {x: 0.57068866, y: 0.088897005}
+    FieldPosition: {x: 0.57068866, y: 0.088897005}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3339,8 +3339,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-a-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
-    Position: {x: 0.029797168, y: 0.34024373}
-    FieldPosition: {x: 0.029797168, y: 0.34024373}
+    Position: {x: 0.17364855, y: 0.5372772}
+    FieldPosition: {x: 0.17364855, y: 0.5372772}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3372,8 +3372,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-a
     Title: 'Act III: The Caldera''s Public Flue: The Mechanism Keeper''s Trial'
-    Position: {x: 0.090733014, y: 0.3015753}
-    FieldPosition: {x: 0.090733014, y: 0.3015753}
+    Position: {x: 0.39427853, y: 0.42312562}
+    FieldPosition: {x: 0.39427853, y: 0.42312562}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3407,8 +3407,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-b-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
-    Position: {x: 0.025, y: 0.28841108}
-    FieldPosition: {x: 0.025, y: 0.28841108}
+    Position: {x: 0.18808669, y: 0.54621506}
+    FieldPosition: {x: 0.18808669, y: 0.54621506}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3440,8 +3440,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-trial-b
     Title: 'Act III: The Caldera''s Public Flue: The Neighbor''s Changed Pattern'
-    Position: {x: 0.07250852, y: 0.24633375}
-    FieldPosition: {x: 0.07250852, y: 0.24633375}
+    Position: {x: 0.35648176, y: 0.43780383}
+    FieldPosition: {x: 0.35648176, y: 0.43780383}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3475,8 +3475,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-kiln-crew-evidence
     Title: 'Footprints in the Warm Ash: Evidence'
-    Position: {x: 0.3799049, y: 0.21597274}
-    FieldPosition: {x: 0.3799049, y: 0.21597274}
+    Position: {x: 0.40420812, y: 0.41795397}
+    FieldPosition: {x: 0.40420812, y: 0.41795397}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3507,8 +3507,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-kiln-crew-mechanism
     Title: 'Footprints in the Warm Ash: Test the Evidence'
-    Position: {x: 0.32851696, y: 0.18130027}
-    FieldPosition: {x: 0.32851696, y: 0.18130027}
+    Position: {x: 0.1716354, y: 0.5181904}
+    FieldPosition: {x: 0.1716354, y: 0.5181904}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3540,8 +3540,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-kiln-crew-resolution
     Title: 'Footprints in the Warm Ash: Your Resolution'
-    Position: {x: 0.27530754, y: 0.12830834}
-    FieldPosition: {x: 0.27530754, y: 0.12830834}
+    Position: {x: 0.20295615, y: 0.55542}
+    FieldPosition: {x: 0.20295615, y: 0.55542}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3573,8 +3573,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-shared-furnace-evidence
     Title: 'The Furnace with Two Doors: Evidence'
-    Position: {x: 0.3463166, y: 0.52080363}
-    FieldPosition: {x: 0.3463166, y: 0.52080363}
+    Position: {x: 0.2569583, y: 0.5767032}
+    FieldPosition: {x: 0.2569583, y: 0.5767032}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3605,8 +3605,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-shared-furnace-mechanism
     Title: 'The Furnace with Two Doors: Test the Evidence'
-    Position: {x: 0.3925929, y: 0.5327743}
-    FieldPosition: {x: 0.3925929, y: 0.5327743}
+    Position: {x: 0.31835404, y: 0.61414266}
+    FieldPosition: {x: 0.31835404, y: 0.61414266}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3638,8 +3638,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-shared-furnace-resolution
     Title: 'The Furnace with Two Doors: Your Resolution'
-    Position: {x: 0.4431286, y: 0.5696758}
-    FieldPosition: {x: 0.4431286, y: 0.5696758}
+    Position: {x: 0.37938413, y: 0.43088308}
+    FieldPosition: {x: 0.37938413, y: 0.43088308}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3671,8 +3671,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-ash-relic-evidence
     Title: 'The Clay That Carries Fire: Evidence'
-    Position: {x: 0.3847368, y: 0.718375}
-    FieldPosition: {x: 0.3847368, y: 0.718375}
+    Position: {x: 0.39331108, y: 0.737072}
+    FieldPosition: {x: 0.39331108, y: 0.737072}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3703,8 +3703,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-ash-relic-mechanism
     Title: 'The Clay That Carries Fire: Test the Evidence'
-    Position: {x: 0.30199903, y: 0.7331368}
-    FieldPosition: {x: 0.30199903, y: 0.7331368}
+    Position: {x: 0.33131737, y: 0.7565693}
+    FieldPosition: {x: 0.33131737, y: 0.7565693}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3736,8 +3736,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-ash-relic-resolution
     Title: 'The Clay That Carries Fire: Your Resolution'
-    Position: {x: 0.25612333, y: 0.71834517}
-    FieldPosition: {x: 0.25612333, y: 0.71834517}
+    Position: {x: 0.359234, y: 0.6314352}
+    FieldPosition: {x: 0.359234, y: 0.6314352}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3769,8 +3769,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Emberfall Peaks
-    Position: {x: 0.4466496, y: 0.96875}
-    FieldPosition: {x: 0.4466496, y: 0.96875}
+    Position: {x: 0.44033587, y: 0.8333648}
+    FieldPosition: {x: 0.44033587, y: 0.8333648}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3801,8 +3801,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Position: {x: 0.08878599, y: 0.5922872}
-    FieldPosition: {x: 0.08878599, y: 0.5922872}
+    Position: {x: 0.27081, y: 0.5856759}
+    FieldPosition: {x: 0.27081, y: 0.5856759}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3834,8 +3834,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Position: {x: 0.46153617, y: 0.9188717}
-    FieldPosition: {x: 0.46153617, y: 0.9188717}
+    Position: {x: 0.39012104, y: 0.81812596}
+    FieldPosition: {x: 0.39012104, y: 0.81812596}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3867,8 +3867,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
-    Position: {x: 0.44955206, y: 0.85926497}
-    FieldPosition: {x: 0.44955206, y: 0.85926497}
+    Position: {x: 0.35122198, y: 0.793692}
+    FieldPosition: {x: 0.35122198, y: 0.793692}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3900,8 +3900,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion
     Title: 'Emberfall Peaks: Champion''s Accord'
-    Position: {x: 0.5138417, y: 0.79840404}
-    FieldPosition: {x: 0.5138417, y: 0.79840404}
+    Position: {x: 0.47640446, y: 0.84090847}
+    FieldPosition: {x: 0.47640446, y: 0.84090847}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3934,8 +3934,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
-    Position: {x: 0.42959338, y: 0.8501861}
-    FieldPosition: {x: 0.42959338, y: 0.8501861}
+    Position: {x: 0.3189495, y: 0.76533955}
+    FieldPosition: {x: 0.3189495, y: 0.76533955}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3967,8 +3967,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite
     Title: 'Emberfall Peaks: The Hidden Trial'
-    Position: {x: 0.46459675, y: 0.8151861}
-    FieldPosition: {x: 0.46459675, y: 0.8151861}
+    Position: {x: 0.45235872, y: 0.8358793}
+    FieldPosition: {x: 0.45235872, y: 0.8358793}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4003,8 +4003,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Position: {x: 0.4710369, y: 0.8717684}
-    FieldPosition: {x: 0.4710369, y: 0.8717684}
+    Position: {x: 0.38199028, y: 0.74068296}
+    FieldPosition: {x: 0.38199028, y: 0.74068296}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4036,8 +4036,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Emberfall Peaks
-    Position: {x: 0.5283373, y: 0.9212482}
-    FieldPosition: {x: 0.5283373, y: 0.9212482}
+    Position: {x: 0.502385, y: 0.86952287}
+    FieldPosition: {x: 0.502385, y: 0.86952287}
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4074,8 +4074,8 @@ MonoBehaviour:
     Legendary: 1
   - Id: adv-concord-tower-03-camp
     Title: Tower 3 Rest Landing
-    Position: {x: 0.42692202, y: 0.9471077}
-    FieldPosition: {x: 0.42692202, y: 0.9471077}
+    Position: {x: 0.4230108, y: 0.71846515}
+    FieldPosition: {x: 0.4230108, y: 0.71846515}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4107,8 +4107,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-03
     Title: 'Concord Tower 3: Break the Setup'
-    Position: {x: 0.4704073, y: 0.9718564}
-    FieldPosition: {x: 0.4704073, y: 0.9718564}
+    Position: {x: 0.50325197, y: 0.86114234}
+    FieldPosition: {x: 0.50325197, y: 0.86114234}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4143,8 +4143,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-13-camp
     Title: Tower 13 Rest Landing
-    Position: {x: 0.44740784, y: 0.94023377}
-    FieldPosition: {x: 0.44740784, y: 0.94023377}
+    Position: {x: 0.46030065, y: 0.6918682}
+    FieldPosition: {x: 0.46030065, y: 0.6918682}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4176,8 +4176,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-13
     Title: 'Concord Tower 13: Break the Setup'
-    Position: {x: 0.49368528, y: 0.92827195}
-    FieldPosition: {x: 0.49368528, y: 0.92827195}
+    Position: {x: 0.5014663, y: 0.8535525}
+    FieldPosition: {x: 0.5014663, y: 0.8535525}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4559,402 +4559,1797 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.16632165, y: 0.53274155}
-    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
     - {x: 0.24573818, y: 0.5724871}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.39799017, y: 0.13564417}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.5266051, y: 0.24168354}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-emberfall-peaks-act-mine-breath-witness
     Waypoints:
     - {x: 0.49587402, y: 0.17756993}
-    - {x: 0.44888535, y: 0.17909126}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.41821352, y: 0.22894257}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-witness
     ToNodeId: adv-emberfall-peaks-act-mine-breath-record
     Waypoints:
-    - {x: 0.44888535, y: 0.17909126}
-    - {x: 0.41676903, y: 0.17297934}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-record
     ToNodeId: adv-emberfall-peaks-act-mine-breath-approach
     Waypoints:
-    - {x: 0.41676903, y: 0.17297934}
-    - {x: 0.3588881, y: 0.22139709}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-approach
     ToNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     Waypoints:
-    - {x: 0.3588881, y: 0.22139709}
-    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.38517112, y: 0.2446688}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     Waypoints:
-    - {x: 0.28639272, y: 0.25145593}
-    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.3524889, y: 0.26931036}
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     ToNodeId: adv-emberfall-peaks-act-mine-breath-action
     Waypoints:
-    - {x: 0.20350951, y: 0.24157475}
-    - {x: 0.1600243, y: 0.21682578}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-action
     ToNodeId: adv-emberfall-peaks-act-mine-breath-balance
     Waypoints:
-    - {x: 0.1600243, y: 0.21682578}
-    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     Waypoints:
-    - {x: 0.1143541, y: 0.17325406}
-    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
     Waypoints:
-    - {x: 0.06717181, y: 0.12689921}
-    - {x: 0.025, y: 0.10168215}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
     ToNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.10168215}
-    - {x: 0.025, y: 0.1366364}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.025, y: 0.1366364}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
     - {x: 0.4657817, y: 0.20405927}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     Waypoints:
-    - {x: 0.28639272, y: 0.25145593}
-    - {x: 0.24539283, y: 0.22114487}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
     Waypoints:
-    - {x: 0.24539283, y: 0.22114487}
-    - {x: 0.29085514, y: 0.17747279}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
     ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     Waypoints:
-    - {x: 0.29085514, y: 0.17747279}
-    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     Waypoints:
-    - {x: 0.1143541, y: 0.17325406}
-    - {x: 0.061038334, y: 0.2262357}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
     Waypoints:
-    - {x: 0.061038334, y: 0.2262357}
-    - {x: 0.13489062, y: 0.21653749}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     Waypoints:
-    - {x: 0.13489062, y: 0.21653749}
-    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.5028656, y: 0.23852745}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5512682, y: 0.10593251}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-record
     Waypoints:
-    - {x: 0.5028656, y: 0.23852745}
-    - {x: 0.5414178, y: 0.2777318}
+    - {x: 0.5512682, y: 0.10593251}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-record
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
     Waypoints:
-    - {x: 0.5414178, y: 0.2777318}
-    - {x: 0.58363223, y: 0.30096516}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     Waypoints:
-    - {x: 0.58363223, y: 0.30096516}
-    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     Waypoints:
-    - {x: 0.63385266, y: 0.2891358}
-    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-action
     Waypoints:
-    - {x: 0.69682306, y: 0.23637266}
-    - {x: 0.73077726, y: 0.20150582}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-action
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     Waypoints:
-    - {x: 0.73077726, y: 0.20150582}
-    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Waypoints:
-    - {x: 0.78113616, y: 0.16419142}
-    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
     Waypoints:
-    - {x: 0.8453391, y: 0.14519785}
-    - {x: 0.9188742, y: 0.16228792}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.57831305, y: 0.082208924}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
     Waypoints:
-    - {x: 0.9188742, y: 0.16228792}
-    - {x: 0.975, y: 0.2189906}
+    - {x: 0.57831305, y: 0.082208924}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.2189906}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
     - {x: 0.33400932, y: 0.34942013}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     Waypoints:
-    - {x: 0.63385266, y: 0.2891358}
-    - {x: 0.57344806, y: 0.32246777}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
     Waypoints:
-    - {x: 0.57344806, y: 0.32246777}
-    - {x: 0.61351943, y: 0.3541886}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     Waypoints:
-    - {x: 0.61351943, y: 0.3541886}
-    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     Waypoints:
-    - {x: 0.78113616, y: 0.16419142}
-    - {x: 0.7310472, y: 0.12627642}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
     Waypoints:
-    - {x: 0.7310472, y: 0.12627642}
-    - {x: 0.7854072, y: 0.07361788}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.53946066, y: 0.115642555}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Waypoints:
-    - {x: 0.7854072, y: 0.07361788}
-    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-emberfall-peaks-act-public-flue-witness
     Waypoints:
     - {x: 0.33400932, y: 0.34942013}
-    - {x: 0.2930095, y: 0.3797313}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-witness
     ToNodeId: adv-emberfall-peaks-act-public-flue-record
     Waypoints:
-    - {x: 0.2930095, y: 0.3797313}
-    - {x: 0.23796345, y: 0.3969237}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-record
     ToNodeId: adv-emberfall-peaks-act-public-flue-approach
     Waypoints:
-    - {x: 0.23796345, y: 0.3969237}
-    - {x: 0.17331992, y: 0.38410157}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-approach
     ToNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     Waypoints:
-    - {x: 0.17331992, y: 0.38410157}
-    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
     Waypoints:
-    - {x: 0.10376794, y: 0.33591908}
-    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-dispute
     ToNodeId: adv-emberfall-peaks-act-public-flue-action
     Waypoints:
-    - {x: 0.032349102, y: 0.26496235}
-    - {x: 0.025, y: 0.23629215}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-action
     ToNodeId: adv-emberfall-peaks-act-public-flue-balance
     Waypoints:
-    - {x: 0.025, y: 0.23629215}
-    - {x: 0.025, y: 0.19341701}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     Waypoints:
-    - {x: 0.025, y: 0.19341701}
-    - {x: 0.025, y: 0.21454425}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.21454425}
-    - {x: 0.025, y: 0.15789056}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-2
     ToNodeId: adv-emberfall-peaks-act-public-flue-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.15789056}
-    - {x: 0.025, y: 0.07489566}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.57068866, y: 0.088897005}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.07489566}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
     - {x: 0.25052705, y: 0.46913946}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     Waypoints:
-    - {x: 0.10376794, y: 0.33591908}
-    - {x: 0.029797168, y: 0.34024373}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a
     Waypoints:
-    - {x: 0.029797168, y: 0.34024373}
-    - {x: 0.090733014, y: 0.3015753}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a
     ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
     Waypoints:
-    - {x: 0.090733014, y: 0.3015753}
-    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     Waypoints:
-    - {x: 0.025, y: 0.19341701}
-    - {x: 0.025, y: 0.28841108}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18808669, y: 0.54621506}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.28841108}
-    - {x: 0.07250852, y: 0.24633375}
+    - {x: 0.18808669, y: 0.54621506}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     Waypoints:
-    - {x: 0.07250852, y: 0.24633375}
-    - {x: 0.025, y: 0.21454425}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
   - FromNodeId: path-brook
     ToNodeId: adv-kiln-crew-evidence
     Waypoints:
     - {x: 0.426496, y: 0.22503139}
-    - {x: 0.3799049, y: 0.21597274}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.3524889, y: 0.26931036}
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
   - FromNodeId: adv-kiln-crew-evidence
     ToNodeId: adv-kiln-crew-mechanism
     Waypoints:
-    - {x: 0.3799049, y: 0.21597274}
-    - {x: 0.32851696, y: 0.18130027}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
   - FromNodeId: adv-kiln-crew-mechanism
     ToNodeId: adv-kiln-crew-resolution
     Waypoints:
-    - {x: 0.32851696, y: 0.18130027}
-    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
   - FromNodeId: adv-kiln-crew-resolution
     ToNodeId: wild-canopy
     Waypoints:
-    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
     - {x: 0.28140852, y: 0.459633}
   - FromNodeId: wild-canopy
     ToNodeId: adv-shared-furnace-evidence
     Waypoints:
     - {x: 0.28140852, y: 0.459633}
-    - {x: 0.3463166, y: 0.52080363}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18808669, y: 0.54621506}
+    - {x: 0.1967927, y: 0.5516045}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.23108386, y: 0.56698066}
+    - {x: 0.2569583, y: 0.5767032}
   - FromNodeId: adv-shared-furnace-evidence
     ToNodeId: adv-shared-furnace-mechanism
     Waypoints:
-    - {x: 0.3463166, y: 0.52080363}
-    - {x: 0.3925929, y: 0.5327743}
+    - {x: 0.2569583, y: 0.5767032}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26574954, y: 0.5818805}
+    - {x: 0.29337513, y: 0.6025997}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.31835404, y: 0.61414266}
   - FromNodeId: adv-shared-furnace-mechanism
     ToNodeId: adv-shared-furnace-resolution
     Waypoints:
-    - {x: 0.3925929, y: 0.5327743}
-    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.31835404, y: 0.61414266}
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.27081, y: 0.5856759}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
   - FromNodeId: adv-shared-furnace-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.27081, y: 0.5856759}
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.31835404, y: 0.61414266}
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.34472656, y: 0.62369794}
+    - {x: 0.359234, y: 0.6314352}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
     - {x: 0.4546095, y: 0.671583}
   - FromNodeId: path-rise
     ToNodeId: adv-ash-relic-evidence
     Waypoints:
     - {x: 0.4546095, y: 0.671583}
-    - {x: 0.3847368, y: 0.718375}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
   - FromNodeId: adv-ash-relic-evidence
     ToNodeId: adv-ash-relic-mechanism
     Waypoints:
-    - {x: 0.3847368, y: 0.718375}
-    - {x: 0.30199903, y: 0.7331368}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
   - FromNodeId: adv-ash-relic-mechanism
     ToNodeId: adv-ash-relic-resolution
     Waypoints:
-    - {x: 0.30199903, y: 0.7331368}
-    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.359234, y: 0.6314352}
   - FromNodeId: adv-ash-relic-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.359234, y: 0.6314352}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
     - {x: 0.40494135, y: 0.8245689}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.4466496, y: 0.96875}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.16632165, y: 0.53274155}
-    - {x: 0.08878599, y: 0.5922872}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.27081, y: 0.5856759}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.46153617, y: 0.9188717}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.44955206, y: 0.85926497}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.44955206, y: 0.85926497}
-    - {x: 0.5138417, y: 0.79840404}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.42959338, y: 0.8501861}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.42959338, y: 0.8501861}
-    - {x: 0.46459675, y: 0.8151861}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.4710369, y: 0.8717684}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.4710369, y: 0.8717684}
-    - {x: 0.5283373, y: 0.9212482}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.502385, y: 0.86952287}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-03-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.42692202, y: 0.9471077}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
   - FromNodeId: adv-concord-tower-03-camp
     ToNodeId: adv-concord-tower-03
     Waypoints:
-    - {x: 0.42692202, y: 0.9471077}
-    - {x: 0.4704073, y: 0.9718564}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.50325197, y: 0.86114234}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-13-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.44740784, y: 0.94023377}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.46030065, y: 0.6918682}
   - FromNodeId: adv-concord-tower-13-camp
     ToNodeId: adv-concord-tower-13
     Waypoints:
-    - {x: 0.44740784, y: 0.94023377}
-    - {x: 0.49368528, y: 0.92827195}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -5304,402 +6699,1797 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.16632165, y: 0.53274155}
-    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.13903515, y: 0.5059301}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
     - {x: 0.24573818, y: 0.5724871}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.39799017, y: 0.13564417}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.5266051, y: 0.24168354}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-emberfall-peaks-act-mine-breath-witness
     Waypoints:
     - {x: 0.49587402, y: 0.17756993}
-    - {x: 0.44888535, y: 0.17909126}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.41821352, y: 0.22894257}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-witness
     ToNodeId: adv-emberfall-peaks-act-mine-breath-record
     Waypoints:
-    - {x: 0.44888535, y: 0.17909126}
-    - {x: 0.41676903, y: 0.17297934}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-record
     ToNodeId: adv-emberfall-peaks-act-mine-breath-approach
     Waypoints:
-    - {x: 0.41676903, y: 0.17297934}
-    - {x: 0.3588881, y: 0.22139709}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-approach
     ToNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     Waypoints:
-    - {x: 0.3588881, y: 0.22139709}
-    - {x: 0.28639272, y: 0.25145593}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.38517112, y: 0.2446688}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     Waypoints:
-    - {x: 0.28639272, y: 0.25145593}
-    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.3524889, y: 0.26931036}
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     ToNodeId: adv-emberfall-peaks-act-mine-breath-action
     Waypoints:
-    - {x: 0.20350951, y: 0.24157475}
-    - {x: 0.1600243, y: 0.21682578}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-action
     ToNodeId: adv-emberfall-peaks-act-mine-breath-balance
     Waypoints:
-    - {x: 0.1600243, y: 0.21682578}
-    - {x: 0.1143541, y: 0.17325406}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     Waypoints:
-    - {x: 0.1143541, y: 0.17325406}
-    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
     Waypoints:
-    - {x: 0.06717181, y: 0.12689921}
-    - {x: 0.025, y: 0.10168215}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-extension-2
     ToNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.10168215}
-    - {x: 0.025, y: 0.1366364}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.025, y: 0.1366364}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
     - {x: 0.4657817, y: 0.20405927}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     Waypoints:
-    - {x: 0.28639272, y: 0.25145593}
-    - {x: 0.24539283, y: 0.22114487}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
     Waypoints:
-    - {x: 0.24539283, y: 0.22114487}
-    - {x: 0.29085514, y: 0.17747279}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-a
     ToNodeId: adv-emberfall-peaks-act-mine-breath-dispute
     Waypoints:
-    - {x: 0.29085514, y: 0.17747279}
-    - {x: 0.20350951, y: 0.24157475}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-balance
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     Waypoints:
-    - {x: 0.1143541, y: 0.17325406}
-    - {x: 0.061038334, y: 0.2262357}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
     Waypoints:
-    - {x: 0.061038334, y: 0.2262357}
-    - {x: 0.13489062, y: 0.21653749}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
   - FromNodeId: adv-emberfall-peaks-act-mine-breath-trial-b
     ToNodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     Waypoints:
-    - {x: 0.13489062, y: 0.21653749}
-    - {x: 0.06717181, y: 0.12689921}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
     Waypoints:
     - {x: 0.4657817, y: 0.20405927}
-    - {x: 0.5028656, y: 0.23852745}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5512682, y: 0.10593251}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-witness
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-record
     Waypoints:
-    - {x: 0.5028656, y: 0.23852745}
-    - {x: 0.5414178, y: 0.2777318}
+    - {x: 0.5512682, y: 0.10593251}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-record
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
     Waypoints:
-    - {x: 0.5414178, y: 0.2777318}
-    - {x: 0.58363223, y: 0.30096516}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-approach
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     Waypoints:
-    - {x: 0.58363223, y: 0.30096516}
-    - {x: 0.63385266, y: 0.2891358}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     Waypoints:
-    - {x: 0.63385266, y: 0.2891358}
-    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-action
     Waypoints:
-    - {x: 0.69682306, y: 0.23637266}
-    - {x: 0.73077726, y: 0.20150582}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-action
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     Waypoints:
-    - {x: 0.73077726, y: 0.20150582}
-    - {x: 0.78113616, y: 0.16419142}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Waypoints:
-    - {x: 0.78113616, y: 0.16419142}
-    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
     Waypoints:
-    - {x: 0.8453391, y: 0.14519785}
-    - {x: 0.9188742, y: 0.16228792}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.57831305, y: 0.082208924}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
     Waypoints:
-    - {x: 0.9188742, y: 0.16228792}
-    - {x: 0.975, y: 0.2189906}
+    - {x: 0.57831305, y: 0.082208924}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.2189906}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
     - {x: 0.33400932, y: 0.34942013}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     Waypoints:
-    - {x: 0.63385266, y: 0.2891358}
-    - {x: 0.57344806, y: 0.32246777}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
     Waypoints:
-    - {x: 0.57344806, y: 0.32246777}
-    - {x: 0.61351943, y: 0.3541886}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     Waypoints:
-    - {x: 0.61351943, y: 0.3541886}
-    - {x: 0.69682306, y: 0.23637266}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     Waypoints:
-    - {x: 0.78113616, y: 0.16419142}
-    - {x: 0.7310472, y: 0.12627642}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
     Waypoints:
-    - {x: 0.7310472, y: 0.12627642}
-    - {x: 0.7854072, y: 0.07361788}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.53946066, y: 0.115642555}
   - FromNodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b
     ToNodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Waypoints:
-    - {x: 0.7854072, y: 0.07361788}
-    - {x: 0.8453391, y: 0.14519785}
+    - {x: 0.53946066, y: 0.115642555}
+    - {x: 0.5235491, y: 0.12850043}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.13517088}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-emberfall-peaks-act-public-flue-witness
     Waypoints:
     - {x: 0.33400932, y: 0.34942013}
-    - {x: 0.2930095, y: 0.3797313}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-witness
     ToNodeId: adv-emberfall-peaks-act-public-flue-record
     Waypoints:
-    - {x: 0.2930095, y: 0.3797313}
-    - {x: 0.23796345, y: 0.3969237}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-record
     ToNodeId: adv-emberfall-peaks-act-public-flue-approach
     Waypoints:
-    - {x: 0.23796345, y: 0.3969237}
-    - {x: 0.17331992, y: 0.38410157}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-approach
     ToNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     Waypoints:
-    - {x: 0.17331992, y: 0.38410157}
-    - {x: 0.10376794, y: 0.33591908}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
     Waypoints:
-    - {x: 0.10376794, y: 0.33591908}
-    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-dispute
     ToNodeId: adv-emberfall-peaks-act-public-flue-action
     Waypoints:
-    - {x: 0.032349102, y: 0.26496235}
-    - {x: 0.025, y: 0.23629215}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-action
     ToNodeId: adv-emberfall-peaks-act-public-flue-balance
     Waypoints:
-    - {x: 0.025, y: 0.23629215}
-    - {x: 0.025, y: 0.19341701}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     Waypoints:
-    - {x: 0.025, y: 0.19341701}
-    - {x: 0.025, y: 0.21454425}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.21454425}
-    - {x: 0.025, y: 0.15789056}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-extension-2
     ToNodeId: adv-emberfall-peaks-act-public-flue-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.15789056}
-    - {x: 0.025, y: 0.07489566}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.57068866, y: 0.088897005}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.07489566}
+    - {x: 0.57068866, y: 0.088897005}
+    - {x: 0.5630642, y: 0.0955851}
+    - {x: 0.5488281, y: 0.108072914}
+    - {x: 0.5437536, y: 0.112173535}
+    - {x: 0.527716, y: 0.12513325}
+    - {x: 0.51660156, y: 0.13411458}
+    - {x: 0.51660156, y: 0.14767249}
+    - {x: 0.51660156, y: 0.15364583}
+    - {x: 0.514785, y: 0.15574919}
+    - {x: 0.5084978, y: 0.16302916}
+    - {x: 0.5022105, y: 0.17030914}
+    - {x: 0.49804688, y: 0.1751302}
+    - {x: 0.49587402, y: 0.17756993}
+    - {x: 0.48622435, y: 0.18840463}
+    - {x: 0.47979122, y: 0.19562776}
+    - {x: 0.4794922, y: 0.19596355}
+    - {x: 0.4657817, y: 0.20405927}
+    - {x: 0.456349, y: 0.20962904}
+    - {x: 0.44691634, y: 0.2151988}
+    - {x: 0.4453125, y: 0.21614583}
+    - {x: 0.43677843, y: 0.22017582}
+    - {x: 0.426496, y: 0.22503139}
+    - {x: 0.40078998, y: 0.23717034}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.37012944, y: 0.25191107}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.35566714, y: 0.26515743}
+    - {x: 0.34135062, y: 0.28386432}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.33354053, y: 0.29533303}
+    - {x: 0.32604748, y: 0.3069012}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
     - {x: 0.25052705, y: 0.46913946}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-mechanism
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     Waypoints:
-    - {x: 0.10376794, y: 0.33591908}
-    - {x: 0.029797168, y: 0.34024373}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-a
     Waypoints:
-    - {x: 0.029797168, y: 0.34024373}
-    - {x: 0.090733014, y: 0.3015753}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.39427853, y: 0.42312562}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-a
     ToNodeId: adv-emberfall-peaks-act-public-flue-dispute
     Waypoints:
-    - {x: 0.090733014, y: 0.3015753}
-    - {x: 0.032349102, y: 0.26496235}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-balance
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     Waypoints:
-    - {x: 0.025, y: 0.19341701}
-    - {x: 0.025, y: 0.28841108}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18808669, y: 0.54621506}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     ToNodeId: adv-emberfall-peaks-act-public-flue-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.28841108}
-    - {x: 0.07250852, y: 0.24633375}
+    - {x: 0.18808669, y: 0.54621506}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
   - FromNodeId: adv-emberfall-peaks-act-public-flue-trial-b
     ToNodeId: adv-emberfall-peaks-act-public-flue-extension-1
     Waypoints:
-    - {x: 0.07250852, y: 0.24633375}
-    - {x: 0.025, y: 0.21454425}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
   - FromNodeId: path-brook
     ToNodeId: adv-kiln-crew-evidence
     Waypoints:
     - {x: 0.426496, y: 0.22503139}
-    - {x: 0.3799049, y: 0.21597274}
+    - {x: 0.41821352, y: 0.22894257}
+    - {x: 0.40993103, y: 0.23285374}
+    - {x: 0.3984375, y: 0.23828125}
+    - {x: 0.39339933, y: 0.24070705}
+    - {x: 0.38517112, y: 0.2446688}
+    - {x: 0.3769429, y: 0.24863052}
+    - {x: 0.36328125, y: 0.25520834}
+    - {x: 0.36171445, y: 0.2572556}
+    - {x: 0.3524889, y: 0.26931036}
+    - {x: 0.34453464, y: 0.27970392}
+    - {x: 0.3388672, y: 0.28710938}
+    - {x: 0.3368724, y: 0.29018903}
+    - {x: 0.32993385, y: 0.30090117}
+    - {x: 0.32299533, y: 0.31161326}
+    - {x: 0.3203125, y: 0.31575522}
+    - {x: 0.32152453, y: 0.322866}
+    - {x: 0.32294726, y: 0.33121267}
+    - {x: 0.3250814, y: 0.3437327}
+    - {x: 0.3251953, y: 0.34440103}
+    - {x: 0.33400932, y: 0.34942013}
+    - {x: 0.3435905, y: 0.35487607}
+    - {x: 0.35317168, y: 0.360332}
+    - {x: 0.36754343, y: 0.36851594}
+    - {x: 0.3720703, y: 0.37109375}
+    - {x: 0.37711716, y: 0.37397766}
+    - {x: 0.38668427, y: 0.37944457}
+    - {x: 0.40103492, y: 0.38764495}
+    - {x: 0.40625, y: 0.390625}
+    - {x: 0.40670112, y: 0.39443445}
+    - {x: 0.4076928, y: 0.4028088}
+    - {x: 0.40868452, y: 0.41118312}
+    - {x: 0.4091797, y: 0.4153646}
+    - {x: 0.40420812, y: 0.41795397}
   - FromNodeId: adv-kiln-crew-evidence
     ToNodeId: adv-kiln-crew-mechanism
     Waypoints:
-    - {x: 0.3799049, y: 0.21597274}
-    - {x: 0.32851696, y: 0.18130027}
+    - {x: 0.40420812, y: 0.41795397}
+    - {x: 0.39427853, y: 0.42312562}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
   - FromNodeId: adv-kiln-crew-mechanism
     ToNodeId: adv-kiln-crew-resolution
     Waypoints:
-    - {x: 0.32851696, y: 0.18130027}
-    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
   - FromNodeId: adv-kiln-crew-resolution
     ToNodeId: wild-canopy
     Waypoints:
-    - {x: 0.27530754, y: 0.12830834}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
     - {x: 0.28140852, y: 0.459633}
   - FromNodeId: wild-canopy
     ToNodeId: adv-shared-furnace-evidence
     Waypoints:
     - {x: 0.28140852, y: 0.459633}
-    - {x: 0.3463166, y: 0.52080363}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.18808669, y: 0.54621506}
+    - {x: 0.1967927, y: 0.5516045}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.23108386, y: 0.56698066}
+    - {x: 0.2569583, y: 0.5767032}
   - FromNodeId: adv-shared-furnace-evidence
     ToNodeId: adv-shared-furnace-mechanism
     Waypoints:
-    - {x: 0.3463166, y: 0.52080363}
-    - {x: 0.3925929, y: 0.5327743}
+    - {x: 0.2569583, y: 0.5767032}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26574954, y: 0.5818805}
+    - {x: 0.29337513, y: 0.6025997}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.31835404, y: 0.61414266}
   - FromNodeId: adv-shared-furnace-mechanism
     ToNodeId: adv-shared-furnace-resolution
     Waypoints:
-    - {x: 0.3925929, y: 0.5327743}
-    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.31835404, y: 0.61414266}
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.27081, y: 0.5856759}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.37938413, y: 0.43088308}
   - FromNodeId: adv-shared-furnace-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.4431286, y: 0.5696758}
+    - {x: 0.37938413, y: 0.43088308}
+    - {x: 0.3779297, y: 0.43164062}
+    - {x: 0.36805323, y: 0.43447873}
+    - {x: 0.35648176, y: 0.43780383}
+    - {x: 0.34491032, y: 0.44112894}
+    - {x: 0.33333886, y: 0.44445407}
+    - {x: 0.32128906, y: 0.44791666}
+    - {x: 0.30446976, y: 0.45285794}
+    - {x: 0.29293916, y: 0.45624545}
+    - {x: 0.28140852, y: 0.459633}
+    - {x: 0.26367188, y: 0.46484375}
+    - {x: 0.25052705, y: 0.46913946}
+    - {x: 0.23016122, y: 0.47579494}
+    - {x: 0.2199783, y: 0.47912267}
+    - {x: 0.21386719, y: 0.48111978}
+    - {x: 0.20201957, y: 0.48816434}
+    - {x: 0.19355617, y: 0.49319664}
+    - {x: 0.18509278, y: 0.49822894}
+    - {x: 0.17773438, y: 0.5026042}
+    - {x: 0.17736062, y: 0.5035593}
+    - {x: 0.174498, y: 0.51087487}
+    - {x: 0.1716354, y: 0.5181904}
+    - {x: 0.16601562, y: 0.53255206}
+    - {x: 0.16632165, y: 0.53274155}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.27081, y: 0.5856759}
+    - {x: 0.2779801, y: 0.5910535}
+    - {x: 0.2923203, y: 0.6018086}
+    - {x: 0.29980466, y: 0.6074219}
+    - {x: 0.30887157, y: 0.610707}
+    - {x: 0.31835404, y: 0.61414266}
+    - {x: 0.32783654, y: 0.6175783}
+    - {x: 0.34472656, y: 0.62369794}
+    - {x: 0.359234, y: 0.6314352}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
     - {x: 0.4546095, y: 0.671583}
   - FromNodeId: path-rise
     ToNodeId: adv-ash-relic-evidence
     Waypoints:
     - {x: 0.4546095, y: 0.671583}
-    - {x: 0.3847368, y: 0.718375}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
   - FromNodeId: adv-ash-relic-evidence
     ToNodeId: adv-ash-relic-mechanism
     Waypoints:
-    - {x: 0.3847368, y: 0.718375}
-    - {x: 0.30199903, y: 0.7331368}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
   - FromNodeId: adv-ash-relic-mechanism
     ToNodeId: adv-ash-relic-resolution
     Waypoints:
-    - {x: 0.30199903, y: 0.7331368}
-    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.359234, y: 0.6314352}
   - FromNodeId: adv-ash-relic-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.25612333, y: 0.71834517}
+    - {x: 0.359234, y: 0.6314352}
+    - {x: 0.36907345, y: 0.6366829}
+    - {x: 0.38378906, y: 0.64453125}
+    - {x: 0.41201478, y: 0.65393984}
+    - {x: 0.43652344, y: 0.6621094}
+    - {x: 0.4546095, y: 0.671583}
+    - {x: 0.47753906, y: 0.68359375}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
     - {x: 0.40494135, y: 0.8245689}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.4466496, y: 0.96875}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.16632165, y: 0.53274155}
-    - {x: 0.08878599, y: 0.5922872}
+    - {x: 0.17364855, y: 0.5372772}
+    - {x: 0.18097545, y: 0.5418129}
+    - {x: 0.19562925, y: 0.5508843}
+    - {x: 0.20295615, y: 0.55542}
+    - {x: 0.20703125, y: 0.5579427}
+    - {x: 0.21089703, y: 0.55939525}
+    - {x: 0.2283176, y: 0.5659412}
+    - {x: 0.24573818, y: 0.5724871}
+    - {x: 0.2607422, y: 0.578125}
+    - {x: 0.26363993, y: 0.5802983}
+    - {x: 0.27081, y: 0.5856759}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.46153617, y: 0.9188717}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.44955206, y: 0.85926497}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.44955206, y: 0.85926497}
-    - {x: 0.5138417, y: 0.79840404}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.42959338, y: 0.8501861}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.42959338, y: 0.8501861}
-    - {x: 0.46459675, y: 0.8151861}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.4710369, y: 0.8717684}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.4710369, y: 0.8717684}
-    - {x: 0.5283373, y: 0.9212482}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.502385, y: 0.86952287}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-03-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.42692202, y: 0.9471077}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
   - FromNodeId: adv-concord-tower-03-camp
     ToNodeId: adv-concord-tower-03
     Waypoints:
-    - {x: 0.42692202, y: 0.9471077}
-    - {x: 0.4704073, y: 0.9718564}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.50325197, y: 0.86114234}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-13-camp
     Waypoints:
     - {x: 0.5078125, y: 0.90690106}
-    - {x: 0.44740784, y: 0.94023377}
+    - {x: 0.5078125, y: 0.89192706}
+    - {x: 0.5019531, y: 0.87369794}
+    - {x: 0.502385, y: 0.86952287}
+    - {x: 0.50325197, y: 0.86114234}
+    - {x: 0.50390625, y: 0.8548177}
+    - {x: 0.5014663, y: 0.8535525}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.46030065, y: 0.6918682}
   - FromNodeId: adv-concord-tower-13-camp
     ToNodeId: adv-concord-tower-13
     Waypoints:
-    - {x: 0.44740784, y: 0.94023377}
-    - {x: 0.49368528, y: 0.92827195}
+    - {x: 0.46030065, y: 0.6918682}
+    - {x: 0.453125, y: 0.6953125}
+    - {x: 0.4264187, y: 0.710661}
+    - {x: 0.4248047, y: 0.71158856}
+    - {x: 0.4230108, y: 0.71846515}
+    - {x: 0.42089844, y: 0.7265625}
+    - {x: 0.39331108, y: 0.737072}
+    - {x: 0.38671875, y: 0.7395833}
+    - {x: 0.38199028, y: 0.74068296}
+    - {x: 0.3581953, y: 0.7462167}
+    - {x: 0.34472656, y: 0.74934894}
+    - {x: 0.33131737, y: 0.7565693}
+    - {x: 0.31933594, y: 0.7630208}
+    - {x: 0.3189495, y: 0.76533955}
+    - {x: 0.317558, y: 0.77368855}
+    - {x: 0.31640625, y: 0.78059894}
+    - {x: 0.35122198, y: 0.793692}
+    - {x: 0.3544922, y: 0.7949219}
+    - {x: 0.36218834, y: 0.79782933}
+    - {x: 0.38378906, y: 0.80598956}
+    - {x: 0.39012104, y: 0.81812596}
+    - {x: 0.39160156, y: 0.82096356}
+    - {x: 0.40494135, y: 0.8245689}
+    - {x: 0.42773438, y: 0.8307292}
+    - {x: 0.44033587, y: 0.8333648}
+    - {x: 0.45235872, y: 0.8358793}
+    - {x: 0.47640446, y: 0.84090847}
+    - {x: 0.47753906, y: 0.8411458}
+    - {x: 0.49151996, y: 0.8483951}
+    - {x: 0.5014663, y: 0.8535525}
   AdventureChapter: A Hearth for Every Refuge
   EstimatedMinHours: 5
   EstimatedMaxHours: 7

@@ -51,6 +51,7 @@ namespace Aevareth.Editor
                 foreach(MapDefinition map in maps) Configure(map,fresh);
                 Validate(fresh,maps);
                 foreach(MapDefinition map in maps) ValidatePreserved(map,original[map.Id]);
+                foreach(MapDefinition map in maps) ExplorationRoadBuilder.Ground(map);
                 string folder=Root+"/Resources/Aevareth/Adventure";Directory.CreateDirectory(folder);AssetDatabase.Refresh();
                 string assetPath=folder+"/RealmAdventureCatalog.asset";
                 var catalog=AssetDatabase.LoadAssetAtPath<RealmAdventureCatalog>(assetPath);

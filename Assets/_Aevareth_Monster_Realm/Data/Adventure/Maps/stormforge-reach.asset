@@ -1957,8 +1957,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-camp-sparring
     Title: Shelter before sparring
-    Position: {x: 0.6884066, y: 0.5770804}
-    FieldPosition: {x: 0.6884066, y: 0.5770804}
+    Position: {x: 0.55737364, y: 0.59872854}
+    FieldPosition: {x: 0.55737364, y: 0.59872854}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -1989,8 +1989,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-a
     Title: Light the commons first
-    Position: {x: 0.34537423, y: 0.11785336}
-    FieldPosition: {x: 0.34537423, y: 0.11785336}
+    Position: {x: 0.5214698, y: 0.08868187}
+    FieldPosition: {x: 0.5214698, y: 0.08868187}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2021,8 +2021,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-route-b
     Title: Restore the workers' tram first
-    Position: {x: 0.43337423, y: 0.11785336}
-    FieldPosition: {x: 0.43337423, y: 0.11785336}
+    Position: {x: 0.5783929, y: 0.07749301}
+    FieldPosition: {x: 0.5783929, y: 0.07749301}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2053,8 +2053,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-witness
     Title: 'Act I: The Commons'' Missing Return: Hear the Witness'
-    Position: {x: 0.42791453, y: 0.14214297}
-    FieldPosition: {x: 0.42791453, y: 0.14214297}
+    Position: {x: 0.3796692, y: 0.18929878}
+    FieldPosition: {x: 0.3796692, y: 0.18929878}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2086,8 +2086,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-record
     Title: 'Act I: The Commons'' Missing Return: Inspect the Independent Record'
-    Position: {x: 0.3740259, y: 0.117216274}
-    FieldPosition: {x: 0.3740259, y: 0.117216274}
+    Position: {x: 0.38683322, y: 0.15259247}
+    FieldPosition: {x: 0.38683322, y: 0.15259247}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2119,8 +2119,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-approach
     Title: 'Act I: The Commons'' Missing Return: Choose Your Investigation'
-    Position: {x: 0.31614497, y: 0.16563402}
-    FieldPosition: {x: 0.31614497, y: 0.16563402}
+    Position: {x: 0.41016537, y: 0.21837237}
+    FieldPosition: {x: 0.41016537, y: 0.21837237}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2152,8 +2152,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-mechanism
     Title: 'Act I: The Commons'' Missing Return: Restore the Working Mechanism'
-    Position: {x: 0.2436496, y: 0.19569287}
-    FieldPosition: {x: 0.2436496, y: 0.19569287}
+    Position: {x: 0.4379934, y: 0.12849773}
+    FieldPosition: {x: 0.4379934, y: 0.12849773}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2186,8 +2186,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-dispute
     Title: 'Act I: The Commons'' Missing Return: Test the Contradiction'
-    Position: {x: 0.1607664, y: 0.18581168}
-    FieldPosition: {x: 0.1607664, y: 0.18581168}
+    Position: {x: 0.37080207, y: 0.17412643}
+    FieldPosition: {x: 0.37080207, y: 0.17412643}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2221,8 +2221,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-action
     Title: 'Act I: The Commons'' Missing Return: Act on the Finding'
-    Position: {x: 0.11728119, y: 0.16106272}
-    FieldPosition: {x: 0.11728119, y: 0.16106272}
+    Position: {x: 0.39779267, y: 0.20717046}
+    FieldPosition: {x: 0.39779267, y: 0.20717046}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2254,8 +2254,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-balance
     Title: 'Act I: The Commons'' Missing Return: Protect the Next Traveler'
-    Position: {x: 0.07161099, y: 0.11749099}
-    FieldPosition: {x: 0.07161099, y: 0.11749099}
+    Position: {x: 0.40973282, y: 0.14198554}
+    FieldPosition: {x: 0.40973282, y: 0.14198554}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2288,8 +2288,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-extension-1
     Title: 'Act I: The Commons'' Missing Return: The Overlooked Margin'
-    Position: {x: 0.025, y: 0.07113615}
-    FieldPosition: {x: 0.025, y: 0.07113615}
+    Position: {x: 0.46390992, y: 0.11358616}
+    FieldPosition: {x: 0.46390992, y: 0.11358616}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2323,8 +2323,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-extension-2
     Title: 'Act I: The Commons'' Missing Return: Read the Margin''s Requirement'
-    Position: {x: 0.025, y: 0.04591908}
-    FieldPosition: {x: 0.025, y: 0.04591908}
+    Position: {x: 0.52859724, y: 0.086453356}
+    FieldPosition: {x: 0.52859724, y: 0.086453356}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2356,8 +2356,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-extension-3
     Title: 'Act I: The Commons'' Missing Return: Who Can Verify the Correction?'
-    Position: {x: 0.025, y: 0.025}
-    FieldPosition: {x: 0.025, y: 0.025}
+    Position: {x: 0.3753745, y: 0.15788981}
+    FieldPosition: {x: 0.3753745, y: 0.15788981}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2389,8 +2389,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-extension-4
     Title: 'Independent Inspection: commons return'
-    Position: {x: 0.025, y: 0.09577122}
-    FieldPosition: {x: 0.025, y: 0.09577122}
+    Position: {x: 0.47378623, y: 0.10736076}
+    FieldPosition: {x: 0.47378623, y: 0.10736076}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2422,8 +2422,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-conclusion
     Title: 'Act I: The Commons'' Missing Return: The Lasting Resolution'
-    Position: {x: 0.025, y: 0.13971095}
-    FieldPosition: {x: 0.025, y: 0.13971095}
+    Position: {x: 0.4250264, y: 0.23158307}
+    FieldPosition: {x: 0.4250264, y: 0.23158307}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2455,8 +2455,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-trial-a-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Position: {x: 0.20264971, y: 0.1653818}
-    FieldPosition: {x: 0.20264971, y: 0.1653818}
+    Position: {x: 0.48366258, y: 0.101135366}
+    FieldPosition: {x: 0.48366258, y: 0.101135366}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2488,8 +2488,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-trial-a
     Title: 'Act I: The Commons'' Missing Return: The Mechanism Keeper''s Trial'
-    Position: {x: 0.24811204, y: 0.12170972}
-    FieldPosition: {x: 0.24811204, y: 0.12170972}
+    Position: {x: 0.54088336, y: 0.08370193}
+    FieldPosition: {x: 0.54088336, y: 0.08370193}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2523,8 +2523,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-trial-b-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Position: {x: 0.025, y: 0.17047264}
-    FieldPosition: {x: 0.025, y: 0.17047264}
+    Position: {x: 0.45543492, y: 0.25972852}
+    FieldPosition: {x: 0.45543492, y: 0.25972852}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2556,8 +2556,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-trial-b
     Title: 'Act I: The Commons'' Missing Return: The Neighbor''s Changed Pattern'
-    Position: {x: 0.079528436, y: 0.21898866}
-    FieldPosition: {x: 0.079528436, y: 0.21898866}
+    Position: {x: 0.48280847, y: 0.29546285}
+    FieldPosition: {x: 0.48280847, y: 0.29546285}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2591,8 +2591,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-witness
     Title: 'Act II: The Workers'' Stalled Tram: Hear the Witness'
-    Position: {x: 0.43537593, y: 0.18176328}
-    FieldPosition: {x: 0.43537593, y: 0.18176328}
+    Position: {x: 0.45717102, y: 0.27198914}
+    FieldPosition: {x: 0.45717102, y: 0.27198914}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2624,8 +2624,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-record
     Title: 'Act II: The Workers'' Stalled Tram: Inspect the Independent Record'
-    Position: {x: 0.4739281, y: 0.22096765}
-    FieldPosition: {x: 0.4739281, y: 0.22096765}
+    Position: {x: 0.5066323, y: 0.3049073}
+    FieldPosition: {x: 0.5066323, y: 0.3049073}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2657,8 +2657,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-approach
     Title: 'Act II: The Workers'' Stalled Tram: Choose Your Investigation'
-    Position: {x: 0.51614255, y: 0.24420102}
-    FieldPosition: {x: 0.51614255, y: 0.24420102}
+    Position: {x: 0.56464106, y: 0.321277}
+    FieldPosition: {x: 0.56464106, y: 0.321277}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2690,8 +2690,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-mechanism
     Title: 'Act II: The Workers'' Stalled Tram: Restore the Working Mechanism'
-    Position: {x: 0.566363, y: 0.23237167}
-    FieldPosition: {x: 0.566363, y: 0.23237167}
+    Position: {x: 0.5669826, y: 0.357077}
+    FieldPosition: {x: 0.5669826, y: 0.357077}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2724,8 +2724,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-dispute
     Title: 'Act II: The Workers'' Stalled Tram: Test the Contradiction'
-    Position: {x: 0.6293334, y: 0.17960852}
-    FieldPosition: {x: 0.6293334, y: 0.17960852}
+    Position: {x: 0.56832844, y: 0.07915898}
+    FieldPosition: {x: 0.56832844, y: 0.07915898}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2759,8 +2759,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-action
     Title: 'Act II: The Workers'' Stalled Tram: Act on the Finding'
-    Position: {x: 0.6632876, y: 0.14474168}
-    FieldPosition: {x: 0.6632876, y: 0.14474168}
+    Position: {x: 0.6401336, y: 0.062778346}
+    FieldPosition: {x: 0.6401336, y: 0.062778346}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2792,8 +2792,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-balance
     Title: 'Act II: The Workers'' Stalled Tram: Protect the Next Traveler'
-    Position: {x: 0.7136465, y: 0.107427284}
-    FieldPosition: {x: 0.7136465, y: 0.107427284}
+    Position: {x: 0.49600318, y: 0.0966444}
+    FieldPosition: {x: 0.49600318, y: 0.0966444}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2826,8 +2826,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-extension-1
     Title: 'Act II: The Workers'' Stalled Tram: The Overlooked Margin'
-    Position: {x: 0.77784944, y: 0.08843372}
-    FieldPosition: {x: 0.77784944, y: 0.08843372}
+    Position: {x: 0.55684817, y: 0.0810593}
+    FieldPosition: {x: 0.55684817, y: 0.0810593}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2861,8 +2861,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-extension-2
     Title: 'Act II: The Workers'' Stalled Tram: Read the Margin''s Requirement'
-    Position: {x: 0.8513845, y: 0.105523795}
-    FieldPosition: {x: 0.8513845, y: 0.105523795}
+    Position: {x: 0.6732551, y: 0.05296743}
+    FieldPosition: {x: 0.6732551, y: 0.05296743}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2894,8 +2894,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-extension-3
     Title: 'Act II: The Workers'' Stalled Tram: Who Can Verify the Correction?'
-    Position: {x: 0.9296064, y: 0.16222647}
-    FieldPosition: {x: 0.9296064, y: 0.16222647}
+    Position: {x: 0.6202607, y: 0.0686649}
+    FieldPosition: {x: 0.6202607, y: 0.0686649}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2927,8 +2927,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-extension-4
     Title: 'Independent Inspection: tram priority'
-    Position: {x: 0.9646064, y: 0.19722646}
-    FieldPosition: {x: 0.9646064, y: 0.19722646}
+    Position: {x: 0.5550529, y: 0.36163297}
+    FieldPosition: {x: 0.5550529, y: 0.36163297}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2960,8 +2960,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-conclusion
     Title: 'Act II: The Workers'' Stalled Tram: The Lasting Resolution'
-    Position: {x: 0.975, y: 0.23236614}
-    FieldPosition: {x: 0.975, y: 0.23236614}
+    Position: {x: 0.46914688, y: 0.28688693}
+    FieldPosition: {x: 0.46914688, y: 0.28688693}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -2993,8 +2993,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-trial-a-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Position: {x: 0.5059584, y: 0.26570365}
-    FieldPosition: {x: 0.5059584, y: 0.26570365}
+    Position: {x: 0.52050674, y: 0.3820933}
+    FieldPosition: {x: 0.52050674, y: 0.3820933}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3026,8 +3026,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-trial-a
     Title: 'Act II: The Workers'' Stalled Tram: The Mechanism Keeper''s Trial'
-    Position: {x: 0.54602975, y: 0.29742447}
-    FieldPosition: {x: 0.54602975, y: 0.29742447}
+    Position: {x: 0.53156996, y: 0.3132116}
+    FieldPosition: {x: 0.53156996, y: 0.3132116}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3061,8 +3061,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-trial-b-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Position: {x: 0.6635575, y: 0.06951228}
-    FieldPosition: {x: 0.6635575, y: 0.06951228}
+    Position: {x: 0.426869, y: 0.13400407}
+    FieldPosition: {x: 0.426869, y: 0.13400407}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3094,8 +3094,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-trial-b
     Title: 'Act II: The Workers'' Stalled Tram: The Neighbor''s Changed Pattern'
-    Position: {x: 0.7179175, y: 0.025}
-    FieldPosition: {x: 0.7179175, y: 0.025}
+    Position: {x: 0.37253472, y: 0.16583788}
+    FieldPosition: {x: 0.37253472, y: 0.16583788}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3129,8 +3129,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-witness
     Title: 'Act III: The Witness in the Workshop: Hear the Witness'
-    Position: {x: 0.53686965, y: 0.3548143}
-    FieldPosition: {x: 0.53686965, y: 0.3548143}
+    Position: {x: 0.5110173, y: 0.38834962}
+    FieldPosition: {x: 0.5110173, y: 0.38834962}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3162,8 +3162,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-record
     Title: 'Act III: The Witness in the Workshop: Inspect the Independent Record'
-    Position: {x: 0.48182362, y: 0.37200668}
-    FieldPosition: {x: 0.48182362, y: 0.37200668}
+    Position: {x: 0.45748958, y: 0.40894207}
+    FieldPosition: {x: 0.45748958, y: 0.40894207}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3195,8 +3195,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-approach
     Title: 'Act III: The Witness in the Workshop: Choose Your Investigation'
-    Position: {x: 0.4171801, y: 0.35918456}
-    FieldPosition: {x: 0.4171801, y: 0.35918456}
+    Position: {x: 0.42823705, y: 0.4397484}
+    FieldPosition: {x: 0.42823705, y: 0.4397484}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3228,8 +3228,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-mechanism
     Title: 'Act III: The Witness in the Workshop: Restore the Working Mechanism'
-    Position: {x: 0.34762812, y: 0.31100208}
-    FieldPosition: {x: 0.34762812, y: 0.31100208}
+    Position: {x: 0.5447984, y: 0.31643775}
+    FieldPosition: {x: 0.5447984, y: 0.31643775}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3262,8 +3262,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-dispute
     Title: 'Act III: The Witness in the Workshop: Test the Contradiction'
-    Position: {x: 0.27620926, y: 0.24004534}
-    FieldPosition: {x: 0.27620926, y: 0.24004534}
+    Position: {x: 0.5383917, y: 0.36920926}
+    FieldPosition: {x: 0.5383917, y: 0.36920926}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3297,8 +3297,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-action
     Title: 'Act III: The Witness in the Workshop: Act on the Finding'
-    Position: {x: 0.24277389, y: 0.27474657}
-    FieldPosition: {x: 0.24277389, y: 0.27474657}
+    Position: {x: 0.43785623, y: 0.4144669}
+    FieldPosition: {x: 0.43785623, y: 0.4144669}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3330,8 +3330,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-balance
     Title: 'Act III: The Witness in the Workshop: Protect the Next Traveler'
-    Position: {x: 0.21018653, y: 0.26114926}
-    FieldPosition: {x: 0.21018653, y: 0.26114926}
+    Position: {x: 0.49584445, y: 0.39727703}
+    FieldPosition: {x: 0.49584445, y: 0.39727703}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3364,8 +3364,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-extension-1
     Title: 'Act III: The Witness in the Workshop: The Overlooked Margin'
-    Position: {x: 0.16853276, y: 0.27840424}
-    FieldPosition: {x: 0.16853276, y: 0.27840424}
+    Position: {x: 0.45049208, y: 0.4485589}
+    FieldPosition: {x: 0.45049208, y: 0.4485589}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3399,8 +3399,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-extension-2
     Title: 'Act III: The Witness in the Workshop: Read the Margin''s Requirement'
-    Position: {x: 0.113243, y: 0.32980484}
-    FieldPosition: {x: 0.113243, y: 0.32980484}
+    Position: {x: 0.51364046, y: 0.45867172}
+    FieldPosition: {x: 0.51364046, y: 0.45867172}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3432,8 +3432,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-extension-3
     Title: 'Act III: The Witness in the Workshop: Who Can Verify the Correction?'
-    Position: {x: 0.041615114, y: 0.40070757}
-    FieldPosition: {x: 0.041615114, y: 0.40070757}
+    Position: {x: 0.47064263, y: 0.4053323}
+    FieldPosition: {x: 0.47064263, y: 0.4053323}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3465,8 +3465,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-extension-4
     Title: 'Independent Inspection: machine testimony'
-    Position: {x: 0.025, y: 0.42751914}
-    FieldPosition: {x: 0.025, y: 0.42751914}
+    Position: {x: 0.42290446, y: 0.43207878}
+    FieldPosition: {x: 0.42290446, y: 0.43207878}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3498,8 +3498,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-conclusion
     Title: 'Act III: The Witness in the Workshop: The Lasting Resolution'
-    Position: {x: 0.025, y: 0.47109264}
-    FieldPosition: {x: 0.025, y: 0.47109264}
+    Position: {x: 0.36213356, y: 0.6485606}
+    FieldPosition: {x: 0.36213356, y: 0.6485606}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3531,8 +3531,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Position: {x: 0.27365735, y: 0.31532672}
-    FieldPosition: {x: 0.27365735, y: 0.31532672}
+    Position: {x: 0.48382115, y: 0.4017518}
+    FieldPosition: {x: 0.48382115, y: 0.4017518}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3564,8 +3564,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-trial-a
     Title: 'Act III: The Witness in the Workshop: The Mechanism Keeper''s Trial'
-    Position: {x: 0.3345932, y: 0.2766583}
-    FieldPosition: {x: 0.3345932, y: 0.2766583}
+    Position: {x: 0.5931528, y: 0.33638728}
+    FieldPosition: {x: 0.5931528, y: 0.33638728}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3599,8 +3599,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Position: {x: 0.17108223, y: 0.22826008}
-    FieldPosition: {x: 0.17108223, y: 0.22826008}
+    Position: {x: 0.5894048, y: 0.32855237}
+    FieldPosition: {x: 0.5894048, y: 0.32855237}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3632,8 +3632,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-trial-b
     Title: 'Act III: The Witness in the Workshop: The Neighbor''s Changed Pattern'
-    Position: {x: 0.21859075, y: 0.18618275}
-    FieldPosition: {x: 0.21859075, y: 0.18618275}
+    Position: {x: 0.58891225, y: 0.07575175}
+    FieldPosition: {x: 0.58891225, y: 0.07575175}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3667,8 +3667,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-power-theft-evidence
     Title: 'The Missing Light: Evidence'
-    Position: {x: 0.3484671, y: 0.16586313}
-    FieldPosition: {x: 0.3484671, y: 0.16586313}
+    Position: {x: 0.5999377, y: 0.073926724}
+    FieldPosition: {x: 0.5999377, y: 0.073926724}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3699,8 +3699,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-power-theft-mechanism
     Title: 'The Missing Light: Test the Evidence'
-    Position: {x: 0.29707918, y: 0.13119066}
-    FieldPosition: {x: 0.29707918, y: 0.13119066}
+    Position: {x: 0.6533822, y: 0.05885398}
+    FieldPosition: {x: 0.6533822, y: 0.05885398}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3732,8 +3732,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-power-theft-resolution
     Title: 'The Missing Light: Your Resolution'
-    Position: {x: 0.24386975, y: 0.07819873}
-    FieldPosition: {x: 0.24386975, y: 0.07819873}
+    Position: {x: 0.46412465, y: 0.45155302}
+    FieldPosition: {x: 0.46412465, y: 0.45155302}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3765,8 +3765,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-automaton-name-evidence
     Title: 'A Name Beyond the Serial: Evidence'
-    Position: {x: 0.61199164, y: 0.35484484}
-    FieldPosition: {x: 0.61199164, y: 0.35484484}
+    Position: {x: 0.54142, y: 0.4631532}
+    FieldPosition: {x: 0.54142, y: 0.4631532}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3797,8 +3797,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-automaton-name-mechanism
     Title: 'A Name Beyond the Serial: Test the Evidence'
-    Position: {x: 0.658268, y: 0.36681557}
-    FieldPosition: {x: 0.658268, y: 0.36681557}
+    Position: {x: 0.5941103, y: 0.34376392}
+    FieldPosition: {x: 0.5941103, y: 0.34376392}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3830,8 +3830,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-automaton-name-resolution
     Title: 'A Name Beyond the Serial: Your Resolution'
-    Position: {x: 0.70880365, y: 0.40371707}
-    FieldPosition: {x: 0.70880365, y: 0.40371707}
+    Position: {x: 0.630283, y: 0.48202178}
+    FieldPosition: {x: 0.630283, y: 0.48202178}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3863,8 +3863,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-storm-observatory-evidence
     Title: 'The Grounded Observatory: Evidence'
-    Position: {x: 0.66401094, y: 0.4754779}
-    FieldPosition: {x: 0.66401094, y: 0.4754779}
+    Position: {x: 0.56247324, y: 0.467031}
+    FieldPosition: {x: 0.56247324, y: 0.467031}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3895,8 +3895,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-storm-observatory-mechanism
     Title: 'The Grounded Observatory: Test the Evidence'
-    Position: {x: 0.5812732, y: 0.49023965}
-    FieldPosition: {x: 0.5812732, y: 0.49023965}
+    Position: {x: 0.6515019, y: 0.49076125}
+    FieldPosition: {x: 0.6515019, y: 0.49076125}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3928,8 +3928,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-storm-observatory-resolution
     Title: 'The Grounded Observatory: Your Resolution'
-    Position: {x: 0.5402703, y: 0.52054566}
-    FieldPosition: {x: 0.5402703, y: 0.52054566}
+    Position: {x: 0.49934062, y: 0.45692217}
+    FieldPosition: {x: 0.49934062, y: 0.45692217}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3961,8 +3961,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-underforge-evidence
     Title: 'The Door Below the Tram: Evidence'
-    Position: {x: 0.41037393, y: 0.6227892}
-    FieldPosition: {x: 0.41037393, y: 0.6227892}
+    Position: {x: 0.46321356, y: 0.62671465}
+    FieldPosition: {x: 0.46321356, y: 0.62671465}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -3993,8 +3993,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-underforge-mechanism
     Title: 'The Door Below the Tram: Test the Evidence'
-    Position: {x: 0.481006, y: 0.57972044}
-    FieldPosition: {x: 0.481006, y: 0.57972044}
+    Position: {x: 0.5363189, y: 0.6110552}
+    FieldPosition: {x: 0.5363189, y: 0.6110552}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4026,8 +4026,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-underforge-resolution
     Title: 'The Door Below the Tram: Your Resolution'
-    Position: {x: 0.56391656, y: 0.5710677}
-    FieldPosition: {x: 0.56391656, y: 0.5710677}
+    Position: {x: 0.5817022, y: 0.58724487}
+    FieldPosition: {x: 0.5817022, y: 0.58724487}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4059,8 +4059,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-trace
     Title: A New Trace in Stormforge Reach
-    Position: {x: 0.52930725, y: 0.9266557}
-    FieldPosition: {x: 0.52930725, y: 0.9266557}
+    Position: {x: 0.6419071, y: 0.8362185}
+    FieldPosition: {x: 0.6419071, y: 0.8362185}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4091,8 +4091,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Position: {x: 0.66458905, y: 0.5269933}
-    FieldPosition: {x: 0.66458905, y: 0.5269933}
+    Position: {x: 0.6621442, y: 0.5639491}
+    FieldPosition: {x: 0.6621442, y: 0.5639491}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4124,8 +4124,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Position: {x: 0.5246757, y: 0.85349596}
-    FieldPosition: {x: 0.5246757, y: 0.85349596}
+    Position: {x: 0.550836, y: 0.812426}
+    FieldPosition: {x: 0.550836, y: 0.812426}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4157,8 +4157,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion-camp
     Title: Champion's Rest
-    Position: {x: 0.49858642, y: 0.9703289}
-    FieldPosition: {x: 0.49858642, y: 0.9703289}
+    Position: {x: 0.58702296, y: 0.78229934}
+    FieldPosition: {x: 0.58702296, y: 0.78229934}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4190,8 +4190,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-champion
     Title: 'Stormforge Reach: Champion''s Accord'
-    Position: {x: 0.54554075, y: 0.97337943}
-    FieldPosition: {x: 0.54554075, y: 0.97337943}
+    Position: {x: 0.56314737, y: 0.867617}
+    FieldPosition: {x: 0.56314737, y: 0.867617}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4224,8 +4224,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite-camp
     Title: Hidden Trial Shelter
-    Position: {x: 0.51679534, y: 0.9022917}
-    FieldPosition: {x: 0.51679534, y: 0.9022917}
+    Position: {x: 0.6520113, y: 0.767683}
+    FieldPosition: {x: 0.6520113, y: 0.767683}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4257,8 +4257,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-elite
     Title: 'Stormforge Reach: The Hidden Trial'
-    Position: {x: 0.572085, y: 0.9543179}
-    FieldPosition: {x: 0.572085, y: 0.9543179}
+    Position: {x: 0.57387525, y: 0.86206794}
+    FieldPosition: {x: 0.57387525, y: 0.86206794}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4293,8 +4293,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Position: {x: 0.50738835, y: 0.8424646}
-    FieldPosition: {x: 0.50738835, y: 0.8424646}
+    Position: {x: 0.58297247, y: 0.73736256}
+    FieldPosition: {x: 0.58297247, y: 0.73736256}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4326,8 +4326,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-legendary
     Title: The Hidden Guardian of Stormforge Reach
-    Position: {x: 0.5676963, y: 0.87469804}
-    FieldPosition: {x: 0.5676963, y: 0.87469804}
+    Position: {x: 0.6049559, y: 0.8519051}
+    FieldPosition: {x: 0.6049559, y: 0.8519051}
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4364,8 +4364,8 @@ MonoBehaviour:
     Legendary: 1
   - Id: adv-concord-tower-05-camp
     Title: Tower 5 Rest Landing
-    Position: {x: 0.49983236, y: 0.9271315}
-    FieldPosition: {x: 0.49983236, y: 0.9271315}
+    Position: {x: 0.52172506, y: 0.7237756}
+    FieldPosition: {x: 0.52172506, y: 0.7237756}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4397,8 +4397,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-05
     Title: 'Concord Tower 5: Answer the Counter'
-    Position: {x: 0.5671209, y: 0.975}
-    FieldPosition: {x: 0.5671209, y: 0.975}
+    Position: {x: 0.6188792, y: 0.8493698}
+    FieldPosition: {x: 0.6188792, y: 0.8493698}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4432,8 +4432,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-15-camp
     Title: Tower 15 Rest Landing
-    Position: {x: 0.51705486, y: 0.9548093}
-    FieldPosition: {x: 0.51705486, y: 0.9548093}
+    Position: {x: 0.46050304, y: 0.7101376}
+    FieldPosition: {x: 0.46050304, y: 0.7101376}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4465,8 +4465,8 @@ MonoBehaviour:
     Legendary: 0
   - Id: adv-concord-tower-15
     Title: 'Concord Tower 15: Answer the Counter'
-    Position: {x: 0.59989053, y: 0.94310015}
-    FieldPosition: {x: 0.59989053, y: 0.94310015}
+    Position: {x: 0.6308896, y: 0.84513056}
+    FieldPosition: {x: 0.6308896, y: 0.84513056}
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
@@ -4878,452 +4878,2009 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.75123155, y: 0.5462565}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.732212, y: 0.551457}
+    - {x: 0.70384455, y: 0.5558396}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6760268, y: 0.5612145}
+    - {x: 0.6621442, y: 0.5639491}
+    - {x: 0.6482615, y: 0.5666837}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.6197717, y: 0.57443005}
+    - {x: 0.592097, y: 0.58319116}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.55737364, y: 0.59872854}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.592097, y: 0.58319116}
+    - {x: 0.6197717, y: 0.57443005}
+    - {x: 0.63761955, y: 0.5687799}
     - {x: 0.6482615, y: 0.5666837}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.34537423, y: 0.11785336}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.43337423, y: 0.11785336}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-stormforge-reach-act-commons-return-witness
     Waypoints:
     - {x: 0.45372188, y: 0.11964576}
-    - {x: 0.42791453, y: 0.14214297}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
   - FromNodeId: adv-stormforge-reach-act-commons-return-witness
     ToNodeId: adv-stormforge-reach-act-commons-return-record
     Waypoints:
-    - {x: 0.42791453, y: 0.14214297}
-    - {x: 0.3740259, y: 0.117216274}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
   - FromNodeId: adv-stormforge-reach-act-commons-return-record
     ToNodeId: adv-stormforge-reach-act-commons-return-approach
     Waypoints:
-    - {x: 0.3740259, y: 0.117216274}
-    - {x: 0.31614497, y: 0.16563402}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
   - FromNodeId: adv-stormforge-reach-act-commons-return-approach
     ToNodeId: adv-stormforge-reach-act-commons-return-mechanism
     Waypoints:
-    - {x: 0.31614497, y: 0.16563402}
-    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
   - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
     ToNodeId: adv-stormforge-reach-act-commons-return-dispute
     Waypoints:
-    - {x: 0.2436496, y: 0.19569287}
-    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
   - FromNodeId: adv-stormforge-reach-act-commons-return-dispute
     ToNodeId: adv-stormforge-reach-act-commons-return-action
     Waypoints:
-    - {x: 0.1607664, y: 0.18581168}
-    - {x: 0.11728119, y: 0.16106272}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
   - FromNodeId: adv-stormforge-reach-act-commons-return-action
     ToNodeId: adv-stormforge-reach-act-commons-return-balance
     Waypoints:
-    - {x: 0.11728119, y: 0.16106272}
-    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
   - FromNodeId: adv-stormforge-reach-act-commons-return-balance
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
     Waypoints:
-    - {x: 0.07161099, y: 0.11749099}
-    - {x: 0.025, y: 0.07113615}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-1
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.07113615}
-    - {x: 0.025, y: 0.04591908}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-2
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-3
     Waypoints:
-    - {x: 0.025, y: 0.04591908}
-    - {x: 0.025, y: 0.025}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-3
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-4
     Waypoints:
-    - {x: 0.025, y: 0.025}
-    - {x: 0.025, y: 0.09577122}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-4
     ToNodeId: adv-stormforge-reach-act-commons-return-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.09577122}
-    - {x: 0.025, y: 0.13971095}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
   - FromNodeId: adv-stormforge-reach-act-commons-return-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.025, y: 0.13971095}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
     - {x: 0.39829198, y: 0.1472951}
   - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     Waypoints:
-    - {x: 0.2436496, y: 0.19569287}
-    - {x: 0.20264971, y: 0.1653818}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-a
     Waypoints:
-    - {x: 0.20264971, y: 0.1653818}
-    - {x: 0.24811204, y: 0.12170972}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a
     ToNodeId: adv-stormforge-reach-act-commons-return-dispute
     Waypoints:
-    - {x: 0.24811204, y: 0.12170972}
-    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
   - FromNodeId: adv-stormforge-reach-act-commons-return-balance
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     Waypoints:
-    - {x: 0.07161099, y: 0.11749099}
-    - {x: 0.025, y: 0.17047264}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.45543492, y: 0.25972852}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.17047264}
-    - {x: 0.079528436, y: 0.21898866}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.48280847, y: 0.29546285}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
     Waypoints:
-    - {x: 0.079528436, y: 0.21898866}
-    - {x: 0.025, y: 0.07113615}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-stormforge-reach-act-tram-priority-witness
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.43537593, y: 0.18176328}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45717102, y: 0.27198914}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-witness
     ToNodeId: adv-stormforge-reach-act-tram-priority-record
     Waypoints:
-    - {x: 0.43537593, y: 0.18176328}
-    - {x: 0.4739281, y: 0.22096765}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.5066323, y: 0.3049073}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-record
     ToNodeId: adv-stormforge-reach-act-tram-priority-approach
     Waypoints:
-    - {x: 0.4739281, y: 0.22096765}
-    - {x: 0.51614255, y: 0.24420102}
+    - {x: 0.5066323, y: 0.3049073}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-approach
     ToNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     Waypoints:
-    - {x: 0.51614255, y: 0.24420102}
-    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
     Waypoints:
-    - {x: 0.566363, y: 0.23237167}
-    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-dispute
     ToNodeId: adv-stormforge-reach-act-tram-priority-action
     Waypoints:
-    - {x: 0.6293334, y: 0.17960852}
-    - {x: 0.6632876, y: 0.14474168}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-action
     ToNodeId: adv-stormforge-reach-act-tram-priority-balance
     Waypoints:
-    - {x: 0.6632876, y: 0.14474168}
-    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     Waypoints:
-    - {x: 0.7136465, y: 0.107427284}
-    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-2
     Waypoints:
-    - {x: 0.77784944, y: 0.08843372}
-    - {x: 0.8513845, y: 0.105523795}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6732551, y: 0.05296743}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-2
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-3
     Waypoints:
-    - {x: 0.8513845, y: 0.105523795}
-    - {x: 0.9296064, y: 0.16222647}
+    - {x: 0.6732551, y: 0.05296743}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-3
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-4
     Waypoints:
-    - {x: 0.9296064, y: 0.16222647}
-    - {x: 0.9646064, y: 0.19722646}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-4
     ToNodeId: adv-stormforge-reach-act-tram-priority-conclusion
     Waypoints:
-    - {x: 0.9646064, y: 0.19722646}
-    - {x: 0.975, y: 0.23236614}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.23236614}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
     - {x: 0.5778695, y: 0.32450312}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     Waypoints:
-    - {x: 0.566363, y: 0.23237167}
-    - {x: 0.5059584, y: 0.26570365}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a
     Waypoints:
-    - {x: 0.5059584, y: 0.26570365}
-    - {x: 0.54602975, y: 0.29742447}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a
     ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
     Waypoints:
-    - {x: 0.54602975, y: 0.29742447}
-    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.5066323, y: 0.3049073}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     Waypoints:
-    - {x: 0.7136465, y: 0.107427284}
-    - {x: 0.6635575, y: 0.06951228}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b
     Waypoints:
-    - {x: 0.6635575, y: 0.06951228}
-    - {x: 0.7179175, y: 0.025}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     Waypoints:
-    - {x: 0.7179175, y: 0.025}
-    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-stormforge-reach-act-machine-testimony-witness
     Waypoints:
     - {x: 0.5778695, y: 0.32450312}
-    - {x: 0.53686965, y: 0.3548143}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-witness
     ToNodeId: adv-stormforge-reach-act-machine-testimony-record
     Waypoints:
-    - {x: 0.53686965, y: 0.3548143}
-    - {x: 0.48182362, y: 0.37200668}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-record
     ToNodeId: adv-stormforge-reach-act-machine-testimony-approach
     Waypoints:
-    - {x: 0.48182362, y: 0.37200668}
-    - {x: 0.4171801, y: 0.35918456}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-approach
     ToNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     Waypoints:
-    - {x: 0.4171801, y: 0.35918456}
-    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     Waypoints:
-    - {x: 0.34762812, y: 0.31100208}
-    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     ToNodeId: adv-stormforge-reach-act-machine-testimony-action
     Waypoints:
-    - {x: 0.27620926, y: 0.24004534}
-    - {x: 0.24277389, y: 0.27474657}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-action
     ToNodeId: adv-stormforge-reach-act-machine-testimony-balance
     Waypoints:
-    - {x: 0.24277389, y: 0.27474657}
-    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     Waypoints:
-    - {x: 0.21018653, y: 0.26114926}
-    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
     Waypoints:
-    - {x: 0.16853276, y: 0.27840424}
-    - {x: 0.113243, y: 0.32980484}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
     Waypoints:
-    - {x: 0.113243, y: 0.32980484}
-    - {x: 0.041615114, y: 0.40070757}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
     Waypoints:
-    - {x: 0.041615114, y: 0.40070757}
-    - {x: 0.025, y: 0.42751914}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
     ToNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.42751914}
-    - {x: 0.025, y: 0.47109264}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.47109264}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
     - {x: 0.57539517, y: 0.46941108}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     Waypoints:
-    - {x: 0.34762812, y: 0.31100208}
-    - {x: 0.27365735, y: 0.31532672}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
     Waypoints:
-    - {x: 0.27365735, y: 0.31532672}
-    - {x: 0.3345932, y: 0.2766583}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
     ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     Waypoints:
-    - {x: 0.3345932, y: 0.2766583}
-    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     Waypoints:
-    - {x: 0.21018653, y: 0.26114926}
-    - {x: 0.17108223, y: 0.22826008}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
     Waypoints:
-    - {x: 0.17108223, y: 0.22826008}
-    - {x: 0.21859075, y: 0.18618275}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.58891225, y: 0.07575175}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     Waypoints:
-    - {x: 0.21859075, y: 0.18618275}
-    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.58891225, y: 0.07575175}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
   - FromNodeId: path-brook
     ToNodeId: adv-power-theft-evidence
     Waypoints:
     - {x: 0.3728222, y: 0.18201998}
-    - {x: 0.3484671, y: 0.16586313}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
   - FromNodeId: adv-power-theft-evidence
     ToNodeId: adv-power-theft-mechanism
     Waypoints:
-    - {x: 0.3484671, y: 0.16586313}
-    - {x: 0.29707918, y: 0.13119066}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6533822, y: 0.05885398}
   - FromNodeId: adv-power-theft-mechanism
     ToNodeId: adv-power-theft-resolution
     Waypoints:
-    - {x: 0.29707918, y: 0.13119066}
-    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
   - FromNodeId: adv-power-theft-resolution
     ToNodeId: path-bridge
     Waypoints:
-    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
     - {x: 0.529516, y: 0.37560323}
   - FromNodeId: path-bridge
     ToNodeId: adv-automaton-name-evidence
     Waypoints:
     - {x: 0.529516, y: 0.37560323}
-    - {x: 0.61199164, y: 0.35484484}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
   - FromNodeId: adv-automaton-name-evidence
     ToNodeId: adv-automaton-name-mechanism
     Waypoints:
-    - {x: 0.61199164, y: 0.35484484}
-    - {x: 0.658268, y: 0.36681557}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
   - FromNodeId: adv-automaton-name-mechanism
     ToNodeId: adv-automaton-name-resolution
     Waypoints:
-    - {x: 0.658268, y: 0.36681557}
-    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.57402104, y: 0.469158}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.5966754, y: 0.47407776}
+    - {x: 0.6190805, y: 0.47937378}
+    - {x: 0.630283, y: 0.48202178}
   - FromNodeId: adv-automaton-name-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.630283, y: 0.48202178}
+    - {x: 0.6190805, y: 0.47937378}
+    - {x: 0.5966754, y: 0.47407776}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57402104, y: 0.469158}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
     - {x: 0.72632337, y: 0.53745687}
   - FromNodeId: lorekeeper
     ToNodeId: adv-storm-observatory-evidence
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.66401094, y: 0.4754779}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.56247324, y: 0.467031}
   - FromNodeId: adv-storm-observatory-evidence
     ToNodeId: adv-storm-observatory-mechanism
     Waypoints:
-    - {x: 0.66401094, y: 0.4754779}
-    - {x: 0.5812732, y: 0.49023965}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
   - FromNodeId: adv-storm-observatory-mechanism
     ToNodeId: adv-storm-observatory-resolution
     Waypoints:
-    - {x: 0.5812732, y: 0.49023965}
-    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
   - FromNodeId: adv-storm-observatory-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.34856537, y: 0.6614832}
     - {x: 0.35549673, y: 0.6751367}
   - FromNodeId: path-rise
     ToNodeId: adv-underforge-evidence
     Waypoints:
     - {x: 0.35549673, y: 0.6751367}
-    - {x: 0.41037393, y: 0.6227892}
+    - {x: 0.34856537, y: 0.6614832}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.46321356, y: 0.62671465}
   - FromNodeId: adv-underforge-evidence
     ToNodeId: adv-underforge-mechanism
     Waypoints:
-    - {x: 0.41037393, y: 0.6227892}
-    - {x: 0.481006, y: 0.57972044}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5363189, y: 0.6110552}
   - FromNodeId: adv-underforge-mechanism
     ToNodeId: adv-underforge-resolution
     Waypoints:
-    - {x: 0.481006, y: 0.57972044}
-    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.544026, y: 0.6063562}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.5817022, y: 0.58724487}
   - FromNodeId: adv-underforge-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.544026, y: 0.6063562}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.34856537, y: 0.6614832}
+    - {x: 0.35549676, y: 0.6751367}
+    - {x: 0.35706696, y: 0.6782297}
+    - {x: 0.38363442, y: 0.6901914}
+    - {x: 0.4218916, y: 0.70035887}
+    - {x: 0.46050304, y: 0.7101376}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
     - {x: 0.57753754, y: 0.81806135}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.52930725, y: 0.9266557}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.66458905, y: 0.5269933}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.75123155, y: 0.5462565}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.732212, y: 0.551457}
+    - {x: 0.70384455, y: 0.5558396}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6760268, y: 0.5612145}
+    - {x: 0.6621442, y: 0.5639491}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.5246757, y: 0.85349596}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.49858642, y: 0.9703289}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.49858642, y: 0.9703289}
-    - {x: 0.54554075, y: 0.97337943}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.56314737, y: 0.867617}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.51679534, y: 0.9022917}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.51679534, y: 0.9022917}
-    - {x: 0.572085, y: 0.9543179}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.57387525, y: 0.86206794}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.50738835, y: 0.8424646}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.50738835, y: 0.8424646}
-    - {x: 0.5676963, y: 0.87469804}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-05-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.49983236, y: 0.9271315}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.52172506, y: 0.7237756}
   - FromNodeId: adv-concord-tower-05-camp
     ToNodeId: adv-concord-tower-05
     Waypoints:
-    - {x: 0.49983236, y: 0.9271315}
-    - {x: 0.5671209, y: 0.975}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-15-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.51705486, y: 0.9548093}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.46050304, y: 0.7101376}
   - FromNodeId: adv-concord-tower-15-camp
     ToNodeId: adv-concord-tower-15
     Waypoints:
-    - {x: 0.51705486, y: 0.9548093}
-    - {x: 0.59989053, y: 0.94310015}
+    - {x: 0.46050304, y: 0.7101376}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
   FieldRoutes:
   - FromNodeId: arrival
     ToNodeId: keeper
@@ -5704,452 +7261,2009 @@ MonoBehaviour:
     ToNodeId: adv-camp-sparring
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.75123155, y: 0.5462565}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.732212, y: 0.551457}
+    - {x: 0.70384455, y: 0.5558396}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6760268, y: 0.5612145}
+    - {x: 0.6621442, y: 0.5639491}
+    - {x: 0.6482615, y: 0.5666837}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.6197717, y: 0.57443005}
+    - {x: 0.592097, y: 0.58319116}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.55737364, y: 0.59872854}
   - FromNodeId: adv-camp-sparring
     ToNodeId: sparring
     Waypoints:
-    - {x: 0.6884066, y: 0.5770804}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.592097, y: 0.58319116}
+    - {x: 0.6197717, y: 0.57443005}
+    - {x: 0.63761955, y: 0.5687799}
     - {x: 0.6482615, y: 0.5666837}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-a
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.34537423, y: 0.11785336}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-route-b
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.43337423, y: 0.11785336}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
   - FromNodeId: trail-keeper-path-brook-1
     ToNodeId: adv-stormforge-reach-act-commons-return-witness
     Waypoints:
     - {x: 0.45372188, y: 0.11964576}
-    - {x: 0.42791453, y: 0.14214297}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
   - FromNodeId: adv-stormforge-reach-act-commons-return-witness
     ToNodeId: adv-stormforge-reach-act-commons-return-record
     Waypoints:
-    - {x: 0.42791453, y: 0.14214297}
-    - {x: 0.3740259, y: 0.117216274}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
   - FromNodeId: adv-stormforge-reach-act-commons-return-record
     ToNodeId: adv-stormforge-reach-act-commons-return-approach
     Waypoints:
-    - {x: 0.3740259, y: 0.117216274}
-    - {x: 0.31614497, y: 0.16563402}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
   - FromNodeId: adv-stormforge-reach-act-commons-return-approach
     ToNodeId: adv-stormforge-reach-act-commons-return-mechanism
     Waypoints:
-    - {x: 0.31614497, y: 0.16563402}
-    - {x: 0.2436496, y: 0.19569287}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
   - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
     ToNodeId: adv-stormforge-reach-act-commons-return-dispute
     Waypoints:
-    - {x: 0.2436496, y: 0.19569287}
-    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
   - FromNodeId: adv-stormforge-reach-act-commons-return-dispute
     ToNodeId: adv-stormforge-reach-act-commons-return-action
     Waypoints:
-    - {x: 0.1607664, y: 0.18581168}
-    - {x: 0.11728119, y: 0.16106272}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
   - FromNodeId: adv-stormforge-reach-act-commons-return-action
     ToNodeId: adv-stormforge-reach-act-commons-return-balance
     Waypoints:
-    - {x: 0.11728119, y: 0.16106272}
-    - {x: 0.07161099, y: 0.11749099}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
   - FromNodeId: adv-stormforge-reach-act-commons-return-balance
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
     Waypoints:
-    - {x: 0.07161099, y: 0.11749099}
-    - {x: 0.025, y: 0.07113615}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-1
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-2
     Waypoints:
-    - {x: 0.025, y: 0.07113615}
-    - {x: 0.025, y: 0.04591908}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-2
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-3
     Waypoints:
-    - {x: 0.025, y: 0.04591908}
-    - {x: 0.025, y: 0.025}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-3
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-4
     Waypoints:
-    - {x: 0.025, y: 0.025}
-    - {x: 0.025, y: 0.09577122}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
   - FromNodeId: adv-stormforge-reach-act-commons-return-extension-4
     ToNodeId: adv-stormforge-reach-act-commons-return-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.09577122}
-    - {x: 0.025, y: 0.13971095}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
   - FromNodeId: adv-stormforge-reach-act-commons-return-conclusion
     ToNodeId: trail-keeper-path-brook-2
     Waypoints:
-    - {x: 0.025, y: 0.13971095}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
     - {x: 0.39829198, y: 0.1472951}
   - FromNodeId: adv-stormforge-reach-act-commons-return-mechanism
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     Waypoints:
-    - {x: 0.2436496, y: 0.19569287}
-    - {x: 0.20264971, y: 0.1653818}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-a
     Waypoints:
-    - {x: 0.20264971, y: 0.1653818}
-    - {x: 0.24811204, y: 0.12170972}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-a
     ToNodeId: adv-stormforge-reach-act-commons-return-dispute
     Waypoints:
-    - {x: 0.24811204, y: 0.12170972}
-    - {x: 0.1607664, y: 0.18581168}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
   - FromNodeId: adv-stormforge-reach-act-commons-return-balance
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     Waypoints:
-    - {x: 0.07161099, y: 0.11749099}
-    - {x: 0.025, y: 0.17047264}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.45543492, y: 0.25972852}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-commons-return-trial-b
     Waypoints:
-    - {x: 0.025, y: 0.17047264}
-    - {x: 0.079528436, y: 0.21898866}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.48280847, y: 0.29546285}
   - FromNodeId: adv-stormforge-reach-act-commons-return-trial-b
     ToNodeId: adv-stormforge-reach-act-commons-return-extension-1
     Waypoints:
-    - {x: 0.079528436, y: 0.21898866}
-    - {x: 0.025, y: 0.07113615}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
   - FromNodeId: trail-keeper-path-brook-2
     ToNodeId: adv-stormforge-reach-act-tram-priority-witness
     Waypoints:
     - {x: 0.39829198, y: 0.1472951}
-    - {x: 0.43537593, y: 0.18176328}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45717102, y: 0.27198914}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-witness
     ToNodeId: adv-stormforge-reach-act-tram-priority-record
     Waypoints:
-    - {x: 0.43537593, y: 0.18176328}
-    - {x: 0.4739281, y: 0.22096765}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.5066323, y: 0.3049073}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-record
     ToNodeId: adv-stormforge-reach-act-tram-priority-approach
     Waypoints:
-    - {x: 0.4739281, y: 0.22096765}
-    - {x: 0.51614255, y: 0.24420102}
+    - {x: 0.5066323, y: 0.3049073}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-approach
     ToNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     Waypoints:
-    - {x: 0.51614255, y: 0.24420102}
-    - {x: 0.566363, y: 0.23237167}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
     Waypoints:
-    - {x: 0.566363, y: 0.23237167}
-    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-dispute
     ToNodeId: adv-stormforge-reach-act-tram-priority-action
     Waypoints:
-    - {x: 0.6293334, y: 0.17960852}
-    - {x: 0.6632876, y: 0.14474168}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-action
     ToNodeId: adv-stormforge-reach-act-tram-priority-balance
     Waypoints:
-    - {x: 0.6632876, y: 0.14474168}
-    - {x: 0.7136465, y: 0.107427284}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     Waypoints:
-    - {x: 0.7136465, y: 0.107427284}
-    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-2
     Waypoints:
-    - {x: 0.77784944, y: 0.08843372}
-    - {x: 0.8513845, y: 0.105523795}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6732551, y: 0.05296743}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-2
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-3
     Waypoints:
-    - {x: 0.8513845, y: 0.105523795}
-    - {x: 0.9296064, y: 0.16222647}
+    - {x: 0.6732551, y: 0.05296743}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-3
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-4
     Waypoints:
-    - {x: 0.9296064, y: 0.16222647}
-    - {x: 0.9646064, y: 0.19722646}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-extension-4
     ToNodeId: adv-stormforge-reach-act-tram-priority-conclusion
     Waypoints:
-    - {x: 0.9646064, y: 0.19722646}
-    - {x: 0.975, y: 0.23236614}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-conclusion
     ToNodeId: trail-wild-meadow-path-bridge-1
     Waypoints:
-    - {x: 0.975, y: 0.23236614}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
     - {x: 0.5778695, y: 0.32450312}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-mechanism
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     Waypoints:
-    - {x: 0.566363, y: 0.23237167}
-    - {x: 0.5059584, y: 0.26570365}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-a
     Waypoints:
-    - {x: 0.5059584, y: 0.26570365}
-    - {x: 0.54602975, y: 0.29742447}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-a
     ToNodeId: adv-stormforge-reach-act-tram-priority-dispute
     Waypoints:
-    - {x: 0.54602975, y: 0.29742447}
-    - {x: 0.6293334, y: 0.17960852}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.5066323, y: 0.3049073}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.48280847, y: 0.29546285}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.45717102, y: 0.27198914}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.45543492, y: 0.25972852}
+    - {x: 0.4442282, y: 0.24910599}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4250264, y: 0.23158307}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.39779267, y: 0.20717046}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.3796692, y: 0.18929878}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-balance
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     Waypoints:
-    - {x: 0.7136465, y: 0.107427284}
-    - {x: 0.6635575, y: 0.06951228}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-tram-priority-trial-b
     Waypoints:
-    - {x: 0.6635575, y: 0.06951228}
-    - {x: 0.7179175, y: 0.025}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
   - FromNodeId: adv-stormforge-reach-act-tram-priority-trial-b
     ToNodeId: adv-stormforge-reach-act-tram-priority-extension-1
     Waypoints:
-    - {x: 0.7179175, y: 0.025}
-    - {x: 0.77784944, y: 0.08843372}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
   - FromNodeId: trail-wild-meadow-path-bridge-1
     ToNodeId: adv-stormforge-reach-act-machine-testimony-witness
     Waypoints:
     - {x: 0.5778695, y: 0.32450312}
-    - {x: 0.53686965, y: 0.3548143}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-witness
     ToNodeId: adv-stormforge-reach-act-machine-testimony-record
     Waypoints:
-    - {x: 0.53686965, y: 0.3548143}
-    - {x: 0.48182362, y: 0.37200668}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-record
     ToNodeId: adv-stormforge-reach-act-machine-testimony-approach
     Waypoints:
-    - {x: 0.48182362, y: 0.37200668}
-    - {x: 0.4171801, y: 0.35918456}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-approach
     ToNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     Waypoints:
-    - {x: 0.4171801, y: 0.35918456}
-    - {x: 0.34762812, y: 0.31100208}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     Waypoints:
-    - {x: 0.34762812, y: 0.31100208}
-    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     ToNodeId: adv-stormforge-reach-act-machine-testimony-action
     Waypoints:
-    - {x: 0.27620926, y: 0.24004534}
-    - {x: 0.24277389, y: 0.27474657}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-action
     ToNodeId: adv-stormforge-reach-act-machine-testimony-balance
     Waypoints:
-    - {x: 0.24277389, y: 0.27474657}
-    - {x: 0.21018653, y: 0.26114926}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     Waypoints:
-    - {x: 0.21018653, y: 0.26114926}
-    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
     Waypoints:
-    - {x: 0.16853276, y: 0.27840424}
-    - {x: 0.113243, y: 0.32980484}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-2
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
     Waypoints:
-    - {x: 0.113243, y: 0.32980484}
-    - {x: 0.041615114, y: 0.40070757}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-3
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
     Waypoints:
-    - {x: 0.041615114, y: 0.40070757}
-    - {x: 0.025, y: 0.42751914}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-extension-4
     ToNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
     Waypoints:
-    - {x: 0.025, y: 0.42751914}
-    - {x: 0.025, y: 0.47109264}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-conclusion
     ToNodeId: trail-wild-canopy-lorekeeper-1
     Waypoints:
-    - {x: 0.025, y: 0.47109264}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
     - {x: 0.57539517, y: 0.46941108}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     Waypoints:
-    - {x: 0.34762812, y: 0.31100208}
-    - {x: 0.27365735, y: 0.31532672}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
     Waypoints:
-    - {x: 0.27365735, y: 0.31532672}
-    - {x: 0.3345932, y: 0.2766583}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-a
     ToNodeId: adv-stormforge-reach-act-machine-testimony-dispute
     Waypoints:
-    - {x: 0.3345932, y: 0.2766583}
-    - {x: 0.27620926, y: 0.24004534}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-balance
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     Waypoints:
-    - {x: 0.21018653, y: 0.26114926}
-    - {x: 0.17108223, y: 0.22826008}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5894048, y: 0.32855237}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     ToNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
     Waypoints:
-    - {x: 0.17108223, y: 0.22826008}
-    - {x: 0.21859075, y: 0.18618275}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.58891225, y: 0.07575175}
   - FromNodeId: adv-stormforge-reach-act-machine-testimony-trial-b
     ToNodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     Waypoints:
-    - {x: 0.21859075, y: 0.18618275}
-    - {x: 0.16853276, y: 0.27840424}
+    - {x: 0.58891225, y: 0.07575175}
+    - {x: 0.56832844, y: 0.07915898}
+    - {x: 0.54088336, y: 0.08370193}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.5214698, y: 0.08868187}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
   - FromNodeId: path-brook
     ToNodeId: adv-power-theft-evidence
     Waypoints:
     - {x: 0.3728222, y: 0.18201998}
-    - {x: 0.3484671, y: 0.16586313}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.5999377, y: 0.073926724}
   - FromNodeId: adv-power-theft-evidence
     ToNodeId: adv-power-theft-mechanism
     Waypoints:
-    - {x: 0.3484671, y: 0.16586313}
-    - {x: 0.29707918, y: 0.13119066}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6533822, y: 0.05885398}
   - FromNodeId: adv-power-theft-mechanism
     ToNodeId: adv-power-theft-resolution
     Waypoints:
-    - {x: 0.29707918, y: 0.13119066}
-    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.6533822, y: 0.05885398}
+    - {x: 0.6401336, y: 0.062778346}
+    - {x: 0.6202607, y: 0.0686649}
+    - {x: 0.6057386, y: 0.07296651}
+    - {x: 0.5999377, y: 0.073926724}
+    - {x: 0.5783929, y: 0.07749301}
+    - {x: 0.55684817, y: 0.0810593}
+    - {x: 0.53347504, y: 0.08492823}
+    - {x: 0.52859724, y: 0.086453356}
+    - {x: 0.508966, y: 0.09259136}
+    - {x: 0.49600318, y: 0.0966444}
+    - {x: 0.48565352, y: 0.09988038}
+    - {x: 0.48366258, y: 0.101135366}
+    - {x: 0.47378623, y: 0.10736076}
+    - {x: 0.46390992, y: 0.11358616}
+    - {x: 0.45908606, y: 0.11662679}
+    - {x: 0.45372188, y: 0.11964576}
+    - {x: 0.4379934, y: 0.12849773}
+    - {x: 0.43464398, y: 0.13038278}
+    - {x: 0.426869, y: 0.13400407}
+    - {x: 0.40973282, y: 0.14198554}
+    - {x: 0.40382573, y: 0.14473684}
+    - {x: 0.39829198, y: 0.1472951}
+    - {x: 0.38683322, y: 0.15259247}
+    - {x: 0.3753745, y: 0.15788981}
+    - {x: 0.37407014, y: 0.15849282}
+    - {x: 0.37253472, y: 0.16583788}
+    - {x: 0.37080207, y: 0.17412643}
+    - {x: 0.36981934, y: 0.17882775}
+    - {x: 0.3728222, y: 0.18201998}
+    - {x: 0.38679418, y: 0.19687308}
+    - {x: 0.38894793, y: 0.19916268}
+    - {x: 0.40228283, y: 0.21123573}
+    - {x: 0.41016537, y: 0.21837237}
+    - {x: 0.41339, y: 0.22129187}
+    - {x: 0.4181268, y: 0.2254811}
+    - {x: 0.4341589, y: 0.23965983}
+    - {x: 0.4357067, y: 0.24102871}
+    - {x: 0.44948044, y: 0.25408444}
+    - {x: 0.455898, y: 0.26016745}
+    - {x: 0.4566951, y: 0.26756966}
+    - {x: 0.45802337, y: 0.2799043}
+    - {x: 0.46055332, y: 0.28149244}
+    - {x: 0.46914688, y: 0.28688693}
+    - {x: 0.47774044, y: 0.29228145}
+    - {x: 0.48565352, y: 0.2972488}
+    - {x: 0.497309, y: 0.30150372}
+    - {x: 0.5189096, y: 0.30938917}
+    - {x: 0.52497345, y: 0.31160286}
+    - {x: 0.53156996, y: 0.3132116}
+    - {x: 0.5447984, y: 0.31643775}
+    - {x: 0.56464106, y: 0.321277}
+    - {x: 0.5778695, y: 0.32450312}
+    - {x: 0.5887354, y: 0.32715312}
+    - {x: 0.5894048, y: 0.32855237}
+    - {x: 0.5931528, y: 0.33638728}
+    - {x: 0.5961743, y: 0.34270334}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
   - FromNodeId: adv-power-theft-resolution
     ToNodeId: path-bridge
     Waypoints:
-    - {x: 0.24386975, y: 0.07819873}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
     - {x: 0.529516, y: 0.37560323}
   - FromNodeId: path-bridge
     ToNodeId: adv-automaton-name-evidence
     Waypoints:
     - {x: 0.529516, y: 0.37560323}
-    - {x: 0.61199164, y: 0.35484484}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
   - FromNodeId: adv-automaton-name-evidence
     ToNodeId: adv-automaton-name-mechanism
     Waypoints:
-    - {x: 0.61199164, y: 0.35484484}
-    - {x: 0.658268, y: 0.36681557}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5941103, y: 0.34376392}
   - FromNodeId: adv-automaton-name-mechanism
     ToNodeId: adv-automaton-name-resolution
     Waypoints:
-    - {x: 0.658268, y: 0.36681557}
-    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.5941103, y: 0.34376392}
+    - {x: 0.5781402, y: 0.35197034}
+    - {x: 0.5717322, y: 0.35526314}
+    - {x: 0.5669826, y: 0.357077}
+    - {x: 0.5550529, y: 0.36163297}
+    - {x: 0.54197663, y: 0.36662677}
+    - {x: 0.5383917, y: 0.36920926}
+    - {x: 0.529516, y: 0.37560323}
+    - {x: 0.52050674, y: 0.3820933}
+    - {x: 0.5154091, y: 0.38576555}
+    - {x: 0.5110173, y: 0.38834962}
+    - {x: 0.49584445, y: 0.39727703}
+    - {x: 0.49202976, y: 0.39952153}
+    - {x: 0.48382115, y: 0.4017518}
+    - {x: 0.47064263, y: 0.4053323}
+    - {x: 0.46121147, y: 0.40789473}
+    - {x: 0.45748958, y: 0.40894207}
+    - {x: 0.43785623, y: 0.4144669}
+    - {x: 0.43358126, y: 0.41566983}
+    - {x: 0.42666575, y: 0.4245154}
+    - {x: 0.4218916, y: 0.430622}
+    - {x: 0.42290446, y: 0.43207878}
+    - {x: 0.42823705, y: 0.4397484}
+    - {x: 0.4314559, y: 0.444378}
+    - {x: 0.45049208, y: 0.4485589}
+    - {x: 0.46412465, y: 0.45155302}
+    - {x: 0.47502658, y: 0.45394737}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.57402104, y: 0.469158}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.5966754, y: 0.47407776}
+    - {x: 0.6190805, y: 0.47937378}
+    - {x: 0.630283, y: 0.48202178}
   - FromNodeId: adv-automaton-name-resolution
     ToNodeId: lorekeeper
     Waypoints:
-    - {x: 0.70880365, y: 0.40371707}
+    - {x: 0.630283, y: 0.48202178}
+    - {x: 0.6190805, y: 0.47937378}
+    - {x: 0.5966754, y: 0.47407776}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57402104, y: 0.469158}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
     - {x: 0.72632337, y: 0.53745687}
   - FromNodeId: lorekeeper
     ToNodeId: adv-storm-observatory-evidence
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.66401094, y: 0.4754779}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.56247324, y: 0.467031}
   - FromNodeId: adv-storm-observatory-evidence
     ToNodeId: adv-storm-observatory-mechanism
     Waypoints:
-    - {x: 0.66401094, y: 0.4754779}
-    - {x: 0.5812732, y: 0.49023965}
+    - {x: 0.56247324, y: 0.467031}
+    - {x: 0.5509255, y: 0.464904}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
   - FromNodeId: adv-storm-observatory-mechanism
     ToNodeId: adv-storm-observatory-resolution
     Waypoints:
-    - {x: 0.5812732, y: 0.49023965}
-    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.49934062, y: 0.45692217}
   - FromNodeId: adv-storm-observatory-resolution
     ToNodeId: path-rise
     Waypoints:
-    - {x: 0.5402703, y: 0.52054566}
+    - {x: 0.49934062, y: 0.45692217}
+    - {x: 0.51364046, y: 0.45867172}
+    - {x: 0.52391076, y: 0.45992827}
+    - {x: 0.5278299, y: 0.4606501}
+    - {x: 0.54142, y: 0.4631532}
+    - {x: 0.57539517, y: 0.46941108}
+    - {x: 0.5823592, y: 0.47069377}
+    - {x: 0.62174654, y: 0.480004}
+    - {x: 0.6354942, y: 0.4832536}
+    - {x: 0.6515019, y: 0.49076125}
+    - {x: 0.66248703, y: 0.49591324}
+    - {x: 0.6673752, y: 0.49820575}
+    - {x: 0.68650365, y: 0.5161483}
+    - {x: 0.6899964, y: 0.5192373}
+    - {x: 0.7013815, y: 0.52930623}
+    - {x: 0.72632337, y: 0.53745687}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.7299597, y: 0.55180496}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6716178, y: 0.56208295}
+    - {x: 0.63761955, y: 0.5687799}
+    - {x: 0.61570036, y: 0.57571894}
+    - {x: 0.58660996, y: 0.5849282}
+    - {x: 0.5653155, y: 0.59497976}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.34856537, y: 0.6614832}
     - {x: 0.35549673, y: 0.6751367}
   - FromNodeId: path-rise
     ToNodeId: adv-underforge-evidence
     Waypoints:
     - {x: 0.35549673, y: 0.6751367}
-    - {x: 0.41037393, y: 0.6227892}
+    - {x: 0.34856537, y: 0.6614832}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.46321356, y: 0.62671465}
   - FromNodeId: adv-underforge-evidence
     ToNodeId: adv-underforge-mechanism
     Waypoints:
-    - {x: 0.41037393, y: 0.6227892}
-    - {x: 0.481006, y: 0.57972044}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5363189, y: 0.6110552}
   - FromNodeId: adv-underforge-mechanism
     ToNodeId: adv-underforge-resolution
     Waypoints:
-    - {x: 0.481006, y: 0.57972044}
-    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.5363189, y: 0.6110552}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.544026, y: 0.6063562}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.5817022, y: 0.58724487}
   - FromNodeId: adv-underforge-resolution
     ToNodeId: shrine
     Waypoints:
-    - {x: 0.56391656, y: 0.5710677}
+    - {x: 0.5817022, y: 0.58724487}
+    - {x: 0.56710505, y: 0.59413505}
+    - {x: 0.55737364, y: 0.59872854}
+    - {x: 0.5536663, y: 0.6004785}
+    - {x: 0.544026, y: 0.6063562}
+    - {x: 0.5281615, y: 0.6160287}
+    - {x: 0.5201606, y: 0.61739916}
+    - {x: 0.47927737, y: 0.6244019}
+    - {x: 0.46321356, y: 0.62671465}
+    - {x: 0.44884723, y: 0.628783}
+    - {x: 0.43358126, y: 0.63098085}
+    - {x: 0.38257173, y: 0.63755983}
+    - {x: 0.37817582, y: 0.63990366}
+    - {x: 0.36238045, y: 0.6483254}
+    - {x: 0.36213356, y: 0.6485606}
+    - {x: 0.34856537, y: 0.6614832}
+    - {x: 0.35549676, y: 0.6751367}
+    - {x: 0.35706696, y: 0.6782297}
+    - {x: 0.38363442, y: 0.6901914}
+    - {x: 0.4218916, y: 0.70035887}
+    - {x: 0.46050304, y: 0.7101376}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
     - {x: 0.57753754, y: 0.81806135}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-trace
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.52930725, y: 0.9266557}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
   - FromNodeId: lorekeeper
     ToNodeId: adv-legendary-invitation
     Waypoints:
     - {x: 0.72632337, y: 0.53745687}
-    - {x: 0.66458905, y: 0.5269933}
+    - {x: 0.7343252, y: 0.5400718}
+    - {x: 0.75123155, y: 0.5462565}
+    - {x: 0.7555792, y: 0.5478469}
+    - {x: 0.732212, y: 0.551457}
+    - {x: 0.70384455, y: 0.5558396}
+    - {x: 0.7013815, y: 0.5562201}
+    - {x: 0.6760268, y: 0.5612145}
+    - {x: 0.6621442, y: 0.5639491}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-resolution
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.5246757, y: 0.85349596}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
   - FromNodeId: guardian
     ToNodeId: adv-champion-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.49858642, y: 0.9703289}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
   - FromNodeId: adv-champion-camp
     ToNodeId: adv-champion
     Waypoints:
-    - {x: 0.49858642, y: 0.9703289}
-    - {x: 0.54554075, y: 0.97337943}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.56314737, y: 0.867617}
   - FromNodeId: guardian
     ToNodeId: adv-elite-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.51679534, y: 0.9022917}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
   - FromNodeId: adv-elite-camp
     ToNodeId: adv-elite
     Waypoints:
-    - {x: 0.51679534, y: 0.9022917}
-    - {x: 0.572085, y: 0.9543179}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.57387525, y: 0.86206794}
   - FromNodeId: guardian
     ToNodeId: adv-legendary-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.50738835, y: 0.8424646}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
   - FromNodeId: adv-legendary-camp
     ToNodeId: adv-legendary
     Waypoints:
-    - {x: 0.50738835, y: 0.8424646}
-    - {x: 0.5676963, y: 0.87469804}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.6049559, y: 0.8519051}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-05-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.49983236, y: 0.9271315}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.52172506, y: 0.7237756}
   - FromNodeId: adv-concord-tower-05-camp
     ToNodeId: adv-concord-tower-05
     Waypoints:
-    - {x: 0.49983236, y: 0.9271315}
-    - {x: 0.5671209, y: 0.975}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6188792, y: 0.8493698}
   - FromNodeId: guardian
     ToNodeId: adv-concord-tower-15-camp
     Waypoints:
     - {x: 0.5727949, y: 0.9019139}
-    - {x: 0.51705486, y: 0.9548093}
+    - {x: 0.5430393, y: 0.8953349}
+    - {x: 0.5281615, y: 0.888756}
+    - {x: 0.5462274, y: 0.87978464}
+    - {x: 0.56314737, y: 0.867617}
+    - {x: 0.565356, y: 0.8660287}
+    - {x: 0.57387525, y: 0.86206794}
+    - {x: 0.5897981, y: 0.85466504}
+    - {x: 0.5910326, y: 0.8544403}
+    - {x: 0.6049559, y: 0.8519051}
+    - {x: 0.6188792, y: 0.8493698}
+    - {x: 0.62592983, y: 0.84808606}
+    - {x: 0.6308896, y: 0.84513056}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.46050304, y: 0.7101376}
   - FromNodeId: adv-concord-tower-15-camp
     ToNodeId: adv-concord-tower-15
     Waypoints:
-    - {x: 0.51705486, y: 0.9548093}
-    - {x: 0.59989053, y: 0.94310015}
+    - {x: 0.46050304, y: 0.7101376}
+    - {x: 0.46439958, y: 0.7111244}
+    - {x: 0.47401956, y: 0.71329004}
+    - {x: 0.5069075, y: 0.7206938}
+    - {x: 0.52172506, y: 0.7237756}
+    - {x: 0.55579174, y: 0.73086125}
+    - {x: 0.58297247, y: 0.73736256}
+    - {x: 0.5982997, y: 0.7410287}
+    - {x: 0.6032254, y: 0.74212474}
+    - {x: 0.64399576, y: 0.75119615}
+    - {x: 0.6567481, y: 0.76555026}
+    - {x: 0.6520113, y: 0.767683}
+    - {x: 0.6408771, y: 0.772696}
+    - {x: 0.6354942, y: 0.77511966}
+    - {x: 0.5897981, y: 0.78169864}
+    - {x: 0.58702296, y: 0.78229934}
+    - {x: 0.5537524, y: 0.7895011}
+    - {x: 0.54835284, y: 0.79066986}
+    - {x: 0.5281615, y: 0.80083734}
+    - {x: 0.544102, y: 0.81100476}
+    - {x: 0.550836, y: 0.812426}
+    - {x: 0.57753754, y: 0.8180613}
+    - {x: 0.58660996, y: 0.8199761}
+    - {x: 0.6269926, y: 0.8283493}
+    - {x: 0.6419071, y: 0.8362185}
+    - {x: 0.64399576, y: 0.83732057}
+    - {x: 0.6308896, y: 0.84513056}
   AdventureChapter: The Current We Share
   EstimatedMinHours: 6
   EstimatedMaxHours: 8
