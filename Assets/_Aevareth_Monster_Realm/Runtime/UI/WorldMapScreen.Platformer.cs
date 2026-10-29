@@ -1,0 +1,46 @@
+﻿using System;
+using UnityEngine;
+
+namespace Aevareth.UI
+{
+    public sealed partial class WorldMapScreen
+    {
+        /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
+        public bool TryEnterPlatformerLocation(string locationId)
+        {
+            if (_isLoading || IsTravelling || _session == null || _currentMap == null || IsModalOpen ||
+                (Application.isPlaying && _lastNodeCommandFrame == Time.frameCount)) return false;
+            var node = FindNode(locationId);
+            if (node == null) { ShowFeedback("This location is unavailable."); return false; }
+            try
+            {
+                var previous = _session.GetCurrentNode(_currentMap);
+                if (!_session.CanTravelTo(_currentMap, node, out string reason))
+                {
+                    ShowFeedback(reason);
+                    return false;
+                }
+                bool arrived = previous != node;
+                if (arrived)
+                {
+                    if (!_session.TryBeginTravel(_currentMap, node.Id) || !_session.ArriveAtNode())
+                    {
+                        ShowFeedback(_session.LastError);
+                        return false;
+                    }
+                    CancelFocus();
+                    if (previous != null) _encounterSeeds.Remove(_currentMap.Id + "/" + previous.Id);
+                    RefreshPresentation();
+                }
+                if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
+                DispatchNode(node, arrived);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                ShowFeedback("This location could not open: " + exception.Message);
+                return false;
+            }
+        }
+    }
+}

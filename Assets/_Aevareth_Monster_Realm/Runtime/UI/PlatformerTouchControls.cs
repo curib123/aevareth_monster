@@ -6,13 +6,16 @@ namespace Aevareth.UI
     /// <summary>Combines authored touch buttons with keyboard controls.</summary>
     public sealed class PlatformerTouchControls : MonoBehaviour
     {
+        [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private PlatformerMotor _motor;
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
-        private bool _focused = true;
+        private bool _focused = true, _blocked;
+        private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
 
         private void OnEnable()
         {
-            if (_motor != null) _motor.SetInputEnabled(true);
+            _blocked = Blocked;
+            if (_motor != null) _motor.SetInputEnabled(!_blocked);
             if (_jump != null) _jump.Pressed += Jump;
         }
 
@@ -34,6 +37,14 @@ namespace Aevareth.UI
         private void Update()
         {
             if (_motor == null) return;
+            bool blocked = Blocked;
+            if (blocked != _blocked)
+            {
+                _blocked = blocked;
+                if (blocked) ClearButtons();
+                _motor.SetInputEnabled(!blocked);
+            }
+            if (_blocked) return;
             var keyboard = Keyboard.current;
             bool left = _focused && ((_left != null && _left.IsPressed) ||
                 (keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
@@ -44,7 +55,7 @@ namespace Aevareth.UI
                 _motor.RequestJump();
         }
 
-        private void Jump() { if (_focused && _motor != null) _motor.RequestJump(); }
+        private void Jump() { if (_focused && !Blocked && _motor != null) _motor.RequestJump(); }
         private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
     }
 }
