@@ -1,5 +1,110 @@
 # Gameplay, story and exploration audit
 
+## Offline gameplay migration baseline, 2026-10-29 — blocked at M0
+
+This fresh execution uses the downloaded
+`AEVARETH_BULU_STYLE_OFFLINE_MIGRATION_MASTER_SPEC.md`, edition 2.0, as the
+migration contract. The generic Bulu specification is reference material only.
+Local and remote `main` both resolved to
+`b21845bc10772cf3a9008ac3b5141d4eec16dba2`; the incoming worktree was clean.
+The results below supersede historical QA claims for this migration gate.
+**M1–M8 were not started because the native exploration baseline fails.**
+
+### Preservation and exact file scope
+
+All **5,825 tracked starting files** were copied to the external recovery snapshot
+`C:/AevarethOfflineRecovery/2026-10-29-b21845b` and independently copied to
+`C:/AevarethOfflineValidation`, with SHA-256 verification of each destination.
+The latter uses `CodexValidation/AevarethExplorationValidated`; its Library is a
+separate filesystem copy, with no shared cache links. Production player saves
+were not opened, copied, migrated or tested. No production Editor was launched,
+no active scene was controlled, and no branch or worktree was created.
+
+The pre-report production comparison verifies all 5,825 original file hashes.
+Preserved content includes **1,303 canonical monster files / 500 PNGs**, all
+**2,759 metadata GUIDs**, **120 skill prefabs**, **50 species**, **10 map assets /
+1,337 nodes**, all original content/flags/IDs, Resources keys and seven enabled
+scene paths/GUIDs/indices. No duplicate GUIDs were found. All **1,397 LFS objects**
+match their actual SHA-256 identities. Save formats remain world **13**, profile
+**3**, and battle checkpoints **v1/v2**. No gameplay, combat, capture, economy,
+collection, recovery, orientation, package, signing or save rule changed.
+
+Modified tracked files: this QA record and
+`Assets/_Aevareth_Monster_Realm/Docs/UnityProjectContext.md` only. Added/retired
+tracked files: **none**. Runtime/editor/test source and serialized production
+assets are unchanged; the source diff for gameplay is empty. The local execution
+plan remains ignored under `docs/gpt-plans/`; raw evidence/helpers remain ignored
+under `Logs/OfflineMigration/2026-10-29/`. No migration code or APK is delivered.
+
+### Fresh tests and reproducible failures
+
+All commands ran against the disposable project, using the complete
+`6000.5.6f1-x86_64/Editor/Unity.exe` installation. Exact argument arrays and logs
+are retained in the named evidence directories.
+
+| Check | Actual result | Evidence under `Logs/OfflineMigration/2026-10-29/` |
+| --- | --- | --- |
+| `python tools/project_structure.py --json` | Pass: 2,759 metadata files, four assemblies, seven scenes, zero errors | `baseline-structure/` |
+| `python -m unittest discover -s tools/tests -v` | **79 passed**, exit 0; pinned existing tooling dependencies supplied through isolated `PYTHONPATH` | `baseline-python/` |
+| Unity `-batchmode --burst-disable-compilation -runTests -testPlatform EditMode` | **1,627 passed / 43 failed / 0 skipped**, exit 2; 1,670 total | `baseline-edit/results.xml`, `receipt.json`, `editor.log` |
+| Full Unity PlayMode attempt | **Canceled** after repeated baseline exploration exceptions; no complete XML/count or full-suite pass claimed | `baseline-play/receipt.json`, `editor.log` |
+| Focused Unity PlayMode: `StoryDialogueFlowTests` and `AdventureFlowTests.PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap` | **10 passed / 1 failed / 0 skipped**, exit 2; 11 total | `baseline-play-focused/results.xml`, `receipt.json`, `editor.log` |
+| Read-only native scene/prefab reference scan | Pass: **8 scenes, 141 prefabs, 30,887 components**, zero reported missing scripts/references, exit 0; this does not test exploration admission | `native-inventory.json`, `native-inventory-command.json`, `native-inventory-editor-final.log` |
+| LFS and production preservation | Pass: 1,397 matching LFS objects; all 5,825 starting hashes unchanged before the two reporting edits | `lfs-hydration.json`, `production-preservation.json`, `baseline.json` |
+
+The extra native inventory helper exists only in the disposable project. Its
+first compilation used an obsolete Unity reference-ID API; it was corrected to
+the installed Editor's entity-ID API and the final scan completed successfully.
+That helper-only compiler error is retained in
+`native-inventory-initial-helper-compile-error.log`, separately from the unchanged
+game's baseline failures. Editor/package/licensing diagnostics remain in the raw
+logs; no zero-warning claim is made. No accepted field screenshot matrix or
+player build artifact was produced by this blocked preflight.
+
+**P0 blocker — insufficient authored exploration markers.** Forty-two EditMode
+failures and the focused native exploration failure report
+`InvalidOperationException: Author enough exploration marker instances for this junction before playing.`
+`AdventureFieldView.BuildStops` presents the current node plus mutually connected
+neighbors; `EnsureStopCapacity` throws when their count exceeds `_stopRoots`.
+The checked-in World Map scene serializes only **one** marker in each bound array,
+and `AdventureFieldBuilder` still authors a one-element array. Every world needs
+**two** markers at arrival, and its largest junction needs **ten**, or **eleven**
+in Astral Reverie. This is a checked-in source/scene mismatch, reproduced before
+any migration edit; it is not inferred from prior documentation. Exact per-world
+counts and stack traces are in `marker-capacity.json` and the native XML/logs.
+
+**Separate baseline inconsistency — tutorial catalog text.**
+`TapDialogueAuthoringTests.MigrationRetainsEveryAuthoredPromptPhaseAndResponseVerbatim`
+fails at `tutorial/1`: `FirstWorldTutorialView.Pages` starts with “Tap a highlighted
+node”, while the authored StoryDialogueCatalog starts with “Press Continue”. The
+test expected 170 characters and found 158. This is the remaining one of 43
+EditMode failures. Original source, resource and failure evidence are preserved.
+
+### Environment limits and next safe action
+
+Several existing scene/content builders only accept
+`C:/Users/studi/aevareth-sigil-validation`; Windows denied creation of
+`C:/Users/studi` on this host. Tests use the short external validation path above;
+no production authoring guard was weakened. No Unity MCP tools were exposed, and
+the available bridge status heartbeat was stale (27 October), so no connected
+Editor/MCP claim is made.
+
+Android build tools are installed, but `adb devices -l` returned no connected
+phone/emulator and no existing APK was available in this checkout. Production
+settings still disable forced Internet permission and default to portrait;
+source inspection found no first-party runtime network API calls. These are
+static observations, not merged-APK permission or airplane-mode acceptance.
+No new APK, installation/upgrade, process-kill recovery, landscape screenshots,
+device audio/performance or full-campaign validation was performed.
+
+The next safe prerequisite is a narrowly scoped isolated authoring repair that
+provides sufficient serialized marker bindings and reconciles the tutorial
+catalog, preserving original scene GUIDs, world graph and story records. Resolve
+the builder validation-path restriction before running guarded scene authors.
+Rerun M0 native exploration, rendering and compatibility checks before starting
+manual Search or any roster/checkpoint migration. The existing baseline failures
+remain unresolved; this record does not certify the starting game as playable.
+
 <!-- game-issues-current:begin -->
 ## Game issue fixes, 2026-10-29
 

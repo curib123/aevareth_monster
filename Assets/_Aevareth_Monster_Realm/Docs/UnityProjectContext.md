@@ -1,5 +1,33 @@
 # Unity project context
 
+## Offline gameplay migration preflight, 2026-10-29
+
+Migration M0 at `b21845bc10772cf3a9008ac3b5141d4eec16dba2` is blocked; no
+Search, roster, battle/checkpoint or release migration has been applied. Fresh
+isolated results: structure passes, Python 79/79, EditMode 1,627/1,670 (43 failed),
+focused PlayMode 10/11 (one failed). The full PlayMode attempt was canceled after
+repeated exploration exceptions and is not a completed suite.
+The read-only native reference scan passes for eight scenes, 141 prefabs and
+30,887 components; valid references do not resolve the functional marker failure.
+
+The saved World Map and AdventureFieldBuilder bind one exploration marker, while
+AdventureFieldView now requires current plus adjacent markers: two at arrival,
+up to eleven at existing junctions. This causes 42 Editor failures and the native
+exploration failure. The other Editor failure is tutorial/1 source/catalog text
+drift. Preserve these as baseline failures; do not start the gameplay migration
+until isolated authoring and native regression checks restore this gate.
+
+All 5,825 tracked inputs have a hash-verified external recovery snapshot; all
+1,303 canonical monster files, original metadata/IDs, scenes, player saves,
+production settings/packages and signing remain unchanged. Validation uses
+`C:/AevarethOfflineValidation` with `CodexValidation/AevarethExplorationValidated`.
+Some older authors require `C:/Users/studi/aevareth-sigil-validation`, whose parent
+cannot be created on this host; their guards were not bypassed. There is no
+connected Android target or verified Unity MCP session. See
+`docs/gameplay-story-audit.md` for the complete current M0 receipt and
+`Logs/OfflineMigration/2026-10-29/` for raw evidence. Historical successful runs
+below do not override this fresh failing baseline.
+
 ## Revised monster artwork framing and dialogue focus, 2026-10-29
 
 Art revisions require updating primary sprite crops and the serialized visible
