@@ -270,6 +270,62 @@ namespace Aevareth.Editor
             view.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Add Ranger Evidence Stop")]
+        public static void AddRangerEvidence()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the ranger evidence.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the ranger evidence.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Ranger Evidence Story") != null || course.transform.Find("Ranger Evidence Checkpoint") != null ||
+                    course.transform.Find("Ranger Evidence Slates") != null)
+                    throw new InvalidOperationException("The ranger evidence already exists; edit it in the Inspector.");
+                var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+                var platform = course.transform.Find("Platform 2").GetComponent<BoxCollider2D>();
+                float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+                CreateRangerEvidence(course, body, ground);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The ranger evidence stop could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateRangerEvidence(GameObject course, Rigidbody2D body, float ground)
+        {
+            const string path = Root + "Art/Worlds/Platformer/ranger-evidence-slates.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The ranger evidence slates are missing.");
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
+                !importer.mipmapEnabled || importer.filterMode != FilterMode.Trilinear || !importer.alphaIsTransparency)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) throw new InvalidOperationException("The ranger evidence slates could not be loaded.");
+            float scale = 1.8f / sprite.bounds.size.y;
+            Scenery("Ranger Evidence Slates", course.transform, sprite,
+                new Vector3(12.1f, ground + sprite.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+            var point = StoryPoint("Ranger Evidence Story", course.transform, body, "trail-keeper-path-brook-1", 11.8f, ground);
+            var checkpoint = new GameObject("Ranger Evidence Checkpoint").transform;
+            checkpoint.SetParent(course.transform, false);
+            checkpoint.localPosition = new Vector3(10.4f, ground + .03f, 0f);
+            ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            points.InsertArrayElementAtIndex(2);
+            points.GetArrayElementAtIndex(2).objectReferenceValue = point;
+            view.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void CreateFeedback(GameObject course)
         {
             var parent = course.transform.Find("Platformer HUD/Safe Controls");
@@ -341,6 +397,7 @@ namespace Aevareth.Editor
             points.GetArrayElementAtIndex(1).objectReferenceValue = keeper;
             view.ApplyModifiedPropertiesWithoutUndo();
             CreateFernbrook(course, body, ground);
+            CreateRangerEvidence(course, body, ground);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)

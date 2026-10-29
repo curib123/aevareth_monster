@@ -66,8 +66,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            Assert.That(points.arraySize, Is.EqualTo(3));
-            var ids = new[] { "arrival", "keeper", "path-brook" };
+            Assert.That(points.arraySize, Is.EqualTo(4));
+            var ids = new[] { "arrival", "keeper", "trail-keeper-path-brook-1", "path-brook" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;
@@ -83,6 +83,16 @@ namespace Aevareth.Tests.EditMode
             var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
             var waymarker = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Fernbrook Waymarker");
             Assert.That(AssetDatabase.GetAssetPath(waymarker.sprite), Does.EndWith("fernbrook-waymarker.png"));
+            var evidence = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Ranger Evidence Slates");
+            Assert.That(AssetDatabase.GetAssetPath(evidence.sprite), Does.EndWith("ranger-evidence-slates.png"));
+            var evidencePoint = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "Ranger Evidence Story");
+            var evidenceTrigger = evidencePoint.GetComponent<BoxCollider2D>();
+            float playerHalfWidth = motor.GetComponent<CapsuleCollider2D>().size.x * .5f;
+            var evidenceCheckpoint = prefab.transform.Find("Ranger Evidence Checkpoint");
+            var keeperCheckpoint = prefab.transform.Find("Keeper Checkpoint");
+            Assert.That(keeperCheckpoint.localPosition.x, Is.LessThan(evidencePoint.transform.localPosition.x - evidenceTrigger.size.x * .5f - playerHalfWidth));
+            Assert.That(evidenceCheckpoint.localPosition.x, Is.LessThan(evidencePoint.transform.localPosition.x - evidenceTrigger.size.x * .5f - playerHalfWidth),
+                "An unfinished interaction must remain ahead of its restored checkpoint.");
             var liraPath = AssetDatabase.GetAssetPath(lira.sprite);
             Assert.That(liraPath, Does.EndWith("lira-platformer.png"));
             var liraImporter = (TextureImporter)AssetImporter.GetAtPath(liraPath);

@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -54,6 +55,38 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.Progress.Coins, Is.EqualTo(coins));
             Assert.That(_session.IsTravelling, Is.False);
             Assert.That(_screen.PendingNode, Is.Null);
+        }
+
+        [Test]
+        public void EvidenceLocationOpensTheAuthoredAdventureDialogue()
+        {
+            var existing = AppRoot.Instance;
+            var appObject = new GameObject("In-memory app root");
+            appObject.SetActive(false);
+            var app = appObject.AddComponent<AppRoot>();
+            typeof(AppRoot).GetField("_world", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(app, _session);
+            var instanceSetter = typeof(AppRoot).GetProperty("Instance").GetSetMethod(true);
+            instanceSetter.Invoke(null, new object[] { app });
+            try
+            {
+                Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+                Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
+                Assert.That(_session.ArriveAtNode(), Is.True);
+                Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(n => n.Id == "keeper")), Is.True);
+                Assert.That(_screen.TryEnterPlatformerLocation("trail-keeper-path-brook-1"), Is.True);
+                var host = _screen.GetComponent<RealmAdventureHost>();
+                Assert.That(host, Is.Not.Null);
+                var activity = (AdventureActivityView)typeof(RealmAdventureHost).GetField("_activity", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);
+                Assert.That(activity.IsOpen, Is.True);
+                Assert.That(activity.ActivityId, Is.EqualTo("verdant-reach-main-1"));
+                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo("trail-keeper-path-brook-1"));
+                activity.Close();
+            }
+            finally
+            {
+                instanceSetter.Invoke(null, new object[] { existing });
+                Object.DestroyImmediate(appObject);
+            }
         }
 
         [Test]

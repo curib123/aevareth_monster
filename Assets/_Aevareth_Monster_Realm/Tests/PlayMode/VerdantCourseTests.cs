@@ -18,6 +18,38 @@ namespace Aevareth.Tests.PlayMode
     public sealed class VerdantCourseTests
     {
         [UnityTest]
+        public IEnumerator RestoresTheRangerEvidenceCheckpointFromAdventureProgress()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var session = new WorldSession();
+            session.SelectMap(map);
+            Assert.That(session.VisitNode(map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+            Assert.That(session.TryBeginTravel(map, "keeper"), Is.True);
+            Assert.That(session.ArriveAtNode(), Is.True);
+            Assert.That(session.CompleteNode(map, map.Nodes.Single(n => n.Id == "keeper")), Is.True);
+            Assert.That(session.TryBeginPlatformerTravel(map, "trail-keeper-path-brook-1"), Is.True);
+            Assert.That(session.ArriveAtNode(), Is.True);
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+            typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, map);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                view.Bind(owner);
+                Assert.That(view.TryRestoreSavedLocation(), Is.True);
+                Assert.That(body.position.x, Is.EqualTo(course.transform.Find("Ranger Evidence Checkpoint").position.x).Within(.01f));
+                Assert.That(session.IsAdventureComplete("verdant-reach-main-1"), Is.False);
+                yield return null;
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+        }
+
+        [UnityTest]
         public IEnumerator ReachingFernbrookCompletesTheExistingStoryStopAndRestoresItsCheckpoint()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
@@ -191,7 +223,7 @@ namespace Aevareth.Tests.PlayMode
                 canvas.scaleFactor = .5f;
                 var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
                     (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
-                    (Height: 960, X: 18f, Name: "fernbrook") };
+                    (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 18f, Name: "fernbrook") };
                 foreach (var shot in shots)
                 {
                     int height = shot.Height;
