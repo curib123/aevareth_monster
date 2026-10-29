@@ -69,7 +69,7 @@ namespace Aevareth.Tests.EditMode
             var parallaxFields = new SerializedObject(parallax);
             Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow.transform));
             var layers = parallaxFields.FindProperty("_layers");
-            Assert.That(layers.arraySize, Is.EqualTo(6));
+            Assert.That(layers.arraySize, Is.EqualTo(8));
             for (int i = 0; i < layers.arraySize; i++)
                 Assert.That(layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue, Is.Not.Null);
             var fields = new SerializedObject(controls);
@@ -96,7 +96,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            Assert.That(points.arraySize, Is.EqualTo(29));
+            Assert.That(points.arraySize, Is.EqualTo(44));
             var ids = new[] { "arrival", "keeper", "trail-keeper-path-brook-1",
                 "adv-verdant-reach-act-ranger-network-witness", "adv-verdant-reach-act-ranger-network-record",
                 "adv-verdant-reach-act-ranger-network-approach", "adv-verdant-reach-act-ranger-network-mechanism",
@@ -110,7 +110,14 @@ namespace Aevareth.Tests.EditMode
                 "adv-verdant-reach-act-willow-refuge-trial-a", "adv-verdant-reach-act-willow-refuge-dispute",
                 "adv-verdant-reach-act-willow-refuge-action", "adv-verdant-reach-act-willow-refuge-balance",
                 "adv-verdant-reach-act-willow-refuge-trial-b-camp", "adv-verdant-reach-act-willow-refuge-trial-b",
-                "adv-verdant-reach-act-willow-refuge-conclusion", "path-brook" };
+                "adv-verdant-reach-act-willow-refuge-conclusion", "path-brook", "trail-wild-meadow-path-brook-1",
+                "wild-meadow", "trail-wild-meadow-path-bridge-1", "adv-verdant-reach-act-hollow-witness-witness",
+                "adv-verdant-reach-act-hollow-witness-record", "adv-verdant-reach-act-hollow-witness-approach",
+                "adv-verdant-reach-act-hollow-witness-mechanism", "adv-verdant-reach-act-hollow-witness-trial-a-camp",
+                "adv-verdant-reach-act-hollow-witness-trial-a", "adv-verdant-reach-act-hollow-witness-dispute",
+                "adv-verdant-reach-act-hollow-witness-action", "adv-verdant-reach-act-hollow-witness-balance",
+                "adv-verdant-reach-act-hollow-witness-trial-b-camp", "adv-verdant-reach-act-hollow-witness-trial-b",
+                "adv-verdant-reach-act-hollow-witness-conclusion" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;
@@ -132,6 +139,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(AssetDatabase.GetAssetPath(signal.sprite), Does.EndWith("ranger-signal-post.png"));
             var refuge = prefab.GetComponentsInChildren<SpriteRenderer>(true).First(r => r.name.StartsWith("Willow Refuge"));
             Assert.That(AssetDatabase.GetAssetPath(refuge.sprite), Does.EndWith("willow-refuge.png"));
+            var hollow = prefab.GetComponentsInChildren<SpriteRenderer>(true).First(r => r.name.StartsWith("Hollow Witness"));
+            Assert.That(AssetDatabase.GetAssetPath(hollow.sprite), Does.EndWith("hollow-witness.png"));
             foreach (string trial in new[] { "A", "B" })
             {
                 var shelter = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Ranger Trial " + trial + " Shelter");

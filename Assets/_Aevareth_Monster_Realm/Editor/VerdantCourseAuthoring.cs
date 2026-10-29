@@ -623,6 +623,85 @@ namespace Aevareth.Editor
             parallax.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Extend Verdant Hollow Investigation")]
+        public static void ExtendHollowInvestigation()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the Hollow investigation.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the Hollow investigation.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platform 16") != null || course.transform.Find("Hollow Witness Story") != null)
+                    throw new InvalidOperationException("The Hollow investigation already exists; edit it in the Inspector.");
+                CreateHollowInvestigation(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Hollow investigation could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateHollowInvestigation(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            for (int i = 15; i < 23; i++)
+            {
+                var next = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, course.scene);
+                next.name = "Platform " + (i + 1);
+                next.transform.SetParent(course.transform, false);
+                next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+            }
+            var hollow = ImportWorldDecoration("hollow-witness.png");
+            var shelter = ImportWorldDecoration("ranger-camp.png");
+            var marker = ImportWorldDecoration("ranger-trial-marker.png");
+            string[] names = { "Meadow Shelter", "Emerald Falls", "Woodland Mechanism", "Hollow Witness", "Hollow Record", "Hollow Approach", "Hollow Mechanism", "Hollow Trial A Camp", "Hollow Trial A", "Hollow Dispute", "Hollow Action", "Hollow Balance", "Hollow Trial B Camp", "Hollow Trial B", "Hollow Conclusion" };
+            string[] ids = { "trail-wild-meadow-path-brook-1", "wild-meadow", "trail-wild-meadow-path-bridge-1", "adv-verdant-reach-act-hollow-witness-witness", "adv-verdant-reach-act-hollow-witness-record", "adv-verdant-reach-act-hollow-witness-approach", "adv-verdant-reach-act-hollow-witness-mechanism", "adv-verdant-reach-act-hollow-witness-trial-a-camp", "adv-verdant-reach-act-hollow-witness-trial-a", "adv-verdant-reach-act-hollow-witness-dispute", "adv-verdant-reach-act-hollow-witness-action", "adv-verdant-reach-act-hollow-witness-balance", "adv-verdant-reach-act-hollow-witness-trial-b-camp", "adv-verdant-reach-act-hollow-witness-trial-b", "adv-verdant-reach-act-hollow-witness-conclusion" };
+            float[] positions = { 140.4f, 144.2f, 149.9f, 153.7f, 159.4f, 163.2f, 168.9f, 172.7f, 178.4f, 182.2f, 187.9f, 191.7f, 197.4f, 201.2f, 206.9f };
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            for (int i = 0; i < names.Length; i++)
+            {
+                var point = StoryPoint(names[i] + " Story", course.transform, body, ids[i], positions[i], ground);
+                var checkpoint = new GameObject(names[i] + " Checkpoint").transform;
+                checkpoint.SetParent(course.transform, false);
+                checkpoint.localPosition = new Vector3(positions[i] - 1.3f, ground + .03f, 0f);
+                ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+                points.InsertArrayElementAtIndex(points.arraySize);
+                points.GetArrayElementAtIndex(points.arraySize - 1).objectReferenceValue = point;
+                Sprite art = i == 3 || i == 6 || i == 14 ? hollow : i == 0 || i == 7 || i == 12 ? shelter : i == 8 || i == 13 ? marker : null;
+                if (art != null)
+                {
+                    float scale = (art == hollow ? 2.4f : 1.8f) / art.bounds.size.y;
+                    Scenery((art == hollow ? "Hollow Witness " : "Hollow Landmark ") + names[i], course.transform, art,
+                        new Vector3(positions[i] + .5f, ground + art.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+                }
+            }
+            view.ApplyModifiedPropertiesWithoutUndo();
+            var map = Required<Aevareth.Adventure.MapDefinition>("Data/Adventure/Maps/verdant-reach.asset");
+            var meadow = Array.Find(map.Nodes, node => node != null && node.Id == "wild-meadow");
+            if (meadow?.WildPool == null || meadow.WildPool.Length == 0 || meadow.WildPool[0]?.Front == null)
+                throw new InvalidOperationException("The Emerald Falls monster artwork is missing.");
+            var monster = meadow.WildPool[0].Front;
+            float monsterScale = 1.6f / monster.bounds.size.y;
+            Scenery("Emerald Falls Companion", course.transform, monster,
+                new Vector3(144.8f, ground + monster.bounds.extents.y * monsterScale, 0f),
+                new Vector3(monsterScale, monsterScale, 1f), 3);
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax = 213.1f; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+            var parallax = new SerializedObject(course.GetComponent<PlatformerParallax>());
+            var layers = parallax.FindProperty("_layers");
+            AddMirroredLayer(course, layers, "Forest Canopy", "Forest Canopy Extension 4", 4f, false, new Vector2(.3f, .15f), 10);
+            AddMirroredLayer(course, layers, "Forest Canopy", "Forest Canopy Extension 5", 5f, true, new Vector2(.3f, .15f), 10);
+            parallax.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void MoveStoryPoint(GameObject course, string name, float x)
         {
             var point = course.transform.Find(name);
@@ -732,6 +811,7 @@ namespace Aevareth.Editor
             CreateRangerInvestigation(course);
             CreateRangerTrials(course);
             CreateWillowRefuge(course);
+            CreateHollowInvestigation(course);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)
