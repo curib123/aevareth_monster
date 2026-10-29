@@ -10,32 +10,31 @@ namespace Aevareth.UI
     [ExecuteAlways, DisallowMultipleComponent]
     public sealed class AevarethSettingsPanel : MonoBehaviour, ICancelHandler
     {
-        private HomeScreen _home;
-        private AevarethUiTheme _theme;
-        private AevarethUiAudio _audio;
-        private AevarethModal _modal;
-        private RectTransform _overlay;
-        private RectTransform _safeRoot;
-        private RectTransform _frame;
+        [SerializeField] private HomeScreen _home;
+        [SerializeField] private AevarethUiTheme _theme;
+        [SerializeField] private AevarethUiAudio _audio;
+        [SerializeField] private AevarethModal _modal;
+        [SerializeField] private RectTransform _overlay;
+        [SerializeField] private RectTransform _safeRoot;
+        [SerializeField] private RectTransform _frame;
         private Vector2 _lastSafeSize;
-        private GameObject _settingsPage;
-        private GameObject _helpPage;
-        private Button _launch;
-        private Button _help;
-        private Button _helpBack;
-        private Button _close;
-        private Button _returnTitle;
-        private Toggle _mute;
-        private Toggle _motion;
-        private Toggle _flash;
-        private Slider _volume;
-        private Text _volumeLabel;
-        private Text _title;
-        private Text _eyebrow;
-        private Text _profileSummary;
-        private Font _font;
+        [SerializeField] private GameObject _settingsPage;
+        [SerializeField] private GameObject _helpPage;
+        [SerializeField] private Button _launch;
+        [SerializeField] private Button _help;
+        [SerializeField] private Button _helpBack;
+        [SerializeField] private Button _close;
+        [SerializeField] private Button _returnTitle;
+        [SerializeField] private Toggle _mute;
+        [SerializeField] private Toggle _motion;
+        [SerializeField] private Toggle _flash;
+        [SerializeField] private Slider _volume;
+        [SerializeField] private Text _volumeLabel;
+        [SerializeField] private Text _title;
+        [SerializeField] private Text _eyebrow;
+        [SerializeField] private Text _profileSummary;
+        [SerializeField] private Font _font;
         private bool _showingHelp;
-        private bool _ownsLaunch;
         private int _openedFrame = -1;
         private int _cancelFrame = -1;
 
@@ -46,12 +45,20 @@ namespace Aevareth.UI
         {
             CloseInternal(false);
             Unbind();
-            if (_home != null && _home != home) DestroyOwnedUi();
+
             _home = home;
             _theme = theme;
             _audio = audio;
             if (_home == null) return;
-            if (_overlay == null && !Build()) return;
+            if (_overlay == null)
+            {
+                if (Application.isPlaying) return;
+#if UNITY_EDITOR
+                if (!BindAuthoredUi() && !Build()) return;
+#else
+                return;
+#endif
+            }
             if (isActiveAndEnabled) Bind();
             RefreshPreferences();
             RefreshLaunch();
@@ -86,6 +93,11 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            if (_home != null)
+            {
+                _audio = AevarethUiRuntime.Audio;
+                if (_theme == null) _theme = AevarethUiRuntime.ResolveTheme();
+            }
             Bind();
             RefreshLaunch();
         }
@@ -101,7 +113,6 @@ namespace Aevareth.UI
         {
             Unbind();
             CloseInternal(false);
-            DestroyOwnedUi();
         }
 
         private void LateUpdate()
@@ -282,6 +293,45 @@ namespace Aevareth.UI
             if (_volume != null) _volume.onValueChanged.RemoveListener(SetVolume);
         }
 
+        public void Author(HomeScreen home, AevarethUiTheme theme)
+        {
+            if (Application.isPlaying) return;
+#if UNITY_EDITOR
+            Configure(home, theme, null);
+#endif
+        }
+
+#if UNITY_EDITOR
+        private bool BindAuthoredUi()
+        {
+            _overlay = FindAuthored<RectTransform>("Presentation Settings Overlay");
+            if (_overlay == null) return false;
+            _safeRoot = FindAuthored<RectTransform>("Settings Safe Area");
+            _frame = FindAuthored<RectTransform>("Settings Portrait Frame");
+            _modal = _overlay.GetComponent<AevarethModal>();
+            _settingsPage = FindAuthored<RectTransform>("Preferences")?.gameObject;
+            _helpPage = FindAuthored<RectTransform>("Help")?.gameObject;
+            _launch = FindAuthored<Button>("PresentationSettingsButton");
+            _help = FindAuthored<Button>("SettingsHelpButton");
+            _helpBack = FindAuthored<Button>("SettingsHelpBackButton");
+            _close = FindAuthored<Button>("SettingsCloseButton");
+            _returnTitle = FindAuthored<Button>("SettingsReturnToTitleButton");
+            _mute = FindAuthored<Toggle>("Mute Sound");
+            _motion = FindAuthored<Toggle>("Reduce Motion");
+            _flash = FindAuthored<Toggle>("Reduce Flashes");
+            _volume = FindAuthored<Slider>("UI Volume");
+            _volumeLabel = FindAuthored<Text>("UI Volume Label");
+            _title = FindAuthored<Text>("Settings Title");
+            _eyebrow = FindAuthored<Text>("Settings Eyebrow");
+            _profileSummary = FindAuthored<Text>("Settings Introduction");
+            return true;
+        }
+        private T FindAuthored<T>(string objectName) where T : Component
+        {
+            foreach (var item in _home.GetComponentsInChildren<T>(true)) if (item.name == objectName) return item;
+            return null;
+        }
+
         private bool Build()
         {
             RectTransform footer = null;
@@ -306,7 +356,6 @@ namespace Aevareth.UI
             }
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Button authoredLaunch = hubSlot != null ? hubSlot.GetComponentInChildren<Button>(true) : null;
-            _ownsLaunch = authoredLaunch == null;
             _launch = authoredLaunch != null ? authoredLaunch : MakeButton("PresentationSettingsButton", hubSlot != null ? hubSlot : footer, "SETTINGS", 0f, 0f, hubSlot != null ? 1f : 0f, hubSlot != null ? 1f : 0f, false, CaptionSize);
             // SanctuaryScreen owns the footer's three disjoint rows and reapplies this
             // placement on resize. Do not mutate the separately owned status anchors.
@@ -376,6 +425,8 @@ namespace Aevareth.UI
             return true;
         }
 
+#endif
+
         private void ApplyLayout()
         {
             if (_safeRoot == null || _frame == null) return;
@@ -388,6 +439,7 @@ namespace Aevareth.UI
             _lastSafeSize = size;
         }
 
+#if UNITY_EDITOR
         private Toggle MakeToggle(string name, Transform parent, string caption, float bottom, float top)
         {
             RectTransform rect = Rect(name, parent, 0.08f, bottom, 0.92f, top);
@@ -451,7 +503,7 @@ namespace Aevareth.UI
             var feedback = rect.gameObject.AddComponent<AevarethButtonFeedback>();
             // Open/Close also serve Cancel and API calls, and own their single sound cue.
             bool ownsCue = name == "SettingsCloseButton" || name == "PresentationSettingsButton";
-            feedback.Configure(_theme, ownsCue ? null : _audio, name == "SettingsCloseButton" ? "ui_cancel" : "ui_click");
+            feedback.Configure(_theme, _audio, ownsCue ? null : "ui_click");
             return button;
         }
 
@@ -491,6 +543,8 @@ namespace Aevareth.UI
             return rect;
         }
 
+#endif
+
         private static void SetNavigation(params Selectable[] controls)
         {
             for (int i = 0; i < controls.Length; i++)
@@ -518,23 +572,6 @@ namespace Aevareth.UI
         {
             if (control != null && control.IsActive() && control.IsInteractable() && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(control.gameObject);
-        }
-
-        private void DestroyOwnedUi()
-        {
-            if (_overlay != null) DestroyOwnedObject(_overlay.gameObject);
-            if (_launch != null && _ownsLaunch) DestroyOwnedObject(_launch.gameObject);
-            _overlay = _safeRoot = _frame = null;
-            _modal = null;
-            _launch = null;
-            _returnTitle = null;
-            _ownsLaunch = false;
-        }
-
-        private static void DestroyOwnedObject(Object value)
-        {
-            if (Application.isPlaying) Destroy(value);
-            else DestroyImmediate(value);
         }
 
         private Color SurfaceColor => _theme != null ? _theme.Surface : new Color32(0x14, 0x24, 0x3A, 0xFF);

@@ -302,7 +302,7 @@ namespace Aevareth.UI
             BattleSkill pending = string.IsNullOrEmpty(_pendingSkillId) ? null : BattleSkills.Find(_pendingSkillId);
             _equipmentHint.text = pending != null ? "Selected: " + pending.DisplayName + " · choose a slot below" :
                 "YOUR FOUR MOVES · CHOOSE A LEARNED MOVE BELOW";
-            if (_equipmentBanner != null) _equipmentBanner.color = pending != null ? new Color(.18f, .16f, .10f) : new Color(.055f, .085f, .12f);
+            if (_equipmentBanner != null && !_commercePresentation) _equipmentBanner.color = pending != null ? new Color(.18f, .16f, .10f) : new Color(.055f, .085f, .12f);
             for (int i = 0; i < _slotButtons.Length; i++)
             {
                 BattleSkill move = i < equipped.Count ? equipped[i] : null;

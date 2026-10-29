@@ -192,6 +192,7 @@ namespace Aevareth.Editor
                 Set(cinematic, "_muteLabel", muteLabel);
                 Set(cinematic, "_motionLabel", motionLabel);
                 cinematic.ApplyModifiedPropertiesWithoutUndo();
+                cinematicPlayer.AuthorVoices();
 
                 Surface("Player Status Panel", content, 388, 706, 670, 120);
                 Text playerName = BattleLabel("PlayerName", content,
@@ -302,6 +303,7 @@ namespace Aevareth.Editor
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EventSystem events = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;
+                EditorFirstHybridAuthoring.AuthorRoot(canvas.gameObject);
                 screen.PreviewBattle(map, enemy, player, true);
                 canvas.GetComponent<PortraitFrame>().ApplyLayout();
                 Canvas.ForceUpdateCanvases();

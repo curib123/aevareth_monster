@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Aevareth.UI
 {
@@ -10,8 +9,10 @@ namespace Aevareth.UI
         public const string ThemeResource = "Aevareth/UI/AevarethUiTheme";
         public static AevarethUiTheme Theme { get; private set; }
         private static AevarethUiRuntime _instance;
-        private AevarethUiAudio _audio;
-        private NonSkillSfxPlayer _sfx;
+        public static AevarethUiAudio Audio => _instance != null ? _instance._audio : null;
+        public const string PresentationResource = "Aevareth/UI/PresentationRuntime";
+        [SerializeField] private AevarethUiAudio _audio;
+        [SerializeField] private NonSkillSfxPlayer _sfx;
         private bool _paused,_unfocused,_appliedMute;
         private float _listenerLevel;
 
@@ -41,7 +42,9 @@ namespace Aevareth.UI
         {
             if (_instance != null) return;
             Theme = Resources.Load<AevarethUiTheme>(ThemeResource);
-            new GameObject("Aevareth UI Presentation", typeof(AevarethUiRuntime));
+            var prefab = Resources.Load<AevarethUiRuntime>(PresentationResource);
+            if (prefab == null) { Debug.LogError("Missing authored presentation runtime prefab."); return; }
+            Instantiate(prefab);
         }
 
         private void Awake()
@@ -50,28 +53,10 @@ namespace Aevareth.UI
             _instance = this;
             _listenerLevel=AudioListener.volume;RefreshAudioPreferences();
             DontDestroyOnLoad(gameObject);
-            _audio = gameObject.AddComponent<AevarethUiAudio>();
-            _audio.Configure(Theme);
-            _sfx = gameObject.AddComponent<NonSkillSfxPlayer>(); _sfx.Configure();
-            gameObject.AddComponent<AevarethAudioDirector>();
+            if (Theme == null) Theme = ResolveTheme();
+            _audio?.Configure(Theme);
+            _sfx?.Configure();
             AevarethUiPreferences.Changed += RefreshAudioPreferences;
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-        {
-            if (!IsGameScreen(scene.name) || Theme == null) return;
-            foreach (GameObject root in scene.GetRootGameObjects())
-            {
-                AevarethUiSkin.Apply(root.transform, Theme, _audio);
-                if (scene.name != "Home") continue;
-                foreach (HomeScreen home in root.GetComponentsInChildren<HomeScreen>(true))
-                {
-                    var settings = home.GetComponent<AevarethSettingsPanel>();
-                    if (settings == null) settings = home.gameObject.AddComponent<AevarethSettingsPanel>();
-                    settings.Configure(home, Theme, _audio);
-                }
-            }
         }
 
         public static bool IsGameScreen(string name) => name == "Onboarding" || name == "Character Creation" ||
@@ -91,7 +76,6 @@ namespace Aevareth.UI
 
         private void OnDestroy()
         {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
             AevarethUiPreferences.Changed -= RefreshAudioPreferences;
             if (_instance == this) { AudioListener.volume=_listenerLevel;_instance = null; Theme = null; }
         }

@@ -8,7 +8,7 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class AevarethAudioDirector : MonoBehaviour
     {
-        private readonly AudioSource[] _voices = new AudioSource[2];
+        [SerializeField] private AudioSource[] _voices = new AudioSource[2];
         private readonly string[] _voiceIds = new string[2];
         private readonly float[] _weights = new float[2];
         private readonly float[] _fromWeights = new float[2];
@@ -29,15 +29,6 @@ namespace Aevareth.UI
 
         private void Awake()
         {
-            for (int i = 0; i < _voices.Length; i++)
-            {
-                // Child ownership keeps these sources separate from existing UI/skill voices.
-                var voice = new GameObject(i == 0 ? "Music A" : "Music B");
-                voice.transform.SetParent(transform, false);
-                _voices[i] = voice.AddComponent<AudioSource>();
-                _voices[i].playOnAwake = false; _voices[i].spatialBlend = 0f;
-                _voices[i].priority = 128; _voices[i].volume = 0f;
-            }
             _catalog = GameMusicCatalog.Load();
             _resolver = new MusicContextResolver();
             RefreshPreferences();
@@ -280,7 +271,7 @@ namespace Aevareth.UI
         private void OnDestroy()
         {
             _catalog?.Dispose();
-            foreach (var voice in _voices) if (voice != null) Destroy(voice.gameObject);
+
         }
     }
 }

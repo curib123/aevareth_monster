@@ -242,7 +242,7 @@ namespace Aevareth.UI
                     Place(skills,name,cardWidth*.5f+(i%2)*(cardWidth+gap),cardHeight*.5f+(1-i/2)*(cardHeight+gap),cardWidth,cardHeight);
                 }
             }
-            BattleHudStyle.Apply(root.parent);
+            // Static battle artwork and source hierarchy are baked by the explicit editor author.
             RectTransform result = root.Find("Battle Result Overlay") as RectTransform;
             if (result != null)
             {

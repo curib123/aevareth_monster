@@ -28,8 +28,17 @@ namespace Aevareth.UI
         public static bool Supports(BattleSkill skill) => skill != null &&
             (skill.Kind == SkillKind.Shield || ((skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Debuff) && skill.Status != StatusKind.None));
 
+        public const string FallbackResource = "Aevareth/UI/SkillStatusFallback";
         public static SkillStatusPresentation Create(Transform parent, BattleSkill source, Color accent)
         {
+            if(Application.isPlaying)
+            {
+                var prefab=Resources.Load<SkillStatusPresentation>(FallbackResource);
+                if(prefab==null)return null;
+                var instance=Instantiate(prefab,parent,false);
+                instance.ConfigureDesign(source,accent,instance._counter);return instance;
+            }
+#if UNITY_EDITOR
             var root = new GameObject("Persistent Skill Status", typeof(RectTransform), typeof(CanvasRenderer), typeof(SkillStatusPresentation));
             root.layer = parent.gameObject.layer; root.transform.SetParent(parent, false);
             var view = root.GetComponent<SkillStatusPresentation>();
@@ -44,6 +53,9 @@ namespace Aevareth.UI
             text.rectTransform.sizeDelta = new Vector2(96, 28);
             view.ConfigureDesign(source, accent, text); root.SetActive(false);
             return view;
+#else
+            return null;
+#endif
         }
 
         /// <summary>Author this on an inactive child of each supporting skill prefab; cast instances keep it dormant.</summary>

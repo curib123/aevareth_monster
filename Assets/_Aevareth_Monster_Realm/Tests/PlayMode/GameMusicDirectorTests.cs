@@ -27,6 +27,13 @@ namespace Aevareth.Tests.PlayMode
             _volume = PlayerPrefs.GetFloat(AevarethUiPreferences.MusicVolumeKey);
             _host = new GameObject("Isolated music fixture");
             _director = _host.AddComponent<AevarethAudioDirector>();
+            var authoredVoices = new AudioSource[2];
+            for (int voiceIndex = 0; voiceIndex < authoredVoices.Length; voiceIndex++)
+            {
+                authoredVoices[voiceIndex] = new GameObject("Authored test voice " + voiceIndex).AddComponent<AudioSource>();
+                authoredVoices[voiceIndex].transform.SetParent(_host.transform, false); authoredVoices[voiceIndex].playOnAwake = false;
+            }
+            typeof(AevarethAudioDirector).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_director, authoredVoices);
             _director.Configure(GameMusicCatalog.Parse("{\"cues\":[{\"id\":\"first\",\"resource\":\"Aevareth/Audio/Music/first\",\"loop\":true},{\"id\":\"second\",\"resource\":\"Aevareth/Audio/Music/second\",\"loop\":true},{\"id\":\"missing-clip\",\"resource\":\"Aevareth/Audio/Music/does-not-exist\"}]}"), false);
             _first = AudioClip.Create("Synthetic first bed", 48000 * 12, 1, 48000, false);
             _second = AudioClip.Create("Synthetic second bed", 48000 * 12, 1, 48000, false);

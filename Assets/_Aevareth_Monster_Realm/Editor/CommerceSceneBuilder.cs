@@ -90,7 +90,7 @@ namespace Aevareth.Editor
             var buttons=new Button[3];for(int i=0;i<3;i++)buttons[i]=CreateImage("Training Destination "+i,dock,null).gameObject.AddComponent<Button>();
             Array(navigation,"_buttons",buttons);Set(navigation,"_home",home);Set(navigation,"_worldMap",world);Set(navigation,"_training",view);
             var codex=home!=null?Read<MonsterCodexView>(home,"_codexView"):Read<MonsterCodexView>(world,"_gildedCodex");Set(navigation,"_codex",codex);
-            var collection=home!=null?home.CollectionView:Read<CompanionCollectionView>(world,"_collectionView");Set(navigation,"_collection",collection);Flag(navigation,"_ownsActions",true);GildedChromeBuilder.Dock(navigation,0,world);Set(view,"_commerceDock",dock);
+            var collection=home!=null?home.CollectionView:Read<CompanionCollectionView>(world,"_collectionView");Set(navigation,"_collection",collection);Flag(navigation,"_ownsActions",true);GildedChromeBuilder.Dock(navigation,0,world);Set(view,"_commerceDock",dock);view.AuthorCommercePresentation();
         }
         private static void WireHeader(CelestialHeader header,CommerceHost host,WorldMapScreen world)
         {
@@ -111,7 +111,7 @@ namespace Aevareth.Editor
         {
             var owner=canvas.GetComponent<BattleScreen>();var content=(RectTransform)canvas.transform.Find("Portrait Content");var old=content.Find("BattleItemsButton");if(old!=null)Object.DestroyImmediate(old.gameObject);
             var button=CommerceUi.Button("BattleItemsButton",content,"Items",theme,.35f,.04f,.65f,.12f,null,true,32);
-            Set(owner,"_itemButton",button);Set(canvas.GetComponentInChildren<BattleSkillPanel>(true),"_itemButton",button);var view=canvas.GetComponent<BattleItemView>()??canvas.gameObject.AddComponent<BattleItemView>();Set(view,"_owner",owner);Set(view,"_launcher",button);Set(view,"_content",content);Set(view,"_theme",theme);Set(view,"_catalog",catalog);
+            Set(owner,"_itemButton",button);Set(canvas.GetComponentInChildren<BattleSkillPanel>(true),"_itemButton",button);var view=canvas.GetComponent<BattleItemView>()??canvas.gameObject.AddComponent<BattleItemView>();Set(view,"_owner",owner);Set(view,"_launcher",button);Set(view,"_content",content);Set(view,"_theme",theme);Set(view,"_catalog",catalog);view.Author();
             canvas.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();
         }
         private static void UpgradeStarter(Canvas canvas)

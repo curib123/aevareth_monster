@@ -9322,6 +9322,7 @@ RectTransform:
   - {fileID: 1119491017}
   - {fileID: 1709890184}
   - {fileID: 1123291478}
+  - {fileID: 1780696995}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9380,6 +9381,7 @@ MonoBehaviour:
   _nameInput: {fileID: 1386301707}
   _ageInput: {fileID: 1134814173}
   _companionCarousel: {fileID: 0}
+  _carouselHint: {fileID: 0}
   _nextScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Starter Selection/Starter
     Selection.unity
   _backScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Onboarding/Onboarding.unity
@@ -11387,6 +11389,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1732164256}
   m_CullTransparentMesh: 1
+--- !u!1 &1780696994
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1780696995}
+  m_Layer: 0
+  m_Name: __EditorFirstSkinAuthored
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1780696995
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780696994}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1454128618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1835026524
 GameObject:
   m_ObjectHideFlags: 0

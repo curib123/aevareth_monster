@@ -79,7 +79,7 @@ namespace Aevareth.UI
             // Native Button checks interactable before invoking its event. An earlier command
             // listener may disable the control, so do not suppress that accepted click's audio.
             if (!isActiveAndEnabled || _button == null || !_button.IsActive()) return;
-            if (_audio != null) _audio.Play(_cue);
+            (_audio != null ? _audio : AevarethUiRuntime.Audio)?.Play(_cue);
             StopMotion();
             if (!OwnsScale || AevarethUiPreferences.ReducedMotion)
             {

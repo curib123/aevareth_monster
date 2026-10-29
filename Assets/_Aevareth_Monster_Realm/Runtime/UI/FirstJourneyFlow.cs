@@ -24,9 +24,9 @@ namespace Aevareth.UI
             var prefab=Resources.Load<GameObject>("Aevareth/UI/FirstJourneyExperience");
             if(prefab==null||prefab.GetComponent<FirstJourneyFlow>()==null)
             {Debug.LogError("The first-journey presentation resource is missing. Progress has not advanced.",owner);return null;}
-            var flow=Instantiate(prefab).GetComponent<FirstJourneyFlow>();flow._owner=owner;flow._root=root;
-            flow._gameplayGate=owner.GetComponent<CanvasGroup>();
-            if(flow._gameplayGate==null)flow._gameplayGate=owner.gameObject.AddComponent<CanvasGroup>();
+            var gate=owner.GetComponent<CanvasGroup>();
+            if(gate==null){Debug.LogError("The first-journey gameplay gate must be authored. Progress has not advanced.",owner);return null;}
+            var flow=Instantiate(prefab).GetComponent<FirstJourneyFlow>();flow._owner=owner;flow._root=root;flow._gameplayGate=gate;
             flow._previousInteraction=flow._gameplayGate.interactable;flow._previousRaycasts=flow._gameplayGate.blocksRaycasts;
             flow._gameplayGate.interactable=flow._gameplayGate.blocksRaycasts=false;flow.IsBlocking=true;
             owner.PrepareFirstJourneyPresentation();flow._begin=flow.StartCoroutine(flow.BeginWhenReady());return flow;

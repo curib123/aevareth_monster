@@ -9,9 +9,11 @@ namespace Aevareth.UI
     /// <summary>Native safe portrait sheet with focus containment and one-frame cancel protection.</summary>
     public sealed class RealmPanel:MonoBehaviour,ICancelHandler
     {
-        private RectTransform _overlay,_frame;
+        [SerializeField] private RectTransform _overlay,_frame;
+        [SerializeField] private RectTransform _body;
+        [SerializeField] private Text _title;
         private Canvas _canvas;
-        private Button _close;
+        [SerializeField] private Button _close;
         private GameObject _returnFocus;
         private Action _closed;
         private int _openedFrame,_cancelFrame=-1;
@@ -23,24 +25,33 @@ namespace Aevareth.UI
         private GameObject _lastFocus;
         private bool _hasLayout;
         private float _maximumLogicalHeight;
-        public RectTransform Body {get;private set;}
+        public RectTransform Body => _body;
         public bool IsOpen=>_overlay!=null&&_overlay.gameObject.activeSelf;
         public void Open(string title,CommerceUiTheme theme,Action closed)
         {
             _canvas=GetComponentInParent<Canvas>();_closed=closed;_backHandler=null;_cancelFrame=-1;_lastFocus=null;
             if(!IsOpen)_returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
-            if(_overlay==null)
-            {
-                _overlay=CommerceUi.Rect("Realm Modal Overlay",transform);var shade=_overlay.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.08f,.08f,.82f);
-                _frame=CommerceUi.Rect("Realm Safe Portrait",_overlay);
-            }
-            _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();CommerceUi.Clear(_frame);_openedFrame=Time.frameCount;
-            CommerceUi.Surface("Realm Parchment",_frame,theme,.025f,.025f,.975f,.975f);
-            CommerceUi.Text("Realm Panel Title",_frame,title,theme,.075f,.885f,.81f,.96f,46,true);
-            _close=CommerceUi.CloseButton("Close Realm Panel",_frame,theme,.82f,.89f,.96f,.97f,Close);
-            Body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);Fit(true);
+#if UNITY_EDITOR
+            if(_overlay==null&&!Application.isPlaying)Author(theme);
+#endif
+            if(_overlay==null)throw new InvalidOperationException("RealmPanel requires its editor-authored hierarchy.");
+            _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();_openedFrame=Time.frameCount;
+            _title.text=title;_close.onClick.RemoveListener(Close);_close.onClick.AddListener(Close);Fit(true);
             AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
         }
+#if UNITY_EDITOR
+        public void Author(CommerceUiTheme theme)
+        {
+            if(_overlay!=null)return;
+            _overlay=CommerceUi.Rect("Realm Modal Overlay",transform);var shade=_overlay.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.08f,.08f,.82f);
+            _frame=CommerceUi.Rect("Realm Safe Portrait",_overlay);
+            CommerceUi.Surface("Realm Parchment",_frame,theme,.025f,.025f,.975f,.975f);
+            _title=CommerceUi.Text("Realm Panel Title",_frame,"",theme,.075f,.885f,.81f,.96f,46,true);
+            _close=CommerceUi.CloseButton("Close Realm Panel",_frame,theme,.82f,.89f,.96f,.97f,null);
+            _body=CommerceUi.Rect("Realm Panel Content",_frame,.06f,.06f,.94f,.885f);
+            _overlay.gameObject.SetActive(false);
+        }
+#endif
         private void OnEnable()=>Canvas.willRenderCanvases+=CheckLayout;
         private void CheckLayout(){if(IsOpen)Fit();}
         public void ApplyLayout()=>Fit(true);

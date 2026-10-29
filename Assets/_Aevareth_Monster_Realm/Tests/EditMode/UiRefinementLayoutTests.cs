@@ -40,7 +40,7 @@ namespace Aevareth.Tests.EditMode
             Canvas.ForceUpdateCanvases();
         }
         static T Read<T>(object value,string name) where T:class=>(T)value.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(value);
-        static Button Named(Transform root,string name)=>root.GetComponentsInChildren<Button>(true).Single(b=>b.name==name);
+        static Button Named(Transform root,string name)=>root.GetComponentsInChildren<Button>().Single(b=>b.name==name);
         WorldSession Session()
         {
             var result=new WorldSession();

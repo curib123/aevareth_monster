@@ -8,7 +8,11 @@ namespace Aevareth.UI
     /// <summary>Read-only authored quest progress with explicit earned postgame commands.</summary>
     public sealed class AdventureJournalView:MonoBehaviour
     {
-        private RealmPanel _panel;
+        [SerializeField] private RealmPanel _panel;
+        [SerializeField] private Text _objective;
+        [SerializeField] private Image _rowTemplate;
+        [SerializeField] private Text _textTemplate,_headingTemplate;
+        [SerializeField] private Button _buttonTemplate,_primaryButtonTemplate;
         private WorldSession _session;
         private RealmAdventureCatalog _catalog;
         private CommerceCatalog _commerce;
@@ -16,12 +20,12 @@ namespace Aevareth.UI
         private string _starter;
         private Action<RealmChallenge> _launch;
         private Action _changed;
-        private RectTransform _list;
-        private ScrollRect _entries;
+        [SerializeField] private RectTransform _list;
+        [SerializeField] private ScrollRect _entries;
         private string _evidenceQuestId;
         private float _questScrollPosition=1f;
         private readonly float[] _tabScroll={1f,1f,1f};
-        private Button[] _tabs;
+        [SerializeField] private Button[] _tabs;
         private string _resumeFocusName,_resumeEvidence,_worldId;
         private float _evidenceScroll=1f,_rowTop;
         private int TabIndex=>_challenges?2:_sideQuests?1:0;
@@ -32,7 +36,7 @@ namespace Aevareth.UI
         private Action _goHome,_epilogue,_worlds;
         private MapDefinition _map;
         private Action<string> _guide;
-        private Text _status;
+        [SerializeField] private Text _status;
         private int _lastCommandFrame=-1;
         private bool _building,_measuring,_fontMetricsDirty;
         private Vector2 _measuredViewport;
@@ -49,16 +53,33 @@ namespace Aevareth.UI
             _map=map;_guide=guide;_worlds=worlds;
             _session=session;_catalog=catalog;_commerce=commerce;_starter=starter;_monsters=monsters;_launch=launch;_changed=changed;_theme=CommerceUiTheme.Load();_atHome=atHome;_goHome=goHome;_epilogue=epilogue;
             if(_worldId!=session.Progress.CurrentMapId){_challenges=false;_sideQuests=false;_resumeEvidence=null;_resumeFocusName=null;_worldId=session.Progress.CurrentMapId;for(int i=0;i<3;i++)_tabScroll[i]=1f;}
-            if(_panel==null)_panel=gameObject.AddComponent<RealmPanel>();
+#if UNITY_EDITOR
+            if(_panel==null&&!Application.isPlaying)Author(_theme);
+#endif
+            if(_panel==null)throw new InvalidOperationException("Journal requires its editor-authored hierarchy.");
             _panel.Open("Journey Journal",_theme,()=>{RememberNavigation();closed?.Invoke();});
+            _objective.text=Brief(_session.GetQuestObjective());
+            _tabs[0].onClick.RemoveAllListeners();_tabs[0].onClick.AddListener(ShowStory);
+            _tabs[1].onClick.RemoveAllListeners();_tabs[1].onClick.AddListener(ShowSideQuests);
+            _tabs[2].onClick.RemoveAllListeners();_tabs[2].onClick.AddListener(()=>SwitchTab(2));
+            _panel.SetBackHandler(BackFromEvidence);
+            string evidence=_resumeEvidence;Show(_challenges);
+            if(!string.IsNullOrEmpty(evidence)){ShowEvidence(evidence);_entries.verticalNormalizedPosition=_evidenceScroll;}
+            RestoreFocus(_resumeFocusName);_panel.PreserveRestoredScroll();
+        }
+#if UNITY_EDITOR
+        public void Author(CommerceUiTheme theme)
+        {
+            if(_panel!=null)return;
+            _theme=theme;_panel=GetComponent<RealmPanel>()??gameObject.AddComponent<RealmPanel>();_panel.Author(theme);
             var body=_panel.Body;
-            var objective=CommerceUi.Text("Current Quest Objective",body,Brief(_session.GetQuestObjective()),_theme,.015f,.90f,.985f,.995f,38);
-            objective.rectTransform.anchorMin=new Vector2(.015f,1);objective.rectTransform.anchorMax=new Vector2(.985f,1);
-            objective.rectTransform.pivot=new Vector2(.5f,1);objective.rectTransform.anchoredPosition=Vector2.zero;objective.rectTransform.sizeDelta=new Vector2(0,140);
+            _objective=CommerceUi.Text("Current Quest Objective",body,"",_theme,.015f,.90f,.985f,.995f,38);
+            _objective.rectTransform.anchorMin=new Vector2(.015f,1);_objective.rectTransform.anchorMax=new Vector2(.985f,1);
+            _objective.rectTransform.pivot=new Vector2(.5f,1);_objective.rectTransform.anchoredPosition=Vector2.zero;_objective.rectTransform.sizeDelta=new Vector2(0,140);
             _tabs=new[]{
-                CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.825f,.315f,.89f,ShowStory,false,38),
-                CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.825f,.66f,.89f,ShowSideQuests,false,38),
-                CommerceUi.Button("Journal Challenge Tab",body,"Postgame",_theme,.685f,.825f,.985f,.89f,()=>SwitchTab(2),false,38)};
+                CommerceUi.Button("Journal Quest Tab",body,"Story",_theme,.015f,.825f,.315f,.89f,null,false,38),
+                CommerceUi.Button("Journal Side Quest Tab",body,"Side quests",_theme,.34f,.825f,.66f,.89f,null,false,38),
+                CommerceUi.Button("Journal Challenge Tab",body,"Postgame",_theme,.685f,.825f,.985f,.89f,null,false,38)};
             foreach(var tab in _tabs)
             {
                 var rect=(RectTransform)tab.transform;rect.anchorMin=new Vector2(rect.anchorMin.x,1);rect.anchorMax=new Vector2(rect.anchorMax.x,1);
@@ -66,11 +87,32 @@ namespace Aevareth.UI
             }
             _entries=CommerceUi.Scroll("Journal Entries",body,.015f,.015f,.985f,.81f,out _list);
             var entriesRect=(RectTransform)_entries.transform;entriesRect.anchorMax=new Vector2(.985f,1);entriesRect.offsetMax=new Vector2(0,-308);
-            _panel.SetBackHandler(BackFromEvidence);
-            _status=CommerceUi.Text("Journal Status",body,"",_theme,.015f,0,.985f,.06f,36);
-            string evidence=_resumeEvidence;Show(_challenges);
-            if(!string.IsNullOrEmpty(evidence)){ShowEvidence(evidence);_entries.verticalNormalizedPosition=_evidenceScroll;}
-            RestoreFocus(_resumeFocusName);_panel.PreserveRestoredScroll();
+            _status=CommerceUi.Text("Journal Status",body,"",theme,.015f,0,.985f,.06f,36);
+            var templates=CommerceUi.Rect("Journal Authored Templates",transform);
+            _rowTemplate=CommerceUi.Surface("Journal Row Template",templates,theme);
+            _textTemplate=CommerceUi.Text("Journal Text Template",templates,"",theme,0,0,1,1,38);
+            _headingTemplate=CommerceUi.Text("Journal Heading Template",templates,"",theme,0,0,1,1,42,true);
+            _buttonTemplate=CommerceUi.Button("Journal Action Template",templates,"",theme,0,0,1,1,null,false,42);
+            _primaryButtonTemplate=CommerceUi.Button("Journal Primary Action Template",templates,"",theme,0,0,1,1,null,true,42);
+            templates.gameObject.SetActive(false);
+        }
+#endif
+        private Image CloneSurface(string name,Transform parent,CommerceUiTheme theme)
+        {
+            var row=Instantiate(_rowTemplate,parent,false);row.name=name;row.gameObject.SetActive(true);return row;
+        }
+        private Text CloneText(string name,Transform parent,string value,CommerceUiTheme theme,float left,float bottom,float right,float top,int size=32,bool heading=false)
+        {
+            var text=Instantiate(heading?_headingTemplate:_textTemplate,parent,false);text.name=name;text.text=value;
+            text.fontSize=size;text.resizeTextMaxSize=size;text.resizeTextMinSize=Mathf.Min(22,size);
+            CommerceUi.Region(text.rectTransform,left,bottom,right,top);text.gameObject.SetActive(true);return text;
+        }
+        private Button CloneButton(string name,Transform parent,string caption,CommerceUiTheme theme,float left,float bottom,float right,float top,Action action,bool primary=true,int size=32)
+        {
+            var button=Instantiate(primary?_primaryButtonTemplate:_buttonTemplate,parent,false);button.name=name;
+            var label=button.GetComponentInChildren<Text>(true);label.text=caption;label.fontSize=size;label.resizeTextMaxSize=size;label.resizeTextMinSize=Mathf.Min(22,size);
+            button.onClick.RemoveAllListeners();if(action!=null)button.onClick.AddListener(()=>action());
+            CommerceUi.Region((RectTransform)button.transform,left,bottom,right,top);button.gameObject.SetActive(true);return button;
         }
         private static string Brief(string value)
         {
@@ -114,9 +156,9 @@ namespace Aevareth.UI
             if(!_atHome&&_map!=null)
             {
                 var navigation=Row("Journal Travel",index++,1);float top=18;
-                var home=CommerceUi.Button("Journal Return Home",navigation,"Return Home",_theme,0,0,1,1,()=>{Close();_goHome?.Invoke();},false,38);
+                var home=CloneButton("Journal Return Home",navigation,"Return Home",_theme,0,0,1,1,()=>{Close();_goHome?.Invoke();},false,38);
                 PlaceRow((RectTransform)home.transform,top,144);top+=162;
-                var worlds=CommerceUi.Button("Journal World Map",navigation,"World Map",_theme,0,0,1,1,()=>{Close();_worlds?.Invoke();},false,38);
+                var worlds=CloneButton("Journal World Map",navigation,"World Map",_theme,0,0,1,1,()=>{Close();_worlds?.Invoke();},false,38);
                 PlaceRow((RectTransform)worlds.transform,top,144);FinishRow(navigation,top+162);
             }
             if(_challenges)BuildChallenges(ref index);else
@@ -132,7 +174,7 @@ namespace Aevareth.UI
                     RowText("Quest Saved Progress",face,(quest.Optional?"Optional":"Story")+" \u00b7 "+completed+" / "+quest.ActivityIds.Length+" complete",ref top,34);
                     RowText("Quest Summary",face,next!=null?"Next: "+next.Title:"Quest complete",ref top,38);
                     string questId=quest.Id;
-                    var action=CommerceUi.Button("JournalEvidence_"+quest.Id,face,"View quest",_theme,0,0,1,1,()=>ShowEvidence(questId),false,42);
+                    var action=CloneButton("JournalEvidence_"+quest.Id,face,"View quest",_theme,0,0,1,1,()=>ShowEvidence(questId),false,42);
                     PlaceRow((RectTransform)action.transform,top,144);top+=162;FinishRow(face,top);
                 }
                 if(_sideQuests&&_map!=null&&_guide!=null)
@@ -147,7 +189,7 @@ namespace Aevareth.UI
                         if(canon)continue;
                         var face=Row("JournalVisit_"+node.Id,index++,1);float top=18;
                         RowText("Place Title",face,node.Title,ref top,40,true);
-                        string id=node.Id;var visit=CommerceUi.Button("Visit_"+id,face,"Visit",_theme,0,0,1,1,()=>{Close();_guide(id);},false,38);
+                        string id=node.Id;var visit=CloneButton("Visit_"+id,face,"Visit",_theme,0,0,1,1,()=>{Close();_guide(id);},false,38);
                         PlaceRow((RectTransform)visit.transform,top,144);FinishRow(face,top+162);
                     }
             }
@@ -162,7 +204,7 @@ namespace Aevareth.UI
         }
         private void RowText(string name,RectTransform parent,string value,ref float top,int size,bool heading=false)
         {
-            var text=CommerceUi.Text(name,parent,value,_theme,.035f,0,.965f,1,size,heading);
+            var text=CloneText(name,parent,value,_theme,.035f,0,.965f,1,size,heading);
             text.alignment=TextAnchor.UpperLeft;text.resizeTextForBestFit=false;
             Canvas.ForceUpdateCanvases();float height=Mathf.Max(size*1.3f,text.preferredHeight+8);
             PlaceRow(text.rectTransform,top,height);top+=height+8;
@@ -186,9 +228,9 @@ namespace Aevareth.UI
                 _tabScroll[TabIndex]=_questScrollPosition;
             }
             _evidenceQuestId=quest.Id;CommerceUi.Clear(_list);float top=0;
-            var back=CommerceUi.Button("Journal Evidence Back",_list,"Back to quests",_theme,0,0,1,1,_panel.Back,false,42);
+            var back=CloneButton("Journal Evidence Back",_list,"Back to quests",_theme,0,0,1,1,_panel.Back,false,42);
             CommerceUi.GridCell((RectTransform)back.transform,0,1,990,144,16);top=160;
-            var summary=CommerceUi.Surface("Journal Quest Details",_list,_theme).rectTransform;
+            var summary=CloneSurface("Journal Quest Details",_list,_theme).rectTransform;
             CommerceUi.GridCell(summary,0,1,990,1,16);summary.anchoredPosition=new Vector2(0,-top);float summaryTop=18;
             RowText("Full Quest Title",summary,quest.Title,ref summaryTop,42,true);
             RowText("Full Quest Summary",summary,quest.Summary,ref summaryTop,40);
@@ -204,7 +246,7 @@ namespace Aevareth.UI
                 foreach(var choice in activity.Choices)if(choice!=null&&_session.Progress.HasStoryFlag(AdventureFlags.Choice(activity.Id,choice.Id))){chosen=choice;break;}
                 string response=chosen!=null?chosen.Response:"Completed. This save has no recorded dialogue choice.";
                 string caption=chosen!=null?chosen.Caption:"Saved discovery";
-                var rect=CommerceUi.Surface("JournalEvidenceEntry_"+activity.Id,_list,_theme).rectTransform;CommerceUi.GridCell(rect,0,1,990,260,16);rect.anchoredPosition=new Vector2(0,-top);
+                var rect=CloneSurface("JournalEvidenceEntry_"+activity.Id,_list,_theme).rectTransform;CommerceUi.GridCell(rect,0,1,990,260,16);rect.anchoredPosition=new Vector2(0,-top);
                 float entryTop=18;
                 RowText("Evidence Activity Title",rect,activity.Title,ref entryTop,42,true);
                 RowText("Recorded Choice",rect,caption,ref entryTop,36,true);
@@ -214,7 +256,7 @@ namespace Aevareth.UI
             }
             if(count==0)
             {
-                var empty=CommerceUi.Text("No Saved Evidence",_list,"No evidence has been recorded for this quest yet. Completed discoveries and chosen dialogue will appear here.",_theme,0,0,1,1,38);
+                var empty=CloneText("No Saved Evidence",_list,"No evidence has been recorded for this quest yet. Completed discoveries and chosen dialogue will appear here.",_theme,0,0,1,1,38);
                 CommerceUi.GridCell(empty.rectTransform,0,1,990,230,16);empty.rectTransform.anchoredPosition=new Vector2(0,-top);top+=246;
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,top));SetStatus(string.Empty);
@@ -231,7 +273,7 @@ namespace Aevareth.UI
         }
         private RectTransform Row(string name,int index,float height)
         {
-            var face=CommerceUi.Surface(name,_list,_theme);CommerceUi.GridCell(face.rectTransform,0,1,990,height,16);
+            var face=CloneSurface(name,_list,_theme);CommerceUi.GridCell(face.rectTransform,0,1,990,height,16);
             face.rectTransform.anchoredPosition=new Vector2(0,-_rowTop);
             if(height>1)_rowTop+=height+14;return face.rectTransform;
         }
@@ -247,7 +289,7 @@ namespace Aevareth.UI
                 {
                     var epilogue=Row("Home Epilogue",index++,1);top=18;
                     RowText("Epilogue Invitation",epilogue,"The Lanterns are restored. Your companions have a final story to share at Home.",ref top,40,true);
-                    var action=CommerceUi.Button("Complete Home Epilogue",epilogue,"Gather at Home",_theme,0,0,1,1,CompleteEpilogue,true,42);
+                    var action=CloneButton("Complete Home Epilogue",epilogue,"Gather at Home",_theme,0,0,1,1,CompleteEpilogue,true,42);
                     PlaceRow((RectTransform)action.transform,top,144);FinishRow(epilogue,top+162);
                 }
             }
@@ -260,7 +302,7 @@ namespace Aevareth.UI
                     var face=Row("JournalChallenge_"+challenge.Id,index++,1);float top=18;
                     RowText("Challenge Title",face,challenge.Title+(done?" \u00b7 Completed":""),ref top,42,true);
                     RowText("Challenge Description",face,challenge.Description,ref top,38);
-                    var begin=CommerceUi.Button("BeginChallenge_"+challenge.Id,face,done?"Rematch":ready?"Begin challenge":"Complete its investigations first",_theme,0,0,1,1,()=>_launch?.Invoke(current),true,42);begin.interactable=ready;
+                    var begin=CloneButton("BeginChallenge_"+challenge.Id,face,done?"Rematch":ready?"Begin challenge":"Complete its investigations first",_theme,0,0,1,1,()=>_launch?.Invoke(current),true,42);begin.interactable=ready;
                     PlaceRow((RectTransform)begin.transform,top,144);FinishRow(face,top+162);
                 }
             }
@@ -270,7 +312,7 @@ namespace Aevareth.UI
             RowText("Codex Rewards Progress",reward,owned+" species bonded \u00b7 Milestones: 10, 25, 50",ref rewardTop,36);
             bool claimable=false;int nextMilestone=0;foreach(int threshold in new[]{10,25,50})
                 if(!_session.Progress.HasCommerceClaim("codex-owned-"+threshold)){if(owned>=threshold)claimable=true;else if(nextMilestone==0)nextMilestone=threshold;}
-            var claim=CommerceUi.Button("Claim Codex Milestones",reward,claimable?"Claim rewards":nextMilestone>0?"Next reward: "+nextMilestone+" bonded":"All rewards claimed",_theme,0,0,1,1,ClaimCodex,true,42);
+            var claim=CloneButton("Claim Codex Milestones",reward,claimable?"Claim rewards":nextMilestone>0?"Next reward: "+nextMilestone+" bonded":"All rewards claimed",_theme,0,0,1,1,ClaimCodex,true,42);
             claim.interactable=claimable;PlaceRow((RectTransform)claim.transform,rewardTop,144);FinishRow(reward,rewardTop+162);
         }
         private void CompleteEpilogue()

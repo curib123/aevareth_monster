@@ -45,7 +45,7 @@ namespace Aevareth.UI
         private bool _persistPreferences = true;
         private Button _boundMute;
         private Button _boundMotion;
-        private AudioSource[] _voices;
+        [SerializeField] private AudioSource[] _voices;
         private float _baseVoiceVolume;
         private float[] _voiceLevels;
         private int[] _voicePhases;
@@ -403,6 +403,7 @@ namespace Aevareth.UI
             if (_muted || _audio == null || clip == null) return;
             Vector2 mix = BattleSoundMix.Sample(skill, phase, critical);
             EnsureVoices();
+            if(_voiceLevels==null)return;
             AudioSource voice = _voices[phase == 0 || phase == 4 ? 0 : phase == 1 ? 1 : 2];
             // A voice owns one phase, so its pitch never changes another phase already playing.
             voice.Stop();
@@ -417,27 +418,32 @@ namespace Aevareth.UI
 
         private void EnsureVoices()
         {
-            if (_voices != null || _audio == null) return;
-            _baseVoiceVolume = _audio.volume;
-            _voices = new AudioSource[3];
-            _voiceLevels = new float[3];
-            _voicePhases = new[] { -1, -1, -1 };
-            _voices[0] = _audio;
-            for (int i = 1; i < _voices.Length; i++)
+            if(_voiceLevels!=null || _audio==null)return;
+#if UNITY_EDITOR
+            if(!Application.isPlaying && (_voices==null || _voices.Length!=3))AuthorVoices();
+#endif
+            if(_voices==null || _voices.Length!=3 || _voices[0]==null || _voices[1]==null || _voices[2]==null)
+            {Debug.LogError("Battle cinematic requires its three authored audio voices.",this);return;}
+            _baseVoiceVolume=_audio.volume;_voiceLevels=new float[3];_voicePhases=new[]{-1,-1,-1};
+        }
+#if UNITY_EDITOR
+        public void AuthorVoices()
+        {
+            if(Application.isPlaying)throw new System.InvalidOperationException("Author skill voices outside Play Mode.");
+            if(_audio==null)return;
+            if(_voices!=null && _voices.Length==3 && _voices[0]!=null && _voices[1]!=null && _voices[2]!=null)return;
+            _voices=new AudioSource[3];_voices[0]=_audio;
+            for(int i=1;i<_voices.Length;i++)
             {
-                var child = new GameObject("Skill audio voice " + i);
-                child.transform.SetParent(_audio.transform, false);
-                var voice = child.AddComponent<AudioSource>();
-                voice.playOnAwake = false;
-                voice.loop = false;
-                voice.spatialBlend = 0;
-                voice.outputAudioMixerGroup = _audio.outputAudioMixerGroup;
-                voice.priority = _audio.priority;
-                voice.ignoreListenerPause = _audio.ignoreListenerPause;
-                voice.mute = _muted;
-                _voices[i] = voice;
+                var found=_audio.transform.Find("Skill audio voice "+i);
+                var voice=found!=null?found.GetComponent<AudioSource>():null;
+                if(voice==null){var child=new GameObject("Skill audio voice "+i);child.transform.SetParent(_audio.transform,false);voice=child.AddComponent<AudioSource>();}
+                voice.playOnAwake=false;voice.loop=false;voice.spatialBlend=0;
+                voice.outputAudioMixerGroup=_audio.outputAudioMixerGroup;voice.priority=_audio.priority;
+                voice.ignoreListenerPause=_audio.ignoreListenerPause;voice.mute=_muted;_voices[i]=voice;
             }
         }
+#endif
 
         private void ApplyVoiceEnvelopes(float canonicalTime)
         {

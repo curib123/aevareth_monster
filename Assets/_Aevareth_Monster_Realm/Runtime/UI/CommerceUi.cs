@@ -12,15 +12,20 @@ namespace Aevareth.UI
         public static readonly Color Ink = new Color(.063f,.173f,.188f);
         public static readonly Color Gold = new Color(.73f,.58f,.33f);
         public static readonly Color Paper = new Color(.955f,.921f,.830f);
+#if UNITY_EDITOR
         public static RectTransform Rect(string name, Transform parent, float left=0, float bottom=0, float right=1, float top=1)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
             rect.gameObject.layer=5;rect.SetParent(parent,false); Region(rect,left,bottom,right,top); return rect;
         }
+#endif
         public static void Region(RectTransform rect,float left,float bottom,float right,float top)
         { rect.anchorMin=new Vector2(left,bottom);rect.anchorMax=new Vector2(right,top);rect.offsetMin=rect.offsetMax=Vector2.zero; }
+#if UNITY_EDITOR
         public static Image Art(string name,Transform parent,Sprite sprite,float left,float bottom,float right,float top)
         { var image=Rect(name,parent,left,bottom,right,top).gameObject.AddComponent<Image>();image.sprite=sprite;image.preserveAspect=true;image.raycastTarget=false;image.enabled=sprite!=null;return image; }
+#endif
+#if UNITY_EDITOR
         public static Image Surface(string name,Transform parent,CommerceUiTheme theme,float left=0,float bottom=0,float right=1,float top=1,bool primary=false)
         {
             var image=Rect(name,parent,left,bottom,right,top).gameObject.AddComponent<Image>();
@@ -29,6 +34,8 @@ namespace Aevareth.UI
             { var edge=Art("Gilded Frame",image.transform,theme.Border,0,0,1,1);edge.preserveAspect=false;edge.type=Image.Type.Sliced;edge.fillCenter=false;edge.pixelsPerUnitMultiplier=3; }
             return image;
         }
+#endif
+#if UNITY_EDITOR
         public static Text Text(string name,Transform parent,string value,CommerceUiTheme theme,float left,float bottom,float right,float top,int size=32,bool heading=false)
         {
             var text=Rect(name,parent,left,bottom,right,top).gameObject.AddComponent<Text>();text.text=value;
@@ -37,6 +44,8 @@ namespace Aevareth.UI
             text.resizeTextForBestFit=true;text.resizeTextMinSize=Mathf.Min(22,size);text.resizeTextMaxSize=size;
             text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;return text;
         }
+#endif
+#if UNITY_EDITOR
         public static Button Button(string name,Transform parent,string caption,CommerceUiTheme theme,float left,float bottom,float right,float top,Action action,bool primary=true,int size=32)
         {
             var face=Surface(name,parent,theme,left,bottom,right,top,primary);var button=face.gameObject.AddComponent<Button>();button.targetGraphic=face;
@@ -44,6 +53,8 @@ namespace Aevareth.UI
             if(action!=null)button.onClick.AddListener(()=>action());
             var colors=button.colors;colors.highlightedColor=colors.selectedColor=new Color(.91f,.83f,.65f);colors.pressedColor=new Color(.76f,.68f,.50f);colors.disabledColor=new Color(.65f,.65f,.65f,.7f);button.colors=colors;return button;
         }
+#endif
+#if UNITY_EDITOR
         public static Button CloseButton(string name,Transform parent,CommerceUiTheme theme,float left,float bottom,float right,float top,Action action)
         {
             var button=Rect(name,parent).gameObject.AddComponent<Button>();
@@ -51,18 +62,21 @@ namespace Aevareth.UI
             if(action!=null)button.onClick.AddListener(()=>action());
             return button;
         }
+#endif
         public static void PositionCloseButton(Button button,float left,float bottom,float right,float top)
         {
             var rect=(RectTransform)button.transform;
             rect.anchorMin=rect.anchorMax=new Vector2((left+right)*.5f,(bottom+top)*.5f);
             rect.pivot=Vector2.one*.5f;rect.anchoredPosition=Vector2.zero;rect.sizeDelta=new Vector2(144,144);
         }
+#if UNITY_EDITOR
         public static ScrollRect Scroll(string name,Transform parent,float left,float bottom,float right,float top,out RectTransform content)
         {
             var root=Rect(name,parent,left,bottom,right,top);var hit=root.gameObject.AddComponent<Image>();hit.color=Color.clear;
             root.gameObject.AddComponent<RectMask2D>();var scroll=root.gameObject.AddComponent<ScrollRect>();scroll.viewport=root;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
             content=Rect("Content",root);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);scroll.content=content;return scroll;
         }
+#endif
         public static void GridCell(RectTransform cell,int index,int columns,float width,float height,float gap=16)
         {
             // Width/gap describe column proportions; the actual scroll viewport owns the row width.

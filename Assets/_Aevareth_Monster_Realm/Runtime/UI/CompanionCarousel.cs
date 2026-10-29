@@ -36,7 +36,7 @@ namespace Aevareth.UI
         private bool _wheelPending;
         private bool _pendingFocus;
         private bool _pendingImmediate;
-        private Button _previousArrow, _nextArrow;
+        [SerializeField] private Button _previousArrow, _nextArrow;
         public Button PreviousArrow => _previousArrow;
         public Button NextArrow => _nextArrow;
 
@@ -74,8 +74,9 @@ namespace Aevareth.UI
             if (!isActiveAndEnabled) return;
             CacheReferences();
             if (_selectionScreen == null || _viewport == null || _cards == null || _cards.Length < 2) return;
-            if (_previousArrow == null) _previousArrow = CreateArrow(_viewport, "Starter Previous Arrow", "<", -1);
-            if (_nextArrow == null) _nextArrow = CreateArrow(_viewport, "Starter Next Arrow", ">", 1);
+            if (_previousArrow == null || _nextArrow == null) return;
+            _previousArrow.onClick.RemoveListener(PreviousChoice);_previousArrow.onClick.AddListener(PreviousChoice);
+            _nextArrow.onClick.RemoveListener(NextChoice);_nextArrow.onClick.AddListener(NextChoice);
             _previousArrow.gameObject.SetActive(true); _nextArrow.gameObject.SetActive(true);
             AnchorArrow(_previousArrow, false); AnchorArrow(_nextArrow, true);
             int index = _selectionScreen.SelectedIndex;
@@ -95,6 +96,25 @@ namespace Aevareth.UI
             rect.anchoredPosition = new Vector2(right ? -72f : 72f, 0);
             rect.SetAsLastSibling();
         }
+        private void PreviousChoice()=>StepChoice(-1);
+        private void NextChoice()=>StepChoice(1);
+#if UNITY_EDITOR
+        public void AuthorNavigationHints()
+        {
+            CacheReferences();if(_viewport==null)return;
+            if(_previousArrow==null)_previousArrow=CreateArrow(_viewport,"Starter Previous Arrow","<",-1);
+            if(_nextArrow==null)_nextArrow=CreateArrow(_viewport,"Starter Next Arrow",">",1);
+            AuthorArrowGlyph(_previousArrow,false);AuthorArrowGlyph(_nextArrow,true);
+            AnchorArrow(_previousArrow,false);AnchorArrow(_nextArrow,true);
+        }
+        private void AuthorArrowGlyph(Button arrow,bool right)
+        {
+            var node=arrow.transform.Find("Minimal Chevron");
+            if(node==null)node=CommerceUi.Rect("Minimal Chevron",arrow.transform);
+            UnityEditor.GameObjectUtility.RemoveMonoBehavioursWithMissingScript(node.gameObject);
+            var mark=node.GetComponent<StarterChevronGraphic>()??node.gameObject.AddComponent<StarterChevronGraphic>();
+            mark.PointsRight=right;mark.color=CommerceUi.Ink;mark.raycastTarget=false;arrow.targetGraphic=mark;
+        }
         private Button CreateArrow(RectTransform parent, string name, string glyph, int direction)
         {
             var rect = CommerceUi.Rect(name, parent);
@@ -107,9 +127,9 @@ namespace Aevareth.UI
             colors.highlightedColor = colors.selectedColor = new Color(1f, .88f, .56f);
             colors.pressedColor = new Color(.70f, .50f, .20f); colors.disabledColor = new Color(1f, 1f, 1f, .22f);
             button.colors = colors;
-            button.onClick.AddListener(() => StepChoice(direction));
             return button;
         }
+#endif
         private void StepChoice(int direction)
         {
             if (!isActiveAndEnabled || IsLoading() || _selectionScreen == null) return;
@@ -123,14 +143,6 @@ namespace Aevareth.UI
             if (EventSystem.current != null && _cards[index] != null)
                 EventSystem.current.SetSelectedGameObject(_cards[index].gameObject);
             ApplyNavigationHints();
-        }
-        private void OnDestroy()
-        {
-            foreach (var arrow in new[] { _previousArrow, _nextArrow })
-                if (arrow != null)
-                {
-                    if (Application.isPlaying) Destroy(arrow.gameObject); else DestroyImmediate(arrow.gameObject);
-                }
         }
 
         public void FocusChoice(int index, bool immediate = false)
@@ -335,29 +347,4 @@ namespace Aevareth.UI
         }
     }
 
-    /// <summary>Native geometry keeps navigation hints independent of the decorative font's glyph coverage.</summary>
-    [RequireComponent(typeof(CanvasRenderer))]
-    public sealed class StarterChevronGraphic : MaskableGraphic
-    {
-        public bool PointsRight { get; set; }
-        protected override void OnPopulateMesh(VertexHelper mesh)
-        {
-            mesh.Clear();
-            float direction = PointsRight ? 1f : -1f;
-            var center = rectTransform.rect.center;
-            Vector2 top = center + new Vector2(-18f * direction, 30f);
-            Vector2 tip = center + new Vector2(18f * direction, 0);
-            Vector2 bottom = center + new Vector2(-18f * direction, -30f);
-            Arm(mesh, top, tip); Arm(mesh, tip, bottom);
-        }
-        private void Arm(VertexHelper mesh, Vector2 start, Vector2 end)
-        {
-            Vector2 delta = (end - start).normalized;
-            Vector2 side = new Vector2(-delta.y, delta.x) * 4.5f;
-            int index = mesh.currentVertCount;
-            mesh.AddVert(start - side, color, Vector2.zero); mesh.AddVert(start + side, color, Vector2.zero);
-            mesh.AddVert(end + side, color, Vector2.zero); mesh.AddVert(end - side, color, Vector2.zero);
-            mesh.AddTriangle(index, index + 1, index + 2); mesh.AddTriangle(index, index + 2, index + 3);
-        }
-    }
 }

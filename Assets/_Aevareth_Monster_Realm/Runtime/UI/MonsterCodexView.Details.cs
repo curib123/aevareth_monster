@@ -92,6 +92,17 @@ namespace Aevareth.UI
         }
         private void ShowStatGrid(MonsterStats stats)
         {
+            if(_statsGrid==null&&!Application.isPlaying)AuthorStats();
+            if(_statsGrid==null)return;
+            _statsGrid.gameObject.SetActive(true);
+            _statValues[0].text=(_entry.Owned?_entry.CompanionHp+" / ":string.Empty)+stats.MaxHp;
+            _statValues[1].text=stats.Offence.ToString();_statValues[2].text=stats.Defence.ToString();
+            _statValues[3].text=(stats.CriticalChance*100f).ToString("0.#")+"%";
+        }
+        public void AuthorStats()
+        {
+            if(Application.isPlaying)return;
+#if UNITY_EDITOR
             if(_statsGrid==null)
             {
                 var parent=_detailScroll!=null?_detailScroll.content:(RectTransform)_detail.transform;
@@ -106,10 +117,7 @@ namespace Aevareth.UI
                     _statValues[i].alignment=TextAnchor.MiddleRight;
                 }
             }
-            _statsGrid.gameObject.SetActive(true);
-            _statValues[0].text=(_entry.Owned?_entry.CompanionHp+" / ":string.Empty)+stats.MaxHp;
-            _statValues[1].text=stats.Offence.ToString();_statValues[2].text=stats.Defence.ToString();
-            _statValues[3].text=(stats.CriticalChance*100f).ToString("0.#")+"%";
+#endif
         }
         private Sprite Rune(BattleSkill skill)=>SkillArtworkView.Resolve(skill);
     }

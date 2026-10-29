@@ -57,8 +57,8 @@ namespace Aevareth.UI
         private Canvas _layoutCanvas;
         private CommerceHost _commerceHost;
         private Text _skillLibraryLabel;
-        private RectTransform _statsGrid;
-        private readonly Text[] _statValues=new Text[4];
+        [SerializeField] private RectTransform _statsGrid;
+        [SerializeField] private Text[] _statValues=new Text[4];
         private Vector2 _detailArtGround = new Vector2(540f, 1115f);
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }

@@ -27,7 +27,7 @@ namespace Aevareth.UI
         [SerializeField] private float _wandererSourceHeight = 250f;
         [SerializeField] private float _wayfarerSourceHeight = 250f;
         private readonly Sprite[][] _sprites = new Sprite[2][];
-        private ExplorationAvatarMesh _mesh;
+        [SerializeField] private ExplorationAvatarMesh _mesh;
         private string _characterId = "wanderer";
         private NodeFacing _facing = NodeFacing.Backward;
         private bool _walking;
@@ -100,6 +100,12 @@ namespace Aevareth.UI
             _visibleHeight = Mathf.Max(32f, height);
         }
 
+#if UNITY_EDITOR
+        public void AuthorMesh()
+        {
+            if(_portrait!=null)_mesh=_portrait.GetComponent<ExplorationAvatarMesh>()??_portrait.gameObject.AddComponent<ExplorationAvatarMesh>();
+        }
+#endif
         private void OnEnable() => Configure(_characterId);
         private void OnDisable()
         {
@@ -173,7 +179,11 @@ namespace Aevareth.UI
             _portrait.enabled = true;
             _portrait.preserveAspect = false;
             _portrait.useSpriteMesh = false;
-            if (_mesh == null) _mesh = _portrait.GetComponent<ExplorationAvatarMesh>() ?? _portrait.gameObject.AddComponent<ExplorationAvatarMesh>();
+            if (_mesh == null) _mesh = _portrait.GetComponent<ExplorationAvatarMesh>();
+#if UNITY_EDITOR
+            if (_mesh == null && !Application.isPlaying) AuthorMesh();
+#endif
+            if (_mesh == null) throw new InvalidOperationException("Exploration avatar requires its authored mesh component.");
             _mesh.Configure(Frames[index].Outline,Frames[index].Pixels.size);
             _portrait.rectTransform.anchorMin = _portrait.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             _portrait.rectTransform.pivot = Frames[index].Pivot;

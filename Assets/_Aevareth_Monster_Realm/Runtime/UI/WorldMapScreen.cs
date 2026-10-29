@@ -683,7 +683,8 @@ namespace Aevareth.UI
             MapDefinition destination = Array.Find(_maps, map => map != null && map.Id == portal.TargetWorldId);
             if (destination == null) { ShowFeedback("This passage is not open yet."); _worldTravelRoutine = null; yield break; }
             SetTravelControls(false);
-            if (_fieldFade == null) _fieldFade = _fieldView.GetComponent<CanvasGroup>() ?? _fieldView.gameObject.AddComponent<CanvasGroup>();
+            if (_fieldFade == null) _fieldFade = _fieldView.GetComponent<CanvasGroup>();
+            if (_fieldFade == null) throw new System.InvalidOperationException("World field requires its authored fade CanvasGroup.");
             float elapsed = 0f;
             while (elapsed < 0.3f) { elapsed += Time.unscaledDeltaTime; _fieldFade.alpha = 1f - Mathf.Clamp01(elapsed / 0.3f); yield return null; }
             if (_session.TryUsePortal(_currentMap, portal, destination))

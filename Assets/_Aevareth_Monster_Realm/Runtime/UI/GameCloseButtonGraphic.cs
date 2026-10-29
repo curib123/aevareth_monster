@@ -10,6 +10,15 @@ namespace Aevareth.UI
         public static void Apply(Button button)
         {
             if (button.GetComponentInChildren<GameCloseButtonGraphic>(true) != null) return;
+#if UNITY_EDITOR
+            if(!Application.isPlaying){Author(button);return;}
+#endif
+            throw new System.InvalidOperationException("Close button requires its authored medallion: "+button.name);
+        }
+#if UNITY_EDITOR
+        public static void Author(Button button)
+        {
+            if (button.GetComponentInChildren<GameCloseButtonGraphic>(true) != null) return;
             // Retain the original button, listeners and navigation when upgrading authored controls.
             foreach (Transform child in button.transform) child.gameObject.SetActive(false);
             var hit = button.GetComponent<Image>() ?? button.gameObject.AddComponent<Image>();
@@ -25,6 +34,7 @@ namespace Aevareth.UI
             button.colors = colors;
         }
 
+#endif
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();

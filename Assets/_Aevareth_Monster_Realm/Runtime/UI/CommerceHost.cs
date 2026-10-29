@@ -119,12 +119,14 @@ namespace Aevareth.UI
         private void NavigateHome()=>Navigate(0);
         private void NavigateAdventure()=>Navigate(1);
         private void NavigateCodex()=>Navigate(2);
+#if UNITY_EDITOR
         public static void Avatar(Transform parent,Sprite portrait,float left,float bottom,float right,float top)
         {
             // Fit inside a dedicated slot: a fitter on the regional rect itself would expand to its entire parent.
             if(portrait==null)return;var slot=CommerceUi.Rect("Adventurer Portrait Slot",parent,left,bottom,right,top);var mask=CommerceUi.Rect("Circular Adventurer Frame",slot);var aspect=mask.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;var circle=mask.gameObject.AddComponent<Image>();circle.sprite=CommerceUiTheme.Load()?.Circle;circle.color=CommerceUi.Gold;circle.raycastTarget=false;mask.gameObject.AddComponent<Mask>().showMaskGraphic=true;
             var rect=CommerceUi.Rect("Saved Adventurer Head",mask,.045f,.045f,.955f,.955f);var raw=rect.gameObject.AddComponent<RawImage>();raw.raycastTarget=false;SetAvatarPortrait(raw,portrait);
         }
+#endif
         private static void SetAvatarPortrait(RawImage raw,Sprite portrait)
         {
             if(raw==null||portrait==null)return;raw.texture=portrait.texture;

@@ -9,7 +9,10 @@ namespace Aevareth.UI
     {
         [SerializeField] private Button _itemButton;
         private bool _itemMenuOpen;
-        private Image _itemPulse;
+        [SerializeField] private Image _itemPulse;
+        [SerializeField,Min(.01f)] private float _itemEffectSeconds=.55f;
+        [SerializeField,Min(1f)] private float _itemEffectSize=170f;
+        [SerializeField,Min(0f)] private float _itemEffectScale=.15f;
         public bool CanOpenItems => CanAct() && _world != null && _encounter != null;
         public float PrismCaptureChance(ItemDefinition item) => _world!=null?(float)_world.PrismCaptureChance(_battle,item):0f;
         public string ItemUseError(ItemDefinition item) => _world == null ? "This battle is unavailable." : _world.BattleItemUseError(_battle,item);
@@ -37,20 +40,16 @@ namespace Aevareth.UI
             if(item==null)yield break;
             Image target=item.Effect==ItemEffect.Weaken?_enemyArt:_playerArt;
             if(target==null)yield break;
-            if(_itemPulse==null)
-            {
-                var visual=new GameObject("Battle Item Effect",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
-                visual.transform.SetParent(target.transform.parent,false);_itemPulse=visual.GetComponent<Image>();_itemPulse.preserveAspect=true;_itemPulse.raycastTarget=false;
-            }
-            _itemPulse.sprite=item.Icon;_itemPulse.rectTransform.sizeDelta=Vector2.one*170f;
+            if(_itemPulse==null){Debug.LogError("Battle item presentation needs its authored effect image.",this);yield break;}
+            _itemPulse.sprite=item.Icon;_itemPulse.rectTransform.sizeDelta=Vector2.one*_itemEffectSize;
             _itemPulse.rectTransform.anchoredPosition=VisualCenter(target,target==_enemyArt?_enemyOrigin:_playerOrigin);
             _itemPulse.gameObject.SetActive(true);float elapsed=0;
             try
             {
-                while(elapsed<.55f)
+                while(elapsed<_itemEffectSeconds)
                 {
-                    float t=Mathf.Clamp01(elapsed/.55f);_itemPulse.color=new Color(1,1,1,Mathf.Sin(t*Mathf.PI));
-                    _itemPulse.rectTransform.localScale=Vector3.one*(ReducedMotion?1f:1f+.15f*Mathf.Sin(t*Mathf.PI));
+                    float t=Mathf.Clamp01(elapsed/Mathf.Max(.01f,_itemEffectSeconds));_itemPulse.color=new Color(1,1,1,Mathf.Sin(t*Mathf.PI));
+                    _itemPulse.rectTransform.localScale=Vector3.one*(ReducedMotion?1f:1f+_itemEffectScale*Mathf.Sin(t*Mathf.PI));
                     elapsed+=Time.unscaledDeltaTime;yield return null;
                 }
             }

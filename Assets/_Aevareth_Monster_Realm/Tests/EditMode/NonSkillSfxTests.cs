@@ -129,6 +129,13 @@ namespace Aevareth.Tests.EditMode
         {
             _root = new GameObject("Isolated non-skill mix");
             var player = _root.AddComponent<NonSkillSfxPlayer>();
+            var authoredVoices = new AudioSource[6];
+            for (int voiceIndex = 0; voiceIndex < authoredVoices.Length; voiceIndex++)
+            {
+                authoredVoices[voiceIndex] = new GameObject("Authored test voice " + voiceIndex).AddComponent<AudioSource>();
+                authoredVoices[voiceIndex].transform.SetParent(_root.transform, false); authoredVoices[voiceIndex].playOnAwake = false;
+            }
+            typeof(NonSkillSfxPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(player, authoredVoices);
             player.Configure();
             player.ProtectExternalResult(.35f);
             Assert.That(player.Play("sfx_ui_focus"), Is.False);
@@ -172,6 +179,13 @@ namespace Aevareth.Tests.EditMode
         {
             _root = new GameObject("Isolated non-skill audio");
             var player = _root.AddComponent<NonSkillSfxPlayer>();
+            var authoredVoices = new AudioSource[6];
+            for (int voiceIndex = 0; voiceIndex < authoredVoices.Length; voiceIndex++)
+            {
+                authoredVoices[voiceIndex] = new GameObject("Authored test voice " + voiceIndex).AddComponent<AudioSource>();
+                authoredVoices[voiceIndex].transform.SetParent(_root.transform, false); authoredVoices[voiceIndex].playOnAwake = false;
+            }
+            typeof(NonSkillSfxPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(player, authoredVoices);
             player.Configure();player.Configure();
             Assert.That(_root.GetComponentsInChildren<AudioSource>(true).Length, Is.EqualTo(6));
             Assert.That(_root.GetComponentsInChildren<AudioListener>(true).Length, Is.Zero);

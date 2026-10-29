@@ -48,7 +48,7 @@ namespace Aevareth.UI
 
         public static int Apply(Transform root, AevarethUiTheme theme, AevarethUiAudio audio = null)
         {
-            if (root == null || theme == null) return 0;
+            if (Application.isPlaying || root == null || theme == null) return 0;
             int applied = 0;
             foreach (Image image in root.GetComponentsInChildren<Image>(true))
             {
@@ -113,11 +113,11 @@ namespace Aevareth.UI
                         applied++;
                     }
                 }
-                if (Application.isPlaying)
+                if (!Application.isPlaying)
                 {
                     var feedback = button.GetComponent<AevarethButtonFeedback>();
                     if (feedback == null) feedback = button.gameObject.AddComponent<AevarethButtonFeedback>();
-                    feedback.Configure(theme, OwnsSemanticCue(button.name) ? null : audio,
+                    feedback.Configure(theme, audio, OwnsSemanticCue(button.name) ? null :
                         IsCancel(button.name) ? "ui_cancel" : "ui_click");
                 }
             }
@@ -300,6 +300,7 @@ namespace Aevareth.UI
             Sprite sprite = theme != null ? theme.FindSprite(ornamentId) : null;
             if (sprite == null) { if (existing != null) existing.gameObject.SetActive(false); return; }
             Image ornament = Decoration(owner, "Aevareth Outcome Ornament", sprite);
+            if (ornament == null) return;
             // A quiet header flourish never covers the monster, action buttons or receipt text.
             if (owner.GetComponent<Text>() != null)
                 Place(ornament.rectTransform, new Vector2(.28f, 1.08f), new Vector2(.72f, 1.72f));
@@ -342,9 +343,23 @@ namespace Aevareth.UI
             Image image;
             if (existing == null)
             {
-                var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-                go.layer = parent.gameObject.layer; go.transform.SetParent(parent, false);
-                image = go.GetComponent<Image>();
+                if (Application.isPlaying)
+                {
+                    var prefab = Resources.Load<Image>("Aevareth/UI/DecorativeImage");
+                    if (prefab == null) return null;
+                    image = UnityEngine.Object.Instantiate(prefab, parent, false); image.name = name;
+                    image.gameObject.layer = parent.gameObject.layer;
+                }
+                else
+                {
+#if UNITY_EDITOR
+                    var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                    go.layer = parent.gameObject.layer; go.transform.SetParent(parent, false);
+                    image = go.GetComponent<Image>();
+#else
+                    return null;
+#endif
+                }
             }
             else image = existing.GetComponent<Image>();
             if (image == null) return null;
@@ -430,6 +445,7 @@ namespace Aevareth.UI
         public static string ElementFrameId(string element) => "skill_frame_" + ElementKey(element);
         private static bool IsCelestialSurface(Transform item) =>
             item.GetComponentInParent<GildedLayout>(true) != null ||
+            item.GetComponentInParent<CommerceHost>(true) != null ||
             item.GetComponentInParent<MonsterCodexView>(true) != null ||
             item.GetComponentInParent<MonsterCardPanel>(true) != null ||
             item.GetComponentInParent<SkillCardPanel>(true) != null ||

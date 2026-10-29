@@ -18,11 +18,15 @@ namespace Aevareth.UI
         private RealmAdventureCatalog _catalog;
         private CommerceCatalog _commerce;
         [SerializeField] private AdventureActivityView _activity;
-        private AdventureJournalView _journal;
-        private RealmPanel _rest;
+        [SerializeField] private AdventureJournalView _journal;
+        [SerializeField] private RealmPanel _rest;
+        [SerializeField] private Button _restAll;
+        [SerializeField] private ScrollRect _restScroll;
+        [SerializeField] private Button[] _resupplyButtons=Array.Empty<Button>();
+        [SerializeField] private ItemDefinition[] _resupplyItems=Array.Empty<ItemDefinition>();
         private WorldSession _activityMusicSession;
         public bool MusicEpiloguePresented => _activity != null && _activity.IsOpen && _catalog?.FindActivity(_activity.ActivityId)?.Kind == AdventureKind.Epilogue && _activityMusicSession != null && _activityMusicSession.IsAdventureComplete(_activity.ActivityId);
-        private Text _restStatus;
+        [SerializeField] private Text _restStatus;
         private int _closedFrame=-1,_restoreFrame=-1,_lastCommandFrame=-1;
         public bool IsOpen=>(_activity!=null&&_activity.IsOpen)||(_journal!=null&&_journal.IsOpen)||(_rest!=null&&_rest.IsOpen);
         public bool CoversInput=>IsOpen||_closedFrame==Time.frameCount;
@@ -45,8 +49,7 @@ namespace Aevareth.UI
         public void OpenJournal()
         {
             if(!CanOpen||!ResourcesReady())return;
-            if(_journal==null)_journal=new GameObject("Adventure Journal",typeof(RectTransform)).AddComponent<AdventureJournalView>();
-            _journal.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_journal.transform);
+            if(_journal==null)throw new InvalidOperationException("Adventure journal has not been authored.");
             _journal.Open(Session,_catalog,_commerce,Starter,_monsters,LaunchChallenge,Changed,Closed,_home!=null,GoHomeForEpilogue,OpenEpilogue,_worldMap?.CurrentMap,GuideToNode,ShowWorlds);
             Opened();
         }
@@ -62,23 +65,44 @@ namespace Aevareth.UI
         public void OpenRest()
         {
             if(_home!=null||!CanOpen||!ResourcesReady())return;
-            if(_rest==null)_rest=new GameObject("Camp Rest and Prism Resupply",typeof(RectTransform)).AddComponent<RealmPanel>();_rest.transform.SetParent(transform,false);PortraitResponsiveLayout.Stretch((RectTransform)_rest.transform);
-            var theme=CommerceUiTheme.Load();_rest.Open("Camp Rest",theme,Closed);var body=_rest.Body;
+            if(_rest==null)throw new InvalidOperationException("Camp has not been authored.");
+            _rest.Open("Camp Rest",CommerceUiTheme.Load(),Closed);
+            _restAll.onClick.RemoveListener(RestAll);_restAll.onClick.AddListener(RestAll);
+            for(int i=0;i<_resupplyButtons.Length;i++)
+            {
+                var item=_resupplyItems[i];var button=_resupplyButtons[i];button.onClick.RemoveAllListeners();button.onClick.AddListener(()=>Resupply(item));
+                foreach(var label in button.GetComponentsInChildren<Text>())if(label.name=="Resupply Current Stock")label.text="Owned: "+Session.Progress.GetItemCount(item.Id);
+            }
+            _restScroll.StopMovement();_restScroll.verticalNormalizedPosition=1;
+            _restStatus.text="Choose Rest, or a Prism to resupply up to the shared emergency limit.";_rest.Ready();Opened();
+        }
+#if UNITY_EDITOR
+        public void Author(CommerceUiTheme theme,CommerceCatalog catalog)
+        {
+            if(_journal==null)
+            {
+                var rect=CommerceUi.Rect("Adventure Journal",transform);_journal=rect.gameObject.AddComponent<AdventureJournalView>();_journal.Author(theme);
+            }
+            if(_rest!=null||_home!=null)return;
+            var root=CommerceUi.Rect("Camp Rest and Prism Resupply",transform);_rest=root.gameObject.AddComponent<RealmPanel>();_rest.Author(theme);var body=_rest.Body;
             CommerceUi.Text("Rest Guidance",body,"Rest restores every bonded companion's HP and learned move uses for free. Rest also trains earlier companions for your unlocked realms. Choose one Prism for the shared emergency supply. No coins or waiting.",theme,.02f,.79f,.98f,.98f,30);
-            CommerceUi.Button("Rest All Companions",body,"Rest all companions",theme,.035f,.68f,.965f,.79f,RestAll,true,33);
-            var scroll=CommerceUi.Scroll("Free Prism Resupply",body,.02f,.16f,.98f,.66f,out var items);int index=0;
+            _restAll=CommerceUi.Button("Rest All Companions",body,"Rest all companions",theme,.035f,.68f,.965f,.79f,null,true,33);
+            _restScroll=CommerceUi.Scroll("Free Prism Resupply",body,.02f,.16f,.98f,.66f,out var items);
+            var buttons=new System.Collections.Generic.List<Button>();var definitions=new System.Collections.Generic.List<ItemDefinition>();
             foreach(var element in Elements.All)
             {
-                var item=_commerce.PrismFor(element);if(item==null)continue;var selected=item;
-                var button=CommerceUi.Button("Resupply_"+item.Id,items,"",theme,0,0,1,1,()=>Resupply(selected),false);
-                CommerceUi.GridCell((RectTransform)button.transform,index++,2,480,172,16);
+                var item=catalog.PrismFor(element);if(item==null)continue;
+                var button=CommerceUi.Button("Resupply_"+item.Id,items,"",theme,0,0,1,1,null,false);
+                CommerceUi.GridCell((RectTransform)button.transform,buttons.Count,2,480,172,16);
                 PrismIconGraphic.Create(button.transform,item,.02f,.10f,.33f,.95f);
                 CommerceUi.Text("Resupply Prism Name",button.transform,item.DisplayName,theme,.34f,.46f,.98f,.96f,28,true);
-                CommerceUi.Text("Resupply Current Stock",button.transform,"Owned: "+Session.Progress.GetItemCount(item.Id),theme,.34f,.05f,.98f,.46f,27);
+                CommerceUi.Text("Resupply Current Stock",button.transform,"Owned: 0",theme,.34f,.05f,.98f,.46f,27);
+                buttons.Add(button);definitions.Add(item);
             }
-            items.sizeDelta=new Vector2(0,Mathf.CeilToInt(index/2f)*188-16);
-            _restStatus=CommerceUi.Text("Rest and Resupply Status",body,"Choose Rest, or a Prism to resupply up to the shared emergency limit.",theme,.02f,.005f,.98f,.15f,27);_rest.Ready();Opened();
+            items.sizeDelta=new Vector2(0,Mathf.CeilToInt(buttons.Count/2f)*188-16);_resupplyButtons=buttons.ToArray();_resupplyItems=definitions.ToArray();
+            _restStatus=CommerceUi.Text("Rest and Resupply Status",body,"",theme,.02f,.005f,.98f,.15f,27);
         }
+#endif
         private void RestAll()
         {
             if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;

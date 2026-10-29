@@ -30,7 +30,7 @@ namespace Aevareth.UI
         [SerializeField] private BattleSkillPanel _skillPanel;
         [SerializeField] private BattleSkillGraphic _skillEffect;
         [SerializeField] private BattleCinematicPlayer _cinematicPlayer;
-        private SkillStatusController _statusPresentation;
+        [SerializeField] private SkillStatusController _statusPresentation;
         [SerializeField] private Text _enemyIntent;
         [SerializeField] private Text _enemyStatus;
         [SerializeField] private Text _playerStatus;
@@ -612,7 +612,8 @@ namespace Aevareth.UI
                 SetText(_enemyStatus,_battle.EnemyStatusSummary);
                 SetText(_playerStatus, _battle.PlayerStatusSummary);
                 if (_statusPresentation == null)
-                    _statusPresentation = GetComponent<SkillStatusController>() ?? gameObject.AddComponent<SkillStatusController>();
+                    _statusPresentation = GetComponent<SkillStatusController>();
+                if(_statusPresentation==null){Debug.LogError("Battle requires its authored skill status controller.",this);return;}
                 _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null, _playerArt, _enemyArt);
                 // Atomic combat has already resolved both moves. Admit persistent effects only
                 // at the completed action boundary, together with the final health/status HUD.

@@ -9,15 +9,17 @@ namespace Aevareth.UI
     {
         [SerializeField] private MapElement _element;
         public MapElement Element {get=>_element;set{_element=value;SetVerticesDirty();RefreshGlyph();}}
-        private MapElementGraphic _glyph;
-        private Image _glyphDisc;
+        [SerializeField] private MapElementGraphic _glyph;
+        [SerializeField] private Image _glyphDisc;
+#if UNITY_EDITOR
+        public static PrismIconGraphic Author(Transform parent,float left,float bottom,float right,float top)
+        {return Create(parent,null,left,bottom,right,top);}
         public static PrismIconGraphic Create(Transform parent,ItemDefinition item,float left,float bottom,float right,float top)
         {
-            var rect=CommerceUi.Rect("Prism "+Elements.DisplayName(item.PrismElement),parent,left,bottom,right,top);
-            var graphic=rect.gameObject.AddComponent<PrismIconGraphic>();graphic.raycastTarget=false;graphic.Element=item.PrismElement;return graphic;
+            var rect=CommerceUi.Rect(item!=null?"Prism "+Elements.DisplayName(item.PrismElement):"Prism Icon",parent,left,bottom,right,top);
+            var graphic=rect.gameObject.AddComponent<PrismIconGraphic>();graphic.raycastTarget=false;graphic.Element=item!=null?item.PrismElement:default;graphic.AuthorGlyph();return graphic;
         }
-        protected override void OnEnable(){base.OnEnable();RefreshGlyph();}
-        private void RefreshGlyph()
+        public void AuthorGlyph()
         {
             if(_glyphDisc==null){var found=transform.Find("Prism Glyph Ground");_glyphDisc=found!=null?found.GetComponent<Image>():CommerceUi.Art("Prism Glyph Ground",transform,CommerceUiTheme.Load()?.Circle,.27f,.29f,.73f,.71f);_glyphDisc.color=CommerceUi.Ink;}
             if(_glyph==null)
@@ -35,6 +37,13 @@ namespace Aevareth.UI
                     var aspect=rect.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;
                 }
             }
+            RefreshGlyph();
+        }
+#endif
+        protected override void OnEnable(){base.OnEnable();RefreshGlyph();}
+        private void RefreshGlyph()
+        {
+            if(_glyph==null)return;
             _glyph.Element=_element;_glyph.Symbol=MapNodeSymbol.Element;_glyph.enabled=true;
             _glyph.color=new Color(.98f,.94f,.80f);_glyph.raycastTarget=false;
         }

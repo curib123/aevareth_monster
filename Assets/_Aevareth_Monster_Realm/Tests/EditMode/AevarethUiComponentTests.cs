@@ -294,6 +294,9 @@ namespace Aevareth.Tests.EditMode
         public void UiAudioKeepsOneNonSpatialVoiceAndReadsCurrentPreferences()
         {
             var audio = Child("UI Audio").AddComponent<AevarethUiAudio>();
+            var authoredVoice = new GameObject("UI Audio Voice").AddComponent<AudioSource>();
+            authoredVoice.transform.SetParent(audio.transform, false); authoredVoice.playOnAwake = false;
+            typeof(AevarethUiAudio).GetField("_voice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(audio, authoredVoice);
             for (int i = 0; i < 5; i++) { audio.Configure(_theme); audio.Play("missing"); }
             AudioSource[] voices = audio.GetComponentsInChildren<AudioSource>(true);
             Assert.That(voices.Length, Is.EqualTo(1));

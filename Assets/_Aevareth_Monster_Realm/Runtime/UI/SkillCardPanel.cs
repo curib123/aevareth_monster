@@ -33,14 +33,21 @@ namespace Aevareth.UI
             var panel=button.GetComponent<SkillCardPanel>();
             if(panel==null)
             {
+                if(Application.isPlaying)return null;
+#if UNITY_EDITOR
                 foreach(Transform child in button.transform)child.gameObject.SetActive(false);
                 panel=button.gameObject.AddComponent<SkillCardPanel>();
+#else
+                return null;
+#endif
             }
             panel.EnsureVisuals();return panel;
         }
         public void EnsureVisuals()
         {
             if(_artwork!=null)return;
+            if(Application.isPlaying)return;
+#if UNITY_EDITOR
             var theme=CommerceUiTheme.Load();
             if(_iconArea!=null)_iconArea.gameObject.SetActive(false);
             _artwork=SkillArtworkView.Create(transform);_icon=_artwork.Icon;
@@ -60,6 +67,7 @@ namespace Aevareth.UI
                 if(face!=null)button.targetGraphic=face;
                 var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=colors.selectedColor=new Color(.88f,.94f,.88f);colors.disabledColor=new Color(.80f,.80f,.76f);button.colors=colors;
             }
+#endif
         }
         public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false)
         {

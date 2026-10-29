@@ -47,7 +47,11 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 AevarethUiPreferences.Muted=false;AevarethUiPreferences.UiVolume=1;
-                var audio=host.AddComponent<AevarethUiAudio>();audio.Configure(AevarethUiRuntime.ResolveTheme());
+                var audio=host.AddComponent<AevarethUiAudio>();
+                var authoredVoice = new GameObject("UI Audio Voice").AddComponent<AudioSource>();
+                authoredVoice.transform.SetParent(host.transform, false); authoredVoice.playOnAwake = false;
+                typeof(AevarethUiAudio).GetField("_voice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(audio, authoredVoice);
+                audio.Configure(AevarethUiRuntime.ResolveTheme());
                 Assert.That(audio.TryPlay("ui_click"),Is.True);
                 var voice=host.GetComponentInChildren<AudioSource>();var clip=voice.clip;float full=voice.volume;
                 Assert.That(full,Is.InRange(.2f,.45f));Assert.That(AevarethUiPreferences.UiVolume,Is.EqualTo(1));

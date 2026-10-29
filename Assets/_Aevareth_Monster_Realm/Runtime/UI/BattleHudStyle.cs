@@ -36,7 +36,7 @@ namespace Aevareth.UI
 
         public static void Apply(Transform root)
         {
-            if (root == null) return;
+            if (Application.isPlaying || root == null) return;
             BattleScreen screen = root.GetComponentInChildren<BattleScreen>(true);
             if (screen == null) return;
             Transform content = screen.transform.Find("Portrait Content");

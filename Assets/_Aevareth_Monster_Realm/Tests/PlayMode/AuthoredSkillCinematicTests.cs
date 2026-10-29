@@ -154,6 +154,11 @@ namespace Aevareth.Tests.PlayMode
         {
             var audio = Rect("Owned skill voice", _root.transform).gameObject.AddComponent<AudioSource>();
             audio.playOnAwake = false; audio.volume = .2f;
+            var authoredVoices=new AudioSource[]{audio,
+                Rect("Release skill voice",audio.transform).gameObject.AddComponent<AudioSource>(),
+                Rect("Impact skill voice",audio.transform).gameObject.AddComponent<AudioSource>()};
+            foreach(var voice in authoredVoices){voice.playOnAwake=false;voice.spatialBlend=0;}
+            typeof(BattleCinematicPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, authoredVoices);
             typeof(BattleCinematicPlayer).GetField("_audio", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, audio);
             var charge = AudioClip.Create("Test charge", 22050, 1, 22050, false);
             var release = AudioClip.Create("Test release", 22050, 1, 22050, false);

@@ -7,7 +7,8 @@ namespace Aevareth.UI
     public sealed class AevarethUiAudio : MonoBehaviour
     {
         [SerializeField] private AevarethUiTheme _theme;
-        [SerializeField, HideInInspector] private AudioSource _voice;
+        [SerializeField] private AudioSource _voice;
+        [SerializeField] private bool _ignoreListenerPause = true;
         private int _priority;
         private bool _paused;
         private int _semanticFrame=-1;
@@ -19,7 +20,6 @@ namespace Aevareth.UI
         public void Configure(AevarethUiTheme theme)
         {
             _theme = theme;
-            EnsureVoice();
             RefreshPreferences();
         }
 
@@ -28,9 +28,8 @@ namespace Aevareth.UI
         public bool TryPlay(string id)
         {
             if (!isActiveAndEnabled || _paused) return false;
-            EnsureVoice();
             RefreshPreferences();
-            if (_voice.mute || _voice.volume <= 0f) return false;
+            if (_voice == null || _voice.mute || _voice.volume <= 0f) return false;
 
             AudioClip clip = _theme != null ? _theme.FindCue(id) : null;
             if (clip == null) return false;
@@ -64,30 +63,17 @@ namespace Aevareth.UI
         public void RefreshPreferences()
         {
             if (_voice == null) return;
+            // Unity does not serialize AudioSource.ignoreListenerPause; bind its authored policy here.
+            _voice.ignoreListenerPause = _ignoreListenerPause;
             _voice.mute = AevarethUiPreferences.Muted;
             _voice.volume = AevarethUiPreferences.UiVolume*_cueGain;
-            if (_voice.mute || _voice.volume <= 0f)
+            if (_voice == null || _voice.mute || _voice.volume <= 0f)
             {
                 _voice.Stop();
                 _voice.clip = null;
                 _priority = 0;
                 _protectedUntil = 0f;
             }
-        }
-
-        private void EnsureVoice()
-        {
-            if (_voice != null) return;
-            // The private child prevents accidental reuse of a gameplay or music source.
-            var child = new GameObject("UI Audio Voice");
-            child.transform.SetParent(transform, false);
-            _voice = child.AddComponent<AudioSource>();
-            _voice.playOnAwake = false;
-            _voice.loop = false;
-            _voice.spatialBlend = 0f;
-            _voice.dopplerLevel = 0f;
-            _voice.priority = 160;
-            _voice.ignoreListenerPause = true;
         }
 
         private void OnDisable()
@@ -111,11 +97,5 @@ namespace Aevareth.UI
             }
         }
 
-        private void OnDestroy()
-        {
-            if (_voice == null) return;
-            if (Application.isPlaying) Destroy(_voice.gameObject);
-            else DestroyImmediate(_voice.gameObject);
-        }
     }
 }

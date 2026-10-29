@@ -80,7 +80,7 @@ namespace Aevareth.UI
     {
         public const int VoiceLimit = 6;
         public const string CatalogResource = "Aevareth/Audio/NonSkillSfxCatalog";
-        private readonly AudioSource[] _voices = new AudioSource[VoiceLimit];
+        [SerializeField] private AudioSource[] _voices = new AudioSource[VoiceLimit];
         private readonly NonSkillSfxCue[] _playing = new NonSkillSfxCue[VoiceLimit];
         private readonly float[] _ends = new float[VoiceLimit];
         private readonly Dictionary<string, NonSkillSfxCue> _cues = new Dictionary<string, NonSkillSfxCue>(33);
@@ -102,18 +102,6 @@ namespace Aevareth.UI
                     cue.clip = Resources.Load<AudioClip>(cue.resource);
                     _cues.Add(cue.id, cue);
                 }
-            for (int i = 0; i < VoiceLimit; i++)
-            {
-                var child = new GameObject("Non-Skill SFX Voice " + (i + 1));
-                child.transform.SetParent(transform, false);
-                var voice = child.AddComponent<AudioSource>();
-                voice.playOnAwake = false;
-                voice.loop = false;
-                voice.spatialBlend = 0f;
-                voice.dopplerLevel = 0f;
-                voice.priority = 150;
-                _voices[i] = voice;
-            }
             RefreshPreferences();
         }
 
@@ -127,6 +115,7 @@ namespace Aevareth.UI
             if (AevarethUiPreferences.Muted || !_cues.TryGetValue(id, out NonSkillSfxCue cue) || cue.clip == null || Gain(cue) <= 0f) return false;
             if (!_policy.TryAcquire(id, cue.priority, cue.clip.length, cue.cooldown, Time.unscaledTime, out int index)) return false;
             AudioSource voice = _voices[index];
+            if (voice == null) return false;
             voice.Stop();
             _playing[index] = cue;
             _ends[index] = Time.unscaledTime + cue.clip.length;
@@ -203,14 +192,5 @@ namespace Aevareth.UI
         private void OnDisable() { AevarethUiPreferences.Changed -= RefreshPreferences; StopAll(); }
         private void OnApplicationPause(bool paused) { _applicationPaused = paused; if (Paused) StopAll(); }
         private void OnApplicationFocus(bool focus) { _unfocused = !focus; if (Paused) StopAll(); }
-        private void OnDestroy()
-        {
-            for (int i = 0; i < VoiceLimit; i++)
-            {
-                if (_voices[i] == null) continue;
-                if (Application.isPlaying) Destroy(_voices[i].gameObject);
-                else DestroyImmediate(_voices[i].gameObject);
-            }
-        }
     }
 }

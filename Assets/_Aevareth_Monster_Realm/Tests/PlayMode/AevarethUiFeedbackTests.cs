@@ -66,6 +66,9 @@ namespace Aevareth.Tests.PlayMode
                 new[] { new AevarethUiTheme.NamedCue { Id = "ui_victory", Clip = _resultClip },
                     new AevarethUiTheme.NamedCue { Id = "ui_click", Clip = _clickClip } });
             var audio = _root.AddComponent<AevarethUiAudio>();
+            var authoredVoice = new GameObject("UI Audio Voice").AddComponent<AudioSource>();
+            authoredVoice.transform.SetParent(_root.transform, false); authoredVoice.playOnAwake = false;
+            typeof(AevarethUiAudio).GetField("_voice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(audio, authoredVoice);
             audio.Configure(_theme);
             audio.Play("ui_victory");
             var voice = _root.GetComponentInChildren<AudioSource>();
@@ -132,14 +135,17 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator SettingsSubmitAndCancelRespectOpeningFrameAndHelpDepth()
         {
-            _root.SetActive(false);
-            _root.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            HomeScreen home = _root.AddComponent<HomeScreen>();
-            home.enabled = false; // Keep AppRoot and all real journey persistence out of this fixture.
-            var footer = new GameObject("Farm Navigation", typeof(RectTransform)).GetComponent<RectTransform>();
-            footer.SetParent(_root.transform, false);
-            footer.sizeDelta = new Vector2(1080f, 330f);
-            var settings = _root.AddComponent<AevarethSettingsPanel>();
+            Object.Destroy(_root);
+#if UNITY_EDITOR
+            var fixture=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Tests/Fixtures/LegacySettingsHost.prefab");
+#else
+            var fixture=Resources.Load<GameObject>("Aevareth/Validation/LegacySettingsHost");
+#endif
+            Assert.That(fixture,Is.Not.Null,"Run EditorFirstSkinAuthoring.Author before PlayMode validation.");
+            _root=Object.Instantiate(fixture);
+            HomeScreen home=_root.GetComponent<HomeScreen>();
+            Assert.That(home.enabled,Is.False,"The isolated host must never run journey persistence.");
+            var settings=_root.GetComponent<AevarethSettingsPanel>();
             _root.SetActive(true);
             settings.Configure(home, _theme, null);
             Button launch = null, help = null;

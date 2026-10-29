@@ -444,6 +444,7 @@ namespace Aevareth.Editor
                 SetArray(carousel, "_cards", cards);
                 SetArray(carousel, "_portraits", artRects);
                 carousel.ApplyModifiedPropertiesWithoutUndo();
+                companionCarousel.AuthorNavigationHints();
             }
 
             EventSystem events = new GameObject("EventSystem", typeof(EventSystem), typeof(JourneyInputModule)).GetComponent<EventSystem>();

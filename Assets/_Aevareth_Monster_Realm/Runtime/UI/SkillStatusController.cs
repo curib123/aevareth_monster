@@ -83,6 +83,7 @@ namespace Aevareth.UI
                 {
                     _views[index] = template != null ? Instantiate(template, art.transform.parent, false) :
                         SkillStatusPresentation.Create(art.transform.parent, source, Color.white);
+                    if (_views[index] == null) continue;
                     _views[index].name = (enemy ? "Enemy " : "Player ") + (slot == 0 ? "Shield" : ((StatusKind)slot).ToString()) + " Status";
                 }
                 var view = _views[index];

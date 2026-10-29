@@ -19,8 +19,16 @@ namespace Aevareth.UI
             if(_library==null)_library=Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
             return _library!=null?_library.Find(skill.Id):null;
         }
+        public const string PrefabResource = "Aevareth/UI/SkillArtwork";
         public static SkillArtworkView Create(Transform parent, string name="Circular Skill Artwork")
         {
+            if(Application.isPlaying)
+            {
+                var prefab=Resources.Load<SkillArtworkView>(PrefabResource);
+                if(prefab==null)return null;
+                var instance=Instantiate(prefab,parent,false);instance.name=name;return instance;
+            }
+#if UNITY_EDITOR
             var area=CommerceUi.Rect(name,parent,.025f,.08f,.255f,.92f);
             var view=area.gameObject.AddComponent<SkillArtworkView>();
             var square=CommerceUi.Rect("Circular Socket",area);
@@ -30,6 +38,9 @@ namespace Aevareth.UI
             view._disc=CommerceUi.Art("Ink Rune Disc",square,circle,.045f,.045f,.955f,.955f);view._disc.color=CommerceUi.Ink;
             view._icon=CommerceUi.Art("Centered Skill Rune",square,null,.16f,.16f,.84f,.84f);
             return view;
+#else
+            return null;
+#endif
         }
         public void Show(BattleSkill skill,bool muted=false)
         {
