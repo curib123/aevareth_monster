@@ -58,16 +58,27 @@ namespace Aevareth.UI
                 keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed || keyboard.upArrowKey.isPressed);
             if (_waitForKeyboardRelease && !keyboardHeld) _waitForKeyboardRelease = false;
             bool keyboardEnabled = !_waitForKeyboardRelease && keyboard != null;
-            bool left = _focused && ((_left != null && _left.IsPressed) ||
-                (keyboardEnabled && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
-            bool right = _focused && ((_right != null && _right.IsPressed) ||
-                (keyboardEnabled && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed)));
-            _motor.SetMove((right ? 1f : 0f) - (left ? 1f : 0f));
+            _motor.SetMove(ReadMove(keyboard, keyboardEnabled));
             if (_focused && keyboardEnabled && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
                 _motor.RequestJump();
         }
 
-        private void Jump() { if (_focused && !Blocked && _motor != null) _motor.RequestJump(); }
+        private float ReadMove(Keyboard keyboard, bool keyboardEnabled)
+        {
+            bool left = _focused && ((_left != null && _left.IsPressed) ||
+                (keyboardEnabled && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
+            bool right = _focused && ((_right != null && _right.IsPressed) ||
+                (keyboardEnabled && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed)));
+            return (right ? 1f : 0f) - (left ? 1f : 0f);
+        }
+
+        private void Jump()
+        {
+            if (!_focused || Blocked || _motor == null) return;
+            var keyboard = Keyboard.current;
+            _motor.SetMove(ReadMove(keyboard, !_waitForKeyboardRelease && keyboard != null));
+            _motor.RequestJump();
+        }
         private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
     }
 }

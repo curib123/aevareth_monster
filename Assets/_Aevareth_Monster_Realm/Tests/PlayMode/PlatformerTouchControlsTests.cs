@@ -13,6 +13,35 @@ namespace Aevareth.Tests.PlayMode
     public sealed class PlatformerTouchControlsTests
     {
         [Test]
+        public void SimultaneousDirectionAndJumpApplyDirectionBeforeTheNextFrame()
+        {
+            var player = new GameObject("Player");
+            var body = player.AddComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            var motor = player.AddComponent<PlatformerMotor>();
+            var root = new GameObject("Controls");
+            root.SetActive(false);
+            var controls = root.AddComponent<PlatformerTouchControls>();
+            var right = new GameObject("Right").AddComponent<PlatformerTouchButton>();
+            var jump = new GameObject("Jump").AddComponent<PlatformerTouchButton>();
+            right.transform.SetParent(root.transform);
+            jump.transform.SetParent(root.transform);
+            Set(controls, "_motor", motor);
+            Set(controls, "_right", right);
+            Set(controls, "_jump", jump);
+            root.SetActive(true);
+            var events = new GameObject("EventSystem").AddComponent<EventSystem>();
+            try
+            {
+                right.OnPointerDown(new PointerEventData(events) { pointerId = 1 });
+                jump.OnPointerDown(new PointerEventData(events) { pointerId = 2 });
+                motor.SendMessage("FixedUpdate");
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
+            }
+            finally { Object.Destroy(root); Object.Destroy(player); Object.Destroy(events.gameObject); }
+        }
+
+        [Test]
         public void CancelHeldInputWaitsForKeyboardReleaseBeforeMovingAgain()
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();
