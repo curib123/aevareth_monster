@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="8" height="256" viewBox="0 0 8 256"><defs>
-      <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20364F"/><stop offset="0.42" stop-color="#14243A"/><stop offset="1" stop-color="#0C1422"/></linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#F3D79C"/><stop offset="0.48" stop-color="#C9A76A"/><stop offset="1" stop-color="#8A663B"/></linearGradient>
-      <linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF5DD"/><stop offset="1" stop-color="#C9A76A"/></linearGradient>
-      <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C9A76A"/><stop offset="1" stop-color="#C9A76A" stop-opacity="0.52"/></linearGradient>
-      <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.76"/></linearGradient>
-    </defs><defs><linearGradient id="readability" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060E" stop-opacity="0"/><stop offset="0.25" stop-color="#03060E" stop-opacity="0.128125"/><stop offset="0.5" stop-color="#03060E" stop-opacity="0.41"/><stop offset="0.75" stop-color="#03060E" stop-opacity="0.691875"/><stop offset="1" stop-color="#03060E" stop-opacity="0.82"/></linearGradient></defs><rect width="8" height="256" fill="url(#readability)"/></svg>

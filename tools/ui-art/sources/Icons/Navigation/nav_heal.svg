@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs>
-      <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20364F"/><stop offset="0.42" stop-color="#14243A"/><stop offset="1" stop-color="#0C1422"/></linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#F3D79C"/><stop offset="0.48" stop-color="#C9A76A"/><stop offset="1" stop-color="#8A663B"/></linearGradient>
-      <linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF5DD"/><stop offset="1" stop-color="#C9A76A"/></linearGradient>
-      <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C9A76A"/><stop offset="1" stop-color="#C9A76A" stop-opacity="0.52"/></linearGradient>
-      <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.76"/></linearGradient>
-    </defs><path d="M 64 107 C 49 94 21 73 21 50 C 21 24 52 20 64 39 C 76 20 107 24 107 50 C 107 73 79 94 64 107 Z" fill="url(#pale)" /><path d="M 64 50 V 84 M 47 67 H 81" fill="none" stroke="#0C1422" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /></svg>

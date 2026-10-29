@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "filesCompared": 668,
-  "differentFiles": [],
-  "scope": "All 211 generated PNGs, 211 SVG sources, sprite/audio metadata, 17 WAVs and authored recipe source; same recorded Inkscape environment",
-  "unityAcceptance": false
-}

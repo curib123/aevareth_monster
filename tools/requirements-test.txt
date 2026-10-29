@@ -1,3 +1,0 @@
-# Tool-only dependencies. Install into an isolated Python environment outside Assets.
-Pillow==12.3.0
-PyYAML==6.0.3

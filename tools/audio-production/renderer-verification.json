@@ -1,9 +1,0 @@
-{
-  "cue": "score_first_journey_8s",
-  "independentRenders": 2,
-  "masterIdentical": true,
-  "oggIdentical": true,
-  "masterSha256": "e808db407bfdc757ae0ccaa7e8d99da6b1fcd3bfde079db0be0eccded51d8746",
-  "oggSha256": "add3dcd1f779591c7774be5c79dcf755fec7872e6f59bc9347368e72e009dd54",
-  "scope": "This score, pinned bank, renderer/dependencies and installed FFmpeg on this host; not cross-platform determinism certification."
-}

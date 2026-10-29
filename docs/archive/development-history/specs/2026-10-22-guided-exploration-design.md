@@ -1,7 +1,0 @@
-# Guided exploration
-
-Implement the user's nine navigation requirements over the existing permanent terrain and authoritative WorldSession travel. The world chooser remains swipeable; the exploration viewport rejects wheel, touch and mouse drag input. The current event or the first reachable step returned by ExplorationGuidance is the gold, softly pulsing next stop. Current is cyan, completed is green, locked/distant is muted; only the current stop and reciprocally connected, visible, unlocked/completed neighbors accept taps.
-
-The game camera frames the avatar, recommended destination and every legal adjacent branch in a portrait safe region between the HUD and footer. Pair fitting adjusts uniform terrain scale when required, clamps to terrain boundaries with bounded vertical margins for edge-authored landings, and uses a dead zone and smooth following. During walking the chosen destination stays framed. Overlay dialogs, collection and unlock cinematics freeze camera motion; returning preserves its live state and resumes unfinished framing. Walking, encounters, NPC events, reciprocal connections, saves and discovery remain owned by the existing systems.
-
-Validate pair framing across all ten maps, input rejection, guidance states, continuous travel, and overlay lifecycle in the isolated project. Preserve all data, GUIDs, monster assets and skill work. Do not modify the active main scene or actual player saves.

@@ -1,2 +1,0 @@
-# Review contact sheets for the original UI kit only.
-*.png -filter -diff -merge -text
