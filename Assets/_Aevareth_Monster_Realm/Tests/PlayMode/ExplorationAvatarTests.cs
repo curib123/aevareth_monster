@@ -17,7 +17,7 @@ namespace Aevareth.Tests.PlayMode
             var root = new GameObject("Unreadable avatar regression",typeof(RectTransform));
             try
             {
-                var image = new GameObject("Portrait",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                var image = new GameObject("Portrait",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(ExplorationAvatarMesh)).GetComponent<Image>();
                 image.transform.SetParent(root.transform,false);
                 var avatar = root.AddComponent<ExplorationAvatarView>();
                 var frames = Enumerable.Range(0,24).Select(index=>new ExplorationAvatarFrame {
@@ -52,7 +52,7 @@ namespace Aevareth.Tests.PlayMode
             var root = new GameObject("Avatar mesh regression", typeof(RectTransform));
             try
             {
-                var portrait = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+                var portrait = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ExplorationAvatarMesh)).GetComponent<Image>();
                 portrait.transform.SetParent(root.transform, false);
                 var avatar = root.AddComponent<ExplorationAvatarView>();
                 var frames = Enumerable.Range(0, 24).Select(index => new ExplorationAvatarFrame

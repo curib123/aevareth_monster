@@ -121,7 +121,11 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(MapPath);var screen=SceneComponent<WorldMapScreen>();string worldId=screen.CurrentMap.Id;
             yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
             var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
-            AssertRetiredTrainingRoutes();yield return Click(Find<Button>("FieldJournalButton"));yield return Click(Find<Button>("Journal Return Home"));yield return LoadSceneWait(HomePath);
+            AssertRetiredTrainingRoutes();
+            yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&Find<Button>("FieldJournalButton").IsInteractable(),"Field journal input is ready after entering the saved field.");
+            yield return FocusAndClick(Find<Button>("FieldJournalButton"));
+            yield return WaitFor(()=>SceneComponent<AdventureJournalView>().IsOpen,"The native field journal pointer opens its authored modal.");
+            yield return Click(Find<Button>("Journal Return Home"));yield return LoadSceneWait(HomePath);
             var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
             yield return FocusAndClick(Find<Button>("TrainingStatAdd1"));var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,0);
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(cross.Id));
