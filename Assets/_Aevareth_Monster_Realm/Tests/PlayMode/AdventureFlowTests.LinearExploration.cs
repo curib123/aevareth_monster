@@ -16,6 +16,26 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
+        public IEnumerator UnavailableActivityExplainsWhyTheLocationDidNotOpen()
+        {
+            yield return OpenMap();
+            var screen = CurrentMapScreen(); var map = screen.CurrentMap;
+            var node = map.Nodes.First(candidate => !string.IsNullOrEmpty(candidate.AdventureId));
+            CompleteFixtureNode(map, map.Nodes.Single(candidate => candidate.Id == "keeper"), new System.Collections.Generic.HashSet<string>());
+            CompleteRequirements(map, node, new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map, node); yield return ReloadExploration();
+            screen = CurrentMapScreen(); map = screen.CurrentMap;
+            var host = screen.GetComponent<RealmAdventureHost>();
+            Assert.That(host, Is.Not.Null);
+            Object.Destroy(host); yield return null;
+            yield return Click(SceneComponent<AdventureFieldView>().GetStopButton(node.Id));
+            var dialogue = SceneComponent<StoryDialogueView>();
+            Assert.That(dialogue.IsOpen, Is.True, "A failed activity must explain the problem to the player.");
+            Assert.That(dialogue.GetComponentsInChildren<TMPro.TMP_Text>().Any(text => text.text.Contains("could not open")), Is.True);
+            Assert.That(AppRoot.Instance.World.IsAdventureComplete(node.AdventureId), Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator ExplorationHasSharedHeaderAndNavigationInsteadOfAMovementContinueButton()
         {
             yield return OpenMap();var field=SceneComponent<AdventureFieldView>();

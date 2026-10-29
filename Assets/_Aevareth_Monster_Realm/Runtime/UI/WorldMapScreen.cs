@@ -603,7 +603,8 @@ namespace Aevareth.UI
                 {
                     var host=GetComponent<RealmAdventureHost>();
                     if(host!=null&&host.OpenActivity(activity)){if(_fieldView!=null)_fieldView.PlayInteraction();return;}
-                    ShowFeedback("This activity could not open. Please try again.");return;
+                    const string error = "This activity could not open. Please try again.";
+                    ShowFeedback(error); ShowFieldError(error); return;
                 }
                 NodeVisitResult result = _session.VisitNode(_currentMap, node.Id, GetEncounterSeed(node.Id));
                 switch (result)
@@ -1132,10 +1133,14 @@ namespace Aevareth.UI
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.ShowFeedback(text);
             if (_fieldView != null && _fieldView.IsOpen && _storyDialogue != null && _session != null &&
                 !string.IsNullOrWhiteSpace(_session.LastError) && text == _session.LastError)
-            {
-                if (_storyDialogue.IsOpen) _storyDialogue.ShowError(text);
-                else _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused", Text = text } }, null);
-            }
+                ShowFieldError(text);
+        }
+
+        private void ShowFieldError(string text)
+        {
+            if (_fieldView == null || !_fieldView.IsOpen || _storyDialogue == null) return;
+            if (_storyDialogue.IsOpen) _storyDialogue.ShowError(text);
+            else _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused", Text = text } }, null);
         }
 
         /// <summary>Renders the same authored field and dialogue UI without touching saves.</summary>
