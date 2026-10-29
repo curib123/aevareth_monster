@@ -32,7 +32,7 @@ namespace Aevareth.UI
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);
-                if (!_session.CanTravelTo(_currentMap, node, out string reason))
+                if (!_session.CanReachPlatformerLocation(_currentMap, node, out string reason))
                 {
                     ShowFeedback(reason);
                     return false;
@@ -40,7 +40,7 @@ namespace Aevareth.UI
                 bool arrived = previous != node;
                 if (arrived)
                 {
-                    if (!_session.TryBeginTravel(_currentMap, node.Id) || !_session.ArriveAtNode())
+                    if (!_session.TryBeginPlatformerTravel(_currentMap, node.Id) || !_session.ArriveAtNode())
                     {
                         ShowFeedback(_session.LastError);
                         return false;

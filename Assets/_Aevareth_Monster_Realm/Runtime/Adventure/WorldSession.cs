@@ -492,7 +492,14 @@ namespace Aevareth.Adventure
             return null;
         }
 
-        public bool CanTravelTo(MapDefinition map, MapNodeDefinition node, out string reason)
+        public bool CanTravelTo(MapDefinition map, MapNodeDefinition node, out string reason) =>
+            CanTravelTo(map, node, true, out reason);
+
+        /// <summary>Checks story and encounter rules for a location reached in an authored platformer course.</summary>
+        public bool CanReachPlatformerLocation(MapDefinition map, MapNodeDefinition node, out string reason) =>
+            CanTravelTo(map, node, false, out reason);
+
+        private bool CanTravelTo(MapDefinition map, MapNodeDefinition node, bool requireMapEdge, out string reason)
         {
             ValidateNode(map, node);
             if (!IsWorldUnlocked(map))
@@ -508,7 +515,7 @@ namespace Aevareth.Adventure
                 MapNodeDefinition current = GetCurrentNode(map);
                 if (current == null)
                     reason = "This region needs an entry location.";
-                else if (ReferenceEquals(current, node) ||
+                else if (!requireMapEdge || ReferenceEquals(current, node) ||
                     (HasNeighbor(current, node.Id) && HasNeighbor(node, current.Id)))
                 {
                     reason = string.Empty;
@@ -520,7 +527,12 @@ namespace Aevareth.Adventure
             return false;
         }
 
-        public bool TryBeginTravel(MapDefinition map, string nodeId)
+        public bool TryBeginTravel(MapDefinition map, string nodeId) => TryBeginTravel(map, nodeId, true);
+
+        /// <summary>Reserves a physically reached platformer location using the existing save transaction.</summary>
+        public bool TryBeginPlatformerTravel(MapDefinition map, string nodeId) => TryBeginTravel(map, nodeId, false);
+
+        private bool TryBeginTravel(MapDefinition map, string nodeId, bool requireMapEdge)
         {
             ValidateMap(map);
             MapNodeDefinition node = FindNode(map, nodeId);
@@ -529,7 +541,7 @@ namespace Aevareth.Adventure
                 LastError = "The selected location does not belong to this region.";
                 return false;
             }
-            if (!CanTravelTo(map, node, out string reason))
+            if (!CanTravelTo(map, node, requireMapEdge, out string reason))
             {
                 LastError = reason;
                 return false;
