@@ -47,9 +47,10 @@ namespace Aevareth.UI
                 _scroll.viewport.ForceUpdateRectTransforms();
             }
             PortraitResponsiveLayout.Place(_feedbackRoot, size.x * .5f, navigation + 82f, size.x - 36f, 140f);
+            _feedbackRoot?.ForceUpdateRectTransforms();
             float titleHeight=_locationTitle!=null?_locationTitle.preferredHeight:60f;
             float messageHeight=hasFeedback&&_status!=null?_status.preferredHeight:0f;
-            float height = hasFeedback ? Mathf.Clamp(titleHeight + messageHeight + 30f, 100f, Mathf.Min(330f, size.y * .25f)) : 0f;
+            float height = hasFeedback ? Mathf.Max(100f, (titleHeight + messageHeight + 8f) / .92f) : 0f;
             float divider=hasFeedback?Mathf.Clamp(.97f-(titleHeight+8f)/Mathf.Max(1f,height),.20f,.82f):.10f;
             ConfigureFeedbackText(_locationTitle,44,40,new Vector2(.04f,divider),new Vector2(.96f,hasFeedback ? .97f : .90f));
             ConfigureFeedbackText(_status,42,40,new Vector2(.04f,.03f),new Vector2(.96f,Mathf.Max(.04f,divider-.02f)));

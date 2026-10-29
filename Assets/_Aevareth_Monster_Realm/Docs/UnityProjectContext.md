@@ -1,6 +1,24 @@
 # Unity project context
 
-## Offline gameplay migration preflight, 2026-10-29
+## Offline preflight repair applied, 2026-10-29
+
+The missing exploration author output is now applied: eleven reusable marker
+instances cover all current/adjacent-node junctions; tutorial pages 1/2 match
+their existing source. ExplorationNodeBuilder already supported the disposable
+identity/path, so no author guard change was needed. Long feedback uses measured
+height; stale presentation assertions and native route framing are reconciled.
+
+Fresh isolated verification: 1,670/1,670 full EditMode and 2/2 native pointer/wild
+journey cases, zero failures/skips. Reference scan: 8 scenes, 142 prefabs, 31,428
+components, zero problems. Exactly eleven hash-verified candidate files were
+applied; all 1,303 monster files, original metadata/GUIDs, map Data, world/save IDs,
+other scenes, packages, production settings/signing and player saves are preserved.
+The full PlayMode baseline and M1–M8 remain pending; no APK/device qualification
+is claimed. The initial red baseline below remains historical evidence. Current
+details and raw receipts: docs/gameplay-story-audit.md and
+Logs/OfflineMigration/2026-10-29/.
+
+## Initial offline gameplay migration preflight, 2026-10-29
 
 Migration M0 at `b21845bc10772cf3a9008ac3b5141d4eec16dba2` is blocked; no
 Search, roster, battle/checkpoint or release migration has been applied. Fresh
@@ -10,7 +28,7 @@ repeated exploration exceptions and is not a completed suite.
 The read-only native reference scan passes for eight scenes, 141 prefabs and
 30,887 components; valid references do not resolve the functional marker failure.
 
-The saved World Map and AdventureFieldBuilder bind one exploration marker, while
+The initial saved World Map binds one exploration marker, while
 AdventureFieldView now requires current plus adjacent markers: two at arrival,
 up to eleven at existing junctions. This causes 42 Editor failures and the native
 exploration failure. The other Editor failure is tutorial/1 source/catalog text

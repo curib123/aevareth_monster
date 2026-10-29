@@ -35,18 +35,18 @@ namespace Aevareth.Tests.EditMode
                 var field=screen.GetComponentInChildren<AdventureFieldView>(true);field.ApplyLayout();
                 var footer=(RectTransform)typeof(AdventureFieldView).GetField("_feedbackRoot",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(field);
                 var viewport=field.Scroll.viewport;
-                float idle=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer).size.y;
-                Assert.That(idle,Is.LessThanOrEqualTo(viewport.rect.height*.15f),"The idle location strip must leave most of the field available to play.");
+                Assert.That(footer.gameObject.activeSelf,Is.False,"Idle feedback must leave the field clear.");
                 field.ShowFeedback("Your progress could not be saved. Check the device's available storage, then retry this journey action. Your earlier progress and companions are preserved.");
                 field.ApplyLayout();Canvas.ForceUpdateCanvases();
                 float expanded=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer).size.y;
-                Assert.That(expanded,Is.GreaterThan(idle),"Recovery feedback must retain readable space.");
+                Assert.That(footer.gameObject.activeSelf,Is.True);
+                Assert.That(expanded,Is.GreaterThan(0),"Recovery feedback must retain readable space.");
                 var camera=(AdventureFieldCamera)typeof(AdventureFieldView).GetField("_camera",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(field);
                 Rect safe=(Rect)typeof(AdventureFieldCamera).GetField("_safeArea",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(camera);
                 var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer);
                 Assert.That(safe.yMin,Is.GreaterThan(bounds.max.y-viewport.rect.yMin));
                 field.ShowFeedback("");field.ApplyLayout();
-                Assert.That(RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer).size.y,Is.EqualTo(idle).Within(.1f));
+                Assert.That(footer.gameObject.activeSelf,Is.False,"Clearing feedback restores the unobstructed field.");
             }
             finally{EditorSceneManager.CloseScene(scene,true);}
         }

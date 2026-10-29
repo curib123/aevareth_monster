@@ -64,8 +64,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(title.preferredHeight, Is.LessThanOrEqualTo(title.rectTransform.rect.height + 1), realm.Id + " full location title");
                     Assert.That(status.preferredHeight, Is.LessThanOrEqualTo(status.rectTransform.rect.height + 1), realm.Id + " full navigation guidance");
                 }
-                var action = (Button)fields.FindProperty("_exploreButton").objectReferenceValue;
-                Assert.That(Bounds((RectTransform)fields.FindProperty("_feedbackRoot").objectReferenceValue).Overlaps(Bounds((RectTransform)action.transform)), Is.False);
+                var navigation = (RectTransform)fields.FindProperty("_navigation").objectReferenceValue;
+                Assert.That(Bounds((RectTransform)fields.FindProperty("_feedbackRoot").objectReferenceValue).Overlaps(Bounds(navigation)), Is.False);
 
                 Rect Bounds(RectTransform rect)
                 {

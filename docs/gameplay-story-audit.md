@@ -1,6 +1,64 @@
 # Gameplay, story and exploration audit
 
-## Offline gameplay migration baseline, 2026-10-29 — blocked at M0
+## Offline preflight repair, 2026-10-29
+
+The previously reported marker-capacity and tutorial blockers are repaired in the
+main checkout. Starting gameplay SHA remains
+`b21845bc10772cf3a9008ac3b5141d4eec16dba2`; the incoming documentation checkpoint
+was `246a22f`. No new marker manager or runtime UI construction was needed:
+the existing `ExplorationNodeBuilder.Author` already supports this disposable
+identity and authors the required pool. The earlier path restriction applies to
+other builders, not this author. No authoring guard was changed.
+
+The saved World Map now has eleven reusable prefab-backed markers, covering the
+largest existing junction, and the existing two tutorial pages match their source.
+The shared feedback panel now measures its current width and reserves enough
+height for the complete title/message instead of clipping long guidance at a
+quarter-screen cap. Three stale test assumptions were corrected: hidden idle
+feedback has no visible footprint, only current/adjacent markers are instantiated,
+and the shared field Codex dock remains present while Companions stays retired.
+Native route fixtures now settle framing after selecting their destination,
+before sending the real pointer events. No travel, combat or save command is
+replaced by those fixture changes.
+
+Fresh isolated verification: **1,670/1,670 EditMode**, **2/2 native journey cases**,
+zero failures/skips and exit 0. The two native cases cover pointer travel through
+dialogue, wild battle, retreat/return, and the still-existing timed wild entry.
+The reference scan passes for **8 scenes / 142 prefabs / 31,428 components**.
+The structure audit passes; the prior **79/79** tooling receipt is retained because
+no tooling source changed. Full PlayMode validation remains a separate pending
+gate; the earlier canceled run is not relabeled as complete.
+
+The repair changes these existing files under `Assets/_Aevareth_Monster_Realm/`:
+
+- `Scenes/World Map/World Map.unity`, `Resources/Aevareth/UI/ExplorationNodeStyle.asset`
+  and `Resources/Aevareth/UI/StoryDialogueCatalog.asset`: existing author output.
+- `Runtime/UI/AdventureFieldView.Gilded.cs`: full feedback measurement.
+- `Tests/EditMode/AuditFixesPresentationTests.cs`,
+  `Tests/EditMode/ExplorationReviewRegressionTests.cs`,
+  `Tests/EditMode/GameplayEnhancementTests.cs`,
+  `Tests/EditMode/GildedSigilAcceptanceTests.cs`, and
+  `Tests/PlayMode/AdventureFlowTests.cs`: current presentation/route fixtures.
+
+Added: `Prefabs/UI/Components/AevarethExplorationNode.prefab` and its new `.meta`.
+Retired files: none. The author replaces the owned one-marker scene template and
+removes its already-retired Continue/Explore controls; native reference checks
+find no missing references. All **1,303 monster files**, all **2,759 original
+metadata files/GUIDs**, original world/node/species/skill IDs, map Data, other
+scenes, scene GUIDs/build order, packages, production settings/signing and player
+saves remain unchanged. Save versions remain world 13/profile 3/checkpoints v1/v2.
+
+Application copied exactly **11 hash-verified candidate files** with original
+backups and zero protected violations. The clone's validation identity and Unity's
+Android define-order serialization were excluded. Evidence, complete old failures,
+new XML/logs and approved hashes are under `Logs/OfflineMigration/2026-10-29/`,
+particularly `m0-final-edit`, `m0-pointer-review-play`, `m0-final-reference-scan`
+and `m0-applied/receipt.json`. Eighteen Editor field renders cover ten realms and
+multiple sizes; the inspected portrait/wide samples retain known header/dock text
+clipping for the later responsive polish phase. They are not device screenshots.
+No APK/device/landscape acceptance or full migration completion is claimed.
+
+## Initial offline gameplay migration baseline, 2026-10-29 — blocked at M0
 
 This fresh execution uses the downloaded
 `AEVARETH_BULU_STYLE_OFFLINE_MIGRATION_MASTER_SPEC.md`, edition 2.0, as the
@@ -66,8 +124,9 @@ failures and the focused native exploration failure report
 `InvalidOperationException: Author enough exploration marker instances for this junction before playing.`
 `AdventureFieldView.BuildStops` presents the current node plus mutually connected
 neighbors; `EnsureStopCapacity` throws when their count exceeds `_stopRoots`.
-The checked-in World Map scene serializes only **one** marker in each bound array,
-and `AdventureFieldBuilder` still authors a one-element array. Every world needs
+The checked-in World Map scene serializes only **one** marker in each bound array.
+The base builder starts with one template but already delegates to the existing
+pool author; that output had not been applied to the saved scene. Every world needs
 **two** markers at arrival, and its largest junction needs **ten**, or **eleven**
 in Astral Reverie. This is a checked-in source/scene mismatch, reproduced before
 any migration edit; it is not inferred from prior documentation. Exact per-world

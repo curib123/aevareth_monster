@@ -17,6 +17,8 @@ MonoBehaviour:
   _captionFontSize: 28
   _stateFontSize: 24
   _ringScale: 0.9
+  _portraitSize: {x: 140, y: 150}
+  _portraitOffset: {x: 105, y: 4}
   _story: 4
   _dialogue: 5
   _battle: 6
@@ -24,3 +26,11 @@ MonoBehaviour:
   _camp: 8
   _guardian: 3
   _portal: 9
+  _treasureArt: {fileID: 21300000, guid: 06f47c5e5fd856b2b9bade8710cce3d1, type: 3}
+  _campArt: {fileID: 21300000, guid: 3f4b92bcc9c65e2681416e0a8dd0a8df, type: 3}
+  _questArt: {fileID: 21300000, guid: e70bd4dfd5fe5e61a3b1726f568c8546, type: 3}
+  _supplyArt: {fileID: 21300000, guid: ba814ac775e85b359d1561ed2747f1df, type: 3}
+  _puzzleArt: {fileID: 21300000, guid: aa417953453659ef8ddd6a79f6f66bdd, type: 3}
+  _portalArt: {fileID: 21300000, guid: 11accb02d85a5f03819cb1c63d649709, type: 3}
+  _challengeArt: {fileID: 21300000, guid: 0032fab07709513e905bb08905228467, type: 3}
+  _discoveryArt: {fileID: 21300000, guid: 5386fa4acc9751d0a9aacc2cbe2bc19d, type: 3}

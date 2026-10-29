@@ -22479,17 +22479,17 @@ MonoBehaviour:
     - Speaker: Lira
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
-      Text: Press Continue to walk to the next story stop. Talk opens a conversation
-        and Open claims a hidden chest. Your progress saves after each completed
-        interaction.
+      Text: Tap a highlighted node to walk along its connected path. Conversations,
+        encounters and chests open after you arrive. Your progress saves after each
+        completed interaction.
   - Key: tutorial/2
     Lines:
     - Speaker: Lira
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
       Text: Open the quest panel to read your Journal. Choose Side quests, then Visit
-        for camps, habitats and optional discoveries. Continue walks the connected
-        route to your chosen place.
+        for camps, habitats and optional discoveries. Tap the highlighted nodes to
+        follow the route, or choose another available branch.
   - Key: tutorial/3
     Lines:
     - Speaker: Lira

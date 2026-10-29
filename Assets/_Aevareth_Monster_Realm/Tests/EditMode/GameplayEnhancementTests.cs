@@ -45,8 +45,10 @@ namespace Aevareth.Tests.EditMode
                 var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");owner.PreviewMap(map);
                 var session=new WorldSession();session.SelectMap(map);var field=owner.GetComponentInChildren<AdventureFieldView>(true);
-                field.ConfigureSession(session);field.Open(map,session.GetCurrentNode(map),null,map.EncounterPool[0]);
                 var wild=map.Nodes.First(n=>n.Trigger==NodeTrigger.Wild);
+                typeof(WorldProgress).GetMethod("SetCurrentNode",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(session.Progress,new object[]{map.Id,wild.Id});
+                field.ConfigureSession(session);field.Open(map,wild,null,map.EncounterPool[0]);
                 var portrait=field.GetStopButton(wild.Id).transform.parent.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Field Location Character");
                 Assert.That(portrait.sprite,Is.Not.Null);Assert.That(portrait.color,Is.EqualTo(Color.black));
             }

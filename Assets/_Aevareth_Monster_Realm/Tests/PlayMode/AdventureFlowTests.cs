@@ -2235,8 +2235,10 @@ namespace Aevareth.Tests.PlayMode
             while (route.Count > 0)
             {
                 MapNodeDefinition next = route.Pop();
-                yield return RevealNode(next);
                 CurrentMapScreen().GuideTo(next.Id);
+                yield return RevealNode(next);
+                SceneComponent<AdventureFieldView>().FocusNode(next.Id,true);
+                yield return null;
                 yield return Click(SceneComponent<AdventureFieldView>().GetStopButton(next.Id));
                 yield return WaitForTravel();
                 Assert.That(AppRoot.Instance.World.GetCurrentNode(map), Is.SameAs(next),
