@@ -1,0 +1,50 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Aevareth.UI
+{
+    /// <summary>Combines authored touch buttons with keyboard controls.</summary>
+    public sealed class PlatformerTouchControls : MonoBehaviour
+    {
+        [SerializeField] private PlatformerMotor _motor;
+        [SerializeField] private PlatformerTouchButton _left, _right, _jump;
+        private bool _focused = true;
+
+        private void OnEnable()
+        {
+            if (_motor != null) _motor.SetInputEnabled(true);
+            if (_jump != null) _jump.Pressed += Jump;
+        }
+
+        private void OnDisable()
+        {
+            if (_jump != null) _jump.Pressed -= Jump;
+            ClearButtons();
+            if (_motor != null) _motor.SetInputEnabled(false);
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            _focused = focused;
+            if (focused) return;
+            ClearButtons();
+            if (_motor != null) _motor.SetMove(0f);
+        }
+
+        private void Update()
+        {
+            if (_motor == null) return;
+            var keyboard = Keyboard.current;
+            bool left = _focused && ((_left != null && _left.IsPressed) ||
+                (keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed)));
+            bool right = _focused && ((_right != null && _right.IsPressed) ||
+                (keyboard != null && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed)));
+            _motor.SetMove((right ? 1f : 0f) - (left ? 1f : 0f));
+            if (_focused && keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
+                _motor.RequestJump();
+        }
+
+        private void Jump() { if (_focused && _motor != null) _motor.RequestJump(); }
+        private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
+    }
+}
