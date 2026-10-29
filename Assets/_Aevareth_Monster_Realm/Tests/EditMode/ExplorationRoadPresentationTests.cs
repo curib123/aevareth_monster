@@ -18,6 +18,20 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
+        public void SavedExplorationScreenKeepsThePortraitOrientation()
+        {
+            var scene = EditorSceneManager.OpenScene(Root + "Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            try
+            {
+                var field = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<AdventureFieldView>(true)).Single();
+                Assert.That(PlayerSettings.defaultInterfaceOrientation, Is.EqualTo(UIOrientation.Portrait));
+                Assert.That(new SerializedObject(field).FindProperty("_allowLandscapeRotation").boolValue, Is.False,
+                    "Exploration must not override the portrait player orientation on Android.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [Test]
         public void FailedSaveStillExplainsTheErrorInTheExistingDialogueView()
         {
             string temporary = Path.Combine(Path.GetTempPath(), "aevareth-road-error-" + Guid.NewGuid().ToString("N"));

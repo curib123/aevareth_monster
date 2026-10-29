@@ -107040,7 +107040,7 @@ MonoBehaviour:
   _layoutCanvas: {fileID: 971408234}
   _headerHeight: 152
   _navigationHeight: 168
-  _allowLandscapeRotation: 1
+  _allowLandscapeRotation: 0
   _stopDirections:
   - {fileID: 156229068}
   - {fileID: 394240280}

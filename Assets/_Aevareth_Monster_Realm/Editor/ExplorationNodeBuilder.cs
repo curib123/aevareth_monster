@@ -237,6 +237,8 @@ namespace Aevareth.Editor
         private static void ConfigureRoadOnlyPresentation(AdventureFieldView field)
         {
             var data = new SerializedObject(field);
+            data.FindProperty("_allowLandscapeRotation").boolValue = false;
+            data.ApplyModifiedPropertiesWithoutUndo();
             foreach (string key in new[] { "_feedbackRoot", "_objectiveLabel", "_mapTitle", "_guideButton" })
                 if (data.FindProperty(key).objectReferenceValue is Component guide) guide.gameObject.SetActive(false);
             // Keep Journal access without an objective strip or text guide over the terrain.
