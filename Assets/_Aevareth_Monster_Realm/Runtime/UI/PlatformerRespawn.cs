@@ -9,6 +9,11 @@ namespace Aevareth.UI
         [SerializeField] private Transform _spawn;
         [SerializeField] private float _fallHeight = -5f;
 
+        public void SetCheckpoint(Transform checkpoint)
+        {
+            if (checkpoint != null) _spawn = checkpoint;
+        }
+
         private void FixedUpdate()
         {
             if (_player == null || _spawn == null || _player.position.y >= _fallHeight) return;

@@ -8,6 +8,8 @@ namespace Aevareth.UI
     {
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private Rigidbody2D _player;
+        [SerializeField] private PlatformerRespawn _respawn;
+        [SerializeField] private Transform _checkpoint;
         [SerializeField] private string _worldId;
         [SerializeField] private string _locationId;
         private bool _handled;
@@ -16,6 +18,22 @@ namespace Aevareth.UI
         {
             if (_owner != owner) _handled = false;
             _owner = owner;
+        }
+
+        public bool Matches(string worldId, string locationId) =>
+            string.Equals(_worldId, worldId, System.StringComparison.Ordinal) &&
+            string.Equals(_locationId, locationId, System.StringComparison.Ordinal);
+
+        public bool RestoreCheckpoint()
+        {
+            if (_player == null || _respawn == null || _checkpoint == null) return false;
+            var position = _checkpoint.position;
+            _player.linearVelocity = Vector2.zero;
+            _player.angularVelocity = 0f;
+            _player.transform.position = new Vector3(position.x, position.y, _player.transform.position.z);
+            _player.position = position;
+            _respawn.SetCheckpoint(_checkpoint);
+            return true;
         }
 
         private void OnTriggerEnter2D(Collider2D other) => TryEnter(other);
@@ -34,7 +52,8 @@ namespace Aevareth.UI
                 _player == null || other.attachedRigidbody != _player ||
                 string.IsNullOrWhiteSpace(_locationId)) return;
             _handled = true;
-            _owner.TryEnterPlatformerLocation(_locationId);
+            if (_owner.TryEnterPlatformerLocation(_locationId) && _respawn != null)
+                _respawn.SetCheckpoint(_checkpoint);
         }
     }
 }

@@ -52,8 +52,81 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
                 Assert.That(owner.PendingNode.Id, Is.EqualTo("keeper"));
+                var checkpoint = course.transform.Find("Keeper Checkpoint");
+                Assert.That(checkpoint, Is.Not.Null);
+                body.position = new Vector2(15f, -20f);
+                body.linearVelocity = Vector2.down * 8f;
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
             }
             finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+        }
+
+        [UnityTest]
+        public IEnumerator RestoresTheCommittedKeeperCheckpointWithoutChangingProgress()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var session = new WorldSession();
+            session.SelectMap(map);
+            session.VisitNode(map, "arrival", 0);
+            Assert.That(session.TryBeginTravel(map, "keeper"), Is.True);
+            Assert.That(session.ArriveAtNode(), Is.True);
+            int coins = session.Progress.Coins;
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+            typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, map);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                view.Bind(owner);
+                Assert.That(view.TryRestoreSavedLocation(), Is.True);
+                var checkpoint = course.transform.Find("Keeper Checkpoint");
+                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.01f));
+                Assert.That(body.position.y, Is.EqualTo(checkpoint.position.y).Within(.01f));
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("keeper"));
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+                body.position = new Vector2(15f, -20f);
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+        }
+
+        [UnityTest]
+        public IEnumerator UnauthoredSavedLocationDoesNotMoveThePlayer()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            map.Id = "verdant-reach";
+            map.Nodes = new[] { new MapNodeDefinition { Id = "not-yet-authored" } };
+            var session = new WorldSession();
+            session.SelectMap(map);
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+            typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, map);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+                var position = body.position;
+                var view = course.GetComponent<PlatformerAdventureView>();
+                view.Bind(owner);
+                Assert.That(view.TryRestoreSavedLocation(), Is.False);
+                Assert.That(body.position, Is.EqualTo(position));
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("not-yet-authored"));
+                yield return null;
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(map); }
         }
 
         [UnityTest]

@@ -8,6 +8,13 @@ namespace Aevareth.UI
         public bool CanProcessPlatformerStory => _session != null && _currentMap != null && !_isLoading &&
             !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);
 
+        public bool TryGetPlatformerLocation(out string worldId, out string locationId)
+        {
+            worldId = _currentMap != null ? _currentMap.Id : null;
+            locationId = _session != null && _currentMap != null ? _session.GetCurrentNode(_currentMap)?.Id : null;
+            return !string.IsNullOrEmpty(worldId) && !string.IsNullOrEmpty(locationId);
+        }
+
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
         public bool TryEnterPlatformerLocation(string locationId)
         {

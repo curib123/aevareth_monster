@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &816002678078586129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7556153950581850245}
+  m_Layer: 0
+  m_Name: Keeper Checkpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7556153950581850245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816002678078586129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10, y: 0.34871557, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8052187674323552288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1437052766735208176
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,6 +203,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
   _owner: {fileID: 0}
   _player: {fileID: 5222423993139115301}
+  _respawn: {fileID: 40108752426131979}
+  _checkpoint: {fileID: 7556153950581850245}
   _worldId: verdant-reach
   _locationId: keeper
 --- !u!1 &3554492443603314588
@@ -352,6 +385,7 @@ Transform:
   - {fileID: 5472273134585498455}
   - {fileID: 1061426851513647947}
   - {fileID: 7731831736894588447}
+  - {fileID: 7556153950581850245}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1300026114874676585
@@ -401,6 +435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerAdventureView
   _owner: {fileID: 0}
   _controls: {fileID: 7508718033454428314}
+  _camera: {fileID: 7941502590282359364}
   _storyPoints:
   - {fileID: 3619079446523155075}
   - {fileID: 5094832767860317407}
@@ -1283,6 +1318,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
   _owner: {fileID: 0}
   _player: {fileID: 5222423993139115301}
+  _respawn: {fileID: 40108752426131979}
+  _checkpoint: {fileID: 3736194722130672372}
   _worldId: verdant-reach
   _locationId: arrival
 --- !u!1 &8894359011904893637

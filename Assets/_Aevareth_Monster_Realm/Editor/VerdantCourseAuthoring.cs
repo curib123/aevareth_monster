@@ -126,6 +126,38 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
 
+        [MenuItem("Tools/Aevareth/Add Verdant Checkpoints")]
+        public static void AddCheckpoints()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring checkpoints.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring checkpoints.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var entry = course.transform.Find("Entry Story").GetComponent<PlatformerStoryPoint>();
+                var keeper = course.transform.Find("Keeper Story").GetComponent<PlatformerStoryPoint>();
+                if (new SerializedObject(entry).FindProperty("_checkpoint").objectReferenceValue != null ||
+                    new SerializedObject(keeper).FindProperty("_checkpoint").objectReferenceValue != null ||
+                    course.transform.Find("Keeper Checkpoint") != null)
+                    throw new InvalidOperationException("The course already has checkpoints; edit them in the Inspector.");
+                var first = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>();
+                float ground = first.transform.TransformPoint(first.offset + Vector2.up * first.size.y * .5f).y;
+                var keeperCheckpoint = Checkpoint(course.transform, ground);
+                var respawn = course.GetComponent<PlatformerRespawn>();
+                ConfigureCheckpoint(entry, course.transform.Find("Entry Spawn"), respawn);
+                ConfigureCheckpoint(keeper, keeperCheckpoint, respawn);
+                var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+                view.FindProperty("_camera").objectReferenceValue = course.GetComponentInChildren<PlatformerCamera>(true);
+                view.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The course checkpoints could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
         private static void CreateStoryPoints(GameObject course, Rigidbody2D body, float ground)
         {
             const string liraPath = Root + "Art/UI/Adventure/V2/lira-platformer.png";
@@ -148,13 +180,33 @@ namespace Aevareth.Editor
                 new Vector3(liraScale, liraScale, 1f), 4);
             var entry = StoryPoint("Entry Story", course.transform, body, "arrival", -2.5f, ground);
             var keeper = StoryPoint("Keeper Story", course.transform, body, "keeper", 8.1f, ground);
+            var respawn = course.GetComponent<PlatformerRespawn>();
+            ConfigureCheckpoint(entry, course.transform.Find("Entry Spawn"), respawn);
+            ConfigureCheckpoint(keeper, Checkpoint(course.transform, ground), respawn);
             var view = new SerializedObject(course.AddComponent<PlatformerAdventureView>());
             view.FindProperty("_controls").objectReferenceValue = course.GetComponentInChildren<PlatformerTouchControls>(true);
+            view.FindProperty("_camera").objectReferenceValue = course.GetComponentInChildren<PlatformerCamera>(true);
             var points = view.FindProperty("_storyPoints");
             points.arraySize = 2;
             points.GetArrayElementAtIndex(0).objectReferenceValue = entry;
             points.GetArrayElementAtIndex(1).objectReferenceValue = keeper;
             view.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Transform Checkpoint(Transform parent, float ground)
+        {
+            var checkpoint = new GameObject("Keeper Checkpoint").transform;
+            checkpoint.SetParent(parent, false);
+            checkpoint.localPosition = new Vector3(10f, ground + .03f, 0f);
+            return checkpoint;
+        }
+
+        private static void ConfigureCheckpoint(PlatformerStoryPoint point, Transform checkpoint, PlatformerRespawn respawn)
+        {
+            var fields = new SerializedObject(point);
+            fields.FindProperty("_checkpoint").objectReferenceValue = checkpoint;
+            fields.FindProperty("_respawn").objectReferenceValue = respawn;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static PlatformerStoryPoint StoryPoint(string name, Transform parent, Rigidbody2D player, string location, float x, float ground)

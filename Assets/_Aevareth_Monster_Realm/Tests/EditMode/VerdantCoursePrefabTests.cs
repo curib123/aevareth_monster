@@ -57,6 +57,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(adventure, Is.Not.Null);
             var storyFields = new SerializedObject(adventure);
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
+            Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
             Assert.That(points.arraySize, Is.EqualTo(2));
             var ids = new[] { "arrival", "keeper" };
@@ -69,6 +70,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(pointFields.FindProperty("_worldId").stringValue, Is.EqualTo("verdant-reach"));
                 Assert.That(pointFields.FindProperty("_locationId").stringValue, Is.EqualTo(ids[i]));
                 Assert.That(pointFields.FindProperty("_player").objectReferenceValue, Is.EqualTo(motor.GetComponent<Rigidbody2D>()));
+                Assert.That(pointFields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
+                Assert.That(pointFields.FindProperty("_respawn").objectReferenceValue, Is.EqualTo(respawn));
             }
             var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
             var liraPath = AssetDatabase.GetAssetPath(lira.sprite);
