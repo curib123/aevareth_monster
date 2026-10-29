@@ -1130,6 +1130,12 @@ namespace Aevareth.UI
             if (IsWorldSelectionOpen) _worldSelection.ShowFeedback(text);
             if (_feedbackLabel != null) _feedbackLabel.text = text;
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.ShowFeedback(text);
+            if (_fieldView != null && _fieldView.IsOpen && _storyDialogue != null && _session != null &&
+                !string.IsNullOrWhiteSpace(_session.LastError) && text == _session.LastError)
+            {
+                if (_storyDialogue.IsOpen) _storyDialogue.ShowError(text);
+                else _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused", Text = text } }, null);
+            }
         }
 
         /// <summary>Renders the same authored field and dialogue UI without touching saves.</summary>

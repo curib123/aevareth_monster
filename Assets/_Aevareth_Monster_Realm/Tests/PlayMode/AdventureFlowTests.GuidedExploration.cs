@@ -33,8 +33,7 @@ namespace Aevareth.Tests.PlayMode
             AssertGuidedSubjectsVisible(field, field.GetNodePosition(next.Id));
             Transform landing = field.GetStopButton(next.Id).transform.parent;
             Text caption = landing.Find("Field Location Type").GetComponent<Text>();
-            Assert.That(caption.gameObject.activeInHierarchy, Is.True);
-            Assert.That(caption.text, Does.StartWith("NEXT"));
+            Assert.That(caption.gameObject.activeInHierarchy, Is.False, "Exploration guides use landings without text cards.");
             Image halo = landing.Find("Current Location Halo").GetComponent<Image>();
             Assert.That(halo.enabled, Is.True);
             string captures = Environment.GetEnvironmentVariable("AEVARETH_GUIDED_CAPTURE_DIR");
@@ -100,10 +99,7 @@ namespace Aevareth.Tests.PlayMode
             MapNodeDefinition guide = ExplorationGuidance.NextStep(session, map);
             RectTransform landing = field.GetStopButton(guide.Id).transform.parent as RectTransform;
             RectTransform plate = landing.Find("Field Location Nameplate") as RectTransform;
-            Vector2 center = landing.anchoredPosition + plate.anchoredPosition;
-            Rect caption = new Rect(center - plate.rect.size * .5f, plate.rect.size);
-            Assert.That(caption.Overlaps(new Rect(field.HeroMapPosition + new Vector2(-64, 0), new Vector2(128, 128))), Is.False,
-                "Guide captions must leave the avatar visible.");
+            Assert.That(plate.gameObject.activeInHierarchy, Is.False, "Text guide panels stay hidden at optional branches.");
             string captures = Environment.GetEnvironmentVariable("AEVARETH_GUIDED_CAPTURE_DIR");
             if (!string.IsNullOrEmpty(captures))
             {

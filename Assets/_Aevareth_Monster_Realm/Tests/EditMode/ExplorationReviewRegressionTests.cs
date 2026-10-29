@@ -22,7 +22,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(compact.Invoke(null,new object[]{title}),Is.EqualTo(expected));
         }
 
-        [Test] public void IdleFooterIsCompactAndFeedbackExpandsOnlyWhileNeeded()
+        [Test] public void RoutineTravelFeedbackNeverRestoresTextGuidePanels()
         {
             var scene=EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity",OpenSceneMode.Additive);
             try
@@ -36,15 +36,9 @@ namespace Aevareth.Tests.EditMode
                 var footer=(RectTransform)typeof(AdventureFieldView).GetField("_feedbackRoot",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(field);
                 var viewport=field.Scroll.viewport;
                 Assert.That(footer.gameObject.activeSelf,Is.False,"Idle feedback must leave the field clear.");
-                field.ShowFeedback("Your progress could not be saved. Check the device's available storage, then retry this journey action. Your earlier progress and companions are preserved.");
+                field.ShowFeedback("Travelling to the next location...");
                 field.ApplyLayout();Canvas.ForceUpdateCanvases();
-                float expanded=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer).size.y;
-                Assert.That(footer.gameObject.activeSelf,Is.True);
-                Assert.That(expanded,Is.GreaterThan(0),"Recovery feedback must retain readable space.");
-                var camera=(AdventureFieldCamera)typeof(AdventureFieldView).GetField("_camera",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(field);
-                Rect safe=(Rect)typeof(AdventureFieldCamera).GetField("_safeArea",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(camera);
-                var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(viewport,footer);
-                Assert.That(safe.yMin,Is.GreaterThan(bounds.max.y-viewport.rect.yMin));
+                Assert.That(footer.gameObject.activeSelf,Is.False,"Routine travel must not restore text guide panels.");
                 field.ShowFeedback("");field.ApplyLayout();
                 Assert.That(footer.gameObject.activeSelf,Is.False,"Clearing feedback restores the unobstructed field.");
             }

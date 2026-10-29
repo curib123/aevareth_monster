@@ -151,7 +151,7 @@ namespace Aevareth.Tests.PlayMode
             MapNodeDefinition entry = AppRoot.Instance.World.GetCurrentNode(map);
             string saved = File.ReadAllText(WorldPath);
             Vector2 avatar = field.HeroMapPosition;
-            Assert.That(FindText("Field Objective").text, Is.Not.Empty);
+            Assert.That(field.GetComponentsInChildren<Text>().Any(t => t.name == "Field Objective"), Is.False);
             Button journal = FindButton("FieldJournalButton");
             var journalRect = (RectTransform)journal.transform;
             var point = RectTransformUtility.WorldToScreenPoint(journal.GetComponentInParent<Canvas>().worldCamera,

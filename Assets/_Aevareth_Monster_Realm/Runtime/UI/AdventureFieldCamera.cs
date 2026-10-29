@@ -11,7 +11,6 @@ namespace Aevareth.UI
         [SerializeField, Range(1.2f, 1.65f)] private float _guidedZoom = 1.32f;
         [SerializeField, Min(0f)] private float _guidedLookAhead = 100f;
         [SerializeField] private Vector2 _branchPadding = new Vector2(150f, 190f);
-        [SerializeField, Range(.6f,1.2f)] private float _minimumReadableZoom = .9f;
         private Vector2 _target, _velocity;
         private float _targetScale = 1f, _scaleVelocity;
         private bool _following, _travelFollow, _guidedFollow, _paused;
@@ -89,11 +88,9 @@ namespace Aevareth.UI
         public void FocusExploration(Vector2 player, Vector2[] destinations, bool immediate = false)
         {
             FocusDestinations(player, destinations, immediate);
-            if (_targetScale < _minimumReadableZoom)
-                FocusGuided(player, (_branchLower + _branchUpper) * .5f, immediate);
         }
 
-        public void FollowDestination(Vector2 player, Vector2 destination) => FollowGuided(player, destination);
+        public void FollowDestination(Vector2 player, Vector2 destination) => FollowPair(player, destination);
 
         private void FrameDestinations(Vector2 lower, Vector2 upper, bool immediate, bool travelling)
         {

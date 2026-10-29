@@ -113,6 +113,7 @@ namespace Aevareth.Editor
                 }
             SanctuaryUi.Set(data, "_guideLabel", null);
             data.ApplyModifiedPropertiesWithoutUndo();
+            ConfigureRoadOnlyPresentation(field);
             var layout = field.GetComponent<GildedLayout>(); if (layout != null) Object.DestroyImmediate(layout);
             field.ApplyLayout();
         }
@@ -179,6 +180,11 @@ namespace Aevareth.Editor
                     var arrow = CreateImage("Route Direction", contents.transform, FantasyUiStyle.Sprite("Icons/States/state_arrow.png"));
                     AdventureUiBuilder.Place(arrow.rectTransform,0,0,80,80); arrow.raycastTarget=false; arrow.gameObject.SetActive(false); changed=true;
                 }
+                foreach (string name in new[] { "Field Location Nameplate", "Field Location Title", "Field Location Type" })
+                {
+                    var guide = contents.transform.Find(name);
+                    if (guide != null && guide.gameObject.activeSelf) { guide.gameObject.SetActive(false); changed = true; }
+                }
                 if(changed)PrefabUtility.SaveAsPrefabAsset(contents, PrefabPath);
             }
             finally { PrefabUtility.UnloadPrefabContents(contents); }
@@ -208,6 +214,41 @@ namespace Aevareth.Editor
             SanctuaryUi.Array(data, "_stopDirections", roots.Select(r => r.Find("Route Direction").GetComponent<Image>()).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();
             foreach (var root in old) Object.DestroyImmediate(root.gameObject);
+        }
+
+        [MenuItem("Tools/Aevareth/Remove Exploration Text Guides (Validation Only)")]
+        public static void AuthorRoadOnlyPresentation()
+        {
+            CommerceShellBuilder.Guard();
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(ScenePath);
+                var field = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<AdventureFieldView>(true)).Single();
+                AuthorMarkers(field);
+                ConfigureRoadOnlyPresentation(field);
+                field.ApplyLayout();
+                EditorSceneManager.SaveScene(scene);
+                AssetDatabase.SaveAssets();
+            }
+            finally { RestoreScenes(setup); }
+        }
+
+        private static void ConfigureRoadOnlyPresentation(AdventureFieldView field)
+        {
+            var data = new SerializedObject(field);
+            foreach (string key in new[] { "_feedbackRoot", "_objectiveLabel", "_mapTitle", "_guideButton" })
+                if (data.FindProperty(key).objectReferenceValue is Component guide) guide.gameObject.SetActive(false);
+            // Keep Journal access without an objective strip or text guide over the terrain.
+            if (data.FindProperty("_objectiveButton").objectReferenceValue is Button journal)
+            {
+                journal.image.sprite = FantasyUiStyle.Sprite("Icons/Navigation/nav_journal.png");
+                journal.image.type = Image.Type.Simple; journal.image.color = Color.white; journal.image.preserveAspect = true;
+                foreach (Transform child in journal.transform) child.gameObject.SetActive(false);
+            }
+            foreach (var root in field.GetComponentsInChildren<Transform>(true))
+                if (root.name == "Field Location Nameplate" || root.name == "Field Location Title" || root.name == "Field Location Type")
+                    root.gameObject.SetActive(false);
         }
     }
 }

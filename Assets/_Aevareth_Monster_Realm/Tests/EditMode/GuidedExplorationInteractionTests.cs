@@ -128,18 +128,13 @@ namespace Aevareth.Tests.EditMode
             MapNodeDefinition guide = ExplorationGuidance.NextStep(_session, _map);
             RectTransform landing = _field.GetStopButton(guide.Id).transform.parent as RectTransform;
             RectTransform plate = landing.Find("Field Location Nameplate") as RectTransform;
-            Vector2 center = landing.anchoredPosition + plate.anchoredPosition;
-            Rect caption = new Rect(center - plate.rect.size * .5f, plate.rect.size);
-            Vector2 heroMap = _field.HeroMapPosition;
-            Assert.That(caption.Overlaps(new Rect(heroMap + new Vector2(-64, 0), new Vector2(128, 128))), Is.False,
-                "The NEXT plaque must leave the chibi avatar visible at a branch.");
+            Assert.That(plate.gameObject.activeInHierarchy, Is.False, "Exploration does not display text guide plaques.");
         }
         private void AssertGuide(string id)
         {
             Transform root = _field.GetStopButton(id).transform.parent;
             Text type = root.Find("Field Location Type").GetComponent<Text>();
-            Assert.That(type.gameObject.activeSelf, Is.True);
-            Assert.That(type.text, Does.StartWith(id == _session.GetCurrentNode(_map).Id ? "HERE" : "NEXT"));
+            Assert.That(type.gameObject.activeSelf, Is.False, "The landing halo guides without a text panel.");
             Assert.That(root.Find("Current Location Halo").GetComponent<Image>().enabled, Is.True);
         }
     }

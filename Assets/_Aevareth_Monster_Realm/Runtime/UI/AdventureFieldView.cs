@@ -190,10 +190,10 @@ namespace Aevareth.UI
             RefreshGuidance();
             ShowFeedback(string.Empty);
             SetInteraction(CanInteract());
-            if (changedLocation && IsOpen)
+            if (IsOpen)
             {
                 FocusCurrentAndNext();
-                SelectCurrent();
+                if (changedLocation) SelectCurrent();
             }
         }
 
@@ -207,6 +207,7 @@ namespace Aevareth.UI
         public void ShowFeedback(string message)
         {
             if (_status != null) _status.text = message ?? string.Empty;
+            if (_feedbackRoot != null) _feedbackRoot.gameObject.SetActive(false);
             if (_gilded && IsOpen) ApplyOverlayLayout();
         }
 
@@ -294,6 +295,7 @@ namespace Aevareth.UI
 
         private void SetInteraction(bool available)
         {
+            bool resumed = available && !_controlsAvailable;
             _controlsAvailable = available;
             if (_returnButton != null) _returnButton.interactable = available;
             if (_worldButton != null) _worldButton.interactable = available;
@@ -313,6 +315,7 @@ namespace Aevareth.UI
                 }
             if (_camera != null) _camera.SetPaused(_owner == null || !_owner.isActiveAndEnabled ||
                 _owner.IsModalOpen || _owner.IsLoading);
+            if (resumed && !_travelling && IsOpen) FocusCurrentAndNext();
             if (_scroll == null) return;
             _scroll.StopMovement();
             _scroll.enabled = available;
@@ -438,7 +441,6 @@ namespace Aevareth.UI
                     if (IsPresentedStop(node)) displayed.Add(node);
             _displayedNodes = displayed.ToArray();
             EnsureStopCapacity(_displayedNodes.Length);
-            ResetProjection();
             for (int i = 0; i < _stopRoots.Length; i++)
             {
                 MapNodeDefinition node = i < _displayedNodes.Length ? _displayedNodes[i] : null;
@@ -807,7 +809,6 @@ namespace Aevareth.UI
                 Image portrait = _stopPortraits[i];
                 if (node == null || node.Trigger != NodeTrigger.Wild || portrait == null || !portrait.enabled ||
                     !portrait.gameObject.activeInHierarchy) continue;
-                if (i < _projectedNodes.Length && _projectedNodes[i]) continue;
                 MonsterDefinition monster = WildModel(node);
                 if (monster == null) continue;
                 if (_session.Progress.HasSeenMonster(monster.Id)) { portrait.color=Color.white;_reportedWild.Add(node.Id);continue; }
@@ -920,11 +921,10 @@ namespace Aevareth.UI
             {
                 MapNodeDefinition node = _displayedNodes[i];
                 if (node == null || _stopRoots[i] == null) continue;
-                bool visible = node == _current || node == _nextNode || node.Id == _hoveredNode || node.Id == _focusedNode;
-                if (i < _stopLabels.Length && _stopLabels[i] != null) _stopLabels[i].gameObject.SetActive(visible);
-                if (i < _stopTypes.Length && _stopTypes[i] != null) _stopTypes[i].gameObject.SetActive(visible);
+                if (i < _stopLabels.Length && _stopLabels[i] != null) _stopLabels[i].gameObject.SetActive(false);
+                if (i < _stopTypes.Length && _stopTypes[i] != null) _stopTypes[i].gameObject.SetActive(false);
                 Transform plate = _stopRoots[i].Find("Field Location Nameplate");
-                if (plate != null) plate.gameObject.SetActive(visible);
+                if (plate != null) plate.gameObject.SetActive(false);
             }
         }
 
@@ -934,7 +934,7 @@ namespace Aevareth.UI
             float scale = Mathf.Max(.01f, _content.localScale.x);
             float markerScale = Mathf.Max(1f, .85f / scale);
             if (_heroRoot != null) _heroRoot.localScale = Vector3.one * markerScale;
-            ProjectStops(scale);
+            PlaceGroundedStops(scale);
             if (_heroRoot != null)
             {
                 int target = _content.childCount;
@@ -989,6 +989,9 @@ namespace Aevareth.UI
             if (_guideButton != null) _guideButton.gameObject.SetActive(false);
             if (_exploreButton != null) _exploreButton.gameObject.SetActive(false);
             if (_companionsButton != null) _companionsButton.gameObject.SetActive(false);
+            if (_objectiveLabel != null) _objectiveLabel.gameObject.SetActive(false);
+            if (_mapTitle != null) _mapTitle.gameObject.SetActive(false);
+            if (_feedbackRoot != null) _feedbackRoot.gameObject.SetActive(false);
             if (_gildedHeader != null) _gildedHeader.gameObject.SetActive(true);
             if (_navigation != null) _navigation.gameObject.SetActive(true);
             foreach (var button in new[] { _worldButton, _codexButton, _gildedHomeButton, _gildedProfileButton, _gildedBagButton, _gildedSettingsButton })

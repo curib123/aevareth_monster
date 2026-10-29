@@ -152,27 +152,28 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.Encounter, Is.Null);
         }
 
-        [Test] public void DistantRoutesStayTappableWithoutShrinkingThePaintedField()
+        [Test] public void DistantRoutesStayTappableAtTheirPaintedRoadPositions()
         {
             _session.VisitNode(_map,"arrival",0); Assert.That(_session.TryBeginTravel(_map,"keeper"),Is.True);
             Assert.That(_session.ArriveAtNode(),Is.True); Assert.That(_session.CompleteNode(_map,_session.GetCurrentNode(_map)),Is.True);
             _field.Refresh(_map,_session.GetCurrentNode(_map),null,null);
             Canvas.ForceUpdateCanvases(); _field.ApplyLayout();
             typeof(AdventureFieldView).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(_field,null);
-            Assert.That(_field.Scroll.content.localScale.x,Is.GreaterThanOrEqualTo(.9f));
-            int projected=0;
+            int grounded=0;
             foreach(var node in _map.Nodes.Where(n=>n!=_session.GetCurrentNode(_map)&&_session.CanTravelTo(_map,n,out _)))
             {
                 var button=_field.GetStopButton(node.Id);var rect=(RectTransform)button.transform;
                 Vector2 point=RectTransformUtility.WorldToScreenPoint(_screen.GetComponent<Canvas>().worldCamera,rect.TransformPoint(rect.rect.center));
                 Assert.That(_field.ResolvePointerNode(point),Is.EqualTo(node.Id),node.Id+" must own its actual tap center.");
-                if(button.transform.parent.parent==_field.Scroll.viewport)
-                {
-                    projected++; Assert.That(button.transform.parent.Find("Route Direction").gameObject.activeSelf,Is.True);
-                    Assert.That(button.transform.parent.Find("Golden Field Landing").gameObject.activeSelf,Is.False);
-                }
+                grounded++;
+                var landing = (RectTransform)button.transform.parent;
+                Assert.That(landing.parent, Is.SameAs(_field.Scroll.content));
+                Assert.That(landing.anchoredPosition, Is.EqualTo(_field.GetNodePosition(node.Id)));
+                Assert.That(landing.Find("Route Direction").gameObject.activeSelf, Is.False);
+                Vector2 visible = _field.Scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+                Assert.That(_field.Scroll.viewport.rect.Contains(visible), Is.True, node.Id + " must stay inside the viewport.");
             }
-            Assert.That(projected,Is.GreaterThan(0),"Exercise a real distant branch.");
+            Assert.That(grounded,Is.GreaterThan(1),"Exercise multiple connected road choices.");
         }
     }
 }
