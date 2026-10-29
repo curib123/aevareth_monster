@@ -58012,7 +58012,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &331848011
 RectTransform:
   m_ObjectHideFlags: 0
@@ -100939,7 +100939,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &549565139
 RectTransform:
   m_ObjectHideFlags: 0
@@ -107040,7 +107040,6 @@ MonoBehaviour:
   _layoutCanvas: {fileID: 971408234}
   _headerHeight: 152
   _navigationHeight: 168
-  _objectiveHeight: 112
   _allowLandscapeRotation: 1
   _stopDirections:
   - {fileID: 156229068}
@@ -263420,8 +263419,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 640.00006, y: 810.24}
-  m_SizeDelta: {x: 1244.0001, y: 80.64}
+  m_AnchoredPosition: {x: 1218.0001, y: 788.56}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1524257871
 MonoBehaviour:
@@ -263443,9 +263442,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e70bd4dfd5fe5e61a3b1726f568c8546, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -264221,7 +264220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1530811429
 RectTransform:
   m_ObjectHideFlags: 0
@@ -317438,7 +317437,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1804356324
 RectTransform:
   m_ObjectHideFlags: 0
@@ -359953,8 +359952,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 640.00006, y: 439.44}
-  m_SizeDelta: {x: 1280.0001, y: 636.95996}
+  m_AnchoredPosition: {x: 640.00006, y: 479.76}
+  m_SizeDelta: {x: 1280.0001, y: 717.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2059286424
 MonoBehaviour:
@@ -360025,7 +360024,6 @@ MonoBehaviour:
   _guidedZoom: 1.32
   _guidedLookAhead: 100
   _branchPadding: {x: 150, y: 190}
-  _minimumReadableZoom: 0.9
 --- !u!114 &2059286428
 MonoBehaviour:
   m_ObjectHideFlags: 0
