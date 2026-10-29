@@ -60,6 +60,17 @@ namespace Aevareth.Tests.EditMode
                         var destinations=map.Nodes.Where(n=>n!=session.GetCurrentNode(map)&&session.IsNodeVisible(map,n)&&session.CanTravelTo(map,n,out _)).Select(n=>field.GetNodePosition(n.Id)).ToArray();
                         follow.FocusExploration(field.HeroMapPosition,destinations,true);
                         typeof(AdventureFieldView).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(field,null);
+                        if (width == 360 && height == 640)
+                        {
+                            var viewport = field.Scroll.viewport;
+                            Vector2 lower = viewport.InverseTransformPoint(field.Scroll.content.TransformPoint(field.Scroll.content.rect.min));
+                            Vector2 upper = viewport.InverseTransformPoint(field.Scroll.content.TransformPoint(field.Scroll.content.rect.max));
+                            TestContext.WriteLine(mapId + " terrain bounds " + lower + " to " + upper + "; viewport " + viewport.rect);
+                            Assert.That(lower.x, Is.LessThanOrEqualTo(viewport.rect.xMin + .1f), mapId + " left terrain edge");
+                            Assert.That(lower.y, Is.LessThanOrEqualTo(viewport.rect.yMin + .1f), mapId + " bottom terrain edge");
+                            Assert.That(upper.x, Is.GreaterThanOrEqualTo(viewport.rect.xMax - .1f), mapId + " right terrain edge");
+                            Assert.That(upper.y, Is.GreaterThanOrEqualTo(viewport.rect.yMax - .1f), mapId + " top terrain edge");
+                        }
                         var safe=(Rect)typeof(AdventureFieldCamera).GetField("_safeArea",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(follow);
                         Vector2 hero=field.Scroll.content.anchoredPosition+field.HeroMapPosition*field.Scroll.content.localScale.x;
                         Assert.That(safe.Contains(hero),Is.True,mapId+" avatar must clear the actual field overlays.");

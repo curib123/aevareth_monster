@@ -124,9 +124,9 @@ namespace Aevareth.UI
             Vector2 terrain = _scroll.content.rect.size * scale;
             Vector2 covered = new Vector2(Mathf.Clamp(position.x,Mathf.Min(0f,viewport.x-terrain.x),0f),
                 Mathf.Clamp(position.y,Mathf.Min(0f,viewport.y-terrain.y),0f));
-            // Prefer the original painted bounds whenever they also retain every selectable destination.
-            if (terrain.x >= viewport.x && covered.x+lower.x*scale >= safe.xMin && covered.x+upper.x*scale <= safe.xMax) position.x = covered.x;
-            if (terrain.y >= viewport.y && covered.y+lower.y*scale >= safe.yMin && covered.y+upper.y*scale <= safe.yMax) position.y = covered.y;
+            // At a painting edge, retain each landing in the safe area before adding branch padding.
+            if (terrain.x >= viewport.x && covered.x+_branchLower.x*scale >= safe.xMin && covered.x+_branchUpper.x*scale <= safe.xMax) position.x = covered.x;
+            if (terrain.y >= viewport.y && covered.y+_branchLower.y*scale >= safe.yMin && covered.y+_branchUpper.y*scale <= safe.yMax) position.y = covered.y;
             return position;
         }
 
