@@ -91,6 +91,7 @@ namespace Aevareth.Editor
                 respawn.ApplyModifiedPropertiesWithoutUndo();
                 CreateControls(course.transform, motor, buttonArt);
                 CreateStoryPoints(course, body, ground);
+                CreateFeedback(course);
                 course.SetActive(true);
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
                     throw new InvalidOperationException("The Verdant course prefab could not be saved.");
@@ -156,6 +157,65 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The course checkpoints could not be saved.");
             }
             finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        [MenuItem("Tools/Aevareth/Add Verdant Feedback Notice")]
+        public static void AddFeedback()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring feedback.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring feedback.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                if (view == null || new SerializedObject(view).FindProperty("_feedbackRoot").objectReferenceValue != null ||
+                    course.transform.Find("Platformer HUD/Safe Controls/Feedback Notice") != null)
+                    throw new InvalidOperationException("The course is missing its view or already has feedback; edit it in the Inspector.");
+                CreateFeedback(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The course feedback could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateFeedback(GameObject course)
+        {
+            var parent = course.transform.Find("Platformer HUD/Safe Controls");
+            var view = course.GetComponent<PlatformerAdventureView>();
+            if (parent == null || view == null) throw new InvalidOperationException("The course HUD or view is missing.");
+            var notice = new GameObject("Feedback Notice", typeof(RectTransform), typeof(Image));
+            notice.layer = 5;
+            notice.transform.SetParent(parent, false);
+            var rect = (RectTransform)notice.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1f);
+            rect.anchoredPosition = new Vector2(0f, -70f);
+            rect.sizeDelta = new Vector2(920f, 180f);
+            var image = notice.GetComponent<Image>();
+            image.sprite = Required<Sprite>("Art/UI/Generated/Panels/toast.png");
+            image.type = Image.Type.Sliced;
+            image.raycastTarget = false;
+            var labelObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            labelObject.layer = 5;
+            labelObject.transform.SetParent(notice.transform, false);
+            var labelRect = (RectTransform)labelObject.transform;
+            labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(55f, 25f); labelRect.offsetMax = new Vector2(-55f, -25f);
+            var label = labelObject.GetComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 34;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 24; label.resizeTextMaxSize = 34;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = new Color(.98f, .88f, .68f);
+            label.raycastTarget = false;
+            notice.SetActive(false);
+            var fields = new SerializedObject(view);
+            fields.FindProperty("_feedbackRoot").objectReferenceValue = notice;
+            fields.FindProperty("_feedbackLabel").objectReferenceValue = label;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void CreateStoryPoints(GameObject course, Rigidbody2D body, float ground)

@@ -56,6 +56,12 @@ namespace Aevareth.Tests.EditMode
             var adventure = prefab.GetComponent<PlatformerAdventureView>();
             Assert.That(adventure, Is.Not.Null);
             var storyFields = new SerializedObject(adventure);
+            var notice = storyFields.FindProperty("_feedbackRoot").objectReferenceValue as GameObject;
+            var noticeLabel = storyFields.FindProperty("_feedbackLabel").objectReferenceValue as UnityEngine.UI.Text;
+            Assert.That(notice, Is.Not.Null);
+            Assert.That(notice.activeSelf, Is.False);
+            Assert.That(noticeLabel, Is.Not.Null);
+            Assert.That(noticeLabel.transform.IsChildOf(notice.transform), Is.True);
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");

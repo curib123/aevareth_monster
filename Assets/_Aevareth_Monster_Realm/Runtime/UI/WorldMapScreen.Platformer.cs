@@ -5,6 +5,14 @@ namespace Aevareth.UI
 {
     public sealed partial class WorldMapScreen
     {
+        private PlatformerAdventureView _platformerView;
+
+        internal void RegisterPlatformerView(PlatformerAdventureView view) => _platformerView = view;
+        internal void UnregisterPlatformerView(PlatformerAdventureView view)
+        {
+            if (_platformerView == view) _platformerView = null;
+        }
+
         public bool CanProcessPlatformerStory => _session != null && _currentMap != null && !_isLoading &&
             !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);
 

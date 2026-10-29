@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
@@ -10,16 +12,47 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchControls _controls;
         [SerializeField] private PlatformerCamera _camera;
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
+        [SerializeField] private GameObject _feedbackRoot;
+        [SerializeField] private Text _feedbackLabel;
+        [SerializeField] private float _feedbackSeconds = 5f;
+        private Coroutine _feedbackRoutine;
 
         private void OnEnable() => Bind(_owner);
 
         public void Bind(WorldMapScreen owner)
         {
+            if (_owner != null && _owner != owner) _owner.UnregisterPlatformerView(this);
             _owner = owner;
+            if (isActiveAndEnabled && owner != null) owner.RegisterPlatformerView(this);
             if (_controls != null) _controls.BindOwner(owner);
             if (_storyPoints == null) return;
             foreach (var point in _storyPoints)
                 if (point != null) point.BindOwner(owner);
+        }
+
+        private void OnDisable()
+        {
+            if (_owner != null) _owner.UnregisterPlatformerView(this);
+            if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
+            _feedbackRoutine = null;
+            if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
+        }
+
+        public void ShowFeedback(string message)
+        {
+            if (_feedbackRoot == null || _feedbackLabel == null) return;
+            if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
+            _feedbackLabel.text = message;
+            _feedbackRoot.SetActive(!string.IsNullOrWhiteSpace(message));
+            _feedbackRoutine = _feedbackRoot.activeSelf && isActiveAndEnabled
+                ? StartCoroutine(HideFeedback()) : null;
+        }
+
+        private IEnumerator HideFeedback()
+        {
+            yield return new WaitForSecondsRealtime(Mathf.Max(0f, _feedbackSeconds));
+            if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
+            _feedbackRoutine = null;
         }
 
         public bool TryRestoreSavedLocation()

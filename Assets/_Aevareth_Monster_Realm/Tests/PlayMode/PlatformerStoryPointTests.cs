@@ -31,6 +31,16 @@ namespace Aevareth.Tests.PlayMode
             Set(owner, "_currentMap", map);
             var feedback = new GameObject("Feedback", typeof(RectTransform), typeof(Text));
             Set(owner, "_feedbackLabel", feedback.GetComponent<Text>());
+            var viewObject = new GameObject("Platformer view");
+            viewObject.SetActive(false);
+            var view = viewObject.AddComponent<PlatformerAdventureView>();
+            var notice = new GameObject("Notice", typeof(RectTransform), typeof(Text));
+            notice.transform.SetParent(viewObject.transform, false);
+            notice.SetActive(false);
+            Set(view, "_feedbackRoot", notice);
+            Set(view, "_feedbackLabel", notice.GetComponent<Text>());
+            Set(view, "_owner", owner);
+            viewObject.SetActive(true);
             var checkpoint = new GameObject("Checkpoint").transform;
             checkpoint.position = new Vector2(-3f, 0f);
             var player = new GameObject("Adventurer");
@@ -64,11 +74,14 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("entry"));
                 Assert.That(session.Progress.Coins, Is.EqualTo(coins));
                 Assert.That(feedback.GetComponent<Text>().text, Is.Not.Empty);
+                Assert.That(notice.activeSelf, Is.True);
+                Assert.That(notice.GetComponent<Text>().text, Is.EqualTo(feedback.GetComponent<Text>().text));
             }
             finally
             {
                 Object.Destroy(point); Object.Destroy(recovery); Object.Destroy(player); Object.Destroy(checkpoint.gameObject);
                 Object.Destroy(feedback); Object.Destroy(ownerObject); Object.Destroy(map);
+                Object.Destroy(viewObject);
             }
         }
 

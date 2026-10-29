@@ -1128,6 +1128,7 @@ namespace Aevareth.UI
 
         private void ShowFeedback(string text)
         {
+            if (_platformerView != null) _platformerView.ShowFeedback(text);
             if (IsWorldSelectionOpen) _worldSelection.ShowFeedback(text);
             if (_feedbackLabel != null) _feedbackLabel.text = text;
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.ShowFeedback(text);
