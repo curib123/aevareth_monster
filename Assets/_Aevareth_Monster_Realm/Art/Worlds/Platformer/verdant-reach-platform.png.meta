@@ -1,0 +1,2275 @@
+fileFormatVersion: 2
+guid: 287d17606f8bad5419bee847f11cc71b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3253282009968654943
+    second: verdant-reach-platform_0
+  - first:
+      213: 1756707636797238901
+    second: verdant-reach-platform_1
+  - first:
+      213: 6981418738707854919
+    second: verdant-reach-platform_2
+  - first:
+      213: -4417918411387951906
+    second: verdant-reach-platform_3
+  - first:
+      213: -2131486981297454429
+    second: verdant-reach-platform_4
+  - first:
+      213: -7279102324952522123
+    second: verdant-reach-platform_5
+  - first:
+      213: 902506713640459402
+    second: verdant-reach-platform_6
+  - first:
+      213: -5167540350779858918
+    second: verdant-reach-platform_7
+  - first:
+      213: 87870680893774773
+    second: verdant-reach-platform_8
+  - first:
+      213: 5229572876661449726
+    second: verdant-reach-platform_9
+  - first:
+      213: 1499181397300889128
+    second: verdant-reach-platform_10
+  - first:
+      213: 2703025666075735617
+    second: verdant-reach-platform_11
+  - first:
+      213: 973798377850780556
+    second: verdant-reach-platform_12
+  - first:
+      213: -2096087245312449962
+    second: verdant-reach-platform_13
+  - first:
+      213: 3708414078141894125
+    second: verdant-reach-platform_14
+  - first:
+      213: -2418233254465913219
+    second: verdant-reach-platform_15
+  - first:
+      213: 8166169123098566802
+    second: verdant-reach-platform_16
+  - first:
+      213: 6562407014822676559
+    second: verdant-reach-platform_17
+  - first:
+      213: -8311149696969612360
+    second: verdant-reach-platform_18
+  - first:
+      213: -8658595643127886139
+    second: verdant-reach-platform_19
+  - first:
+      213: -4667707048024720967
+    second: verdant-reach-platform_20
+  - first:
+      213: -7382723785684693552
+    second: verdant-reach-platform_21
+  - first:
+      213: -6667107068141836972
+    second: verdant-reach-platform_22
+  - first:
+      213: -8518494283881238067
+    second: verdant-reach-platform_23
+  - first:
+      213: 5713495583612789323
+    second: verdant-reach-platform_24
+  - first:
+      213: -1881276687947367575
+    second: verdant-reach-platform_25
+  - first:
+      213: -8520538532091981659
+    second: verdant-reach-platform_26
+  - first:
+      213: 7842093197734535858
+    second: verdant-reach-platform_27
+  - first:
+      213: 5969287540644929006
+    second: verdant-reach-platform_28
+  - first:
+      213: -1511410725639496741
+    second: verdant-reach-platform_29
+  - first:
+      213: 4715953787769278077
+    second: verdant-reach-platform_30
+  - first:
+      213: -5692357927002223626
+    second: verdant-reach-platform_31
+  - first:
+      213: -5361335646006310529
+    second: verdant-reach-platform_32
+  - first:
+      213: 4139632620580426924
+    second: verdant-reach-platform_33
+  - first:
+      213: -4584131114492887962
+    second: verdant-reach-platform_34
+  - first:
+      213: 4262589661978237687
+    second: verdant-reach-platform_35
+  - first:
+      213: -689751645914451523
+    second: verdant-reach-platform_36
+  - first:
+      213: 3631905648514593433
+    second: verdant-reach-platform_37
+  - first:
+      213: -1326658524771758921
+    second: verdant-reach-platform_38
+  - first:
+      213: -616018406739693029
+    second: verdant-reach-platform_39
+  - first:
+      213: 8086056853883061284
+    second: verdant-reach-platform_40
+  - first:
+      213: -4468001215477366889
+    second: verdant-reach-platform_41
+  - first:
+      213: -354438709914666857
+    second: verdant-reach-platform_42
+  - first:
+      213: 840638968091194555
+    second: verdant-reach-platform_43
+  - first:
+      213: 3582876465496973544
+    second: verdant-reach-platform_44
+  - first:
+      213: 8378513082156143686
+    second: verdant-reach-platform_45
+  - first:
+      213: 5114999038871334842
+    second: verdant-reach-platform_46
+  - first:
+      213: -8098069004632987191
+    second: verdant-reach-platform_47
+  - first:
+      213: 6478360708720980932
+    second: verdant-reach-platform_48
+  - first:
+      213: -6760232798607312211
+    second: verdant-reach-platform_49
+  - first:
+      213: 7140341646369003873
+    second: verdant-reach-platform_50
+  - first:
+      213: -2013263044608483148
+    second: verdant-reach-platform_51
+  - first:
+      213: 4584058637834323133
+    second: verdant-reach-platform_52
+  - first:
+      213: -5164678268017281784
+    second: verdant-reach-platform_53
+  - first:
+      213: 3379525048607111325
+    second: verdant-reach-platform_54
+  - first:
+      213: -88607445577047668
+    second: verdant-reach-platform_55
+  - first:
+      213: -1313828632131132608
+    second: verdant-reach-platform_56
+  - first:
+      213: 746294579608495046
+    second: verdant-reach-platform_57
+  - first:
+      213: -3900250892092723976
+    second: verdant-reach-platform_58
+  - first:
+      213: -2009150600028213694
+    second: verdant-reach-platform_59
+  - first:
+      213: -2611941889628302403
+    second: verdant-reach-platform_60
+  - first:
+      213: 6990899587115060896
+    second: verdant-reach-platform_61
+  - first:
+      213: 4176400408543864009
+    second: verdant-reach-platform_62
+  - first:
+      213: 819724086115479894
+    second: verdant-reach-platform_63
+  - first:
+      213: 5792716466282521728
+    second: verdant-reach-platform_64
+  - first:
+      213: -8926575308829422026
+    second: verdant-reach-platform_65
+  - first:
+      213: 3802547338724861327
+    second: verdant-reach-platform_66
+  - first:
+      213: 5770107098139016536
+    second: verdant-reach-platform_67
+  - first:
+      213: 3723330564238307925
+    second: verdant-reach-platform_68
+  - first:
+      213: -4755927760342051338
+    second: verdant-reach-platform_69
+  - first:
+      213: 6237413850232971723
+    second: verdant-reach-platform_70
+  - first:
+      213: 8039570161729336791
+    second: verdant-reach-platform_71
+  - first:
+      213: -2222467183900091599
+    second: verdant-reach-platform_72
+  - first:
+      213: -3560404397563994890
+    second: verdant-reach-platform_73
+  - first:
+      213: 8929572547094713402
+    second: verdant-reach-platform_74
+  - first:
+      213: -5157015961079416489
+    second: verdant-reach-platform_75
+  - first:
+      213: -7102408502375774588
+    second: verdant-reach-platform_76
+  - first:
+      213: 3900788632499528503
+    second: verdant-reach-platform_77
+  - first:
+      213: -2468812984525561573
+    second: verdant-reach-platform_78
+  - first:
+      213: 5648106167248731822
+    second: verdant-reach-platform_79
+  - first:
+      213: 5657792843573936533
+    second: verdant-reach-platform_80
+  - first:
+      213: -7178182178876235151
+    second: verdant-reach-platform_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: verdant-reach-platform_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 2149
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a546a1af350ad2d0800000000000000
+      internalID: -3253282009968654943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_1
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 696
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ee389c944116810800000000000000
+      internalID: 1756707636797238901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_2
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 693
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746ffec8a5bf2e060800000000000000
+      internalID: 6981418738707854919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_3
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 707
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4209aac9660b2c0800000000000000
+      internalID: -4417918411387951906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_4
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 701
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2456432ef6b62e0800000000000000
+      internalID: -2131486981297454429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_5
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 691
+        width: 72
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5722c75700f6bfa90800000000000000
+      internalID: -7279102324952522123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_6
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 683
+        width: 57
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cd1f90319568c00800000000000000
+      internalID: 902506713640459402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_7
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 691
+        width: 53
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a10e4450e653948b0800000000000000
+      internalID: -5167540350779858918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_8
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 711
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb58d03bed283100800000000000000
+      internalID: 87870680893774773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_9
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 705
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef36c68e2dc239840800000000000000
+      internalID: 5229572876661449726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_10
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 711
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8264effa9892ec410800000000000000
+      internalID: 1499181397300889128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_11
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 701
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1463535a583138520800000000000000
+      internalID: 2703025666075735617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_12
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 696
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bb5aa1770a38d00800000000000000
+      internalID: 973798377850780556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_13
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 679
+        width: 43
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652ace481c339e2e0800000000000000
+      internalID: -2096087245312449962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_14
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 708
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded84bfb4fee67330800000000000000
+      internalID: 3708414078141894125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_15
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 706
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7eb58bdaa5b07ed0800000000000000
+      internalID: -2418233254465913219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_16
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 707
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290ad0e1d8f045170800000000000000
+      internalID: 8166169123098566802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_17
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 687
+        width: 119
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48890e296a521b50800000000000000
+      internalID: 6562407014822676559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_18
+      rect:
+        serializedVersion: 2
+        x: 2078
+        y: 697
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3e70d826dd8ac80800000000000000
+      internalID: -8311149696969612360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_19
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 694
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce0e95432d76d780800000000000000
+      internalID: -8658595643127886139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_20
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 689
+        width: 42
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b936ee9b29f83fb0800000000000000
+      internalID: -4667707048024720967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_21
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 690
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddcf6f05db4b8990800000000000000
+      internalID: -7382723785684693552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_22
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 691
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455e8e3027da973a0800000000000000
+      internalID: -6667107068141836972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_23
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 689
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1301ce49a38c980800000000000000
+      internalID: -8518494283881238067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_24
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 693
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42e00f36f96a4f40800000000000000
+      internalID: 5713495583612789323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_25
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 691
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b7caad1dc54e5e0800000000000000
+      internalID: -1881276687947367575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_26
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 689
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a011ab4957f0c980800000000000000
+      internalID: -8520538532091981659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_27
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 692
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b26972d636b4dc60800000000000000
+      internalID: 7842093197734535858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_28
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 693
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed5e4e346b27d250800000000000000
+      internalID: 5969287540644929006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_29
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 693
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbda8ce3f3660be0800000000000000
+      internalID: -1511410725639496741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_30
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 693
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e4529dbfe627140800000000000000
+      internalID: 4715953787769278077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_31
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 692
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb47a2ff9ea001b0800000000000000
+      internalID: -5692357927002223626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_32
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 694
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f798722b2a5b895b0800000000000000
+      internalID: -5361335646006310529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_33
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 693
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4d05a8fede27930800000000000000
+      internalID: 4139632620580426924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_34
+      rect:
+        serializedVersion: 2
+        x: 2116
+        y: 693
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66cf5d40a05e160c0800000000000000
+      internalID: -4584131114492887962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_35
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 692
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa1771a6b2c72b30800000000000000
+      internalID: 4262589661978237687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_36
+      rect:
+        serializedVersion: 2
+        x: 2148
+        y: 691
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1370258828d66f0800000000000000
+      internalID: -689751645914451523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_37
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 661
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9927275d1fe176230800000000000000
+      internalID: 3631905648514593433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_38
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 659
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc4cb4c913c69de0800000000000000
+      internalID: -1326658524771758921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_39
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 674
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12bd2bd5867377f0800000000000000
+      internalID: -616018406739693029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_40
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 679
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4240059edd1773070800000000000000
+      internalID: 8086056853883061284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_41
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 659
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f357721987ef1c0800000000000000
+      internalID: -4468001215477366889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_42
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 675
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79873e80fd7c41bf0800000000000000
+      internalID: -354438709914666857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_43
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 659
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb43d6500bc8aab00800000000000000
+      internalID: 840638968091194555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_44
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 659
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0ed08992fe8b130800000000000000
+      internalID: 3582876465496973544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_45
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 659
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64451e7c145764470800000000000000
+      internalID: 8378513082156143686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_46
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 658
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfe36286802cf640800000000000000
+      internalID: 5114999038871334842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_47
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 661
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9ef3c4521ed9f80800000000000000
+      internalID: -8098069004632987191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_48
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 640
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c37922adb2c7e950800000000000000
+      internalID: 6478360708720980932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_49
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 653
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daaf0104614de22a0800000000000000
+      internalID: -6760232798607312211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_50
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 657
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16990ce65e6971360800000000000000
+      internalID: 7140341646369003873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_51
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 642
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b0a0ba7de37f04e0800000000000000
+      internalID: -2013263044608483148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_52
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 652
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db40da13b09dd9f30800000000000000
+      internalID: 4584058637834323133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_53
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 643
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80576a79a706358b0800000000000000
+      internalID: -5164678268017281784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_54
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 642
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98f2cf402c76ee20800000000000000
+      internalID: 3379525048607111325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_55
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 644
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81ece96ff335cef0800000000000000
+      internalID: -88607445577047668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_56
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 646
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043261ee1d754cde0800000000000000
+      internalID: -1313828632131132608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_57
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 642
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c32d5357fe5b5a00800000000000000
+      internalID: 746294579608495046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_58
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 645
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca9e16a768fd9c0800000000000000
+      internalID: -3900250892092723976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_59
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 642
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e2e099c201e14e0800000000000000
+      internalID: -2009150600028213694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_60
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 628
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db31eb6a0b480cbd0800000000000000
+      internalID: -2611941889628302403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_61
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 643
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae0b66922aa40160800000000000000
+      internalID: 6990899587115060896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_62
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 637
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4ad074b0e85f930800000000000000
+      internalID: 4176400408543864009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_63
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 623
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651beb696be306b00800000000000000
+      internalID: 819724086115479894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_64
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 626
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08463595fecd36050800000000000000
+      internalID: 5792716466282521728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_65
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 626
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e03783d0f6e1480800000000000000
+      internalID: -8926575308829422026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_66
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 628
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f856d4668ac55c430800000000000000
+      internalID: 3802547338724861327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_67
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 635
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d398c95d9831050800000000000000
+      internalID: 5770107098139016536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_68
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 630
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55277cecb6deba330800000000000000
+      internalID: 3723330564238307925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_69
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 626
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5946366ec8ffdb0800000000000000
+      internalID: -4755927760342051338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_70
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 593
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1ec3c79debf8650800000000000000
+      internalID: 6237413850232971723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_71
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 596
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5f4b4777a429f60800000000000000
+      internalID: 8039570161729336791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_72
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 586
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b1ca21fd53821e0800000000000000
+      internalID: -2222467183900091599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_73
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 75
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc95727017e69ec0800000000000000
+      internalID: -3560404397563994890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_74
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 71
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3419a1bbe63ceb70800000000000000
+      internalID: 8929572547094713402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_75
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 45
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75977d27e499e68b0800000000000000
+      internalID: -5157015961079416489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_76
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 49
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4868d26e81d2f6d90800000000000000
+      internalID: -7102408502375774588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_77
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 63
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73324001892622630800000000000000
+      internalID: 3900788632499528503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_78
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 55
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b116b70cba30dbdd0800000000000000
+      internalID: -2468812984525561573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_79
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 33
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaebd8852aa126e40800000000000000
+      internalID: 5648106167248731822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_80
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 25
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591c8fd6d94848e40800000000000000
+      internalID: 5657792843573936533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-reach-platform_81
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 17
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172ea070759f16c90800000000000000
+      internalID: -7178182178876235151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      verdant-reach-platform_0: -3253282009968654943
+      verdant-reach-platform_1: 1756707636797238901
+      verdant-reach-platform_10: 1499181397300889128
+      verdant-reach-platform_11: 2703025666075735617
+      verdant-reach-platform_12: 973798377850780556
+      verdant-reach-platform_13: -2096087245312449962
+      verdant-reach-platform_14: 3708414078141894125
+      verdant-reach-platform_15: -2418233254465913219
+      verdant-reach-platform_16: 8166169123098566802
+      verdant-reach-platform_17: 6562407014822676559
+      verdant-reach-platform_18: -8311149696969612360
+      verdant-reach-platform_19: -8658595643127886139
+      verdant-reach-platform_2: 6981418738707854919
+      verdant-reach-platform_20: -4667707048024720967
+      verdant-reach-platform_21: -7382723785684693552
+      verdant-reach-platform_22: -6667107068141836972
+      verdant-reach-platform_23: -8518494283881238067
+      verdant-reach-platform_24: 5713495583612789323
+      verdant-reach-platform_25: -1881276687947367575
+      verdant-reach-platform_26: -8520538532091981659
+      verdant-reach-platform_27: 7842093197734535858
+      verdant-reach-platform_28: 5969287540644929006
+      verdant-reach-platform_29: -1511410725639496741
+      verdant-reach-platform_3: -4417918411387951906
+      verdant-reach-platform_30: 4715953787769278077
+      verdant-reach-platform_31: -5692357927002223626
+      verdant-reach-platform_32: -5361335646006310529
+      verdant-reach-platform_33: 4139632620580426924
+      verdant-reach-platform_34: -4584131114492887962
+      verdant-reach-platform_35: 4262589661978237687
+      verdant-reach-platform_36: -689751645914451523
+      verdant-reach-platform_37: 3631905648514593433
+      verdant-reach-platform_38: -1326658524771758921
+      verdant-reach-platform_39: -616018406739693029
+      verdant-reach-platform_4: -2131486981297454429
+      verdant-reach-platform_40: 8086056853883061284
+      verdant-reach-platform_41: -4468001215477366889
+      verdant-reach-platform_42: -354438709914666857
+      verdant-reach-platform_43: 840638968091194555
+      verdant-reach-platform_44: 3582876465496973544
+      verdant-reach-platform_45: 8378513082156143686
+      verdant-reach-platform_46: 5114999038871334842
+      verdant-reach-platform_47: -8098069004632987191
+      verdant-reach-platform_48: 6478360708720980932
+      verdant-reach-platform_49: -6760232798607312211
+      verdant-reach-platform_5: -7279102324952522123
+      verdant-reach-platform_50: 7140341646369003873
+      verdant-reach-platform_51: -2013263044608483148
+      verdant-reach-platform_52: 4584058637834323133
+      verdant-reach-platform_53: -5164678268017281784
+      verdant-reach-platform_54: 3379525048607111325
+      verdant-reach-platform_55: -88607445577047668
+      verdant-reach-platform_56: -1313828632131132608
+      verdant-reach-platform_57: 746294579608495046
+      verdant-reach-platform_58: -3900250892092723976
+      verdant-reach-platform_59: -2009150600028213694
+      verdant-reach-platform_6: 902506713640459402
+      verdant-reach-platform_60: -2611941889628302403
+      verdant-reach-platform_61: 6990899587115060896
+      verdant-reach-platform_62: 4176400408543864009
+      verdant-reach-platform_63: 819724086115479894
+      verdant-reach-platform_64: 5792716466282521728
+      verdant-reach-platform_65: -8926575308829422026
+      verdant-reach-platform_66: 3802547338724861327
+      verdant-reach-platform_67: 5770107098139016536
+      verdant-reach-platform_68: 3723330564238307925
+      verdant-reach-platform_69: -4755927760342051338
+      verdant-reach-platform_7: -5167540350779858918
+      verdant-reach-platform_70: 6237413850232971723
+      verdant-reach-platform_71: 8039570161729336791
+      verdant-reach-platform_72: -2222467183900091599
+      verdant-reach-platform_73: -3560404397563994890
+      verdant-reach-platform_74: 8929572547094713402
+      verdant-reach-platform_75: -5157015961079416489
+      verdant-reach-platform_76: -7102408502375774588
+      verdant-reach-platform_77: 3900788632499528503
+      verdant-reach-platform_78: -2468812984525561573
+      verdant-reach-platform_79: 5648106167248731822
+      verdant-reach-platform_8: 87870680893774773
+      verdant-reach-platform_80: 5657792843573936533
+      verdant-reach-platform_81: -7178182178876235151
+      verdant-reach-platform_9: 5229572876661449726
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
