@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -14,6 +15,8 @@ namespace Aevareth.Tests.EditMode
         private MapDefinition[] _maps;private MonsterDefinition[] _monsters;
         private const string Starter="leafkit";
         private string _preferredRoute;
+        private string _checkpointPath;
+        private int _checkpointCount;
 
         [TestCase("route-a")][TestCase("route-b")][Timeout(120000)]
         public void GuidanceAloneReachesAllTenGuardiansAndTheLanternHomecoming(string preferredRoute)
@@ -22,7 +25,7 @@ namespace Aevareth.Tests.EditMode
             _catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
             _maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
             _monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(g=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-            _world=new WorldSession();
+            _world=_checkpointPath==null?new WorldSession():new WorldSession(_checkpointPath);
             Assert.That(_world.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters),Is.True,_world.LastError);
             _world.SelectMap(_maps[0]);
             var visits=new Dictionary<string,int>();
@@ -48,6 +51,7 @@ namespace Aevareth.Tests.EditMode
                 if(next!=_world.GetCurrentNode(map))
                 {
                     Assert.That(_world.TryBeginTravel(map,next.Id),Is.True,_world.LastError);
+                    if(_checkpointPath!=null)AssertInterruptedTravelRestoresCommittedNode(map);
                     Assert.That(_world.ArriveAtNode(),Is.True,_world.LastError);
                 }
                 if(next.Trigger==NodeTrigger.Portal)
@@ -56,12 +60,76 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(_world.TryUsePortal(map,next,target),Is.True,map.Id+"/"+next.Id+": "+_world.LastError);
                 }
                 else Dispatch(map,next);
+                if(_checkpointPath!=null)ReloadStoryCheckpoint();
             }
             Assert.That(PostgameRules.MainAdventureComplete(_world.Progress),Is.True,_world.GetQuestObjective());
             foreach(var chapter in _catalog.Chapters)
                 Assert.That(chapter.MainActivityIds.All(_world.IsAdventureComplete),Is.True,chapter.MapId);
             TestContext.WriteLine("Guided campaign completed with chosen "+preferredRoute+"; supplied battle victories, no player saves.");
         }
+        [TestCase("route-a")][TestCase("route-b")][Timeout(180000)]
+        public void GuidedStoryReloadsEveryStepAndCompletesItsHomeEpilogueExactlyOnce(string preferredRoute)
+        {
+            string directory=Path.Combine(Path.GetTempPath(),"aevareth-story-checkpoints-"+Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);_checkpointPath=Path.Combine(directory,"world.json");_checkpointCount=0;
+            try
+            {
+                GuidanceAloneReachesAllTenGuardiansAndTheLanternHomecoming(preferredRoute);
+                foreach(var map in _maps)
+                {
+                    Assert.That(_world.Progress.HasCompleted(map.Id,"guardian"),Is.True,map.Id);
+                    Assert.That(_world.IsAdventureComplete(map.Id+"-"+(_preferredRoute=="route-a"?"route-b":"route-a")),Is.False,
+                        "Reloading cannot fabricate the unchosen witness route.");
+                }
+                foreach(string flag in PostgameRules.FinalStoryFlags)Assert.That(_world.Progress.HasStoryFlag(flag),Is.True,flag);
+                var currentMap=_maps.Single(map=>map.Id==_world.Progress.CurrentMapId);
+                Assert.That(ExplorationGuidance.ShouldReturnHome(_world,currentMap),Is.True);
+                Assert.That(_world.CanBeginEpilogue(_catalog),Is.True);
+                Assert.That(_world.TryCompleteEpilogue(_catalog,Guid.NewGuid().ToString("N")),Is.True,_world.LastError);
+                ReloadStoryCheckpoint();Assert.That(_world.PostgameUnlocked,Is.True);
+                string committed=File.ReadAllText(_checkpointPath);int coins=_world.Progress.Coins;
+                Assert.That(_world.TryCompleteEpilogue(_catalog,Guid.NewGuid().ToString("N")),Is.True);
+                Assert.That(File.ReadAllText(_checkpointPath),Is.EqualTo(committed),"Reopening a finished epilogue must not save or grant again.");
+                Assert.That(_world.Progress.Coins,Is.EqualTo(coins));
+                Assert.That(_checkpointCount,Is.GreaterThan(_catalog.Chapters.Sum(chapter=>chapter.MainActivityIds.Length)));
+                TestContext.WriteLine("Reloaded "+_checkpointCount+" committed guided steps on "+preferredRoute+
+                    "; all ten guardians, 425 main activities and final Home epilogue complete. Battle victories supplied; fixture saves only.");
+            }
+            finally
+            {
+                _checkpointPath=null;
+                // This unique test directory contains only its own progress, backups and temporary writes.
+                foreach(string file in Directory.GetFiles(directory))File.Delete(file);
+                Directory.Delete(directory);
+            }
+        }
+
+        private void AssertInterruptedTravelRestoresCommittedNode(MapDefinition map)
+        {
+            string committed=File.ReadAllText(_checkpointPath);var resumed=new WorldSession(_checkpointPath);
+            Assert.That(resumed.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters),Is.True,resumed.LastError);
+            Assert.That(resumed.IsTravelling,Is.False);
+            Assert.That(resumed.GetCurrentNode(map).Id,Is.EqualTo(_world.GetCurrentNode(map).Id),
+                "Interrupted walking must resume at the saved origin rather than accepting an unarrived destination.");
+            Assert.That(File.ReadAllText(_checkpointPath),Is.EqualTo(committed));
+        }
+
+        private void ReloadStoryCheckpoint()
+        {
+            var previous=_world.Progress;string objective=_world.GetQuestObjective();
+            var map=_maps.Single(value=>value.Id==previous.CurrentMapId);string next=ExplorationGuidance.NextStep(_world,map)?.Id;
+            string committed=File.ReadAllText(_checkpointPath);_world=new WorldSession(_checkpointPath);
+            Assert.That(_world.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters),Is.True,_world.LastError);
+            Assert.That(_world.Progress.CurrentMapId,Is.EqualTo(previous.CurrentMapId));
+            CollectionAssert.AreEquivalent(previous.StoryFlags,_world.Progress.StoryFlags);
+            CollectionAssert.AreEquivalent(previous.CompletedNodes,_world.Progress.CompletedNodes);
+            Assert.That(_world.Progress.Coins,Is.EqualTo(previous.Coins));
+            Assert.That(_world.GetQuestObjective(),Is.EqualTo(objective));
+            Assert.That(ExplorationGuidance.NextStep(_world,map)?.Id,Is.EqualTo(next),"Resume must keep the same canonical next step.");
+            Assert.That(File.ReadAllText(_checkpointPath),Is.EqualTo(committed),"Loading and inspecting guidance must not mutate a save.");
+            _checkpointCount++;
+        }
+
         private static readonly string[] OriginalMain={"arrival","keeper","path-brook","wild-meadow","path-bridge","wild-canopy","lorekeeper","wild-ruins","path-rise","sentinel","shrine","guardian"};
 
         [TestCase("route-a")][TestCase("route-b")][Timeout(120000)]
