@@ -25,6 +25,43 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator HomeAndCodexTapsReuseOneMonsterDetailAndReturnToTheirOwnScreen()
+        {
+            yield return LoadScene(HomePath);
+            var view=SceneComponent<MonsterCodexView>();
+            string world=System.IO.File.ReadAllText(WorldPath),profile=System.IO.File.ReadAllText(ProfilePath);
+            var homeTap=CurrentVisibleUi<Button>("Companion Nameplate");
+            yield return Click(homeTap);
+            Assert.That(view.IsDetailOpen,Is.True);
+            string name=FindText("CodexDetailTitle").text;
+            var portrait=FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite;
+            var detail=view.DetailRoot;
+            var flip=FindButton("CodexBackArtButton");
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(flip.gameObject);
+            yield return null;yield return Click(flip);
+            Assert.That(flip.GetComponentInChildren<Text>().text,Is.EqualTo("View front"));
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(flip.gameObject);
+            yield return null;yield return Click(flip);
+            Assert.That(FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite,Is.SameAs(portrait));
+            yield return Click(FindButton("CodexDetailBack"));
+            Assert.That(view.IsOpen,Is.False);
+            Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject,Is.SameAs(homeTap.gameObject));
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return RevealCodexEntry("flampio");
+            yield return Click(FindButton("CodexEntry_flampio"));
+            Assert.That(SceneComponent<MonsterCodexView>(),Is.SameAs(view));
+            Assert.That(view.DetailRoot,Is.SameAs(detail));
+            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo(name));
+            Assert.That(FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite,Is.SameAs(portrait));
+            yield return Click(FindButton("CodexDetailBack"));
+            Assert.That(view.IsOpen,Is.True);Assert.That(view.IsDetailOpen,Is.False);
+            Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("CodexEntry_flampio").gameObject));
+            view.Close();
+            Assert.That(System.IO.File.ReadAllText(WorldPath),Is.EqualTo(world));
+            Assert.That(System.IO.File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+
+        [UnityTest]
         public IEnumerator HomeHasNoManualRestControls()
         {
             yield return LoadScene(HomePath);

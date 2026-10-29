@@ -329,8 +329,13 @@ namespace Aevareth.UI
             // Art fitting uses coordinates in the content's bottom-left space.
             top+=artHeight+12;
             float artBottomTop=artTop+artHeight;
-            if(_backArt!=null)PlaceTop((RectTransform)_backArt.transform,rowWidth-103,artBottomTop-132,194,132);
-            DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
+            if(_backArt!=null&&_backArt.gameObject.activeSelf)
+            {
+                PlaceTop((RectTransform)_backArt.transform,rowWidth*.5f,top,rowWidth,132);
+                top+=148;
+            }
+            if(_entry==null||!_entry.Discovered)
+                DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
             if(_entry!=null&&_entry.Discovered)
             {
                 DetailText(_formLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
@@ -339,13 +344,15 @@ namespace Aevareth.UI
                 foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)
                     PlaceTop((RectTransform)form.transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,132);
                 if(count>0)top+=148;
+                top+=16;
+                DetailText(_stats,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                if(_statsGrid!=null){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,140);top+=164;}
+                DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
                 if(_skillsTab!=null&&_skillsTab.gameObject.activeSelf)
                 {
                     _skillsTab.transform.SetParent(content,false);
-                    PlaceTop((RectTransform)_skillsTab.transform,rowWidth*.5f,top,rowWidth,132);top+=148;
+                    PlaceTop((RectTransform)_skillsTab.transform,rowWidth*.5f,top,rowWidth,132);top+=164;
                 }
-                DetailText(_stats,content,rowWidth,ref top,32,TextAnchor.MiddleLeft);
-                if(_statsGrid!=null){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,124);top+=140;}
                 DetailText(_equippedLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
                 if(_entry.Owned&&_equippedRoot!=null)
                 {

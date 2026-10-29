@@ -63,6 +63,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Find("Stat Critical Value").GetComponent<Text>().text,Is.EqualTo((stats.CriticalChance*100f).ToString("0.#")+"%"));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
+        [Test] public void SharedDetailsKeepPortraitActionsAndInformationInSeparateReadingBands()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            string saved=File.ReadAllText(_path);
+            _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});
+            _view.ApplyLayout();
+            var content=Find("Codex Skill Library").GetComponent<ScrollRect>().content;
+            float Bottom(string name)
+            {
+                var rect=(RectTransform)Find(name);var corners=new Vector3[4];rect.GetWorldCorners(corners);
+                return content.InverseTransformPoint(corners[0]).y;
+            }
+            float Top(string name)
+            {
+                var rect=(RectTransform)Find(name);var corners=new Vector3[4];rect.GetWorldCorners(corners);
+                return content.InverseTransformPoint(corners[1]).y;
+            }
+            var art=Find("CodexMonsterArt").GetComponent<Image>();
+            Rect visible=CommerceUiTheme.Load().VisibleBounds(art.sprite);
+            Rect artRect=art.rectTransform.rect;
+            Vector3 feet=art.rectTransform.TransformPoint(new Vector2(artRect.xMin+artRect.width*visible.center.x,artRect.yMin+artRect.height*visible.yMin));
+            Assert.That(content.InverseTransformPoint(feet).y,Is.GreaterThanOrEqualTo(Top("CodexBackArtButton")),"The flip action must not cover the visible artwork; transparent texture padding is excluded.");
+            Assert.That(Bottom("Codex Stats Grid"),Is.GreaterThan(Top("CodexDetailBody")),"Current stats precede field notes.");
+            Assert.That(Bottom("CodexDetailBody"),Is.GreaterThan(Top("CodexTrainButton")),"Training has its own action row after the read-only notes.");
+            Assert.That(Find("CodexDetailBody").GetComponent<Text>().text,Does.StartWith("FIELD NOTES"));
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
         [Test] public void UnownedDiscoveryHasReferenceStatsAndNoInventedEquippedLoadout()
         {
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");

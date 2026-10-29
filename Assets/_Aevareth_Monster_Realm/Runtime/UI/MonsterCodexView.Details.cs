@@ -12,7 +12,7 @@ namespace Aevareth.UI
         private void RefreshDetail()
         {
             if(_entry==null)return;
-            _detailTitle.text=_entry.DisplayName;_detailTitle.fontSize=46;_detailTitle.resizeTextForBestFit=true;_detailTitle.resizeTextMinSize=32;_detailTitle.resizeTextMaxSize=46;
+            _detailTitle.text=_entry.DisplayName;_detailTitle.fontSize=60;_detailTitle.resizeTextForBestFit=true;_detailTitle.resizeTextMinSize=40;_detailTitle.resizeTextMaxSize=60;
             _detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+(_entry.Owned?"Bonded \u00b7 Lv. "+_entry.CompanionLevel:_entry.Discovered?"Discovered":"Undiscovered");
             if(_gilded&&!_entry.Discovered)_detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 Undiscovered";
             for(int i=0;i<_forms.Length;i++)
@@ -56,7 +56,7 @@ namespace Aevareth.UI
             if(_runes!=null)_runes.SetFrame(_entry.Monster.Element,0,true,true);
             _backArt.GetComponentInChildren<Text>().text=_back?"View front":"View back";
             _formLabel.text=(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
-            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":PassiveRules.Description(_entry.Monster.Passive)+
+            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
                 (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
