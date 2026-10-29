@@ -473,7 +473,9 @@ namespace Aevareth.UI
             if (_voices == null) return;
             foreach (var voice in _voices)
                 if (voice != null) { voice.Stop(); voice.clip = null; voice.pitch = 1; }
-            if (_audio != null) _audio.volume = _baseVoiceVolume;
+            // Serialized voices exist before the first cue. Keep their authored gain until
+            // EnsureVoices has captured it; the default runtime cache is not a mute policy.
+            if (_audio != null && _voiceLevels != null) _audio.volume = _baseVoiceVolume;
         }
 
         private void RestorePoses()
