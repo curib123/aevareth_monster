@@ -1,5 +1,31 @@
 # Unity project context
 
+## Confirmed unused art cleanup, 2026-10-29
+
+Removed only the unreferenced V2 `lanternroot-farm.png`, V4
+`lanternroot-farm-v4.png` and Commerce Items `capture-sigil.png` images and their
+metadata, plus the empty V4 directory metadata (9,633,880 image bytes). V2 retains
+its original folder GUID and both active exploration paintings. The legacy
+`capture-sigil` inventory/save ID remains unchanged. No folder renames are needed.
+
+Before this documentation entry, all 5,096 retained project-subtree files match
+their pre-cleanup SHA-256 hashes, including all 1,303 canonical monster files.
+No surviving Assets, ProjectSettings or Packages text references deleted GUIDs
+or image filenames. Retain editor/test sources, builder-loaded artwork, Resources,
+licenses, provenance, reusable prefabs and protected monster-associated content;
+absence from one running scene does not establish that these are obsolete.
+
+Fresh Unity 6000.5.6f1-x86_64 batch EditMode attempts in the disposable
+`C:/AevarethCleanupValidation-20261029` copy failed before tests: both the cleaned
+copy and restored pre-cleanup assets produce the same 922 distinct compiler
+diagnostics (missing UI/Input System dependencies in the current package setup).
+Both logs terminate with return code 1. No EditMode, PlayMode, player build or
+runtime success is claimed. Packages were not repaired as incidental cleanup.
+Validation uses CodexValidation/AevarethExplorationValidated; player saves and
+main scenes were untouched. Raw hashes, recovery files, reference checks and
+baseline/candidate logs are local under `Logs/AssetCleanup/`.
+
+
 ## Offline preflight repair applied, 2026-10-29
 
 The missing exploration author output is now applied: eleven reusable marker
