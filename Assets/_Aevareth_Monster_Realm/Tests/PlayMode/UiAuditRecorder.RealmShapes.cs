@@ -140,7 +140,7 @@ namespace Aevareth.Tests.PlayMode
             canvas.GetComponent<HomeLayout>()?.ApplyLayout();canvas.GetComponent<PortraitFrame>()?.ApplyLayout();
             foreach(var layout in canvas.GetComponentsInChildren<GildedLayout>())layout.ApplyLayout();
             foreach(var panel in panels)
-                typeof(RealmPanel).GetMethod("Fit",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(panel,null);
+                panel.ApplyLayout();
         }
         private static void RenderCamera(Camera camera,RenderTexture target)
         {
