@@ -17,6 +17,17 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [TestCase("verdant-reach")] [TestCase("tideglass-coast")] [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")] [TestCase("stormforge-reach")] [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")] [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")] [TestCase("astral-reverie")]
+        public void ExplorationArtworkImportsAtItsFourKHeight(string id)
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
+            Assert.That(map.ExplorationArt, Is.Not.Null, id);
+            Assert.That(map.ExplorationArt.texture.height, Is.GreaterThanOrEqualTo(3840), id);
+        }
+
         [Test]
         public void SavedExplorationScreenKeepsThePortraitOrientation()
         {

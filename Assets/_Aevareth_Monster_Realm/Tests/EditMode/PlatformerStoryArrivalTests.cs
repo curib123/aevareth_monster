@@ -107,26 +107,43 @@ namespace Aevareth.Tests.EditMode
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
             var chapter = catalog.Chapters.Single(c => c.MapId == _map.Id);
             float previousX = float.NegativeInfinity;
-            foreach (var id in chapter.MainActivityIds.Take(27))
+            void TravelStop(string stop, NodeVisitResult? expected)
+            {
+                var waypoint = points.Single(p => p.Matches(_map.Id, stop));
+                Assert.That(waypoint.transform.localPosition.x, Is.GreaterThan(previousX), stop);
+                previousX = waypoint.transform.localPosition.x;
+                Assert.That(_session.TryBeginPlatformerTravel(_map, stop), Is.True, stop + ": " + _session.LastError);
+                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                var node = _map.Nodes.Single(n => n.Id == stop);
+                if (!expected.HasValue) { Assert.That(_session.GetAdventureActivity(_map, node), Is.Not.Null); return; }
+                Assert.That(_session.VisitNode(_map, stop, 19), Is.EqualTo(expected.Value), stop + ": " + _session.LastError);
+                if (expected == NodeVisitResult.Dialogue) Assert.That(_session.CompleteNode(_map, node), Is.True, _session.LastError);
+                if (expected == NodeVisitResult.Battle)
+                {
+                    Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
+                    Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
+                }
+            }
+            foreach (var id in chapter.MainActivityIds)
             {
                 var activity = catalog.FindActivity(id);
                 if (id == "verdant-reach-main-3")
                 {
-                    foreach (string stop in new[] { "path-brook", "trail-wild-meadow-path-brook-1", "wild-meadow" })
-                    {
-                        var waypoint = points.Single(p => p.Matches(_map.Id, stop));
-                        Assert.That(waypoint.transform.localPosition.x, Is.GreaterThan(previousX), stop);
-                        previousX = waypoint.transform.localPosition.x;
-                        Assert.That(_session.TryBeginPlatformerTravel(_map, stop), Is.True, stop + ": " + _session.LastError);
-                        Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                        if (stop == "path-brook") Assert.That(_session.VisitNode(_map, stop, 19), Is.EqualTo(NodeVisitResult.Empty));
-                        if (stop == "wild-meadow")
-                        {
-                            Assert.That(_session.VisitNode(_map, stop, 19), Is.EqualTo(NodeVisitResult.Battle));
-                            Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
-                            Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
-                        }
-                    }
+                    TravelStop("path-brook", NodeVisitResult.Empty);
+                    TravelStop("trail-wild-meadow-path-brook-1", null);
+                    TravelStop("wild-meadow", NodeVisitResult.Battle);
+                }
+                if (id == "verdant-reach-main-4")
+                {
+                    TravelStop("path-bridge", NodeVisitResult.Empty);
+                    TravelStop("trail-path-bridge-wild-canopy-1", null);
+                    TravelStop("wild-canopy", NodeVisitResult.Battle);
+                }
+                if (id == "verdant-reach-main-5")
+                {
+                    TravelStop("lorekeeper", NodeVisitResult.Dialogue);
+                    TravelStop("trail-wild-ruins-lorekeeper-1", null);
+                    TravelStop("wild-ruins", NodeVisitResult.Battle);
                 }
                 var point = points.Single(p => p.Matches(_map.Id, activity.NodeId));
                 Assert.That(point.transform.localPosition.x, Is.GreaterThan(previousX), id);
@@ -143,21 +160,20 @@ namespace Aevareth.Tests.EditMode
                 {
                     string section = id.Contains("-ranger-network-") ? "ranger-network" : id.Contains("-willow-refuge-") ? "willow-refuge" : "hollow-witness";
                     string trialId = "adv-verdant-reach-act-" + section + "-trial-" + trial;
-                    foreach (string stop in new[] { trialId + "-camp", trialId })
-                    {
-                        var trialPoint = points.Single(p => p.Matches(_map.Id, stop));
-                        Assert.That(trialPoint.transform.localPosition.x, Is.GreaterThan(previousX), stop);
-                        previousX = trialPoint.transform.localPosition.x;
-                        Assert.That(_session.TryBeginPlatformerTravel(_map, stop), Is.True, stop + ": " + _session.LastError);
-                        Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                    }
-                    Assert.That(_session.VisitNode(_map, trialId, 19), Is.EqualTo(NodeVisitResult.Battle));
-                    Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
-                    Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
+                    TravelStop(trialId + "-camp", null);
+                    TravelStop(trialId, NodeVisitResult.Battle);
                 }
             }
             Assert.That(_session.Progress.HasStoryFlag("adventure-choice-verdant-reach-main-2-" + routeChoice), Is.True);
-            Assert.That(_session.CanReachPlatformerLocation(_map, _map.Nodes.Single(n => n.Id == "path-brook"), out _), Is.True);
+            TravelStop("path-rise", NodeVisitResult.Empty);
+            TravelStop("trail-sentinel-path-rise-1", null);
+            TravelStop("sentinel", NodeVisitResult.Battle);
+            TravelStop("shrine", NodeVisitResult.Empty);
+            TravelStop("trail-shrine-guardian-1", null);
+            TravelStop("guardian", NodeVisitResult.Battle);
+            Assert.That(_session.Progress.HasCompleted(_map.Id, "guardian"), Is.True);
+            TravelStop("world-passage", NodeVisitResult.Portal);
+            Assert.That(_map.Nodes.Single(n => n.Id == "world-passage").TargetWorldId, Is.EqualTo("tideglass-coast"));
         }
 
         [Test]

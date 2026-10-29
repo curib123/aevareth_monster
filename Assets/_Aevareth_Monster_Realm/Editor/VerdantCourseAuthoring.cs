@@ -702,6 +702,87 @@ namespace Aevareth.Editor
             parallax.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Extend Verdant Shrine and Passage")]
+        public static void ExtendVerdantShrine()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the Verdant shrine.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the Verdant shrine.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platform 24") != null || course.transform.Find("Verdant Guardian Story") != null)
+                    throw new InvalidOperationException("The Verdant shrine already exists; edit it in the Inspector.");
+                CreateVerdantShrine(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Verdant shrine section could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateVerdantShrine(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+            var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
+            for (int i = 23; i < 30; i++)
+            {
+                var next = (GameObject)PrefabUtility.InstantiatePrefab(platformAsset, course.scene);
+                next.name = "Platform " + (i + 1);
+                next.transform.SetParent(course.transform, false);
+                next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
+            }
+            var shrine = ImportWorldDecoration("verdant-shrine.png");
+            var passage = ImportWorldDecoration("verdant-passage.png");
+            var shelter = ImportWorldDecoration("ranger-camp.png");
+            var map = Required<Aevareth.Adventure.MapDefinition>("Data/Adventure/Maps/verdant-reach.asset");
+            string[] names = { "Willow Bridge", "Canopy Shelter", "Canopy Hollow", "Shared Resolution", "Lorekeeper", "Ancient Grove Shelter", "Ancient Grove", "Last Promise", "Shrine Rise", "Sentinel Shelter", "Shrine Sentinel", "Skyward Chapel", "Guardian Shelter", "Verdant Guardian", "Verdant Passage" };
+            string[] ids = { "path-bridge", "trail-path-bridge-wild-canopy-1", "wild-canopy", "trail-wild-canopy-lorekeeper-1", "lorekeeper", "trail-wild-ruins-lorekeeper-1", "wild-ruins", "trail-wild-ruins-path-rise-1", "path-rise", "trail-sentinel-path-rise-1", "sentinel", "shrine", "trail-shrine-guardian-1", "guardian", "world-passage" };
+            float[] positions = { 210.7f, 216.4f, 220.2f, 225.9f, 229.7f, 235.4f, 239.2f, 244.9f, 248.7f, 254.4f, 258.2f, 263.9f, 267.7f, 273.4f, 277.2f };
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            for (int i = 0; i < names.Length; i++)
+            {
+                var point = StoryPoint(names[i] + " Story", course.transform, body, ids[i], positions[i], ground);
+                var checkpoint = new GameObject(names[i] + " Checkpoint").transform;
+                checkpoint.SetParent(course.transform, false);
+                checkpoint.localPosition = new Vector3(positions[i] - 1.3f, ground + .03f, 0f);
+                ConfigureCheckpoint(point, checkpoint, course.GetComponent<PlatformerRespawn>());
+                points.InsertArrayElementAtIndex(points.arraySize);
+                points.GetArrayElementAtIndex(points.arraySize - 1).objectReferenceValue = point;
+                Sprite art = i == 11 ? shrine : i == 14 ? passage : i == 1 || i == 5 || i == 9 || i == 12 ? shelter : null;
+                if (art != null)
+                {
+                    float scale = (art == shrine || art == passage ? 3f : 1.8f) / art.bounds.size.y;
+                    string artName = i == 11 ? "Verdant Shrine Landmark" : i == 14 ? "Verdant Passage Landmark" : names[i] + " Landmark";
+                    Scenery(artName, course.transform, art,
+                        new Vector3(positions[i] + .6f, ground + art.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+                }
+                if (i == 2 || i == 6 || i == 10 || i == 13)
+                {
+                    var node = Array.Find(map.Nodes, n => n != null && n.Id == ids[i]);
+                    var monster = node?.TrainerMonster != null ? node.TrainerMonster : node?.WildPool != null && node.WildPool.Length > 0 ? node.WildPool[0] : null;
+                    if (monster?.Front == null) throw new InvalidOperationException("The monster artwork is missing at " + ids[i]);
+                    float scale = (i == 13 ? 2.2f : 1.6f) / monster.Front.bounds.size.y;
+                    Scenery(names[i] + " Companion", course.transform, monster.Front,
+                        new Vector3(positions[i] + .6f, ground + monster.Front.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 3);
+                }
+            }
+            view.ApplyModifiedPropertiesWithoutUndo();
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax = 279.6f; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+            var parallax = new SerializedObject(course.GetComponent<PlatformerParallax>());
+            var layers = parallax.FindProperty("_layers");
+            AddMirroredLayer(course, layers, "Forest Canopy", "Forest Canopy Extension 6", 6f, false, new Vector2(.3f, .15f), 10);
+            AddMirroredLayer(course, layers, "Distant Valley", "Distant Valley Extension 2", 2f, false, new Vector2(.8f, .5f), -10);
+            parallax.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void MoveStoryPoint(GameObject course, string name, float x)
         {
             var point = course.transform.Find(name);
@@ -812,6 +893,7 @@ namespace Aevareth.Editor
             CreateRangerTrials(course);
             CreateWillowRefuge(course);
             CreateHollowInvestigation(course);
+            CreateVerdantShrine(course);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)
