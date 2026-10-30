@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 04d562700a9fa7c49918287d71972852
+labels:
+- aevareth-obsolete
 PrefabImporter:
   externalObjects: {}
   userData: 

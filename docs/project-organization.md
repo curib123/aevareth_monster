@@ -18,7 +18,8 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Runtime/Adventure/Commerce` | Item and commerce definitions and prism rules |
 | `Runtime/UI/<concern>` | Presenters, layout and state-dependent graphics for Battle, Skills, Commerce, Companions, Exploration, Platformer, Home, Onboarding, Progression and WorldMap |
 | `Runtime/UI/Shared`, `Theme`, `Audio` | Reused presentation components, visual policy and presentation audio |
-| `Art`, `Animations` | Imported artwork, shaders and authored animation assets |
+| `Runtime/UI/Shaders` | Existing UI text shader variants, includes and their vendor license |
+| `Art`, `Animations` | Imported artwork and authored animation assets |
 | `Data/Adventure` | Authored monster, map and skill data |
 | `Prefabs` | Authored reusable hierarchies and templates, grouped by owner |
 | `Resources/Aevareth` | Assets deliberately loaded through existing Resources keys |
@@ -82,3 +83,26 @@ verified folder-only change to the main checkout. Scene builders and
 save-dependent tests stay in the disposable project. Commit each coherent
 change after its checks pass. Plans and execution notes go in ignored
 `docs/gpt-plans/`.
+
+## Verification, 2026-10-30
+
+Unity 6000.5.6f1 validation used the disposable
+`C:/AevarethFolderValidation-20261030` project and the validation save identity
+above. The 79 selected baseline EditMode cases passed before migration; all
+89 selected cases passed afterward, with no failures or skips. Added coverage
+checks GUID/content/label preservation, whole-plan conflict rejection, missing
+sources, path traversal, dirty-scene protection, exact folder casing and repeat
+invocation.
+
+All 261 moved script bodies retain their original bytes. The main-checkout
+receipt checks 3,040 original tracked inputs: 3,038 are byte-identical and two
+metadata files carry the intended retirement labels. Existing GUIDs and all
+11,170 saved scene/prefab script references are preserved. Scenes, prefabs,
+content, save formats, packages and production settings were not rewritten.
+The main Unity import and refreshed IDE solution compiled successfully; the IDE
+build reports zero errors and 26 warnings in unchanged existing sources.
+
+Raw logs, hashes and native test XML are local under `Logs/FolderOrganization/`.
+This is source-preservation, batch Editor compilation and selected EditMode
+evidence. PlayMode, camera previews, player builds and physical devices were
+not tested for this folder-only change.
