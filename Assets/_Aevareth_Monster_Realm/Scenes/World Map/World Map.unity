@@ -68539,11 +68539,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: d0b1c84ee61699b40b12679d67f710dd, type: 3}
-    m_FontSize: 40
+    m_FontSize: 36
     m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 20
-    m_MaxSize: 40
+    m_MinSize: 30
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 0
@@ -181246,11 +181246,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: d0b1c84ee61699b40b12679d67f710dd, type: 3}
-    m_FontSize: 40
+    m_FontSize: 36
     m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 20
-    m_MaxSize: 40
+    m_MinSize: 30
+    m_MaxSize: 36
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 0
@@ -196102,7 +196102,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 972b7c37cd534ca0865e94e6567ad8eb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPresentation
   _owner: {fileID: 971408229}
   _player: {fileID: 1950403857}
@@ -196111,13 +196111,13 @@ MonoBehaviour:
     Trigger: {fileID: 1950403855}
     WorldId: verdant-reach
     LocationId: keeper
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: lira
   - Visual: {fileID: 1950403854}
     Trigger: {fileID: 1950403853}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-ranger-network-witness
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: lira
   - Visual: {fileID: 1950403852}
     Trigger: {fileID: 1950403851}
@@ -196129,128 +196129,128 @@ MonoBehaviour:
     Trigger: {fileID: 1950403849}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-willow-refuge-witness
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: lira
   - Visual: {fileID: 1950403848}
     Trigger: {fileID: 1950403847}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-hollow-witness-witness
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: lira
   - Visual: {fileID: 1950403846}
     Trigger: {fileID: 1950403845}
     WorldId: verdant-reach
     LocationId: lorekeeper
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: lira
   - Visual: {fileID: 1950403844}
     Trigger: {fileID: 1950403843}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-ranger-network-trial-a
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: practical-keeper
   - Visual: {fileID: 1950403842}
     Trigger: {fileID: 1950403841}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-ranger-network-trial-b
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: neighbor-witness
   - Visual: {fileID: 1950403840}
     Trigger: {fileID: 1950403839}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-ranger-network-trial-a-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403838}
     Trigger: {fileID: 1950403837}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-ranger-network-trial-b-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403836}
     Trigger: {fileID: 1950403835}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-willow-refuge-trial-a
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: practical-keeper
   - Visual: {fileID: 1950403834}
     Trigger: {fileID: 1950403833}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-willow-refuge-trial-b
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: neighbor-witness
   - Visual: {fileID: 1950403832}
     Trigger: {fileID: 1950403831}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-willow-refuge-trial-a-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403830}
     Trigger: {fileID: 1950403829}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-willow-refuge-trial-b-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403828}
     Trigger: {fileID: 1950403827}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-hollow-witness-trial-a
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: practical-keeper
   - Visual: {fileID: 1950403826}
     Trigger: {fileID: 1950403825}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-hollow-witness-trial-b
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: neighbor-witness
   - Visual: {fileID: 1950403824}
     Trigger: {fileID: 1950403823}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-hollow-witness-trial-a-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403822}
     Trigger: {fileID: 1950403821}
     WorldId: verdant-reach
     LocationId: adv-verdant-reach-act-hollow-witness-trial-b-camp
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: shelter-tender
   - Visual: {fileID: 1950403820}
     Trigger: {fileID: 1950403819}
     WorldId: verdant-reach
     LocationId: sentinel
-    AlternativeLocationId:
+    AlternativeLocationId: 
     Identity: sentinel
   - Visual: {fileID: 1950403818}
     Trigger: {fileID: 1950403817}
     WorldId: verdant-reach
     LocationId: wild-meadow
-    AlternativeLocationId:
-    Identity:
+    AlternativeLocationId: 
+    Identity: 
   - Visual: {fileID: 1950403816}
     Trigger: {fileID: 1950403815}
     WorldId: verdant-reach
     LocationId: wild-canopy
-    AlternativeLocationId:
-    Identity:
+    AlternativeLocationId: 
+    Identity: 
   - Visual: {fileID: 1950403814}
     Trigger: {fileID: 1950403813}
     WorldId: verdant-reach
     LocationId: wild-ruins
-    AlternativeLocationId:
-    Identity:
+    AlternativeLocationId: 
+    Identity: 
   - Visual: {fileID: 1950403812}
     Trigger: {fileID: 1950403819}
     WorldId: verdant-reach
     LocationId: sentinel
-    AlternativeLocationId:
-    Identity:
+    AlternativeLocationId: 
+    Identity: 
   - Visual: {fileID: 1950403811}
     Trigger: {fileID: 1950403810}
     WorldId: verdant-reach
     LocationId: guardian
-    AlternativeLocationId:
-    Identity:
+    AlternativeLocationId: 
+    Identity: 
 --- !u!1 &1158640964
 GameObject:
   m_ObjectHideFlags: 0

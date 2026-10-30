@@ -33,6 +33,12 @@ Training refreshes update HP, hints, selected tabs and progression without
 restyling authored typography or surfaces. Runtime skin installation does not
 rebuild or restyle scenes.
 
+Commerce reuses its saved detail sheet and pools authored product and target
+rows between refreshes. Battle message refreshes and header avatar/layout
+refreshes preserve Inspector typography and colors. Explicit Editor builders
+author their default styles. A commerce-bound header owns its settings action;
+Home and World Map retain their existing modal and gameplay owners.
+
 ## Authoring tool
 
 `Tools/Aevareth/Author Editor-First Hybrid (Validation Only)` invokes

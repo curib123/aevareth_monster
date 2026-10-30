@@ -28,6 +28,12 @@ namespace Aevareth.Editor
                 }
             }
             foreach (var text in header.GetComponentsInChildren<Text>(true)) GildedArtBuilder.Format(text, 40, true);
+            var balance = (Text)new SerializedObject(header).FindProperty("_coinBalance").objectReferenceValue;
+            if (balance != null)
+            {
+                balance.fontSize = balance.resizeTextMaxSize = 36;
+                balance.resizeTextMinSize = 30;
+            }
             var coin = images.FirstOrDefault(i => i!=null&&i.name.EndsWith("Coin Icon"));
             if (coin != null) { coin.sprite = GildedArtBuilder.Sprite("CoinIcon"); coin.color = Color.white; }
             foreach (var button in header.GetComponentsInChildren<Button>(true))

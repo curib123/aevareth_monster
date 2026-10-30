@@ -120,6 +120,8 @@ namespace Aevareth.Tests.EditMode
             foreach(var header in scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CelestialHeader>(true)))
             {
                 var fields=new SerializedObject(header);Assert.That(fields.FindProperty("_commerceHost").objectReferenceValue,Is.SameAs(host));Assert.That(fields.FindProperty("_bagButton").objectReferenceValue,Is.Not.Null);
+                Assert.That(fields.FindProperty("_settingsButton").objectReferenceValue,Is.Not.Null,header.name);
+                Assert.That(fields.FindProperty("_ownsSettingsAction").boolValue,Is.True,header.name+" must own its commerce settings action.");
                 var crystal=(Text)fields.FindProperty("_crystalBalance").objectReferenceValue;Assert.That(crystal==null||!crystal.transform.parent.gameObject.activeSelf,Is.True);
             }
         }

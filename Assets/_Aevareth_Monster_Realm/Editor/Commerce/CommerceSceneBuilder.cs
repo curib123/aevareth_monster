@@ -96,12 +96,12 @@ namespace Aevareth.Editor
         {
             Set(header,"_commerceHost",host);Set(header,"_wayfarerAvatar",CommerceUiTheme.Load()?.Wayfarer);var avatar=Read<Button>(header,"_avatarButton");var gear=Read<Button>(header,"_settingsButton");var bag=header.GetComponentsInChildren<Button>(true).Single(button=>button.name.EndsWith("Celestial Inventory Bag",StringComparison.Ordinal));
             Set(header,"_bagButton",bag);
+            Flag(header,"_ownsSettingsAction",true);
             foreach(var button in new[]{avatar,gear,bag})for(int i=button.onClick.GetPersistentEventCount()-1;i>=0;i--)UnityEditor.Events.UnityEventTools.RemovePersistentListener(button.onClick,i);
             var crystal=Read<Text>(header,"_crystalBalance");if(crystal!=null)crystal.transform.parent.gameObject.SetActive(false);
             var coins=Read<Text>(header,"_coinBalance");if(coins!=null)CommerceUi.Region((RectTransform)coins.transform.parent,.25f,.20f,.65f,.82f);
             if(world!=null)
             {
-                Flag(header,"_ownsSettingsAction",true);
                 var field=header.GetComponentInParent<AdventureFieldView>();if(field!=null)Set(field,"_gildedBagButton",bag);
                 var selector=header.GetComponentInParent<WorldSelectionView>();if(selector!=null)Set(selector,"_gildedBagButton",bag);
             }

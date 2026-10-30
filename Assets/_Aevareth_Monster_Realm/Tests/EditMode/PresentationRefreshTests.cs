@@ -12,6 +12,29 @@ namespace Aevareth.Tests.EditMode
     public sealed class PresentationRefreshTests
     {
         [Test]
+        public void HeaderAvatarRefreshPreservesInspectorTypography()
+        {
+            var root = new GameObject("Header presentation refresh", typeof(RectTransform));
+            try
+            {
+                var header = root.AddComponent<CelestialHeader>();
+                var plate = Child<Image>(root, "Authored balance plate");
+                var balance = Child<Text>(plate.gameObject, "Authored balance");
+                balance.fontSize = 27;
+                balance.resizeTextMinSize = 11;
+                balance.resizeTextMaxSize = 43;
+                Set(header, "_coinBalance", balance);
+                Set(header, "_avatar", Child<RawImage>(root, "Authored avatar"));
+                Set(header, "_avatarButton", Child<Button>(root, "Authored avatar action"));
+                header.RefreshAvatar();
+                Assert.That(balance.fontSize, Is.EqualTo(27));
+                Assert.That(balance.resizeTextMinSize, Is.EqualTo(11));
+                Assert.That(balance.resizeTextMaxSize, Is.EqualTo(43));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
         public void UnchangedRestRefreshKeepsTheHealthHierarchyEnabled()
         {
             var root = new GameObject("Rest presentation refresh", typeof(RectTransform), typeof(Canvas));

@@ -92,8 +92,6 @@ namespace Aevareth.UI
                     balance.anchorMax = new Vector2(.61f, .81f);
                     balance.offsetMin = balance.offsetMax = Vector2.zero;
                 }
-                _coinBalance.fontSize = _coinBalance.resizeTextMaxSize = 36;
-                _coinBalance.resizeTextMinSize = 30;
             }
         }
         private static void FitAction(Button button, float center, float size)
