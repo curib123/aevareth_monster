@@ -30,7 +30,13 @@ namespace Aevareth.Editor
                     var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                     var data=new SerializedObject(view);var detail=(GameObject)data.FindProperty("_detail").objectReferenceValue;
                     if(detail==null)throw new InvalidOperationException("The shared detail view is missing in "+path);
-                    if(data.FindProperty("_monsterPresentation").objectReferenceValue!=null)continue;
+                    if(data.FindProperty("_monsterPresentation").objectReferenceValue!=null)
+                    {
+                        PrepareDetail(data,detail,theme);
+                        EditorSceneManager.MarkSceneDirty(scene);
+                        if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save "+path);
+                        continue;
+                    }
                     var frame=CommerceUi.Rect("Monster View Presentation",detail.transform);
                     frame.SetAsFirstSibling();
                     var heroSlot=CommerceUi.Rect("Monster Hero Slot",frame,0,.66f,1,1);
@@ -60,11 +66,147 @@ namespace Aevareth.Editor
                     Set(data,"_monsterPresentation",frame.gameObject);Set(data,"_monsterHeroBackground",background);Array(data,"_monsterHeroBackgrounds",theme.Elements);
                     Set(data,"_monsterHpFill",fill.rectTransform);Set(data,"_monsterHpValue",hpValue);Set(data,"_monsterTabs",tabs);Array(data,"_monsterTabButtons",buttons);
                     Set(data,"_monsterGrowth",growth);Set(data,"_monsterGrowthPoints",points);Array(data,"_monsterGrowthValues",values);Array(data,"_monsterGrowthButtons",allocations);
-                    data.ApplyModifiedPropertiesWithoutUndo();EditorSceneManager.MarkSceneDirty(scene);
+                    data.ApplyModifiedPropertiesWithoutUndo();PrepareDetail(data,detail,theme);EditorSceneManager.MarkSceneDirty(scene);
                     if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save "+path);
                 }
                 finally {if(opened)EditorSceneManager.CloseScene(scene,true);}
             }
+        }
+        private static void PrepareDetail(SerializedObject data,GameObject detail,CommerceUiTheme theme)
+        {
+            if(data.FindProperty("_monsterHeroSlot").objectReferenceValue!=null){EnrichDetail(data,detail,theme);FinalizeDetail(data,theme);return;}
+            var presentation=((GameObject)data.FindProperty("_monsterPresentation").objectReferenceValue).transform;
+            var hero=presentation.Find("Monster Hero Slot") as RectTransform;
+            var hp=presentation.Find("Monster HP Bar") as RectTransform;
+            var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+            if(hero==null||hp==null||scroll==null||scroll.content==null)throw new InvalidOperationException("The shared monster presentation is incomplete.");
+            var root=detail.transform;var content=scroll.content;
+            foreach(string name in new[]{"CodexDetailElement","CodexMonsterArt","CodexBackArtButton"})
+            {
+                var child=root.Find(name)??content.Find(name);
+                if(child!=null&&child.parent!=root)child.SetParent(root,false);
+            }
+            foreach(string name in new[]{"CodexDetailBody","CodexFormLabel","CodexDetailStats","Codex Stats Grid","CodexEquippedLabel","Codex Equipped Skills","CodexSkillLibraryLabel"})
+            {
+                var child=root.Find(name)??content.Find(name);
+                if(child!=null&&child.parent!=content)child.SetParent(content,false);
+            }
+            var forms=data.FindProperty("_forms");var art=new Image[forms.arraySize];
+            for(int i=0;i<forms.arraySize;i++)
+            {
+                var button=(Button)forms.GetArrayElementAtIndex(i).objectReferenceValue;if(button==null)continue;
+                if(button.transform.parent!=content)button.transform.SetParent(content,false);
+                var existing=button.transform.Find("Evolution Art");
+                art[i]=existing!=null?existing.GetComponent<Image>():CommerceUi.Art("Evolution Art",button.transform,null,.12f,.34f,.88f,.96f);
+                var label=button.GetComponentInChildren<Text>(true);
+                if(label!=null)CommerceUi.Region(label.rectTransform,.03f,.01f,.97f,.34f);
+            }
+            foreach(string name in new[]{"Portrait Disc","Codex Alchemy"})
+            {var child=root.Find(name)??content.Find(name);if(child!=null)child.gameObject.SetActive(false);}
+            var face=scroll.GetComponent<Image>();if(face!=null)face.color=Color.clear;
+            var title=(Text)data.FindProperty("_detailTitle").objectReferenceValue;
+            var metadata=(Text)data.FindProperty("_detailElement").objectReferenceValue;
+            if(title!=null){title.color=Color.white;title.transform.SetAsLastSibling();}
+            if(metadata!=null){metadata.color=Color.white;metadata.transform.SetAsLastSibling();}
+            var close=(Button)data.FindProperty("_detailBack").objectReferenceValue;if(close!=null)close.transform.SetAsLastSibling();
+            var notice=CommerceUi.Text("Monster Skill Notice",content,"",theme,0,0,1,1,30);
+            notice.alignment=TextAnchor.MiddleLeft;notice.gameObject.SetActive(false);
+            Set(data,"_monsterHeroSlot",hero);Set(data,"_monsterHpBar",hp);Set(data,"_unknownHeroBackground",theme.Terrace);
+            Set(data,"_monsterSkillNotice",notice);Array(data,"_monsterFormArt",art);data.ApplyModifiedPropertiesWithoutUndo();
+            EnrichDetail(data,detail,theme);
+            FinalizeDetail(data,theme);
+        }
+        private static void FinalizeDetail(SerializedObject data,CommerceUiTheme theme)
+        {
+            if(data.FindProperty("_monsterTabStyleAuthored").boolValue)return;
+            var buttons=data.FindProperty("_monsterTabButtons");var icons=new Image[buttons.arraySize];var labels=new Text[buttons.arraySize];
+            for(int i=0;i<buttons.arraySize;i++)
+            {
+                var button=(Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                icons[i]=button.transform.Find("Tab Icon")?.GetComponent<Image>();labels[i]=button.GetComponentInChildren<Text>(true);
+                if(icons[i]==null||labels[i]==null)throw new InvalidOperationException("A monster tab icon or label is missing.");
+            }
+            var forms=data.FindProperty("_forms");
+            for(int i=0;i<forms.arraySize;i++)
+            {
+                var button=(Button)forms.GetArrayElementAtIndex(i).objectReferenceValue;if(button==null)continue;
+                var label=button.GetComponentInChildren<Text>(true);if(label==null)continue;
+                label.fontSize=24;label.resizeTextForBestFit=true;label.resizeTextMinSize=18;label.resizeTextMaxSize=24;
+                CommerceUi.Region(label.rectTransform,.03f,.01f,.97f,.38f);
+            }
+            Set(data,"_monsterTabSelected",theme.Primary);Set(data,"_monsterTabUnselected",theme.Paper);
+            Array(data,"_monsterTabIcons",icons);Array(data,"_monsterTabLabels",labels);
+            data.FindProperty("_monsterTabStyleAuthored").boolValue=true;data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        private static void EnrichDetail(SerializedObject data,GameObject detail,CommerceUiTheme theme)
+        {
+            var authored=data.FindProperty("_monsterTabIndicators");
+            if(authored.arraySize==3&&Enumerable.Range(0,3).All(i=>authored.GetArrayElementAtIndex(i).objectReferenceValue!=null))return;
+            var presentation=((GameObject)data.FindProperty("_monsterPresentation").objectReferenceValue).transform;
+            var hero=presentation.Find("Monster Hero Slot");
+            if(hero.Find("Monster Identity Shade")==null)
+            {
+                var shade=CommerceUi.Rect("Monster Identity Shade",hero,.015f,.70f,.70f,.99f).gameObject.AddComponent<Image>();
+                shade.color=new Color(.015f,.035f,.045f,.75f);shade.raycastTarget=false;
+            }
+            var buttons=data.FindProperty("_monsterTabButtons");var markers=new GameObject[buttons.arraySize];
+            string[] tabSprites={"Navigation/nav_codex.png","Stats/stat_attack.png","Navigation/nav_train.png"};
+            for(int i=0;i<buttons.arraySize;i++)
+            {
+                var button=(Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                var marker=button.transform.Find("Selected Tab Indicator");
+                if(marker==null)
+                {
+                    var line=CommerceUi.Rect("Selected Tab Indicator",button.transform,.15f,.03f,.85f,.10f).gameObject.AddComponent<Image>();
+                    line.color=new Color(.96f,.80f,.42f);line.raycastTarget=false;marker=line.transform;
+                }
+                markers[i]=marker.gameObject;
+                if(button.transform.Find("Tab Icon")==null)
+                {
+                    var icon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/"+tabSprites[i]);
+                    if(icon==null)throw new InvalidOperationException("The shared tab icon is missing: "+tabSprites[i]);
+                    CommerceUi.Art("Tab Icon",button.transform,icon,.035f,.18f,.26f,.82f);
+                    var label=button.GetComponentInChildren<Text>(true);if(label!=null)CommerceUi.Region(label.rectTransform,.28f,.08f,.98f,.92f);
+                }
+            }
+            Array(data,"_monsterTabIndicators",markers);
+            var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+            var hint=detail.transform.Find("CodexReferenceHint")??scroll.content.Find("CodexReferenceHint");if(hint!=null)hint.gameObject.SetActive(false);
+            var equipped=data.FindProperty("_equippedPanels");
+            for(int i=0;i<equipped.arraySize;i++)
+            {
+                var panel=(SkillCardPanel)equipped.GetArrayElementAtIndex(i).objectReferenceValue;
+                if(panel==null)continue;var button=panel.GetComponent<Button>();var colors=button.colors;colors.disabledColor=Color.white;button.colors=colors;
+            }
+            var grid=(RectTransform)data.FindProperty("_statsGrid").objectReferenceValue;
+            string[] stats={"HP","Offence","Defence","Critical"};string[] sprites={"Stats/stat_hp.png","Stats/stat_attack.png","Stats/stat_defense.png","States/state_target.png"};
+            for(int i=0;i<stats.Length;i++)
+            {
+                var label=grid.Find("Stat "+stats[i]) as RectTransform;if(label==null)continue;
+                var icon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/"+sprites[i]);
+                if(icon==null)throw new InvalidOperationException("The shared stat icon is missing: "+sprites[i]);
+                if(grid.Find("Monster Stat Icon "+stats[i])==null)
+                {
+                    float left=label.anchorMin.x,bottom=label.anchorMin.y,top=label.anchorMax.y;
+                    AddStatIcon(grid,"Monster Stat Icon "+stats[i],icon,theme,left,bottom,left+.075f,top);
+                    label.anchorMin=new Vector2(left+.08f,bottom);label.offsetMin=label.offsetMax=Vector2.zero;
+                }
+                var growth=(RectTransform)data.FindProperty("_monsterGrowth").objectReferenceValue;
+                var growthName=stats[i]=="HP"?"Hp":stats[i];var row=growth.Find("Monster Stat "+growthName);
+                if(row!=null&&row.Find("Monster Stat Icon")==null)
+                {
+                    AddStatIcon(row,"Monster Stat Icon",icon,theme,.02f,.08f,.15f,.92f);
+                    var growthLabel=row.Find("Monster Stat Label") as RectTransform;if(growthLabel!=null)CommerceUi.Region(growthLabel,.17f,.08f,.43f,.92f);
+                }
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        private static void AddStatIcon(Transform parent,string name,Sprite sprite,CommerceUiTheme theme,float left,float bottom,float right,float top)
+        {
+            var slot=CommerceUi.Rect(name,parent,left,bottom,right,top);
+            var disc=CommerceUi.Art("Disc",slot,theme.Circle,0,0,1,1);disc.color=CommerceUi.Ink;
+            var aspect=disc.gameObject.AddComponent<AspectRatioFitter>();aspect.aspectMode=AspectRatioFitter.AspectMode.FitInParent;aspect.aspectRatio=1;
+            CommerceUi.Art("Symbol",disc.transform,sprite,.16f,.16f,.84f,.84f);
         }
         private static void Set(SerializedObject data,string name,UnityEngine.Object value)=>data.FindProperty(name).objectReferenceValue=value;
         private static void Array<T>(SerializedObject data,string name,T[] values) where T:UnityEngine.Object

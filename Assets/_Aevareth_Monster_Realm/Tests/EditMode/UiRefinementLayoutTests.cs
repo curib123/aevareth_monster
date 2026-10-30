@@ -52,7 +52,7 @@ namespace Aevareth.Tests.EditMode
         public void KnownCodexArchiveReachesItsLastSkillAndReturnsToTop(int width,int height)
         {
             Home(width,height);var codex=Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(),"_codexView");
-            codex.Open(Session(),"leafkit",null);Named(codex.transform,"CodexEntry_leafkit").onClick.Invoke();codex.ApplyLayout();Canvas.ForceUpdateCanvases();
+            codex.Open(Session(),"leafkit",null);Named(codex.transform,"CodexEntry_leafkit").onClick.Invoke();codex.SetTab(true);codex.ApplyLayout();Canvas.ForceUpdateCanvases();
             Assert.That(codex.IsDetailOpen,Is.True);
             var scroll=Read<ScrollRect>(codex,"_detailScroll");var skills=Read<SkillCardPanel[]>(codex,"_skillPanels");
             Assert.That(skills.Length,Is.GreaterThanOrEqualTo(100),"The long canonical archive must be present.");
@@ -65,8 +65,8 @@ namespace Aevareth.Tests.EditMode
             scroll.verticalNormalizedPosition=1;Canvas.ForceUpdateCanvases();
             bounds=RelativeRect(scroll.viewport,scroll.content);
             Assert.That(bounds.yMax,Is.EqualTo(scroll.viewport.rect.yMax).Within(4),"Native scroll must return to its top.");
-            var metadata=codex.GetComponentsInChildren<Text>().Single(t=>t.name=="CodexDetailElement");
-            Rect first=RelativeRect(scroll.viewport,metadata.rectTransform);
+            var equipped=Read<RectTransform>(codex,"_equippedRoot");
+            Rect first=RelativeRect(scroll.viewport,equipped);
             Assert.That(first.yMax,Is.LessThanOrEqualTo(scroll.viewport.rect.yMax+2),"The first archive line must not be clipped when scrolled to the top.");
             Assert.That(first.Overlaps(scroll.viewport.rect),Is.True);
         }

@@ -38,6 +38,7 @@ namespace Aevareth.Tests.EditMode
             File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"water-bubble-shot\"]}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"water-bubble-shot\",\"spent\":7}]}");
             string saved=File.ReadAllText(_path);
             _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");
+            _view.SetTab(true);
             Transform equipped=Find("Codex Equipped Skills"),library=Find("Codex Skill Library");
             Assert.That(equipped,Is.Not.Null,"The four saved slots need their own section before the library.");
             Assert.That(library,Is.Not.Null);
@@ -98,6 +99,67 @@ namespace Aevareth.Tests.EditMode
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
+
+        [Test] public void SharedMonsterTabsSwitchContentWithoutWriting()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            var session=new WorldSession(_path);string saved=File.ReadAllText(_path);
+            _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});
+            InvokeLifecycle(_view,"OnEnable");
+            var tabs=Find("Monster View Tabs");Assert.That(tabs.gameObject.activeInHierarchy,Is.True);
+            var overview=tabs.Find("Monster Overview Tab").GetComponent<Button>();
+            var skills=tabs.Find("Monster Skills Tab").GetComponent<Button>();
+            var growth=tabs.Find("Monster Growth Tab").GetComponent<Button>();
+            Assert.That(Find("Codex Stats Grid").gameObject.activeInHierarchy,Is.True);
+            skills.onClick.Invoke();Assert.That(Find("CodexSkill_fire-ember-shot").gameObject.activeInHierarchy,Is.True);
+            Assert.That(Find("Codex Stats Grid").gameObject.activeInHierarchy,Is.False);
+            growth.onClick.Invoke();Assert.That(Find("Monster Growth").gameObject.activeInHierarchy,Is.True);
+            overview.onClick.Invoke();Assert.That(Find("Codex Stats Grid").gameObject.activeInHierarchy,Is.True);
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+
+        [Test] public void GrowthTabSpendsOnlyAvailablePointsThroughWorldSession()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            int points=session.Progress.GetFreeStatPoints(monster);Assert.That(points,Is.GreaterThan(0));
+            _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});
+            InvokeLifecycle(_view,"OnEnable");
+            Find("Monster Growth Tab").GetComponent<Button>().onClick.Invoke();
+            var add=Find("Monster Allocate Offence").GetComponent<Button>();Assert.That(add.interactable,Is.True);
+            add.onClick.Invoke();
+            Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(1));
+            Assert.That(session.Progress.GetFreeStatPoints(monster),Is.EqualTo(points-1));
+            Assert.That(new WorldSession(_path).Progress.GetAllocation("leafkit").Offence,Is.EqualTo(1));
+        }
+        [Test] public void SkillTabLearnsAndEquipsThroughTheExistingSession()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var known=session.Progress.GetKnownSkillIds(monster);
+            var move=BattleSkills.All.First(skill=>!known.Contains(skill.Id)&&SkillLearning.Eligible(skill,monster,10,session.Progress.GetMonsterStats(monster)));
+            _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
+            Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
+            Find("CodexSkill_"+move.Id).GetComponent<Button>().onClick.Invoke();
+            Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(move.Id));
+            var panels=new SerializedObject(_view).FindProperty("_equippedPanels");
+            var first=(SkillCardPanel)panels.GetArrayElementAtIndex(0).objectReferenceValue;
+            Assert.That(first.GetComponent<Button>().interactable,Is.True);
+            first.GetComponent<Button>().onClick.Invoke();
+            Assert.That(session.Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
+            Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
+        }
+        [Test] public void UnownedMonsterTabsNeverSpendOrLearn()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");
+            var session=new WorldSession(_path);string saved=File.ReadAllText(_path);
+            _view.OpenDetail(session,"leafkit","aquafin",null,_=>{});InvokeLifecycle(_view,"OnEnable");
+            Find("Monster Growth Tab").GetComponent<Button>().onClick.Invoke();
+            var add=Find("Monster Allocate Offence").GetComponent<Button>();Assert.That(add.interactable,Is.False);add.onClick.Invoke();
+            Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
+            Find("CodexSkill_fire-ember-shot").GetComponent<Button>().onClick.Invoke();
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
         [Test] public void SharedDetailsKeepPortraitActionsAndInformationInSeparateReadingBands()
         {
             File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
@@ -118,10 +180,14 @@ namespace Aevareth.Tests.EditMode
             var art=Find("CodexMonsterArt").GetComponent<Image>();
             Rect visible=CommerceUiTheme.Load().VisibleBounds(art.sprite);
             Rect artRect=art.rectTransform.rect;
-            Vector3 feet=art.rectTransform.TransformPoint(new Vector2(artRect.xMin+artRect.width*visible.center.x,artRect.yMin+artRect.height*visible.yMin));
-            Assert.That(content.InverseTransformPoint(feet).y,Is.GreaterThanOrEqualTo(Top("CodexBackArtButton")),"The flip action must not cover the visible artwork; transparent texture padding is excluded.");
+            Vector2 min=content.InverseTransformPoint(art.rectTransform.TransformPoint(new Vector2(artRect.xMin+artRect.width*visible.xMin,artRect.yMin+artRect.height*visible.yMin)));
+            Vector2 max=content.InverseTransformPoint(art.rectTransform.TransformPoint(new Vector2(artRect.xMin+artRect.width*visible.xMax,artRect.yMin+artRect.height*visible.yMax)));
+            var visibleArt=Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+            var flip=RectTransformUtility.CalculateRelativeRectTransformBounds(content,(RectTransform)Find("CodexBackArtButton"));
+            var flipRect=Rect.MinMaxRect(flip.min.x,flip.min.y,flip.max.x,flip.max.y);
+            Assert.That(visibleArt.Overlaps(flipRect),Is.False,"The flip action must not cover visible artwork.");
             Assert.That(Bottom("Codex Stats Grid"),Is.GreaterThan(Top("CodexDetailBody")),"Current stats precede field notes.");
-            Assert.That(Bottom("CodexDetailBody"),Is.GreaterThan(Top("CodexTrainButton")),"Training has its own action row after the read-only notes.");
+            Assert.That(Find("Monster Growth Tab").GetComponent<Button>().interactable,Is.True,"Growth remains accessible in the shared detail view.");
             Assert.That(Find("CodexDetailBody").GetComponent<Text>().text,Does.StartWith("FIELD NOTES"));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
@@ -133,6 +199,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(equipped,Is.Not.Null);
             Assert.That(equipped.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(Find("CodexDetailStats").GetComponent<Text>().text,Does.Contain("REFERENCE"));
+            _view.SetTab(true);
             Assert.That(Find("Codex Skill Library").GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
         }
         [Test] public void UnknownDetailsConcealFormsAndEverySkillPanel()

@@ -70,6 +70,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindComponent<Image>("CodexMonsterArt").color,Is.EqualTo(Color.black));
             Assert.That(CodexView().GetComponentsInChildren<Button>().Any(button=>button.name=="CodexBackArtButton"),Is.False);
             yield return CaptureSanctuaryCodex("codex-form-native.png");
+            yield return Click(FindButton("Monster Skills Tab"));
             Assert.That(FindComponent<ScrollRect>("Codex Skill Library").content.GetComponentsInChildren<SkillCardPanel>().Count(p=>p.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             yield return CaptureSanctuaryCodex("codex-skills-native.png");yield return Click(FindButton("CodexDetailBack"));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("CodexEntry_flampio").gameObject));
@@ -149,8 +150,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.Button.gameObject));
             yield return RevealCodexEntry("flampio");
             yield return Click(FindButton("CodexEntry_flampio"));
+            yield return Click(FindButton("Monster Skills Tab"));
             var library=FindComponent<ScrollRect>("Codex Skill Library");
-            var finalSkill=library.content.GetComponentsInChildren<SkillCardPanel>().Last().GetComponent<Selectable>();
+            var finalSkill=library.content.GetComponentsInChildren<SkillCardPanel>().Last(panel=>panel.name.StartsWith("CodexSkill_",StringComparison.Ordinal)).GetComponent<Selectable>();
             EventSystem.current.SetSelectedGameObject(finalSkill.gameObject);yield return null;yield return null;
             Assert.That(library.verticalNormalizedPosition,Is.LessThan(.02f),"Every catalog skill remains reachable through native focus.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(initializedSave));

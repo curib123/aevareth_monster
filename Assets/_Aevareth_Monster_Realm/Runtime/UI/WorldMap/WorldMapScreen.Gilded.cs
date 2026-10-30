@@ -25,6 +25,7 @@ namespace Aevareth.UI
             _gildedCodex.Open(_session, AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : string.Empty, () =>
             {
                 if (!isActiveAndEnabled) return;
+                RefreshPresentation();
                 _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
                 if(fromPlatformer&&IsPlatformerOpen)_platformerView.RestoreFocus();
                 else{_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}

@@ -9,36 +9,112 @@ namespace Aevareth.UI
     {
         private SkillRuneLibrary _runeLibrary;
         private MonsterCodexEntry _populatedSkillsEntry;
+        private void ShowMonsterTab(int tab)
+        {
+            if(_entry==null||tab<0||tab>2||tab>0&&!_entry.Discovered)return;
+            _monsterTab=tab;_pendingMonsterSkill=null;
+            if(_monsterSkillNotice!=null)_monsterSkillNotice.text=string.Empty;
+            RefreshDetail();
+            if(_detailScroll!=null){_detailScroll.StopMovement();_detailScroll.verticalNormalizedPosition=1;}
+        }
+        private void RefreshMonsterSnapshot()
+        {
+            if(_monsterSession==null||_entry==null)return;
+            string id=_entry.Id;_index=new MonsterCodexIndex(_catalog,_maps,_monsterSession.Progress,_monsterStarter);
+            foreach(var entry in _index.Entries)if(entry.Id==id){_entry=entry;break;}
+            _populatedSkillsEntry=null;RefreshDetail();
+        }
+        private void AllocateMonsterStat(MonsterStat stat)
+        {
+            if(_monsterTab!=2||_entry==null||!_entry.Owned||_monsterSession==null)return;
+            if(!_monsterSession.TryAllocateStat(_entry.Id,stat,_monsterStarter,_catalog))
+            {if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_monsterSession.LastError;return;}
+            RefreshMonsterSnapshot();
+        }
+        private void ChooseMonsterSkill(int index)
+        {
+            if(_monsterTab!=1||_entry==null||!_entry.Discovered||index<0||index>=BattleSkills.All.Count)return;
+            var skill=BattleSkills.All[index];
+            SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Description);
+            if(!_entry.Owned||_monsterSession==null)return;
+            if(!SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats))
+            {SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Requirements+"\n"+skill.Description);return;}
+            foreach(var equipped in _entry.EquippedSkills)if(equipped!=null&&equipped.Id==skill.Id)
+            {_pendingMonsterSkill=null;RefreshDetail();return;}
+            if(!_monsterSession.TryLearnSkill(_entry.Id,skill.Id,_monsterStarter,_catalog))
+            {SetMonsterSkillNotice(_monsterSession.LastError);return;}
+            _pendingMonsterSkill=skill.Id;RefreshMonsterSnapshot();
+            SetMonsterSkillNotice(skill.DisplayName+" · Choose an equipped slot");
+        }
+        private void EquipMonsterSkill(int slot)
+        {
+            if(_monsterTab!=1||_entry==null||!_entry.Owned||_monsterSession==null||string.IsNullOrEmpty(_pendingMonsterSkill))return;
+            if(!_monsterSession.TryEquipSkill(_entry.Id,_pendingMonsterSkill,slot,_monsterStarter,_catalog))
+            {SetMonsterSkillNotice(_monsterSession.LastError);return;}
+            _pendingMonsterSkill=null;RefreshMonsterSnapshot();
+            SetMonsterSkillNotice(string.Empty);
+        }
+        private void SetMonsterSkillNotice(string text)
+        {
+            if(_monsterSkillNotice==null)return;
+            _monsterSkillNotice.text=text;_monsterSkillNotice.gameObject.SetActive(_monsterTab==1&&!string.IsNullOrEmpty(text));
+            if(_frame!=null)LayoutDetails(_frame.rect.size);
+        }
         private void RefreshDetail()
         {
             if(_entry==null)return;
+            bool overview=_monsterTab==0,skills=_monsterTab==1,growth=_monsterTab==2;
+            if(_monsterPresentation!=null)_monsterPresentation.SetActive(true);
+            if(_monsterHeroBackground!=null)
+            {
+                int element=(int)_entry.Monster.Element;
+                _monsterHeroBackground.sprite=_entry.Discovered&&element>=0&&element<_monsterHeroBackgrounds.Length?_monsterHeroBackgrounds[element]:_unknownHeroBackground;
+                _monsterHeroBackground.enabled=_monsterHeroBackground.sprite!=null;
+            }
+            if(_monsterHpBar!=null)_monsterHpBar.gameObject.SetActive(_entry.Owned);
+            if(_monsterHpValue!=null)_monsterHpValue.text=_entry.Owned?_entry.CompanionHp+" / "+_entry.CompanionStats.MaxHp:string.Empty;
+            if(_monsterHpFill!=null)_monsterHpFill.anchorMax=new Vector2(_entry.Owned?Mathf.Clamp01(_entry.CompanionHp/(float)_entry.CompanionStats.MaxHp):0f,1f);
+            for(int i=0;i<_monsterTabButtons.Length;i++)if(_monsterTabButtons[i]!=null)
+            {
+                _monsterTabButtons[i].interactable=i==0||_entry.Discovered;
+                if(_monsterTabButtons[i].image!=null){_monsterTabButtons[i].image.sprite=i==_monsterTab?_monsterTabSelected:_monsterTabUnselected;_monsterTabButtons[i].image.color=Color.white;}
+                if(i<_monsterTabIcons.Length&&_monsterTabIcons[i]!=null)_monsterTabIcons[i].color=i==_monsterTab?_monsterTabSelectedColor:_monsterTabUnselectedColor;
+                if(i<_monsterTabLabels.Length&&_monsterTabLabels[i]!=null)_monsterTabLabels[i].color=i==_monsterTab?_monsterTabSelectedColor:_monsterTabUnselectedColor;
+                if(i<_monsterTabIndicators.Length&&_monsterTabIndicators[i]!=null)_monsterTabIndicators[i].SetActive(i==_monsterTab);
+            }
             _detailTitle.text=_entry.DisplayName;_detailTitle.fontSize=60;_detailTitle.resizeTextForBestFit=true;_detailTitle.resizeTextMinSize=40;_detailTitle.resizeTextMaxSize=60;
             _detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 "+Elements.DisplayName(_entry.Monster.Element)+" \u00b7 "+(_entry.Owned?"Bonded \u00b7 Lv. "+_entry.CompanionLevel:_entry.Discovered?"Discovered":"Undiscovered");
             if(_gilded&&!_entry.Discovered)_detailElement.text="No. "+_entry.Number.ToString("000")+" \u00b7 Undiscovered";
             for(int i=0;i<_forms.Length;i++)
             {
-                bool available=i<_entry.Forms.Count&&(!_gilded||_entry.Discovered);_forms[i].gameObject.SetActive(available);
+                bool available=overview&&i<_entry.Forms.Count&&(!_gilded||_entry.Discovered);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
-                var label=_forms[i].GetComponentInChildren<Text>();label.fontSize=32;label.resizeTextForBestFit=false;
+                var label=_forms[i].GetComponentInChildren<Text>();
                 label.text=(_entry.Forms[i].Stage==5?"Essence":"Stage "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
                 label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
+                if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null)
+                {_monsterFormArt[i].sprite=_entry.Forms[i].Front;_monsterFormArt[i].enabled=_monsterFormArt[i].sprite!=null;_monsterFormArt[i].color=_entry.Forms[i].Unlocked?Color.white:Color.black;}
             }
             _backArt.gameObject.SetActive(false);
             if(_overview!=null)_overview.gameObject.SetActive(false);
-            if(_skillsTab!=null){_skillsTab.gameObject.SetActive(_entry.Owned&&_train!=null);_skillsTab.GetComponentInChildren<Text>().text="Train & skills";}
+            if(_skillsTab!=null)_skillsTab.gameObject.SetActive(_monsterPresentation==null&&_entry.Owned&&_train!=null);
             if(_readMore!=null)_readMore.gameObject.SetActive(false);
-            if(_runes!=null)_runes.gameObject.SetActive(_entry.Discovered);
-            if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned);
-            if(_equippedLabel!=null)_equippedLabel.gameObject.SetActive(_entry.Discovered);
-            if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.Discovered);
-            if(_stats!=null)_stats.gameObject.SetActive(_entry.Discovered);
-            if(_detailScroll!=null)_detailScroll.gameObject.SetActive(true);
+            if(_runes!=null)_runes.gameObject.SetActive(_monsterPresentation==null&&_entry.Discovered);
+            if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned&&!growth);
+            if(_equippedLabel!=null)_equippedLabel.gameObject.SetActive(_entry.Discovered&&!growth);
+            if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.Discovered&&overview);
+            if(_stats!=null)_stats.gameObject.SetActive(_entry.Discovered&&overview);
+            if(_detailBody!=null)_detailBody.gameObject.SetActive(overview);
+            if(_detailScroll!=null)_detailScroll.gameObject.SetActive(!growth);
+            if(_monsterGrowth!=null)_monsterGrowth.gameObject.SetActive(growth&&_entry.Discovered);
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();
             if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+BattleSkills.All.Count;}
-            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered);
-            if(_statsGrid!=null)_statsGrid.gameObject.SetActive(_entry.Discovered);
-            foreach(var panel in _equippedPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Owned);
+            if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.Discovered&&skills);
+            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered&&skills);
+            if(_monsterSkillNotice!=null)_monsterSkillNotice.gameObject.SetActive(_entry.Discovered&&skills&&!string.IsNullOrEmpty(_monsterSkillNotice.text));
+            if(_statsGrid!=null)_statsGrid.gameObject.SetActive(_entry.Discovered&&overview);
+            foreach(var panel in _equippedPanels)if(panel!=null){panel.gameObject.SetActive(_entry.Owned&&!growth);var button=panel.GetComponent<Button>();if(button!=null)button.interactable=skills&&!string.IsNullOrEmpty(_pendingMonsterSkill);}
             if(!_entry.Discovered)
             {
                 Art(_monsterArt,_entry.Monster.GetFrontForLevel(1),Vector2.zero,Vector2.one);_monsterArt.color=Color.black;
@@ -61,6 +137,12 @@ namespace Aevareth.UI
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
             ShowStatGrid(stats);
+            if(_statsGrid!=null)_statsGrid.gameObject.SetActive(overview);
+            if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster)+" points available":"Bond to train";
+            string[] values={stats.Offence.ToString(),stats.Defence.ToString(),stats.MaxHp.ToString(),(stats.CriticalChance*100f).ToString("0.#")+"%"};
+            int free=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster):0;
+            for(int i=0;i<_monsterGrowthValues.Length&&i<values.Length;i++)if(_monsterGrowthValues[i]!=null)_monsterGrowthValues[i].text=values[i];
+            for(int i=0;i<_monsterGrowthButtons.Length;i++)if(_monsterGrowthButtons[i]!=null)_monsterGrowthButtons[i].interactable=_entry.Owned&&free>0&&(i!=(int)MonsterStat.Critical||stats.CriticalChance<.5f);
             if(_equippedLabel!=null)_equippedLabel.text=_entry.Owned?"Equipped skills \u00b7 "+_entry.EquippedSkills.Count+" / "+_equippedPanels.Length:"Not bonded \u00b7 No equipped skills";
             // Entries are immutable read-only snapshots, including learned skills,
             // equipped slots and finite uses. Form/back previews change none of them.
@@ -86,7 +168,7 @@ namespace Aevareth.UI
                 bool eligible=_entry.Owned&&SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats);
                 string state=isEquipped?"Equipped":learned?"Learned":
                     eligible?"Available to learn":"Locked \u00b7 "+skill.Requirements;
-                _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible);
+                _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible,true);
             }
             _populatedSkillsEntry=_entry;
         }

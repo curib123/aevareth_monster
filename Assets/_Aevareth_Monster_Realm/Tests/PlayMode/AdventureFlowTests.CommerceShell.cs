@@ -1,5 +1,8 @@
 using System.Collections;
+using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine.TestTools;
@@ -9,6 +12,45 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator SharedMonsterTabsTrainAndEquipTheSelectedCompanion()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("Companion Nameplate"));
+            var view=SceneComponent<MonsterCodexView>();var session=AppRoot.Instance.World;
+            var monster=UnityEngine.Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(m=>m.Id=="flampio");
+            int points=session.Progress.GetFreeStatPoints(monster);Assert.That(points,Is.GreaterThan(0));
+            yield return Click(FindButton("Monster Growth Tab"));
+            yield return Click(FindButton("Monster Allocate Offence"));
+            Assert.That(session.Progress.GetFreeStatPoints(monster),Is.EqualTo(points-1));
+            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(monster.Id).Offence,Is.EqualTo(1));
+            yield return Click(FindButton("Monster Skills Tab"));
+            var known=session.Progress.GetKnownSkillIds(monster);
+            var skill=BattleSkills.All.First(s=>!known.Contains(s.Id)&&SkillLearning.Eligible(s,monster,session.Progress.GetMonsterLevel(monster.Id),session.Progress.GetMonsterStats(monster)));
+            var move=FindButton("CodexSkill_"+skill.Id);
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(move.gameObject);yield return null;yield return null;
+            yield return Click(move);
+            Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(skill.Id));
+            var slot=FindButton("Codex Equipped Slot 1");
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(slot.gameObject);yield return null;yield return null;
+            yield return Click(slot);
+            Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(skill.Id));
+            Assert.That(SceneComponent<MonsterCodexView>(),Is.SameAs(view));
+        }
+
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator WorldMapCodexUsesTheSameAuthoredTabsAndReturnsToAtlas()
+        {
+            yield return LoadScene(HomePath);yield return Click(FindButton("AdventureDockButton"));yield return WaitForScene(MapPath);
+            var map=CurrentMapScreen();Assert.That(map.IsWorldSelectionOpen,Is.True);
+            map.OpenCodex();yield return null;var view=SceneComponent<MonsterCodexView>();
+            yield return RevealCodexEntry("flampio");yield return Click(FindButton("CodexEntry_flampio"));
+            var detail=view.DetailRoot;yield return Click(FindButton("Monster Growth Tab"));
+            Assert.That(view.IsDetailOpen,Is.True);Assert.That(view.DetailRoot,Is.SameAs(detail));
+            Assert.That(FindButton("Monster Allocate Offence",false).gameObject.activeInHierarchy,Is.True);
+            view.Close();yield return null;Assert.That(map.IsWorldSelectionOpen,Is.True);
+        }
         [UnityTest]
         public IEnumerator HomeMonsterDetailsUsesTheSameCodexViewAndKeepsLockedFormsBlack()
         {

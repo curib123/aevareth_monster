@@ -38,8 +38,11 @@ namespace Aevareth.Editor
                 {RenderPreview(canvas,canvas.worldCamera,size.x,size.y,Path.Combine(output,"codex-detail-"+size.x+"x"+size.y+".png"),view.ApplyLayout);}
                 view.SelectForm(4);
                 RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"codex-essence.png"),view.ApplyLayout);
-                view.SetTab(true);
+                view.SelectForm(0);view.SetTab(true);
                 RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"codex-skills.png"),view.ApplyLayout);
+                typeof(MonsterCodexView).GetMethod("ShowMonsterTab",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
+                    ?.Invoke(view,new object[]{2});
+                RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"codex-growth.png"),view.ApplyLayout);
                 view.BackToLibrary();
                 view.SetFilter("not discovered",-1,CodexDiscovery.All);RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"codex-empty.png"),view.ApplyLayout);
                 view.Close();

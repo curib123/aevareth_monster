@@ -66,10 +66,23 @@ namespace Aevareth.UI
         [SerializeField] private Text _monsterHpValue;
         [SerializeField] private RectTransform _monsterTabs;
         [SerializeField] private Button[] _monsterTabButtons=Array.Empty<Button>();
+        [SerializeField] private GameObject[] _monsterTabIndicators=Array.Empty<GameObject>();
+        [SerializeField] private Image[] _monsterTabIcons=Array.Empty<Image>();
+        [SerializeField] private Text[] _monsterTabLabels=Array.Empty<Text>();
+        [SerializeField] private Sprite _monsterTabSelected,_monsterTabUnselected;
+        [SerializeField] private Color _monsterTabSelectedColor=new Color(.96f,.89f,.68f),_monsterTabUnselectedColor=new Color(.063f,.173f,.188f);
+        [SerializeField] private bool _monsterTabStyleAuthored;
         [SerializeField] private RectTransform _monsterGrowth;
         [SerializeField] private Text _monsterGrowthPoints;
         [SerializeField] private Text[] _monsterGrowthValues=Array.Empty<Text>();
         [SerializeField] private Button[] _monsterGrowthButtons=Array.Empty<Button>();
+        [SerializeField] private RectTransform _monsterHeroSlot,_monsterHpBar;
+        [SerializeField] private Sprite _unknownHeroBackground;
+        [SerializeField] private Image[] _monsterFormArt=Array.Empty<Image>();
+        [SerializeField] private Text _monsterSkillNotice;
+        private WorldSession _monsterSession;
+        private string _monsterStarter,_pendingMonsterSkill;
+        private int _monsterTab;
         private Vector2 _detailArtGround = new Vector2(540f, 1115f);
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }
@@ -86,6 +99,10 @@ namespace Aevareth.UI
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
             Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.Discovered)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
+            for(int i=0;i<_monsterTabButtons.Length;i++){int tab=i;Listen(_monsterTabButtons[i],()=>ShowMonsterTab(tab));}
+            for(int i=0;i<_monsterGrowthButtons.Length;i++){MonsterStat stat=(MonsterStat)i;Listen(_monsterGrowthButtons[i],()=>AllocateMonsterStat(stat));}
+            for(int i=0;i<_skillPanels.Length;i++){int slot=i;if(_skillPanels[i]!=null)Listen(_skillPanels[i].GetComponent<Button>(),()=>ChooseMonsterSkill(slot));}
+            for(int i=0;i<_equippedPanels.Length;i++){int slot=i;if(_equippedPanels[i]!=null)Listen(_equippedPanels[i].GetComponent<Button>(),()=>EquipMonsterSkill(slot));}
             Listen(_readMore,AdvanceReading);
             for(int i=0;i<_forms.Length;i++){int form=i;Listen(_forms[i],()=>SelectForm(form));}
             if(_search!=null)_search.onValueChanged.AddListener(SearchChanged);
@@ -108,6 +125,7 @@ namespace Aevareth.UI
         }
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
+            _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
             _train=train;_directDetail=false;
             _closed=closed;IsOpen=true;_entry=null;_popupWasOpen=false;_lastFocus=null;_returnCard=null;
@@ -182,7 +200,7 @@ namespace Aevareth.UI
         public void SelectForm(int index)
         {if(_entry==null||!_entry.Discovered)return;int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);bool changed=_form!=next||_back;_form=next;_back=false;RefreshDetail();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         public void SetTab(bool skills)
-        {if(_entry==null||!_entry.Discovered)return;if(skills&&_skillPanels.Length>0)Select(_skillPanels[0].GetComponent<Button>());else Select(_detailBack);}
+        {ShowMonsterTab(skills?1:0);}
         private void RefreshResults()
         {
             if(_index==null)return;
@@ -208,7 +226,7 @@ namespace Aevareth.UI
         private void OpenEntry(MonsterCodexEntry entry)
         {
             bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
-            _entry=entry;_form=0;_back=false;_returnCard=null;
+            _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;_pendingMonsterSkill=null;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
             foreach(var card in _cards)
             {
@@ -305,6 +323,7 @@ namespace Aevareth.UI
         private void LayoutDetails(Vector2 size)
         {
             if(_detail==null)return;
+            if(_monsterPresentation!=null){LayoutMonsterPresentation(size);return;}
             RectTransform root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             float width=size.x,height=size.y,inner=width-96f;
             CodexPlace(root,"CodexDetailTitle",width*.5f-58f,height-88f,inner-116f,100f);
@@ -401,6 +420,73 @@ namespace Aevareth.UI
             _detailArtGround=new Vector2(rowWidth*.5f,content.rect.height-artBottomTop+6);
             _detailArtMaximum=new Vector2(rowWidth*.70f,artHeight-12);
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
+        }
+        private void LayoutMonsterPresentation(Vector2 size)
+        {
+            var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
+            PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
+            float width=size.x,height=size.y,inner=width-96f;
+            float heroHeight=Mathf.Min(height*.37f,700f),heroBottom=height-heroHeight;
+            PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
+            PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.37f,height-92f,width*.66f,92f);
+            PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.36f,height-170f,width*.64f,54f);
+            PortraitResponsiveLayout.Place((RectTransform)_detailBack.transform,width-94f,height-92f,132f,132f);
+            if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-92f,heroBottom+82f,160f,96f);
+            PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
+            PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,heroBottom-140f,width*.92f,108f);
+            float bodyTop=Mathf.Max(300f,heroBottom-210f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
+            PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
+            PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
+            _detailArtGround=new Vector2(width*.5f,heroBottom+32f);
+            _detailArtMaximum=new Vector2(width*.61f,heroHeight*.62f);
+            if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
+            if(_detailScroll==null||_detailScroll.content==null)return;
+            var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
+            if(rowWidth<=1)rowWidth=inner-26f;
+            float top=12f;
+            if(_entry==null||!_entry.Discovered)DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
+            else if(_monsterTab==0)
+            {
+                DetailText(_formLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
+                float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
+                for(int i=0;i<_forms.Length;i++)if(_forms[i]!=null&&_forms[i].gameObject.activeSelf)
+                {
+                    PlaceTop((RectTransform)_forms[i].transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,180f);
+                    if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null&&_monsterFormArt[i].sprite!=null)
+                    {
+                        var sprite=_monsterFormArt[i].sprite;Rect visible=_bounds.TryGetValue(sprite,out Rect b)?b:new Rect(0,0,1,1);
+                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,65f),new Vector2(formWidth*.72f,100f),_monsterFormArt[i].color);
+                    }
+                }
+                if(count>0)top+=196f;
+                DetailText(_stats,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,140);top+=164;}
+                DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
+            }
+            if(_entry!=null&&_entry.Discovered&&_monsterTab!=2)
+            {
+                DetailText(_equippedLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                if(_entry.Owned&&_equippedRoot!=null)
+                {
+                    int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
+                    int rows=Mathf.CeilToInt(_equippedPanels.Length/(float)columns);float rowTop=0;
+                    for(int row=0;row<rows;row++)
+                    {
+                        float rowHeight=0;
+                        for(int col=0;col<columns;col++){int i=row*columns+col;if(i<_equippedPanels.Length&&_equippedPanels[i]!=null)rowHeight=Mathf.Max(rowHeight,_equippedPanels[i].LayoutArchive(cardWidth,true));}
+                        for(int col=0;col<columns;col++){int i=row*columns+col;if(i<_equippedPanels.Length&&_equippedPanels[i]!=null)PlaceTop((RectTransform)_equippedPanels[i].transform,cardWidth*.5f+col*(cardWidth+12),rowTop,cardWidth,rowHeight);}
+                        rowTop+=rowHeight+12;
+                    }
+                    float total=Mathf.Max(0,rowTop-12);PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,total);top+=total+16;
+                }
+                DetailText(_monsterSkillNotice,content,rowWidth,ref top,32,TextAnchor.MiddleLeft);
+                DetailText(_skillLibraryLabel,content,rowWidth,ref top,36,TextAnchor.MiddleLeft);
+                foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
+                {float cardHeight=panel.LayoutArchive(rowWidth,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
+            }
+            SetContentSize(content,top+24);
+            if(_detailScroll.verticalScrollbar!=null)_detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
         }
         private static void DetailText(Text text,RectTransform parent,float width,ref float top,int size,TextAnchor alignment)
         {

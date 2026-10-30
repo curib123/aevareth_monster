@@ -46,10 +46,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentVisibleUi<Text>("Celestial Coin Balance").text,Is.EqualTo("137"),"The current visible wallet reflects the saved coins.");
             Assert.That(Resources.FindObjectsOfTypeAll<Text>().Any(t=>t.gameObject.activeInHierarchy&&t.gameObject.scene==UnityEngine.SceneManagement.SceneManager.GetActiveScene()&&t.name=="Celestial Crystal Balance"),Is.False);
             string worldBefore = File.ReadAllText(WorldPath), profileBefore = File.ReadAllText(ProfilePath);
-            yield return Click(FindButton("Companion Nameplate"));yield return Click(FindButton("CodexTrainButton"));
-            Assert.That(Object.FindAnyObjectByType<HomeScreen>().CollectionView.TrainingView.IsOpen, Is.True);
+            yield return Click(FindButton("Companion Nameplate"));yield return Click(FindButton("Monster Growth Tab"));
+            Assert.That(Object.FindAnyObjectByType<MonsterCodexView>().IsDetailOpen, Is.True);
             yield return UiAuditRecorder.Capture("home-direct-training-open");
-            yield return Click(FindButton("CloseCompanionTrainingButton"));
+            yield return Click(FindButton("CodexDetailBack"));
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(FindButton("Companion Nameplate").gameObject));
             yield return Click(FindButton("HomeButton"));
