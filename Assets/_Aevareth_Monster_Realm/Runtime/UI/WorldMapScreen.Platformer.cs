@@ -18,6 +18,16 @@ namespace Aevareth.UI
         public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
             _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
 
+        private bool HasCompletePlatformerCourse(MapDefinition map)
+        {
+            if (_verdantCourse == null || _verdantCourse.CourseCamera == null || map == null ||
+                map.Nodes == null || map.Nodes.Length == 0) return false;
+            foreach (var node in map.Nodes)
+                if (node == null || string.IsNullOrWhiteSpace(node.Id) ||
+                    !_verdantCourse.SupportsLocation(map.Id, node.Id)) return false;
+            return true;
+        }
+
         public void OpenPlatformerCourse() => OpenPlatformerCourse(false);
 
         private void OpenPlatformerCourse(bool returningFromBattle)

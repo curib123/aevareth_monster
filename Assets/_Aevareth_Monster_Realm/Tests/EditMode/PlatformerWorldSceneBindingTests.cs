@@ -1,14 +1,62 @@
 ﻿using System.Linq;
+using System.Collections;
+using System.Reflection;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class PlatformerWorldSceneBindingTests
     {
+        [Test]
+        public void UnbuiltPassageDoesNotChangeWorldOrLeaveTravelRunning()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var source = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var passage = new MapNodeDefinition { Id = "passage", Trigger = NodeTrigger.Portal, TargetWorldId = "tideglass-coast" };
+                source.Id = "passage-test";
+                source.Nodes = new[] { passage };
+                var session = new WorldSession();
+                session.SelectMap(source);
+                Assert.That(session.VisitNode(source, passage.Id, 0), Is.EqualTo(NodeVisitResult.Portal));
+                typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+                typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, source);
+                typeof(WorldMapScreen).GetMethod("DispatchNode", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(owner, new object[] { passage, false });
+                Assert.That(owner.IsSelectingWorld, Is.False);
+                Assert.That(session.Progress.CurrentMapId, Is.EqualTo(source.Id));
+                Assert.That(session.Progress.HasCompleted(source.Id, passage.Id), Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(source);
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void PassageToAnUnbuiltWorldStopsBeforeStartingTravel()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var passage = new MapNodeDefinition { TargetWorldId = "tideglass-coast" };
+                var routine = (IEnumerator)typeof(WorldMapScreen).GetMethod("TravelThroughPortal", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(owner, new object[] { passage });
+                Assert.That(routine.MoveNext(), Is.False, "An unfinished destination must be rejected before travel or a save transaction starts.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [Test]
         public void SavedWorldSceneContainsTheInactiveCourseBoundToItsAdventureOwner()
         {

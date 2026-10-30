@@ -151,7 +151,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator VerdantPassageCanBeUsedAgainAfterReturningToTheFirstWorld()
+        public IEnumerator VerdantPassageWaitsForTheNextWorldToBeReady()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
@@ -176,9 +176,11 @@ namespace Aevareth.Tests.PlayMode
             body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
             body.position = target;
             Physics2D.SyncTransforms();
-            yield return WaitFor(() => world.Progress.CurrentMapId == water.Id, "The completed passage must still take the player to Tideglass.");
-            Assert.That(screen.IsFieldOpen, Is.True);
-            Assert.That(course.gameObject.activeInHierarchy, Is.False);
+            yield return WaitFor(() => course.GetComponentsInChildren<UnityEngine.UI.Text>(true)
+                .Any(text => text.text.Contains("exploration is not ready")), "The passage must explain why Tideglass is unavailable.");
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
+            Assert.That(screen.IsSelectingWorld, Is.False);
+            Assert.That(course.gameObject.activeInHierarchy, Is.True);
         }
 
         [UnityTest]
