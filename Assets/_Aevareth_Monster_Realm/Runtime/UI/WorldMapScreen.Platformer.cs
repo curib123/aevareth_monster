@@ -1,5 +1,7 @@
 ﻿using System;
 using UnityEngine;
+using System.Collections.Generic;
+using Aevareth.Adventure;
 
 namespace Aevareth.UI
 {
@@ -73,6 +75,39 @@ namespace Aevareth.UI
             worldId = _currentMap != null ? _currentMap.Id : null;
             locationId = _session != null && _currentMap != null ? _session.GetCurrentNode(_currentMap)?.Id : null;
             return !string.IsNullOrEmpty(worldId) && !string.IsNullOrEmpty(locationId);
+        }
+
+        public bool IsPlatformerTreasureCollected(string worldId, string locationId) =>
+            _session != null && _currentMap != null && _currentMap.Id == worldId &&
+            FindNode(locationId)?.Trigger == NodeTrigger.Treasure && _session.Progress.HasCompleted(worldId, locationId);
+
+        /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
+        public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
+        {
+            collected = false;
+            title = rewards = string.Empty;
+            if (!CanProcessPlatformerStory) return false;
+            var node = FindNode(locationId);
+            if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
+            var before = _session.Progress;
+            bool wasComplete = before.HasCompleted(_currentMap.Id, node.Id);
+            int coins = before.Coins;
+            int vital = before.GetItemCount(ItemIds.VitalDraught);
+            int greater = before.GetItemCount(ItemIds.GreaterVitalDraught);
+            if (!TryEnterPlatformerLocation(locationId) || !_session.Progress.HasCompleted(_currentMap.Id, node.Id))
+                return false;
+            title = node.Title;
+            collected = !wasComplete;
+            if (!collected) return true;
+            var after = _session.Progress;
+            var lines = new List<string>();
+            if (after.Coins > coins) lines.Add("+" + (after.Coins - coins) + " coins");
+            if (after.GetItemCount(ItemIds.VitalDraught) > vital)
+                lines.Add("Vital Draught ×" + (after.GetItemCount(ItemIds.VitalDraught) - vital));
+            if (after.GetItemCount(ItemIds.GreaterVitalDraught) > greater)
+                lines.Add("Greater Vital Draught ×" + (after.GetItemCount(ItemIds.GreaterVitalDraught) - greater));
+            rewards = lines.Count > 0 ? string.Join("\n", lines) : "Treasure collected.";
+            return true;
         }
 
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
