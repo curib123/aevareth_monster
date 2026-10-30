@@ -252,30 +252,37 @@ namespace Aevareth.Adventure
             return false;
         }
 
-        public void SelectMap(MapDefinition map)
+        public void SelectMap(MapDefinition map) => SelectMapCore(map, false);
+
+        /// <summary>Starts a fresh world visit and atomically refreshes its depleted wild habitats.</summary>
+        public bool TryEnterWorld(MapDefinition map) => SelectMapCore(map, true);
+
+        private bool SelectMapCore(MapDefinition map, bool freshVisit)
         {
             ValidateMap(map);
             if(HasPendingItemBattle && Progress.PendingItemBattle.mapId!=map.Id)
-            { LastError="Resume the saved battle before changing worlds.";return; }
+            { LastError="Resume the saved battle before changing worlds.";return false; }
             if (!IsWorldUnlocked(map))
             {
                 LastError = GetWorldLockedReason(map);
-                return;
+                return false;
             }
             if (IsTravelling || Encounter != null || HasPendingBattle)
             {
                 LastError = "Finish or cancel the current journey before changing regions.";
-                return;
+                return false;
             }
             WorldProgress updated = Progress.Copy();
             if (updated.CurrentMapId != map.Id && !string.IsNullOrEmpty(updated.CurrentMapId))
                 updated.ClearWildDepletion(updated.CurrentMapId);
+            if (freshVisit) updated.ClearWildDepletion(map.Id);
             updated.CurrentMapId = map.Id;
             MapNodeDefinition current = GetCurrentNode(map);
             if (current != null)
                 updated.SetCurrentNode(map.Id, current.Id);
-            if (TrySave(updated))
-                Progress = updated;
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
         }
 
         public bool IsUnlocked(MapDefinition map, MapNodeDefinition node)

@@ -137,6 +137,90 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(other); Object.DestroyImmediate(map); }
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FreshSameWorldEntryResetsWildlifeButDirectBattleReturnDoesNot(bool capture)
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var ownerObject = new GameObject("Owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                monster.Id = "same-world-wild";
+                map.Id = "same-world-return";
+                var wild = new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, WildPool = new[] { monster }, AllowReplay = true };
+                map.Nodes = new[] { wild };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                Assert.That(session.VisitNode(map, wild.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(session.ResolveEncounter(true, capture), Is.True, session.LastError);
+                int coins = session.Progress.Coins;
+                session.SelectMap(map);
+                Assert.That(session.Progress.IsWildDepleted(map.Id, wild.Id), Is.True, "An ordinary same-map selection is not a fresh visit.");
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session); Set(owner, "_currentMap", map);
+                var prepare = typeof(WorldMapScreen).GetMethod("PrepareExplorationEntry", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(prepare, Is.Not.Null, "Fresh world entry must be distinguishable from a direct battle return.");
+                Assert.That(prepare.Invoke(owner, new object[] { true }), Is.True);
+                Assert.That(session.Progress.IsWildDepleted(map.Id, wild.Id), Is.True);
+                Assert.That(owner.TryEnterPlatformerLocation(wild.Id), Is.True);
+                Assert.That(session.Encounter, Is.Null);
+
+                Assert.That(prepare.Invoke(owner, new object[] { false }), Is.True);
+                Assert.That(session.Progress.IsWildDepleted(map.Id, wild.Id), Is.False);
+                Assert.That(session.Progress.HasCompleted(map.Id, wild.Id), Is.True);
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+                if (capture) Assert.That(session.Progress.CapturedMonsterIds, Does.Contain(monster.Id));
+                Assert.That(owner.TryEnterPlatformerLocation(wild.Id), Is.True);
+                Assert.That(session.Encounter, Is.Not.Null);
+                Assert.That(prepare.Invoke(owner, new object[] { false }), Is.False, "A pending encounter cannot be reset.");
+                Assert.That(session.Encounter, Is.Not.Null);
+            }
+            finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void FailedWorldEntryKeepsThePreviousEncounterState()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Id = "failed-entry-wild";
+                map.Id = "failed-world-entry";
+                var wild = new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, WildPool = new[] { monster } };
+                map.Nodes = new[] { wild };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                Assert.That(session.VisitNode(map, wild.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(session.ResolveEncounter(true, false), Is.True);
+                var before = session.Progress;
+                Set(session, "_loadError", "Simulated save failure");
+                Assert.That(session.TryEnterWorld(map), Is.False);
+                Assert.That(session.Progress, Is.SameAs(before));
+                Assert.That(session.Progress.IsWildDepleted(map.Id, wild.Id), Is.True);
+                Assert.That(session.LastError, Is.EqualTo("Simulated save failure"));
+            }
+            finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void MissingWorldCannotBeginAVisit()
+        {
+            var ownerObject = new GameObject("Owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", new WorldSession());
+                var prepare = typeof(WorldMapScreen).GetMethod("PrepareExplorationEntry", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(prepare.Invoke(owner, new object[] { false }), Is.False);
+                Assert.That(prepare.Invoke(owner, new object[] { true }), Is.False);
+            }
+            finally { Object.DestroyImmediate(ownerObject); }
+        }
+
         private static void Set(object target, string field, object value) =>
             target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
     }

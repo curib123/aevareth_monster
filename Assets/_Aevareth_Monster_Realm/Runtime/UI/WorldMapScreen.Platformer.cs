@@ -18,13 +18,16 @@ namespace Aevareth.UI
         public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
             _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
 
-        public void OpenPlatformerCourse()
+        public void OpenPlatformerCourse() => OpenPlatformerCourse(false);
+
+        private void OpenPlatformerCourse(bool returningFromBattle)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
                 !CanOfferPlatformerCourse || _verdantCourse.gameObject.activeSelf) return;
             var canvas = GetComponent<Canvas>();
             var camera = _verdantCourse.CourseCamera;
             if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
+            if (!PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
             _platformerCanvas = canvas;
             _previousCanvasCamera = canvas.worldCamera;
             _previousCameraEnabled = _previousCanvasCamera != null && _previousCanvasCamera.enabled;
@@ -66,6 +69,9 @@ namespace Aevareth.UI
         {
             if (_platformerView == view) _platformerView = null;
         }
+
+        private bool PrepareExplorationEntry(bool returningFromBattle) =>
+            _session != null && _currentMap != null && (returningFromBattle || _session.TryEnterWorld(_currentMap));
 
         public bool CanProcessPlatformerStory => _session != null && _currentMap != null && !_isLoading &&
             !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);

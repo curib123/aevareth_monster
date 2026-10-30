@@ -165,7 +165,7 @@ namespace Aevareth.UI
                 _currentMap = _session.Encounter.Map;
                 RefreshPresentation();
                 OpenExploration();
-                if (_session.ConsumePlatformerReturnIntent()) OpenPlatformerCourse();
+                if (_session.ConsumePlatformerReturnIntent()) OpenPlatformerCourse(true);
                 _pendingNode = _session.Encounter.Node;
                 ShowEncounter();
             }
@@ -176,8 +176,10 @@ namespace Aevareth.UI
                 bool returnToPlatformer = _session.ConsumePlatformerReturnIntent();
                 if (_session.ConsumeExplorationReturnIntent())
                 {
+                    bool entered = PrepareExplorationEntry(returnToPlatformer);
                     OpenExploration();
-                    if (returnToPlatformer) OpenPlatformerCourse();
+                    if (returnToPlatformer) OpenPlatformerCourse(true);
+                    if (!entered) ShowFeedback(!string.IsNullOrEmpty(_session.LastError) ? _session.LastError : "This world is unavailable.");
                 }
                 else if (_worldSelection != null) OpenWorldSelection();
                 else ChangeRegion(_mapIndex);
@@ -473,9 +475,7 @@ namespace Aevareth.UI
             string error = string.Empty;
             try
             {
-                WorldProgress previous = _session.Progress;
-                _session.SelectMap(destination);
-                committed = !ReferenceEquals(previous, _session.Progress) && _session.Progress.CurrentMapId == destination.Id;
+                committed = _session.TryEnterWorld(destination);
                 error = _session.LastError;
             }
             catch (Exception exception) { error = "This world could not open: " + exception.Message; }
