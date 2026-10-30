@@ -14,6 +14,28 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerWorldSceneBindingTests
     {
         [Test]
+        public void CourseCoverageRequiresEveryWorldLocation()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var world = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var coverage = typeof(WorldMapScreen).GetMethod("HasPlatformerCheckpointCoverage", BindingFlags.Instance | BindingFlags.NonPublic);
+                world.Id = "verdant-reach";
+                world.Nodes = new[] { new MapNodeDefinition { Id = "arrival" }, new MapNodeDefinition { Id = "keeper" } };
+                Assert.That(coverage.Invoke(owner, new object[] { world }), Is.True);
+                world.Nodes = new[] { world.Nodes[0], world.Nodes[1], new MapNodeDefinition { Id = "root-warden" } };
+                Assert.That(coverage.Invoke(owner, new object[] { world }), Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(world);
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
         public void UnbuiltPassageDoesNotChangeWorldOrLeaveTravelRunning()
         {
             var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);

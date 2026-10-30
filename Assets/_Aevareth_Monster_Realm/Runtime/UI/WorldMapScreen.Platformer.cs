@@ -18,7 +18,7 @@ namespace Aevareth.UI
         public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
             _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
 
-        private bool HasCompletePlatformerCourse(MapDefinition map)
+        private bool HasPlatformerCheckpointCoverage(MapDefinition map)
         {
             if (_verdantCourse == null || _verdantCourse.CourseCamera == null || map == null ||
                 map.Nodes == null || map.Nodes.Length == 0) return false;

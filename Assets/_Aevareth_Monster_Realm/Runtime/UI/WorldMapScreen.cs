@@ -641,7 +641,7 @@ namespace Aevareth.UI
                         break;
                     case NodeVisitResult.Portal:
                         var portalDestination = Array.Find(_maps, map => map != null && map.Id == node.TargetWorldId);
-                        if (!HasCompletePlatformerCourse(portalDestination))
+                        if (!HasPlatformerCheckpointCoverage(portalDestination))
                         {
                             ShowFeedback("This world's exploration is not ready yet.");
                             break;
@@ -699,7 +699,7 @@ namespace Aevareth.UI
         {
             MapDefinition destination = Array.Find(_maps, map => map != null && map.Id == portal.TargetWorldId);
             if (destination == null) { ShowFeedback("This passage is not open yet."); _worldTravelRoutine = null; yield break; }
-            if (!HasCompletePlatformerCourse(destination))
+            if (!HasPlatformerCheckpointCoverage(destination))
             {
                 ShowFeedback("This world's exploration is not ready yet.");
                 _worldTravelRoutine = null;
