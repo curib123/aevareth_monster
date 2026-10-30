@@ -25,7 +25,7 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Resources/Aevareth` | Assets deliberately loaded through existing Resources keys |
 | `Scenes/<screen>` | Saved screen composition and serialized bindings |
 | `Editor/<concern>` | Explicit authoring tools, shared construction helpers, preview tools, audits, builds and import settings |
-| `Editor/Organization` | Explicit folder migration and the retirement register |
+| `Editor/Organization` | Explicit retirement labels and the retained-asset register |
 | `Tests/EditMode`, `Tests/PlayMode` | Native tests in their existing execution-mode assemblies |
 | `Tests/Fixtures` | Test-only authored assets, outside shipping Resources |
 | `tools` | Offline production scripts; never gameplay or Unity Editor code |
@@ -88,7 +88,7 @@ guards and must not run as
 part of read-only binding checks. Commit each coherent change after its checks
 pass. Plans and execution notes go in ignored `docs/gpt-plans/`.
 
-## Verification, 2026-10-30
+## Prior folder-only verification, 2026-10-30
 
 Unity 6000.5.6f1 validation used the disposable
 `C:/AevarethFolderValidation-20261030` project and the validation save identity
@@ -110,3 +110,40 @@ Raw logs, hashes and native test XML are local under `Logs/FolderOrganization/`.
 This is source-preservation, batch Editor compilation and selected EditMode
 evidence. PlayMode, camera previews, player builds and physical devices were
 not tested for this folder-only change.
+
+## Whole-project cleanup, 2026-10-30
+
+The subsequent cleanup worked directly in the main checkout. All 486 original
+C# files were reviewed by responsibility, together with serialized references,
+Resources loaders, manifests, authoring callers, packages and folder metadata.
+
+The canonical game retains seven build scenes, 50 monster families and all 450
+configured monster sprites. Fifty images beyond the manifest's final evolution
+stages (79.09 MiB), an empty Codex scene and an unconsumed progression-prefab
+byproduct were removed through explicit Editor operations after dependency and
+content checks. The scene-owned progression sequence and shared Home/Codex
+details remain. Completed migration machinery, an unused inference build policy,
+its feature-specific tests and the unused Multiplayer Center package were retired.
+
+Missing referenced art, audio, fonts, shaders and sprite import records were
+recovered from Git history with their original GUIDs and verified payloads.
+Dynamic audio catalogs and Resources dependencies are included in this check.
+The native reference test now checks local object IDs, imported subasset IDs and
+missing scripts, so a texture GUID alone cannot conceal a broken sprite slice.
+
+Runtime changes reuse authored commerce rows and the saved detail sheet, avoid
+unchanged health-hierarchy toggles, retain Inspector typography, and reuse local
+skill calculations. Combat health scoring uses wide intermediates to avoid
+overflow. Existing domain owners, content identifiers and save formats remain.
+Home's saved settings-action ownership was repaired in its existing header.
+
+The same 2,000-read skill workload measured 578/970 ms at levels 1/80 before
+local calculation reuse and 328/440 ms afterward. Editor load and scripting
+backend differed between runs; these are workload measurements, not device FPS
+or allocation certification. Repeated native UI flows avoided 48 product-row
+clones and three target-row clones; eight unchanged health refreshes caused no
+health-root activation toggles.
+
+Raw native XML, logs, checksums and camera renders are local under
+`Logs/ProjectRefactor/`. Validation documents and preferences use fresh
+`AEVARETH_TEST_SESSION` tokens; production identity is unchanged.
