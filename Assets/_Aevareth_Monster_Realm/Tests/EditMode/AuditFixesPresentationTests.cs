@@ -15,7 +15,7 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm";
 
         [Test]
-        public void SmallPhoneExplorationProvidesReadableCurrentAndFocusedLocationFeedback()
+        public void SmallPhoneExplorationKeepsRoadGuidesHiddenAndVisibleBalanceReadable()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "/Scenes/World Map/World Map.unity");
             RenderTexture target = null;
@@ -35,21 +35,31 @@ namespace Aevareth.Tests.EditMode
                 var fields = new SerializedObject(field);
                 var title = (Text)fields.FindProperty("_locationTitle").objectReferenceValue;
                 var status = (Text)fields.FindProperty("_status").objectReferenceValue;
-                // The compact idle strip intentionally has no status glyphs. Measure
-                // readable feedback while a real message is shown and laid out.
+                var feedback = (RectTransform)fields.FindProperty("_feedbackRoot").objectReferenceValue;
+                var navigation = (RectTransform)fields.FindProperty("_navigation").objectReferenceValue;
+                var journal = (Button)fields.FindProperty("_objectiveButton").objectReferenceValue;
+                var header = ((RectTransform)fields.FindProperty("_gildedHeader").objectReferenceValue).GetComponent<CelestialHeader>();
+                var balance = (Text)new SerializedObject(header).FindProperty("_coinBalance").objectReferenceValue;
+                // Road-only exploration retains its internal readout, but displays no text-guide footer.
                 field.ShowFeedback("Tap GO NEXT to continue your adventure.");field.ApplyLayout();Canvas.ForceUpdateCanvases();
-                foreach (var text in new[] { title, status })
-                {
-                    text.cachedTextGenerator.Invalidate(); text.SetAllDirty(); Canvas.ForceUpdateCanvases();
-                    float pixelsPerUnit = Bounds(text.rectTransform).height / text.rectTransform.rect.height;
-                    float fontPixels = text.cachedTextGenerator.fontSizeUsedForBestFit / text.pixelsPerUnit * pixelsPerUnit;
-                    TestContext.WriteLine(text.name + " actual font pixels=" + fontPixels + " text=" + text.text);
-                    Assert.That(fontPixels, Is.GreaterThanOrEqualTo(12), "Navigation feedback must remain readable on a 360px phone.");
-                    Assert.That(text.preferredHeight, Is.LessThanOrEqualTo(text.rectTransform.rect.height + 1), "The complete guidance must fit.");
-                }
+                Assert.That(status.text, Is.EqualTo("Tap GO NEXT to continue your adventure."));
+                AssertRoadGuidesHidden();
+                Assert.That(balance.gameObject.activeInHierarchy, Is.True, "Measure an authored label that the player can actually see.");
+                balance.cachedTextGenerator.Invalidate();balance.SetAllDirty();Canvas.ForceUpdateCanvases();
+                float pixelsPerUnit = Bounds(balance.rectTransform).height / balance.rectTransform.rect.height;
+                float fontPixels = balance.cachedTextGenerator.fontSizeUsedForBestFit / balance.pixelsPerUnit * pixelsPerUnit;
+                TestContext.WriteLine(balance.name + " actual font pixels=" + fontPixels);
+                Assert.That(fontPixels, Is.GreaterThanOrEqualTo(12f - .01f), "The visible balance must remain readable on a 360px phone.");
+                Assert.That(balance.preferredHeight, Is.LessThanOrEqualTo(balance.rectTransform.rect.height + 1));
+                Assert.That(journal.IsActive() && journal.IsInteractable(), Is.True);
+                Assert.That(navigation.GetComponentsInChildren<Button>(), Has.Length.EqualTo(3));
+                AssertOnPhone((RectTransform)journal.transform);
+                AssertOnPhone(navigation);
+                Assert.That(Bounds((RectTransform)journal.transform).Overlaps(Bounds(navigation)), Is.False);
                 var next = map.Nodes.First(node => node.Id != map.Nodes[0].Id && !string.IsNullOrEmpty(node.Title));
                 field.SetFocusedNode(next.Id);
-                Assert.That(title.text, Does.Contain(next.Title), "A keyboard/touch inspected map caption must also have a fixed readable readout.");
+                Assert.That(title.text, Does.Contain(next.Title), "Focus still updates the retained location readout.");
+                AssertRoadGuidesHidden();
                 field.ClearFocusedNode(next.Id);
                 Assert.That(title.text, Does.Contain(map.Nodes[0].Title));
                 foreach (string guid in AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data/Adventure/Maps" }))
@@ -59,13 +69,25 @@ namespace Aevareth.Tests.EditMode
                     var longest = realm.Nodes.OrderByDescending(node => node.Title.Length).First();
                     field.SetFocusedNode(longest.Id);
                     field.ShowFeedback("Flampio · 1234/1234 HP. You are at " + longest.Title + ". Tap the glowing NEXT stop.");
-                    field.ApplyLayout();title.SetAllDirty(); status.SetAllDirty(); Canvas.ForceUpdateCanvases();
+                    field.ApplyLayout();Canvas.ForceUpdateCanvases();
                     Assert.That(title.text, Does.Contain(longest.Title));
-                    Assert.That(title.preferredHeight, Is.LessThanOrEqualTo(title.rectTransform.rect.height + 1), realm.Id + " full location title");
-                    Assert.That(status.preferredHeight, Is.LessThanOrEqualTo(status.rectTransform.rect.height + 1), realm.Id + " full navigation guidance");
+                    AssertRoadGuidesHidden();
                 }
-                var navigation = (RectTransform)fields.FindProperty("_navigation").objectReferenceValue;
-                Assert.That(Bounds((RectTransform)fields.FindProperty("_feedbackRoot").objectReferenceValue).Overlaps(Bounds(navigation)), Is.False);
+
+                void AssertRoadGuidesHidden()
+                {
+                    Assert.That(feedback.gameObject.activeSelf, Is.False);
+                    Assert.That(field.GetComponentsInChildren<Transform>().Any(t =>
+                        t.name == "Field Location Nameplate" || t.name == "Field Location Title" || t.name == "Field Location Type"), Is.False);
+                }
+
+                void AssertOnPhone(RectTransform rect)
+                {
+                    Rect bounds = Bounds(rect);
+                    Assert.That(bounds.width, Is.GreaterThan(0));Assert.That(bounds.height, Is.GreaterThan(0));
+                    Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(-.5f));Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(-.5f));
+                    Assert.That(bounds.xMax, Is.LessThanOrEqualTo(target.width + .5f));Assert.That(bounds.yMax, Is.LessThanOrEqualTo(target.height + .5f));
+                }
 
                 Rect Bounds(RectTransform rect)
                 {

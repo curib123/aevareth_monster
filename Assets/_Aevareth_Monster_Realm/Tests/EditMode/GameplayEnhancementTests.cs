@@ -71,14 +71,17 @@ namespace Aevareth.Tests.EditMode
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
-        [Test] public void ExplorationAndBattleUseTheSharedGildedSurfaces()
+        [Test] public void ExplorationKeepsItsJournalIconAndBattleUsesTheSharedGildedSurfaces()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/World Map/World Map.unity");
             try
             {
                 var field=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<AdventureFieldView>(true)).Single();
                 var journal=field.GetComponentsInChildren<Button>(true).Single(b=>b.name=="FieldJournalButton");
-                Assert.That(journal.image.sprite.name,Is.EqualTo("Paper"));
+                var icon=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Icons/Navigation/nav_journal.png");
+                Assert.That(icon,Is.Not.Null);Assert.That(journal.image.sprite,Is.SameAs(icon));
+                Assert.That(journal.image.type,Is.EqualTo(Image.Type.Simple));Assert.That(journal.image.preserveAspect,Is.True);
+                Assert.That(journal.GetComponentsInChildren<Text>(),Is.Empty,"The authored Journal icon replaces the retired objective text strip.");
                 Assert.That(field.GetComponentsInChildren<CelestialNavigation>(true).Single().GetComponentsInChildren<Button>(true).Length,Is.EqualTo(3));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}

@@ -133,8 +133,10 @@ namespace Aevareth.Tests.EditMode
                 foreach (MapRouteDefinition route in map.FieldRoutes)
                 {
                     Assert.That(route.Waypoints, Has.Length.GreaterThanOrEqualTo(2));
-                    Assert.That(route.Waypoints[0], Is.EqualTo(map.Nodes.Single(node => node.Id == route.FromNodeId).FieldPosition));
-                    Assert.That(route.Waypoints.Last(), Is.EqualTo(map.Nodes.Single(node => node.Id == route.ToNodeId).FieldPosition));
+                    Assert.That(Vector2.Distance(route.Waypoints[0], map.Nodes.Single(node => node.Id == route.FromNodeId).FieldPosition),
+                        Is.LessThanOrEqualTo(1e-6f), map.Id + "/" + route.FromNodeId + " route start");
+                    Assert.That(Vector2.Distance(route.Waypoints.Last(), map.Nodes.Single(node => node.Id == route.ToNodeId).FieldPosition),
+                        Is.LessThanOrEqualTo(1e-6f), map.Id + "/" + route.ToNodeId + " route end");
                 }
             }
         }

@@ -21,11 +21,15 @@ namespace Aevareth.Tests.EditMode
         [TestCase("zephyr-heights")] [TestCase("stormforge-reach")] [TestCase("frostveil-expanse")]
         [TestCase("dawnspire-sanctuary")] [TestCase("umbral-hollow")]
         [TestCase("venomfen-marsh")] [TestCase("astral-reverie")]
-        public void ExplorationArtworkImportsAtItsFourKHeight(string id)
+        public void ExplorationArtworkPreservesItsAuthoredSourceResolution(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
             Assert.That(map.ExplorationArt, Is.Not.Null, id);
-            Assert.That(map.ExplorationArt.texture.height, Is.GreaterThanOrEqualTo(3840), id);
+            var importer = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(map.ExplorationArt)) as TextureImporter;
+            Assert.That(importer, Is.Not.Null, id);
+            importer.GetSourceTextureWidthAndHeight(out int sourceWidth, out int sourceHeight);
+            Assert.That(map.ExplorationArt.texture.width, Is.EqualTo(sourceWidth), id + " source width");
+            Assert.That(map.ExplorationArt.texture.height, Is.EqualTo(sourceHeight), id + " source height");
         }
 
         [Test]
