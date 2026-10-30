@@ -2,6 +2,7 @@ using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -35,6 +36,35 @@ namespace Aevareth.Tests.EditMode
 
         [TearDown]
         public void TearDown() { Object.DestroyImmediate(_ownerObject); Object.DestroyImmediate(_map); }
+
+        [Test]
+        public void CourseAuthorsAnAnimatedChestAndRewardPanelForTheExistingTreasure()
+        {
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var chest = course.transform.Find("Foxfire Chest");
+            Assert.That(chest, Is.Not.Null);
+            Assert.That(chest.GetComponent<BoxCollider2D>().isTrigger, Is.True);
+            var point = chest.GetComponent<PlatformerStoryPoint>();
+            Assert.That(point.Matches("verdant-reach", "treasure-hollow"), Is.True);
+            var fields = new SerializedObject(point);
+            Assert.That(fields.FindProperty("_chest").objectReferenceValue, Is.EqualTo(chest.GetComponent<PlatformerTreasureChest>()));
+            Assert.That(fields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
+            var animator = chest.GetComponentInChildren<Animator>();
+            Assert.That(animator.runtimeAnimatorController, Is.Not.Null);
+            Assert.That(animator.runtimeAnimatorController.animationClips.Length, Is.EqualTo(3));
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var panel = (PlatformerRewardPanel)view.FindProperty("_rewardPanel").objectReferenceValue;
+            Assert.That(panel, Is.Not.Null);
+            Assert.That(panel.gameObject.activeSelf, Is.False);
+            Assert.That(panel.transform.IsChildOf(course.transform.Find("Platformer HUD/Safe Controls")), Is.False,
+                "The movement controls hide themselves while the reward is open.");
+            Assert.That(panel.GetComponent<AevarethSafeArea>(), Is.Not.Null);
+            var panelFields = new SerializedObject(panel);
+            foreach (string name in new[] { "_title", "_rewards", "_continue", "_cardAnimator" })
+                Assert.That(panelFields.FindProperty(name).objectReferenceValue, Is.Not.Null, name);
+            var rewardLabel = (UnityEngine.UI.Text)panelFields.FindProperty("_rewards").objectReferenceValue;
+            Assert.That(rewardLabel.color.grayscale, Is.GreaterThan(.8f), "Rewards must be readable on the dark card.");
+        }
 
         [Test]
         public void TreasureReportsOnlyTheRewardsActuallyCommittedAndNeverAwardsTwice()

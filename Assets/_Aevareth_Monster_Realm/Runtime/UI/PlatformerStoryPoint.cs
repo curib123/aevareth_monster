@@ -13,12 +13,14 @@ namespace Aevareth.UI
         [SerializeField] private string _worldId;
         [SerializeField] private string _locationId;
         [SerializeField] private string _alternativeLocationId;
+        [SerializeField] private PlatformerTreasureChest _chest;
         private bool _handled;
 
         public void BindOwner(WorldMapScreen owner)
         {
             if (_owner != owner) _handled = false;
             _owner = owner;
+            if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
         }
 
         public bool Matches(string worldId, string locationId) =>
@@ -54,12 +56,14 @@ namespace Aevareth.UI
                 _player == null || other.attachedRigidbody != _player ||
                 string.IsNullOrWhiteSpace(_locationId)) return;
             _handled = true;
-            if (_owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out bool interaction))
+            bool interaction = _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
+            bool entered = _chest != null ? _chest.TryOpen() : _owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out interaction);
+            if (entered)
             {
                 if (interaction) _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
-            else if (_respawn != null) _respawn.ReturnToCheckpoint();
+            else if (_chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
         }
     }
 }

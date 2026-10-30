@@ -15,10 +15,12 @@ namespace Aevareth.UI
         [SerializeField] private Button _locationsButton, _worldsButton, _journalButton;
         [SerializeField] private GameObject _feedbackRoot;
         [SerializeField] private Text _feedbackLabel;
+        [SerializeField] private PlatformerRewardPanel _rewardPanel;
         [SerializeField] private float _feedbackSeconds = 5f;
         private Coroutine _feedbackRoutine;
 
         public Camera CourseCamera => _camera != null ? _camera.GetComponent<Camera>() : null;
+        public bool IsRewardOpen => _rewardPanel != null && _rewardPanel.IsOpen;
 
         private void OnEnable()
         {
@@ -48,6 +50,7 @@ namespace Aevareth.UI
             if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
             _feedbackRoutine = null;
             if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
+            if (_rewardPanel != null) _rewardPanel.Close();
         }
 
         private void OpenLocations() => _owner?.OpenPlatformerLocations();

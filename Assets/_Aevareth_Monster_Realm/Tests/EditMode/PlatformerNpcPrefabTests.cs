@@ -32,7 +32,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(AssetDatabase.GetAssetPath(tender.sprite), Does.EndWith("verdant-lantern-tender.png"));
             Assert.That(renderers.Count(r => r.name.Contains("Shelter Tender")), Is.EqualTo(6));
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.EqualTo(60), "NPC artwork must not replace story triggers.");
+            Assert.That(points.Length, Is.EqualTo(61), "NPC artwork must not replace story triggers.");
         }
     }
 }

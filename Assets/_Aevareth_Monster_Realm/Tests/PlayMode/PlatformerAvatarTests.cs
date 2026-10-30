@@ -12,6 +12,7 @@ using UnityEditor;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 #endif
 
 namespace Aevareth.Tests.PlayMode
@@ -231,6 +232,116 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator BothPlayersOpenTheFoxfireChestOnceAndRestoreItsSavedAppearance()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var previousApp = AppRoot.Instance;
+            var appObject = new GameObject("In-memory profile"); appObject.SetActive(false);
+            var app = appObject.AddComponent<AppRoot>();
+            var setInstance = typeof(AppRoot).GetProperty(nameof(AppRoot.Instance)).GetSetMethod(true);
+            setInstance.Invoke(null, new object[] { app });
+            var eventObject = new GameObject("Touch events");
+            var events = eventObject.AddComponent<EventSystem>();
+            try
+            {
+                foreach (string character in new[] { "wanderer", "wayfarer" })
+                {
+                    Set(app, "_profile", new JourneyProfile(character));
+                    var session = new WorldSession(); session.SelectMap(map);
+                    Assert.That(session.VisitNode(map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+                    var ownerObject = new GameObject("In-memory world screen"); ownerObject.SetActive(false);
+                    var owner = ownerObject.AddComponent<WorldMapScreen>();
+                    Set(owner, "_session", session); Set(owner, "_currentMap", map);
+                    var course = Object.Instantiate(prefab);
+                    try
+                    {
+                        var view = course.GetComponent<PlatformerAdventureView>(); view.Bind(owner);
+                        var avatar = course.GetComponentInChildren<PlatformerAvatar>(true);
+                        var body = avatar.GetComponent<Rigidbody2D>();
+                        var checkpoint = course.transform.Find("Foxfire Chest Checkpoint");
+                        body.position = checkpoint.position;
+                        Physics2D.SyncTransforms();
+                        yield return new WaitForFixedUpdate(); yield return null;
+                        var chest = course.transform.Find("Foxfire Chest");
+                        var animator = chest.GetComponentInChildren<Animator>();
+                        var camera = course.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
+                        CaptureCourse(camera, avatar.transform, character, "chest-closed");
+                        var panel = course.GetComponentInChildren<PlatformerRewardPanel>(true);
+                        var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
+                        var right = (PlatformerTouchButton)typeof(PlatformerTouchControls).GetField("_right", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controls);
+                        var pointer = new PointerEventData(events) { pointerId = 41 };
+                        right.OnPointerDown(pointer);
+                        float until = Time.realtimeSinceStartup + 3f;
+                        while (!panel.IsOpen && Time.realtimeSinceStartup < until) yield return null;
+                        right.OnPointerUp(pointer);
+                        Assert.That(panel.IsOpen, Is.True, character + " should open the chest on contact");
+                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
+                        Assert.That(session.Progress.Coins, Is.EqualTo(90));
+                        Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
+                        Assert.That(owner.IsModalOpen, Is.True);
+                        yield return new WaitForSeconds(.8f);
+                        var chestState = animator.GetCurrentAnimatorStateInfo(0);
+                        Assert.That(chestState.IsName("Opened"), Is.True,
+                            "state=" + chestState.shortNameHash + " open=" + animator.GetBool("Open") + " visible=" + chest.GetComponentInChildren<SpriteRenderer>().isVisible);
+                        var panelFields = new SerializedObject(panel);
+                        var rewardText = (Text)panelFields.FindProperty("_rewards").objectReferenceValue;
+                        Assert.That(rewardText.text, Does.Contain("90").And.Contain("Vital Draught"));
+                        Assert.That(panel.GetComponentInChildren<CanvasGroup>(true).alpha, Is.EqualTo(1f).Within(.02f));
+                        Canvas.ForceUpdateCanvases();
+                        Assert.That(((RectTransform)panel.transform).rect.width, Is.GreaterThan(0f));
+                        Assert.That(((RectTransform)panel.transform).rect.height, Is.GreaterThan(0f));
+                        Assert.That(controls.GetComponent<CanvasGroup>().alpha, Is.Zero);
+                        var continueButton = (Button)panelFields.FindProperty("_continue").objectReferenceValue;
+                        var buttonRect = (RectTransform)continueButton.transform;
+                        var buttonPosition = RectTransformUtility.WorldToScreenPoint(null, buttonRect.TransformPoint(buttonRect.rect.center));
+                        var hits = new List<RaycastResult>();
+                        var click = new PointerEventData(events) { position = buttonPosition, button = PointerEventData.InputButton.Left };
+                        events.RaycastAll(click, hits);
+                        Assert.That(hits.Count, Is.GreaterThan(0));
+                        Assert.That(hits[0].gameObject, Is.EqualTo(continueButton.gameObject), "The reward button must receive touches while controls are hidden.");
+                        string directory = System.Environment.GetEnvironmentVariable("AEVARETH_PLATFORMER_CAPTURE_DIR");
+                        if (!string.IsNullOrWhiteSpace(directory))
+                        {
+                            var canvas = panel.GetComponentInParent<Canvas>();
+                            var mode = canvas.renderMode; var canvasCamera = canvas.worldCamera; float distance = canvas.planeDistance;
+                            var canvasRect = (RectTransform)canvas.transform;
+                            var position = canvasRect.position; var rotation = canvasRect.rotation; var scale = canvasRect.localScale; var size = canvasRect.sizeDelta;
+                            try
+                            {
+                                canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = camera;
+                                canvasRect.sizeDelta = new Vector2(1080f, 1920f);
+                                canvasRect.localScale = Vector3.one * (camera.orthographicSize * 2f / 1920f);
+                                canvasRect.rotation = camera.transform.rotation;
+                                yield return null;
+                                camera.aspect = 9f / 16f; camera.GetComponent<PlatformerCamera>().SnapToTarget();
+                                canvasRect.position = camera.transform.position + camera.transform.forward * 2f;
+                                RenderCamera(camera, directory, character + "-reward-panel");
+                            }
+                            finally
+                            {
+                                canvas.renderMode = mode; canvas.worldCamera = canvasCamera; canvas.planeDistance = distance;
+                                canvasRect.position = position; canvasRect.rotation = rotation; canvasRect.localScale = scale; canvasRect.sizeDelta = size;
+                            }
+                        }
+                        ExecuteEvents.Execute(hits[0].gameObject, click, ExecuteEvents.pointerClickHandler);
+                        yield return null;
+                        Assert.That(panel.IsOpen, Is.False);
+                        Assert.That(owner.IsModalOpen, Is.False);
+                        course.SetActive(false); course.SetActive(true);
+                        yield return null;
+                        Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);
+                        Assert.That(session.Progress.Coins, Is.EqualTo(90));
+                        Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
+                    }
+                    finally { Object.Destroy(course); Object.Destroy(ownerObject); }
+                    yield return null;
+                }
+            }
+            finally { setInstance.Invoke(null, new object[] { previousApp }); Object.Destroy(appObject); Object.Destroy(eventObject); }
+        }
+
         private static IEnumerator WaitForState(Animator animator, string name, float timeout)
         {
             float until = Time.realtimeSinceStartup + timeout;
@@ -279,6 +390,7 @@ namespace Aevareth.Tests.PlayMode
                 camera.targetTexture = target;
                 camera.aspect = 9f / 16f;
                 camera.GetComponent<PlatformerCamera>()?.SnapToTarget();
+                Canvas.ForceUpdateCanvases();
                 if (player != null)
                 {
                     var viewport = camera.WorldToViewportPoint(player.position + Vector3.up * .9f);
