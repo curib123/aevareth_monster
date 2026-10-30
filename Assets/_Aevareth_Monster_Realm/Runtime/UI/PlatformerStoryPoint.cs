@@ -54,9 +54,9 @@ namespace Aevareth.UI
                 _player == null || other.attachedRigidbody != _player ||
                 string.IsNullOrWhiteSpace(_locationId)) return;
             _handled = true;
-            if (_owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId))
+            if (_owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out bool interaction))
             {
-                _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
+                if (interaction) _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
             else if (_respawn != null) _respawn.ReturnToCheckpoint();

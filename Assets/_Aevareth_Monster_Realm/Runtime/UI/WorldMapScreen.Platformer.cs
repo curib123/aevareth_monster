@@ -132,8 +132,12 @@ namespace Aevareth.UI
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
         public bool TryEnterPlatformerLocation(string locationId) => TryEnterPlatformerLocation(locationId, null);
 
-        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId)
+        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId) =>
+            TryEnterPlatformerLocation(locationId, alternativeLocationId, out _);
+
+        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId, out bool interaction)
         {
+            interaction = false;
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
@@ -166,7 +170,10 @@ namespace Aevareth.UI
                 bool wildEncounter = node.Trigger == NodeTrigger.Wild && _session.HasNodeEvent(_currentMap, node);
                 if (node.Trigger == NodeTrigger.Portal || activity?.Kind == AdventureKind.Camp || wildEncounter ||
                     ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
+                {
                     DispatchNode(node, arrived && node.Trigger != NodeTrigger.Portal && !wildEncounter);
+                    interaction = node.Trigger != NodeTrigger.None || activity != null;
+                }
                 return true;
             }
             catch (Exception exception)

@@ -23,7 +23,7 @@ namespace Aevareth.Tests.PlayMode
             map.Id = "animation-test-world";
             map.Nodes = new[] {
                 new MapNodeDefinition { Id = "entry", NeighborNodeIds = new[] { "meeting" }, AllowReplay = false },
-                new MapNodeDefinition { Id = "meeting", NeighborNodeIds = new[] { "entry" }, AllowReplay = false }
+                new MapNodeDefinition { Id = "meeting", Trigger = NodeTrigger.Npc, NeighborNodeIds = new[] { "entry" }, AllowReplay = false }
             };
             var session = new WorldSession();
             session.SelectMap(map);
