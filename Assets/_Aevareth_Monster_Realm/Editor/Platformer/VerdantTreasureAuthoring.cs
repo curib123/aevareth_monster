@@ -178,7 +178,7 @@ namespace Aevareth.Editor
                 AnimationUtility.SetEditorCurve(animation, EditorCurveBinding.FloatCurve("", typeof(RectTransform), "m_LocalScale." + axis),
                     new AnimationCurve(new Keyframe(0f, .75f), new Keyframe(.28f, .75f), new Keyframe(.48f, 1.06f), new Keyframe(.62f, 1f)));
             AssetDatabase.CreateAsset(animation, Folder + "/RewardAppear.anim");
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(Folder + "/RewardPanel.controller"); controller.AddMotion(animation);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(Folder + "/RewardPanel.controller"); controller.AddMotion(animation).name = "RewardAppear";
             var animator = card.GetComponent<Animator>(); animator.runtimeAnimatorController = controller; animator.updateMode = AnimatorUpdateMode.UnscaledTime;
             var panel = overlay.GetComponent<PlatformerRewardPanel>(); var fields = new SerializedObject(panel);
             fields.FindProperty("_title").objectReferenceValue = title; fields.FindProperty("_rewards").objectReferenceValue = rewards;

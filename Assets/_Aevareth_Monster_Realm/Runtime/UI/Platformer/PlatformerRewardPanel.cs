@@ -19,7 +19,7 @@ namespace Aevareth.UI
             if (_title != null) _title.text = title;
             if (_rewards != null) _rewards.text = rewards;
             gameObject.SetActive(true);
-            if (_cardAnimator != null) _cardAnimator.Play("Appear", 0, 0f);
+            if (_cardAnimator != null) _cardAnimator.Play("RewardAppear", 0, 0f);
         }
 
         public void Close() => gameObject.SetActive(false);

@@ -21,6 +21,60 @@ namespace Aevareth.Tests.PlayMode
     {
 #if UNITY_EDITOR
         [UnityTest]
+        public IEnumerator AuthoredRewardPanelRestartsItsAppearanceWhenShownAgain()
+        {
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var panel = Object.Instantiate(course.GetComponentInChildren<PlatformerRewardPanel>(true));
+            var fields = new SerializedObject(panel);
+            var animator = (Animator)fields.FindProperty("_cardAnimator").objectReferenceValue;
+            var opacity = animator.GetComponent<CanvasGroup>();
+            var card = (RectTransform)animator.transform;
+            var missingStates = new List<string>();
+            Application.LogCallback capture = (message, trace, type) =>
+            {
+                if (message.Contains("Animator.GotoState") || message.Contains("State could not be found"))
+                    missingStates.Add(message);
+            };
+            Application.logMessageReceived += capture;
+            try
+            {
+                panel.Show("First reward", "90 coins");
+                yield return null;
+                animator.Update(.8f);
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RewardAppear"), Is.True);
+                Assert.That(opacity.alpha, Is.EqualTo(1f).Within(.02f));
+                Assert.That(card.localScale.x, Is.EqualTo(1f).Within(.02f));
+
+                // Rebinding an already-open panel must restart its authored appearance,
+                // rather than relying on default-state playback during activation.
+                panel.Show("Second reward", "Vital Draught");
+                animator.Update(0f);
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.LessThan(.05f));
+                Assert.That(opacity.alpha, Is.EqualTo(0f).Within(.001f));
+                Assert.That(card.localScale.x, Is.EqualTo(.75f).Within(.001f));
+                Assert.That(((Text)fields.FindProperty("_title").objectReferenceValue).text, Is.EqualTo("Second reward"));
+                Assert.That(((Text)fields.FindProperty("_rewards").objectReferenceValue).text, Is.EqualTo("Vital Draught"));
+                animator.Update(.8f);
+                Assert.That(opacity.alpha, Is.EqualTo(1f).Within(.02f));
+                Assert.That(card.localScale.x, Is.EqualTo(1f).Within(.02f));
+
+                panel.Close();
+                Assert.That(panel.IsOpen, Is.False);
+                panel.Show("Third reward", "Greater Vital Draught");
+                animator.Update(0f);
+                Assert.That(opacity.alpha, Is.EqualTo(0f).Within(.001f));
+                Assert.That(missingStates, Is.Empty, "Every Show must play a state from the saved controller.");
+            }
+            finally
+            {
+                Application.logMessageReceived -= capture;
+                Object.Destroy(panel.gameObject);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator BothSelectedCharactersAnimateMovementCollisionsAndInteraction()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
