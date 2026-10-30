@@ -326,6 +326,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
             yield return Click(FindButton("BattleRetreatButton"));
             yield return WaitForBattleAction();
+            Assert.That(CurrentBattleScreen().State.IsOver, Is.True,
+                "The native retreat must commit before Return becomes available. " + AppRoot.Instance.World.LastError);
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
@@ -1214,6 +1216,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Field Status").text, Does.Contain(entry.Title));
             Assert.That(WithoutSightings(File.ReadAllText(WorldPath)), Is.EqualTo(WithoutSightings(savedBeforeScroll)));
             yield return ClickNodeAndWait(entry);
+            Assert.That(session.Progress.HasCompleted(map.Id, entry.Id), Is.True,
+                "The current-node action must commit before its neighbor unlocks. " + session.LastError);
+            Assert.That(session.IsUnlocked(map, guide), Is.True,
+                "The completed current-node action must unlock the keeper. " + session.LastError);
             yield return RevealNode(guide);
             Vector2 start = field.HeroMapPosition, finish = field.GetNodePosition(guide.Id);
             Vector2[] terrainRoute = TerrainRouteSamples(map, entry, guide, scroll.content);
@@ -2575,7 +2581,10 @@ namespace Aevareth.Tests.PlayMode
             if (legacyRoute) SeedLegacyRouteWorld();
             yield return LoadScene(MapPath);
             Assert.That(AppRoot.Instance, Is.Not.Null);
-            Assert.That(CurrentMapScreen().CurrentMap, Is.Not.Null);
+            Assert.That(CurrentMapScreen().CurrentMap, Is.Not.Null,
+                "The world must initialize before entering its field. reason=" + AppRoot.Instance.World.LastError +
+                "; recovery=" + Resources.FindObjectsOfTypeAll<Button>().Any(button =>
+                    button.gameObject.scene == SceneManager.GetActiveScene() && button.name == "Retry Journey Save" && button.gameObject.activeInHierarchy));
             Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
             yield return EnterWorld(CurrentMapScreen().CurrentMap.Id);
         }
