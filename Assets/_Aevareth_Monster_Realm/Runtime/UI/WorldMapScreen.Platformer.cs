@@ -100,7 +100,7 @@ namespace Aevareth.UI
                     RefreshPresentation();
                 }
                 if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
-                DispatchNode(node, arrived);
+                DispatchNode(node, arrived && node.Trigger != Aevareth.Adventure.NodeTrigger.Portal);
                 return true;
             }
             catch (Exception exception)

@@ -146,6 +146,37 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, guardian.Id), Is.True);
         }
 
+        [UnityTest, Timeout(240000)]
+        public IEnumerator VerdantPassageCanBeUsedAgainAfterReturningToTheFirstWorld()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var map = screen.CurrentMap;
+            var guardian = map.Nodes.Single(node => node.Id == "guardian");
+            var passage = map.Nodes.Single(node => node.Id == "world-passage");
+            var water = WorldMaps().Single(worldMap => worldMap.Id == passage.TargetWorldId);
+            CompleteFixtureNode(map, guardian, new System.Collections.Generic.HashSet<string>());
+            Assert.That(world.TryBeginPlatformerTravel(map, passage.Id), Is.True, world.LastError);
+            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+            Assert.That(world.TryUsePortal(map, passage, water), Is.True, world.LastError);
+            Assert.That(world.Progress.HasCompleted(map.Id, passage.Id), Is.True);
+            world.SelectMap(map);
+            Assert.That(world.TryBeginPlatformerTravel(map, guardian.Id), Is.True, world.LastError);
+            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+            yield return Click(FindButton("FieldWalkButton"));
+            var course = SceneComponent<PlatformerAdventureView>();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, passage.Id));
+            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            var target = new Vector2(point.transform.position.x, body.position.y);
+            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
+            body.position = target;
+            Physics2D.SyncTransforms();
+            yield return WaitFor(() => world.Progress.CurrentMapId == water.Id, "The completed passage must still take the player to Tideglass.");
+            Assert.That(screen.IsFieldOpen, Is.True);
+            Assert.That(course.gameObject.activeInHierarchy, Is.False);
+        }
+
         [UnityTest]
         public IEnumerator UnavailableActivityExplainsWhyTheLocationDidNotOpen()
         {
