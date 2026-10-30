@@ -278,7 +278,9 @@ namespace Aevareth.Tests.PlayMode
             var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild&&node.IsStory&&node.AllowReplay);
             CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());MoveFixtureToNode(map,wild);
             Assert.That(world.VisitNode(map,wild.Id,17),Is.EqualTo(NodeVisitResult.Battle));Assert.That(world.ResolveEncounter(true,false),Is.True,world.LastError);
-            yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;int coins=world.Progress.Coins;
+            // Re-entering through the atlas starts a fresh visit and clears depletion.
+            // Refresh this visit so the native Journal must exercise leaving and returning.
+            screen.RefreshAdventurePresentation();yield return null;int coins=world.Progress.Coins;
             Assert.That(world.Progress.IsWildDepleted(map.Id,wild.Id),Is.True);
             yield return Click(FindButton("FieldJournalButton"));yield return Click(ActiveCommerceButton("Journal Side Quest Tab"));
             var journal=SceneComponent<AdventureJournalView>();var entries=journal.GetComponentsInChildren<ScrollRect>().Single(scroll=>scroll.name=="Journal Entries");

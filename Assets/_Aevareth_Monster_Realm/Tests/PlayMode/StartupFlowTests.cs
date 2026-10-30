@@ -118,7 +118,16 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator ReturnToTitleAndContinueResumeTheSavedAdventureWithoutSelections()
         {
             SaveFixture(JourneyOnboardingStage.Complete);File.WriteAllText(WorldPath,"{\"version\":11,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137}");
-            yield return LoadSceneReady("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");yield return Click(Resources.FindObjectsOfTypeAll<Button>().Single(b=>b.name=="PresentationSettingsButton"&&b.gameObject.activeInHierarchy&&b.interactable));yield return Click(FindButton("Title Screen"));yield return WaitScene(JourneyStartup.TitleScene);
+            yield return LoadSceneReady("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            yield return WaitFor(()=>EventSystem.current?.currentInputModule?.isActiveAndEnabled==true&&
+                Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group=>group.gameObject.scene==SceneManager.GetActiveScene()&&
+                    group.isActiveAndEnabled&&group.GetComponent<Canvas>()!=null).All(group=>group.alpha>=.99f),
+                "Home's entrance and native UI input must be ready before opening Settings.");
+            yield return Click(Resources.FindObjectsOfTypeAll<Button>().Single(b=>b.name=="PresentationSettingsButton"&&b.gameObject.activeInHierarchy&&b.interactable));
+            var commerce=Object.FindAnyObjectByType<CommerceHost>();
+            yield return WaitFor(()=>commerce.IsOpen,"The visible Home settings action must open its authored modal.");
+            yield return Click(commerce.GetComponentsInChildren<Button>().Single(b=>b.name=="Title Screen"&&b.isActiveAndEnabled&&b.IsInteractable()));
+            yield return WaitScene(JourneyStartup.TitleScene);
             yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.WorldScene);Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsFieldOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);
         }
 
