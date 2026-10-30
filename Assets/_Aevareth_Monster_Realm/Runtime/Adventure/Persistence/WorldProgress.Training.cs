@@ -21,7 +21,7 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string, List<string>>> learned, IEnumerable<KeyValuePair<string, string[]>> equipped)
         {
             if (allocations != null)
-                foreach (var record in allocations) _statAllocations.Add(record.Key, CopyAllocation(record.Value));
+                foreach (var record in allocations) _statAllocations.Add(record.Key, record.Value);
             if (learned != null)
                 foreach (var record in learned) _learnedSkills.Add(record.Key, new List<string>(record.Value));
             if (equipped != null)
@@ -29,7 +29,7 @@ namespace Aevareth.Adventure
         }
 
         public StatAllocation GetAllocation(string monsterId) => !string.IsNullOrEmpty(monsterId) &&
-            _statAllocations.TryGetValue(monsterId, out StatAllocation allocation) ? CopyAllocation(allocation) : new StatAllocation();
+            _statAllocations.TryGetValue(monsterId, out StatAllocation allocation) ? allocation : default;
 
         public MonsterStats GetMonsterStats(MonsterDefinition monster)
         {
@@ -59,9 +59,9 @@ namespace Aevareth.Adventure
                     BattleSkill skill = BattleSkills.Find(id);
                     if ((skill == null || SkillLearning.Eligible(skill, monster, level, stats)) && unique.Add(id)) skills.Add(id);
                 }
-            IReadOnlyList<BattleSkill> native = HasRandomSkills(monster.Id) ?
-                SkillLearning.Generate(monster, level, stats, GetSkillSeed(monster.Id)) : BattleSkills.NativeLearnset(monster.Element);
             bool randomized = HasRandomSkills(monster.Id);
+            IReadOnlyList<BattleSkill> native = randomized ?
+                SkillLearning.Generate(monster, level, stats, GetSkillSeed(monster.Id)) : BattleSkills.NativeLearnset(monster.Element);
             bool initialized = _learnedSkills.ContainsKey(monster.Id) && _equippedSkills.ContainsKey(monster.Id);
             int count = randomized ? native.Count : 6;
             for (int i = 0; i < count; i++)
@@ -83,21 +83,23 @@ namespace Aevareth.Adventure
             if (monster == null) return Array.Empty<BattleSkill>();
             var moves = new BattleSkill[4];
             var used = new HashSet<string>(StringComparer.Ordinal);
-            var known = new HashSet<string>(GetKnownSkillIds(monster), StringComparer.Ordinal);
+            IReadOnlyList<string> knownIds = GetKnownSkillIds(monster);
+            var known = new HashSet<string>(knownIds, StringComparer.Ordinal);
             int level = GetMonsterLevel(monster.Id);
+            MonsterStats stats = GetMonsterStats(monster);
             if (_equippedSkills.TryGetValue(monster.Id, out string[] saved))
                 for (int i = 0; i < moves.Length && i < saved.Length; i++)
                 {
                     BattleSkill skill = BattleSkills.Find(saved[i]);
-                    if (skill != null && SkillLearning.Eligible(skill, monster, level, GetMonsterStats(monster)) && known.Contains(skill.Id) && used.Add(skill.Id)) moves[i] = skill;
+                    if (skill != null && SkillLearning.Eligible(skill, monster, level, stats) && known.Contains(skill.Id) && used.Add(skill.Id)) moves[i] = skill;
                 }
             // The first four native moves are always unlocked, so every slot has a usable fallback.
             var native = new List<BattleSkill>();
             IReadOnlyList<BattleSkill> initial = HasRandomSkills(monster.Id) ?
-                SkillLearning.Generate(monster, level, GetMonsterStats(monster), GetSkillSeed(monster.Id)) : BattleSkills.ForElement(monster.Element);
+                SkillLearning.Generate(monster, level, stats, GetSkillSeed(monster.Id)) : BattleSkills.ForElement(monster.Element);
             for (int i = 0; i < Math.Min(4, initial.Count); i++)
                 if (known.Contains(initial[i].Id)) native.Add(initial[i]);
-            foreach (string id in GetKnownSkillIds(monster))
+            foreach (string id in knownIds)
             {
                 BattleSkill skill = BattleSkills.Find(id);
                 if (skill != null) native.Add(skill);
@@ -129,10 +131,7 @@ namespace Aevareth.Adventure
             return changed;
         }
 
-        private static StatAllocation CopyAllocation(StatAllocation source) => new StatAllocation
-        { Offence = source.Offence, Defence = source.Defence, Hp = source.Hp, Critical = source.Critical };
-
-        internal void SetAllocation(string monsterId, StatAllocation allocation) => _statAllocations[monsterId] = CopyAllocation(allocation);
+        internal void SetAllocation(string monsterId, StatAllocation allocation) => _statAllocations[monsterId] = allocation;
         internal void LearnSkill(string monsterId, string skillId)
         {
             if (!_learnedSkills.TryGetValue(monsterId, out List<string> learned))

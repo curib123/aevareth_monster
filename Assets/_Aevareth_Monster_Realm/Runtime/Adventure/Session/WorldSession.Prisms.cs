@@ -26,7 +26,7 @@ namespace Aevareth.Adventure
             const string kit="prisms:starter-kit:v1";
             if(LoadedSaveVersion==0&&!updated.HasCommerceClaim(kit))
             {
-                long total=PrismTotal(updated,catalog);int add=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
+                long total=PrismTotal(updated);int add=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
                 if(add>0&&!updated.ChangeItem(ItemIds.Prism(starterElement),add))return CommerceFail("The starter Prisms could not be stored.");
                 updated.ClaimCommerce(kit);changed=true;
             }
@@ -39,7 +39,7 @@ namespace Aevareth.Adventure
             string operation="prism-resupply:"+prismId;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             if(!CanManageCommerce())return false;
-            var updated=Progress.Copy();int amount=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-PrismTotal(updated,catalog));
+            var updated=Progress.Copy();int amount=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-PrismTotal(updated));
             if(amount>0&&!updated.ChangeItem(prismId,amount))return CommerceFail("These Prisms could not be stored.");
             updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
         }
@@ -60,7 +60,7 @@ namespace Aevareth.Adventure
             if(expectedTurn!=battle.TurnNumber)return CommerceFail("This capture confirmation belongs to an earlier turn.");
             return TryUseBattleItem(battle,item,transactionId);
         }
-        private static long PrismTotal(WorldProgress progress,CommerceCatalog catalog)
+        private static long PrismTotal(WorldProgress progress)
         {long total=0;foreach(var element in Elements.All)total+=progress.GetItemCount(ItemIds.Prism(element));return total;}
         private static bool ValidPrismCatalog(CommerceCatalog catalog)
         {

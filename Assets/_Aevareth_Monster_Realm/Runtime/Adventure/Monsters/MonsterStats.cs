@@ -33,9 +33,9 @@ namespace Aevareth.Adventure
         public static MonsterStats For(MonsterDefinition definition, int level, StatAllocation allocation = default)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
-            return new MonsterStats(Saturate(MonsterGrowth.ScaleMaxHp(definition.MaxHp, level), allocation.Hp, 5),
-                Saturate(MonsterGrowth.ScaleAttack(definition.Attack, level), allocation.Offence, 2),
-                Saturate(definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level), allocation.Defence, 2),
+            return new MonsterStats(Saturate(MonsterGrowth.ScaleMaxHp(definition.MaxHp, level), allocation.Hp),
+                Saturate(MonsterGrowth.ScaleAttack(definition.Attack, level), allocation.Offence),
+                Saturate(definition.Defence <= 0 ? 0 : MonsterGrowth.ScaleAttack(definition.Defence, level), allocation.Defence),
                 definition.CritPercent * .01f + (float)(GameBalance.Current.MaximumCriticalBonus*Math.Max(0,allocation.Critical)/(Math.Max(0,allocation.Critical)+GameBalance.Current.AllocationSoftCap)));
         }
 
@@ -47,7 +47,7 @@ namespace Aevareth.Adventure
         private static int LegacyScale(int stat,int level,int percent)=>(int)Math.Min(int.MaxValue,(Math.Max(1L,stat)*(100+percent*(MonsterGrowth.ClampLevel(level)-1))+50)/100);
         private static int LegacyAdd(int value,int points,int gain)=>(int)Math.Min(int.MaxValue,Math.Max(0L,(long)value+(long)Math.Max(0,points)*gain));
 
-        private static int Saturate(int value, int points, int gain) => (int)Math.Min(int.MaxValue,
+        private static int Saturate(int value, int points) => (int)Math.Min(int.MaxValue,
             Math.Max(0L, (long)value + GameBalance.Current.AllocationBonus(value,points)));
     }
 

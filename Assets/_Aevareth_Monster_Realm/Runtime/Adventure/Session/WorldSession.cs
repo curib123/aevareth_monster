@@ -861,8 +861,6 @@ namespace Aevareth.Adventure
 
         private bool TrySave(WorldProgress progress, bool recoveryCheckpoint = false, bool battleCheckpoint = false)
         {
-            if(!string.IsNullOrEmpty(progress.CommerceError))
-            { LastError=progress.CommerceError;return false; }
             if (!string.IsNullOrEmpty(_loadError))
             {
                 LastError = _loadError;

@@ -10,7 +10,6 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string,string> _commerceTransactions = new Dictionary<string,string>(StringComparer.Ordinal);
         private readonly HashSet<string> _commerceClaims = new HashSet<string>(StringComparer.Ordinal);
         private IReadOnlyDictionary<string,int> _inventoryView;
-        internal string CommerceError { get; private set; }
         internal ItemBattleCheckpoint PendingItemBattle { get; set; }
         public IReadOnlyDictionary<string,int> Inventory => _inventoryView ?? (_inventoryView = new ReadOnlyDictionary<string,int>(_inventory));
         public int GetItemCount(string id) => !string.IsNullOrEmpty(id) && _inventory.TryGetValue(id,out int count) ? count : 0;

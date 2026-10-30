@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -136,6 +137,37 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(reloaded.Progress.GetItemCount("prism-water"),Is.EqualTo(100-battle.TurnNumber));
             }
             finally { Object.DestroyImmediate(enemy); Object.DestroyImmediate(map); }
+        }
+
+        [TestCase(1)]
+        [TestCase(80)]
+        public void EquippedSkillReadsRemainStableAndReportTheirAllocationCost(int level)
+        {
+            string learned = string.Join(",", BattleSkills.All.Where(s => s.UnlockLevel == 1)
+                .Select(s => "\"" + s.Id + "\""));
+            File.WriteAllText(_path, "{\"version\":13,\"skillSeed\":12345,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(level) + "}],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[" + learned + "]}]}" );
+            var session = new WorldSession(_path);
+            Assert.That(session.InitializeCompanionSkills(_monster.Id, new[] { _monster }), Is.True, session.LastError);
+            string[] expected = session.Progress.GetEquippedSkills(_monster).Select(s => s.Id).ToArray();
+            string original = File.ReadAllText(_path);
+            for (int warmup = 0; warmup < 64; warmup++) session.Progress.GetEquippedSkills(_monster);
+
+            const int reads = 2000;
+            long checksum = 0;
+            var watch = new Stopwatch();
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            watch.Start();
+            for (int read = 0; read < reads; read++)
+                foreach (BattleSkill skill in session.Progress.GetEquippedSkills(_monster)) checksum += skill.Id.Length;
+            watch.Stop();
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+            Assert.That(checksum, Is.EqualTo((long)reads * expected.Sum(id => id.Length)));
+            Assert.That(session.Progress.GetEquippedSkills(_monster).Select(s => s.Id), Is.EqualTo(expected));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original), "Presentation reads must leave the saved training untouched.");
+            TestContext.WriteLine("Equipped reads level=" + level + "; reads=" + reads + "; bytes=" + allocated +
+                "; elapsedMs=" + watch.Elapsed.TotalMilliseconds.ToString("F3") + "; skills=" + string.Join(",", expected));
         }
         [TestCase("\"skillSeed\":-1")]
         [TestCase("\"monsterSkillSeeds\":[{\"monsterId\":\"leafkit\",\"seed\":0}]")]
