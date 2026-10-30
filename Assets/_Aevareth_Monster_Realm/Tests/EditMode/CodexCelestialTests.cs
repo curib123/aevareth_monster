@@ -64,6 +64,40 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Find("Stat Critical Value").GetComponent<Text>().text,Is.EqualTo((stats.CriticalChance*100f).ToString("0.#")+"%"));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
+
+        [Test] public void SharedMonsterDetailsExposeAuthoredOverviewSkillsAndGrowthTabs()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});
+            var tabs=Find("Monster View Tabs");
+            Assert.That(tabs,Is.Not.Null,"The saved detail hierarchy owns its three tabs.");
+            foreach(string name in new[]{"Monster Overview Tab","Monster Skills Tab","Monster Growth Tab"})
+                Assert.That(tabs.Find(name)?.GetComponent<Button>(),Is.Not.Null,name);
+            Assert.That(Find("Monster Hero Background")?.GetComponent<Image>().sprite,Is.Not.Null);
+            Assert.That(Find("Monster HP Fill"),Is.Not.Null);
+            Assert.That(Find("Monster Growth Points")?.GetComponent<Text>(),Is.Not.Null);
+            foreach(string stat in new[]{"Offence","Defence","Hp","Critical"})
+                Assert.That(Find("Monster Allocate "+stat)?.GetComponent<Button>(),Is.Not.Null,stat);
+        }
+
+        [TestCase("Home/Home")][TestCase("World Map/World Map")]
+        public void SavedMonsterViewHasAllAuthoredReferences(string path)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data=new SerializedObject(view);
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints"})
+                    Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
+                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterTabButtons",3),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
+                {
+                    var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
+                    for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
+                }
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
         [Test] public void SharedDetailsKeepPortraitActionsAndInformationInSeparateReadingBands()
         {
             File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");

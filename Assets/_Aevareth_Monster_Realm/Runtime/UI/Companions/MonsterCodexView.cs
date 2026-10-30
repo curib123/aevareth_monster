@@ -59,6 +59,17 @@ namespace Aevareth.UI
         private Text _skillLibraryLabel;
         [SerializeField] private RectTransform _statsGrid;
         [SerializeField] private Text[] _statValues=new Text[4];
+        [SerializeField] private GameObject _monsterPresentation;
+        [SerializeField] private Image _monsterHeroBackground;
+        [SerializeField] private Sprite[] _monsterHeroBackgrounds=Array.Empty<Sprite>();
+        [SerializeField] private RectTransform _monsterHpFill;
+        [SerializeField] private Text _monsterHpValue;
+        [SerializeField] private RectTransform _monsterTabs;
+        [SerializeField] private Button[] _monsterTabButtons=Array.Empty<Button>();
+        [SerializeField] private RectTransform _monsterGrowth;
+        [SerializeField] private Text _monsterGrowthPoints;
+        [SerializeField] private Text[] _monsterGrowthValues=Array.Empty<Text>();
+        [SerializeField] private Button[] _monsterGrowthButtons=Array.Empty<Button>();
         private Vector2 _detailArtGround = new Vector2(540f, 1115f);
         private Vector2 _detailArtMaximum = new Vector2(440f, 420f);
         public bool IsOpen { get; private set; }
