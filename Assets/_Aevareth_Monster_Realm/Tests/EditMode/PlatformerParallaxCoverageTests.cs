@@ -23,9 +23,11 @@ namespace Aevareth.Tests.EditMode
                 var renderers = course.GetComponentsInChildren<SpriteRenderer>(true);
                 Set(parallax, "_camera", camera);
                 Invoke(parallax, "OnEnable");
-                foreach (float x in new[] { 0f, 40f, 120f, 220f, 278f, -3f })
+                foreach (var position in new[] { new Vector2(0f, 0f), new Vector2(40f, 3f), new Vector2(120f, 0f),
+                             new Vector2(220f, 3f), new Vector2(278f, 0f), new Vector2(-3f, 3f) })
                 {
-                    camera.position = new Vector3(x, camera.position.y, camera.position.z);
+                    float x = position.x;
+                    camera.position = new Vector3(x, position.y, camera.position.z);
                     Invoke(parallax, "LateUpdate");
                     foreach (string name in new[] { "Distant Valley", "Forest Canopy" })
                     {
