@@ -31,7 +31,7 @@ namespace Aevareth.UI
             _closed = closed;
             _node = node;
             _elapsed = 0;
-            _reducedMotion = PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) != 0;
+            _reducedMotion = AevarethUiPreferences.ReducedMotion;
             if (_title != null) _title.text = map.DisplayName;
             if (_terrain != null)
             {
@@ -44,7 +44,7 @@ namespace Aevareth.UI
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
             ApplyFrame(0);
-            if (_audio != null && _chime != null && PlayerPrefs.GetInt("Aevareth.Presentation.Muted", 0) == 0)
+            if (_audio != null && _chime != null && !AevarethUiPreferences.Muted)
                 _audio.PlayOneShot(_chime, .36f);
             if (EventSystem.current != null && _skip != null) EventSystem.current.SetSelectedGameObject(_skip.gameObject);
         }

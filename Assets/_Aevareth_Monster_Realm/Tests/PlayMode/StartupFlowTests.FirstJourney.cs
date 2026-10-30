@@ -24,12 +24,11 @@ namespace Aevareth.Tests.PlayMode
         private bool _ownsFixture;
         private InputSettings.BackgroundBehavior _background;
         private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
-        private static string ProfilePath=>Path.Combine(Application.persistentDataPath,"journey-profile.json");
-        private static string WorldPath=>Path.Combine(Application.persistentDataPath,"world-progress.json");
+        private static string ProfilePath=>JourneySavePaths.ProfilePath;
+        private static string WorldPath=>JourneySavePaths.WorldPath;
         [UnitySetUp] public IEnumerator SetUp()
         {
-            Assert.That(Application.companyName,Is.EqualTo("CodexValidation"),"Run scene fixtures only in the disposable validation project.");
-            Assert.That(Application.productName,Is.EqualTo("AevarethExplorationValidated"),"Do not use the player's save identity.");
+            ValidationSession.RequireSafeStorage();
             _ownsFixture=true;
             yield return DestroyRoots();_profileScope=new JourneyProfileFileScope(ProfilePath);_worldScope=new JourneyProfileFileScope(WorldPath);
             _background=InputSystem.settings.backgroundBehavior;_editorInput=InputSystem.settings.editorInputBehaviorInPlayMode;

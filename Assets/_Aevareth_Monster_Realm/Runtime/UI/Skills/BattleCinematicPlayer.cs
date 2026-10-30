@@ -10,8 +10,8 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class BattleCinematicPlayer : MonoBehaviour
     {
-        private const string MutedPreference = "Aevareth.Presentation.Muted";
-        private const string MotionPreference = "Aevareth.Presentation.ReducedMotion";
+        private static string MutedPreference => AevarethUiPreferences.MutedKey;
+        private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
         public const float ReleaseTime = 0.27f;
         public const float ContactTime = 0.53f;
 

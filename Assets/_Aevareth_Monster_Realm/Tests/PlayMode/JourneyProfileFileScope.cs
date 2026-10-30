@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Aevareth.Core;
 
 namespace Aevareth.Tests.PlayMode
 {
@@ -16,7 +17,14 @@ namespace Aevareth.Tests.PlayMode
 
         public JourneyProfileFileScope(string profilePath)
         {
+            ValidationSession.RequireSafeStorage();
             _profilePath = Path.GetFullPath(profilePath);
+#if UNITY_EDITOR
+            if (JourneySavePaths.IsTestSession &&
+                !string.Equals(_profilePath, JourneySavePaths.ProfilePath, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(_profilePath, JourneySavePaths.WorldPath, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Direct Editor validation may scope only its Temp journey documents.");
+#endif
             _protectedPaths = new[] { _profilePath, _profilePath + ".bak", _profilePath + ".recovery-backup", _profilePath + ".battle-backup" };
             _existingStoreBackups = new HashSet<string>(StoreBackups(), StringComparer.OrdinalIgnoreCase);
             _backupDirectory = Path.Combine(Path.GetTempPath(), "aevareth-profile-test-backup-" + Guid.NewGuid().ToString("N"));

@@ -126,7 +126,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void ReducedFlashCapsLegacySigilAndGraphicWithoutRequiringReducedMotion()
         {
-            const string key = "Aevareth.Presentation.ReducedFlash";
+            string key = AevarethUiPreferences.ReducedFlashKey;
             bool hadPreference = PlayerPrefs.HasKey(key); int preference = PlayerPrefs.GetInt(key);
             var root = new GameObject("Legacy quiet presentation", typeof(RectTransform), typeof(BattleSkillPresentation), typeof(BattleSkillGraphic));
             var sigilObject = new GameObject("Legacy sigil", typeof(RectTransform), typeof(Image));

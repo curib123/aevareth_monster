@@ -14,7 +14,7 @@ namespace Aevareth.UI
         private void Update()
         {
             if(_motes==null) return;
-            bool reduced = PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion",0)!=0;
+            bool reduced = AevarethUiPreferences.ReducedMotion;
             _clock += Time.unscaledDeltaTime; _sample += Time.unscaledDeltaTime;
             if(_sample<1f/30f) return; _sample=0;
             _motes.Sample(reduced ? 0 : _clock,reduced ? 0 : .5f);

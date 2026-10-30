@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using Aevareth.Adventure;
 using UnityEngine;
 
@@ -19,8 +18,7 @@ namespace Aevareth.Core
         public JourneyProfile SavedProfile=>_savedProfile;
 
         public JourneyProfile Profile => _profile;
-        public WorldSession World => _world ?? (_world = new WorldSession(
-            Path.Combine(Application.persistentDataPath, "world-progress.json")));
+        public WorldSession World => _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath));
         public bool HasCompleteProfile => _savedProfile.IsComplete &&
             _profile.CharacterId == _savedProfile.CharacterId && _profile.StarterId == _savedProfile.StarterId &&
             _profile.CharacterName == _savedProfile.CharacterName && _profile.CharacterAge == _savedProfile.CharacterAge;
@@ -42,8 +40,7 @@ namespace Aevareth.Core
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            _profileStore = new JourneyProfileStore(Path.Combine(Application.persistentDataPath,
-                "journey-profile.json"));
+            _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
             try
             {
                 _profile = _profileStore.Load();

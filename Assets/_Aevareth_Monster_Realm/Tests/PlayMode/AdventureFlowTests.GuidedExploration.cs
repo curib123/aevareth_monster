@@ -46,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
             }
             float before = halo.rectTransform.localScale.x;
             yield return new WaitForSecondsRealtime(.2f);
-            if (PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) == 0)
+            if (PlayerPrefs.GetInt(AevarethUiPreferences.ReducedMotionKey, 0) == 0)
                 Assert.That(Mathf.Abs(halo.rectTransform.localScale.x - before), Is.GreaterThan(.001f));
             yield return Click(field.GetStopButton(next.Id));
             yield return WaitFor(() => screen.IsTravelling, "Tapping the destination must start saved walking.");

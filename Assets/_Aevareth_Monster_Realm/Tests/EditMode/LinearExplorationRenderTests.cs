@@ -28,8 +28,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("tideglass-coast",1280,800)] [TestCase("astral-reverie",1920,1080)]
         public void NativeGuidedFieldRendersWithUniformTargetsAndAnUnobscuredAvatar(string mapId,int width,int height)
         {
-            Assert.That(PlayerSettings.companyName,Is.EqualTo("CodexValidation"));
-            Assert.That(PlayerSettings.productName,Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             var scene=EditorSceneManager.OpenScene(Root+"Scenes/World Map/World Map.unity",OpenSceneMode.Additive);
             Texture2D image=null;
             try

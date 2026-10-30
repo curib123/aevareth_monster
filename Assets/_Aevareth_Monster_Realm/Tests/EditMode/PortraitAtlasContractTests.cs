@@ -15,8 +15,7 @@ namespace Aevareth.Tests.EditMode
         private WorldSelectionView _atlas;
         [SetUp] public void OpenIsolatedAtlas()
         {
-            Assert.That(Application.companyName, Is.EqualTo("CodexValidation"));
-            Assert.That(Application.productName, Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             _previous=EditorSceneManager.GetSceneManagerSetup();
             var scene=EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
             _screen=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<WorldMapScreen>(true)).Single();

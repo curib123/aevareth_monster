@@ -9,8 +9,7 @@ namespace Aevareth.Tests.PlayMode
     {
         [Test] public void ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer()
         {
-            Assert.That(Application.companyName, Is.EqualTo("CodexValidation"));
-            Assert.That(Application.productName, Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             var library = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
             Assert.That(library, Is.Not.Null);
             int count = 0;

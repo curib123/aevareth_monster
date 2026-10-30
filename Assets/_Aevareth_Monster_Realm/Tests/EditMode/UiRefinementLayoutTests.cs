@@ -19,8 +19,7 @@ namespace Aevareth.Tests.EditMode
         Canvas canvas; RenderTexture target; Camera camera; Rect oldViewport;
         [SetUp] public void IsolatedIdentityOnly()
         {
-            Assert.That(PlayerSettings.companyName,Is.EqualTo("CodexValidation"));
-            Assert.That(PlayerSettings.productName,Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
         }
         [TearDown] public void DisposeSceneAndTarget()
         {

@@ -60,8 +60,8 @@ namespace Aevareth.Tests.EditMode
             AevarethUiPreferences.WorldSfxVolume = float.PositiveInfinity;
             Assert.That(AevarethUiPreferences.MusicVolume, Is.EqualTo(.35f).Within(.0001f));
             Assert.That(AevarethUiPreferences.WorldSfxVolume, Is.EqualTo(.8f).Within(.0001f));
-            Assert.That(AevarethUiPreferences.MutedKey, Is.EqualTo("Aevareth.Presentation.Muted"));
-            Assert.That(AevarethUiPreferences.UiVolumeKey, Is.EqualTo("Aevareth.Presentation.UiVolume"));
+            Assert.That(AevarethUiPreferences.MutedKey, Does.EndWith("Aevareth.Presentation.Muted"));
+            Assert.That(AevarethUiPreferences.UiVolumeKey, Does.EndWith("Aevareth.Presentation.UiVolume"));
         }
 
         [Test]

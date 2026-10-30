@@ -45,8 +45,7 @@ namespace Aevareth.Tests.PlayMode
         private static void CaptureRealmShapes(string directory,string checkpoint)
         {
             if(!checkpoint.StartsWith("realm-",StringComparison.Ordinal))return;
-            Assert.That(Application.companyName,Is.EqualTo("CodexValidation"),"Shape evidence is restricted to the disposable validation identity.");
-            Assert.That(Application.productName,Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             Scene scene=SceneManager.GetActiveScene();
             var panels=Resources.FindObjectsOfTypeAll<RealmPanel>().Where(p=>p.gameObject.scene==scene&&p.IsOpen).ToArray();
             if(panels.Length==0)return;

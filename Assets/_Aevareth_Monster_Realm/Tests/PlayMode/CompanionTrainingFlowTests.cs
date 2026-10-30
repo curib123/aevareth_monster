@@ -31,14 +31,13 @@ namespace Aevareth.Tests.PlayMode
         private Gamepad _gamepad;
         private Action<InputEventPtr, InputDevice> _ignoreHostState;
         private bool _ownsFixture;
-        private static string ProfilePath => Path.Combine(Application.persistentDataPath, "journey-profile.json");
-        private static string WorldPath => Path.Combine(Application.persistentDataPath, "world-progress.json");
+        private static string ProfilePath => JourneySavePaths.ProfilePath;
+        private static string WorldPath => JourneySavePaths.WorldPath;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            Assert.That(Application.companyName, Is.EqualTo("CodexValidation"), "Run only in the isolated validation project.");
-            Assert.That(Application.productName, Is.EqualTo("AevarethExplorationValidated"), "Do not use the player's save identity.");
+            ValidationSession.RequireSafeStorage();
             _ownsFixture = true;
             yield return DestroyAppRoots();
             try

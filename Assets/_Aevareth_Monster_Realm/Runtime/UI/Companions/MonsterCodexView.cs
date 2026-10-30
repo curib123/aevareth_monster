@@ -126,7 +126,7 @@ namespace Aevareth.UI
         }
         private IEnumerator Reveal()
         {
-            bool still=PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion",0)!=0;
+            bool still=AevarethUiPreferences.ReducedMotion;
             if(_surface==null||still)yield break;
             for(float age=0;age<.16f;age+=Time.unscaledDeltaTime){_surface.alpha=Mathf.Lerp(.55f,1,age/.16f);yield return null;}
             _surface.alpha=1;
@@ -414,7 +414,7 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.GetDisplayBounds(_layoutCanvas, out Vector2 display, out Rect safe);
             if(((RectTransform)transform).rect.size!=_lastSize||safe!=_lastSafe||display!=_lastDisplay)ApplyLayout();
             if(IsDetailOpen&&_monsterArt!=null&&_monsterArt.enabled)
-                _monsterArt.rectTransform.localScale=Vector3.one*(1+(PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion",0)!=0?0:Mathf.Sin(Time.unscaledTime*1.6f)*.009f));
+                _monsterArt.rectTransform.localScale=Vector3.one*(1+(AevarethUiPreferences.ReducedMotion?0:Mathf.Sin(Time.unscaledTime*1.6f)*.009f));
             bool popup=(_element as CodexDropdown)?.IsOpen==true||(_discovery as CodexDropdown)?.IsOpen==true;
             if(popup||_popupWasOpen){_popupWasOpen=popup;return;}
             if(EventSystem.current==null)return;

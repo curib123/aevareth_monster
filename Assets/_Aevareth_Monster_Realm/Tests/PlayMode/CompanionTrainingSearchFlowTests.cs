@@ -25,13 +25,12 @@ namespace Aevareth.Tests.PlayMode
         private InputSettings.BackgroundBehavior _background;
         private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
         private bool _ownsFixture;
-        private static string ProfilePath => Path.Combine(Application.persistentDataPath, "journey-profile.json");
-        private static string WorldPath => Path.Combine(Application.persistentDataPath, "world-progress.json");
+        private static string ProfilePath => JourneySavePaths.ProfilePath;
+        private static string WorldPath => JourneySavePaths.WorldPath;
 
         [UnitySetUp] public IEnumerator SetUp()
         {
-            Assert.That(Application.companyName, Is.EqualTo("CodexValidation"));
-            Assert.That(Application.productName, Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             foreach (AppRoot root in Resources.FindObjectsOfTypeAll<AppRoot>().Where(root => root.gameObject.scene.IsValid())) Object.Destroy(root.gameObject);
             yield return null;
             _background = InputSystem.settings.backgroundBehavior; _editorInput = InputSystem.settings.editorInputBehaviorInPlayMode;

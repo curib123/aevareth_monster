@@ -315,12 +315,12 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void PreferencesShareExistingKeysAndBoundInvalidUiVolume()
         {
-            PlayerPrefs.SetInt("Aevareth.Presentation.Muted", 1);
-            PlayerPrefs.SetInt("Aevareth.Presentation.ReducedMotion", 1);
+            PlayerPrefs.SetInt(AevarethUiPreferences.MutedKey, 1);
+            PlayerPrefs.SetInt(AevarethUiPreferences.ReducedMotionKey, 1);
             Assert.That(AevarethUiPreferences.Muted, Is.True);
             Assert.That(AevarethUiPreferences.ReducedMotion, Is.True);
             AevarethUiPreferences.ReducedFlash = true;
-            Assert.That(PlayerPrefs.GetInt("Aevareth.Presentation.ReducedFlash"), Is.EqualTo(1));
+            Assert.That(PlayerPrefs.GetInt(AevarethUiPreferences.ReducedFlashKey), Is.EqualTo(1));
             AevarethUiPreferences.UiVolume = -10f;
             Assert.That(AevarethUiPreferences.UiVolume, Is.Zero);
             AevarethUiPreferences.UiVolume = 10f;

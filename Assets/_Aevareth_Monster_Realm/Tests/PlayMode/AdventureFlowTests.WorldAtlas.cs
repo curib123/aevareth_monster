@@ -98,7 +98,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator WorldUnlockAnimatedRevealFinishesAndReturnsWithoutMovingThePlayer()
         {
-            const string motion="Aevareth.Presentation.ReducedMotion";
+            string motion=AevarethUiPreferences.ReducedMotionKey;
             bool existed=PlayerPrefs.HasKey(motion); int previous=PlayerPrefs.GetInt(motion);
             _restoreAtlasPreferences=()=> { if(existed) PlayerPrefs.SetInt(motion,previous); else PlayerPrefs.DeleteKey(motion); };
             PlayerPrefs.SetInt(motion,0);
@@ -194,7 +194,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator WorldUnlockReducedMotionMuteAndAutomaticFinishRespectPresentationPreferences()
         {
-            const string motion="Aevareth.Presentation.ReducedMotion", muted="Aevareth.Presentation.Muted";
+            string motion=AevarethUiPreferences.ReducedMotionKey, muted=AevarethUiPreferences.MutedKey;
             bool hadMotion=PlayerPrefs.HasKey(motion),hadMuted=PlayerPrefs.HasKey(muted);
             int oldMotion=PlayerPrefs.GetInt(motion),oldMuted=PlayerPrefs.GetInt(muted);
             _restoreAtlasPreferences=()=> {

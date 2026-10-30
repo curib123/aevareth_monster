@@ -732,7 +732,7 @@ namespace Aevareth.UI
         private void PulseNextStop()
         {
             if (!_controlsAvailable) return;
-            bool reduced = PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) != 0;
+            bool reduced = AevarethUiPreferences.ReducedMotion;
             float wave = reduced ? 0f : (Mathf.Sin(_idleTime * 3f) + 1f) * 0.5f;
             for (int i = 0; i < _displayedNodes.Length && i < _stopHalos.Length; i++)
                 if (_displayedNodes[i] != _current && CanVisitStop(_displayedNodes[i]) && _stopHalos[i] != null)

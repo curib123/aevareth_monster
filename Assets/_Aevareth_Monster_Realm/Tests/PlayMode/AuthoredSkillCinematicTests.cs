@@ -96,7 +96,7 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator ReducedMotionAndFlashPreserveQuietIdentityAndExactImpactWithoutPoseOrTintChanges()
         {
-            const string key = "Aevareth.Presentation.ReducedFlash";
+            string key = AevarethUiPreferences.ReducedFlashKey;
             bool hadPreference = PlayerPrefs.HasKey(key); int preference = PlayerPrefs.GetInt(key);
             PlayerPrefs.SetInt(key, 1); _player.ReducedMotion = true;
             Vector2 casterHome = _caster.rectTransform.anchoredPosition, targetHome = _target.rectTransform.anchoredPosition;

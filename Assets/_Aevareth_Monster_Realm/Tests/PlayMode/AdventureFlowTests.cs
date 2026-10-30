@@ -41,8 +41,8 @@ namespace Aevareth.Tests.PlayMode
         private Action _restoreBlockedWorldPath;
         private Action _restoreMotionPreference;
 
-        private static string ProfilePath => Path.Combine(Application.persistentDataPath, "journey-profile.json");
-        private static string WorldPath => Path.Combine(Application.persistentDataPath, "world-progress.json");
+        private static string ProfilePath => JourneySavePaths.ProfilePath;
+        private static string WorldPath => JourneySavePaths.WorldPath;
 
         [UnitySetUp]
         public IEnumerator SetUp()

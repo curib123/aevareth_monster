@@ -1,4 +1,5 @@
 using System;
+using Aevareth.Core;
 using UnityEngine;
 
 namespace Aevareth.UI
@@ -6,12 +7,12 @@ namespace Aevareth.UI
     /// <summary>Uses the existing presentation preference keys without changing journey saves.</summary>
     public static class AevarethUiPreferences
     {
-        public const string MutedKey = "Aevareth.Presentation.Muted";
-        public const string ReducedMotionKey = "Aevareth.Presentation.ReducedMotion";
-        public const string ReducedFlashKey = "Aevareth.Presentation.ReducedFlash";
-        public const string UiVolumeKey = "Aevareth.Presentation.UiVolume";
-        public const string MusicVolumeKey = "Aevareth.Presentation.MusicVolume";
-        public const string WorldSfxVolumeKey = "Aevareth.Presentation.WorldSfxVolume";
+        public static string MutedKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.Muted");
+        public static string ReducedMotionKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.ReducedMotion");
+        public static string ReducedFlashKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.ReducedFlash");
+        public static string UiVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.UiVolume");
+        public static string MusicVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.MusicVolume");
+        public static string WorldSfxVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.WorldSfxVolume");
         public static event Action Changed;
 
         public static bool Muted

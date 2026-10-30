@@ -36,7 +36,7 @@ namespace Aevareth.UI
         public int ParticipantCount => _records.Count;
         public Selectable CompletionFocus { private get; set; }
         public bool IsPlaying => Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.Summary;
-        public bool ReducedMotion => PlayerPrefs.GetInt("Aevareth.Presentation.ReducedMotion", 0) != 0;
+        public bool ReducedMotion => AevarethUiPreferences.ReducedMotion;
         private MonsterProgressionRecord Current => _records.Count > 0 ? _records[Mathf.Clamp(CurrentIndex, 0, _records.Count - 1)] : null;
 
         private void OnEnable()
@@ -291,7 +291,7 @@ namespace Aevareth.UI
             _floatOriginReady = true;
         }
         private void Play(AudioClip clip, float volume)
-        { if (_audio != null && clip != null && PlayerPrefs.GetInt("Aevareth.Presentation.Muted", 0) == 0) _audio.PlayOneShot(clip, volume); }
+        { if (_audio != null && clip != null && !AevarethUiPreferences.Muted) _audio.PlayOneShot(clip, volume); }
         private static void Set(Text text, string value) { if (text != null) text.text = value; }
         private static void Art(Image image, Sprite sprite)
         { if (image != null) { image.sprite = sprite; image.enabled = sprite != null; image.preserveAspect = true; image.color = Color.white; } }

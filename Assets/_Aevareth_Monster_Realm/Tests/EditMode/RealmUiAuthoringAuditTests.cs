@@ -55,7 +55,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void RepeatedStarterUpgradePreservesPairedPlacementsAndEveryChoice()
         {
-            Assert.That(Application.companyName,Is.EqualTo("CodexValidation"));Assert.That(Application.productName,Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Starter Selection/Starter Selection.unity");
             try
             {

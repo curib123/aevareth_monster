@@ -22,9 +22,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(true)]
         public void NativeBattlePreviewPaintsUnobscuredTerrainWithAndWithoutTheItemDrawer(bool itemsOpen)
         {
-            Assert.That(PlayerSettings.companyName, Is.EqualTo("CodexValidation"),
-                "Scene-rendering tests run only with the disposable validation save identity.");
-            Assert.That(PlayerSettings.productName, Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 Assert.That(SceneManager.GetSceneAt(i).isDirty, Is.False,
                     "Preserve any unsaved scene before running a scene-rendering fixture.");

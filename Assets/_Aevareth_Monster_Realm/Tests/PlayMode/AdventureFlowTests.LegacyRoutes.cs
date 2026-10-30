@@ -127,8 +127,7 @@ namespace Aevareth.Tests.PlayMode
 
         private static void SeedLegacyRouteWorld()
         {
-            Assert.That(Application.companyName,Is.EqualTo("CodexValidation"));
-            Assert.That(Application.productName,Is.EqualTo("AevarethExplorationValidated"));
+            ValidationSession.RequireSafeStorage();
             // Only the validation save scope is used. Never turn an existing fresh journey
             // into a legacy one to get through a new production gate.
             if(File.Exists(WorldPath))
