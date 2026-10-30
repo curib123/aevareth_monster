@@ -59,6 +59,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void FolderNamesKeepRequestedCaseWhenASiblingAssetSharesTheirPrefix()
+        {
+            string source = Create("SkillStatus.txt", "keep");
+            Move(new[] { source }, new[] { Root + "/Skills/SkillStatus.txt" });
+            Assert.That(Directory.GetDirectories(Root).Select(Path.GetFileName), Does.Contain("Skills"));
+        }
+
+        [Test]
         public void AnExistingDestinationRejectsTheWholePlanBeforeAnyMove()
         {
             string first = Create("first.txt", "first");
@@ -137,6 +145,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(PlayerSettings.productName, Is.EqualTo("AevarethExplorationValidated"));
             foreach (string folder in new[] { "/Runtime/UI", "/Runtime/Adventure", "/Editor" })
                 Assert.That(Directory.GetFiles(root + folder, "*.cs"), Is.Empty, "Apply the explicit migration before this integration check.");
+            foreach (string folder in new[] { "/Runtime/UI/Skills", "/Runtime/Adventure/Monsters", "/Editor/Skills" })
+                Assert.That(Directory.GetDirectories(root + Path.GetDirectoryName(folder)).Select(Path.GetFileName), Does.Contain(Path.GetFileName(folder)));
 
             string[] before = Snapshot(root);
             ProjectFolderOrganizer.Organize();

@@ -69,6 +69,8 @@ namespace Aevareth.Editor
             }
 
             MoveAssets(sources.ToArray(), destinations.ToArray());
+            foreach (string folder in manifest.routes.Select(route => Root + "/" + route.destinationFolder).Distinct())
+                NormalizeFolderCase(folder);
             foreach (var entry in manifest.obsolete)
             {
                 var asset = AssetDatabase.LoadMainAssetAtPath(Root + "/" + entry.asset);
@@ -127,6 +129,27 @@ namespace Aevareth.Editor
                 throw;
             }
             finally { AssetDatabase.StopAssetEditing(); }
+            foreach (int index in pending)
+                NormalizeFolderCase(Path.GetDirectoryName(destinations[index]).Replace('\\', '/'));
+        }
+
+        private static void NormalizeFolderCase(string folder)
+        {
+            RequireGamePath(folder);
+            string parent = Path.GetDirectoryName(folder).Replace('\\', '/');
+            if (!Directory.Exists(parent)) return;
+            string actual = Directory.GetDirectories(parent).Select(path => path.Replace('\\', '/'))
+                .FirstOrDefault(path => string.Equals(path, folder, StringComparison.OrdinalIgnoreCase));
+            if (actual == null || actual == folder) return;
+            // Unity on Windows can borrow casing from a sibling such as SkillStatus when creating Skills.
+            string temporary = AssetDatabase.GenerateUniqueAssetPath(parent + "/__AevarethFolderCase");
+            string error = AssetDatabase.MoveAsset(actual, temporary);
+            if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException(error);
+            error = AssetDatabase.MoveAsset(temporary, folder);
+            if (string.IsNullOrEmpty(error)) return;
+            string rollback = AssetDatabase.MoveAsset(temporary, actual);
+            if (!string.IsNullOrEmpty(rollback)) Debug.LogError("Folder case rollback needs attention: " + rollback);
+            throw new InvalidOperationException(error);
         }
 
         private static void RequireGamePath(string path)
