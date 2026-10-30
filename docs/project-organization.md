@@ -238,3 +238,50 @@ restoration and does not validate the added forms. A requested screenshot did
 not complete in batch mode; its geometry record is not visual evidence.
 Restoration checksums and raw validation evidence are retained locally in
 `Logs/MonsterStageRestore/`. The temporary recovery tool has been removed.
+
+### Platformer-only adventure
+
+Atlas selection previously entered AdventureFieldView; the platformer was a
+separate Walk action. WorldMapScreen now routes Atlas entry, Home continuation,
+first-world onboarding and battle returns to the existing authored platformer.
+Atlas entry checks course/checkpoint availability before starting travel or
+writing progress. Unfinished worlds remain visible with entry disabled, as
+requested. Unsupported saved checkpoints remain saved; they open the Atlas
+with an availability message instead of being moved to a different location.
+
+The old top-down screen trees, inset location map, field controllers, marker
+template, style asset and their dedicated builders are removed. The course's
+former Locations control is now Home. Existing Journal guidance names a walking
+destination and cannot reopen the removed field. Tutorial pages 1 and 2 explain
+walking, jumping and Journal directions; their existing keys, portraits and
+speakers remain. Other story dialogue and all monster/world data are unchanged.
+
+Shared Atlas trail graphics, route geometry and avatar components remain active
+dependencies. Runtime/UI/Exploration retains the existing story, tutorial,
+activity and Journal owners. MapSceneBuilder binds data into the saved World Map
+scene; it no longer reconstructs a top-down hierarchy. The explicit migration is
+`Tools/Aevareth/Project/Remove Top Down Adventure Presentation` and has no import,
+startup or Play Mode hook.
+
+The explicit Unity Editor operation removed 864 legacy serialized objects.
+Eleven incidental RectTransform normalizations were reversed; all retained
+object values are preserved except the four records whose old references needed
+removal. The course prefab changes only the Home binding, object name and label.
+The dialogue catalog changes only the two tutorial instruction texts.
+
+Native idle-Editor compilation and saved-scene inspection passed in Unity
+6000.5.6f1: zero missing scripts or retired components, all ten worlds retained,
+Verdant entry available, nine Atlas trails retained, and Home/Worlds/Journal
+references and tutorial text valid. Static scans find zero unresolved or
+duplicate GUIDs. Source builds of the migrated EditMode/Editor and PlayMode
+assemblies also pass. Seventy tests exclusively asserting the removed top-down
+presentation were retired; 42 existing tests were migrated, with direct Atlas,
+unsupported-world, battle-return and lifecycle regression coverage retained or
+added.
+
+The earlier native suite counts above predate this retirement. Native EditMode
+and PlayMode suites have not yet been rerun for this change: the interactive
+Editor remains open, and temporary closure for the clean scoped batch run is
+awaiting user confirmation. No new player build or device verification is
+claimed. Raw source, reference and idle-Editor evidence is local under
+`Logs/PlatformerOnly/`; the temporary inspection tool was removed after use.
