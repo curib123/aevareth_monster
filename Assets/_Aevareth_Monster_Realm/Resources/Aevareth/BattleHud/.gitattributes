@@ -1,2 +1,0 @@
-*.png -filter -diff -merge binary
-*.ttf -filter -diff -merge binary
