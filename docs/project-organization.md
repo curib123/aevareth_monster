@@ -137,6 +137,11 @@ skill calculations. Combat health scoring uses wide intermediates to avoid
 overflow. Existing domain owners, content identifiers and save formats remain.
 Home's saved settings-action ownership was repaired in its existing header.
 
+Both save owners share a small atomic file-replacement helper. Only identified
+transient Windows lock errors retry, for at most five attempts and 300 ms of
+total waits. Normal saves add no wait. Serialization and backup creation occur
+once; permanent failures retain the existing rollback and error behavior.
+
 The same 2,000-read skill workload measured 578/970 ms at levels 1/80 before
 local calculation reuse and 328/440 ms afterward. Editor load and scripting
 backend differed between runs; these are workload measurements, not device FPS
