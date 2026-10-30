@@ -152,3 +152,46 @@ health-root activation toggles.
 Raw native XML, logs, checksums and camera renders are local under
 `Logs/ProjectRefactor/`. Validation documents and preferences use fresh
 `AEVARETH_TEST_SESSION` tokens; production identity is unchanged.
+
+### Final verification
+
+Unity 6000.5.6f1 ran directly in this checkout with fresh scoped test documents
+and preference keys. No new worktree or project copy was created.
+
+| Check | Result |
+| --- | --- |
+| Full native EditMode suite | 1,776 passed; zero failures or skips |
+| Full native PlayMode suite | 263 passed; zero failures or skips |
+| Reward appearance follow-up | Six platformer cases passed, including a new replay regression; all 264 distinct current PlayMode cases have passing latest results |
+| Final saved bindings and player prefab checks | Four passed; zero failures or skips |
+| Strict Windows x64 player build | Succeeded; zero errors and warnings; all seven existing build scenes |
+| Refreshed IDE solution | Builds with zero errors and 26 existing JSON/serialized-field warnings |
+
+The reward follow-up corrected a two-line state-name contract: runtime playback
+and explicit authoring now use the saved `RewardAppear` state. The existing
+controller, animation, prefab and GUIDs were preserved. It was verified red
+before the fix and green afterward, including actual animation rewind, opacity,
+scale, text binding, close/reopen behavior and absence of missing-state warnings.
+The final player was rebuilt after that correction.
+
+The Windows validation executable is
+`build/WholeProjectValidation/AevarethMonsterRealm.exe`. Lossless LZ4HC packaging
+reduced this build from 3,422,028,011 to 1,292,506,909 bytes. This changes the
+validation artifact's packaging, not artwork quality or import settings.
+
+Final scans report zero unresolved GUID references, duplicate GUIDs, malformed
+GUID metadata or missing importable metadata. Native checks also resolve local
+object IDs and imported sprite subassets and find no missing scene/prefab
+scripts. All 450 canonical monster sprites remain. Every retained original
+metadata file is unchanged; 476 original data, animation, skill-prefab, rendering
+and project-setting inputs match their SHA-256 snapshots. Two Unity build-time
+settings normalizations were restored through the explicit cleanup operation.
+
+Thirty-three native 540x960 platformer camera renders were produced; representative
+character, course, jump and reward-panel views were visually inspected. These
+are camera renders and batch Editor runtime tests. Physical devices, subjective
+audio audition, Android/WebGL packaging and device performance were not verified.
+The Windows executable was built but not launched against real player saves.
+
+The one-time repair/build helper and its metadata were removed after validation.
+No repair hook runs during import, startup or Play Mode entry.
