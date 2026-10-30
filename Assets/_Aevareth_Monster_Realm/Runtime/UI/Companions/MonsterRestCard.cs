@@ -23,6 +23,8 @@ namespace Aevareth.UI
         private Vector2 _zzzPosition;
         private float _nextRefresh, _fillTarget;
         private bool _sleeping, _selected;
+        private int _shownPanelLevel = -1;
+        private string _shownPanelCondition;
         public MonsterDefinition Monster => _monster;
         public bool IsSleeping => _sleeping;
         public void SetSelected(bool selected) { _selected = selected; _panel?.SetSelected(selected); }
@@ -30,6 +32,7 @@ namespace Aevareth.UI
         public void Bind(WorldSession session, MonsterDefinition monster)
         {
             _session = session; _monster = monster;
+            _shownPanelLevel = -1; _shownPanelCondition = null;
             if (_panel != null) { _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false); _portrait = _panel.Portrait; }
             _baseScale = _portrait.rectTransform.localScale;
             _baseRotation = _portrait.rectTransform.localRotation;
@@ -47,15 +50,22 @@ namespace Aevareth.UI
             _portrait.enabled = _portrait.sprite != null;
             if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
-            _condition.text = inBattle ? "In battle" : _sleeping ? "Sleeping" : "Ready";
-            _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
+            string condition = inBattle ? "In battle" : _sleeping ? "Sleeping" : "Ready";
+            if (_panel == null) _condition.text = condition;
+            if (_panel == null || !_panel.IsGilded)
+                _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
             double seconds = Math.Ceiling(_session.RecoverySecondsRemaining(_monster));
             string eta = inBattle ? "Recovery paused" : _sleeping ?
                 (hp == 0 ? "Fainted · " : string.Empty) + (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Waking up…") : "Fully recovered";
             if (_eta != null && _panel == null) _eta.text = eta;
             if (_panel != null)
             {
-                _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + _condition.text);
+                // Show clears health for shared details; only rebind that static presentation when it changes.
+                if (_shownPanelLevel != level || _shownPanelCondition != condition)
+                {
+                    _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition);
+                    _shownPanelLevel = level; _shownPanelCondition = condition;
+                }
                 _panel.SetHealth(hp, maximum, eta);
                 _baseScale = _portrait.rectTransform.localScale;
             }

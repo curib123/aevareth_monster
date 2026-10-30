@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using System.Linq;
 using Aevareth.UI;
 using UnityEditor;
@@ -13,9 +11,7 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Author Editor First Commerce (Validation Only)")]
         public static void AuthorExisting()
         {
-            CommerceShellBuilder.Guard();
-            if(!string.Equals(Path.GetFullPath(Application.dataPath),Path.GetFullPath("C:/AevarethCleanupValidation-20261029/Assets"),StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Use C:/AevarethCleanupValidation-20261029 for commerce authoring.");
+            CommerceShellBuilder.Guard(allowScopedSession: true);
             var setup=EditorSceneManager.GetSceneManagerSetup();
             try
             {

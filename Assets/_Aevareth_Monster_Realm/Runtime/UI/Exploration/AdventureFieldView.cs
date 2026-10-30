@@ -63,7 +63,6 @@ namespace Aevareth.UI
         private readonly List<RectTransform> _depthOrder = new List<RectTransform>();
         private readonly Dictionary<string, MonsterDefinition> _wildModels = new Dictionary<string, MonsterDefinition>();
         private readonly Dictionary<string, int> _wildSeeds = new Dictionary<string, int>();
-        private readonly HashSet<string> _reportedWild = new HashSet<string>();
         private MapDefinition _map;
         private WorldSession _session;
         private MapNodeDefinition _current;
@@ -172,7 +171,7 @@ namespace Aevareth.UI
         public void Refresh(MapDefinition map, MapNodeDefinition current, Sprite character, MonsterDefinition companion)
         {
             bool changedLocation = _map != map || _current != current;
-            if (_map != map) { _wildModels.Clear(); _wildSeeds.Clear(); _reportedWild.Clear(); }
+            if (_map != map) { _wildModels.Clear(); _wildSeeds.Clear(); }
             _map = map;
             _current = current;
             if (_mapTitle != null) _mapTitle.text = map != null ? map.DisplayName : "Exploration";
@@ -806,7 +805,6 @@ namespace Aevareth.UI
             {
                 _wildModels[node.Id] = _session.GetWildPreview(_map, node, seed);
                 _wildSeeds[node.Id] = seed;
-                _reportedWild.Remove(node.Id);
             }
             return _wildModels.TryGetValue(node.Id, out MonsterDefinition model) ? model : null;
         }
@@ -822,12 +820,12 @@ namespace Aevareth.UI
                     !portrait.gameObject.activeInHierarchy) continue;
                 MonsterDefinition monster = WildModel(node);
                 if (monster == null) continue;
-                if (_session.Progress.HasSeenMonster(monster.Id)) { portrait.color=Color.white;_reportedWild.Add(node.Id);continue; }
+                if (_session.Progress.HasSeenMonster(monster.Id)) { portrait.color=Color.white;continue; }
                 portrait.color=Color.black;
                 Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, portrait.rectTransform);
                 if (!_scroll.viewport.rect.Overlaps(Rect.MinMaxRect(bounds.min.x, bounds.min.y, bounds.max.x, bounds.max.y))) continue;
                 _owner.RecordVisibleWildMonster(node);
-                if (_session.Progress.HasSeenMonster(monster.Id)) {portrait.color=Color.white;_reportedWild.Add(node.Id);}
+                if (_session.Progress.HasSeenMonster(monster.Id)) portrait.color=Color.white;
             }
         }
 

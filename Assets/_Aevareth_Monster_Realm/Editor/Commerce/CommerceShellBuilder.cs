@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -19,7 +20,7 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Author Commerce Shells (Validation Only)")]
         public static void AuthorScenes()
         {
-            Guard();
+            Guard(allowScopedSession: true);
             var setup = EditorSceneManager.GetSceneManagerSetup();
             try
             {
@@ -47,7 +48,7 @@ namespace Aevareth.Editor
 
         public static void Author(CommerceHost host)
         {
-            Guard(false);
+            Guard(requireCleanScenes: false, allowScopedSession: true);
             if (host == null) throw new ArgumentNullException(nameof(host));
             var data = new SerializedObject(host);
             var existing=data.FindProperty("_overlay").objectReferenceValue as RectTransform;
@@ -173,11 +174,13 @@ namespace Aevareth.Editor
             colors.highlightedColor = colors.selectedColor = new Color(.12f, .35f, .36f, .13f); button.colors = colors;
         }
 
-        internal static void Guard(bool requireCleanScenes = true)
+        internal static void Guard(bool requireCleanScenes = true, bool allowScopedSession = false)
         {
-            if (Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode || PlayerSettings.companyName != "CodexValidation" || PlayerSettings.productName != "AevarethExplorationValidated" ||
-                string.Equals(Path.GetFullPath(Application.dataPath), "C:\\Users\\studi\\aevareth_monster\\Assets", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Author commerce shells only in the disposable validation project and save identity.");
+            bool legacyIdentity = PlayerSettings.companyName == "CodexValidation" && PlayerSettings.productName == "AevarethExplorationValidated";
+            if (Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode ||
+                (!legacyIdentity && !(allowScopedSession && JourneySavePaths.IsTestSession)) ||
+                (!allowScopedSession && string.Equals(Path.GetFullPath(Application.dataPath), "C:\\Users\\studi\\aevareth_monster\\Assets", StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException("Author commerce only with scoped test storage or the legacy validation identity.");
             if (!requireCleanScenes) return;
             for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
                 if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)

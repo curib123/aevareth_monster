@@ -7,6 +7,8 @@ namespace Aevareth.UI
 #if UNITY_EDITOR
         public void AuthorTemplates(CommerceUiTheme theme)
         {
+            if(_detailTemplate!=null&&_detail!=null&&_detailTemplate.parent!=_detail)
+            {_detailTemplate.SetParent(_detail,false);_detailTemplate.gameObject.SetActive(false);}
             if(_productTemplate!=null)return;
             var templates=CommerceUi.Rect("Authored Commerce Templates",transform);templates.gameObject.SetActive(false);
             _productTemplate=CommerceUi.Button("Product Template",templates,"",theme,0,0,1,1,null,false);
@@ -15,7 +17,7 @@ namespace Aevareth.UI
             CommerceUi.Text("Product Name",_productTemplate.transform,"",theme,.055f,.23f,.945f,.43f,40,true);
             CommerceUi.Text("Product State",_productTemplate.transform,"",theme,.055f,.025f,.945f,.23f,34,true);
             _targetTemplate=CommerceUi.Button("Target Template",templates,"",theme,0,0,1,1,null,true,36);
-            _detailTemplate=(RectTransform)CommerceUi.Surface("Commerce Detail",templates,theme).transform;
+            _detailTemplate=(RectTransform)CommerceUi.Surface("Commerce Detail",_detail,theme).transform;
             var parent=_detailTemplate;
             CommerceUi.CloseButton("Close Selection",parent,theme,.83f,.74f,.98f,.98f,null);
             CommerceUi.Art("Detail Artwork",parent,null,.025f,.76f,.27f,.98f);
@@ -33,6 +35,7 @@ namespace Aevareth.UI
             CommerceUi.Text("Battle Item Guidance",parent,"Use during your turn in battle.",theme,.04f,.29f,.96f,.42f,38);
             CommerceUi.Scroll("Owned Item Targets",parent,.04f,.04f,.96f,.72f,out var targets);
             _empty=CommerceUi.Text("Empty Category",_page,"",theme,.08f,.25f,.92f,.65f,34);_empty.gameObject.SetActive(false);
+            _detailTemplate.gameObject.SetActive(false);
         }
 #endif
     }

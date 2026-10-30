@@ -3780,7 +3780,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4018815199283234208}
   m_Father: {fileID: 4740963077205562314}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.025, y: 0.15}
@@ -8119,7 +8120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4018815199283234208
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8147,7 +8148,7 @@ RectTransform:
   - {fileID: 7594771793195240062}
   - {fileID: 6177851949238075244}
   - {fileID: 8542785195138074142}
-  m_Father: {fileID: 3818326546581120773}
+  m_Father: {fileID: 3203261566832214825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -11946,7 +11947,6 @@ RectTransform:
   m_Children:
   - {fileID: 7970976161041849103}
   - {fileID: 256480484299769725}
-  - {fileID: 4018815199283234208}
   m_Father: {fileID: 8199590556490908268}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
