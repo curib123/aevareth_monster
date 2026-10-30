@@ -78,7 +78,7 @@ namespace Aevareth.UI
             if (_sanctuaryButton != null) _sanctuaryButton.onClick.RemoveListener(ShowSanctuary);
             if (_adventureButton != null) _adventureButton.onClick.RemoveListener(Explore);
         }
-        private void Explore() => _home?.Explore();
+        private void Explore() => _home?.OpenWorldAtlas();
         public void ShowHome() { Bind(); SetTab(false, true); }
         public void ShowSanctuary() => SetTab(true, true);
         private void SetTab(bool sanctuary, bool focus)

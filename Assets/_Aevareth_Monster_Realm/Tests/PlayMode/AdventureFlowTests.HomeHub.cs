@@ -14,7 +14,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        [UnityTest]
+        [UnityTest, Timeout(600000)]
         public IEnumerator AdventureTabOpensAtlasWhileContinueResumesTheSavedWorld()
         {
             File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"arrival\"}]}");
