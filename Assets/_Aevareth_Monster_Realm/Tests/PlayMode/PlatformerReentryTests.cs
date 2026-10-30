@@ -13,6 +13,41 @@ namespace Aevareth.Tests.PlayMode
     public sealed class PlatformerReentryTests
     {
         [UnityTest]
+        public IEnumerator CourseHidesTheSharedAtlasBackdropAndRestoresItsAuthoredState()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var ownerObject = new GameObject("Backdrop world", typeof(Canvas)); ownerObject.SetActive(false);
+            var backdrop = new GameObject("Authored Atlas backdrop", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            backdrop.transform.SetParent(ownerObject.transform);
+            var frame = ownerObject.AddComponent<PortraitFrame>();
+            var binding = new SerializedObject(frame);
+            binding.FindProperty("_background").objectReferenceValue = backdrop.transform;
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            var course = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab")); course.SetActive(false);
+            try
+            {
+                map.Id = "verdant-reach"; map.Nodes = new[] { new MapNodeDefinition { Id = "arrival" } };
+                var session = new WorldSession(); session.SelectMap(map);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session); Set(owner, "_currentMap", map); Set(owner, "_verdantCourse", course.GetComponent<PlatformerAdventureView>());
+                ownerObject.SetActive(true);
+                foreach (bool authoredVisible in new[] { true, false })
+                {
+                    backdrop.SetActive(authoredVisible);
+                    owner.OpenPlatformerCourse();
+                    Assert.That(course.activeSelf, Is.True);
+                    Assert.That(backdrop.activeSelf, Is.False, "The Atlas backdrop must not cover the platformer camera.");
+                    typeof(WorldMapScreen).GetMethod("ClosePlatformerCourse", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(owner, null);
+                    Assert.That(backdrop.activeSelf, Is.EqualTo(authoredVisible), "Return must preserve the authored background state.");
+                }
+                ownerObject.SetActive(false);
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(map); }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator TemporarilyDisablingTheOwnerPreservesCameraPlayerAndParallax()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

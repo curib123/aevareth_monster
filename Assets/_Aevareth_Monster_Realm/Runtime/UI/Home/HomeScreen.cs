@@ -186,10 +186,16 @@ namespace Aevareth.UI
             Navigate(_characterScenePath);
         }
 
-        public void Explore()
+        public void Explore() => Explore(true);
+        public void OpenWorldAtlas() => Explore(false);
+
+        private void Explore(bool resume)
         {
+            if (_isLoading || IsCollectionOpen) return;
             var root=GetRoot();
-            if(root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete&&!string.IsNullOrEmpty(root.World.Progress.CurrentMapId))root.World.RequestExplorationReturn();
+            root.World.ConsumeExplorationReturnIntent();
+            root.World.ConsumePlatformerReturnIntent();
+            if(resume&&root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete&&!string.IsNullOrEmpty(root.World.Progress.CurrentMapId))root.World.RequestExplorationReturn();
             Navigate("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
         }
 

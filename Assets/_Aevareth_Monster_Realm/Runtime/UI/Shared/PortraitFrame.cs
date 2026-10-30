@@ -15,6 +15,7 @@ namespace Aevareth.UI
         private Vector2 _lastDisplay;
         private Canvas _canvas;
         public RectTransform Content => _content;
+        public RectTransform Background => _background;
 
         internal void UseBackground(RectTransform background)
         {

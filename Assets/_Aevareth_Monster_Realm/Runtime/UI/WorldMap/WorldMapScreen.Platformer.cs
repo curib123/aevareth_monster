@@ -14,6 +14,8 @@ namespace Aevareth.UI
         private Camera _previousCanvasCamera;
         private bool _previousCameraEnabled;
         private int _previousCanvasSortingOrder;
+        private GameObject _previousCanvasBackground;
+        private bool _previousCanvasBackgroundActive;
         private bool _resumeCourse;
         private Vector3 _resumeCourseCamera;
 
@@ -65,6 +67,10 @@ namespace Aevareth.UI
             _previousCanvasCamera = canvas.worldCamera;
             _previousCameraEnabled = _previousCanvasCamera != null && _previousCanvasCamera.enabled;
             _previousCanvasSortingOrder = canvas.sortingOrder;
+            var frame = canvas.GetComponent<PortraitFrame>();
+            _previousCanvasBackground = frame != null && frame.Background != null ? frame.Background.gameObject : null;
+            _previousCanvasBackgroundActive = _previousCanvasBackground != null && _previousCanvasBackground.activeSelf;
+            if (_previousCanvasBackground != null) _previousCanvasBackground.SetActive(false);
             _worldSelection?.Close();
             if (_previousCanvasCamera != null && _previousCanvasCamera != camera) _previousCanvasCamera.enabled = false;
             canvas.worldCamera = camera;
@@ -99,10 +105,12 @@ namespace Aevareth.UI
             {
                 _platformerCanvas.worldCamera = _previousCanvasCamera;
                 _platformerCanvas.sortingOrder = _previousCanvasSortingOrder;
+                if (_previousCanvasBackground != null) _previousCanvasBackground.SetActive(_previousCanvasBackgroundActive);
             }
             if (_previousCanvasCamera != null) _previousCanvasCamera.enabled = _previousCameraEnabled;
             _platformerCanvas = null;
             _previousCanvasCamera = null;
+            _previousCanvasBackground = null;
         }
 
         internal void RegisterPlatformerView(PlatformerAdventureView view) => _platformerView = view;

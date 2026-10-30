@@ -142,10 +142,11 @@ namespace Aevareth.UI
         public void ApplyLayout() => Fit();
         private void Navigate(int destination)
         {
-            Close();_cancelFrame=-1;_worldMap?.CommerceNavigationReady();
+            Close();_cancelFrame=-1;
             DismissOwnedPages();
-            if(destination==0){if(_worldMap!=null)_worldMap.GoHomeFromGildedUi();else{foreach(var c in GetComponentsInChildren<MonsterCodexView>(true))c.Close();_home?.GetComponent<HomeHubScreen>()?.ShowHome();}}
-            else if(destination==1){if(_worldMap!=null){foreach(var c in GetComponentsInChildren<MonsterCodexView>(true))c.Close();}else _home?.Explore();}
+            _worldMap?.CommerceNavigationReady();
+            if(destination==0){if(_worldMap!=null)_worldMap.GoHomeFromGildedUi();else _home?.GetComponent<HomeHubScreen>()?.ShowHome();}
+            else if(destination==1){if(_worldMap!=null)_worldMap.ShowWorldMap();else _home?.OpenWorldAtlas();}
             else{if(_worldMap!=null)_worldMap.OpenCodex();else _home?.OpenCodex();}
         }
         private void DismissOwnedPages()

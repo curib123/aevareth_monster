@@ -15,6 +15,23 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
+        public IEnumerator AdventureTabOpensAtlasWhileContinueResumesTheSavedWorld()
+        {
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"arrival\"}]}");
+            yield return LoadScene(HomePath);
+            string saved = File.ReadAllText(WorldPath);
+            yield return Click(CurrentVisibleUi<Button>("AdventureDockButton"));
+            yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True, "The Adventure tab is world selection, even with a saved checkpoint.");
+            Assert.That(CurrentMapScreen().IsPlatformerOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            CurrentMapScreen().GoHome(); yield return WaitForScene(HomePath);
+            yield return Click(FindButton("ExploreButton")); yield return WaitForScene(MapPath);
+            Assert.That(CurrentMapScreen().IsPlatformerOpen, Is.True, "Continue Adventure resumes the saved course.");
+            Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress()
         {
             File.WriteAllText(WorldPath, "{\"version\":10,\"coins\":137,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" +
