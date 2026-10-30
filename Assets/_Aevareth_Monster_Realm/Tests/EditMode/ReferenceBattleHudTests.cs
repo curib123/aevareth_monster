@@ -13,6 +13,23 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [Test]
+        public void ReadyBattleCardsDoNotRepeatTheirSlotNumbers()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
+                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
+                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
+                Assert.That(cards.Length,Is.EqualTo(4));
+                foreach(var card in cards)
+                    Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").text,Is.EqualTo("Ready"));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase(1080f, 1760f)]
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]

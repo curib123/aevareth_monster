@@ -28,6 +28,20 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EveryConfiguredMoveResolvesAnExistingLightweightRune()
         {foreach(var skill in BattleSkills.All)Assert.That(SkillArtworkView.Resolve(skill),Is.Not.Null,skill.Id);}
+        [Test] public void CompactCardShowsDepletionEvenWhenItsNormalStateIsHidden()
+        {
+            var go=new GameObject("Compact skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());var skill=BattleSkills.All[0];
+                var state=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State");
+                panel.Show(skill,null,1,string.Empty,false,true);Assert.That(state.gameObject.activeSelf,Is.False);
+                panel.Show(skill,null,0,string.Empty,false,true);Assert.That(state.gameObject.activeSelf,Is.True);
+                Assert.That(state.text,Does.Contain("Depleted").And.Contain("Rest"));
+                panel.Show(skill,null,1,string.Empty,false,true);Assert.That(state.gameObject.activeSelf,Is.False);
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
         [Test] public void TenPrismsUseOneNativeIconTypeAndKeepIndependentElementIdentity()
         {
             var go=new GameObject("Prisms",typeof(RectTransform));var catalog=CommerceCatalog.CreateDefaults();

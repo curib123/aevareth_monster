@@ -45,6 +45,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(panels.Length,Is.EqualTo(4));
             Assert.That(panels.Select(p=>((BattleSkill)p.GetType().GetProperty("Skill").GetValue(p)).Id),Is.EqualTo(new[]{"water-bubble-shot","grass-vine-lash","grass-grove-focus","grass-root-aegis"}));
             Assert.That(panels[0].GetComponentsInChildren<Text>().Any(t=>t.text.Replace(" ",string.Empty).Contains("18/25")),Is.True,"Current uses come from the owned companion.");
+            Assert.That(panels.All(p=>!p.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf),Is.True,"The equipped grid already conveys slot order.");
             Assert.That(library.GetComponent<ScrollRect>(),Is.Not.Null);
             Assert.That(library.GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             var scroll=library.GetComponent<ScrollRect>();

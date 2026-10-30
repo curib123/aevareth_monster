@@ -80,6 +80,7 @@ namespace Aevareth.UI
             _effect.text=skill?.Description??string.Empty;
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
             _state.text=skill==null?"Choose a learned move":(depleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
+            _state.gameObject.SetActive(!string.IsNullOrEmpty(_state.text));
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
             if(_shell!=null)_shell.Element=skill!=null?skill.Element:MapElement.Grass;
             _title.color=_role.color=_effect.color=_uses.color=CommerceUi.Ink;
