@@ -12,12 +12,21 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchControls _controls;
         [SerializeField] private PlatformerCamera _camera;
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
+        [SerializeField] private Button _locationsButton, _worldsButton, _journalButton;
         [SerializeField] private GameObject _feedbackRoot;
         [SerializeField] private Text _feedbackLabel;
         [SerializeField] private float _feedbackSeconds = 5f;
         private Coroutine _feedbackRoutine;
 
-        private void OnEnable() => Bind(_owner);
+        public Camera CourseCamera => _camera != null ? _camera.GetComponent<Camera>() : null;
+
+        private void OnEnable()
+        {
+            Bind(_owner);
+            if (_locationsButton != null) _locationsButton.onClick.AddListener(OpenLocations);
+            if (_worldsButton != null) _worldsButton.onClick.AddListener(OpenWorlds);
+            if (_journalButton != null) _journalButton.onClick.AddListener(OpenJournal);
+        }
 
         public void Bind(WorldMapScreen owner)
         {
@@ -32,10 +41,25 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if (_locationsButton != null) _locationsButton.onClick.RemoveListener(OpenLocations);
+            if (_worldsButton != null) _worldsButton.onClick.RemoveListener(OpenWorlds);
+            if (_journalButton != null) _journalButton.onClick.RemoveListener(OpenJournal);
             if (_owner != null) _owner.UnregisterPlatformerView(this);
             if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
             _feedbackRoutine = null;
             if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
+        }
+
+        private void OpenLocations() => _owner?.OpenPlatformerLocations();
+        private void OpenWorlds() => _owner?.ShowWorldMap();
+        private void OpenJournal() => _owner?.ShowMapDetails();
+
+        public bool SupportsLocation(string worldId, string locationId)
+        {
+            if (_storyPoints == null) return false;
+            foreach (var point in _storyPoints)
+                if (point != null && point.Matches(worldId, locationId)) return true;
+            return false;
         }
 
         public void ShowFeedback(string message)

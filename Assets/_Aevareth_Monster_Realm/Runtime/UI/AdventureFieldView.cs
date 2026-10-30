@@ -29,6 +29,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _returnButton;
         [SerializeField] private Button _worldButton;
         [SerializeField] private Button _exploreButton;
+        [SerializeField] private Button _walkButton;
         [SerializeField] private Button _companionsButton;
         [SerializeField] private Button _codexButton;
         [SerializeField] private Button _objectiveButton;
@@ -145,6 +146,7 @@ namespace Aevareth.UI
         {
             EndFieldRotation();
             if (_returnButton != null) _returnButton.onClick.RemoveListener(Close);
+            if (_walkButton != null) _walkButton.onClick.RemoveListener(OpenWalkingRoute);
             if (_worldButton != null) _worldButton.onClick.RemoveListener(OpenWorlds);
             if (_companionsButton != null) _companionsButton.onClick.RemoveListener(OpenCompanions);
             if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
@@ -300,6 +302,12 @@ namespace Aevareth.UI
             if (_returnButton != null) _returnButton.interactable = available;
             if (_worldButton != null) _worldButton.interactable = available;
             if (_exploreButton != null) _exploreButton.interactable = available;
+            if (_walkButton != null)
+            {
+                bool offered = _owner != null && _owner.CanOfferPlatformerCourse;
+                _walkButton.gameObject.SetActive(offered);
+                _walkButton.interactable = offered && available;
+            }
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_codexButton != null) _codexButton.interactable = available;
             if (_objectiveButton != null) _objectiveButton.interactable = available;
@@ -329,6 +337,7 @@ namespace Aevareth.UI
                 _returnButton.onClick.AddListener(Close);
             }
             Bind(_worldButton, OpenWorlds);
+            Bind(_walkButton, OpenWalkingRoute);
             Bind(_companionsButton, OpenCompanions);
             Bind(_codexButton,OpenCodex);
             Bind(_objectiveButton, OpenJournal);
@@ -351,6 +360,8 @@ namespace Aevareth.UI
             if (!CanVisitStop(node)) return;
             _owner.VisitNode(node.Id);
         }
+
+        private void OpenWalkingRoute() { if (CanInteract()) _owner.OpenPlatformerCourse(); }
 
         public string ResolvePointerNode(Vector2 screenPosition)
         {

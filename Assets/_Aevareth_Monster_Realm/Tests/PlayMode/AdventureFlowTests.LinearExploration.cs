@@ -16,6 +16,62 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
+        public IEnumerator VerdantWalkOpensTheSavedCourseAndReturnsToTheLocationMap()
+        {
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var map = screen.CurrentMap;
+            Assert.That(world.VisitNode(map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+            string saved = System.IO.File.ReadAllText(WorldPath);
+            var canvas = screen.GetComponent<Canvas>();
+            var originalCamera = canvas.worldCamera;
+
+            yield return Click(FindButton("FieldWalkButton"));
+            var course = SceneComponent<PlatformerAdventureView>();
+            Assert.That(course.gameObject.activeInHierarchy, Is.True);
+            Assert.That(screen.IsFieldOpen, Is.False);
+            Assert.That(canvas.worldCamera, Is.EqualTo(course.GetComponentInChildren<Camera>()));
+            Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo("arrival"));
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            yield return UiAuditRecorder.Capture("verdant-course-open");
+
+            yield return Click(FindButton("PlatformerJournalButton"));
+            Assert.That(screen.IsModalOpen, Is.True);
+            yield return UiAuditRecorder.Capture("verdant-course-journal");
+            yield return Click(VisibleLegacyRouteRealmCloseButton());
+            yield return WaitFor(() => !screen.IsModalOpen, "Closing the journal must return to the course.");
+            yield return Click(FindButton("PlatformerLocationsButton"));
+            Assert.That(screen.IsFieldOpen, Is.True);
+            Assert.That(course.gameObject.activeInHierarchy, Is.False);
+            Assert.That(canvas.worldCamera, Is.EqualTo(originalCamera));
+            Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo("arrival"));
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            yield return Click(FindButton("FieldWalkButton"));
+            yield return Click(FindButton("PlatformerWorldsButton"));
+            Assert.That(screen.IsWorldSelectionOpen, Is.True);
+            Assert.That(course.gameObject.activeInHierarchy, Is.False);
+            Assert.That(canvas.worldCamera, Is.EqualTo(originalCamera));
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+        }
+
+        [UnityTest]
+        public IEnumerator SavedSideLocationRemainsAvailableInTheExistingLocationMap()
+        {
+            yield return OpenMap();
+            var map = CurrentMapScreen().CurrentMap;
+            var traveler = map.Nodes.Single(node => node.Id == "traveler");
+            CompleteRequirements(map, traveler, new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map, traveler);
+            yield return ReloadExploration();
+            var screen = CurrentMapScreen();
+            Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id, Is.EqualTo("traveler"));
+            Assert.That(FindButton("FieldWalkButton", false).gameObject.activeInHierarchy, Is.False);
+            yield return Click(SceneComponent<AdventureFieldView>().GetStopButton("traveler"));
+            Assert.That(screen.IsModalOpen, Is.True, "A saved side location must still open its original interaction.");
+        }
+
+        [UnityTest]
         public IEnumerator UnavailableActivityExplainsWhyTheLocationDidNotOpen()
         {
             yield return OpenMap();

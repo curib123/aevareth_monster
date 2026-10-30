@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
@@ -13,6 +14,66 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string CoursePath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab";
+
+        [MenuItem("Tools/Aevareth/Connect Verdant Walking Route")]
+        public static void ConnectCourse()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before connecting the course.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before connecting the course.");
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            try
+            {
+                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+                var roots = scene.GetRootGameObjects();
+                var owner = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var course = roots.SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var field = roots.SelectMany(root => root.GetComponentsInChildren<AdventureFieldView>(true)).Single();
+                var ownerFields = new SerializedObject(owner);
+                var fieldFields = new SerializedObject(field);
+                if (ownerFields.FindProperty("_verdantCourse").objectReferenceValue != null ||
+                    fieldFields.FindProperty("_walkButton").objectReferenceValue != null || field.transform.Find("FieldWalkButton") != null)
+                    throw new InvalidOperationException("The walking route is already connected; edit it in the Inspector.");
+                ownerFields.FindProperty("_verdantCourse").objectReferenceValue = course;
+                ownerFields.ApplyModifiedPropertiesWithoutUndo();
+                var button = CreateWalkButton(field.transform);
+                fieldFields.FindProperty("_walkButton").objectReferenceValue = button;
+                fieldFields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
+            }
+            finally
+            {
+                if (opened && scene.IsValid() && scene.isLoaded && SceneManager.sceneCount > 1)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        private static Button CreateWalkButton(Transform parent)
+        {
+            var artwork = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_secondary.png");
+            if (artwork == null) throw new InvalidOperationException("The walking button artwork is missing.");
+            var go = new GameObject("FieldWalkButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.layer = 5;
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(26f, -170f);
+            rect.sizeDelta = new Vector2(240f, 90f);
+            var image = go.GetComponent<Image>(); image.sprite = artwork; image.type = Image.Type.Sliced;
+            var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            label.layer = 5; label.transform.SetParent(go.transform, false);
+            var labelRect = (RectTransform)label.transform;
+            labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            var text = label.GetComponent<Text>(); text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.text = "Walk"; text.fontSize = 36; text.alignment = TextAnchor.MiddleCenter;
+            text.color = new Color(.98f, .88f, .68f); text.raycastTarget = false;
+            return go.GetComponent<Button>();
+        }
 
         [MenuItem("Tools/Aevareth/Place Inactive Verdant Course")]
         public static void PlaceCourse()

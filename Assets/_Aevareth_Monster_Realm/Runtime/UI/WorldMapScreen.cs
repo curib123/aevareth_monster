@@ -181,6 +181,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            ClosePlatformerCourse();
             _storyDialogue?.Close();
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
             _encounterRoutine=null;
@@ -250,6 +251,7 @@ namespace Aevareth.UI
         private void OpenExploration()
         {
             if (_fieldView == null || _currentMap == null) return;
+            ClosePlatformerCourse();
             CancelFocus();
             HideLegacyMap();
             if (_worldSelection != null) _worldSelection.Close();
@@ -374,6 +376,7 @@ namespace Aevareth.UI
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
+            ClosePlatformerCourse();
             _guidedDestinationId=null;_guidedMap=null;
             CancelFocus();
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
@@ -586,6 +589,7 @@ namespace Aevareth.UI
         {
             var destination=FindNode(nodeId);
             if(_isLoading||IsTravelling||_session==null||destination==null||!_session.IsNodeVisible(_currentMap,destination)||!_session.IsUnlocked(_currentMap,destination))return;
+            if (_platformerView != null) OpenExploration();
             _guidedMap=_currentMap;_guidedDestinationId=nodeId;RefreshPresentation();
             ShowFeedback("Tap the highlighted route to "+destination.Title+". Your story progress is preserved.");
         }

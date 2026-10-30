@@ -93,7 +93,8 @@ namespace Aevareth.UI
         private void ConfigureGildedFieldNavigation(Button current)
         {
             if(!_gilded)return;
-            FieldLink(_objectiveButton,_worldButton,_codexButton,_gildedBagButton,current);
+            FieldLink(_objectiveButton,_walkButton != null && _walkButton.gameObject.activeSelf ? _walkButton : _worldButton,_codexButton,_gildedBagButton,current);
+            FieldLink(_walkButton,_worldButton,_objectiveButton,_gildedProfileButton,current);
             FieldLink(_gildedProfileButton,_gildedSettingsButton,_gildedBagButton,_navigation != null ? _worldButton : current,_objectiveButton);
             FieldLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_worldButton,_objectiveButton);
             FieldLink(_gildedSettingsButton,_gildedBagButton,_gildedProfileButton,_worldButton,_objectiveButton);

@@ -5,7 +5,51 @@ namespace Aevareth.UI
 {
     public sealed partial class WorldMapScreen
     {
+        [SerializeField] private PlatformerAdventureView _verdantCourse;
         private PlatformerAdventureView _platformerView;
+        private Canvas _platformerCanvas;
+        private Camera _previousCanvasCamera;
+        private bool _previousCameraEnabled;
+
+        public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
+            _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
+
+        public void OpenPlatformerCourse()
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
+                !CanOfferPlatformerCourse || _verdantCourse.gameObject.activeSelf) return;
+            var canvas = GetComponent<Canvas>();
+            var camera = _verdantCourse.CourseCamera;
+            if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
+            _platformerCanvas = canvas;
+            _previousCanvasCamera = canvas.worldCamera;
+            _previousCameraEnabled = _previousCanvasCamera != null && _previousCanvasCamera.enabled;
+            if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
+            _worldSelection?.Close();
+            if (_previousCanvasCamera != null && _previousCanvasCamera != camera) _previousCanvasCamera.enabled = false;
+            canvas.worldCamera = camera;
+            _verdantCourse.Bind(this);
+            _verdantCourse.gameObject.SetActive(true);
+            if (_verdantCourse.TryRestoreSavedLocation()) return;
+            ClosePlatformerCourse();
+            OpenExploration();
+            ShowFeedback("The walking route could not restore your location.");
+        }
+
+        public void OpenPlatformerLocations()
+        {
+            if (_isLoading || IsTravelling || IsModalOpen) return;
+            OpenExploration();
+        }
+
+        private void ClosePlatformerCourse()
+        {
+            if (_verdantCourse != null && _verdantCourse.gameObject.activeSelf) _verdantCourse.gameObject.SetActive(false);
+            if (_platformerCanvas != null) _platformerCanvas.worldCamera = _previousCanvasCamera;
+            if (_previousCanvasCamera != null) _previousCanvasCamera.enabled = _previousCameraEnabled;
+            _platformerCanvas = null;
+            _previousCanvasCamera = null;
+        }
 
         internal void RegisterPlatformerView(PlatformerAdventureView view) => _platformerView = view;
         internal void UnregisterPlatformerView(PlatformerAdventureView view)

@@ -93,6 +93,7 @@ namespace Aevareth.Editor
                 ConfigureRespawnControls(course);
                 CreateStoryPoints(course, body, ground);
                 CreateFeedback(course);
+                CreateNavigation(course);
                 course.SetActive(true);
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
                     throw new InvalidOperationException("The Verdant course prefab could not be saved.");
@@ -915,6 +916,66 @@ namespace Aevareth.Editor
             var entry = layers.GetArrayElementAtIndex(layers.arraySize - 1);
             entry.FindPropertyRelative("Transform").objectReferenceValue = layer;
             entry.FindPropertyRelative("Factor").vector2Value = factor;
+        }
+
+        [MenuItem("Tools/Aevareth/Add Verdant Course Navigation")]
+        public static void AddNavigation()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring course navigation.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring course navigation.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("Platformer HUD/Safe Controls/PlatformerLocationsButton") != null)
+                    throw new InvalidOperationException("Course navigation already exists; edit it in the Inspector.");
+                CreateNavigation(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The course navigation could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateNavigation(GameObject course)
+        {
+            var parent = course.transform.Find("Platformer HUD/Safe Controls");
+            var view = course.GetComponent<PlatformerAdventureView>();
+            if (parent == null || view == null) throw new InvalidOperationException("The course HUD or view is missing.");
+            var artwork = Required<Sprite>("Art/UI/Generated/Buttons/button_secondary.png");
+            var fields = new SerializedObject(view);
+            fields.FindProperty("_locationsButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerLocationsButton", "Locations", -310f);
+            fields.FindProperty("_worldsButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerWorldsButton", "Worlds", 0f);
+            fields.FindProperty("_journalButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerJournalButton", "Journal", 310f);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var notice = parent.Find("Feedback Notice") as RectTransform;
+            if (notice != null) notice.anchoredPosition = new Vector2(0f, -180f);
+        }
+
+        private static Button NavigationButton(Transform parent, Sprite artwork, string name, string label, float x)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.layer = 5;
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1f);
+            rect.anchoredPosition = new Vector2(x, -34f);
+            rect.sizeDelta = new Vector2(280f, 92f);
+            var image = go.GetComponent<Image>();
+            image.sprite = artwork;
+            image.type = Image.Type.Sliced;
+            var textObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textObject.layer = 5;
+            textObject.transform.SetParent(go.transform, false);
+            var textRect = (RectTransform)textObject.transform;
+            textRect.anchorMin = Vector2.zero; textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+            var text = textObject.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.text = label; text.fontSize = 34; text.alignment = TextAnchor.MiddleCenter;
+            text.color = new Color(.98f, .88f, .68f); text.raycastTarget = false;
+            return go.GetComponent<Button>();
         }
 
         private static void CreateFeedback(GameObject course)
