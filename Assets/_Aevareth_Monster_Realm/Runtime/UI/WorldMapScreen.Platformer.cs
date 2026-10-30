@@ -143,7 +143,11 @@ namespace Aevareth.UI
                     RefreshPresentation();
                 }
                 if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
-                DispatchNode(node, arrived && node.Trigger != Aevareth.Adventure.NodeTrigger.Portal);
+                var activity = _session.GetAdventureActivity(_currentMap, node);
+                bool wildEncounter = node.Trigger == NodeTrigger.Wild && _session.HasNodeEvent(_currentMap, node);
+                if (node.Trigger == NodeTrigger.Portal || activity?.Kind == AdventureKind.Camp || wildEncounter ||
+                    ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
+                    DispatchNode(node, arrived && node.Trigger != NodeTrigger.Portal && !wildEncounter);
                 return true;
             }
             catch (Exception exception)
