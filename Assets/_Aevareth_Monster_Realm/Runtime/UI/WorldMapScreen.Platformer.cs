@@ -6,10 +6,12 @@ namespace Aevareth.UI
     public sealed partial class WorldMapScreen
     {
         [SerializeField] private PlatformerAdventureView _verdantCourse;
+        [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
         private Canvas _platformerCanvas;
         private Camera _previousCanvasCamera;
         private bool _previousCameraEnabled;
+        private int _previousCanvasSortingOrder;
 
         public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
             _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
@@ -24,10 +26,12 @@ namespace Aevareth.UI
             _platformerCanvas = canvas;
             _previousCanvasCamera = canvas.worldCamera;
             _previousCameraEnabled = _previousCanvasCamera != null && _previousCanvasCamera.enabled;
+            _previousCanvasSortingOrder = canvas.sortingOrder;
             if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
             _worldSelection?.Close();
             if (_previousCanvasCamera != null && _previousCanvasCamera != camera) _previousCanvasCamera.enabled = false;
             canvas.worldCamera = camera;
+            canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, _platformerCanvasSortingOrder);
             _verdantCourse.Bind(this);
             _verdantCourse.gameObject.SetActive(true);
             if (_verdantCourse.TryRestoreSavedLocation()) return;
@@ -45,7 +49,11 @@ namespace Aevareth.UI
         private void ClosePlatformerCourse()
         {
             if (_verdantCourse != null && _verdantCourse.gameObject.activeSelf) _verdantCourse.gameObject.SetActive(false);
-            if (_platformerCanvas != null) _platformerCanvas.worldCamera = _previousCanvasCamera;
+            if (_platformerCanvas != null)
+            {
+                _platformerCanvas.worldCamera = _previousCanvasCamera;
+                _platformerCanvas.sortingOrder = _previousCanvasSortingOrder;
+            }
             if (_previousCanvasCamera != null) _previousCanvasCamera.enabled = _previousCameraEnabled;
             _platformerCanvas = null;
             _previousCanvasCamera = null;

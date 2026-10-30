@@ -26,12 +26,15 @@ namespace Aevareth.Tests.PlayMode
             string saved = System.IO.File.ReadAllText(WorldPath);
             var canvas = screen.GetComponent<Canvas>();
             var originalCamera = canvas.worldCamera;
+            int originalSortingOrder = canvas.sortingOrder;
 
             yield return Click(FindButton("FieldWalkButton"));
             var course = SceneComponent<PlatformerAdventureView>();
             Assert.That(course.gameObject.activeInHierarchy, Is.True);
             Assert.That(screen.IsFieldOpen, Is.False);
             Assert.That(canvas.worldCamera, Is.EqualTo(course.GetComponentInChildren<Camera>()));
+            int highestScenery = course.GetComponentsInChildren<SpriteRenderer>().Max(renderer => renderer.sortingOrder);
+            Assert.That(canvas.sortingOrder, Is.GreaterThan(highestScenery), "Story panels must draw above the course scenery.");
             Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo("arrival"));
             Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
             yield return UiAuditRecorder.Capture("verdant-course-open");
@@ -45,6 +48,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsFieldOpen, Is.True);
             Assert.That(course.gameObject.activeInHierarchy, Is.False);
             Assert.That(canvas.worldCamera, Is.EqualTo(originalCamera));
+            Assert.That(canvas.sortingOrder, Is.EqualTo(originalSortingOrder));
             Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo("arrival"));
             Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
             yield return Click(FindButton("FieldWalkButton"));
