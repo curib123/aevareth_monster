@@ -169792,6 +169792,7 @@ MonoBehaviour:
   _gildedSettings: {fileID: 506287803}
   _commerceHost: {fileID: 971408235}
   _verdantCourse: {fileID: 1950403808}
+  _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
   _maps:
   - {fileID: 11400000, guid: 2e4be58827207d14c869e82e99593f9c, type: 2}
@@ -196091,6 +196092,165 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1157701092}
   m_CullTransparentMesh: 1
+--- !u!114 &1158095096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950403809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 972b7c37cd534ca0865e94e6567ad8eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPresentation
+  _owner: {fileID: 971408229}
+  _player: {fileID: 1950403857}
+  _actors:
+  - Visual: {fileID: 1950403856}
+    Trigger: {fileID: 1950403855}
+    WorldId: verdant-reach
+    LocationId: keeper
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 1950403854}
+    Trigger: {fileID: 1950403853}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-witness
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 1950403852}
+    Trigger: {fileID: 1950403851}
+    WorldId: verdant-reach
+    LocationId: adv-route-a
+    AlternativeLocationId: adv-route-b
+    Identity: lira
+  - Visual: {fileID: 1950403850}
+    Trigger: {fileID: 1950403849}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-witness
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 1950403848}
+    Trigger: {fileID: 1950403847}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-witness
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 1950403846}
+    Trigger: {fileID: 1950403845}
+    WorldId: verdant-reach
+    LocationId: lorekeeper
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 1950403844}
+    Trigger: {fileID: 1950403843}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-trial-a
+    AlternativeLocationId:
+    Identity: practical-keeper
+  - Visual: {fileID: 1950403842}
+    Trigger: {fileID: 1950403841}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-trial-b
+    AlternativeLocationId:
+    Identity: neighbor-witness
+  - Visual: {fileID: 1950403840}
+    Trigger: {fileID: 1950403839}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-trial-a-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403838}
+    Trigger: {fileID: 1950403837}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-trial-b-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403836}
+    Trigger: {fileID: 1950403835}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-trial-a
+    AlternativeLocationId:
+    Identity: practical-keeper
+  - Visual: {fileID: 1950403834}
+    Trigger: {fileID: 1950403833}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-trial-b
+    AlternativeLocationId:
+    Identity: neighbor-witness
+  - Visual: {fileID: 1950403832}
+    Trigger: {fileID: 1950403831}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-trial-a-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403830}
+    Trigger: {fileID: 1950403829}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-trial-b-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403828}
+    Trigger: {fileID: 1950403827}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-trial-a
+    AlternativeLocationId:
+    Identity: practical-keeper
+  - Visual: {fileID: 1950403826}
+    Trigger: {fileID: 1950403825}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-trial-b
+    AlternativeLocationId:
+    Identity: neighbor-witness
+  - Visual: {fileID: 1950403824}
+    Trigger: {fileID: 1950403823}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-trial-a-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403822}
+    Trigger: {fileID: 1950403821}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-trial-b-camp
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 1950403820}
+    Trigger: {fileID: 1950403819}
+    WorldId: verdant-reach
+    LocationId: sentinel
+    AlternativeLocationId:
+    Identity: sentinel
+  - Visual: {fileID: 1950403818}
+    Trigger: {fileID: 1950403817}
+    WorldId: verdant-reach
+    LocationId: wild-meadow
+    AlternativeLocationId:
+    Identity:
+  - Visual: {fileID: 1950403816}
+    Trigger: {fileID: 1950403815}
+    WorldId: verdant-reach
+    LocationId: wild-canopy
+    AlternativeLocationId:
+    Identity:
+  - Visual: {fileID: 1950403814}
+    Trigger: {fileID: 1950403813}
+    WorldId: verdant-reach
+    LocationId: wild-ruins
+    AlternativeLocationId:
+    Identity:
+  - Visual: {fileID: 1950403812}
+    Trigger: {fileID: 1950403819}
+    WorldId: verdant-reach
+    LocationId: sentinel
+    AlternativeLocationId:
+    Identity:
+  - Visual: {fileID: 1950403811}
+    Trigger: {fileID: 1950403810}
+    WorldId: verdant-reach
+    LocationId: guardian
+    AlternativeLocationId:
+    Identity:
 --- !u!1 &1158640964
 GameObject:
   m_ObjectHideFlags: 0
@@ -342710,19 +342870,267 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4113046731608586405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1158095096}
   m_SourcePrefab: {fileID: 100100000, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
 --- !u!114 &1950403808 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
   m_PrefabInstance: {fileID: 1950403807}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1950403809}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3289681e8cba43e9b7bfece0c9d8b296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerAdventureView
+--- !u!1 &1950403809 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4113046731608586405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403810 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1506269194305210047, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403811 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6040124011112767074, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403812 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 392050733959702122, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403813 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3879203192772322534, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403814 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 296312733618233417, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403815 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 169734708015585032, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403816 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8694218086465164324, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403817 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2849569056149987703, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403818 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2811583304436346156, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403819 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 626428465430168784, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5055175581207936629, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403821 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5945137160133319876, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403822 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 315075365568116885, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403823 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3953414892746929708, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403824 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4885866085656480270, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403825 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8506314510027624315, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2809129531173375551, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403827 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6985747392431430205, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403828 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5880954760133036993, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403829 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 559310035746315443, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5950418544825108810, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403831 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1678227299799740599, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403832 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2274008599621883675, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403833 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4146354022398751547, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403834 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4193164506951964563, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403835 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6311623728588922548, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403836 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1245082725224948698, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403837 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2399309052341858918, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403838 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2689916393198899793, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403839 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7260186748304605099, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403840 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 604852406298771451, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403841 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 904614465012402625, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403842 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2019780881129260330, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403843 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4132819046543953475, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403844 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3192683556481964297, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403845 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3961776397156113024, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403846 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 324655869260452067, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403847 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5285612190053714086, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403848 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8971111811733146204, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403849 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3053733623627327247, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403850 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2288824569414202803, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403851 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5356743111660396969, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403852 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1979624576280123781, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403853 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8674822148923279679, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403854 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7244033101347855325, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1950403855 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7163634398010274513, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1950403856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5877785205819583185, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1950403857 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2057687510611299088, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1950626865
 GameObject:
   m_ObjectHideFlags: 0

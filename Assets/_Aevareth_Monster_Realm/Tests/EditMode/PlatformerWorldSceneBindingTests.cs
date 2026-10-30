@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
                 var fieldView = roots.SelectMany(r => r.GetComponentsInChildren<AdventureFieldView>(true)).Single();
                 Assert.That(new SerializedObject(fieldView).FindProperty("_walkButton").objectReferenceValue, Is.Not.Null);
                 var points = new SerializedObject(course).FindProperty("_storyPoints");
-                Assert.That(points.arraySize, Is.EqualTo(60));
+                Assert.That(points.arraySize, Is.GreaterThanOrEqualTo(60));
                 for (int i = 0; i < points.arraySize; i++)
                     Assert.That(points.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
             }

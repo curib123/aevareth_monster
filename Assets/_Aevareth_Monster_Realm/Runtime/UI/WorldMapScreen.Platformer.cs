@@ -70,6 +70,25 @@ namespace Aevareth.UI
         public bool CanProcessPlatformerStory => _session != null && _currentMap != null && !_isLoading &&
             !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);
 
+        public WorldProgress PlatformerProgress => _session?.Progress;
+
+        public bool TryGetPlatformerActorState(string worldId, string locationId, out bool visible, out bool triggerNeeded)
+        {
+            visible = triggerNeeded = false;
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
+            var node = FindNode(locationId);
+            if (node == null) return false;
+            var activity = _session.GetAdventureActivity(_currentMap, node);
+            bool camp = activity?.Kind == AdventureKind.Camp;
+            bool available = _session.Progress.HasCompleted(worldId, node.Id) || _session.IsUnlocked(_currentMap, node);
+            visible = available && (camp || (node.Trigger == NodeTrigger.Wild
+                ? _session.HasNodeEvent(_currentMap, node)
+                : ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node)));
+            triggerNeeded = camp || node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Portal ||
+                !_session.Progress.HasCompleted(worldId, node.Id) || visible;
+            return true;
+        }
+
         public bool TryGetPlatformerLocation(out string worldId, out string locationId)
         {
             worldId = _currentMap != null ? _currentMap.Id : null;
