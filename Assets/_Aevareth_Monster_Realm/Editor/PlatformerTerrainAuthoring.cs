@@ -9,7 +9,7 @@ namespace Aevareth.Editor
     /// <summary>Authors the reusable Verdant platform without modifying open scenes.</summary>
     public static class PlatformerTerrainAuthoring
     {
-        private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/verdant-reach-platform.png";
+        private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Verdant Reach/verdant-reach-platform.png";
         private const string PrefabPath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantPlatform.prefab";
 
         [MenuItem("Tools/Aevareth/Author Verdant Platform Prefab")]

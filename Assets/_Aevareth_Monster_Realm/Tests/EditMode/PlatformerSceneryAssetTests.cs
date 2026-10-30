@@ -10,7 +10,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("verdant-reach-canopy", true)]
         public void SceneryImportsAsMobileSizedSprites(string name, bool transparent)
         {
-            string path = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + name + ".png";
+            string path = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Verdant Reach/" + name + ".png";
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
             Assert.That(sprite, Is.Not.Null, "The authored parallax layer must be usable by a SpriteRenderer.");
             Assert.That(sprite.rect.width, Is.EqualTo(sprite.texture.width));

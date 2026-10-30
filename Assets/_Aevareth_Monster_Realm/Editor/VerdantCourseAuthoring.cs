@@ -26,8 +26,8 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("The course already exists; edit it in the Inspector.");
             var playerAsset = Required<GameObject>("Prefabs/PlatformerPlayer.prefab");
             var platformAsset = Required<GameObject>("Prefabs/VerdantPlatform.prefab");
-            var distant = Required<Sprite>("Art/Worlds/Platformer/verdant-reach-distant.png");
-            var canopy = Required<Sprite>("Art/Worlds/Platformer/verdant-reach-canopy.png");
+            var distant = Required<Sprite>("Art/Worlds/Platformer/Verdant Reach/verdant-reach-distant.png");
+            var canopy = Required<Sprite>("Art/Worlds/Platformer/Verdant Reach/verdant-reach-canopy.png");
             var buttonArt = Required<Sprite>("Art/UI/Generated/Buttons/button_round.png");
 
             var preview = EditorSceneManager.NewPreviewScene();
@@ -269,7 +269,7 @@ namespace Aevareth.Editor
 
         private static void CreateFernbrook(GameObject course, Rigidbody2D body, float ground)
         {
-            const string path = Root + "Art/Worlds/Platformer/fernbrook-waymarker.png";
+            const string path = Root + "Art/Worlds/Platformer/Verdant Reach/fernbrook-waymarker.png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The Fernbrook waymarker is missing.");
             if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
@@ -326,7 +326,7 @@ namespace Aevareth.Editor
 
         private static void CreateRangerEvidence(GameObject course, Rigidbody2D body, float ground)
         {
-            const string path = Root + "Art/Worlds/Platformer/ranger-evidence-slates.png";
+            const string path = Root + "Art/Worlds/Platformer/Verdant Reach/ranger-evidence-slates.png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The ranger evidence slates are missing.");
             if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
@@ -390,7 +390,7 @@ namespace Aevareth.Editor
                 next.transform.SetParent(course.transform, false);
                 next.transform.localPosition = new Vector3(i * 9.5f, 0f, 0f);
             }
-            const string path = Root + "Art/Worlds/Platformer/ranger-signal-post.png";
+            const string path = Root + "Art/Worlds/Platformer/Verdant Reach/ranger-signal-post.png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The ranger signal post is missing.");
             if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
@@ -564,7 +564,7 @@ namespace Aevareth.Editor
 
         private static Sprite ImportWorldDecoration(string file)
         {
-            string path = Root + "Art/Worlds/Platformer/" + file;
+            string path = Root + "Art/Worlds/Platformer/Verdant Reach/" + file;
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The world decoration is missing: " + file);
             if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
