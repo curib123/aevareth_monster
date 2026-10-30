@@ -60,12 +60,14 @@ namespace Aevareth.Editor
             AssetDatabase.ImportAsset(path);
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("Cannot import directional avatar atlas: " + path);
-            bool changed = importer.textureType != TextureImporterType.Default || importer.mipmapEnabled ||
+            bool compatibleType = importer.textureType == TextureImporterType.Default ||
+                importer.textureType == TextureImporterType.Sprite && importer.spriteImportMode == SpriteImportMode.Multiple;
+            bool changed = !compatibleType || importer.mipmapEnabled ||
                 importer.isReadable || !importer.alphaIsTransparency || importer.maxTextureSize != 2048 ||
                 importer.textureCompression != TextureImporterCompression.Uncompressed || importer.filterMode != FilterMode.Bilinear;
             if (changed)
             {
-                importer.textureType = TextureImporterType.Default;
+                if (!compatibleType) importer.textureType = TextureImporterType.Default;
                 importer.mipmapEnabled = false;
                 importer.isReadable = false;
                 importer.alphaIsTransparency = true;

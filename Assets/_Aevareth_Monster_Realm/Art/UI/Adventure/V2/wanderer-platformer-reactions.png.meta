@@ -1,0 +1,1490 @@
+fileFormatVersion: 2
+guid: 0b227f2aace848d40a01cb02578eebca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4810887341358204944
+    second: wanderer-platformer-reactions_0
+  - first:
+      213: 7310785919908802062
+    second: wanderer-platformer-reactions_1
+  - first:
+      213: -3978254566182046200
+    second: wanderer-platformer-reactions_2
+  - first:
+      213: -2298060398617379149
+    second: wanderer-platformer-reactions_3
+  - first:
+      213: -1841987413209240805
+    second: wanderer-platformer-reactions_4
+  - first:
+      213: -3569302377094607201
+    second: wanderer-platformer-reactions_5
+  - first:
+      213: 8954105923224444028
+    second: wanderer-platformer-reactions_6
+  - first:
+      213: 2602212019551900434
+    second: wanderer-platformer-reactions_7
+  - first:
+      213: -8033379014222020179
+    second: wanderer-platformer-reactions_8
+  - first:
+      213: -8978037617113722875
+    second: wanderer-platformer-reactions_9
+  - first:
+      213: 8312641318282512079
+    second: wanderer-platformer-reactions_10
+  - first:
+      213: -6234402616791455940
+    second: wanderer-platformer-reactions_11
+  - first:
+      213: -7262406129852785078
+    second: wanderer-platformer-reactions_12
+  - first:
+      213: 3963353911432548117
+    second: wanderer-platformer-reactions_13
+  - first:
+      213: 1246402526176979351
+    second: wanderer-platformer-reactions_14
+  - first:
+      213: -8201988641195671237
+    second: wanderer-platformer-reactions_15
+  - first:
+      213: 7965551831342420795
+    second: wanderer-platformer-reactions_16
+  - first:
+      213: -786662333616897036
+    second: wanderer-platformer-reactions_17
+  - first:
+      213: 6925841762253619264
+    second: wanderer-platformer-reactions_18
+  - first:
+      213: 24125961766501912
+    second: wanderer-platformer-reactions_19
+  - first:
+      213: -5541914510217857770
+    second: wanderer-platformer-reactions_20
+  - first:
+      213: 6776156899797025550
+    second: wanderer-platformer-reactions_21
+  - first:
+      213: -7474556358875613740
+    second: wanderer-platformer-reactions_22
+  - first:
+      213: -351177345212402456
+    second: wanderer-platformer-reactions_23
+  - first:
+      213: 6777432915799691282
+    second: wanderer-platformer-reactions_24
+  - first:
+      213: -5221395850124365673
+    second: wanderer-platformer-reactions_25
+  - first:
+      213: -1843420045043863222
+    second: wanderer-platformer-reactions_26
+  - first:
+      213: 2427793189158325022
+    second: wanderer-platformer-reactions_27
+  - first:
+      213: 6712118107133853319
+    second: wanderer-platformer-reactions_28
+  - first:
+      213: -1836803080450690603
+    second: wanderer-platformer-reactions_29
+  - first:
+      213: -4971692293846978588
+    second: wanderer-platformer-reactions_30
+  - first:
+      213: 1858568983288563265
+    second: wanderer-platformer-reactions_31
+  - first:
+      213: 131584168844903702
+    second: wanderer-platformer-reactions_32
+  - first:
+      213: 8363010389502046910
+    second: wanderer-platformer-reactions_33
+  - first:
+      213: 7062032686114005911
+    second: wanderer-platformer-reactions_34
+  - first:
+      213: -720396570029373112
+    second: wanderer-platformer-reactions_35
+  - first:
+      213: -1791271460060906915
+    second: wanderer-platformer-reactions_36
+  - first:
+      213: 7690862334715602845
+    second: wanderer-platformer-reactions_37
+  - first:
+      213: 6050790425328113015
+    second: wanderer-platformer-reactions_38
+  - first:
+      213: 6936363290561099579
+    second: wanderer-platformer-reactions_39
+  - first:
+      213: -7696891936725307760
+    second: wanderer-platformer-reactions_40
+  - first:
+      213: 1586714920014521834
+    second: wanderer-platformer-reactions_41
+  - first:
+      213: 2329765573523190209
+    second: wanderer-platformer-reactions_42
+  - first:
+      213: -1253478075907815779
+    second: wanderer-platformer-reactions_43
+  - first:
+      213: -3830318885936384354
+    second: wanderer-platformer-reactions_44
+  - first:
+      213: 5974208650760952790
+    second: wanderer-platformer-reactions_45
+  - first:
+      213: -9043046544832586636
+    second: wanderer-platformer-reactions_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 260
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 500
+        height: 491
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7bbe3c37b4c3db0800000000000000
+      internalID: -4810887341358204944
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_1
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 927
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e67195f01257560800000000000000
+      internalID: 7310785919908802062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_2
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 929
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806b4acbc866ac8c0800000000000000
+      internalID: -3978254566182046200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_3
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 917
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3beb40c3e36ab10e0800000000000000
+      internalID: -2298060398617379149
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 943
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b2ceaf432ff66e0800000000000000
+      internalID: -1841987413209240805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_5
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 958
+        width: 63
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e8155266a477ec0800000000000000
+      internalID: -3569302377094607201
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_6
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 951
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c930375ef534c70800000000000000
+      internalID: 8954105923224444028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_7
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 934
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21394af6b0aec1420800000000000000
+      internalID: 2602212019551900434
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_8
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 493
+        width: 549
+        height: 516
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da108376954b38090800000000000000
+      internalID: -8033379014222020179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_9
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 918
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50097dbda5a976380800000000000000
+      internalID: -8978037617113722875
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_10
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 911
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6c6799c3f6c5370800000000000000
+      internalID: 8312641318282512079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_11
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 531
+        width: 415
+        height: 471
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37216fe9d3fa79a0800000000000000
+      internalID: -6234402616791455940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_12
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 927
+        width: 55
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e518f4a10c63b90800000000000000
+      internalID: -7262406129852785078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_13
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 893
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f871a3269a00730800000000000000
+      internalID: 3963353911432548117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_14
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 875
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799adeb6e7c1c4110800000000000000
+      internalID: 1246402526176979351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_15
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 861
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b314ebd69ceac2e80800000000000000
+      internalID: -8201988641195671237
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_16
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 831
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b339023ff235b8e60800000000000000
+      internalID: 7965551831342420795
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_17
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 799
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3c59686c63515f0800000000000000
+      internalID: -786662333616897036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_18
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 775
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04041b953688d1060800000000000000
+      internalID: 6925841762253619264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_19
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 783
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ef4f43f66b55000800000000000000
+      internalID: 24125961766501912
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_20
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 625
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615b1e28d1a2713b0800000000000000
+      internalID: -5541914510217857770
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_21
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 653
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03c6ba7cceb90e50800000000000000
+      internalID: 6776156899797025550
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_22
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 643
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5f49fe79a054890800000000000000
+      internalID: -7474556358875613740
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_23
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 644
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4337da01e502bf0800000000000000
+      internalID: -351177345212402456
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_24
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 623
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210d74b14574e0e50800000000000000
+      internalID: 6777432915799691282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_25
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 615
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79073a17320e987b0800000000000000
+      internalID: -5221395850124365673
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_26
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 577
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4173536c3bda66e0800000000000000
+      internalID: -1843420045043863222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_27
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 481
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b05e3ea0141b120800000000000000
+      internalID: 2427793189158325022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_28
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 493
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e3e2a2bdb362d50800000000000000
+      internalID: 6712118107133853319
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_29
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 479
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1b463845d5286e0800000000000000
+      internalID: -1836803080450690603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_30
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 495
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef24bc2330010bb0800000000000000
+      internalID: -4971692293846978588
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_31
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 15
+        width: 517
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1464977a4a6fac910800000000000000
+      internalID: 1858568983288563265
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_32
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 461
+        width: 129
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615c01aba1b73d100800000000000000
+      internalID: 131584168844903702
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_33
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 25
+        width: 451
+        height: 485
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2bb2fd3a16f0470800000000000000
+      internalID: 8363010389502046910
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_34
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 487
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793e500df41610260800000000000000
+      internalID: 7062032686114005911
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 511
+        height: 465
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8494df9e223a006f0800000000000000
+      internalID: -720396570029373112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_36
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 443
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a36cef8102427e0800000000000000
+      internalID: -1791271460060906915
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_37
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 371
+        width: 70
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97a725ab8e6bba60800000000000000
+      internalID: 7690862334715602845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_38
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 418
+        width: 41
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775540855d9b8f350800000000000000
+      internalID: 6050790425328113015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_39
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 351
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3734fe89a9e24060800000000000000
+      internalID: 6936363290561099579
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_40
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 378
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e6bec30952f2590800000000000000
+      internalID: -7696891936725307760
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_41
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 358
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5274f10d4250610800000000000000
+      internalID: 1586714920014521834
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_42
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 193
+        width: 37
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1b8cb027df45020800000000000000
+      internalID: 2329765573523190209
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_43
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 259
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9646c7c450ca9ee0800000000000000
+      internalID: -1253478075907815779
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_44
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 218
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96ba436449f7dac0800000000000000
+      internalID: -3830318885936384354
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_45
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 151
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db1caa7d17a8e250800000000000000
+      internalID: 5974208650760952790
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-platformer-reactions_46
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c1eef5415a08280800000000000000
+      internalID: -9043046544832586636
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Anticipation
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 516
+        width: 408
+        height: 411
+      alignment: 9
+      pivot: {x: 0.5183824, y: 0.00486618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f465ddb216659474f84fe094a70cfc7e
+      internalID: 1175165835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Rise
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 516
+        width: 396
+        height: 491
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.00407332}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 537d7885df974ef4daa7d3d9455adae8
+      internalID: -1521904919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Fall
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 536
+        width: 383
+        height: 446
+      alignment: 9
+      pivot: {x: 0.80287206, y: 0.004484305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79492b9919623a846ad2c231805bf8b8
+      internalID: 1895619788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Landing
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 44
+        width: 448
+        height: 418
+      alignment: 9
+      pivot: {x: 0.63616073, y: 0.004784689}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 515e9c100246bd44ab5b0f58db0203c5
+      internalID: -1142857178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_BumpWall
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 34
+        width: 439
+        height: 462
+      alignment: 9
+      pivot: {x: 0.7665148, y: 0.0043290043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f0dfc6a29ebe34ebd7ce4ce3b2d816
+      internalID: 1112479137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_BumpCeiling
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 67
+        width: 389
+        height: 433
+      alignment: 9
+      pivot: {x: 0.6748072, y: 0.0046189376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47a48c08ed96df949a58a4b2b15b2d30
+      internalID: 201881604
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 6a2102dcbc8715743a56f760b7106905
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Platformer_Anticipation: 1175165835
+      Platformer_BumpCeiling: 201881604
+      Platformer_BumpWall: 1112479137
+      Platformer_Fall: 1895619788
+      Platformer_Landing: -1142857178
+      Platformer_Rise: -1521904919
+      wanderer-platformer-reactions_0: -4810887341358204944
+      wanderer-platformer-reactions_1: 7310785919908802062
+      wanderer-platformer-reactions_10: 8312641318282512079
+      wanderer-platformer-reactions_11: -6234402616791455940
+      wanderer-platformer-reactions_12: -7262406129852785078
+      wanderer-platformer-reactions_13: 3963353911432548117
+      wanderer-platformer-reactions_14: 1246402526176979351
+      wanderer-platformer-reactions_15: -8201988641195671237
+      wanderer-platformer-reactions_16: 7965551831342420795
+      wanderer-platformer-reactions_17: -786662333616897036
+      wanderer-platformer-reactions_18: 6925841762253619264
+      wanderer-platformer-reactions_19: 24125961766501912
+      wanderer-platformer-reactions_2: -3978254566182046200
+      wanderer-platformer-reactions_20: -5541914510217857770
+      wanderer-platformer-reactions_21: 6776156899797025550
+      wanderer-platformer-reactions_22: -7474556358875613740
+      wanderer-platformer-reactions_23: -351177345212402456
+      wanderer-platformer-reactions_24: 6777432915799691282
+      wanderer-platformer-reactions_25: -5221395850124365673
+      wanderer-platformer-reactions_26: -1843420045043863222
+      wanderer-platformer-reactions_27: 2427793189158325022
+      wanderer-platformer-reactions_28: 6712118107133853319
+      wanderer-platformer-reactions_29: -1836803080450690603
+      wanderer-platformer-reactions_3: -2298060398617379149
+      wanderer-platformer-reactions_30: -4971692293846978588
+      wanderer-platformer-reactions_31: 1858568983288563265
+      wanderer-platformer-reactions_32: 131584168844903702
+      wanderer-platformer-reactions_33: 8363010389502046910
+      wanderer-platformer-reactions_34: 7062032686114005911
+      wanderer-platformer-reactions_35: -720396570029373112
+      wanderer-platformer-reactions_36: -1791271460060906915
+      wanderer-platformer-reactions_37: 7690862334715602845
+      wanderer-platformer-reactions_38: 6050790425328113015
+      wanderer-platformer-reactions_39: 6936363290561099579
+      wanderer-platformer-reactions_4: -1841987413209240805
+      wanderer-platformer-reactions_40: -7696891936725307760
+      wanderer-platformer-reactions_41: 1586714920014521834
+      wanderer-platformer-reactions_42: 2329765573523190209
+      wanderer-platformer-reactions_43: -1253478075907815779
+      wanderer-platformer-reactions_44: -3830318885936384354
+      wanderer-platformer-reactions_45: 5974208650760952790
+      wanderer-platformer-reactions_46: -9043046544832586636
+      wanderer-platformer-reactions_5: -3569302377094607201
+      wanderer-platformer-reactions_6: 8954105923224444028
+      wanderer-platformer-reactions_7: 2602212019551900434
+      wanderer-platformer-reactions_8: -8033379014222020179
+      wanderer-platformer-reactions_9: -8978037617113722875
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
