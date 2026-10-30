@@ -89,9 +89,9 @@ namespace Aevareth.Tests.EditMode
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints"})
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
-                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterTabButtons",3),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
+                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
                     var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
                     for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
@@ -159,6 +159,22 @@ namespace Aevareth.Tests.EditMode
             Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
             Find("CodexSkill_fire-ember-shot").GetComponent<Button>().onClick.Invoke();
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+        [Test] public void GrowthSaveFailureDoesNotSpendPoints()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            var session=new WorldSession(_path);
+            _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
+            Find("Monster Growth Tab").GetComponent<Button>().onClick.Invoke();
+            File.Delete(_path);Directory.CreateDirectory(_path);
+            try
+            {
+                Find("Monster Allocate Offence").GetComponent<Button>().onClick.Invoke();
+                Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.Zero);
+                Assert.That(Find("Monster Growth Points").GetComponent<Text>().text,Is.EqualTo(session.LastError));
+                Assert.That(session.LastError,Is.Not.Empty);
+            }
+            finally {Directory.Delete(_path);}
         }
         [Test] public void SharedDetailsKeepPortraitActionsAndInformationInSeparateReadingBands()
         {

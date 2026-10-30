@@ -70,6 +70,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(first.yMax,Is.LessThanOrEqualTo(scroll.viewport.rect.yMax+2),"The first archive line must not be clipped when scrolled to the top.");
             Assert.That(first.Overlaps(scroll.viewport.rect),Is.True);
         }
+        [TestCase(360,640)][TestCase(1080,2400)]
+        public void MonsterGrowthControlsRemainInsideThePortraitFrame(int width,int height)
+        {
+            Home(width,height);var codex=Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(),"_codexView");
+            codex.OpenDetail(Session(),"leafkit","leafkit",null);
+            typeof(MonsterCodexView).GetMethod("ShowMonsterTab",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(codex,new object[]{2});
+            codex.ApplyLayout();Canvas.ForceUpdateCanvases();
+            var frame=codex.Frame;
+            foreach(var button in Read<Button[]>(codex,"_monsterGrowthButtons"))
+            {
+                var bounds=RelativeRect(frame,(RectTransform)button.transform);
+                Assert.That(frame.rect.Contains(bounds.min)&&frame.rect.Contains(bounds.max),Is.True,button.name);
+                Assert.That(bounds.width,Is.GreaterThan(0));Assert.That(bounds.height,Is.GreaterThan(0));
+            }
+        }
         [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
         public void ShopCategoryAndQuantityControlsChangeStateWithoutPurchasing(int width,int height)
         {

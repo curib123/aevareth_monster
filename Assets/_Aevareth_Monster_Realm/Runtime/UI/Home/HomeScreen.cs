@@ -122,7 +122,6 @@ namespace Aevareth.UI
             if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.Scroll.StopMovement();
             _codexView.Open(root.World,root.Profile.StarterId,()=>
             {
-                RefreshParty();
                 SetControlsInteractable(!_isLoading);
                 if (TryGetComponent<SanctuaryScreen>(out var currentFarm)) currentFarm.RefreshInputState();
                 if(isActiveAndEnabled&&EventSystem.current!=null&&_codexButton!=null)
@@ -147,7 +146,6 @@ namespace Aevareth.UI
             SetControlsInteractable(false);
             _codexView.OpenDetail(root.World,root.Profile.StarterId,monsterId,()=>
             {
-                RefreshParty();
                 RefreshPresentationModalState();
                 if(isActiveAndEnabled&&EventSystem.current!=null&&_monsterDetailsFocus!=null&&_monsterDetailsFocus.activeInHierarchy)EventSystem.current.SetSelectedGameObject(_monsterDetailsFocus);
             },OpenMonsterTraining);

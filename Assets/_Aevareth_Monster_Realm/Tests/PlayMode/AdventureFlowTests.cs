@@ -886,12 +886,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentHomeCard("flampio").gameObject.activeInHierarchy,Is.True);
             yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
             Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen,Is.True);
-            yield return Click(FindButton("CodexTrainButton"));
-            Assert.That(home.CollectionView.TrainingView.IsOpen&&home.IsCollectionOpen,Is.True);
-            Assert.That(home.CollectionView.IsOpen,Is.False,"The supported detail route opens Growth directly above the inline collection.");
+            yield return Click(FindButton("Monster Growth Tab"));
+            Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen&&home.IsCollectionOpen,Is.True);
+            Assert.That(home.CollectionView.IsOpen,Is.False,"Growth remains inside the shared monster view.");
             Assert.That(FindButton("ExploreButton",false).interactable,Is.False);
             Assert.That(CurrentHomeCard("flampio").GetComponent<Button>().interactable,Is.False);
-            yield return Click(FindButton("CloseCompanionTrainingButton"));
+            yield return Click(FindButton("CodexDetailBack"));
             Assert.That(home.IsCollectionOpen,Is.False);Assert.That(FindButton("ExploreButton").interactable,Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CurrentVisibleUi<Button>("Companion Nameplate").gameObject));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
@@ -992,8 +992,8 @@ namespace Aevareth.Tests.PlayMode
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath);
             AssertRetiredUiUnavailable("CompanionsButton");yield return Click(CurrentVisibleUi<Button>("Companion Nameplate"));
             Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen,Is.True);
-            yield return Click(FindButton("CodexTrainButton"));
-            Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
+            yield return Click(FindButton("Monster Growth Tab"));
+            Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CurrentVisibleUi<Button>("Companion Nameplate").gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(SceneComponent<HomeHubScreen>().IsSanctuary,Is.False);
@@ -1105,7 +1105,7 @@ namespace Aevareth.Tests.PlayMode
             var last=cards.Last();var row=(RectTransform)last.transform;Vector3 center=scroll.viewport.InverseTransformPoint(row.TransformPoint(row.rect.center));
             Assert.That(scroll.viewport.rect.Contains(center),Is.True,"Directional focus reveals the last owned companion.");
             yield return PressCollectionKey(Key.Enter);Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId,Is.EqualTo(last.Monster.Id));
-            yield return Click(last.DetailsButton);yield return Click(FindButton("CodexTrainButton"));Assert.That(SceneComponent<HomeScreen>().CollectionView.TrainingView.IsOpen,Is.True);
+            yield return Click(last.DetailsButton);yield return Click(FindButton("Monster Growth Tab"));Assert.That(SceneComponent<MonsterCodexView>().IsDetailOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(last.DetailsButton.gameObject));Assert.That(FindButton("ExploreButton").interactable,Is.True);
         }

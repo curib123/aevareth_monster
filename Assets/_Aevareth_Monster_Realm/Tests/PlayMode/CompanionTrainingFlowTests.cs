@@ -147,7 +147,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)
         {
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId);EventSystem.current.SetSelectedGameObject(card.gameObject);yield return null;yield return null;
-            yield return Click(card.DetailsButton);yield return Click(Find<Button>("CodexTrainButton"));Assert.That(collection.TrainingView.IsOpen,Is.True);yield return UiAuditRecorder.Capture("training-growth");
+            yield return Click(card.DetailsButton);Object.FindAnyObjectByType<MonsterCodexView>().Close();Object.FindAnyObjectByType<HomeScreen>().OpenMonsterTraining(TraineeId);yield return null;Assert.That(collection.TrainingView.IsOpen,Is.True);yield return UiAuditRecorder.Capture("training-growth");
         }
         private static Button TrainingButton(CompanionCollectionView collection)=>Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId).DetailsButton;
         private static void AssertRetiredTrainingRoutes()
