@@ -431,9 +431,9 @@ namespace Aevareth.Adventure
                 else
                     score = Math.Min(600, Damage(_enemy, _player, skill, false)) + (skill.UnlockLevel >= 40 ? 20 : 0);
                 int hit=IsDamaging(skill)?Damage(_enemy,_player,skill,false):0;
-                if(hit>=_player.Hp+_player.Shield)score=2000+Math.Min(hit,500);
+                if(hit>=(long)_player.Hp+_player.Shield)score=2000+Math.Min(hit,500);
                 else if(Strategy==EnemyStrategy.Aggressive&&IsDamaging(skill))score+=180;
-                else if(Strategy==EnemyStrategy.Guardian&&skill.Kind==SkillKind.Shield&&_enemy.Shield==0&&_enemy.Hp<EnemyMaxHp*3/4)score+=550;
+                else if(Strategy==EnemyStrategy.Guardian&&skill.Kind==SkillKind.Shield&&_enemy.Shield==0&&_enemy.Hp<(long)EnemyMaxHp*3/4)score+=550;
                 else if(Strategy==EnemyStrategy.Controller&&skill.Kind==SkillKind.Debuff&&skill.Status!=StatusKind.None&&_player.StatusTurns[(int)skill.Status]==0)score+=400;
                 else if(Strategy==EnemyStrategy.Adaptive)
                 {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
 using UnityEngine;
@@ -301,6 +302,49 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo((int)(((long)int.MaxValue / 20L * 90L + 50L) / 100L)));
             Assert.That(battle.EnemyHp, Is.GreaterThan(0));
         }
+
+        [Test]
+        public void SaturatedGuardianHealthStillProtectsItsRecoveryBelowThreeQuarters()
+        {
+            var player = Monster(MapElement.Grass, 100000, 1);
+            var enemy = Monster(MapElement.Grass, int.MaxValue, 10);
+            var battle = new BattleState(player, enemy, false, 0, 1, 1,
+                enemyStats: new MonsterStats(int.MaxValue, 10, 0, 0), strategy: EnemyStrategy.Guardian,
+                enemyEquipment: BattleSkills.ForElement(MapElement.Grass));
+            BattleSnapshot saved = Snapshot(battle);
+            saved.enemy.hp = int.MaxValue / 2;
+
+            BattleState resumed = Restore(saved, player, enemy);
+
+            Assert.That(resumed.EnemyIntentSkill.Kind, Is.EqualTo(SkillKind.Shield),
+                "A Guardian at half HP must keep its shield priority even when its maximum HP saturates.");
+        }
+
+        [Test]
+        public void SaturatedCombinedHealthAndShieldDoesNotInventALethalAttack()
+        {
+            var player = Monster(MapElement.Grass, int.MaxValue, 1);
+            var enemy = Monster(MapElement.Grass, 1000, 1);
+            var battle = new BattleState(player, enemy, false, 0, 1, 1,
+                enemyEquipment: BattleSkills.ForElement(MapElement.Grass));
+            BattleSnapshot saved = Snapshot(battle);
+            saved.player.shield = int.MaxValue / 3;
+            saved.player.shieldTurns = 1;
+            saved.turn = 1;
+
+            BattleState resumed = Restore(saved, player, enemy);
+
+            Assert.That(resumed.EnemyIntentSkill.Kind, Is.EqualTo(SkillKind.Buff),
+                "An attack cannot finish a target whose combined HP and shield exceed int.MaxValue.");
+        }
+
+        private static BattleSnapshot Snapshot(BattleState battle) => (BattleSnapshot)typeof(BattleState)
+            .GetMethod("CaptureSnapshot", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(battle, null);
+
+        private static BattleState Restore(BattleSnapshot saved, MonsterDefinition player, MonsterDefinition enemy) =>
+            (BattleState)typeof(BattleState).GetMethod("RestoreSnapshot", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[] { saved, player, enemy,
+                    new MonsterStats(saved.playerStats.hp, saved.playerStats.offence, saved.playerStats.defence, saved.playerStats.critical) });
 
         private MonsterDefinition Monster(MapElement element, int hp, int attack)
         {
