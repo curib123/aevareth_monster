@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 using Aevareth.Adventure;
 using NUnit.Framework;
 using UnityEngine;
@@ -122,6 +123,55 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.HasCompleted("meadow", "guide"), Is.True);
             Assert.That(loaded.HasStoryFlag("guide-met"), Is.True);
             Assert.That(loaded.CurrentMapId, Is.EqualTo("meadow"));
+        }
+
+        [Test, Platform("Win")]
+        public void NodeSaveRetriesATemporaryReplacementLockAndAwardsTheNodeOnce()
+        {
+            MapNodeDefinition treasure = Node("treasure", NodeTrigger.Treasure);
+            treasure.RewardCoins = 17;
+            MapDefinition map = Map("replacement-lock", treasure);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.Save(), Is.True, session.LastError);
+            byte[] previous = File.ReadAllBytes(_savePath);
+
+            using (var reader = new FileStream(_savePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            using (var release = new Timer(_ => reader.Dispose(), null, 200, Timeout.Infinite))
+                Assert.That(session.CompleteNode(map, treasure), Is.True, session.LastError);
+
+            Assert.That(session.Progress.HasCompleted(map.Id, treasure.Id), Is.True);
+            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(17));
+            string[] backups = Directory.GetFiles(_directory, "world-progress.json.backup-*");
+            Assert.That(backups, Has.Length.EqualTo(1), "Replacement retries preserve one original backup.");
+            Assert.That(File.ReadAllBytes(backups[0]), Is.EqualTo(previous));
+            Assert.That(Directory.GetFiles(_directory, "world-progress.json.tmp-*"), Is.Empty);
+            Assert.That(session.CompleteNode(map, treasure), Is.True, session.LastError);
+            Assert.That(session.Progress.Coins, Is.EqualTo(17), "A successful retry cannot award the completed node twice.");
+        }
+
+        [Test, Platform("Win")]
+        public void PersistentReplacementLockKeepsWorldProgressUnpublishedAndCanRetryAfterRelease()
+        {
+            MapNodeDefinition treasure = Node("treasure", NodeTrigger.Treasure);
+            treasure.RewardCoins = 17;
+            MapDefinition map = Map("replacement-lock", treasure);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.Save(), Is.True, session.LastError);
+            WorldProgress original = session.Progress;
+            byte[] previous = File.ReadAllBytes(_savePath);
+
+            using (var reader = new FileStream(_savePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                Assert.That(session.CompleteNode(map, treasure), Is.False);
+                TestContext.WriteLine("WORLD_REPLACE_LOCK error=" + session.LastError);
+                Assert.That(session.Progress, Is.SameAs(original));
+                Assert.That(session.Progress.Coins, Is.Zero);
+                Assert.That(File.ReadAllBytes(_savePath), Is.EqualTo(previous));
+                Assert.That(Directory.GetFiles(_directory, "world-progress.json.tmp-*"), Is.Empty);
+            }
+
+            Assert.That(session.CompleteNode(map, treasure), Is.True, session.LastError);
+            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(17));
         }
 
         [Test]

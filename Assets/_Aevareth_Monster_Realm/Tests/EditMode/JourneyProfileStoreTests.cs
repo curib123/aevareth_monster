@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 using Aevareth.Core;
 using NUnit.Framework;
 
@@ -200,6 +201,47 @@ namespace Aevareth.Tests.EditMode
             Assert.That(previous.StarterId, Is.EqualTo("aquafin"));
             Assert.That(previous.CharacterName, Is.EqualTo("Aelia"));
             Assert.That(previous.CharacterAge, Is.EqualTo(21));
+        }
+
+        [Test, Platform("Win")]
+        public void SavingRetriesATemporaryReplacementLockWithoutLosingThePreviousProfile()
+        {
+            var store = new JourneyProfileStore(_filePath);
+            var original = new JourneyProfile("wayfarer", "aquafin", "Aelia", 21);
+            var updated = new JourneyProfile("wanderer", "flampio", "Bryn", 32);
+            store.Save(original);
+            byte[] previous = File.ReadAllBytes(_filePath);
+
+            using (var reader = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            using (var release = new Timer(_ => reader.Dispose(), null, 200, Timeout.Infinite))
+                Assert.DoesNotThrow(() => store.Save(updated),
+                    "A brief reader that denies replacement must not lose an otherwise valid saved choice.");
+
+            Assert.That(store.Load().CharacterName, Is.EqualTo(updated.CharacterName));
+            string[] backups = Directory.GetFiles(_directory, "profile.json.backup-*");
+            Assert.That(backups, Has.Length.EqualTo(1), "Replacement retries preserve one original backup.");
+            Assert.That(File.ReadAllBytes(backups[0]), Is.EqualTo(previous));
+            Assert.That(Directory.GetFiles(_directory, "profile.json.tmp-*"), Is.Empty);
+        }
+
+        [Test, Platform("Win")]
+        public void PersistentReplacementLockPreservesTheOriginalProfileAndCleansThePendingFile()
+        {
+            var store = new JourneyProfileStore(_filePath);
+            store.Save(new JourneyProfile("wayfarer", "aquafin", "Aelia", 21));
+            byte[] previous = File.ReadAllBytes(_filePath);
+
+            using (var reader = new FileStream(_filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                IOException error = Assert.Throws<IOException>(() => store.Save(new JourneyProfile("wanderer", "flampio", "Bryn", 32)));
+                TestContext.WriteLine("PROFILE_REPLACE_LOCK type=" + error.GetType().Name + "; hresult=0x" + error.HResult.ToString("X8") + "; message=" + error.Message);
+                Assert.That(File.ReadAllBytes(_filePath), Is.EqualTo(previous), "A rejected replacement cannot truncate or remove the saved journey.");
+            }
+
+            string[] backups = Directory.GetFiles(_directory, "profile.json.backup-*");
+            Assert.That(backups, Has.Length.EqualTo(1));
+            Assert.That(File.ReadAllBytes(backups[0]), Is.EqualTo(previous));
+            Assert.That(Directory.GetFiles(_directory, "profile.json.tmp-*"), Is.Empty);
         }
 
         [TestCase("A", 1)]

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Aevareth.Core;
 using UnityEngine;
 
 namespace Aevareth.Adventure
@@ -922,7 +923,7 @@ namespace Aevareth.Adventure
                     File.Copy(_savePath, battleCheckpoint ? _savePath + ".battle-backup" :
                         recoveryCheckpoint ? _savePath + ".recovery-backup" :
                         _savePath + ".backup-" + Guid.NewGuid().ToString("N"), recoveryCheckpoint || battleCheckpoint);
-                    try { File.Replace(temporaryPath, _savePath, null); }
+                    try { JourneyFileReplacement.ReplaceExisting(temporaryPath, _savePath); }
                     catch (PlatformNotSupportedException) { File.Copy(temporaryPath, _savePath, true); }
                 }
                 else

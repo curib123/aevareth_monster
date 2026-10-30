@@ -106,7 +106,7 @@ namespace Aevareth.Core
                     File.Copy(FilePath, backupPath);
                     try
                     {
-                        File.Replace(temporaryPath, FilePath, null);
+                        JourneyFileReplacement.ReplaceExisting(temporaryPath, FilePath);
                     }
                     catch (PlatformNotSupportedException)
                     {
