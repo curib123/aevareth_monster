@@ -224,8 +224,10 @@ namespace Aevareth.Tests.PlayMode
                 var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
                     (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
                     (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 36f, Name: "ranger-route"),
-                    (Height: 960, X: 93f, Name: "willow"), (Height: 960, X: 134f, Name: "fernbrook"),
-                    (Height: 960, X: 144f, Name: "emerald-falls"), (Height: 960, X: 169f, Name: "hollow") };
+                    (Height: 960, X: 79.6f, Name: "first-road-witness"), (Height: 960, X: 102.4f, Name: "willow"),
+                    (Height: 960, X: 144.2f, Name: "fernbrook"), (Height: 960, X: 153.7f, Name: "emerald-falls"),
+                    (Height: 960, X: 178.4f, Name: "hollow"), (Height: 960, X: 273.4f, Name: "shrine"),
+                    (Height: 960, X: 282.9f, Name: "guardian"), (Height: 960, X: 286.7f, Name: "passage") };
                 foreach (var shot in shots)
                 {
                     int height = shot.Height;
@@ -237,7 +239,9 @@ namespace Aevareth.Tests.PlayMode
                         camera.targetTexture = target;
                         camera.aspect = 540f / height;
                         var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-                        body.position = new Vector2(shot.X, body.position.y);
+                        var position = new Vector2(shot.X, body.position.y);
+                        body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
+                        body.position = position;
                         body.linearVelocity = Vector2.zero;
                         Physics2D.SyncTransforms();
                         yield return null;
