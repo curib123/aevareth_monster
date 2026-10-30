@@ -22,11 +22,13 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 6dc6ec7eaf9629d429d5b9b32e95e0be, type: 3}
   - {fileID: -2690792559708188323, guid: f249573c0d399a643b3dbcac7ba9f2c4, type: 3}
   - {fileID: -2690792559708188323, guid: 15302548b9b258749aa351a191549611, type: 3}
+  - {fileID: -2690792559708188323, guid: 4879470c4cc2be340ab03f35f613bf98, type: 3}
   EvolutionBack:
   - {fileID: -4571828015118065507, guid: e6227cf395994d043b30b6578278ab7a, type: 3}
   - {fileID: -4571828015118065507, guid: fc6d76eac5240474dba70be89f711c0b, type: 3}
   - {fileID: -4571828015118065507, guid: 471fc5bdad1bb004eb6cde33782885f1, type: 3}
   - {fileID: -4571828015118065507, guid: b5fd3a051b3cb2543a4a424a6cdfcd5d, type: 3}
+  - {fileID: -4571828015118065507, guid: 1228786660de3184ebe317fc75fbde35, type: 3}
   MaxHp: 78
   Attack: 13
   Defence: 9

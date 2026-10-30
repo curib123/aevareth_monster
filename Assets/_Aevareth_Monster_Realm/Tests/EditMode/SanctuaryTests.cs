@@ -103,7 +103,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Directory.GetDirectories(root).Select(Path.GetFileName), Is.EquivalentTo(production.Select(family => family.id)));
             var stages = production.SelectMany(family => Enumerable.Range(1, family.finalStage)
                 .Select(stage => Path.GetFullPath(root + "/" + family.id + "/stage_" + stage))).ToArray();
-            Assert.That(stages, Has.Length.EqualTo(225));
+            Assert.That(stages, Has.Length.EqualTo(250));
             string[] fronts = Directory.GetFiles(root, "front.png", SearchOption.AllDirectories);
             string[] backs = Directory.GetFiles(root, "back.png", SearchOption.AllDirectories);
             Assert.That(fronts.Select(path => Path.GetFullPath(Path.GetDirectoryName(path))), Is.EquivalentTo(stages));

@@ -1853,6 +1853,56 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: f13950f5d2e85174198a8e37f1f146a8, type: 3}
   - {fileID: -4571828015118065507, guid: ab7f43471fb1eeb4cabce6640cbcdd89, type: 3}
   - {fileID: -2796314236206107100, guid: aca2147bc772c49469ad39eb60f4e819, type: 3}
+  - {fileID: -2690792559708188323, guid: d3dcd3c7be595654396129aa8a0d6324, type: 3}
+  - {fileID: -4571828015118065507, guid: 96871d252b52ec34e9b9f9ff7a2ce6b6, type: 3}
+  - {fileID: -2690792559708188323, guid: f7688c83a089d6148b721396abae990e, type: 3}
+  - {fileID: -2690792559708188323, guid: 81dc9f619f48cf94eb8d3da66dc79629, type: 3}
+  - {fileID: -4571828015118065507, guid: fd9b19b55633f2140ac33e80f4df9220, type: 3}
+  - {fileID: -4571828015118065507, guid: 5be734217ae12e34380957b1485ad2cc, type: 3}
+  - {fileID: -2690792559708188323, guid: d27fe8c9778e64e4293710311641156d, type: 3}
+  - {fileID: -2690792559708188323, guid: 435bd1a3bc130904eab87e06dd283b59, type: 3}
+  - {fileID: -4571828015118065507, guid: 16aec936535c07d41b7d19d70a29a659, type: 3}
+  - {fileID: -4571828015118065507, guid: 56100be7d55a3a544b51e8256e7a225c, type: 3}
+  - {fileID: -2690792559708188323, guid: 280433fecedd4e74588b09a5554f5d03, type: 3}
+  - {fileID: -2690792559708188323, guid: 812902d3c75360d44b78ff9d2e4d0bd1, type: 3}
+  - {fileID: -4571828015118065507, guid: f5b6c8e8974f3c34890b950a1e2a9c87, type: 3}
+  - {fileID: -4571828015118065507, guid: 180ad2b15833c7245883f9ec35fb57ca, type: 3}
+  - {fileID: -2690792559708188323, guid: 1ebcc42e581772a41b8c2d85809d3ecc, type: 3}
+  - {fileID: -4571828015118065507, guid: faba1e6879298c64db61a7748c9d9377, type: 3}
+  - {fileID: -2690792559708188323, guid: 89ba41649b274b341af2a1094f77eeb5, type: 3}
+  - {fileID: -4571828015118065507, guid: f42cb66d5cdbd264ab9c8f621869dbba, type: 3}
+  - {fileID: -2690792559708188323, guid: 7ac75896346ea5747a70b7667debd07e, type: 3}
+  - {fileID: -2690792559708188323, guid: a049e68cb986a0c419d5753fa48f5b97, type: 3}
+  - {fileID: -4571828015118065507, guid: c2492a786710b134db0d3abdd9145c31, type: 3}
+  - {fileID: -4571828015118065507, guid: 7f64869a23a70aa4b8be70ff066fef52, type: 3}
+  - {fileID: -2690792559708188323, guid: 0bef0e852798ccd44953651a48c28ce4, type: 3}
+  - {fileID: -2690792559708188323, guid: ad3fc2258f656cc4b8cd1c7239602c91, type: 3}
+  - {fileID: -4571828015118065507, guid: 8fbe9b03a191fbc4dace368996a1078c, type: 3}
+  - {fileID: -4571828015118065507, guid: ab84c01bff6923f4a9e6246c7b8900ac, type: 3}
+  - {fileID: -2690792559708188323, guid: f632ce29b33ebf24bac47e651cca78c7, type: 3}
+  - {fileID: -4571828015118065507, guid: 66eab3470293c0444a3417fcb3f73465, type: 3}
+  - {fileID: -2690792559708188323, guid: 9fb389dc05915834fa96acc962300e72, type: 3}
+  - {fileID: -2690792559708188323, guid: 20400ad04aa580c48b7d7bed83cdbb9c, type: 3}
+  - {fileID: -4571828015118065507, guid: fc4b614eb35103948baafaf287462bf6, type: 3}
+  - {fileID: -4571828015118065507, guid: 4750bf8168b67a748ab1cd99684d3e22, type: 3}
+  - {fileID: -2690792559708188323, guid: 7489a08913e576745a37a4ebd5d2a864, type: 3}
+  - {fileID: -2690792559708188323, guid: f9199bd3e48787b4fb6d84a9982997ce, type: 3}
+  - {fileID: -4571828015118065507, guid: e13c618a83b2143428e317ad52f835dd, type: 3}
+  - {fileID: -4571828015118065507, guid: 7f4802137385a8644a6ce17657a11335, type: 3}
+  - {fileID: -2690792559708188323, guid: 7d6ca542b69ee524a901d18af4bee939, type: 3}
+  - {fileID: -4571828015118065507, guid: 22bb9af3d7a1fdd468d8f97b81a91b0e, type: 3}
+  - {fileID: -2690792559708188323, guid: 9652e93b32eff544889aa01709499f92, type: 3}
+  - {fileID: -2690792559708188323, guid: 4fddc97eaf2166a4db26fa1911c22ed2, type: 3}
+  - {fileID: -4571828015118065507, guid: 911f110f379d4db49b11339a5fd188de, type: 3}
+  - {fileID: -4571828015118065507, guid: 194aee284e932c044a046c2d3b3862de, type: 3}
+  - {fileID: -2690792559708188323, guid: 80e59da216d159845bb9c2e7440265da, type: 3}
+  - {fileID: -4571828015118065507, guid: 62dc2f451c15d924aa08488bde91f3aa, type: 3}
+  - {fileID: -2690792559708188323, guid: 4879470c4cc2be340ab03f35f613bf98, type: 3}
+  - {fileID: -4571828015118065507, guid: 1228786660de3184ebe317fc75fbde35, type: 3}
+  - {fileID: -2690792559708188323, guid: 1c6cb7149c6c0f247bd242099c49b368, type: 3}
+  - {fileID: -2690792559708188323, guid: 003521cad5f3f934da7acae8b546f38f, type: 3}
+  - {fileID: -4571828015118065507, guid: 9c7fe73c6ef2d4e489b13f25b02f96de, type: 3}
+  - {fileID: -4571828015118065507, guid: 24b40d5c6c4f6e04382b9bed3e8a63d1, type: 3}
   _visibleRects:
   - serializedVersion: 2
     x: 0.24293785
@@ -4104,6 +4154,256 @@ MonoBehaviour:
     y: 0.029686175
     width: 0.7860224
     height: 0.7582697
+  - serializedVersion: 2
+    x: 0.0051903115
+    y: 0.0009832842
+    width: 0.9896194
+    height: 0.99213374
+  - serializedVersion: 2
+    x: 0.0062667863
+    y: 0.008652657
+    width: 0.98746645
+    height: 0.986403
+  - serializedVersion: 2
+    x: 0.0028089888
+    y: 0.0028846154
+    width: 0.9934457
+    height: 0.9932692
+  - serializedVersion: 2
+    x: 0.005194805
+    y: 0.008733625
+    width: 0.9878788
+    height: 0.98362446
+  - serializedVersion: 2
+    x: 0.00856531
+    y: 0.010139417
+    width: 0.98394006
+    height: 0.9797212
+  - serializedVersion: 2
+    x: 0.007497657
+    y: 0.0073260074
+    width: 0.9859419
+    height: 0.986569
+  - serializedVersion: 2
+    x: 0.006679389
+    y: 0.008363202
+    width: 0.9847328
+    height: 0.98446834
+  - serializedVersion: 2
+    x: 0.0043327557
+    y: 0.0078125
+    width: 0.9887348
+    height: 0.9832589
+  - serializedVersion: 2
+    x: 0.006566604
+    y: 0.00879397
+    width: 0.9859287
+    height: 0.9811558
+  - serializedVersion: 2
+    x: 0.0052310373
+    y: 0.01058201
+    width: 0.98953795
+    height: 0.984127
+  - serializedVersion: 2
+    x: 0.006554307
+    y: 0.0035211267
+    width: 0.9868914
+    height: 0.9953051
+  - serializedVersion: 2
+    x: 0.006060606
+    y: 0.006134969
+    width: 0.987013
+    height: 0.98670757
+  - serializedVersion: 2
+    x: 0.008687259
+    y: 0.009334889
+    width: 0.9835907
+    height: 0.983664
+  - serializedVersion: 2
+    x: 0.0064935065
+    y: 0.010037641
+    width: 0.9879406
+    height: 0.98619825
+  - serializedVersion: 2
+    x: 0.0043327557
+    y: 0.005733945
+    width: 0.9948007
+    height: 0.99311924
+  - serializedVersion: 2
+    x: 0.004612546
+    y: 0.00887199
+    width: 0.98892987
+    height: 0.9898606
+  - serializedVersion: 2
+    x: 0.0051903115
+    y: 0.006369427
+    width: 0.9896194
+    height: 0.992569
+  - serializedVersion: 2
+    x: 0.005221932
+    y: 0.008293839
+    width: 0.98868585
+    height: 0.9881516
+  - serializedVersion: 2
+    x: 0.006566604
+    y: 0.00810537
+    width: 0.9859287
+    height: 0.9837892
+  - serializedVersion: 2
+    x: 0.0056603774
+    y: 0.006904488
+    width: 0.98773587
+    height: 0.9850403
+  - serializedVersion: 2
+    x: 0.006
+    y: 0.009164969
+    width: 0.987
+    height: 0.9837067
+  - serializedVersion: 2
+    x: 0.0060553635
+    y: 0.008111239
+    width: 0.9896194
+    height: 0.9884125
+  - serializedVersion: 2
+    x: 0.008884502
+    y: 0.00097276265
+    width: 0.982231
+    height: 0.9922179
+  - serializedVersion: 2
+    x: 0.005203816
+    y: 0.0011428571
+    width: 0.9913269
+    height: 0.9908571
+  - serializedVersion: 2
+    x: 0.00656045
+    y: 0.011015912
+    width: 0.98500466
+    height: 0.9791922
+  - serializedVersion: 2
+    x: 0.0046904315
+    y: 0.010606061
+    width: 0.98968107
+    height: 0.9787879
+  - serializedVersion: 2
+    x: 0.005203816
+    y: 0.008221994
+    width: 0.9895923
+    height: 0.98355603
+  - serializedVersion: 2
+    x: 0.0069204154
+    y: 0.008413462
+    width: 0.9878893
+    height: 0.9891827
+  - serializedVersion: 2
+    x: 0.005628518
+    y: 0.00110011
+    width: 0.9878049
+    height: 0.99119914
+  - serializedVersion: 2
+    x: 0.005194805
+    y: 0.0061601643
+    width: 0.98961043
+    height: 0.99281317
+  - serializedVersion: 2
+    x: 0.0056764428
+    y: 0.009557945
+    width: 0.9668874
+    height: 0.9808841
+  - serializedVersion: 2
+    x: 0.0069868998
+    y: 0.009756098
+    width: 0.98427945
+    height: 0.9890244
+  - serializedVersion: 2
+    x: 0.008426966
+    y: 0.009656653
+    width: 0.9840824
+    height: 0.9828326
+  - serializedVersion: 2
+    x: 0.0051903115
+    y: 0.0068965517
+    width: 0.98875433
+    height: 0.9862069
+  - serializedVersion: 2
+    x: 0.0066350712
+    y: 0.0075839655
+    width: 0.98578197
+    height: 0.9859155
+  - serializedVersion: 2
+    x: 0.006386861
+    y: 0.007308161
+    width: 0.9890511
+    height: 0.98781973
+  - serializedVersion: 2
+    x: 0.0051903115
+    y: 0.007658643
+    width: 0.9896194
+    height: 0.9868709
+  - serializedVersion: 2
+    x: 0.005235602
+    y: 0.008547009
+    width: 0.9895288
+    height: 0.985348
+  - serializedVersion: 2
+    x: 0.006743738
+    y: 0.0072239423
+    width: 0.98554915
+    height: 0.9855521
+  - serializedVersion: 2
+    x: 0.0043440484
+    y: 0.005675369
+    width: 0.9904431
+    height: 0.9863791
+  - serializedVersion: 2
+    x: 0.0037593986
+    y: 0.008393286
+    width: 0.98872185
+    height: 0.98201436
+  - serializedVersion: 2
+    x: 0.0043290043
+    y: 0.008559201
+    width: 0.9904762
+    height: 0.99001426
+  - serializedVersion: 2
+    x: 0.0060553635
+    y: 0.008274232
+    width: 0.9878893
+    height: 0.9834515
+  - serializedVersion: 2
+    x: 0.005484461
+    y: 0.008974359
+    width: 0.988117
+    height: 0.98717946
+  - serializedVersion: 2
+    x: 0.005194805
+    y: 0.0066225166
+    width: 0.9887446
+    height: 0.98565125
+  - serializedVersion: 2
+    x: 0.0063063065
+    y: 0.008393286
+    width: 0.9873874
+    height: 0.98681056
+  - serializedVersion: 2
+    x: 0.00656045
+    y: 0.0073839664
+    width: 0.9859419
+    height: 0.98417723
+  - serializedVersion: 2
+    x: 0.0051903115
+    y: 0.0070588235
+    width: 0.98875433
+    height: 0.9847059
+  - serializedVersion: 2
+    x: 0.007142857
+    y: 0.009039548
+    width: 0.9867347
+    height: 0.98983055
+  - serializedVersion: 2
+    x: 0.0043744533
+    y: 0.008985879
+    width: 0.99037623
+    height: 0.98459566
   _grassEnemyGround: {x: 805, y: 1205}
   _waterEnemyGround: {x: 835, y: 1350}
   _fireEnemyGround: {x: 805, y: 1245}

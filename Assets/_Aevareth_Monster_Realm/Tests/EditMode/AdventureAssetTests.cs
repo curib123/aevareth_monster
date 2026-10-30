@@ -168,7 +168,7 @@ namespace Aevareth.Tests.EditMode
                 string expectedElement = family.element == "land" ? "Land" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
                 Assert.That(Elements.DisplayName(definition.Element), Is.EqualTo(expectedElement));
             }
-            Assert.That(forms, Is.EqualTo(225));
+            Assert.That(forms, Is.EqualTo(250));
         }
 
         [TestCase("verdant-reach")]

@@ -11,14 +11,14 @@
   },
   "production": {
     "familyCount": 50,
-    "targetStageCount": 225,
-    "targetSpriteCount": 450,
-    "readySpriteCount": 450,
+    "targetStageCount": 250,
+    "targetSpriteCount": 500,
+    "readySpriteCount": 500,
     "pendingSpriteCount": 0,
     "readyFamilyCount": 50,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "1254x1254": 450
+      "1254x1254": 500
     },
     "issues": [],
     "complete": true
@@ -1172,7 +1172,7 @@
       "name": "Skydart",
       "element": "air",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/skydart/comparison.png",
       "stages": [
@@ -1407,8 +1407,8 @@
             "back": "asset/monster_battle/skydart/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/skydart/stage_4/front.png",
@@ -1471,6 +1471,80 @@
               "sha256": "419e8ac2682591afcdaa416a0461de1b0cdca9367d14ed2ed7095fd001173551"
             }
           }
+        },
+        {
+          "stage": 5,
+          "name": "Skydart Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/skydart/stage_5/front.png",
+            "back": "asset/monster_battle/skydart/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/skydart/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3175,
+              "strictBounds": [
+                50,
+                189,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                195,
+                1199,
+                1204
+              ],
+              "visiblePadding": [
+                55,
+                195,
+                55,
+                50
+              ],
+              "sha256": "ecd4cd1ebbb80111d5224e9e42a31efbecc23a44af870b4b175e1e869423e4ea"
+            },
+            "back": {
+              "asset": "asset/monster_battle/skydart/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                254
+              ],
+              "transparentFraction": 0.4606,
+              "strictBounds": [
+                69,
+                397,
+                1184,
+                1204
+              ],
+              "visibleBounds": [
+                75,
+                400,
+                1178,
+                1198
+              ],
+              "visiblePadding": [
+                75,
+                400,
+                76,
+                56
+              ],
+              "sha256": "9b71035832cbf0c9dcf1aca9efd57c8926b95917ddc8cb008e74f329b8e8e999"
+            }
+          }
         }
       ]
     },
@@ -1479,7 +1553,7 @@
       "name": "Zephmoth",
       "element": "air",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/zephmoth/comparison.png",
       "stages": [
@@ -1640,8 +1714,8 @@
             "back": "asset/monster_battle/zephmoth/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/zephmoth/stage_3/front.png",
@@ -1704,6 +1778,154 @@
               "sha256": "4c338b7775cc62a1e57140ac006277bee8e443d27c8a0c5961ad697e950fe33b"
             }
           }
+        },
+        {
+          "stage": 4,
+          "name": "Zephmoth Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/zephmoth/stage_4/front.png",
+            "back": "asset/monster_battle/zephmoth/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/zephmoth/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5694,
+              "strictBounds": [
+                94,
+                166,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                96,
+                169,
+                1157,
+                1202
+              ],
+              "visiblePadding": [
+                96,
+                169,
+                97,
+                52
+              ],
+              "sha256": "1f2514bd4ebb931cabaf065d329b696172c6ff24b5e55e4c49d26e51b79d4395"
+            },
+            "back": {
+              "asset": "asset/monster_battle/zephmoth/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6016,
+              "strictBounds": [
+                161,
+                417,
+                1093,
+                1204
+              ],
+              "visibleBounds": [
+                168,
+                424,
+                1087,
+                1197
+              ],
+              "visiblePadding": [
+                168,
+                424,
+                167,
+                57
+              ],
+              "sha256": "ab5ba47617e9c80c74fbeda26b99a90c9aa8e382a611b144962c71fccf37a13c"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Zephmoth Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/zephmoth/stage_5/front.png",
+            "back": "asset/monster_battle/zephmoth/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/zephmoth/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3827,
+              "strictBounds": [
+                51,
+                290,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                56,
+                296,
+                1197,
+                1197
+              ],
+              "visiblePadding": [
+                56,
+                296,
+                57,
+                57
+              ],
+              "sha256": "e6dfca9f5e9d17890c520ff32ef45f2e174cd34f5779b69037748f5e54ec763d"
+            },
+            "back": {
+              "asset": "asset/monster_battle/zephmoth/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5041,
+              "strictBounds": [
+                94,
+                387,
+                1159,
+                1204
+              ],
+              "visibleBounds": [
+                101,
+                391,
+                1153,
+                1199
+              ],
+              "visiblePadding": [
+                101,
+                391,
+                101,
+                55
+              ],
+              "sha256": "a16bacef3d4a456e629efe3100d078321bf4116846d2b7e77f96422541c67938"
+            }
+          }
         }
       ]
     },
@@ -1712,7 +1934,7 @@
       "name": "Duskmink",
       "element": "dark",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/duskmink/comparison.png",
       "stages": [
@@ -1873,8 +2095,8 @@
             "back": "asset/monster_battle/duskmink/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/duskmink/stage_3/front.png",
@@ -1935,6 +2157,154 @@
                 285
               ],
               "sha256": "7a1efea9a368ca55cb1b3712071e96eda903baaccc466a5a4bc8f1dc4c58653c"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Duskmink Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/duskmink/stage_4/front.png",
+            "back": "asset/monster_battle/duskmink/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/duskmink/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5322,
+              "strictBounds": [
+                104,
+                369,
+                1150,
+                1204
+              ],
+              "visibleBounds": [
+                110,
+                374,
+                1142,
+                1198
+              ],
+              "visiblePadding": [
+                110,
+                374,
+                112,
+                56
+              ],
+              "sha256": "76400f20d4183957757adf4c448e2566d58bc7a17aa13da5ce7a6af790813252"
+            },
+            "back": {
+              "asset": "asset/monster_battle/duskmink/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5598,
+              "strictBounds": [
+                96,
+                410,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                102,
+                417,
+                1153,
+                1198
+              ],
+              "visiblePadding": [
+                102,
+                417,
+                101,
+                56
+              ],
+              "sha256": "47755bb96c5e1f584ac3d5b246b7944b91899028b5c98427ddb547e9acefaaab"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Duskmink Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/duskmink/stage_5/front.png",
+            "back": "asset/monster_battle/duskmink/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/duskmink/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4506,
+              "strictBounds": [
+                52,
+                310,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                56,
+                317,
+                1197,
+                1198
+              ],
+              "visiblePadding": [
+                56,
+                317,
+                57,
+                56
+              ],
+              "sha256": "641f465a34654e53b775f9f711c581acd70179266fb4c9f755ccbc320756bbcd"
+            },
+            "back": {
+              "asset": "asset/monster_battle/duskmink/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5607,
+              "strictBounds": [
+                55,
+                450,
+                1200,
+                1204
+              ],
+              "visibleBounds": [
+                60,
+                453,
+                1195,
+                1197
+              ],
+              "visiblePadding": [
+                60,
+                453,
+                59,
+                57
+              ],
+              "sha256": "84ff3480b881d8b0881c0ea81868577e49f1f325966127fba9d98005aa6f4c21"
             }
           }
         }
@@ -2326,7 +2696,7 @@
       "name": "Shadillo",
       "element": "dark",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/shadillo/comparison.png",
       "stages": [
@@ -2487,8 +2857,8 @@
             "back": "asset/monster_battle/shadillo/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/shadillo/stage_3/front.png",
@@ -2549,6 +2919,154 @@
                 294
               ],
               "sha256": "680a76bcb87b6bf90d0639ecd813128c3097f32adde94c8ee4d368fa30d781fe"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Shadillo Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/shadillo/stage_4/front.png",
+            "back": "asset/monster_battle/shadillo/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/shadillo/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.522,
+              "strictBounds": [
+                94,
+                354,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                100,
+                354,
+                1154,
+                1202
+              ],
+              "visiblePadding": [
+                100,
+                354,
+                100,
+                52
+              ],
+              "sha256": "3be332df74b42c7012b7b7ab911da3f7a573247de738b372a6a967c792934a03"
+            },
+            "back": {
+              "asset": "asset/monster_battle/shadillo/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5408,
+              "strictBounds": [
+                110,
+                349,
+                1144,
+                1204
+              ],
+              "visibleBounds": [
+                118,
+                354,
+                1137,
+                1197
+              ],
+              "visiblePadding": [
+                118,
+                354,
+                117,
+                57
+              ],
+              "sha256": "772cb6bb5fe54e964ccd98bfd677e8b858eb41e72a6f3cc4773047be68137e34"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Shadillo Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/shadillo/stage_5/front.png",
+            "back": "asset/monster_battle/shadillo/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/shadillo/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3953,
+              "strictBounds": [
+                51,
+                226,
+                1204,
+                1202
+              ],
+              "visibleBounds": [
+                57,
+                232,
+                1197,
+                1197
+              ],
+              "visiblePadding": [
+                57,
+                232,
+                57,
+                57
+              ],
+              "sha256": "053edc7eda49cda80b20acf48c74ba7812013978317f4aa7e386a1324df6fd45"
+            },
+            "back": {
+              "asset": "asset/monster_battle/shadillo/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5508,
+              "strictBounds": [
+                89,
+                409,
+                1165,
+                1204
+              ],
+              "visibleBounds": [
+                95,
+                411,
+                1160,
+                1197
+              ],
+              "visiblePadding": [
+                95,
+                411,
+                94,
+                57
+              ],
+              "sha256": "3b2896873c22ffcca7665037d6489a78b3794b3c17c1c501dbb98ed4a92baf67"
             }
           }
         }
@@ -2940,7 +3458,7 @@
       "name": "Vesperbat",
       "element": "dark",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/vesperbat/comparison.png",
       "stages": [
@@ -3175,8 +3693,8 @@
             "back": "asset/monster_battle/vesperbat/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/vesperbat/stage_4/front.png",
@@ -3239,6 +3757,80 @@
               "sha256": "cf1585266f45c1793006e4b4be1922458a6536baa6001489a13cc94c4902c06b"
             }
           }
+        },
+        {
+          "stage": 5,
+          "name": "Vesperbat Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/vesperbat/stage_5/front.png",
+            "back": "asset/monster_battle/vesperbat/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/vesperbat/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4608,
+              "strictBounds": [
+                52,
+                333,
+                1204,
+                1203
+              ],
+              "visibleBounds": [
+                56,
+                333,
+                1204,
+                1199
+              ],
+              "visiblePadding": [
+                56,
+                333,
+                50,
+                55
+              ],
+              "sha256": "5343648f8a597e7263935149edc509a317fde1979923b02ee08ddaa9b94db608"
+            },
+            "back": {
+              "asset": "asset/monster_battle/vesperbat/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5489,
+              "strictBounds": [
+                87,
+                417,
+                1169,
+                1204
+              ],
+              "visibleBounds": [
+                91,
+                417,
+                1163,
+                1198
+              ],
+              "visiblePadding": [
+                91,
+                417,
+                91,
+                56
+              ],
+              "sha256": "e681d773b90267ac42dd27a7b79d9197a34f8fe46ecb4f862fd95c19251d817b"
+            }
+          }
         }
       ]
     },
@@ -3247,7 +3839,7 @@
       "name": "Coilfin",
       "element": "electric",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/coilfin/comparison.png",
       "stages": [
@@ -3482,8 +4074,8 @@
             "back": "asset/monster_battle/coilfin/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/coilfin/stage_4/front.png",
@@ -3546,6 +4138,80 @@
               "sha256": "956ba3dd5a509c2f37dcb7fb310d30742da3ac65e95cb4993501339b67f57c11"
             }
           }
+        },
+        {
+          "stage": 5,
+          "name": "Coilfin Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/coilfin/stage_5/front.png",
+            "back": "asset/monster_battle/coilfin/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/coilfin/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3925,
+              "strictBounds": [
+                50,
+                264,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                264,
+                1199,
+                1199
+              ],
+              "visiblePadding": [
+                55,
+                264,
+                55,
+                55
+              ],
+              "sha256": "fbc4cadaa5cceb3d0b6ed05aadebb11bcc4012a81935b00d3c1288a69866062f"
+            },
+            "back": {
+              "asset": "asset/monster_battle/coilfin/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4647,
+              "strictBounds": [
+                53,
+                362,
+                1200,
+                1204
+              ],
+              "visibleBounds": [
+                58,
+                364,
+                1194,
+                1198
+              ],
+              "visiblePadding": [
+                58,
+                364,
+                60,
+                56
+              ],
+              "sha256": "5e434cacbc1233243f061ef10cbde59fd402d9b888f4949c6a9d59e54f9328da"
+            }
+          }
         }
       ]
     },
@@ -3554,7 +4220,7 @@
       "name": "Sparkit",
       "element": "electric",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/sparkit/comparison.png",
       "stages": [
@@ -3715,8 +4381,8 @@
             "back": "asset/monster_battle/sparkit/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/sparkit/stage_3/front.png",
@@ -3777,6 +4443,154 @@
                 165
               ],
               "sha256": "4965e1adc999f94180c03f4b694e4f25afffa9cbf37230310879d65bc31ed06e"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Sparkit Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/sparkit/stage_4/front.png",
+            "back": "asset/monster_battle/sparkit/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/sparkit/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.427,
+              "strictBounds": [
+                96,
+                219,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                102,
+                226,
+                1153,
+                1197
+              ],
+              "visiblePadding": [
+                102,
+                226,
+                101,
+                57
+              ],
+              "sha256": "1b686eab325dd3067a48624947a3cc5898341460ac21f84070dd638011710a53"
+            },
+            "back": {
+              "asset": "asset/monster_battle/sparkit/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4888,
+              "strictBounds": [
+                128,
+                224,
+                1126,
+                1204
+              ],
+              "visibleBounds": [
+                133,
+                230,
+                1120,
+                1196
+              ],
+              "visiblePadding": [
+                133,
+                230,
+                134,
+                58
+              ],
+              "sha256": "940bb8aa3ff16fd7991d4b19972b218c7f5dfa4ceb0cae14fd46cd4bb73553ab"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Sparkit Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/sparkit/stage_5/front.png",
+            "back": "asset/monster_battle/sparkit/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/sparkit/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4808,
+              "strictBounds": [
+                98,
+                337,
+                1156,
+                1204
+              ],
+              "visibleBounds": [
+                103,
+                343,
+                1150,
+                1199
+              ],
+              "visiblePadding": [
+                103,
+                343,
+                104,
+                55
+              ],
+              "sha256": "92d3e30b12c496598cc5b8577d20a71b24c6d51401ad133c3c0c30884c7564d9"
+            },
+            "back": {
+              "asset": "asset/monster_battle/sparkit/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4686,
+              "strictBounds": [
+                50,
+                343,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                56,
+                345,
+                1200,
+                1198
+              ],
+              "visiblePadding": [
+                56,
+                345,
+                54,
+                56
+              ],
+              "sha256": "008eeb3fd826eac0bfaff24d38b2f5603c783ba592a3f90444f2c3868a5cf249"
             }
           }
         }
@@ -7216,7 +8030,7 @@
       "name": "Frostpin",
       "element": "ice",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/frostpin/comparison.png",
       "stages": [
@@ -7377,8 +8191,8 @@
             "back": "asset/monster_battle/frostpin/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/frostpin/stage_3/front.png",
@@ -7439,6 +8253,154 @@
                 232
               ],
               "sha256": "3a1c388b5acb96269f852d253513d081c5cd2f13961104887c76d494b90b4fd3"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Frostpin Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/frostpin/stage_4/front.png",
+            "back": "asset/monster_battle/frostpin/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/frostpin/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4512,
+              "strictBounds": [
+                122,
+                178,
+                1133,
+                1204
+              ],
+              "visibleBounds": [
+                130,
+                184,
+                1125,
+                1204
+              ],
+              "visiblePadding": [
+                130,
+                184,
+                129,
+                50
+              ],
+              "sha256": "a7fe1a11a37ed4c4919c0010c8c15fab48dfb223bce08a9853fcf21ecef03372"
+            },
+            "back": {
+              "asset": "asset/monster_battle/frostpin/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.557,
+              "strictBounds": [
+                95,
+                389,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                101,
+                396,
+                1152,
+                1196
+              ],
+              "visiblePadding": [
+                101,
+                396,
+                102,
+                58
+              ],
+              "sha256": "59fe385ee98ddecf0d5e58c149b7d12e29130c97e084f33c47e2f49b7df382fa"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Frostpin Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/frostpin/stage_5/front.png",
+            "back": "asset/monster_battle/frostpin/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/frostpin/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4371,
+              "strictBounds": [
+                50,
+                331,
+                1201,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                337,
+                1198,
+                1204
+              ],
+              "visiblePadding": [
+                55,
+                337,
+                56,
+                50
+              ],
+              "sha256": "fefcd828d2d004e1e8ae3987d671f421c05c98dfb0b796321c3cdeee2fa26efb"
+            },
+            "back": {
+              "asset": "asset/monster_battle/frostpin/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6118,
+              "strictBounds": [
+                95,
+                546,
+                1159,
+                1204
+              ],
+              "visibleBounds": [
+                99,
+                552,
+                1154,
+                1198
+              ],
+              "visiblePadding": [
+                99,
+                552,
+                100,
+                56
+              ],
+              "sha256": "042a2c12ff5327610f7066ab87278ed5a39afc1f12b16583ffaa5b323f2760b3"
             }
           }
         }
@@ -8211,7 +9173,7 @@
       "name": "Snowlet",
       "element": "ice",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/snowlet/comparison.png",
       "stages": [
@@ -8446,8 +9408,8 @@
             "back": "asset/monster_battle/snowlet/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/snowlet/stage_4/front.png",
@@ -8508,6 +9470,80 @@
                 220
               ],
               "sha256": "2ff90f6019fafc7852f86e308aa506da13d9b18ca6eb6e2a7a1f74ba9d6d0b04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Snowlet Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/snowlet/stage_5/front.png",
+            "back": "asset/monster_battle/snowlet/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/snowlet/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.359,
+              "strictBounds": [
+                52,
+                233,
+                1203,
+                1204
+              ],
+              "visibleBounds": [
+                57,
+                240,
+                1198,
+                1197
+              ],
+              "visiblePadding": [
+                57,
+                240,
+                56,
+                57
+              ],
+              "sha256": "e382b9bf67ca7bacdbe2a6b07574e8460a28b5ec85fc90429e1a8dbaee06d7f8"
+            },
+            "back": {
+              "asset": "asset/monster_battle/snowlet/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4807,
+              "strictBounds": [
+                50,
+                374,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                57,
+                375,
+                1199,
+                1198
+              ],
+              "visiblePadding": [
+                57,
+                375,
+                55,
+                56
+              ],
+              "sha256": "ed25d9eb2caf095fc2bc82a769cb5c726f17e56d1de927600f146e7e669e1997"
             }
           }
         }
@@ -9661,7 +10697,7 @@
       "name": "Mosshellet",
       "element": "land",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/mosshellet/comparison.png",
       "stages": [
@@ -9822,8 +10858,8 @@
             "back": "asset/monster_battle/mosshellet/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/mosshellet/stage_3/front.png",
@@ -9884,6 +10920,154 @@
                 274
               ],
               "sha256": "210f12cee8910ff52e0589faf53d740a1ecb29bd08199607fa1c30d87095d83e"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Mosshellet Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/mosshellet/stage_4/front.png",
+            "back": "asset/monster_battle/mosshellet/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/mosshellet/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4656,
+              "strictBounds": [
+                96,
+                297,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                101,
+                303,
+                1154,
+                1204
+              ],
+              "visiblePadding": [
+                101,
+                303,
+                100,
+                50
+              ],
+              "sha256": "eaa4bbd3b0865f2f55684b521460e72c2145727eb890f1f7305c54613bd8e0a6"
+            },
+            "back": {
+              "asset": "asset/monster_battle/mosshellet/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5524,
+              "strictBounds": [
+                100,
+                369,
+                1155,
+                1204
+              ],
+              "visibleBounds": [
+                105,
+                376,
+                1127,
+                1197
+              ],
+              "visiblePadding": [
+                105,
+                376,
+                127,
+                57
+              ],
+              "sha256": "b4b928ffb45178df9b2ddbc7b9647217e43e01077560a77d8e1920ecf5a99e29"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Mosshellet Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/mosshellet/stage_5/front.png",
+            "back": "asset/monster_battle/mosshellet/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/mosshellet/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3528,
+              "strictBounds": [
+                51,
+                231,
+                1204,
+                1203
+              ],
+              "visibleBounds": [
+                56,
+                231,
+                1199,
+                1198
+              ],
+              "visiblePadding": [
+                56,
+                231,
+                55,
+                56
+              ],
+              "sha256": "dcfe3d54aa5b5f055636ea417de35b9f01cd0865a8bf1983dbdfafe0922e7bc6"
+            },
+            "back": {
+              "asset": "asset/monster_battle/mosshellet/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4999,
+              "strictBounds": [
+                57,
+                386,
+                1200,
+                1204
+              ],
+              "visibleBounds": [
+                64,
+                386,
+                1191,
+                1197
+              ],
+              "visiblePadding": [
+                64,
+                386,
+                63,
+                57
+              ],
+              "sha256": "aa381c997382ec4a7d79469fd06fc5460ee5c58a09f62fd99691b104b0333361"
             }
           }
         }
@@ -11037,7 +12221,7 @@
       "name": "Glimbug",
       "element": "light",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/glimbug/comparison.png",
       "stages": [
@@ -11198,8 +12382,8 @@
             "back": "asset/monster_battle/glimbug/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/glimbug/stage_3/front.png",
@@ -11262,6 +12446,154 @@
               "sha256": "4213befaf616eb4baf77028334cb613fe7da88bb1ecc7fa85a6e03bbaaa43380"
             }
           }
+        },
+        {
+          "stage": 4,
+          "name": "Glimbug Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/glimbug/stage_4/front.png",
+            "back": "asset/monster_battle/glimbug/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/glimbug/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4303,
+              "strictBounds": [
+                94,
+                274,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                102,
+                280,
+                1153,
+                1196
+              ],
+              "visiblePadding": [
+                102,
+                280,
+                101,
+                58
+              ],
+              "sha256": "a907a9e734f12c738590bf38fdb5bbb52ba197fb79fe5cf080a71ea9e29676d6"
+            },
+            "back": {
+              "asset": "asset/monster_battle/glimbug/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4514,
+              "strictBounds": [
+                100,
+                283,
+                1153,
+                1204
+              ],
+              "visibleBounds": [
+                106,
+                288,
+                1146,
+                1198
+              ],
+              "visiblePadding": [
+                106,
+                288,
+                108,
+                56
+              ],
+              "sha256": "3092a4a22f31d3ff1f34114cd3b4b8de47a19f854fbfecb20415c95554544e0b"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Glimbug Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/glimbug/stage_5/front.png",
+            "back": "asset/monster_battle/glimbug/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/glimbug/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                254
+              ],
+              "transparentFraction": 0.3887,
+              "strictBounds": [
+                50,
+                336,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                341,
+                1198,
+                1199
+              ],
+              "visiblePadding": [
+                55,
+                341,
+                56,
+                55
+              ],
+              "sha256": "cedc07a37686a6cf9342e083043d2a8a2afb834dbef3cdc5c0679937c95eb1e2"
+            },
+            "back": {
+              "asset": "asset/monster_battle/glimbug/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4731,
+              "strictBounds": [
+                80,
+                385,
+                1174,
+                1204
+              ],
+              "visibleBounds": [
+                86,
+                388,
+                1170,
+                1199
+              ],
+              "visiblePadding": [
+                86,
+                388,
+                84,
+                55
+              ],
+              "sha256": "6e59380e222eefa4959882b4b3a023be803a8f086dfe6dfeca6e6bcc2bbfebd3"
+            }
+          }
         }
       ]
     },
@@ -11270,7 +12602,7 @@
       "name": "Lumink",
       "element": "light",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/lumink/comparison.png",
       "stages": [
@@ -11505,8 +12837,8 @@
             "back": "asset/monster_battle/lumink/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/lumink/stage_4/front.png",
@@ -11567,6 +12899,80 @@
                 352
               ],
               "sha256": "410aa81eca47489b6fcf52a4e67edf0c91776d1d4ceacecd62472c60ca2643a3"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Lumink Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/lumink/stage_5/front.png",
+            "back": "asset/monster_battle/lumink/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/lumink/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4,
+              "strictBounds": [
+                50,
+                292,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                296,
+                1199,
+                1198
+              ],
+              "visiblePadding": [
+                55,
+                296,
+                55,
+                56
+              ],
+              "sha256": "2e81c470fddd93ad9a5771c09eeaf414d2ca3b76f5de19a6cd8b482a32ebece8"
+            },
+            "back": {
+              "asset": "asset/monster_battle/lumink/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4941,
+              "strictBounds": [
+                55,
+                387,
+                1199,
+                1204
+              ],
+              "visibleBounds": [
+                60,
+                391,
+                1194,
+                1198
+              ],
+              "visiblePadding": [
+                60,
+                391,
+                60,
+                56
+              ],
+              "sha256": "d8aa615745b7438f4ba2e70f0d463d2064540aa04ae7fdc93ff1543c35820c30"
             }
           }
         }
@@ -13101,7 +14507,7 @@
       "name": "Toxitoad",
       "element": "poison",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/toxitoad/comparison.png",
       "stages": [
@@ -13262,8 +14668,8 @@
             "back": "asset/monster_battle/toxitoad/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/toxitoad/stage_3/front.png",
@@ -13326,6 +14732,154 @@
               "sha256": "32a65c4b04a2d24ece4c329477a17add3dd79890c732579ddc5bcd4914a15144"
             }
           }
+        },
+        {
+          "stage": 4,
+          "name": "Toxitoad Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/toxitoad/stage_4/front.png",
+            "back": "asset/monster_battle/toxitoad/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/toxitoad/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4512,
+              "strictBounds": [
+                109,
+                237,
+                1145,
+                1204
+              ],
+              "visibleBounds": [
+                115,
+                243,
+                1138,
+                1198
+              ],
+              "visiblePadding": [
+                115,
+                243,
+                116,
+                56
+              ],
+              "sha256": "daf4f85a61864f29425274e56c8e82fbfdeeafbb7f8555a045899239c4c92327"
+            },
+            "back": {
+              "asset": "asset/monster_battle/toxitoad/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5312,
+              "strictBounds": [
+                98,
+                372,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                101,
+                379,
+                1153,
+                1198
+              ],
+              "visiblePadding": [
+                101,
+                379,
+                101,
+                56
+              ],
+              "sha256": "c1ce31a096396ca8b335390239d047f7fff93d70fbe589ceb07f9b29c62081d1"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Toxitoad Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/toxitoad/stage_5/front.png",
+            "back": "asset/monster_battle/toxitoad/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/toxitoad/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4431,
+              "strictBounds": [
+                53,
+                325,
+                1202,
+                1204
+              ],
+              "visibleBounds": [
+                57,
+                331,
+                1197,
+                1200
+              ],
+              "visiblePadding": [
+                57,
+                331,
+                57,
+                54
+              ],
+              "sha256": "a507f0a7353ad3c52378e1b034114b76756c5cd25c9ce78529765ada57eeb3b4"
+            },
+            "back": {
+              "asset": "asset/monster_battle/toxitoad/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5533,
+              "strictBounds": [
+                51,
+                505,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                55,
+                505,
+                1199,
+                1199
+              ],
+              "visiblePadding": [
+                55,
+                505,
+                55,
+                55
+              ],
+              "sha256": "25b8583d6f106b09f5b093529d29f61bf4e56913ad3de4c47457c114cd31a635"
+            }
+          }
         }
       ]
     },
@@ -13334,7 +14888,7 @@
       "name": "Venslug",
       "element": "poison",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/venslug/comparison.png",
       "stages": [
@@ -13569,8 +15123,8 @@
             "back": "asset/monster_battle/venslug/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/venslug/stage_4/front.png",
@@ -13631,6 +15185,80 @@
                 292
               ],
               "sha256": "b18bf9d72f1f0184e89a9a3f4085fbab132c6672a71ea51fd8616fddf68cdae7"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Venslug Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/venslug/stage_5/front.png",
+            "back": "asset/monster_battle/venslug/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/venslug/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4581,
+              "strictBounds": [
+                50,
+                360,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                56,
+                366,
+                1198,
+                1198
+              ],
+              "visiblePadding": [
+                56,
+                366,
+                56,
+                56
+              ],
+              "sha256": "49b0dadb95b2288ac5d04268de78df7647bcef6c800d38807109d13ca2f7a060"
+            },
+            "back": {
+              "asset": "asset/monster_battle/venslug/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5246,
+              "strictBounds": [
+                81,
+                426,
+                1173,
+                1204
+              ],
+              "visibleBounds": [
+                86,
+                428,
+                1167,
+                1198
+              ],
+              "visiblePadding": [
+                86,
+                428,
+                87,
+                56
+              ],
+              "sha256": "ef0751096e44503568b4b42426140c33359dbbc0e122329130a5835c1f4e13c2"
             }
           }
         }
@@ -14403,7 +16031,7 @@
       "name": "Orblet",
       "element": "psychic",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 4,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/orblet/comparison.png",
       "stages": [
@@ -14638,8 +16266,8 @@
             "back": "asset/monster_battle/orblet/stage_4/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 5,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/orblet/stage_4/front.png",
@@ -14700,6 +16328,80 @@
                 392
               ],
               "sha256": "a7e331aef67cae283563e1535628dc12f7f42d5a61a69b9f3ea121dbb1bec130"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Orblet Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/orblet/stage_5/front.png",
+            "back": "asset/monster_battle/orblet/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/orblet/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.3902,
+              "strictBounds": [
+                51,
+                300,
+                1204,
+                1204
+              ],
+              "visibleBounds": [
+                56,
+                306,
+                1198,
+                1199
+              ],
+              "visiblePadding": [
+                56,
+                306,
+                56,
+                55
+              ],
+              "sha256": "e27b266923729d09bbda0f18f16e7b8259e2d1e447189ce34783fa871e9316cc"
+            },
+            "back": {
+              "asset": "asset/monster_battle/orblet/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4679,
+              "strictBounds": [
+                73,
+                372,
+                1181,
+                1204
+              ],
+              "visibleBounds": [
+                79,
+                375,
+                1175,
+                1198
+              ],
+              "visiblePadding": [
+                79,
+                375,
+                79,
+                56
+              ],
+              "sha256": "ef6fa26f193bdcf6676eac09ea370722423b693672e779453239ce38304b6fa0"
             }
           }
         }
@@ -15091,7 +16793,7 @@
       "name": "Somni",
       "element": "psychic",
       "identitySource": "docs/element-roster/designs.json",
-      "finalStage": 3,
+      "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/somni/comparison.png",
       "stages": [
@@ -15252,8 +16954,8 @@
             "back": "asset/monster_battle/somni/stage_3/back.png"
           },
           "ready": true,
-          "isFinal": true,
-          "evolvesTo": null,
+          "isFinal": false,
+          "evolvesTo": 4,
           "inspection": {
             "front": {
               "asset": "asset/monster_battle/somni/stage_3/front.png",
@@ -15314,6 +17016,154 @@
                 273
               ],
               "sha256": "7685379be81d73d3a94025251fe8f030649e2b53a27799fd524d3ecdd9e3f575"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Somni Stage 4",
+          "title": "Stage 4",
+          "assets": {
+            "front": "asset/monster_battle/somni/stage_4/front.png",
+            "back": "asset/monster_battle/somni/stage_4/back.png"
+          },
+          "ready": true,
+          "isFinal": false,
+          "evolvesTo": 5,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/somni/stage_4/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.4434,
+              "strictBounds": [
+                95,
+                258,
+                1160,
+                1204
+              ],
+              "visibleBounds": [
+                101,
+                265,
+                1153,
+                1198
+              ],
+              "visiblePadding": [
+                101,
+                265,
+                101,
+                56
+              ],
+              "sha256": "fdc014479082f781f0fb5f4743653c017553751057ff7f6db72397bf3e702109"
+            },
+            "back": {
+              "asset": "asset/monster_battle/somni/stage_4/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5341,
+              "strictBounds": [
+                138,
+                321,
+                1116,
+                1204
+              ],
+              "visibleBounds": [
+                144,
+                321,
+                1111,
+                1197
+              ],
+              "visiblePadding": [
+                144,
+                321,
+                143,
+                57
+              ],
+              "sha256": "dcf011a65cd0a9996777cc2023fc342ee7a699e14b133e72ad4d8409d9b0459f"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Somni Stage 5",
+          "title": "Stage 5",
+          "assets": {
+            "front": "asset/monster_battle/somni/stage_5/front.png",
+            "back": "asset/monster_battle/somni/stage_5/back.png"
+          },
+          "ready": true,
+          "isFinal": true,
+          "evolvesTo": null,
+          "inspection": {
+            "front": {
+              "asset": "asset/monster_battle/somni/stage_5/front.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.439,
+              "strictBounds": [
+                50,
+                355,
+                1204,
+                1203
+              ],
+              "visibleBounds": [
+                55,
+                361,
+                1198,
+                1198
+              ],
+              "visiblePadding": [
+                55,
+                361,
+                56,
+                56
+              ],
+              "sha256": "a333228b3f32c72301d2ceeded44f1f0da0abde4f6a8cd275989e4b03c85e3ef"
+            },
+            "back": {
+              "asset": "asset/monster_battle/somni/stage_5/back.png",
+              "width": 1254,
+              "height": 1254,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.5036,
+              "strictBounds": [
+                57,
+                427,
+                1198,
+                1204
+              ],
+              "visibleBounds": [
+                61,
+                431,
+                1193,
+                1198
+              ],
+              "visiblePadding": [
+                61,
+                431,
+                61,
+                56
+              ],
+              "sha256": "077c9e86e36b074a354f9488dc9d4c273844fbe69b847a6feb733f3d9ce44eaf"
             }
           }
         }

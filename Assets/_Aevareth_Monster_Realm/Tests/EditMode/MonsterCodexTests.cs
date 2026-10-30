@@ -59,12 +59,21 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
         { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
-        [Test] public void CanonicalEncyclopediaIncludesAllFiftyFamiliesAnd225ActualProducedForms()
+        [Test] public void CanonicalEncyclopediaIncludesAllFiftyFamiliesAnd250ProducedForms()
         {
             var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",catalog.Select(m=>"\""+m.Id+"\""))+"]}");
             var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
-            Assert.That(index.Entries.Count,Is.EqualTo(50));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(225));
+            Assert.That(index.Entries.Count,Is.EqualTo(50));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(250));
+            foreach(var entry in index.Entries)
+            {
+                Assert.That(entry.Forms,Has.Count.EqualTo(5),entry.Id);
+                Assert.That(entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel),Is.EqualTo(5),entry.Id);
+                Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)),
+                    Does.EndWith("/"+entry.Id+"/stage_5/front.png"));
+                Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetBackForLevel(MonsterGrowth.MaxLevel)),
+                    Does.EndWith("/"+entry.Id+"/stage_5/back.png"));
+            }
             foreach(var entry in index.Entries)foreach(var form in entry.Forms)
             {Assert.That(form.Front,Is.Not.Null);Assert.That(form.Back,Is.Not.Null);Assert.That(form.Front,Is.SameAs(entry.Monster.GetFrontForLevel(form.Level)));}
         }

@@ -65,9 +65,15 @@ namespace Aevareth.Tests.EditMode
         [TestCase("pyrekit", 3, false)]
         [TestCase("glimbug", 1, false)]
         [TestCase("stormkid", 4, true)]
+        [TestCase("coilfin", 5, false)]
+        [TestCase("coilfin", 5, true)]
+        [TestCase("mosshellet", 4, false)]
+        [TestCase("mosshellet", 5, true)]
         public void ActiveSpriteCropContainsTheCurrentVisibleArtwork(string id, int stage, bool back)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
+            Assert.That(monster.EvolutionFront.Length, Is.GreaterThanOrEqualTo(stage), id + " configured front stages");
+            Assert.That(monster.EvolutionBack.Length, Is.GreaterThanOrEqualTo(stage), id + " configured back stages");
             var sprite = (back ? monster.EvolutionBack : monster.EvolutionFront)[stage - 1];
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
@@ -92,6 +98,34 @@ namespace Aevareth.Tests.EditMode
 
         private static Sprite Reference() => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset").Front;
 
+        [TestCase("coilfin", 5)]
+        [TestCase("mosshellet", 4)]
+        [TestCase("mosshellet", 5)]
+        public void RestoredStagesHaveSavedBoundsInSharedPresentations(string id, int stage)
+        {
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
+            var sprite = monster.EvolutionFront[stage - 1];
+            var measure = typeof(AdventureSceneBuilder).Assembly.GetType("Aevareth.Editor.FantasyUiStyle")
+                .GetMethod("VisibleRect", BindingFlags.Static | BindingFlags.NonPublic);
+            Rect expected = (Rect)measure.Invoke(null, new object[] { sprite });
+            Equal(CommerceUiTheme.Load().VisibleBounds(sprite), expected, id + " commerce");
+            int owners = 0;
+            foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle", "Starter Selection/Starter Selection" })
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + path + ".unity");
+                try
+                {
+                    foreach (var owner in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)))
+                        owners += Check(owner, sprite, expected, path);
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            foreach (string name in new[] { "AevarethCelestialMonsterCard", "AevarethGildedMonsterCard" })
+                foreach (var owner in AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Components/" + name + ".prefab").GetComponentsInChildren<MonoBehaviour>(true))
+                    owners += Check(owner, sprite, expected, name);
+            Assert.That(owners, Is.GreaterThan(4));
+        }
+
         private static int Check(MonoBehaviour owner, Sprite sprite, Rect expected, string context)
         {
             if (owner == null) return 0;
@@ -100,9 +134,11 @@ namespace Aevareth.Tests.EditMode
             var sprites = fields.FindProperty("_sprites") ?? fields.FindProperty("_groundSprites");
             if (rects == null || sprites == null) return 0;
             Assert.That(rects.arraySize, Is.EqualTo(sprites.arraySize), context);
+            if (!Enumerable.Range(0, sprites.arraySize).Any(i => sprites.GetArrayElementAtIndex(i).objectReferenceValue == Reference())) return 0;
             for (int i = 0; i < sprites.arraySize; i++)
                 if (sprites.GetArrayElementAtIndex(i).objectReferenceValue == sprite)
                 { Equal(rects.GetArrayElementAtIndex(i).rectValue, expected, context + "/" + owner.name); return 1; }
+            Assert.Fail(context + "/" + owner.name + " is missing configured artwork " + sprite.name);
             return 0;
         }
 

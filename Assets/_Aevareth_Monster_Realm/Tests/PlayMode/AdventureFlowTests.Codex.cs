@@ -19,6 +19,44 @@ namespace Aevareth.Tests.PlayMode
     {
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
+        [UnityTest] public IEnumerator RestoredStagesAppearInHomeAndCodexWithoutChangingProgress()
+        {
+            string[] ids = { "coilfin", "duskmink", "frostpin", "glimbug", "lumink", "mosshellet", "orblet", "shadillo",
+                "skydart", "snowlet", "somni", "sparkit", "toxitoad", "venslug", "vesperbat", "zephmoth" };
+            int[] firstRestoredStages = { 5, 4, 4, 4, 5, 4, 5, 4, 5, 5, 4, 4, 4, 5, 5, 4 };
+            string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
+            string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
+            File.WriteAllText(WorldPath, "{\"version\":10,\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
+            yield return LoadScene(HomePath);
+            var coilfin = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster => monster.Id == "coilfin");
+            Assert.That(FindComponent<Image>("Starter Portrait").sprite, Is.SameAs(coilfin.EvolutionFront[4]));
+            string world = File.ReadAllText(WorldPath), profile = File.ReadAllText(ProfilePath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            int previews = 0;
+            for (int family = 0; family < ids.Length; family++)
+            {
+                yield return RevealCodexEntry(ids[family]);
+                yield return Click(FindButton("CodexEntry_" + ids[family]));
+                var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == ids[family]);
+                for (int stage = firstRestoredStages[family]; stage <= 5; stage++)
+                {
+                    yield return Click(FindButton("CodexForm_" + stage));
+                    var art = FindComponent<Image>("CodexMonsterArt");
+                    Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]), ids[family] + " stage " + stage);
+                    Assert.That(art.color, Is.EqualTo(Color.white), "Owned stages retain their visible artwork.");
+                    yield return Click(FindButton("CodexBackArtButton"));
+                    Assert.That(art.sprite, Is.SameAs(monster.EvolutionBack[stage - 1]));
+                    yield return Click(FindButton("CodexBackArtButton"));
+                    Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]));
+                    previews++;
+                }
+                if (ids[family] == "coilfin") yield return CaptureSanctuaryCodex("restored-coilfin-stage-5.png");
+                yield return Click(FindButton("CodexDetailBack"));
+            }
+            Assert.That(previews, Is.EqualTo(25));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
+        }
         [UnityTest] public IEnumerator CodexAllFiftyAndProducedFormPreviewsLeaveEverySaveUnchanged()
         {
             File.WriteAllText(WorldPath,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"],\"capturedMonsterIds\":[\"leafkit\"]}");yield return LoadScene(HomePath);
