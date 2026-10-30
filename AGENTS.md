@@ -8,3 +8,5 @@
 - Preserve asset GUIDs, serialized references, monster/world/skill identifiers, gameplay rules and save formats unless the user explicitly requests their change. Include `.meta` files for new Assets files.
 - Verify saved scene/prefab bindings and relevant native tests. Distinguish source inspection, EditMode, PlayMode, camera previews and device evidence; do not claim live Editor or device verification without it.
 - Keep AI plans and execution notes in ignored `docs/gpt-plans/`. Keep durable project documentation in `docs/`.
+- Follow `docs/project-organization.md` for folder ownership and future files. Keep partial classes together, extend canonical owners, and use Git history instead of duplicate revision/redesign copies.
+- When a replacement makes a retained file obsolete, record its GUID, replacement, reason and retention condition in `Assets/_Aevareth_Monster_Realm/Editor/Organization/folder-organization.json` and apply the `aevareth-obsolete` asset label through the explicit organization tool. Do not retire active shared helpers or delete compatibility assets based on names alone.

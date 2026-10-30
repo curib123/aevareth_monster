@@ -1,0 +1,437 @@
+{
+  "routes": [
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Session",
+      "owners": [
+        "WorldSession"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Persistence",
+      "owners": [
+        "WorldProgress",
+        "MonsterProgressionRecord"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Combat",
+      "owners": [
+        "BattleSkill",
+        "BattleSkills",
+        "BattleState",
+        "CombatRuleSnapshot",
+        "EncounterContext",
+        "EnemyLoadouts",
+        "GameBalance"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Monsters",
+      "owners": [
+        "MonsterCodexIndex",
+        "MonsterDefinition",
+        "MonsterGrowth",
+        "MonsterStats",
+        "SkillLearning"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/World",
+      "owners": [
+        "Elements",
+        "ExplorationGuidance",
+        "MapDefinition",
+        "MapNodeDefinition",
+        "PostgameRules"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Story",
+      "owners": [
+        "AdventureActivity",
+        "CampaignJournal",
+        "RealmAdventureCatalog",
+        "RealmAdventureContent"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/Adventure",
+      "destinationFolder": "Runtime/Adventure/Commerce",
+      "owners": [
+        "CommerceCatalog",
+        "ItemDefinition",
+        "PrismRules"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Battle",
+      "owners": [
+        "ArenaAnticipationGraphic",
+        "BattleAtmosphereGraphic",
+        "BattleBackdropMesh",
+        "BattleButtonMotion",
+        "BattleEnvironmentMotion",
+        "BattleHudStyle",
+        "BattleItemView",
+        "BattleRingGraphic",
+        "BattleScreen",
+        "BattleShadowGraphic",
+        "BattleSoundMix",
+        "BattleStageLayout",
+        "GildedBattleView"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Skills",
+      "owners": [
+        "BattleCinematicPlayer",
+        "BattleSkillCardView",
+        "BattleSkillGraphic",
+        "BattleSkillPanel",
+        "BattleSkillPresentation",
+        "BattleSkillPresentationCatalog",
+        "SkillArtworkView",
+        "SkillCardPanel",
+        "SkillCinematicCutIn",
+        "SkillCinematicProfile",
+        "SkillRuneLibrary",
+        "SkillStatusController",
+        "SkillStatusPresentation",
+        "SkillVfxLayer",
+        "SkillVfxRecipe"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Commerce",
+      "owners": [
+        "CommerceHost",
+        "CommerceUi",
+        "CommerceUiTheme",
+        "InventoryShopView"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Companions",
+      "owners": [
+        "CodexDropdown",
+        "CompanionCarousel",
+        "CompanionCollectionView",
+        "CompanionTrainingView",
+        "FarmRecoverySummary",
+        "MonsterCardPanel",
+        "MonsterCodexCard",
+        "MonsterCodexView",
+        "MonsterRestCard",
+        "MonsterRestCollection",
+        "MonsterSilhouetteLayout"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Exploration",
+      "owners": [
+        "AdventureActivityView",
+        "AdventureFieldCamera",
+        "AdventureFieldView",
+        "AdventureJournalView",
+        "ExplorationAvatarMesh",
+        "ExplorationAvatarView",
+        "ExplorationNodeStyle",
+        "FieldNodeButton",
+        "FieldNodeView",
+        "FirstWorldTutorialView",
+        "RealmAdventureHost",
+        "StoryDialogueCatalog",
+        "StoryDialogueView"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Platformer",
+      "owners": [
+        "PlatformerAdventureView",
+        "PlatformerAvatar",
+        "PlatformerCamera",
+        "PlatformerMotor",
+        "PlatformerParallax",
+        "PlatformerRespawn",
+        "PlatformerRewardPanel",
+        "PlatformerStoryPoint",
+        "PlatformerStoryPresentation",
+        "PlatformerTouchButton",
+        "PlatformerTouchControls",
+        "PlatformerTreasureChest"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Home",
+      "owners": [
+        "HomeHubScreen",
+        "HomeLayout",
+        "HomeScreen",
+        "SanctuaryPresentation",
+        "SanctuaryScreen"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Onboarding",
+      "owners": [
+        "ChoiceSelectionLayout",
+        "ChoiceSelectionScreen",
+        "FirstJourneyFlow",
+        "GildedLoadingScreen",
+        "JourneyCrawlText",
+        "JourneyIntroductionView",
+        "JourneyStarfield",
+        "OnboardingLayout",
+        "OnboardingScreen",
+        "SelectionAtmosphere",
+        "StarterCarouselCard",
+        "StarterChevronGraphic"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Progression",
+      "owners": [
+        "ProgressionCelebrationGraphic",
+        "ProgressionSequenceController"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/WorldMap",
+      "owners": [
+        "AtlasCircleGraphic",
+        "MapAdventureHud",
+        "MapElementGraphic",
+        "MapNodeView",
+        "MapRouteGraphic",
+        "MapRoutePath",
+        "MapScrollInput",
+        "WorldMapLayout",
+        "WorldMapScreen",
+        "WorldSelectionNodeView",
+        "WorldSelectionView",
+        "WorldUnlockGraphic",
+        "WorldUnlockReveal"
+      ]
+    },
+    {
+      "sourceFolder": "Runtime/UI",
+      "destinationFolder": "Runtime/UI/Shared",
+      "owners": [
+        "CelestialHeader",
+        "CelestialNavigation",
+        "CelestialPanelGraphic",
+        "GameCloseButtonGraphic",
+        "GildedLayout",
+        "GildedSettingsView",
+        "JourneyInputModule",
+        "PortraitFrame",
+        "PrismIconGraphic",
+        "RealmPanel",
+        "SharedSettingsView"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Scenes",
+      "owners": [
+        "AdventureSceneBuilder",
+        "BattleSceneBuilder",
+        "ElementalOverhaulSceneBuilder",
+        "FirstJourneySceneBuilder",
+        "GildedSceneBuilder",
+        "HomeHubSceneBuilder",
+        "HomeSceneBuilder",
+        "JourneySceneBuilder",
+        "MapSceneBuilder",
+        "SanctuaryCodexSceneBuilder",
+        "SanctuarySceneBuilder",
+        "StartupSceneBuilder",
+        "WorldSelectionBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Legacy",
+      "owners": [
+        "CelestialSceneBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Shared",
+      "owners": [
+        "AdventureUiBuilder",
+        "CelestialChromeBuilder",
+        "CelestialPanelBuilder",
+        "FantasyUiStyle",
+        "GameBackButtonBuilder",
+        "GildedArtBuilder",
+        "GildedChromeBuilder",
+        "SanctuaryUi"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Content",
+      "owners": [
+        "CampaignLevels",
+        "ElementalWorldContent",
+        "LanternQuestContent",
+        "RealmContentBaseline",
+        "RealmContentBuilder",
+        "RealmLevelTuningBuilder",
+        "RealmRulesResourceBuilder",
+        "StoryDialogueBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Exploration",
+      "owners": [
+        "AdventureFieldBuilder",
+        "ElementalPaintedRoads",
+        "ExplorationAvatarBuilder",
+        "ExplorationNodeBuilder",
+        "ExplorationPacing",
+        "ExplorationRoadBuilder",
+        "LanternFieldGeometry"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Commerce",
+      "owners": [
+        "CommerceCatalogBuilder",
+        "CommerceSceneBuilder",
+        "CommerceShellBuilder",
+        "CompanionTrainingBuilder",
+        "MonsterRestSceneBuilder",
+        "RealmAdventureSceneBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Monsters",
+      "owners": [
+        "MonsterCodexBuilder",
+        "MonsterPresentationBoundsBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Skills",
+      "owners": [
+        "ElementalSkillAssetBuilder",
+        "NativeSkillSoundBuilder",
+        "NativeSkillVfxSceneBuilder",
+        "SkillCinematicAuthoring",
+        "SkillPrefabStudio",
+        "SkillStatusAuthoring"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Platformer",
+      "owners": [
+        "PlatformerAnimationAuthoring",
+        "PlatformerPlayerAuthoring",
+        "PlatformerTerrainAuthoring",
+        "PlatformerWorldSceneAuthoring",
+        "VerdantAmbientAuthoring",
+        "VerdantCourseAuthoring",
+        "VerdantNpcAuthoring",
+        "VerdantStoryPresentationAuthoring",
+        "VerdantTreasureAuthoring"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Authoring",
+      "owners": [
+        "EditorFirstAdventureAuthoring",
+        "EditorFirstAudioAuthoring",
+        "EditorFirstCommerceAuthoring",
+        "EditorFirstHybridAuthoring",
+        "EditorFirstMiscAuthoring",
+        "EditorFirstSkillAuthoring",
+        "EditorFirstSkinAuthoring"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Validation",
+      "owners": [
+        "AevarethUiAssetBuilder",
+        "RealmBalanceAudit",
+        "RealmLoadoutPolicyAudit"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Preview",
+      "owners": [
+        "ExperiencePreviewSceneBuilder",
+        "PostBattleProgressionSceneBuilder",
+        "SkillPresentationPreviewSceneBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Build",
+      "owners": [
+        "AndroidReleaseBuild",
+        "CommerceValidationBuild",
+        "RealmValidationBuild",
+        "RealmValidationPipeline",
+        "UnusedInferenceShaderBuildPolicy"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Progression",
+      "owners": [
+        "PostBattleProgressionBuilder",
+        "WorldUnlockBuilder"
+      ]
+    },
+    {
+      "sourceFolder": "Editor",
+      "destinationFolder": "Editor/Imports",
+      "owners": [
+        "GameAudioImportPolicy"
+      ]
+    }
+  ],
+  "obsolete": [
+    {
+      "asset": "Editor/Legacy/CelestialSceneBuilder.cs",
+      "guid": "d51524634635a7b4caa8dcd53cb61a60",
+      "replacement": "Editor/Scenes/GildedSceneBuilder.cs",
+      "reason": "Earlier Home/Starter composition is superseded by the Gilded scene authoring entry point.",
+      "retainedFor": "Historical composition reproduction. CelestialChromeBuilder and CelestialPanelBuilder remain active shared helpers."
+    },
+    {
+      "asset": "Tests/Fixtures/LegacySettingsHost.prefab",
+      "guid": "04d562700a9fa7c49918287d71972852",
+      "replacement": "Prefabs/UI/CommerceShell.prefab",
+      "reason": "Commerce owns current settings; the previous standalone Home settings host is test-only.",
+      "retainedFor": "EditorFirstSkinTests compatibility and authored-binding coverage; do not delete while those tests consume it."
+    }
+  ]
+}
