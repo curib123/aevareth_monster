@@ -32,8 +32,6 @@ namespace Aevareth.UI
             return value;
         }
 
-        public static Sprite SkillArtwork(string skillId) => Sprite("Skills/" + skillId);
-
         public static void Apply(Transform root)
         {
             if (Application.isPlaying || root == null) return;

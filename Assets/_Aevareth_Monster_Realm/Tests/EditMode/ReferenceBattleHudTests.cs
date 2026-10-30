@@ -76,10 +76,17 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryKnownSkillHasItsOwnPaintedBattleIcon()
+        public void EveryKnownSkillResolvesItsCanonicalSharedRune()
         {
+            var library = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
+            Assert.That(library, Is.Not.Null);
             foreach (BattleSkill skill in BattleSkills.All)
-                Assert.That(Resources.Load<Sprite>("Aevareth/BattleHud/Skills/" + skill.Id), Is.Not.Null, skill.Id);
+            {
+                Sprite rune = library.Find(skill.Id);
+                Assert.That(rune, Is.Not.Null, skill.Id);
+                Assert.That(rune.name, Is.EqualTo("rune_" + skill.Id), skill.Id);
+                Assert.That(SkillArtworkView.Resolve(skill), Is.SameAs(rune), skill.Id);
+            }
         }
 
         [TestCase(1080f, 1760f, 0f, 0f, 1080f)]
