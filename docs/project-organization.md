@@ -26,7 +26,6 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Scenes/<screen>` | Saved screen composition and serialized bindings |
 | `Editor/<concern>` | Explicit authoring tools, shared construction helpers, preview tools, audits, builds and import settings |
 | `Editor/Organization` | Explicit folder migration and the retirement register |
-| `Editor/Legacy` | Superseded authoring entry points retained for historical reproduction |
 | `Tests/EditMode`, `Tests/PlayMode` | Native tests in their existing execution-mode assemblies |
 | `Tests/Fixtures` | Test-only authored assets, outside shipping Resources |
 | `tools` | Offline production scripts; never gameplay or Unity Editor code |
@@ -67,22 +66,27 @@ source of replacement and retention information. Existing artist labels are
 preserved. Never use GameObject tags for asset retirement, or mark an active
 component `[Obsolete]` merely because the UI was restyled.
 
-## Explicit organization tool
+## Explicit retirement tool
 
 `Tools/Aevareth/Project/Organize Folders` runs
-`Aevareth.Editor.ProjectFolderOrganizer.Organize`. Its checked-in manifest
-routes existing source owners and their partial files to the folders above.
-It preflights the whole plan, rejects conflicting destinations and dirty
-loaded scenes, and preserves GUIDs with Unity asset moves. Repeating the tool
-does not create copies. It never runs on import, startup or Play Mode entry.
+`Aevareth.Editor.ProjectFolderOrganizer.Organize`. The completed folder
+migration is recorded in Git; its one-time routing lists have been removed.
+The tool now verifies every retained asset's GUID, replacement, reason and
+retention condition before applying `aevareth-obsolete`, preserving all other
+asset labels. It refuses Play Mode and dirty loaded scenes. It does not move
+assets or run on import, startup or Play Mode entry.
 
-Validate changes in a disposable Unity project with company `CodexValidation`
-and product `AevarethExplorationValidated`. Compare content hashes and GUIDs,
-check saved bindings, and run the relevant native tests before applying the
-verified folder-only change to the main checkout. Scene builders and
-save-dependent tests stay in the disposable project. Commit each coherent
-change after its checks pass. Plans and execution notes go in ignored
-`docs/gpt-plans/`.
+Use the ownership guide above when placing future files. Make future structural
+moves through explicit Editor tools using `AssetDatabase.MoveAsset`, then check
+GUIDs and saved bindings. MAIN-checkout native tests require an explicit
+`AEVARETH_TEST_SESSION` token containing letters, digits, hyphens or underscores.
+`JourneySavePaths` caches Editor-only documents under `Temp/AevarethTests/<token>`
+and scoped preference keys; production defaults remain unchanged. Use a fresh
+token per native run, with the interactive Editor closed. Do not copy projects
+or change production identity to run tests. Authoring builders retain their own
+guards and must not run as
+part of read-only binding checks. Commit each coherent change after its checks
+pass. Plans and execution notes go in ignored `docs/gpt-plans/`.
 
 ## Verification, 2026-10-30
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
@@ -11,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Repairs derived monster crops and framing after artwork changes, only in validation copies.</summary>
+    /// <summary>Explicitly repairs derived monster crops and framing with protected validation storage.</summary>
     public static class MonsterPresentationBoundsBuilder
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
@@ -125,10 +126,11 @@ namespace Aevareth.Editor
         private static string Guard()
         {
             string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..")).TrimEnd(Path.DirectorySeparatorChar);
-            if (project.Equals(Path.GetFullPath("C:/Users/studi/aevareth_monster"), StringComparison.OrdinalIgnoreCase) ||
-                PlayerSettings.companyName != "CodexValidation" || PlayerSettings.productName != "AevarethExplorationValidated" ||
-                EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Refresh monster framing only in an idle disposable validation project.");
+            if (Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode ||
+                (!JourneySavePaths.IsTestSession &&
+                 (project.Equals(Path.GetFullPath("C:/Users/studi/aevareth_monster"), StringComparison.OrdinalIgnoreCase) ||
+                  PlayerSettings.companyName != "CodexValidation" || PlayerSettings.productName != "AevarethExplorationValidated")))
+                throw new InvalidOperationException("Refresh monster framing only while idle with protected validation storage.");
             for (int i = 0; i < EditorSceneManager.sceneCount; i++)
                 if (EditorSceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Preserve the modified scene before authoring.");
             string output = Environment.GetEnvironmentVariable("AEVARETH_MONSTER_FRAMING_OUTPUT");
