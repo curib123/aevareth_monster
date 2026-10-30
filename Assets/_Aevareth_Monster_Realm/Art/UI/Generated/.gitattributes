@@ -1,3 +1,0 @@
-# Small deterministic UI exports are stored directly; inherited art keeps its LFS policy.
-*.png -filter -diff -merge -text
-*.wav -filter -diff -merge -text
