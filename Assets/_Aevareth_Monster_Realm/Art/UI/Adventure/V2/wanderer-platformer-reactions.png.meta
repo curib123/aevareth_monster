@@ -1,0 +1,409 @@
+fileFormatVersion: 2
+guid: 0b227f2aace848d40a01cb02578eebca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4810887341358204944
+    second: wanderer-platformer-reactions_0
+  - first:
+      213: 7310785919908802062
+    second: wanderer-platformer-reactions_1
+  - first:
+      213: -3978254566182046200
+    second: wanderer-platformer-reactions_2
+  - first:
+      213: -2298060398617379149
+    second: wanderer-platformer-reactions_3
+  - first:
+      213: -1841987413209240805
+    second: wanderer-platformer-reactions_4
+  - first:
+      213: -3569302377094607201
+    second: wanderer-platformer-reactions_5
+  - first:
+      213: 8954105923224444028
+    second: wanderer-platformer-reactions_6
+  - first:
+      213: 2602212019551900434
+    second: wanderer-platformer-reactions_7
+  - first:
+      213: -8033379014222020179
+    second: wanderer-platformer-reactions_8
+  - first:
+      213: -8978037617113722875
+    second: wanderer-platformer-reactions_9
+  - first:
+      213: 8312641318282512079
+    second: wanderer-platformer-reactions_10
+  - first:
+      213: -6234402616791455940
+    second: wanderer-platformer-reactions_11
+  - first:
+      213: -7262406129852785078
+    second: wanderer-platformer-reactions_12
+  - first:
+      213: 3963353911432548117
+    second: wanderer-platformer-reactions_13
+  - first:
+      213: 1246402526176979351
+    second: wanderer-platformer-reactions_14
+  - first:
+      213: -8201988641195671237
+    second: wanderer-platformer-reactions_15
+  - first:
+      213: 7965551831342420795
+    second: wanderer-platformer-reactions_16
+  - first:
+      213: -786662333616897036
+    second: wanderer-platformer-reactions_17
+  - first:
+      213: 6925841762253619264
+    second: wanderer-platformer-reactions_18
+  - first:
+      213: 24125961766501912
+    second: wanderer-platformer-reactions_19
+  - first:
+      213: -5541914510217857770
+    second: wanderer-platformer-reactions_20
+  - first:
+      213: 6776156899797025550
+    second: wanderer-platformer-reactions_21
+  - first:
+      213: -7474556358875613740
+    second: wanderer-platformer-reactions_22
+  - first:
+      213: -351177345212402456
+    second: wanderer-platformer-reactions_23
+  - first:
+      213: 6777432915799691282
+    second: wanderer-platformer-reactions_24
+  - first:
+      213: -5221395850124365673
+    second: wanderer-platformer-reactions_25
+  - first:
+      213: -1843420045043863222
+    second: wanderer-platformer-reactions_26
+  - first:
+      213: 2427793189158325022
+    second: wanderer-platformer-reactions_27
+  - first:
+      213: 6712118107133853319
+    second: wanderer-platformer-reactions_28
+  - first:
+      213: -1836803080450690603
+    second: wanderer-platformer-reactions_29
+  - first:
+      213: -4971692293846978588
+    second: wanderer-platformer-reactions_30
+  - first:
+      213: 1858568983288563265
+    second: wanderer-platformer-reactions_31
+  - first:
+      213: 131584168844903702
+    second: wanderer-platformer-reactions_32
+  - first:
+      213: 8363010389502046910
+    second: wanderer-platformer-reactions_33
+  - first:
+      213: 7062032686114005911
+    second: wanderer-platformer-reactions_34
+  - first:
+      213: -720396570029373112
+    second: wanderer-platformer-reactions_35
+  - first:
+      213: -1791271460060906915
+    second: wanderer-platformer-reactions_36
+  - first:
+      213: 7690862334715602845
+    second: wanderer-platformer-reactions_37
+  - first:
+      213: 6050790425328113015
+    second: wanderer-platformer-reactions_38
+  - first:
+      213: 6936363290561099579
+    second: wanderer-platformer-reactions_39
+  - first:
+      213: -7696891936725307760
+    second: wanderer-platformer-reactions_40
+  - first:
+      213: 1586714920014521834
+    second: wanderer-platformer-reactions_41
+  - first:
+      213: 2329765573523190209
+    second: wanderer-platformer-reactions_42
+  - first:
+      213: -1253478075907815779
+    second: wanderer-platformer-reactions_43
+  - first:
+      213: -3830318885936384354
+    second: wanderer-platformer-reactions_44
+  - first:
+      213: 5974208650760952790
+    second: wanderer-platformer-reactions_45
+  - first:
+      213: -9043046544832586636
+    second: wanderer-platformer-reactions_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 260
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platformer_Anticipation
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 516
+        width: 408
+        height: 411
+      alignment: 9
+      pivot: {x: 0.5183824, y: 0.00486618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f465ddb216659474f84fe094a70cfc7e
+      internalID: 1175165835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Rise
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 516
+        width: 396
+        height: 491
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.00407332}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 537d7885df974ef4daa7d3d9455adae8
+      internalID: -1521904919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Fall
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 536
+        width: 383
+        height: 446
+      alignment: 9
+      pivot: {x: 0.80287206, y: 0.004484305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79492b9919623a846ad2c231805bf8b8
+      internalID: 1895619788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_Landing
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 44
+        width: 448
+        height: 418
+      alignment: 9
+      pivot: {x: 0.63616073, y: 0.004784689}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 515e9c100246bd44ab5b0f58db0203c5
+      internalID: -1142857178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_BumpWall
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 34
+        width: 439
+        height: 462
+      alignment: 9
+      pivot: {x: 0.7665148, y: 0.0043290043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f0dfc6a29ebe34ebd7ce4ce3b2d816
+      internalID: 1112479137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_BumpCeiling
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 67
+        width: 389
+        height: 433
+      alignment: 9
+      pivot: {x: 0.6748072, y: 0.0046189376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47a48c08ed96df949a58a4b2b15b2d30
+      internalID: 201881604
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 6a2102dcbc8715743a56f760b7106905
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Platformer_Anticipation: 1175165835
+      Platformer_BumpCeiling: 201881604
+      Platformer_BumpWall: 1112479137
+      Platformer_Fall: 1895619788
+      Platformer_Landing: -1142857178
+      Platformer_Rise: -1521904919
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
