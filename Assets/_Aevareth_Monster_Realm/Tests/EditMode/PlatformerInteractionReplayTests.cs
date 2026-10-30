@@ -73,6 +73,37 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(map); }
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ReturningToAWorldPermitsANewEncounterAtItsSavedHabitat(bool capture)
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var other = ScriptableObject.CreateInstance<MapDefinition>();
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var ownerObject = new GameObject("Owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                monster.Id = "test-wild-return";
+                map.Id = "platformer-world-return";
+                var wild = new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, WildPool = new[] { monster }, AllowReplay = true };
+                map.Nodes = new[] { wild };
+                other.Id = "platformer-other-world";
+                other.Nodes = new[] { new MapNodeDefinition { Id = "entry" } };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                Assert.That(session.VisitNode(map, wild.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(session.ResolveEncounter(true, capture), Is.True, session.LastError);
+                session.SelectMap(other);
+                session.SelectMap(map);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session); Set(owner, "_currentMap", map);
+                Assert.That(owner.TryEnterPlatformerLocation(wild.Id), Is.True);
+                Assert.That(session.Encounter, Is.Not.Null);
+            }
+            finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(other); Object.DestroyImmediate(map); }
+        }
+
         private static void Set(object target, string field, object value) =>
             target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
     }
