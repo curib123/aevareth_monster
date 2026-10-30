@@ -66,6 +66,12 @@ source of replacement and retention information. Existing artist labels are
 preserved. Never use GameObject tags for asset retirement, or mark an active
 component `[Obsolete]` merely because the UI was restyled.
 
+Produced monster artwork is retained even when a form has not yet been configured.
+Add its stages to `Art/Monsters/manifest.json` and the existing MonsterDefinition
+front/back arrays; extend the saved presentation bounds for those sprites.
+Do not delete or mark monster forms obsolete because the current manifest stops
+earlier. Monster artwork requires an explicit user request for its removal.
+
 ## Explicit retirement tool
 
 `Tools/Aevareth/Project/Organize Folders` runs
@@ -153,7 +159,7 @@ Raw native XML, logs, checksums and camera renders are local under
 `Logs/ProjectRefactor/`. Validation documents and preferences use fresh
 `AEVARETH_TEST_SESSION` tokens; production identity is unchanged.
 
-### Final verification
+### Verification before the monster-stage restoration
 
 Unity 6000.5.6f1 ran directly in this checkout with fresh scoped test documents
 and preference keys. No new worktree or project copy was created.
@@ -195,3 +201,40 @@ The Windows executable was built but not launched against real player saves.
 
 The one-time repair/build helper and its metadata were removed after validation.
 No repair hook runs during import, startup or Play Mode entry.
+
+### Monster-stage restoration
+
+The earlier removal of 50 produced monster images has been reversed. All 50
+PNGs, their 50 original import metadata files and 25 original folder metadata
+files are restored byte-for-byte. These are valid produced forms, not obsolete
+assets. The canonical manifest and 16 existing MonsterDefinition assets now
+configure the 25 additional stages: every one of the 50 families has five forms,
+with 250 stages and 500 front/back sprites in total.
+
+Existing identifiers, base stats, experience thresholds, save formats and
+previous sprite references are preserved. Existing progression rules determine
+which restored forms an existing companion has earned. No parallel monster
+system or runtime screen construction was added.
+
+Saved Home, World Map, Battle and Starter Selection presentations, both shared
+monster-card prefabs and the existing commerce theme include the added sprite
+bounds. These seven presentation files contain additions only; their existing
+layout, styling, object identities and cached bounds are unchanged. Native
+framing validation found no sprite crops requiring changes.
+
+The focused native EditMode suite passes all 144 cases, covering the production
+catalog, growth, Codex, sanctuary, shared presentation bounds, saved references
+and imported sprite subassets. Three focused native PlayMode journeys also pass:
+the restored final form appears in Home, every one of the 25 restored stages
+previews its original front and back artwork, browsing preserves both save
+documents, and the existing Home/training and Codex journeys remain valid.
+Static reference scans report zero missing or duplicate GUIDs; metadata checks
+report zero malformed GUIDs or orphan metadata files.
+
+The Windows rebuild could not start after the interactive Editor acquired the
+project lock. At the user's direction, the Editor remains open and this change
+finishes with the passing native tests. The executable above predates this
+restoration and does not validate the added forms. A requested screenshot did
+not complete in batch mode; its geometry record is not visual evidence.
+Restoration checksums and raw validation evidence are retained locally in
+`Logs/MonsterStageRestore/`. The temporary recovery tool has been removed.
