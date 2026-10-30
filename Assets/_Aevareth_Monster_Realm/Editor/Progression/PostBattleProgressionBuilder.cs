@@ -1,4 +1,3 @@
-using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
@@ -52,8 +51,6 @@ namespace Aevareth.Editor
                 AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/"+elements[i]+"-release.wav");
             fields.ApplyModifiedPropertiesWithoutUndo();
             controller.Hide();
-            EnsureFolder(AdventureUiBuilder.Root+"/Prefabs/UI");
-            PrefabUtility.SaveAsPrefabAsset(root.gameObject,AdventureUiBuilder.Root+"/Prefabs/UI/PostBattleProgression.prefab");
             return controller;
         }
         private static Text Label(RectTransform parent,string name,float y,float width,float height,int size)=>
