@@ -187,6 +187,50 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator VerdantNpcCharactersRemainGroundedAndBreatheInTheCourse()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var previousApp = AppRoot.Instance;
+            var appObject = new GameObject("In-memory profile");
+            appObject.SetActive(false);
+            var app = appObject.AddComponent<AppRoot>();
+            Set(app, "_profile", new JourneyProfile("wanderer"));
+            var setInstance = typeof(AppRoot).GetProperty(nameof(AppRoot.Instance)).GetSetMethod(true);
+            setInstance.Invoke(null, new object[] { app });
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var avatar = course.GetComponentInChildren<PlatformerAvatar>(true);
+                var body = avatar.GetComponent<Rigidbody2D>();
+                var camera = course.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
+                foreach (string name in new[] { "Ranger Shelter Tender A", "Ranger Practical Keeper", "Ranger Neighbor Witness", "Shrine Sentinel", "Lira" })
+                {
+                    var npc = course.transform.Find(name);
+                    Assert.That(npc, Is.Not.Null, name);
+                    body.position = new Vector2(npc.position.x - 1.1f, body.position.y);
+                    Physics2D.SyncTransforms();
+                    yield return new WaitForFixedUpdate();
+                    yield return new WaitForSeconds(.2f);
+                    CaptureCourse(camera, avatar.transform, "npc", name.Replace(' ', '-'));
+                    var animator = npc.GetComponent<Animator>();
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    yield return null;
+                    float initialScale = npc.localScale.y;
+                    float initialBottom = npc.GetComponent<SpriteRenderer>().bounds.min.y;
+                    yield return new WaitForSeconds(.65f);
+                    Assert.That(Mathf.Abs(npc.localScale.y - initialScale), Is.GreaterThan(.0001f), name);
+                    Assert.That(npc.GetComponent<SpriteRenderer>().bounds.min.y, Is.EqualTo(initialBottom).Within(.03f), name);
+                }
+            }
+            finally
+            {
+                Object.Destroy(course); Object.Destroy(appObject);
+                setInstance.Invoke(null, new object[] { previousApp });
+            }
+        }
+
         private static IEnumerator WaitForState(Animator animator, string name, float timeout)
         {
             float until = Time.realtimeSinceStartup + timeout;
