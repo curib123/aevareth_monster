@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -93,15 +95,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(s.LastError, Is.Not.Empty); Assert.That(s.Save(), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
         }
-        [Test] public void AllProducedMonsterSpritesAndStagesRemainPreserved()
+        [Test] public void ConfiguredMonsterSpritesAndStagesMatchTheCanonicalManifest()
         {
             string root = "Assets/_Aevareth_Monster_Realm/Art/Monsters";
-            Assert.That(Directory.GetDirectories(root).Length, Is.EqualTo(50));
-            // Retained extra forms are production content even when the active manifest ends earlier.
+            var production = ElementalWorldContent.ReadProductionMonsters();
+            Assert.That(production, Has.Length.EqualTo(50));
+            Assert.That(Directory.GetDirectories(root).Select(Path.GetFileName), Is.EquivalentTo(production.Select(family => family.id)));
+            var stages = production.SelectMany(family => Enumerable.Range(1, family.finalStage)
+                .Select(stage => Path.GetFullPath(root + "/" + family.id + "/stage_" + stage))).ToArray();
+            Assert.That(stages, Has.Length.EqualTo(225));
             string[] fronts = Directory.GetFiles(root, "front.png", SearchOption.AllDirectories);
             string[] backs = Directory.GetFiles(root, "back.png", SearchOption.AllDirectories);
-            Assert.That(fronts.Length, Is.EqualTo(250));
-            Assert.That(backs.Length, Is.EqualTo(250));
+            Assert.That(fronts.Select(path => Path.GetFullPath(Path.GetDirectoryName(path))), Is.EquivalentTo(stages));
             Assert.That(Array.ConvertAll(fronts, Path.GetDirectoryName), Is.EquivalentTo(Array.ConvertAll(backs, Path.GetDirectoryName)));
             foreach (string front in fronts) Assert.That(File.Exists(front + ".meta"), Is.True, front);
             foreach (string back in backs) Assert.That(File.Exists(back + ".meta"), Is.True, back);
