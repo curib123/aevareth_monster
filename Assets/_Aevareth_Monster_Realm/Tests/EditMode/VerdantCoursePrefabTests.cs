@@ -96,7 +96,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            Assert.That(points.arraySize, Is.EqualTo(59));
+            Assert.That(points.arraySize, Is.EqualTo(60));
             var ids = new[] { "arrival", "keeper", "trail-keeper-path-brook-1",
                 "adv-verdant-reach-act-ranger-network-witness", "adv-verdant-reach-act-ranger-network-record",
                 "adv-verdant-reach-act-ranger-network-approach", "adv-verdant-reach-act-ranger-network-mechanism",
@@ -104,7 +104,7 @@ namespace Aevareth.Tests.EditMode
                 "adv-verdant-reach-act-ranger-network-dispute", "adv-verdant-reach-act-ranger-network-action",
                 "adv-verdant-reach-act-ranger-network-balance", "adv-verdant-reach-act-ranger-network-trial-b-camp",
                 "adv-verdant-reach-act-ranger-network-trial-b", "adv-verdant-reach-act-ranger-network-conclusion",
-                "trail-keeper-path-brook-2", "adv-verdant-reach-act-willow-refuge-witness",
+                "trail-keeper-path-brook-2", "adv-route-a", "adv-verdant-reach-act-willow-refuge-witness",
                 "adv-verdant-reach-act-willow-refuge-record", "adv-verdant-reach-act-willow-refuge-approach",
                 "adv-verdant-reach-act-willow-refuge-mechanism", "adv-verdant-reach-act-willow-refuge-trial-a-camp",
                 "adv-verdant-reach-act-willow-refuge-trial-a", "adv-verdant-reach-act-willow-refuge-dispute",
@@ -133,6 +133,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(pointFields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
                 Assert.That(pointFields.FindProperty("_respawn").objectReferenceValue, Is.EqualTo(respawn));
             }
+            var firstRoadWitness = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.name == "First Road Witness Story");
+            Assert.That(firstRoadWitness.Matches("verdant-reach", "adv-route-b"), Is.True);
             var lira = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Lira");
             var waymarker = prefab.GetComponentsInChildren<SpriteRenderer>(true).Single(r => r.name == "Fernbrook Waymarker");
             Assert.That(AssetDatabase.GetAssetPath(waymarker.sprite), Does.EndWith("fernbrook-waymarker.png"));

@@ -12,6 +12,7 @@ namespace Aevareth.UI
         [SerializeField] private Transform _checkpoint;
         [SerializeField] private string _worldId;
         [SerializeField] private string _locationId;
+        [SerializeField] private string _alternativeLocationId;
         private bool _handled;
 
         public void BindOwner(WorldMapScreen owner)
@@ -22,7 +23,8 @@ namespace Aevareth.UI
 
         public bool Matches(string worldId, string locationId) =>
             string.Equals(_worldId, worldId, System.StringComparison.Ordinal) &&
-            string.Equals(_locationId, locationId, System.StringComparison.Ordinal);
+            (string.Equals(_locationId, locationId, System.StringComparison.Ordinal) ||
+             !string.IsNullOrEmpty(_alternativeLocationId) && string.Equals(_alternativeLocationId, locationId, System.StringComparison.Ordinal));
 
         public bool RestoreCheckpoint()
         {
@@ -52,7 +54,7 @@ namespace Aevareth.UI
                 _player == null || other.attachedRigidbody != _player ||
                 string.IsNullOrWhiteSpace(_locationId)) return;
             _handled = true;
-            if (_owner.TryEnterPlatformerLocation(_locationId))
+            if (_owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId))
             {
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }

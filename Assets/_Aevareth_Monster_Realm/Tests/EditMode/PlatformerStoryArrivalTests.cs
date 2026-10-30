@@ -155,6 +155,14 @@ namespace Aevareth.Tests.EditMode
                     activity.Choices.First(c => c.Correct && c.RequiredFlags.All(_session.Progress.HasStoryFlag));
                 Assert.That(_session.TryResolveAdventureActivity(catalog, activity.Id, choice.Id, "leafkit", monsters, System.Guid.NewGuid().ToString("N")), Is.True, id + ": " + _session.LastError);
                 Assert.That(_session.IsAdventureComplete(id), Is.True);
+                if (id == "verdant-reach-main-2")
+                {
+                    string witnessStop = "adv-" + routeChoice;
+                    TravelStop(witnessStop, null);
+                    var witness = _session.GetAdventureActivity(_map, _map.Nodes.Single(n => n.Id == witnessStop));
+                    Assert.That(_session.TryResolveAdventureActivity(catalog, witness.Id, "witness", "leafkit", monsters,
+                        System.Guid.NewGuid().ToString("N")), Is.True, _session.LastError);
+                }
                 string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
                 if (trial != null)
                 {

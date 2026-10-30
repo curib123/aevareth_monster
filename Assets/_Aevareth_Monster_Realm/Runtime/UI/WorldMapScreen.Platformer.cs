@@ -24,7 +24,9 @@ namespace Aevareth.UI
         }
 
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
-        public bool TryEnterPlatformerLocation(string locationId)
+        public bool TryEnterPlatformerLocation(string locationId) => TryEnterPlatformerLocation(locationId, null);
+
+        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId)
         {
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
@@ -32,6 +34,10 @@ namespace Aevareth.UI
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);
+                var alternative = string.IsNullOrWhiteSpace(alternativeLocationId) ? null : FindNode(alternativeLocationId);
+                if (alternative != null && (previous == alternative ||
+                    !_session.CanReachPlatformerLocation(_currentMap, node, out _)) &&
+                    _session.CanReachPlatformerLocation(_currentMap, alternative, out _)) node = alternative;
                 if (!_session.CanReachPlatformerLocation(_currentMap, node, out string reason))
                 {
                     ShowFeedback(reason);

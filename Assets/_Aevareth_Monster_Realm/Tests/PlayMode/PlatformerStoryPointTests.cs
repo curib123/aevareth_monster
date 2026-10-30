@@ -13,6 +13,62 @@ namespace Aevareth.Tests.PlayMode
     public sealed class PlatformerStoryPointTests
     {
         [UnityTest]
+        public IEnumerator OneStoryPointEntersTheEligibleRoadWitnessForEitherSavedChoice()
+        {
+            var alternativeField = typeof(PlatformerStoryPoint).GetField("_alternativeLocationId", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(alternativeField, Is.Not.Null, "The authored witness needs both original route locations.");
+            foreach (string selected in new[] { "a", "b" })
+            {
+                var map = ScriptableObject.CreateInstance<MapDefinition>();
+                map.Id = "test-world";
+                map.Nodes = new[] {
+                    new MapNodeDefinition { Id = "entry", GrantedStoryFlag = "choice-" + selected },
+                    new MapNodeDefinition { Id = "route-a", RequiredStoryFlag = "choice-a" },
+                    new MapNodeDefinition { Id = "route-b", RequiredStoryFlag = "choice-b" }
+                };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                Assert.That(session.VisitNode(map, "entry", 0), Is.EqualTo(NodeVisitResult.Empty));
+                var ownerObject = new GameObject("Story owner");
+                ownerObject.SetActive(false);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session);
+                Set(owner, "_currentMap", map);
+                var player = new GameObject("Adventurer");
+                player.transform.position = new Vector2(-3f, 0f);
+                var body = player.AddComponent<Rigidbody2D>();
+                body.gravityScale = 0f;
+                player.AddComponent<BoxCollider2D>();
+                var pointObject = new GameObject("Road witness");
+                pointObject.SetActive(false);
+                pointObject.AddComponent<BoxCollider2D>().isTrigger = true;
+                var point = pointObject.AddComponent<PlatformerStoryPoint>();
+                Set(point, "_owner", owner);
+                Set(point, "_player", body);
+                Set(point, "_worldId", map.Id);
+                Set(point, "_locationId", "route-a");
+                alternativeField.SetValue(point, "route-b");
+                pointObject.SetActive(true);
+                try
+                {
+                    Assert.That(point.Matches(map.Id, "route-" + selected), Is.True);
+                    body.position = Vector2.zero;
+                    Physics2D.SyncTransforms();
+                    yield return new WaitForFixedUpdate();
+                    yield return new WaitForFixedUpdate();
+                    Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("route-" + selected));
+                    Assert.That(session.Progress.HasCompleted(map.Id, "route-" + selected), Is.True);
+                    Assert.That(session.Progress.HasCompleted(map.Id, "route-" + (selected == "a" ? "b" : "a")), Is.False);
+                }
+                finally
+                {
+                    Object.Destroy(pointObject); Object.Destroy(player); Object.Destroy(ownerObject); Object.Destroy(map);
+                }
+                yield return null;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator LockedEncounterReturnsThePlayerToTheLastCheckpoint()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

@@ -783,6 +783,77 @@ namespace Aevareth.Editor
             parallax.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        [MenuItem("Tools/Aevareth/Add Verdant First Road Witness")]
+        public static void AddFirstRoadWitness()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the first road witness.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the first road witness.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                if (course.transform.Find("First Road Witness Story") != null || course.transform.Find("Platform 31") != null)
+                    throw new InvalidOperationException("The first road witness already exists; edit it in the Inspector.");
+                CreateFirstRoadWitness(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The first road witness could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateFirstRoadWitness(GameObject course)
+        {
+            var body = course.GetComponentInChildren<PlatformerMotor>(true).GetComponent<Rigidbody2D>();
+            var platform = course.transform.Find("Platform 3").GetComponent<BoxCollider2D>();
+            float ground = platform.transform.TransformPoint(platform.offset + Vector2.up * platform.size.y * .5f).y;
+            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
+            var points = view.FindProperty("_storyPoints");
+            const float shift = 9.5f;
+            for (int i = 0; i < points.arraySize; i++)
+            {
+                var point = (PlatformerStoryPoint)points.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (point.transform.localPosition.x < 76f) continue;
+                point.transform.localPosition += Vector3.right * shift;
+                var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                checkpoint.localPosition += Vector3.right * shift;
+            }
+            foreach (Transform child in course.transform)
+            {
+                if (child.localPosition.x < 76f || child.GetComponent<SpriteRenderer>() == null ||
+                    child.name.StartsWith("Platform ", StringComparison.Ordinal) ||
+                    child.name.StartsWith("Forest Canopy", StringComparison.Ordinal) ||
+                    child.name.StartsWith("Distant Valley", StringComparison.Ordinal)) continue;
+                child.localPosition += Vector3.right * shift;
+            }
+            var next = (GameObject)PrefabUtility.InstantiatePrefab(Required<GameObject>("Prefabs/VerdantPlatform.prefab"), course.scene);
+            next.name = "Platform 31";
+            next.transform.SetParent(course.transform, false);
+            next.transform.localPosition = new Vector3(30 * shift, 0f, 0f);
+
+            var witness = StoryPoint("First Road Witness Story", course.transform, body, "adv-route-a", 79.6f, ground);
+            var witnessFields = new SerializedObject(witness);
+            witnessFields.FindProperty("_alternativeLocationId").stringValue = "adv-route-b";
+            witnessFields.ApplyModifiedPropertiesWithoutUndo();
+            var witnessCheckpoint = new GameObject("First Road Witness Checkpoint").transform;
+            witnessCheckpoint.SetParent(course.transform, false);
+            witnessCheckpoint.localPosition = new Vector3(78.3f, ground + .03f, 0f);
+            ConfigureCheckpoint(witness, witnessCheckpoint, course.GetComponent<PlatformerRespawn>());
+            points.InsertArrayElementAtIndex(16);
+            points.GetArrayElementAtIndex(16).objectReferenceValue = witness;
+            view.ApplyModifiedPropertiesWithoutUndo();
+
+            var marker = ImportWorldDecoration("ranger-signal-post.png");
+            float scale = 2f / marker.bounds.size.y;
+            Scenery("First Road Witness Landmark", course.transform, marker,
+                new Vector3(80.1f, ground + marker.bounds.extents.y * scale, 0f), new Vector3(scale, scale, 1f), 2);
+            var camera = new SerializedObject(course.GetComponentInChildren<PlatformerCamera>(true));
+            var bounds = camera.FindProperty("_bounds");
+            var rect = bounds.rectValue; rect.xMax += shift; bounds.rectValue = rect;
+            camera.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void MoveStoryPoint(GameObject course, string name, float x)
         {
             var point = course.transform.Find(name);
@@ -894,6 +965,7 @@ namespace Aevareth.Editor
             CreateWillowRefuge(course);
             CreateHollowInvestigation(course);
             CreateVerdantShrine(course);
+            CreateFirstRoadWitness(course);
         }
 
         private static Transform Checkpoint(Transform parent, float ground)
