@@ -41,6 +41,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator CapturePortraitAtmosphereAtTheStartMiddleAndEnd()
         {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("A graphics device is required for the portrait preview.");
             var coursePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
             var atmospherePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantAtmosphere.prefab");
             Assert.That(coursePrefab, Is.Not.Null);
@@ -53,6 +55,13 @@ namespace Aevareth.Tests.PlayMode
                 var camera = course.GetComponentInChildren<PlatformerCamera>().GetComponent<Camera>();
                 var atmosphere = Object.Instantiate(atmospherePrefab, camera.transform);
                 atmosphere.transform.localPosition = new Vector3(0f, 0f, 10f);
+                var systems = atmosphere.GetComponentsInChildren<ParticleSystem>();
+                for (int i = 0; i < systems.Length; i++)
+                {
+                    systems[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    systems[i].useAutoRandomSeed = false;
+                    systems[i].randomSeed = (uint)(100 + i);
+                }
                 var canvas = course.GetComponentsInChildren<Canvas>().Single(c => c.name == "Platformer HUD");
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
@@ -74,23 +83,31 @@ namespace Aevareth.Tests.PlayMode
                     Physics2D.SyncTransforms();
                     camera.GetComponent<PlatformerCamera>().SnapToTarget();
                     yield return null;
-                    foreach (var system in atmosphere.GetComponentsInChildren<ParticleSystem>()) system.Simulate(9f, true, true);
+                    foreach (var system in systems) system.Simulate(9f, true, true);
                     Canvas.ForceUpdateCanvases();
-                    if (GraphicsSettings.currentRenderPipeline == null) camera.Render();
-                    else
-                    {
-                        var type = System.Type.GetType("UnityEngine.Rendering.Universal.UniversalRenderPipeline+SingleCameraRequest, Unity.RenderPipelines.Universal.Runtime", true);
-                        var request = System.Activator.CreateInstance(type);
-                        type.GetField("destination").SetValue(request, target);
-                        var submit = typeof(RenderPipeline).GetMethods(BindingFlags.Public | BindingFlags.Static)
-                            .Single(m => m.Name == "SubmitRenderRequest" && m.IsGenericMethodDefinition && m.GetParameters().Length == 2);
-                        submit.MakeGenericMethod(type).Invoke(null, new[] { (object)camera, request });
-                    }
+                    Render(camera, target);
                     RenderTexture.active = target;
                     var image = new Texture2D(540, 960, TextureFormat.RGBA32, false);
                     image.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
                     image.Apply();
                     File.WriteAllBytes(Path.Combine(output, "atmosphere-" + shot.Name + ".png"), image.EncodeToPNG());
+                    if (shot.Name == "start")
+                    {
+                        var withParticles = image.GetPixels32();
+                        var renderers = atmosphere.GetComponentsInChildren<ParticleSystemRenderer>();
+                        foreach (var renderer in renderers) renderer.enabled = false;
+                        Render(camera, target);
+                        RenderTexture.active = target;
+                        image.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
+                        image.Apply();
+                        var withoutParticles = image.GetPixels32();
+                        int changed = 0;
+                        for (int i = 0; i < withParticles.Length; i++)
+                            if (withParticles[i].r != withoutParticles[i].r || withParticles[i].g != withoutParticles[i].g ||
+                                withParticles[i].b != withoutParticles[i].b) changed++;
+                        foreach (var renderer in renderers) renderer.enabled = true;
+                        Assert.That(changed, Is.GreaterThan(5), "The authored atmosphere must render visible particles.");
+                    }
                     Object.Destroy(image);
                 }
             }
@@ -101,6 +118,17 @@ namespace Aevareth.Tests.PlayMode
                 Object.Destroy(target);
                 Object.Destroy(course);
             }
+        }
+
+        private static void Render(Camera camera, RenderTexture target)
+        {
+            if (GraphicsSettings.currentRenderPipeline == null) { camera.Render(); return; }
+            var type = System.Type.GetType("UnityEngine.Rendering.Universal.UniversalRenderPipeline+SingleCameraRequest, Unity.RenderPipelines.Universal.Runtime", true);
+            var request = System.Activator.CreateInstance(type);
+            type.GetField("destination").SetValue(request, target);
+            var submit = typeof(RenderPipeline).GetMethods(BindingFlags.Public | BindingFlags.Static)
+                .Single(m => m.Name == "SubmitRenderRequest" && m.IsGenericMethodDefinition && m.GetParameters().Length == 2);
+            submit.MakeGenericMethod(type).Invoke(null, new[] { (object)camera, request });
         }
     }
 }
