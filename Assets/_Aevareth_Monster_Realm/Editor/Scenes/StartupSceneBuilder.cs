@@ -439,8 +439,6 @@ namespace Aevareth.Editor
                 canvas.GetComponent<ChoiceSelectionLayout>()?.ApplyLayout();
                 canvas.GetComponent<HomeLayout>()?.ApplyLayout();
                 canvas.GetComponent<PortraitFrame>()?.ApplyLayout();
-                foreach (AdventureFieldView field in canvas.GetComponentsInChildren<AdventureFieldView>())
-                    if (field.IsOpen) field.ApplyLayout();
                 afterLayout?.Invoke();
                 // PreviewMap can populate text at the Editor viewport's smaller scale.
                 // Invalidate those meshes after applying the capture scale for crisp export.

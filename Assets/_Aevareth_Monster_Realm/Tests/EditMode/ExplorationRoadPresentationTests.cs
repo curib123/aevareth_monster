@@ -33,17 +33,9 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedExplorationScreenKeepsThePortraitOrientation()
+        public void SavedAdventureKeepsThePortraitOrientation()
         {
-            var scene = EditorSceneManager.OpenScene(Root + "Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
-            try
-            {
-                var field = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<AdventureFieldView>(true)).Single();
-                Assert.That(PlayerSettings.defaultInterfaceOrientation, Is.EqualTo(UIOrientation.Portrait));
-                Assert.That(new SerializedObject(field).FindProperty("_allowLandscapeRotation").boolValue, Is.False,
-                    "Exploration must not override the portrait player orientation on Android.");
-            }
-            finally { EditorSceneManager.CloseScene(scene, true); }
+            Assert.That(PlayerSettings.defaultInterfaceOrientation, Is.EqualTo(UIOrientation.Portrait));
         }
 
         [Test]
@@ -63,6 +55,9 @@ namespace Aevareth.Tests.EditMode
                 var screen = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(screen, session);
                 screen.PreviewMap(map);
+                var course = screen.GetComponentInChildren<PlatformerAdventureView>(true);
+                course.gameObject.SetActive(true);
+                course.Bind(screen);
                 typeof(WorldMapScreen).GetMethod("ShowFeedback", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(screen, new object[] { session.LastError });
                 var dialogue = screen.GetComponentInChildren<StoryDialogueView>(true);
                 Assert.That(dialogue.IsOpen, Is.True, "Removing guide cards must not hide failed saves.");
@@ -75,31 +70,5 @@ namespace Aevareth.Tests.EditMode
                 File.Delete(blocked); Directory.Delete(temporary);
             }
         }
-        [Test]
-        public void ExplorationHasNoFloatingTextGuidesAndMarkersKeepTheirTerrainPositions()
-        {
-            var scene = EditorSceneManager.OpenScene(Root + "Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
-            try
-            {
-                var screen = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewMap(map);
-                var field = screen.GetComponentInChildren<AdventureFieldView>(true);
-                field.ShowFeedback("Travelling to the next stop");
-                field.ApplyLayout();
-                typeof(AdventureFieldView).GetMethod("LateUpdate", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(field, null);
-                string[] guides = { "Field Feedback", "FieldGuideButton", "Field Objective Caption", "Field Objective", "Field Location Nameplate", "Field Location Title", "Field Location Type" };
-                Assert.That(field.GetComponentsInChildren<Transform>().Any(t => guides.Contains(t.name)), Is.False);
-                foreach (var button in field.GetComponentsInChildren<FieldNodeButton>())
-                {
-                    var landing = (RectTransform)button.transform.parent;
-                    string id = landing.name.Substring("FieldLocation_".Length);
-                    Assert.That(landing.parent, Is.SameAs(field.Scroll.content), id + " moved off its terrain.");
-                    Assert.That(landing.anchoredPosition, Is.EqualTo(field.GetNodePosition(id)));
-                }
-            }
-            finally { EditorSceneManager.CloseScene(scene, true); }
-        }
-
     }
 }

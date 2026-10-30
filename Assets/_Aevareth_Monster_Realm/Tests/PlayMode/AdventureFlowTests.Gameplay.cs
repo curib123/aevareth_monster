@@ -24,25 +24,6 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();Assert.That(screen.State.IsOver,Is.False);Assert.That(message.gameObject.activeInHierarchy,Is.True);
             Assert.That(message.text,Is.EqualTo(screen.State.LastMessage));
         }
-        [UnityTest] public IEnumerator GildedFieldHeaderSettingsPauseAndRestoreTheSavedFieldWithoutWrites()
-        {
-            _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);
-            var owner=CurrentMapScreen();yield return Click(FindButton("WorldNode_"+WorldMaps()[0].Id));
-            yield return WaitFor(()=>owner.IsFieldOpen&&!owner.IsSelectingWorld,"World entry must finish.");
-            var field=SceneComponent<AdventureFieldView>();yield return new WaitForSecondsRealtime(.5f);
-            var header=field.GetComponentInChildren<CelestialHeader>();Assert.That(header,Is.Not.Null);
-            var launch=header.GetComponentsInChildren<Button>().Single(button=>button.name=="PresentationSettingsButton");
-            string profile=File.ReadAllText(ProfilePath),world=File.ReadAllText(WorldPath);Vector2 hero=field.HeroMapPosition;
-            yield return Click(launch);
-            Assert.That(SceneComponent<CommerceHost>().IsOpen,Is.True);yield return null;
-            Assert.That(owner.IsModalOpen&&field.IsOpen,Is.True);Assert.That(field.Scroll.enabled,Is.False);
-            Vector2 camera=field.Scroll.content.anchoredPosition;float zoom=field.Scroll.content.localScale.x;
-            yield return new WaitForSecondsRealtime(.35f);Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(camera));Assert.That(field.Scroll.content.localScale.x,Is.EqualTo(zoom));
-            yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(owner.IsModalOpen,Is.False);Assert.That(field.IsOpen,Is.True);
-            Assert.That(owner.IsWorldSelectionOpen,Is.False);Assert.That(field.Scroll.enabled,Is.True);
-            Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(field.transform),Is.True);
-            Assert.That(field.HeroMapPosition,Is.EqualTo(hero));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
-        }
         [UnityTest] public IEnumerator GildedLockedMarkersAndPooledUnknownCodexArtRemainConcealedWithoutWrites()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);var owner=CurrentMapScreen();string profile=File.ReadAllText(ProfilePath),world=File.ReadAllText(WorldPath);

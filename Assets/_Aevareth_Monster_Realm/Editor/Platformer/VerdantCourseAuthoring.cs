@@ -929,7 +929,8 @@ namespace Aevareth.Editor
             var course = PrefabUtility.LoadPrefabContents(Output);
             try
             {
-                if (course.transform.Find("Platformer HUD/Safe Controls/PlatformerLocationsButton") != null)
+                if (course.transform.Find("Platformer HUD/Safe Controls/PlatformerHomeButton") != null ||
+                    course.transform.Find("Platformer HUD/Safe Controls/PlatformerLocationsButton") != null)
                     throw new InvalidOperationException("Course navigation already exists; edit it in the Inspector.");
                 CreateNavigation(course);
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
@@ -945,7 +946,7 @@ namespace Aevareth.Editor
             if (parent == null || view == null) throw new InvalidOperationException("The course HUD or view is missing.");
             var artwork = Required<Sprite>("Art/UI/Generated/Buttons/button_secondary.png");
             var fields = new SerializedObject(view);
-            fields.FindProperty("_locationsButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerLocationsButton", "Locations", -310f);
+            fields.FindProperty("_homeButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerHomeButton", "Home", -310f);
             fields.FindProperty("_worldsButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerWorldsButton", "Worlds", 0f);
             fields.FindProperty("_journalButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerJournalButton", "Journal", 310f);
             fields.ApplyModifiedPropertiesWithoutUndo();

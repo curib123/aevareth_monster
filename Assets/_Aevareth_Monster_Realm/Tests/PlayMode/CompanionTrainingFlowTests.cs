@@ -118,11 +118,11 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()
         {
             yield return LoadScene(MapPath);var screen=SceneComponent<WorldMapScreen>();string worldId=screen.CurrentMap.Id;
-            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
+            yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
             var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
             AssertRetiredTrainingRoutes();
-            yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&Find<Button>("FieldJournalButton").IsInteractable(),"Field journal input is ready after entering the saved field.");
-            yield return FocusAndClick(Find<Button>("FieldJournalButton"));
+            yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&Find<Button>("PlatformerJournalButton").IsInteractable(),"Field journal input is ready after entering the saved field.");
+            yield return FocusAndClick(Find<Button>("PlatformerJournalButton"));
             yield return WaitFor(()=>SceneComponent<AdventureJournalView>().IsOpen,"The native field journal pointer opens its authored modal.");
             yield return Click(Find<Button>("Journal Return Home"));yield return LoadSceneWait(HomePath);
             var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
@@ -141,7 +141,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
-            if(!screen.IsFieldOpen)yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
+            if(!screen.IsPlatformerOpen)yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
             Assert.That(session.Progress.GetCurrentNodeId(worldId),Is.EqualTo(nodeId));Assert.That(session.Progress.Coins,Is.EqualTo(coins));Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)

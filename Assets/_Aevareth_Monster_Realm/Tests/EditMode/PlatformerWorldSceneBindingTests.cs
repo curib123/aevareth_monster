@@ -14,6 +14,48 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerWorldSceneBindingTests
     {
         [Test]
+        public void SavedWorldSceneHasNoRetiredTopDownAdventure()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            try
+            {
+                var legacy = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true))
+                    .Where(owner => owner != null && new[] { "AdventureFieldView", "AdventureFieldCamera", "FieldNodeView", "FieldNodeButton", "MapNodeView", "MapScrollInput" }.Contains(owner.GetType().Name))
+                    .Select(owner => owner.GetType().Name + "/" + owner.name).ToArray();
+                Assert.That(legacy, Is.Empty, string.Join("\n", legacy));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void AtlasAvailabilityRequiresAnAuthoredSavedCheckpoint()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            var unsupported = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var available = typeof(WorldMapScreen).GetMethod("CanEnterPlatformerWorld");
+                Assert.That(available, Is.Not.Null, "Atlas entry needs a content-availability check before committing world travel.");
+                var maps = new SerializedObject(owner).FindProperty("_maps");
+                for (int i = 0; i < maps.arraySize; i++)
+                {
+                    var map = (MapDefinition)maps.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(available.Invoke(owner, new object[] { map }), Is.EqualTo(map.Id == "verdant-reach"), map.Id);
+                }
+                unsupported.Id = "verdant-reach";
+                unsupported.Nodes = new[] { new MapNodeDefinition { Id = "root-warden" } };
+                var session = new WorldSession();
+                session.SelectMap(unsupported);
+                typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
+                Assert.That(available.Invoke(owner, new object[] { unsupported }), Is.False, "An unsupported checkpoint must remain saved, rather than teleporting to the entry.");
+                Assert.That(session.Progress.CurrentMapId, Is.EqualTo(unsupported.Id));
+                Assert.That(session.GetCurrentNode(unsupported).Id, Is.EqualTo("root-warden"));
+            }
+            finally { Object.DestroyImmediate(unsupported); EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void CourseCoverageRequiresEveryWorldLocation()
         {
             var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
@@ -90,15 +132,13 @@ namespace Aevareth.Tests.EditMode
                 var courses = roots.SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).ToArray();
                 Assert.That(courses.Length, Is.EqualTo(1));
                 var course = courses[0];
-                Assert.That(course.gameObject.activeSelf, Is.False, "The course opens from the location map when selected.");
+                Assert.That(course.gameObject.activeSelf, Is.False, "The Atlas opens the saved course when a supported world is selected.");
                 Assert.That(PrefabUtility.IsPartOfPrefabInstance(course), Is.True);
                 Assert.That(new SerializedObject(course).FindProperty("_owner").objectReferenceValue, Is.EqualTo(owner));
                 Assert.That(new SerializedObject(owner).FindProperty("_verdantCourse").objectReferenceValue, Is.EqualTo(course));
                 Assert.That(new SerializedObject(course).FindProperty("_controls").objectReferenceValue, Is.Not.Null);
-                foreach (string field in new[] { "_locationsButton", "_worldsButton", "_journalButton" })
+                foreach (string field in new[] { "_homeButton", "_worldsButton", "_journalButton" })
                     Assert.That(new SerializedObject(course).FindProperty(field).objectReferenceValue, Is.Not.Null, field);
-                var fieldView = roots.SelectMany(r => r.GetComponentsInChildren<AdventureFieldView>(true)).Single();
-                Assert.That(new SerializedObject(fieldView).FindProperty("_walkButton").objectReferenceValue, Is.Not.Null);
                 var points = new SerializedObject(course).FindProperty("_storyPoints");
                 Assert.That(points.arraySize, Is.GreaterThanOrEqualTo(60));
                 for (int i = 0; i < points.arraySize; i++)

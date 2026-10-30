@@ -14,9 +14,19 @@ namespace Aevareth.UI
         private Camera _previousCanvasCamera;
         private bool _previousCameraEnabled;
         private int _previousCanvasSortingOrder;
+        private bool _resumeCourse;
+        private Vector3 _resumeCourseCamera;
 
         public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
             _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
+
+        public bool CanEnterPlatformerWorld(MapDefinition map)
+        {
+            if (map == null || map.Nodes == null || map.Nodes.Length == 0 || _verdantCourse == null ||
+                _verdantCourse.CourseCamera == null) return false;
+            var location = _session != null ? _session.GetCurrentNode(map) : map.Nodes[0];
+            return location != null && _verdantCourse.SupportsLocation(map.Id, location.Id);
+        }
 
         private bool HasPlatformerCheckpointCoverage(MapDefinition map)
         {
@@ -28,37 +38,58 @@ namespace Aevareth.UI
             return true;
         }
 
-        public void OpenPlatformerCourse() => OpenPlatformerCourse(false);
+        public void OpenPlatformerCourse()
+        {
+            if (IsModalOpen) return;
+            OpenExploration();
+        }
 
         private void OpenPlatformerCourse(bool returningFromBattle)
         {
-            if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
+            if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling ||
                 !CanOfferPlatformerCourse || _verdantCourse.gameObject.activeSelf) return;
             var canvas = GetComponent<Canvas>();
             var camera = _verdantCourse.CourseCamera;
             if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
             if (!PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
+            ActivatePlatformerCourse(canvas, camera);
+            if (_verdantCourse.TryRestoreSavedLocation()) return;
+            ClosePlatformerCourse();
+            OpenWorldSelection();
+            ShowFeedback("The walking route could not restore your location.");
+        }
+
+        private void ActivatePlatformerCourse(Canvas canvas, Camera camera)
+        {
             _platformerCanvas = canvas;
             _previousCanvasCamera = canvas.worldCamera;
             _previousCameraEnabled = _previousCanvasCamera != null && _previousCanvasCamera.enabled;
             _previousCanvasSortingOrder = canvas.sortingOrder;
-            if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
             _worldSelection?.Close();
             if (_previousCanvasCamera != null && _previousCanvasCamera != camera) _previousCanvasCamera.enabled = false;
             canvas.worldCamera = camera;
             canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, _platformerCanvasSortingOrder);
             _verdantCourse.Bind(this);
             _verdantCourse.gameObject.SetActive(true);
-            if (_verdantCourse.TryRestoreSavedLocation()) return;
-            ClosePlatformerCourse();
-            OpenExploration();
-            ShowFeedback("The walking route could not restore your location.");
         }
 
-        public void OpenPlatformerLocations()
+        private void SuspendPlatformerCourse()
         {
-            if (_isLoading || IsTravelling || IsModalOpen) return;
-            OpenExploration();
+            _resumeCourse = IsPlatformerOpen;
+            if (_resumeCourse) _resumeCourseCamera = _verdantCourse.CourseCamera.transform.position;
+            ClosePlatformerCourse();
+        }
+
+        private void ResumePlatformerCourse()
+        {
+            if (!_resumeCourse) return;
+            _resumeCourse = false;
+            var canvas = GetComponent<Canvas>();
+            var camera = _verdantCourse != null ? _verdantCourse.CourseCamera : null;
+            if (canvas == null || camera == null) return;
+            ActivatePlatformerCourse(canvas, camera);
+            camera.transform.position = _resumeCourseCamera;
+            foreach (var parallax in _verdantCourse.GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
         }
 
         private void ClosePlatformerCourse()
@@ -177,7 +208,6 @@ namespace Aevareth.UI
                         ShowFeedback(_session.LastError);
                         return false;
                     }
-                    CancelFocus();
                     if (previous != null) _encounterSeeds.Remove(_currentMap.Id + "/" + previous.Id);
                     RefreshPresentation();
                 }

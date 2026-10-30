@@ -42,7 +42,7 @@ namespace Aevareth.Tests.PlayMode
             if(CurrentMapScreen().IsWorldSelectionOpen)yield return EnterWorld(activity.MapId);
             var map=CurrentMapScreen().CurrentMap;var node=map.Nodes.Single(n=>n.Id==activity.NodeId);
             CompleteRequirements(map,node,new System.Collections.Generic.HashSet<string>());
-            yield return ClickNodeAndWait(node);
+            yield return ReachCourseLocation(node);
             var host=SceneComponent<RealmAdventureHost>();var activityView=SceneComponent<AdventureActivityView>();
             Assert.That(host.IsOpen,Is.True);Assert.That(activityView.ActivityId,Is.EqualTo(activity.Id));
             Assert.That(world.AdventureActivityError(activity),Is.Empty,"The native world-map dispatch must register and unlock this authored location.");

@@ -21,6 +21,22 @@ namespace Aevareth.Tests.PlayMode
         private Action _restoreAtlasPreferences;
 
         [UnityTest]
+        public IEnumerator AtlasEntryOpensTheAuthoredPlatformAdventureDirectly()
+        {
+            yield return LoadScene(MapPath);
+            var screen = CurrentMapScreen();
+            yield return Click(FindButton("WorldNode_verdant-reach"));
+            yield return WaitFor(() => !screen.IsSelectingWorld, "Atlas travel must finish.");
+            Assert.That(screen.IsWorldSelectionOpen, Is.False);
+            var course = SceneComponent<PlatformerAdventureView>();
+            Assert.That(course.gameObject.activeInHierarchy, Is.True, "Atlas entry must open the platformer without a second Walk action.");
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
+            Assert.That(Resources.FindObjectsOfTypeAll<MonoBehaviour>().Any(owner => owner != null &&
+                owner.gameObject.scene == screen.gameObject.scene && owner.GetType().Name == "AdventureFieldView"), Is.False,
+                "The retired top-down adventure must be absent from the saved screen.");
+        }
+
+        [UnityTest]
         public IEnumerator WorldAtlasJournalPreservesTheManuallyPannedCamera()
         {
             yield return LoadScene(MapPath);
@@ -104,35 +120,37 @@ namespace Aevareth.Tests.PlayMode
             PlayerPrefs.SetInt(motion,0);
             yield return PrepareLiveWorldUnlock();
             var reveal=SceneComponent<WorldUnlockReveal>();
-            var field=SceneComponent<AdventureFieldView>();
-            Vector2 camera=field.Scroll.content.anchoredPosition,hero=field.HeroMapPosition;
+            var course=SceneComponent<PlatformerAdventureView>();
+            Vector3 camera=course.CourseCamera.transform.position;
+            Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
             yield return WaitFor(()=>reveal.Progress>.6f,"The seal must give way to the illuminated realm.");
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
             yield return CaptureAtlasIfRequested("unlock-illuminated");
             yield return WaitFor(()=>!reveal.IsOpen,"The animated reveal must return automatically.");
             yield return null;
-            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True);
-            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(camera));
-            Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
+            Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
+            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
+            Assert.That(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,Is.EqualTo(hero));
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
         [UnityTest]
-        public IEnumerator WorldUnlockSkipReturnsToTheExactFieldWithoutReplayingTheNotice()
+        public IEnumerator WorldUnlockSkipReturnsToTheExactCourseWithoutReplayingTheNotice()
         {
             yield return PrepareLiveWorldUnlock();
             WorldMapScreen screen=CurrentMapScreen();
-            AdventureFieldView field=SceneComponent<AdventureFieldView>();
-            Vector2 camera=field.Scroll.content.anchoredPosition, hero=field.HeroMapPosition;
+            var course=SceneComponent<PlatformerAdventureView>();
+            Vector3 camera=course.CourseCamera.transform.position;
+            Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
             string node=AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id;
             int coins=AppRoot.Instance.World.Progress.Coins;
             yield return CaptureAtlasIfRequested("unlock-sealed");
             yield return Click(FindButton("WorldUnlockSkipButton"));
             yield return null;
-            Assert.That(screen.IsFieldOpen,Is.True);
+            Assert.That(screen.IsPlatformerOpen,Is.True);
             Assert.That(screen.IsWorldSelectionOpen || screen.IsModalOpen,Is.False);
-            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(camera));
-            Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
+            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
+            Assert.That(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,Is.EqualTo(hero));
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id,Is.EqualTo(node));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(coins));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()),Is.Null);
@@ -146,13 +164,13 @@ namespace Aevareth.Tests.PlayMode
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
             yield return PrepareLiveWorldUnlock();
-            var field=SceneComponent<AdventureFieldView>();
-            Vector2 camera=field.Scroll.content.anchoredPosition;
+            var course=SceneComponent<PlatformerAdventureView>();
+            Vector3 camera=course.CourseCamera.transform.position;
             yield return PressCollectionKey(Key.Escape);
             yield return null;
-            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True,"Cancel must dismiss only the reveal.");
+            Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True,"Cancel must dismiss only the reveal.");
             Assert.That(CurrentMapScreen().IsWorldSelectionOpen || CurrentMapScreen().IsWorldUnlockOpen,Is.False);
-            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(camera));
+            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
@@ -170,12 +188,12 @@ namespace Aevareth.Tests.PlayMode
             screen.enabled=true; yield return null;
             Assert.That(screen.IsWorldUnlockOpen,Is.True);
             yield return Click(FindButton("WorldUnlockSkipButton"));
-            Assert.That(screen.IsFieldOpen,Is.True);
+            Assert.That(screen.IsPlatformerOpen,Is.True);
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
         [UnityTest]
-        public IEnumerator WorldUnlockFailedAcknowledgmentStillReturnsToFieldAndKeepsTheUnlock()
+        public IEnumerator WorldUnlockFailedAcknowledgmentStillReturnsToCourseAndKeepsTheUnlock()
         {
             yield return PrepareLiveWorldUnlock();
             MapDefinition pending=AppRoot.Instance.World.PendingWorldUnlock(WorldMaps());
@@ -183,7 +201,7 @@ namespace Aevareth.Tests.PlayMode
             File.Delete(WorldPath); Directory.CreateDirectory(WorldPath);
             _restoreBlockedWorldPath=()=> { if(Directory.Exists(WorldPath)) Directory.Delete(WorldPath); File.WriteAllText(WorldPath,saved); };
             yield return Click(FindButton("WorldUnlockSkipButton"));
-            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True);
+            Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
             Assert.That(CurrentMapScreen().IsWorldUnlockOpen,Is.False);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(pending),Is.True);
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.SameAs(pending));
@@ -209,34 +227,31 @@ namespace Aevareth.Tests.PlayMode
             yield return CaptureAtlasIfRequested("unlock-reduced-motion");
             yield return WaitFor(()=>!reveal.IsOpen,"The reveal must finish on its own without blocking the adventure.");
             yield return null;
-            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True);
+            Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
         private IEnumerator PrepareLiveWorldUnlock()
         {
             yield return OpenMap(legacyRoute:true);
-            WorldMapScreen screen=CurrentMapScreen();
-            WorldSession session=AppRoot.Instance.World;
-            MapDefinition map=screen.CurrentMap;
-            MapNodeDefinition guardian=map.Nodes.Single(n=>n.Trigger==NodeTrigger.Boss);
+            var screen=CurrentMapScreen();
+            var session=AppRoot.Instance.World;
+            var map=screen.CurrentMap;
+            var guardian=map.Nodes.Single(node=>node.Trigger==NodeTrigger.Boss);
             CompleteRequirements(map,guardian,new HashSet<string>());
             MoveFixtureToNode(map,guardian);
             yield return ReloadExploration();
             screen=CurrentMapScreen();
-            yield return DragMap(SceneComponent<AdventureFieldView>().Scroll,.12f);
             Assert.That(session.VisitNode(map,guardian.Id,0),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
             Assert.That(session.ResolveEncounter(true,false),Is.True,session.LastError);
             Assert.That(session.PendingWorldUnlock(WorldMaps()),Is.Not.Null);
-            // The notice fixture starts at a settled view. Resuming interrupted automatic
-            // framing is covered separately; it must not look like a cancel-induced camera write.
-            var field=SceneComponent<AdventureFieldView>();
-            field.EndTravel();field.FocusNode(guardian.Id,true);
-            Vector2 settled=field.Scroll.content.anchoredPosition;
+            var course=SceneComponent<PlatformerAdventureView>();
+            var motor=course.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(()=>motor.Grounded,"The checkpoint must settle on its authored platform before opening the reveal.");
+            yield return new WaitForFixedUpdate();
+            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
+            screen.RefreshAdventurePresentation();
             yield return null;
-            Assert.That(field.Scroll.content.anchoredPosition,Is.EqualTo(settled),"Settle automatic framing before sealing the unlock notice.");
-            screen.enabled=false; yield return null;
-            screen.enabled=true; yield return null;
             Assert.That(screen.IsWorldUnlockOpen,Is.True);
             Assert.That(FindButton("WorldUnlockSkipButton").interactable,Is.True,"Skip is available from the first frame.");
             Assert.That(FindObject("Atlas Header").activeInHierarchy,Is.False,"The unlock scene must not compete with atlas headings.");

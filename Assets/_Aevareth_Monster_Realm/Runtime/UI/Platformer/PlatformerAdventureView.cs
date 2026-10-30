@@ -2,6 +2,8 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
+using UnityEngine.EventSystems;
 
 namespace Aevareth.UI
 {
@@ -12,7 +14,8 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchControls _controls;
         [SerializeField] private PlatformerCamera _camera;
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
-        [SerializeField] private Button _locationsButton, _worldsButton, _journalButton;
+        [FormerlySerializedAs("_locationsButton"), SerializeField] private Button _homeButton;
+        [SerializeField] private Button _worldsButton, _journalButton;
         [SerializeField] private GameObject _feedbackRoot;
         [SerializeField] private Text _feedbackLabel;
         [SerializeField] private PlatformerRewardPanel _rewardPanel;
@@ -25,7 +28,7 @@ namespace Aevareth.UI
         private void OnEnable()
         {
             Bind(_owner);
-            if (_locationsButton != null) _locationsButton.onClick.AddListener(OpenLocations);
+            if (_homeButton != null) _homeButton.onClick.AddListener(OpenHome);
             if (_worldsButton != null) _worldsButton.onClick.AddListener(OpenWorlds);
             if (_journalButton != null) _journalButton.onClick.AddListener(OpenJournal);
         }
@@ -43,7 +46,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
-            if (_locationsButton != null) _locationsButton.onClick.RemoveListener(OpenLocations);
+            if (_homeButton != null) _homeButton.onClick.RemoveListener(OpenHome);
             if (_worldsButton != null) _worldsButton.onClick.RemoveListener(OpenWorlds);
             if (_journalButton != null) _journalButton.onClick.RemoveListener(OpenJournal);
             if (_owner != null) _owner.UnregisterPlatformerView(this);
@@ -53,9 +56,15 @@ namespace Aevareth.UI
             if (_rewardPanel != null) _rewardPanel.Close();
         }
 
-        private void OpenLocations() => _owner?.OpenPlatformerLocations();
+        private void OpenHome() => _owner?.GoHome();
         private void OpenWorlds() => _owner?.ShowWorldMap();
         private void OpenJournal() => _owner?.ShowMapDetails();
+
+        public void RestoreFocus()
+        {
+            if (EventSystem.current != null && _worldsButton != null)
+                EventSystem.current.SetSelectedGameObject(_worldsButton.gameObject);
+        }
 
         public bool SupportsLocation(string worldId, string locationId)
         {

@@ -15,35 +15,12 @@ namespace Aevareth.UI
     public sealed partial class WorldMapScreen : MonoBehaviour
     {
         [SerializeField] private MapDefinition[] _maps = Array.Empty<MapDefinition>();
-        [SerializeField] private Image _background;
-        [SerializeField] private MapAdventureHud _hud;
-        [SerializeField] private AdventureFieldView _fieldView;
         [SerializeField] private WorldSelectionView _worldSelection;
-        [SerializeField] private GameObject[] _legacyMapObjects = Array.Empty<GameObject>();
         [SerializeField] private CompanionCollectionView _collectionView;
         [SerializeField] private MonsterDefinition[] _monsterCatalog = Array.Empty<MonsterDefinition>();
         [SerializeField] private Image _modalBackdrop;
-        [SerializeField] private Text _eyebrow;
-        [SerializeField] private Text _regionTitle;
-        [SerializeField] private Text _regionSubtitle;
-        [SerializeField] private Text _regionProgress;
-        [SerializeField] private Text _poolTitle;
-        [SerializeField] private Text _feedbackLabel;
-        [SerializeField] private Button _previousRegionButton;
-        [SerializeField] private Button _nextRegionButton;
-        [SerializeField] private Button _homeButton;
-        [SerializeField] private ScrollRect _routeScroll;
-        [SerializeField] private RectTransform _routeContent;
-        [SerializeField] private RectTransform _routeLayer;
-        [SerializeField] private RectTransform _playerAvatar;
-        [SerializeField] private Image _playerPortrait;
         [SerializeField] private Sprite _wandererSprite;
         [SerializeField] private Sprite _wayfarerSprite;
-        [SerializeField, Min(100f)] private float _travelSpeed = 400f;
-        [SerializeField] private MapNodeView _nodeTemplate;
-        [SerializeField] private Image _dotTemplate;
-        [SerializeField] private Image[] _poolPortraits = Array.Empty<Image>();
-        [SerializeField] private Text[] _poolNames = Array.Empty<Text>();
         [SerializeField] private GameObject _modalRoot;
         [SerializeField] private StoryDialogueView _storyDialogue;
         [SerializeField] private Text _modalTitle;
@@ -64,42 +41,43 @@ namespace Aevareth.UI
         private int _mapIndex;
         private bool _isLoading;
         private GameObject _returnFocus;
-        private readonly List<Button> _nodeButtons = new List<Button>();
         private readonly Dictionary<string, int> _encounterSeeds = new Dictionary<string, int>();
-        private CanvasGroup _fieldFade;
-        private Coroutine _travelRoutine;
         private Coroutine _worldTravelRoutine;
         private Vector2 _worldTravelOrigin;
-        private Coroutine _focusRoutine;
         private Coroutine _encounterRoutine;
         private string _guidedDestinationId;
         private MapDefinition _guidedMap;
         private bool _battleRecoveryRequired;
-        private float _routeHeight = 2900f;
-        private float _avatarTime;
         private int _lastNodeCommandFrame = -1;
-        private Button _listeningPrevious, _listeningNext, _listeningHome;
         private Button _listeningContinue, _listeningBattle, _listeningLater;
 
         public MapDefinition CurrentMap => _currentMap;
         public MapNodeDefinition PendingNode => _pendingNode;
         public bool IsModalOpen => (_platformerView != null && _platformerView.IsRewardOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
-        public bool IsFieldOpen => _fieldView != null && _fieldView.IsOpen;
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
         public bool IsLoading => _isLoading;
-        public bool IsTravelling => IsSelectingWorld || _travelRoutine != null || (_session != null && _session.IsTravelling);
-        public Vector2 PlayerMapPosition => IsWorldSelectionOpen ? _worldSelection.AvatarPosition : _playerAvatar != null ? _playerAvatar.anchoredPosition : Vector2.zero;
-        public RectTransform PlayerAvatar => IsWorldSelectionOpen ? _worldSelection.Avatar : _playerAvatar;
+        public bool IsTravelling => IsSelectingWorld || (_session != null && _session.IsTravelling);
+        public bool IsPlatformerOpen => _platformerView != null && _platformerView.gameObject.activeInHierarchy;
+        public Vector2 PlayerMapPosition => _worldSelection != null ? _worldSelection.AvatarPosition : Vector2.zero;
+        public RectTransform PlayerAvatar => _worldSelection != null ? _worldSelection.Avatar : null;
 
         private void OnEnable()
         {
             _isLoading = false;
+            ResumePlatformerCourse();
             SetTravelControls(true);
             BindButtons();
+            if (_session?.Encounter != null && _session.Encounter.Node.Trigger == NodeTrigger.Wild &&
+                _modalRoot != null && _modalRoot.activeSelf && !_battleRecoveryRequired && _encounterRoutine == null)
+            {
+                _pendingNode = _session.Encounter.Node;
+                ShowEncounter();
+            }
             TryPresentPendingWorldUnlock();
             if (_session != null && IsWorldSelectionOpen) _worldSelection.RestoreFocus();
+            else if (IsPlatformerOpen && !IsModalOpen) _platformerView.RestoreFocus();
         }
 
         private void Start()
@@ -120,6 +98,7 @@ namespace Aevareth.UI
                     _isLoading = true;
                     if (GildedLoadingScreen.LoadSceneAsync(_battleScenePath, LoadSceneMode.Single) == null)
                         throw new InvalidOperationException("The pending battle could not reopen.");
+                    _session.RequestPlatformerReturn();
                 }
                 catch (Exception exception)
                 { _isLoading = false; ShowFeedback("Your battle remains saved. Restart to retry. " + exception.Message); }
@@ -131,7 +110,6 @@ namespace Aevareth.UI
                 ShowFeedback("No regions are configured. Return Home to continue.");
                 return;
             }
-            HideLegacyMap();
             // Establish the existing recovery owner before first-world writes can fail.
             // It retries initialization before playing any unfinished onboarding stage.
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete)
@@ -156,7 +134,6 @@ namespace Aevareth.UI
                 return;
             }
             _session.EnsurePlayableWorld(_maps);
-            if (_fieldView != null) _fieldView.ConfigureSession(_session);
             _mapIndex = 0;
             for (int i = 0; i < _maps.Length; i++)
                 if (_maps[i] != null && _maps[i].Id == _session.Progress.CurrentMapId) _mapIndex = i;
@@ -164,8 +141,8 @@ namespace Aevareth.UI
             {
                 _currentMap = _session.Encounter.Map;
                 RefreshPresentation();
-                OpenExploration();
-                if (_session.ConsumePlatformerReturnIntent()) OpenPlatformerCourse(true);
+                _session.ConsumePlatformerReturnIntent();
+                OpenExploration(true);
                 _pendingNode = _session.Encounter.Node;
                 ShowEncounter();
             }
@@ -176,29 +153,24 @@ namespace Aevareth.UI
                 bool returnToPlatformer = _session.ConsumePlatformerReturnIntent();
                 if (_session.ConsumeExplorationReturnIntent())
                 {
-                    bool entered = PrepareExplorationEntry(returnToPlatformer);
-                    OpenExploration();
-                    if (returnToPlatformer) OpenPlatformerCourse(true);
-                    if (!entered) ShowFeedback(!string.IsNullOrEmpty(_session.LastError) ? _session.LastError : "This world is unavailable.");
+                    OpenExploration(returnToPlatformer);
                 }
                 else if (_worldSelection != null) OpenWorldSelection();
-                else ChangeRegion(_mapIndex);
+                else OpenExploration();
             }
             TryPresentPendingWorldUnlock();
         }
 
         private void OnDisable()
         {
-            ClosePlatformerCourse();
+            SuspendPlatformerCourse();
             _storyDialogue?.Close();
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
             _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
-            CancelFocus();
             bool selectingWorld = _worldTravelRoutine != null;
             if (selectingWorld) StopCoroutine(_worldTravelRoutine);
             _worldTravelRoutine = null;
-            if (_fieldFade != null) _fieldFade.alpha = 1f;
             if (_worldSelection != null)
             {
                 if (selectingWorld) _worldSelection.SetAvatarPosition(_worldTravelOrigin);
@@ -206,66 +178,39 @@ namespace Aevareth.UI
                 _worldSelection.SetFade(0f);
                 _worldSelection.SetInteraction(true);
             }
-            if (_travelRoutine != null) StopCoroutine(_travelRoutine);
-            _travelRoutine = null;
-            if (_fieldView != null) _fieldView.EndTravel();
             if (_collectionView != null) _collectionView.Close();
             if (_session != null && _session.IsTravelling) _session.CancelTravel();
-            PositionAvatarAtCurrent();
-            Bind(ref _listeningPrevious, null, PreviousRegion);
-            Bind(ref _listeningNext, null, NextRegion);
-            Bind(ref _listeningHome, null, GoHome);
             Bind(ref _listeningContinue, null, ContinueDialogue);
             Bind(ref _listeningBattle, null, BeginBattle);
             Bind(ref _listeningLater, null, MaybeLater);
         }
 
-        /// <summary>Authors an edit-mode preview without creating an AppRoot or touching world saves.</summary>
-        public void PreviewMap(MapDefinition map)
-        {
-            if (Application.isPlaying || IsTravelling) return;
-            _storyDialogue?.Close();
-            HideLegacyMap();
-            if (_worldSelection != null) _worldSelection.Close();
-            CancelFocus();
-            _currentMap = map;
-            _mapIndex = _maps != null ? Mathf.Max(0, Array.IndexOf(_maps, map)) : 0;
-            _pendingNode = null;
-            if (_modalRoot != null) _modalRoot.SetActive(false);
-            RefreshPresentation();
-            // The inset map is retained only as serialized compatibility scaffolding. An editor
-            // preview must activate the same terrain view the player enters after world selection.
-            if (_fieldView != null) OpenExploration();
-            MapNodeDefinition current = FindCurrentNode();
-            if (current != null) FocusNode(current.Id, true);
-        }
-
-        public void PreviousRegion() => ChangeRegion(_mapIndex - 1);
-        public void NextRegion() => ChangeRegion(_mapIndex + 1);
+        private void OnDestroy() => ClosePlatformerCourse();
 
         public bool IsNodeUnlocked(MapNodeDefinition node) => node != null && IsUnlocked(node);
 
-        public void OpenField()
+        /// <summary>Sets the map for an explicit Editor dialogue preview without entering gameplay.</summary>
+        public void PreviewMap(MapDefinition map)
         {
-            if (_isLoading || IsTravelling || IsModalOpen || _fieldView == null || _currentMap == null) return;
-            if (Application.isPlaying && IsWorldSelectionOpen)
-            {
-                SelectWorld(_currentMap.Id);
-                return;
-            }
-            OpenExploration();
+            if (Application.isPlaying || map == null) return;
+            _storyDialogue?.Close();
+            ClosePlatformerCourse();
+            _worldSelection?.Close();
+            _currentMap = map;
+            _mapIndex = _maps != null ? Array.IndexOf(_maps, map) : 0;
+            RefreshPresentation();
         }
 
-        private void OpenExploration()
+        private void OpenExploration(bool returningFromBattle = false)
         {
-            if (_fieldView == null || _currentMap == null) return;
-            ClosePlatformerCourse();
-            CancelFocus();
-            HideLegacyMap();
-            if (_worldSelection != null) _worldSelection.Close();
-            _fieldView.ConfigureSession(_session);
-            _fieldView.Open(_currentMap, FindCurrentNode(), CharacterSprite(), ActiveCompanion());
-            if (_hud != null) _hud.SetExplorationActive(true);
+            if (_currentMap == null) return;
+            if (!CanEnterPlatformerWorld(_currentMap))
+            {
+                OpenWorldSelection();
+                ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
+                return;
+            }
+            OpenPlatformerCourse(returningFromBattle);
         }
 
         public void ShowWorldMap()
@@ -298,34 +243,11 @@ namespace Aevareth.UI
             return seed;
         }
 
-        public void RecordVisibleWildMonster(MapNodeDefinition node)
-        {
-            if (_session == null || _currentMap == null || node == null || !IsFieldOpen ||
-                IsTravelling || IsModalOpen || !_session.HasNodeEvent(_currentMap, node)) return;
-            MonsterDefinition monster = _session.GetWildPreview(_currentMap, node, GetEncounterSeed(node.Id));
-            if (monster != null && !_session.Progress.HasSeenMonster(monster.Id))
-                _session.RecordVisibleMonsters(_currentMap, new[] { monster.Id });
-        }
-
-        public void OnFieldClosed()
-        {
-            if (_worldSelection != null) { OpenWorldSelection(); return; }
-            if (_hud != null) _hud.SetExplorationActive(false);
-            RestoreMapFocus();
-        }
-
         public void RestoreMapFocus()
         {
-            if (!Application.isPlaying || EventSystem.current == null || IsModalOpen) return;
-            if (IsWorldSelectionOpen) { _worldSelection.RestoreFocus(); return; }
-            MapNodeDefinition current = FindCurrentNode();
-            foreach (Button button in _nodeButtons)
-            {
-                if (button == null || current == null || button.name != "MapNode_" + current.Id) continue;
-                EventSystem.current.SetSelectedGameObject(button.gameObject);
-                return;
-            }
-            if (_homeButton != null) EventSystem.current.SetSelectedGameObject(_homeButton.gameObject);
+            if (!Application.isPlaying || EventSystem.current == null) return;
+            if (IsWorldSelectionOpen) _worldSelection.RestoreFocus();
+            else _platformerView?.RestoreFocus();
         }
 
         public void OpenCompanions()
@@ -345,7 +267,6 @@ namespace Aevareth.UI
                     _worldSelection.RestoreFocus(inspected);
                     _worldSelection.RestoreCamera(atlasCamera);
                 }
-                else if (_fieldView != null && _fieldView.IsOpen) _fieldView.RestoreFocus();
                 else RestoreMapFocus();
             });
         }
@@ -357,8 +278,8 @@ namespace Aevareth.UI
         }
         public void RealmModalChanged(bool open)
         {
-            if(open){CaptureRealmAtlasModalState();CancelFocus();SetTravelControls(false);}
-            else{_gildedReturnFrame=Time.frameCount;SetTravelControls(true);if(IsFieldOpen)_fieldView?.RestoreFocus();else if(!RestoreRealmAtlasModalState())_worldSelection?.RestoreFocus();}
+            if(open){CaptureRealmAtlasModalState();SetTravelControls(false);}
+            else{_gildedReturnFrame=Time.frameCount;SetTravelControls(true);if(!RestoreRealmAtlasModalState())RestoreMapFocus();}
         }
         public void RefreshAdventurePresentation()=>RefreshPresentation();
         public void BeginAdventureBattle()
@@ -386,10 +307,6 @@ namespace Aevareth.UI
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
             ClosePlatformerCourse();
             _guidedDestinationId=null;_guidedMap=null;
-            CancelFocus();
-            if (_fieldView != null && _fieldView.IsOpen) _fieldView.gameObject.SetActive(false);
-            HideLegacyMap();
-            if (_hud != null) _hud.SetExplorationActive(false);
             MapDefinition inspected = _mapIndex >= 0 && _mapIndex < _maps.Length ? _maps[_mapIndex] : _currentMap;
             _worldSelection.Open(this, _session, _currentMap, inspected, CharacterSprite());
             _worldSelection.RestoreFocus();
@@ -400,9 +317,6 @@ namespace Aevareth.UI
         {
             if (Application.isPlaying || _worldSelection == null || IsTravelling) return;
             _storyDialogue?.Close();
-            CancelFocus();
-            HideLegacyMap();
-            if (_fieldView != null) _fieldView.gameObject.SetActive(false);
             if (_modalRoot != null) _modalRoot.SetActive(false);
             _pendingNode = null;
             _session = null;
@@ -414,7 +328,7 @@ namespace Aevareth.UI
         public bool SelectWorld(string id)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
-                _session == null || _worldSelection == null || !IsWorldSelectionOpen || _fieldView == null) return false;
+                _session == null || _worldSelection == null || !IsWorldSelectionOpen) return false;
             MapDefinition destination = null;
             foreach (MapDefinition map in _maps)
                 if (map != null && map.Id == id) { destination = map; break; }
@@ -423,6 +337,11 @@ namespace Aevareth.UI
             if (!_session.IsWorldUnlocked(destination))
             {
                 ShowFeedback(_session.GetWorldLockedReason(destination));
+                return false;
+            }
+            if (!CanEnterPlatformerWorld(destination))
+            {
+                ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
                 return false;
             }
             _mapIndex = Array.IndexOf(_maps, destination);
@@ -436,7 +355,6 @@ namespace Aevareth.UI
             if (_worldTravelRoutine == null) return;
             StopCoroutine(_worldTravelRoutine);
             _worldTravelRoutine = null;
-            if (_fieldFade != null) _fieldFade.alpha = 1f;
             if (_worldSelection != null)
             {
                 _worldSelection.SetAvatarPosition(_worldTravelOrigin);
@@ -491,120 +409,30 @@ namespace Aevareth.UI
             }
             _currentMap = destination;
             RefreshPresentation();
-            OpenExploration();
+            OpenExploration(true);
         }
 
-        private void HideLegacyMap()
-        {
-            if (_worldSelection == null) return;
-            foreach (GameObject item in _legacyMapObjects) if (item != null) item.SetActive(false);
-        }
-
-        private void ChangeRegion(int index)
-        {
-            if (_isLoading || IsTravelling || (_collectionView != null && _collectionView.IsOpen) || _maps == null || _maps.Length == 0) return;
-            if (_worldSelection != null)
-            {
-                if (IsModalOpen) return;
-                _mapIndex = (index % _maps.Length + _maps.Length) % _maps.Length;
-                if (!IsWorldSelectionOpen) OpenWorldSelection();
-                _worldSelection.Inspect(_maps[_mapIndex]);
-                _worldSelection.RestoreFocus(_maps[_mapIndex]);
-                return;
-            }
-            CancelFocus();
-            MaybeLater();
-            _mapIndex = (index % _maps.Length + _maps.Length) % _maps.Length;
-            _currentMap = _maps[_mapIndex];
-            if (_currentMap == null)
-            {
-                ShowFeedback("This region is unavailable.");
-                return;
-            }
-            try
-            {
-                if (_session != null) _session.SelectMap(_currentMap);
-                RefreshPresentation();
-                MapNodeDefinition current = FindCurrentNode();
-                if (current != null)
-                {
-                    if (IsCompleted(current))
-                    {
-                        FocusNode(current.Id, true);
-                        FocusNextUnlocked();
-                    }
-                    else FocusNode(current.Id);
-                }
-                ShowFeedback(_session != null && !string.IsNullOrEmpty(_session.LastError)
-                    ? _session.LastError : "Choose a location. Scroll the trail to explore.");
-            }
-            catch (Exception exception)
-            {
-                ShowFeedback("This region could not open: " + exception.Message);
-            }
-        }
-
-        public void VisitNode(string nodeId)
-        {
-            if (_isLoading || IsTravelling || _session == null || _currentMap == null || IsModalOpen ||
-                (Application.isPlaying && _lastNodeCommandFrame == Time.frameCount) ||
-                (_worldSelection != null && !IsFieldOpen)) return;
-            MapNodeDefinition node = FindNode(nodeId);
-            if (node == null) { ShowFeedback("This location is unavailable."); return; }
-            try
-            {
-                if (!_session.CanTravelTo(_currentMap, node, out string reason))
-                {
-                    ShowFeedback(reason);
-                    return;
-                }
-                MapNodeDefinition current = _session.GetCurrentNode(_currentMap);
-                if (current == null) { ShowFeedback("This region needs an arrival location."); return; }
-                if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
-                if (current.Id != node.Id)
-                {
-                    if (!_session.TryBeginTravel(_currentMap, node.Id))
-                    {
-                        ShowFeedback(_session.LastError);
-                        return;
-                    }
-                    CancelFocus();
-                    _travelRoutine = StartCoroutine(TravelTo(current, node));
-                    return;
-                }
-                DispatchNode(node);
-            }
-            catch (Exception exception)
-            {
-                ShowFeedback("This location could not open: " + exception.Message);
-            }
-        }
-
-        public bool HasGuidedVisit => _guidedMap==_currentMap&&_guidedDestinationId!=null;
-        public bool IsGuidedVisitAtCurrent => HasGuidedVisit&&_session!=null&&_currentMap!=null&&_guidedDestinationId==_session.GetCurrentNode(_currentMap)?.Id;
-        public MapNodeDefinition GuidedNextStep()
-        {
-            var destination=HasGuidedVisit?FindNode(_guidedDestinationId):null;
-            if(destination==null)return ExplorationGuidance.NextStep(_session,_currentMap);
-            if(IsGuidedVisitAtCurrent&&destination.Trigger==NodeTrigger.Wild&&_session.Progress.IsWildDepleted(_currentMap.Id,destination.Id))
-                foreach(var id in destination.NeighborNodeIds??Array.Empty<string>())
-                {var neighbor=FindNode(id);if(neighbor!=null&&_session.CanTravelTo(_currentMap,neighbor,out _))return neighbor;}
-            return ExplorationGuidance.StepTo(_session,_currentMap,destination);
-        }
         public void GuideTo(string nodeId)
         {
-            var destination=FindNode(nodeId);
-            if(_isLoading||IsTravelling||_session==null||destination==null||!_session.IsNodeVisible(_currentMap,destination)||!_session.IsUnlocked(_currentMap,destination))return;
-            if (_platformerView != null) OpenExploration();
-            _guidedMap=_currentMap;_guidedDestinationId=nodeId;RefreshPresentation();
-            ShowFeedback("Tap the highlighted route to "+destination.Title+". Your story progress is preserved.");
+            var destination = FindNode(nodeId);
+            if (_isLoading || IsTravelling || _session == null || destination == null ||
+                !_session.IsNodeVisible(_currentMap, destination) || !_session.IsUnlocked(_currentMap, destination)) return;
+            if (_verdantCourse == null || !_verdantCourse.SupportsLocation(_currentMap.Id, nodeId))
+            {
+                ShowFeedback("This part of the adventure is not available yet. Your saved progress is preserved.");
+                return;
+            }
+            if (!IsPlatformerOpen) OpenExploration();
+            _guidedMap = _currentMap;
+            _guidedDestinationId = nodeId;
+            ShowFeedback("Walk to " + destination.Title + ". Your story progress is preserved.");
         }
 
         private void DispatchNode(MapNodeDefinition node,bool arrived=false)
         {
             try
             {
-                bool selected=HasGuidedVisit&&_guidedDestinationId==node.Id;
+                bool selected=_guidedMap==_currentMap&&_guidedDestinationId==node.Id;
                 var activity=_session.GetAdventureActivity(_currentMap,node);
                 if(arrived&&!selected&&activity?.Kind!=AdventureKind.Camp&&!ExplorationGuidance.HasUnfinishedInteraction(_session,_currentMap,node))
                 {RefreshPresentation();return;}
@@ -612,9 +440,9 @@ namespace Aevareth.UI
                 if(activity!=null)
                 {
                     var host=GetComponent<RealmAdventureHost>();
-                    if(host!=null&&host.OpenActivity(activity)){if(_fieldView!=null)_fieldView.PlayInteraction();return;}
+                    if(host!=null&&host.OpenActivity(activity))return;
                     const string error = "This activity could not open. Please try again.";
-                    ShowFeedback(error); ShowFieldError(error); return;
+                    ShowFeedback(error); ShowAdventureError(error); return;
                 }
                 NodeVisitResult result = _session.VisitNode(_currentMap, node.Id, GetEncounterSeed(node.Id));
                 switch (result)
@@ -625,14 +453,12 @@ namespace Aevareth.UI
                         break;
                     case NodeVisitResult.Empty:
                         RefreshPresentation();
-                        FocusNextUnlocked();
                         ShowFeedback(!string.IsNullOrEmpty(_session.LastError)
                             ? _session.LastError : node.Title + " explored. Your progress is saved.");
                         break;
                     case NodeVisitResult.Dialogue:
                         AevarethUiRuntime.PlayCue("sfx_world_npc_dialogue_open");
                         _pendingNode = node;
-                        if (_fieldView != null) _fieldView.PlayInteraction();
                         ShowDialogue();
                         break;
                     case NodeVisitResult.Battle:
@@ -656,86 +482,32 @@ namespace Aevareth.UI
             }
         }
 
-        private IEnumerator TravelTo(MapNodeDefinition fromNode, MapNodeDefinition destination)
-        {
-            SetTravelControls(false);
-            AevarethUiRuntime.PlayCue("sfx_world_route_confirm");
-            ShowFeedback("Travelling to " + destination.Title + "...");
-            Vector2[] path = IsFieldOpen
-                ? MapRoutePath.BuildField(_currentMap, fromNode, destination, _fieldView.Scroll.content.sizeDelta)
-                : MapRoutePath.Resolve(_currentMap, fromNode, destination, new Vector2(1080f, _routeHeight));
-            if (_fieldView != null && _fieldView.IsOpen) _fieldView.BeginTravel(destination.Id);
-            float duration = Mathf.Clamp(MapRoutePath.EstimateLength(path) / _travelSpeed, 0.55f, 6f);
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
-                Vector2 position = MapRoutePath.Evaluate(path, t);
-                if (_playerAvatar != null) _playerAvatar.anchoredPosition = position;
-                if (_fieldView != null && _fieldView.IsOpen) _fieldView.SetTravelProgress(t);
-                SetFocusPosition(position);
-                yield return null;
-            }
-            bool arrived = _session.ArriveAtNode();
-            _lastNodeCommandFrame = Time.frameCount;
-            _travelRoutine = null;
-            if (_fieldView != null) _fieldView.EndTravel();
-            SetTravelControls(true);
-            PositionAvatarAtCurrent();
-            if (!arrived)
-            {
-                MapNodeDefinition current = FindCurrentNode();
-                if (current != null) FocusNode(current.Id);
-                ShowFeedback(_session.LastError);
-                yield break;
-            }
-            _encounterSeeds.Remove(_currentMap.Id + "/" + fromNode.Id);
-            RefreshPresentation();
-            DispatchNode(destination,true);
-        }
-
         private IEnumerator TravelThroughPortal(MapNodeDefinition portal)
         {
             MapDefinition destination = Array.Find(_maps, map => map != null && map.Id == portal.TargetWorldId);
-            if (destination == null) { ShowFeedback("This passage is not open yet."); _worldTravelRoutine = null; yield break; }
-            if (!HasPlatformerCheckpointCoverage(destination))
+            if (!HasPlatformerCheckpointCoverage(destination) || !CanEnterPlatformerWorld(destination))
             {
-                ShowFeedback("This world's exploration is not ready yet.");
+                ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
                 _worldTravelRoutine = null;
                 yield break;
             }
+            yield return null;
             SetTravelControls(false);
-            if (_fieldFade == null) _fieldFade = _fieldView.GetComponent<CanvasGroup>();
-            if (_fieldFade == null) throw new System.InvalidOperationException("World field requires its authored fade CanvasGroup.");
-            float elapsed = 0f;
-            while (elapsed < 0.3f) { elapsed += Time.unscaledDeltaTime; _fieldFade.alpha = 1f - Mathf.Clamp01(elapsed / 0.3f); yield return null; }
             if (_session.TryUsePortal(_currentMap, portal, destination))
             {
                 AevarethUiRuntime.PlayCue("sfx_world_portal");
+                ClosePlatformerCourse();
                 _currentMap = destination;
                 _mapIndex = Array.IndexOf(_maps, destination);
                 _encounterSeeds.Clear();
+                _worldTravelRoutine = null;
                 RefreshPresentation();
-                OpenExploration();
+                OpenExploration(true);
             }
             else ShowFeedback(_session.LastError);
-            elapsed = 0f;
-            while (elapsed < 0.3f) { elapsed += Time.unscaledDeltaTime; _fieldFade.alpha = Mathf.Clamp01(elapsed / 0.3f); yield return null; }
-            _fieldFade.alpha = 1f;
             _worldTravelRoutine = null;
             SetTravelControls(true);
-            _fieldView.RestoreFocus();
-        }
-
-        private void Update()
-        {
-            if (_playerPortrait == null || !_playerPortrait.enabled) return;
-            _avatarTime += Time.unscaledDeltaTime;
-            bool walking = IsTravelling;
-            float wave = Mathf.Sin(_avatarTime * (walking ? 10f : 2.2f));
-            _playerPortrait.rectTransform.anchoredPosition = new Vector2(0f, 90f + wave * (walking ? 4f : 1f));
-            _playerPortrait.rectTransform.localRotation = Quaternion.Euler(0f, 0f, wave * (walking ? 3f : 0.4f));
+            RestoreMapFocus();
         }
 
         public void ContinueDialogue()
@@ -756,7 +528,7 @@ namespace Aevareth.UI
             AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
             CloseModal();
             RefreshPresentation();
-            FocusNextUnlocked();
+            RestoreMapFocus();
             ShowFeedback(title + " completed. Your progress is saved.");
             return true;
         }
@@ -825,206 +597,14 @@ namespace Aevareth.UI
         private void RefreshPresentation()
         {
             if (_currentMap == null) return;
-            if (_background != null) _background.sprite = _currentMap.MapArt;
-            if (_eyebrow != null) _eyebrow.text = "World " + new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" }[(int)_currentMap.Element];
-            if (_regionTitle != null) _regionTitle.text = _currentMap.DisplayName;
-            if (_regionSubtitle != null) _regionSubtitle.text = _currentMap.Subtitle;
-            if (_poolTitle != null) _poolTitle.text = "WILD COMPANIONS  /  " + Elements.DisplayName(_currentMap.Element).ToUpperInvariant();
-            int completed = 0;
-            if (_currentMap.Nodes != null)
-                foreach (MapNodeDefinition node in _currentMap.Nodes)
-                    if (node != null && IsCompleted(node)) completed++;
-            if (_regionProgress != null) _regionProgress.text = completed + " / " +
-                (_currentMap.Nodes != null ? _currentMap.Nodes.Length : 0) + " LOCATIONS  /  " +
-                (_session != null ? _session.Progress.Coins : 0) + " COINS";
-            if (_hud != null)
-                _hud.Refresh(_currentMap, Application.isPlaying && AppRoot.Instance != null
-                    ? AppRoot.Instance.Profile.CharacterName : "Wanderer", _session != null ? _session.Progress.Coins : 0,
-                    completed, _currentMap.Nodes != null ? _currentMap.Nodes.Length : 0, CharacterSprite());
-            for (int i = 0; i < _poolPortraits.Length; i++)
-            {
-                MonsterDefinition monster = _currentMap.EncounterPool != null && i < _currentMap.EncounterPool.Length
-                    ? _currentMap.EncounterPool[i] : null;
-                if (_poolPortraits[i] != null)
-                {
-                    _poolPortraits[i].sprite = monster != null ? monster.Front : null;
-                    _poolPortraits[i].enabled = monster != null && monster.Front != null;
-                }
-                if (i < _poolNames.Length && _poolNames[i] != null)
-                    _poolNames[i].text = monster != null ? monster.DisplayName : string.Empty;
-            }
-            if (_worldSelection == null) BuildRoute();
-            if (_fieldView != null && _fieldView.IsOpen)
-                _fieldView.Refresh(_currentMap, FindCurrentNode(), CharacterSprite(), ActiveCompanion());
-            PortraitFrame frame = GetComponent<PortraitFrame>();
+            var frame = GetComponent<PortraitFrame>();
             if (frame != null) frame.ApplyLayout();
-        }
-
-        private void BuildRoute()
-        {
-            if (_routeContent == null || _routeLayer == null || _nodeTemplate == null || _currentMap.Nodes == null) return;
-            _nodeButtons.Clear();
-            for (int i = _routeLayer.childCount - 1; i >= 0; i--)
-            {
-                GameObject child = _routeLayer.GetChild(i).gameObject;
-                child.SetActive(false);
-                if (Application.isPlaying) Destroy(child); else DestroyImmediate(child);
-            }
-            float height = _currentMap.MapSize.x > 0f && _currentMap.MapSize.y > 0f
-                ? _currentMap.MapSize.y : Mathf.Max(2900f, _currentMap.Nodes.Length * 320f);
-            _routeHeight = height;
-            _routeContent.sizeDelta = new Vector2(1080f, height);
-            _routeLayer.sizeDelta = new Vector2(1080f, height);
-            if (_background != null)
-            {
-                _background.rectTransform.anchorMin = _background.rectTransform.anchorMax = Vector2.zero;
-                _background.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-                _background.rectTransform.anchoredPosition = new Vector2(540f, height * 0.5f);
-                _background.rectTransform.sizeDelta = new Vector2(1080f, height);
-                _background.preserveAspect = false;
-            }
-            MapNodeDefinition current = FindCurrentNode();
-            MapNodeView focused = null;
-            foreach (MapNodeDefinition node in _currentMap.Nodes)
-            {
-                if (node == null) continue;
-                MapNodeView view = Instantiate(_nodeTemplate, _routeLayer, false);
-                view.name = "Location_" + node.Id;
-                RectTransform rect = (RectTransform)view.transform;
-                rect.anchorMin = rect.anchorMax = Vector2.zero;
-                rect.pivot = new Vector2(0.5f, 0.5f);
-                rect.anchoredPosition = NodePosition(node, height);
-                view.Configure(this, _currentMap, node, IsUnlocked(node), IsCompleted(node), node == current);
-                view.gameObject.SetActive(true);
-                Button nodeButton = view.GetComponentInChildren<Button>();
-                if (nodeButton != null) _nodeButtons.Add(nodeButton);
-                if (node == current) focused = view;
-            }
-            _routeContent.ForceUpdateRectTransforms();
-            PositionAvatarAtCurrent();
-            if (_playerAvatar != null) _playerAvatar.SetAsLastSibling();
-            if (Application.isPlaying && EventSystem.current != null && !IsModalOpen && !IsFieldOpen && !IsWorldSelectionOpen && focused != null)
-            {
-                Button button = focused.GetComponentInChildren<Button>();
-                if (button != null) EventSystem.current.SetSelectedGameObject(button.gameObject);
-            }
-        }
-
-        private Vector2 NodePosition(MapNodeDefinition node, float height)
-        {
-            return MapRoutePath.NodePosition(_currentMap, node, new Vector2(1080f, height));
-        }
-
-        private MapNodeDefinition FindCurrentNode()
-        {
-            if (_currentMap == null) return null;
-            if (_session != null) return _session.GetCurrentNode(_currentMap);
-            if (_currentMap.Nodes != null)
-                foreach (MapNodeDefinition node in _currentMap.Nodes)
-                    if (node != null) return node;
-            return null;
-        }
-
-        private static bool HasNeighbor(MapNodeDefinition node, string id)
-        {
-            if (node.NeighborNodeIds != null)
-                foreach (string neighbor in node.NeighborNodeIds)
-                    if (neighbor == id) return true;
-            return false;
-        }
-
-        private void PositionAvatarAtCurrent()
-        {
-            MapNodeDefinition current = FindCurrentNode();
-            if (_playerAvatar != null && current != null)
-                _playerAvatar.anchoredPosition = NodePosition(current, _routeHeight);
-            if (_playerPortrait == null) return;
-            _playerPortrait.sprite = CharacterSprite();
-            _playerPortrait.enabled = _playerPortrait.sprite != null;
-        }
-
-        public void FocusNode(string nodeId, bool immediate = false)
-        {
-            if (_currentMap == null || IsTravelling) return;
-            MapNodeDefinition node = FindNode(nodeId);
-            if (node == null) return;
-            if (_fieldView != null && _fieldView.IsOpen)
-            {
-                _fieldView.FocusNode(nodeId, immediate);
-                return;
-            }
-            if (_routeScroll == null) return;
-            CancelFocus();
-            Vector2 position = NodePosition(node, _routeHeight);
-            if (immediate || !Application.isPlaying || !isActiveAndEnabled)
-                SetFocusPosition(position);
-            else
-                _focusRoutine = StartCoroutine(EaseFocus(FocusNormalized(position)));
-        }
-
-        public void CancelFocus()
-        {
-            if (_focusRoutine != null) StopCoroutine(_focusRoutine);
-            _focusRoutine = null;
-        }
-
-        private IEnumerator EaseFocus(float target)
-        {
-            float start = _routeScroll.verticalNormalizedPosition;
-            float elapsed = 0f;
-            while (elapsed < 0.45f)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                _routeScroll.StopMovement();
-                _routeScroll.verticalNormalizedPosition = Mathf.Lerp(start, target,
-                    Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / 0.45f)));
-                yield return null;
-            }
-            _focusRoutine = null;
-        }
-
-        private float FocusNormalized(Vector2 position)
-        {
-            float viewportHeight = _routeScroll.viewport != null ? _routeScroll.viewport.rect.height : 1190f;
-            // Keep the current landing low in the frame so the trail ahead stays visible.
-            return Mathf.Clamp01((position.y - viewportHeight * 0.28f) / Mathf.Max(1f, _routeHeight - viewportHeight));
-        }
-
-        private void SetFocusPosition(Vector2 position)
-        {
-            if (_routeScroll == null) return;
-            _routeScroll.StopMovement();
-            _routeScroll.verticalNormalizedPosition = FocusNormalized(position);
-        }
-
-        private void FocusNextUnlocked()
-        {
-            MapNodeDefinition current = FindCurrentNode();
-            if (current == null || _currentMap.Nodes == null) return;
-            MapNodeDefinition next = null;
-            foreach (MapNodeDefinition node in _currentMap.Nodes)
-            {
-                if (node == null || node == current || IsCompleted(node) || !IsUnlocked(node) ||
-                    !HasNeighbor(current, node.Id) || !HasNeighbor(node, current.Id)) continue;
-                if (next == null || node.IsStory) next = node;
-                if (node.IsStory) break;
-            }
-            FocusNode(next != null ? next.Id : current.Id);
+            if (IsPlatformerOpen) TryPresentPendingWorldUnlock();
         }
 
         private void SetTravelControls(bool enabled)
         {
             if (_worldSelection != null) _worldSelection.SetInteraction(enabled);
-            if (_previousRegionButton != null) _previousRegionButton.interactable = enabled;
-            if (_nextRegionButton != null) _nextRegionButton.interactable = enabled;
-            if (_homeButton != null) _homeButton.interactable = enabled;
-            foreach (Button button in _nodeButtons)
-                if (button != null) button.interactable = enabled;
-            if (_routeScroll != null)
-            {
-                if (!enabled) _routeScroll.StopMovement();
-                _routeScroll.enabled = enabled;
-            }
         }
 
         private bool IsUnlocked(MapNodeDefinition node)
@@ -1032,15 +612,6 @@ namespace Aevareth.UI
             if (_session != null) return _session.IsUnlocked(_currentMap, node);
             return (node.PrerequisiteNodeIds == null || node.PrerequisiteNodeIds.Length == 0) &&
                 string.IsNullOrWhiteSpace(node.RequiredStoryFlag);
-        }
-
-        private bool IsCompleted(MapNodeDefinition node)
-        {
-            if(_session==null||_currentMap==null||node==null)return false;
-            if(_session.Progress.HasCompleted(_currentMap.Id,node.Id))return true;
-            if(_realmCatalog==null)_realmCatalog=RealmAdventureCatalog.Load();
-            var activity=_realmCatalog!=null?_realmCatalog.FindAt(_currentMap.Id,node.Id):null;
-            return activity!=null&&_session.IsAdventureComplete(activity.Id);
         }
 
         private MapNodeDefinition FindNode(string id)
@@ -1105,8 +676,7 @@ namespace Aevareth.UI
         {
             if (!IsModalOpen && EventSystem.current != null)
                 _returnFocus = EventSystem.current.currentSelectedGameObject;
-            if (_modalBackdrop != null && _fieldView != null && _currentMap != null)
-                _modalBackdrop.sprite = _fieldView.GetEnvironmentSprite(_currentMap.Element);
+            if (_modalBackdrop != null && _currentMap != null) _modalBackdrop.sprite = _currentMap.ExplorationArt;
             if (_modalTitle != null) _modalTitle.text = string.IsNullOrWhiteSpace(title) ? _pendingNode?.Title ?? "Your adventure" : title;
             if (_modalBody != null)
             {
@@ -1143,9 +713,9 @@ namespace Aevareth.UI
             if (_modalRoot != null) _modalRoot.SetActive(false);
             if (wasOpen && Application.isPlaying && EventSystem.current != null)
             {
-                GameObject target = _returnFocus != null && _returnFocus.activeInHierarchy
-                    ? _returnFocus : _homeButton != null ? _homeButton.gameObject : null;
-                EventSystem.current.SetSelectedGameObject(target);
+                GameObject target = _returnFocus != null && _returnFocus.activeInHierarchy ? _returnFocus : null;
+                if (target != null) EventSystem.current.SetSelectedGameObject(target);
+                else RestoreMapFocus();
             }
             _returnFocus = null;
         }
@@ -1154,22 +724,17 @@ namespace Aevareth.UI
         {
             if (_platformerView != null) _platformerView.ShowFeedback(text);
             if (IsWorldSelectionOpen) _worldSelection.ShowFeedback(text);
-            if (_feedbackLabel != null) _feedbackLabel.text = text;
-            if (_fieldView != null && _fieldView.IsOpen) _fieldView.ShowFeedback(text);
-            if (_fieldView != null && _fieldView.IsOpen && _storyDialogue != null && _session != null &&
+            if (IsPlatformerOpen && _storyDialogue != null && _session != null &&
                 !string.IsNullOrWhiteSpace(_session.LastError) && text == _session.LastError)
-                ShowFieldError(text);
+                ShowAdventureError(text);
         }
 
-        private void ShowFieldError(string text)
+        private void ShowAdventureError(string text)
         {
-            if (_fieldView == null || !_fieldView.IsOpen || _storyDialogue == null) return;
+            if (!IsPlatformerOpen || _storyDialogue == null) return;
             if (_storyDialogue.IsOpen) _storyDialogue.ShowError(text);
             else _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused", Text = text } }, null);
         }
-
-        /// <summary>Renders the same authored field and dialogue UI without touching saves.</summary>
-        public void PreviewField() => OpenField();
 
         public void PreviewDialogue(MapNodeDefinition node)
         {
@@ -1187,9 +752,6 @@ namespace Aevareth.UI
 
         private void BindButtons()
         {
-            Bind(ref _listeningPrevious, _previousRegionButton, PreviousRegion);
-            Bind(ref _listeningNext, _nextRegionButton, NextRegion);
-            Bind(ref _listeningHome, _homeButton, GoHome);
             Bind(ref _listeningContinue, _modalContinueButton, ContinueDialogue);
             Bind(ref _listeningBattle, _modalBattleButton, BeginBattle);
             Bind(ref _listeningLater, _modalLaterButton, MaybeLater);

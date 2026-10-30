@@ -102,7 +102,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator GildedKeyboardReachesAtlasAndFieldCodexAndSettingsWithoutJourneyWrites()
+        public IEnumerator KeyboardReachesAtlasSettingsAndCourseJournalWithoutJourneyWrites()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(MapPath);
             var screen=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();
@@ -110,7 +110,6 @@ namespace Aevareth.Tests.PlayMode
             yield return NavigateGildedTo(FindButton("MonsterCodexButton"));
             yield return PressCollectionKey(Key.Enter);
             var codex=SceneComponent<MonsterCodexView>();Assert.That(codex.IsOpen,Is.True);
-            Assert.That(FindButton("FieldCodexButton",false).gameObject.activeInHierarchy,Is.False);
             yield return PressCollectionKey(Key.Escape);yield return null;
             Assert.That(codex.IsOpen,Is.False);
             yield return NavigateGildedTo(VisibleGildedSettingsButton());
@@ -121,18 +120,17 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             yield return NavigateGildedTo(FindButton("WorldNode_"+WorldMaps()[0].Id));
             yield return PressCollectionKey(Key.Enter);
-            yield return WaitFor(()=>screen.IsFieldOpen&&!screen.IsSelectingWorld,"Keyboard realm selection must enter the field.");
-            var field=SceneComponent<AdventureFieldView>();
-            yield return NavigateGildedTo(FindButton("FieldJournalButton"));
-            // Native field focus pans the camera and legitimately records newly visible wilds.
-            // Freeze the read-only baseline after that existing exploration behavior settles.
-            yield return new WaitForSecondsRealtime(.5f);
-            Vector2 hero=field.HeroMapPosition;world=File.ReadAllText(WorldPath);
+            yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"Keyboard realm selection must enter the field.");
+            var course=SceneComponent<PlatformerAdventureView>();
+            EventSystem.current.SetSelectedGameObject(FindButton("PlatformerJournalButton").gameObject);
+            yield return null;
+            var player=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            Vector2 hero=player.position;world=File.ReadAllText(WorldPath);
             yield return PressCollectionKey(Key.Enter);Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
-            Assert.That(field.GetComponentsInChildren<FieldNodeView>(true).All(node=>!node.GetComponent<Button>().interactable),Is.True);
+            Assert.That(screen.IsModalOpen, Is.True);
             yield return PressCollectionKey(Key.Escape);yield return null;
-            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(screen.IsFieldOpen,Is.True);
-            Assert.That(field.HeroMapPosition,Is.EqualTo(hero));
+            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(screen.IsPlatformerOpen,Is.True);
+            Assert.That(player.position.x,Is.EqualTo(hero.x));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
 

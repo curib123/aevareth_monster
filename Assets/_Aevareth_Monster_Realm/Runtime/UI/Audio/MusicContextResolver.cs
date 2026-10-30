@@ -90,7 +90,7 @@ namespace Aevareth.UI
             {
                 SceneName = _scene.name,
                 TitleVisible = _title != null && _title.isActiveAndEnabled,
-                FieldVisible = _map != null && _map.IsFieldOpen && !_map.IsWorldSelectionOpen,
+                FieldVisible = _map != null && _map.IsPlatformerOpen && !_map.IsWorldSelectionOpen,
                 SavedMapId = _map != null ? _map.MusicSession?.Progress?.CurrentMapId : null,
                 ModalVisible = (_map != null && _map.IsModalOpen) || (_home != null && _home.IsCollectionOpen),
                 TutorialVisible = _map != null && _map.MusicTutorialVisible,

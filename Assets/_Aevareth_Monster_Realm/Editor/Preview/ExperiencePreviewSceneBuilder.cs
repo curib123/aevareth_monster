@@ -43,14 +43,6 @@ namespace Aevareth.Editor
                 var world = canvas.GetComponent<WorldMapScreen>();
                 world.PreviewWorldSelection(map);
                 Capture(canvas, output, "04-worlds");
-                world.PreviewMap(map);
-                var previewSession = new WorldSession();
-                previewSession.SelectMap(map);
-                var field = canvas.GetComponentInChildren<AdventureFieldView>(true);
-                field.ConfigureSession(previewSession);
-                field.Open(map, previewSession.GetCurrentNode(map), AssetDatabase.LoadAssetAtPath<Sprite>(
-                    Root + "/Art/UI/Selection/Enhanced/wanderer.png"), player);
-                Capture(canvas, output, "05-exploration");
                 canvas = Open("Home");
                 Capture(canvas, output, "06-farm");
                 HomeSceneBuilder.RenderCollectionPreviews(canvas, output, "07-collection");

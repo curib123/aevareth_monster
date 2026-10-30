@@ -78,7 +78,7 @@ namespace Aevareth.Tests.PlayMode
             var world=Aevareth.Core.AppRoot.Instance.World;world.SelectMap(map);Assert.That(world.LastError,Is.Empty);
             string node=world.GetCurrentNode(map).Id;home.Explore();
             yield return WaitForScene(MapPath);yield return null;
-            Assert.That(CurrentMapScreen().IsFieldOpen,Is.True);Assert.That(CurrentMapScreen().IsWorldSelectionOpen,Is.False);
+            Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);Assert.That(CurrentMapScreen().IsWorldSelectionOpen,Is.False);
             Assert.That(world.GetCurrentNode(map).Id,Is.EqualTo(node));
         }
 

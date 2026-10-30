@@ -80,19 +80,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(goal.text, Does.Contain("The remembered bell"));
         }
 
-        [Test]
-        public void ExplorationHeaderNamesTheNextRequiredAction()
-        {
-            var field = _root.AddComponent<AdventureFieldView>();
-            Text title = Label("Field objective");
-            Set(field, "_objectiveLabel", title);
-            Set(field, "_map", _map);
-            field.ConfigureSession(_world);
-            typeof(AdventureFieldView).GetMethod("RefreshGuidance", BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(field, null);
-            Assert.That(title.text, Is.EqualTo("Next: The remembered bell"));
-        }
-
         [TestCase(NodeTrigger.Treasure)]
         [TestCase(NodeTrigger.Portal)]
         public void MissingLegacyStoryMilestoneRemainsAnActionableNextStop(NodeTrigger trigger)

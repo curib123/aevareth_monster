@@ -101,7 +101,7 @@ namespace Aevareth.Editor
             RenderBattleMotionTo(output);
         }
 
-        /// <summary>Refreshes only region definitions and the shared scrolling map.</summary>
+        /// <summary>Refreshes region definitions and data bindings on the existing World Map scene.</summary>
         public static void BuildMapsAndRender()
         {
             string output = PreviewDirectory();
@@ -125,10 +125,10 @@ namespace Aevareth.Editor
             // Reacquire persistent definitions after authoring before the scene builder can unload them.
             MapSceneBuilder.Build(maps);
             RenderWorldSelectionTo(output);
-            Debug.Log("Aevareth world selection and exploration authored to " + output);
+            Debug.Log("Aevareth world selection bindings refreshed; previews exported to " + output);
         }
 
-        /// <summary>Restyles the map against existing definitions; preserves all world data and GUIDs.</summary>
+        /// <summary>Refreshes World Map data bindings; preserves the authored screens, world data and GUIDs.</summary>
         public static void BuildExistingWorldsAndRender()
         {
             string output=PreviewDirectory();
@@ -161,31 +161,6 @@ namespace Aevareth.Editor
                 screen.PreviewWorldSelection(RequireExistingMaps()[0], true);
                 PrimeText(canvas);
                 RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-discovered.png"));
-                foreach (string id in RegionIds)
-                {
-                    map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
-                    screen.PreviewMap(map);
-                    screen.PreviewField();
-                    PrimeText(canvas);
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-exploration.png"));
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, id + "-exploration-tall.png"));
-                    RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, id + "-exploration-tablet.png"));
-                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, id + "-exploration-wide.png"));
-                    AdventureFieldView field = canvas.GetComponentInChildren<AdventureFieldView>();
-                    // Settle the portrait viewport before browsing after the wide capture.
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-exploration.png"));
-                    foreach (Vector2 point in new[] { new Vector2(0.15f, 0.5f), new Vector2(0.8f, 0.9f) })
-                    {
-                        RenderPreview(canvas, canvas.worldCamera, 1080, 1920,
-                            Path.Combine(output, id + "-exploration-" + (point.y < 0.8f ? "middle" : "upper") + ".png"),
-                            () =>
-                            {
-                                Vector2 size = Vector2.Scale(field.Scroll.content.rect.size, field.Scroll.content.localScale);
-                                Vector2 range = Vector2.Max(Vector2.zero, size - field.Scroll.viewport.rect.size);
-                                field.Scroll.content.anchoredPosition = -Vector2.Scale(point, range);
-                            });
-                    }
-                }
             }
             finally { RestoreScenes(previous); }
         }
@@ -293,20 +268,8 @@ namespace Aevareth.Editor
                         RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "map-tall.png"));
                         RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "map-tablet.png"));
                         RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "map-editor.png"));
-                        screen.PreviewMap(map);
-                        RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "map-middle.png"),
-                            () => screen.FocusNode("wild-ruins", true));
                     }
                     screen.PreviewMap(map);
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-guardian.png"),
-                        () => screen.FocusNode("guardian", true));
-                    screen.PreviewField();
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-field.png"));
-                    if (id == "verdant-reach")
-                    {
-                        RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "field-tall.png"));
-                        RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "field-tablet.png"));
-                    }
                     canvas.GetComponent<WorldMapScreen>().PreviewDialogue(map.Nodes.First(node => node.Trigger == NodeTrigger.Npc));
                     RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-dialogue.png"));
                     EditorSceneManager.OpenScene(BattlePath, OpenSceneMode.Single);

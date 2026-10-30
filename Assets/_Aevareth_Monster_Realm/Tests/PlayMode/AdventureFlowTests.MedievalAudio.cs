@@ -100,7 +100,7 @@ namespace Aevareth.Tests.PlayMode
                 byte[] atlasWorld = File.ReadAllBytes(WorldPath), profile = File.ReadAllBytes(ProfilePath);
                 yield return Hover(FindButton("WorldNode_" + locked.Id));
                 yield return Click(FindButton("WorldNode_" + locked.Id));
-                Assert.That(screen.IsFieldOpen || screen.IsSelectingWorld, Is.False);
+                Assert.That(screen.IsPlatformerOpen || screen.IsSelectingWorld, Is.False);
                 Assert.That(director.RequestedCueId, Is.EqualTo("bgm_atlas_ten_seals"));
                 Assert.That(director.CurrentCueId, Is.EqualTo("bgm_atlas_ten_seals"));
                 Assert.That(File.ReadAllBytes(WorldPath), Is.EqualTo(atlasWorld));
@@ -108,7 +108,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return EnterWorld("verdant-reach");
                 yield return MedievalWaitForMusic(director, "bgm_world_verdant_reach");
                 yield return new WaitForSecondsRealtime(1.7f);
-                Assert.That(screen.IsFieldOpen, Is.True);
+                Assert.That(screen.IsPlatformerOpen, Is.True);
                 Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
                 var source = MedievalMusicVoice(director, "bgm_world_verdant_reach");
                 var clip = source.clip;
@@ -116,7 +116,7 @@ namespace Aevareth.Tests.PlayMode
                 // Existing field visibility/discovery commits are part of entry, before this passive baseline.
                 byte[] fieldWorld = File.ReadAllBytes(WorldPath);
                 float time = source.time, started = Time.realtimeSinceStartup;
-                yield return Click(FindButton("FieldJournalButton"));
+                yield return Click(FindButton("PlatformerJournalButton"));
                 Assert.That(SceneComponent<RealmAdventureHost>().IsOpen, Is.True);
                 MedievalAssertSameBed(director, source, clip, "bgm_world_verdant_reach", time, started);
                 yield return Click(ActiveCommerceButton("Close Realm Panel"));

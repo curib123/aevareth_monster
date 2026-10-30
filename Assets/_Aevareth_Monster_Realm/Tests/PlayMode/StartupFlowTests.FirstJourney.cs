@@ -62,7 +62,7 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(ProfilePath,"{\"version\":2,\"characterId\":\"wanderer\",\"starterId\":\"leafkit\",\"characterName\":\"Aelia\",\"characterAge\":21}");
             File.WriteAllText(WorldPath,"{\"version\":11,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137}");
             yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.WorldScene));
-            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsFieldOpen==true,"Returning players should resume their saved exploration.");
+            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen==true,"Returning players should resume their saved exploration.");
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId,Is.EqualTo("verdant-reach"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
             Assert.That(AppRoot.Instance.Profile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
         }

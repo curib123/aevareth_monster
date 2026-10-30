@@ -13,6 +13,48 @@ namespace Aevareth.Tests.PlayMode
     public sealed class PlatformerReentryTests
     {
         [UnityTest]
+        public IEnumerator TemporarilyDisablingTheOwnerPreservesCameraPlayerAndParallax()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var ownerObject = new GameObject("Suspended world", typeof(Canvas));
+            ownerObject.SetActive(false);
+            var course = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab"));
+            course.SetActive(false);
+            try
+            {
+                map.Id = "verdant-reach";
+                map.Nodes = new[] { new MapNodeDefinition { Id = "arrival" } };
+                var session = new WorldSession(); session.SelectMap(map);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                var view = course.GetComponent<PlatformerAdventureView>();
+                Set(owner, "_session", session); Set(owner, "_currentMap", map); Set(owner, "_verdantCourse", view);
+                ownerObject.SetActive(true); owner.OpenPlatformerCourse();
+                var parallax = course.GetComponentInChildren<PlatformerParallax>();
+                var layer = new GameObject("Suspended scenery"); layer.transform.SetParent(course.transform);
+                Set(parallax, "_layers", new[] { new PlatformerParallax.Layer { Transform = layer.transform, Factor = Vector2.one * .5f } });
+                var camera = view.CourseCamera;
+                camera.transform.position -= Vector3.right * 2f;
+                parallax.RebaseCamera();
+                Vector3 cameraBefore = camera.transform.position, sceneryBefore = layer.transform.position;
+                Vector2 playerBefore = course.GetComponentInChildren<Rigidbody2D>().position;
+                var progress = session.Progress;
+                owner.enabled = false;
+                Assert.That(course.activeSelf, Is.False);
+                owner.enabled = true;
+                Assert.That(course.activeSelf, Is.True);
+                Assert.That(camera.transform.position, Is.EqualTo(cameraBefore));
+                Assert.That(course.GetComponentInChildren<Rigidbody2D>().position, Is.EqualTo(playerBefore));
+                typeof(PlatformerParallax).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(parallax, null);
+                Assert.That(layer.transform.position, Is.EqualTo(sceneryBefore), "Resuming must not shift scenery by a stale camera snap.");
+                Assert.That(session.Progress, Is.SameAs(progress), "Suspension must not start a new visit or write progress.");
+                ownerObject.SetActive(false);
+            }
+            finally { Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(map); }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator DirectBattleReturnKeepsTheCreatureGoneButChoosingWalkAgainStartsAFreshVisit()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

@@ -187,6 +187,7 @@ namespace Aevareth.UI
             if (_title != null) _title.text = map.DisplayName;
             if (_description != null) _description.text = string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
             bool unlocked = IsUnlocked(map);
+            bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
             if (_status != null) _status.text = unlocked ? (_session != null && _session.IsWorldCompleted(map) ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
                 _current != null && _current.Id == map.Id ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE") : LockedReason(map);
             if (_gilded && _status != null)
@@ -195,9 +196,9 @@ namespace Aevareth.UI
                     _current != null && _current.Id == map.Id ? "Current realm" : "Available");
             if (_enterButton != null)
             {
-                _enterButton.interactable = unlocked && _available;
+                _enterButton.interactable = unlocked && ready && _available;
                 Text label = _enterButton.GetComponentInChildren<Text>(true);
-                if (label != null) label.text = unlocked ? "EXPLORE WORLD" : "WORLD LOCKED";
+                if (label != null) label.text = !ready ? "COMING SOON" : unlocked ? "EXPLORE WORLD" : "WORLD LOCKED";
             }
             int discovered = 0;
             for (int i = 0; i < _portraits.Length; i++)
@@ -237,7 +238,8 @@ namespace Aevareth.UI
             if(_realmJournalButton!=null)_realmJournalButton.interactable=available;
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
-            if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected);
+            if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected) &&
+                _owner != null && _owner.CanEnterPlatformerWorld(_inspected);
             if (_recenterButton != null) _recenterButton.interactable=available;
             if (_worldScroll != null) _worldScroll.enabled = available && !_walking;
             ConfigureGildedNavigation();

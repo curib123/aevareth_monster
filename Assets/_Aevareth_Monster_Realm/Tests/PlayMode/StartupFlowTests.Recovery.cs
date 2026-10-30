@@ -33,7 +33,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
                 Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
                 Directory.Delete(blocked);File.WriteAllText(blocked,original);yield return Click(FindButton("Retry Journey Save"));
-                yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>() is WorldMapScreen map&&(map.IsFieldOpen||map.IsWorldSelectionOpen)&&!map.IsModalOpen,"Retry must restore the completed journey's usable map, without onboarding.",4);
+                yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>() is WorldMapScreen map&&(map.IsPlatformerOpen||map.IsWorldSelectionOpen)&&!map.IsModalOpen,"Retry must restore the completed journey's usable map, without onboarding.",4);
                 Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.Zero);Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(2));
                 Assert.That(session.Progress.Coins,Is.EqualTo(137));Assert.That(session.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
                 Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
@@ -84,7 +84,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return new WaitForSecondsRealtime(.14f);dialogue.Advance();
                 Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));flow.gameObject.SetActive(false);yield return null;flow.gameObject.SetActive(true);
                 yield return WaitFor(()=>!owner.IsModalOpen,"Re-enabled completed flow must reconcile its saved completion and release input.",4);
-                Assert.That(owner.GetComponent<CanvasGroup>().interactable,Is.True);Assert.That(owner.IsFieldOpen,Is.True);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
+                Assert.That(owner.GetComponent<CanvasGroup>().interactable,Is.True);Assert.That(owner.IsPlatformerOpen,Is.True);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);
             }
             finally{AevarethUiPreferences.ReducedMotion=motion;}
         }

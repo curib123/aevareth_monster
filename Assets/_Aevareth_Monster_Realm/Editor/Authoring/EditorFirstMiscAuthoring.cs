@@ -47,8 +47,6 @@ namespace Aevareth.Editor
             foreach(var world in owner.GetComponentsInChildren<WorldMapScreen>(true))
             {
                 changed=EnsureGate(world.gameObject)||changed;
-                var field=new SerializedObject(world).FindProperty("_fieldView").objectReferenceValue as Component;
-                if(field!=null)changed=EnsureGate(field.gameObject)||changed;
             }
             foreach(var training in owner.GetComponentsInChildren<CompanionTrainingView>(true))
             {

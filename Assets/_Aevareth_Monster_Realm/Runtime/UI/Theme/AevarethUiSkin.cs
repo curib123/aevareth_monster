@@ -370,12 +370,9 @@ namespace Aevareth.UI
         }
 
         private static bool IsWorldOrPortraitControl(Button button) =>
-            button.GetComponentInParent<MapNodeView>(true) != null || button.GetComponentInParent<FieldNodeView>(true) != null ||
             button.GetComponentInParent<WorldSelectionNodeView>(true) != null || button.GetComponent<MonsterCodexCard>() != null ||
             button.name.StartsWith("CharacterChoice_", StringComparison.Ordinal) ||
             button.name.StartsWith("StarterChoice_", StringComparison.Ordinal) ||
-            // FieldNodeView is added in Start; protect the authored template earlier too.
-            button.name.StartsWith("FieldStop_", StringComparison.Ordinal) ||
             button.name.StartsWith("WorldNode_", StringComparison.Ordinal) ||
             button.name.StartsWith("FarmPaddock_", StringComparison.Ordinal);
 
@@ -385,8 +382,7 @@ namespace Aevareth.UI
         private static bool IsTrainingStat(string name) => name.Length == 13 && name.StartsWith("TrainingStat", StringComparison.Ordinal) && char.IsDigit(name[12]);
         private static bool IsPrimary(string name) => name == "BeginJourneyButton" || name == "ConfirmSelectionButton" ||
             name == "WorldSelectionExploreButton" || name == "BattleReturnButton" || name == "ProgressionAdvance";
-        private static bool IsBackIcon(string name) => name == "FieldReturnToMapButton" ||
-            name == "DialogueBackButton" || name == "CollectionGameBackButton";
+        private static bool IsBackIcon(string name) => name == "DialogueBackButton" || name == "CollectionGameBackButton";
         private static bool IsCancel(string name) => name.IndexOf("Close", StringComparison.Ordinal) >= 0 ||
             name.IndexOf("Back", StringComparison.Ordinal) >= 0 || name.IndexOf("Cancel", StringComparison.Ordinal) >= 0;
         private static bool OwnsSemanticCue(string name) => name == "BattleReturnButton" ||

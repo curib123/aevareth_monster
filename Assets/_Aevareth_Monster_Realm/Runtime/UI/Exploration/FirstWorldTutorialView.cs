@@ -13,8 +13,8 @@ namespace Aevareth.UI
         public bool IsDialogueVisible => _dialogue != null && _dialogue.IsOpen;
         public static readonly string[] Pages = {
             "{player}, welcome to Verdant Reach. Your bond with {starter} is the first light of a new journey.",
-            "Tap a highlighted node to walk along its connected path. Conversations, encounters and chests open after you arrive. Your progress saves after each completed interaction.",
-            "Open the quest panel to read your Journal. Choose Side quests, then Visit for camps, habitats and optional discoveries. Tap the highlighted nodes to follow the route, or choose another available branch.",
+            "Use the left and right controls to walk, and Jump to cross gaps. Conversations, encounters and chests open when you reach them. Your progress saves after each completed interaction.",
+            "Open Journal to review your quests, camps and clues. Choose Visit for directions to an available destination, then walk there. Unfinished adventures remain unavailable on the Atlas.",
             "Your companions recover automatically at Home. The Journal keeps saved clues, and the Codex records discoveries. Your next encounter will explain battle controls when you need them." };
 
         public void Present(int page, string player, string starter, Sprite guide, Action<int> advance)

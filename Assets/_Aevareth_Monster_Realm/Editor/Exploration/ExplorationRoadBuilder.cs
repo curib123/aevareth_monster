@@ -33,7 +33,7 @@ namespace Aevareth.Editor
             internal float Length;
         }
 
-        [MenuItem("Tools/Aevareth/Ground Exploration On Painted Roads (Validation Only)")]
+        [MenuItem("Tools/Aevareth/Project/Refresh Saved World Route Geometry (Validation Only)")]
         public static void Author()
         {
             CommerceShellBuilder.Guard();

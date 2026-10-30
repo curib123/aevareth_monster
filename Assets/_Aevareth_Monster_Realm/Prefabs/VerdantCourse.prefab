@@ -7096,7 +7096,7 @@ MonoBehaviour:
   - {fileID: 6173277283393443099}
   - {fileID: 4253961226479334076}
   - {fileID: 1341850108298267405}
-  _locationsButton: {fileID: 673014920897695975}
+  _homeButton: {fileID: 673014920897695975}
   _worldsButton: {fileID: 2918175855414156918}
   _journalButton: {fileID: 2851658955686378823}
   _feedbackRoot: {fileID: 3045036240284113015}
@@ -15225,7 +15225,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Locations
+  m_Text: Home
 --- !u!1 &8660956456055947848
 GameObject:
   m_ObjectHideFlags: 0
@@ -15576,7 +15576,7 @@ GameObject:
   - component: {fileID: 2191620227257792471}
   - component: {fileID: 673014920897695975}
   m_Layer: 5
-  m_Name: PlatformerLocationsButton
+  m_Name: PlatformerHomeButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

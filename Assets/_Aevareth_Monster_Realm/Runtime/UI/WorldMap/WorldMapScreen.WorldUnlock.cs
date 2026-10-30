@@ -8,7 +8,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private WorldUnlockReveal _worldUnlock;
         private MapDefinition _unlockTarget, _unlockInspected;
-        private bool _unlockReturnField, _unlockReturnPlatformer;
+        private bool _unlockReturnPlatformer;
         private Vector2 _unlockCamera;
         private GameObject _unlockFocus;
         private int _unlockReturnFrame = -1;
@@ -21,12 +21,10 @@ namespace Aevareth.UI
             MapDefinition target = _session.PendingWorldUnlock(_maps);
             if (target == null) return;
             _unlockTarget = target;
-            _unlockReturnField = IsFieldOpen;
-            _unlockReturnPlatformer = _platformerView != null;
+            _unlockReturnPlatformer = IsPlatformerOpen;
             _unlockInspected = _worldSelection.InspectedMap;
             _unlockFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-            _unlockCamera = _unlockReturnField && _fieldView.Scroll != null ? _fieldView.Scroll.content.anchoredPosition :
-                _worldSelection.Scroll.content.anchoredPosition;
+            _unlockCamera = _worldSelection.Scroll.content.anchoredPosition;
             // Leave the exploration view alive underneath. Reopening it would reset its camera.
             _worldSelection.Open(this, _session, _currentMap, target, CharacterSprite());
             _worldSelection.SetCinematic(true);
@@ -45,16 +43,10 @@ namespace Aevareth.UI
             _unlockReturnFrame = Time.frameCount;
             _worldSelection.SetCinematic(false);
             bool saved = !acknowledged || _session.TryAcknowledgeWorldUnlock(target);
-            if (_unlockReturnField || _unlockReturnPlatformer)
+            if (_unlockReturnPlatformer)
             {
                 _worldSelection.Close();
-                // No OpenExploration or scene load: the exact live field state remains in place.
-                if (_unlockReturnField) _fieldView.RestoreFocus();
-                if (_unlockReturnField && _fieldView.Scroll != null)
-                {
-                    _fieldView.Scroll.StopMovement();
-                    _fieldView.Scroll.content.anchoredPosition = _unlockCamera;
-                }
+                _platformerView?.RestoreFocus();
             }
             else
             {

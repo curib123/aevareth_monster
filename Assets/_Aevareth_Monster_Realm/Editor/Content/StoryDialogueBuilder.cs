@@ -15,7 +15,7 @@ using static Aevareth.Editor.StartupSceneBuilder;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Explicit migration in a disposable validation project; never runs during import.</summary>
+    /// <summary>Explicit dialogue authoring and narrow catalog updates; never runs during import.</summary>
     public static class StoryDialogueBuilder
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
@@ -72,6 +72,31 @@ namespace Aevareth.Editor
 
         public static void BuildAndRender() { Build(); RenderPreviews(); }
 
+        [MenuItem("Tools/Aevareth/Story/Author Platformer Tutorial Instructions")]
+        public static void AuthorPlatformerTutorialInstructions()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var catalog = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Ui + "StoryDialogueCatalog.asset");
+            if (catalog == null || catalog.Conversations == null || FirstWorldTutorialView.Pages.Length < 3)
+                throw new InvalidOperationException("The existing dialogue catalog and platformer tutorial pages are required.");
+            var lines = new DialogueLine[2];
+            for (int index = 1; index <= 2; index++)
+            {
+                string key = "tutorial/" + index;
+                var matches = catalog.Conversations.Where(conversation => conversation != null && conversation.Key == key).ToArray();
+                if (matches.Length != 1 || matches[0].Lines == null || matches[0].Lines.Length != 1 || matches[0].Lines[0] == null)
+                    throw new InvalidOperationException("The existing " + key + " conversation must contain exactly one line.");
+                lines[index - 1] = matches[0].Lines[0];
+            }
+            for (int index = 1; index <= 2; index++)
+            {
+                if (lines[index - 1].Text == FirstWorldTutorialView.Pages[index]) continue;
+                lines[index - 1].Text = FirstWorldTutorialView.Pages[index];
+                EditorUtility.SetDirty(catalog);
+            }
+            AssetDatabase.SaveAssetIfDirty(catalog);
+        }
+
         public static void RenderPreviews()
         {
             Guard();
@@ -85,10 +110,6 @@ namespace Aevareth.Editor
                 var world = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
                 world.PreviewMap(map);
-                var session = new WorldSession(); session.SelectMap(map);
-                var previewField = world.GetComponentsInChildren<AdventureFieldView>(true).Single(); previewField.ConfigureSession(session);
-                var avatar = (Sprite)new SerializedObject(world).FindProperty("_wayfarerSprite").objectReferenceValue;
-                previewField.Open(map, session.GetCurrentNode(map), avatar, map.EncounterPool[0]);
                 var canvas = world.GetComponent<Canvas>(); var camera = canvas.worldCamera;
                 var dialogue = (StoryDialogueView)new SerializedObject(world).FindProperty("_storyDialogue").objectReferenceValue;
                 foreach (string id in new[] { "keeper", "traveler" })
@@ -101,7 +122,6 @@ namespace Aevareth.Editor
                         {
                             Canvas.ForceUpdateCanvases();
                             canvas.GetComponent<PortraitFrame>()?.ApplyLayout();
-                            foreach (var field in canvas.GetComponentsInChildren<AdventureFieldView>()) if (field.IsOpen) field.ApplyLayout();
                             dialogue.ApplyLayout();
                         });
                     }
@@ -161,7 +181,9 @@ namespace Aevareth.Editor
             for (int i = 0; i < FirstWorldTutorialView.Pages.Length; i++) Add("tutorial/" + i, "Lira", guide, FirstWorldTutorialView.Pages[i]);
             catalog.Conversations = conversations.OrderBy(c => c.Key, StringComparer.Ordinal).ToArray();
             catalog.Characters = characters.Values.OrderBy(c => c.Name, StringComparer.Ordinal).ToArray();
-            EditorUtility.SetDirty(catalog); return catalog;
+            EditorUtility.SetDirty(catalog);
+            AuthorPlatformerTutorialInstructions();
+            return catalog;
         }
 
         private static TMP_FontAsset AuthorFont(StoryDialogueCatalog catalog)

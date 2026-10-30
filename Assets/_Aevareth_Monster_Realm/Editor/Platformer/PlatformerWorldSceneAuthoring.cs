@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Aevareth.UI;
 using UnityEditor;
@@ -9,20 +9,38 @@ using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Adds the inactive authored course to the existing World Map scene.</summary>
+    /// <summary>Explicit, narrow authoring of the existing World Map and course assets.</summary>
     public static class PlatformerWorldSceneAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string CoursePath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab";
-
-        [MenuItem("Tools/Aevareth/Connect Verdant Walking Route")]
-        public static void ConnectCourse()
+        private static readonly string[] TopDownRoots =
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Exit Play Mode before connecting the course.");
+            "Full Screen Exploration", "Map Header Sky Environment", "Map Route Viewport",
+            "Map Header Readability", "Map Footer Readability", "Aevareth Map Brand", "Region Header",
+            "Journey Profile HUD", "Map Bottom Navigation", "Map Journey Caption", "Map Templates"
+        };
+        private static readonly string[] TopDownAssets =
+        {
+            "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components/AevarethExplorationNode.prefab",
+            "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/UI/ExplorationNodeStyle.asset"
+        };
+
+        internal static void RequireIdleCleanScenes()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+                throw new InvalidOperationException("Wait for an idle Edit Mode Editor before authoring the World Map.");
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).isDirty)
-                    throw new InvalidOperationException("Preserve unsaved scenes before connecting the course.");
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the World Map.");
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Remove Top Down Adventure Presentation")]
+        public static void RemoveTopDownAdventure()
+        {
+            RequireIdleCleanScenes();
+            RequireNoOtherAssetDependencies(true);
+            StoryDialogueBuilder.AuthorPlatformerTutorialInstructions();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             try
@@ -31,17 +49,90 @@ namespace Aevareth.Editor
                 var roots = scene.GetRootGameObjects();
                 var owner = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var course = roots.SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                var field = roots.SelectMany(root => root.GetComponentsInChildren<AdventureFieldView>(true)).Single();
-                var ownerFields = new SerializedObject(owner);
-                var fieldFields = new SerializedObject(field);
-                if (ownerFields.FindProperty("_verdantCourse").objectReferenceValue != null ||
-                    fieldFields.FindProperty("_walkButton").objectReferenceValue != null || field.transform.Find("FieldWalkButton") != null)
-                    throw new InvalidOperationException("The walking route is already connected; edit it in the Inspector.");
-                ownerFields.FindProperty("_verdantCourse").objectReferenceValue = course;
-                ownerFields.ApplyModifiedPropertiesWithoutUndo();
-                var button = CreateWalkButton(field.transform);
-                fieldFields.FindProperty("_walkButton").objectReferenceValue = button;
-                fieldFields.ApplyModifiedPropertiesWithoutUndo();
+                if (new SerializedObject(owner).FindProperty("_verdantCourse").objectReferenceValue != course ||
+                    PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(course.gameObject) != CoursePath)
+                    throw new InvalidOperationException("Preserve the existing Verdant course binding before removing the old presentation.");
+                var content = owner.transform.Find("Portrait Content");
+                if (content == null) throw new InvalidOperationException("The authored World Map Portrait Content is missing.");
+
+                foreach (var child in content.Cast<Transform>().Where(child => TopDownRoots.Contains(child.name)).ToArray())
+                    UnityEngine.Object.DestroyImmediate(child.gameObject);
+                // This component lived on retained Portrait Content, outside the removed screen trees.
+                foreach (var component in content.GetComponents<MonoBehaviour>().Where(component => component != null && component.GetType().Name == "MapAdventureHud").ToArray())
+                    UnityEngine.Object.DestroyImmediate(component);
+
+                AuthorCourseHomeButton();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
+                RequireNoOtherAssetDependencies(false);
+                foreach (var path in TopDownAssets)
+                    if (!string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets)) && !AssetDatabase.DeleteAsset(path))
+                        throw new InvalidOperationException("The unused top down presentation asset could not be removed: " + path);
+                Debug.Log("Removed the top down adventure presentation; retained Atlas, shared overlays and the existing Verdant course.");
+            }
+            finally
+            {
+                if (opened && scene.IsValid() && scene.isLoaded && SceneManager.sceneCount > 1)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        private static void RequireNoOtherAssetDependencies(bool allowOldScene)
+        {
+            var consumers = AssetDatabase.GetAllAssetPaths()
+                .Where(path => path.StartsWith("Assets/", StringComparison.Ordinal) && !AssetDatabase.IsValidFolder(path) &&
+                    !TopDownAssets.Contains(path) && (!allowOldScene || path != ScenePath))
+                .Where(path => AssetDatabase.GetDependencies(path, false).Any(dependency => TopDownAssets.Contains(dependency)))
+                .ToArray();
+            if (consumers.Length != 0)
+                throw new InvalidOperationException("Keep the old presentation assets while other saved assets reference them: " + string.Join(", ", consumers));
+        }
+
+        [MenuItem("Tools/Aevareth/Rename Verdant Locations Button To Home")]
+        public static void RenameCourseHomeButton()
+        {
+            RequireIdleCleanScenes();
+            AuthorCourseHomeButton();
+        }
+
+        private static void AuthorCourseHomeButton()
+        {
+            var course = PrefabUtility.LoadPrefabContents(CoursePath);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                if (view == null) throw new InvalidOperationException("The Verdant course presenter is missing.");
+                var fields = new SerializedObject(view);
+                var home = fields.FindProperty("_homeButton");
+                var button = home?.objectReferenceValue as Button;
+                var controls = course.transform.Find("Platformer HUD/Safe Controls");
+                if (button == null || button.transform.parent != controls)
+                    throw new InvalidOperationException("The authored course Home button binding is missing.");
+                var label = button.GetComponentInChildren<Text>(true);
+                if (label == null) throw new InvalidOperationException("The authored course Home label is missing.");
+                button.name = "PlatformerHomeButton";
+                label.text = "Home";
+                home.objectReferenceValue = button;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(course, CoursePath) == null)
+                    throw new InvalidOperationException("The course Home navigation could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        [MenuItem("Tools/Aevareth/Connect Verdant Platformer")]
+        public static void ConnectCourse()
+        {
+            RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            try
+            {
+                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+                var roots = scene.GetRootGameObjects();
+                var owner = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var course = roots.SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                BindCourse(owner, course);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
             }
@@ -52,54 +143,35 @@ namespace Aevareth.Editor
             }
         }
 
-        private static Button CreateWalkButton(Transform parent)
+        private static void BindCourse(WorldMapScreen owner, PlatformerAdventureView course)
         {
-            var artwork = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Buttons/button_secondary.png");
-            if (artwork == null) throw new InvalidOperationException("The walking button artwork is missing.");
-            var go = new GameObject("FieldWalkButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            go.layer = 5;
-            go.transform.SetParent(parent, false);
-            var rect = (RectTransform)go.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(26f, -170f);
-            rect.sizeDelta = new Vector2(240f, 90f);
-            var image = go.GetComponent<Image>(); image.sprite = artwork; image.type = Image.Type.Sliced;
-            var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
-            label.layer = 5; label.transform.SetParent(go.transform, false);
-            var labelRect = (RectTransform)label.transform;
-            labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
-            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
-            var text = label.GetComponent<Text>(); text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.text = "Walk"; text.fontSize = 36; text.alignment = TextAnchor.MiddleCenter;
-            text.color = new Color(.98f, .88f, .68f); text.raycastTarget = false;
-            return go.GetComponent<Button>();
+            var ownerFields = new SerializedObject(owner);
+            var courseFields = new SerializedObject(course);
+            ownerFields.FindProperty("_verdantCourse").objectReferenceValue = course;
+            courseFields.FindProperty("_owner").objectReferenceValue = owner;
+            ownerFields.ApplyModifiedPropertiesWithoutUndo();
+            courseFields.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.RecordPrefabInstancePropertyModifications(course);
         }
 
         [MenuItem("Tools/Aevareth/Place Inactive Verdant Course")]
         public static void PlaceCourse()
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Exit Play Mode before changing the World Map scene.");
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-                if (SceneManager.GetSceneAt(i).isDirty)
-                    throw new InvalidOperationException("Preserve unsaved scenes before placing the course.");
+            RequireIdleCleanScenes();
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
             if (prefab == null) throw new InvalidOperationException("The Verdant course prefab is missing.");
-
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             try
             {
-                if (opened)
-                    scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
                 var roots = scene.GetRootGameObjects();
-                var owners = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).ToArray();
-                if (owners.Length != 1) throw new InvalidOperationException("The World Map scene needs exactly one adventure owner.");
+                var owner = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var existing = roots.SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).ToArray();
                 if (existing.Length != 0)
                 {
                     if (existing.Length == 1 && !existing[0].gameObject.activeSelf &&
-                        new SerializedObject(existing[0]).FindProperty("_owner").objectReferenceValue == owners[0]) return;
+                        new SerializedObject(existing[0]).FindProperty("_owner").objectReferenceValue == owner) return;
                     throw new InvalidOperationException("The World Map scene already contains a different platformer course.");
                 }
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
@@ -107,11 +179,8 @@ namespace Aevareth.Editor
                 instance.SetActive(false);
                 var view = instance.GetComponent<PlatformerAdventureView>();
                 if (view == null) throw new InvalidOperationException("The course has no adventure presenter.");
-                var fields = new SerializedObject(view);
-                fields.FindProperty("_owner").objectReferenceValue = owners[0];
-                fields.ApplyModifiedProperties();
+                BindCourse(owner, view);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(instance);
-                PrefabUtility.RecordPrefabInstancePropertyModifications(view);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
                 Debug.Log("Placed inactive Verdant course in " + ScenePath);

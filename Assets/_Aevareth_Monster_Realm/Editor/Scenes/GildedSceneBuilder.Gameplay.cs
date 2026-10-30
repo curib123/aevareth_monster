@@ -43,45 +43,11 @@ namespace Aevareth.Editor
                     Set(node,"_gildedFace",node.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Gilded Realm Medallion"));
                     var locked=Read<GameObject>(node,"_gildedLock");if(locked!=null)AdventureUiBuilder.Place((RectTransform)locked.transform,0,0,70,70);
                 }
-                UpgradeExploration(canvas);UpgradeMapDialogs(canvas);EditorSceneManager.SaveScene(scene);
+                UpgradeMapDialogs(canvas);EditorSceneManager.SaveScene(scene);
                 scene=EditorSceneManager.OpenScene(Root+"/Scenes/Battle/Battle.unity");canvas=SceneCanvas();UpgradeBattle(canvas);EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();RenderGameplayStates();
             }
             finally{RestoreScenes(previous);}
-        }
-        private static void UpgradeExploration(Canvas canvas)
-        {
-            var owner=canvas.GetComponent<WorldMapScreen>();var field=Read<AdventureFieldView>(owner,"_fieldView");var root=(RectTransform)field.transform;
-            var worlds=Read<Button>(field,"_worldButton");var codex=Read<Button>(field,"_codexButton");var action=Read<Button>(field,"_exploreButton");var home=Read<Button>(field,"_gildedHomeButton");
-            foreach(var b in new[]{worlds,codex,action,home})if(b!=null)b.transform.SetParent(root,false);
-            var oldNav=Read<RectTransform>(field,"_navigation");if(oldNav!=null)UnityEngine.Object.DestroyImmediate(oldNav.gameObject);
-            RemoveOwned(root,"Gilded Exploration Header");
-            Flag(field,"_gilded");
-            var header=CelestialChromeBuilder.BuildHeader(root,null,null,null,null,null,false,out _,out _);header.name="Gilded Exploration Header";GildedChromeBuilder.Header(header);
-            Set(header,"_wayfarerAvatar",Read<Sprite>(owner,"_wayfarerSprite"));
-            var profile=Read<Button>(header,"_avatarButton");var settings=Read<Button>(header,"_settingsButton");
-            UnityEditor.Events.UnityEventTools.AddPersistentListener(profile.onClick,owner.GoHomeFromGildedUi);UnityEditor.Events.UnityEventTools.AddPersistentListener(settings.onClick,owner.OpenGildedSettings);
-            Set(field,"_gildedHeader",header.transform);Set(field,"_gildedProfileButton",profile);Set(field,"_gildedSettingsButton",settings);
-            var navFace=CreateImage("Gilded Field Navigation",root,null);var nav=navFace.gameObject.AddComponent<CelestialNavigation>();
-            if(home==null)home=CreateImage("FieldHomeButton",root,null).gameObject.AddComponent<Button>();
-            home.onClick=new Button.ButtonClickedEvent();UnityEditor.Events.UnityEventTools.AddPersistentListener(home.onClick,owner.GoHomeFromGildedUi);
-            var nf=new SerializedObject(nav);SanctuaryUi.Array(nf,"_buttons",new[]{home,worlds,codex});nf.FindProperty("_codex").objectReferenceValue=Read<MonsterCodexView>(owner,"_gildedCodex");nf.ApplyModifiedPropertiesWithoutUndo();
-            GildedChromeBuilder.Dock(nav,1,owner);Flag(nav,"_ownsActions",false);
-            Set(field,"_navigation",nav.transform);Set(field,"_gildedHomeButton",home);
-            var journal=Read<Button>(field,"_objectiveButton");GildedArtBuilder.StyleSurface(journal.image);
-            var caption=journal.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Field Objective Caption");Set(field,"_mapTitle",caption);
-            GildedArtBuilder.Format(caption,23,true);SanctuaryUi.Region(caption.rectTransform,.05f,.59f,.95f,.96f);
-            var objective=Read<Text>(field,"_objectiveLabel");GildedArtBuilder.Format(objective,28,true);SanctuaryUi.Region(objective.rectTransform,.05f,.04f,.95f,.60f);
-            Back(Read<Button>(field,"_returnButton"));
-            var compass=Read<RectTransform>(field,"_minimapFrame");compass.GetComponent<Image>().color=GildedArtBuilder.Gold;
-            var glass=Read<Image>(field,"_minimapTerrain").transform.parent as RectTransform;
-            glass.anchorMin=glass.anchorMax=glass.pivot=Vector2.one*.5f;glass.anchoredPosition=Vector2.zero;glass.sizeDelta=new Vector2(98,98);
-            var feedback=Read<RectTransform>(field,"_feedbackRoot");GildedArtBuilder.StyleSurface(feedback.Find("Field Feedback Backplate").GetComponent<Image>());
-            var location=Read<Text>(field,"_locationTitle");GildedArtBuilder.Format(location,44,true);SanctuaryUi.Region(location.rectTransform,.04f,.60f,.96f,.98f);
-            var status=Read<Text>(field,"_status");GildedArtBuilder.Format(status,42);SanctuaryUi.Region(status.rectTransform,.04f,.04f,.96f,.60f);
-            foreach(var plate in field.GetComponentsInChildren<Image>(true).Where(i=>i!=null&&i.name=="Field Location Nameplate").ToArray())GildedArtBuilder.StyleSurface(plate);
-            foreach(var label in ReadArray<Text>(field,"_stopLabels"))GildedArtBuilder.Format(label,22,true);
-            AdventureFieldBuilder.ConfigureLinearField(field);
         }
         private static void UpgradeMapDialogs(Canvas canvas)
         {
@@ -124,10 +90,7 @@ namespace Aevareth.Editor
             var map=GameplayMap("verdant-reach");owner.PreviewWorldSelection(map);RenderSet(canvas,"01-adventure-unknown",selector.ApplyLayout);
             owner.PreviewWorldSelection(GameplayMap("tideglass-coast"));RenderSet(canvas,"02-adventure-locked",selector.ApplyLayout);
             var session=new WorldSession();session.SelectMap(map);
-            owner.PreviewMap(map);var field=Read<AdventureFieldView>(owner,"_fieldView");field.ConfigureSession(session);
-            field.Open(map,session.GetCurrentNode(map),Read<Sprite>(owner,"_wayfarerSprite"),map.EncounterPool[0]);
-            RenderSet(canvas,"03-exploration",field.ApplyLayout);
-            var codex=Read<MonsterCodexView>(owner,"_gildedCodex");field.gameObject.SetActive(false);codex.Open(session,"leafkit",null);
+            var codex=Read<MonsterCodexView>(owner,"_gildedCodex");selector.Close();codex.Open(session,"leafkit",null);
             codex.SetFilter(string.Empty,-1,CodexDiscovery.Undiscovered);RenderSet(canvas,"04-codex-unknown",codex.ApplyLayout);codex.Close();
             EditorSceneManager.OpenScene(Root+"/Scenes/Battle/Battle.unity");canvas=SceneCanvas();
             // A Single scene switch can unload assets held only on the managed stack.

@@ -11,8 +11,8 @@ namespace Aevareth.UI
         [SerializeField] private CommerceHost _commerceHost;
         public bool CanOpenCommerce => (_storyDialogue == null || !_storyDialogue.CoversInput) && !(TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) && !_isLoading && !IsTravelling && !IsFirstJourneyBlocking && !IsWorldUnlockOpen && (_modalRoot == null || !_modalRoot.activeSelf) && (_collectionView == null || !_collectionView.IsOpen || (_collectionView.TrainingView != null && _collectionView.TrainingView.IsOpen));
         public void CommerceNavigationReady() { _gildedReturnFrame = -1; }
-        public void CommerceOpened() { CancelFocus(); SetTravelControls(false); }
-        public void CommerceClosed() { _gildedReturnFrame = Time.frameCount; SetTravelControls(true); if (IsFieldOpen) _fieldView?.RestoreFocus(); else _worldSelection?.RestoreFocus(); }
+        public void CommerceOpened() { SetTravelControls(false); }
+        public void CommerceClosed() { _gildedReturnFrame = Time.frameCount; SetTravelControls(true); RestoreMapFocus(); }
         private bool IsGildedModalOpen => (_commerceHost != null && _commerceHost.CoversInput) || (_gildedCodex != null && _gildedCodex.IsOpen) ||
             (_gildedSettings != null && _gildedSettings.IsOpen) || (_collectionView!=null&&_collectionView.TrainingView!=null&&_collectionView.TrainingView.IsOpen) || _gildedReturnFrame == Time.frameCount;
         public void OpenCodex()
@@ -20,13 +20,13 @@ namespace Aevareth.UI
             if (_isLoading || IsTravelling || IsModalOpen || _session == null || _gildedCodex == null) return;
             Vector2 offset = _worldSelection.Scroll.content.anchoredPosition;
             var inspected = _worldSelection.InspectedMap;
-            bool fromField=IsFieldOpen;
+            bool fromPlatformer=IsPlatformerOpen;
             SetTravelControls(false);
             _gildedCodex.Open(_session, AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : string.Empty, () =>
             {
                 if (!isActiveAndEnabled) return;
                 _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
-                if(fromField&&_fieldView!=null&&_fieldView.IsOpen)_fieldView.RestoreFocus();
+                if(fromPlatformer&&IsPlatformerOpen)_platformerView.RestoreFocus();
                 else{_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}
             },OpenMonsterTraining);
         }
@@ -35,7 +35,7 @@ namespace Aevareth.UI
             if(_isLoading||IsTravelling||_session==null||_collectionView?.TrainingView==null)return;
             SetTravelControls(false);
             _collectionView.TrainingView.Open(_session,AppRoot.Instance.Profile.StarterId,_monsterCatalog,monsterId,RefreshPresentation,()=>
-            {_gildedReturnFrame=Time.frameCount;SetTravelControls(true);if(IsFieldOpen)_fieldView.RestoreFocus();else _worldSelection?.RestoreFocus();});
+            {_gildedReturnFrame=Time.frameCount;SetTravelControls(true);RestoreMapFocus();});
         }
         public void OpenGildedSettings()
         {
@@ -53,7 +53,7 @@ namespace Aevareth.UI
         {
             if (!isActiveAndEnabled) return;
             _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
-            if(IsFieldOpen&&_fieldView!=null)_fieldView.RestoreFocus();else _worldSelection?.RestoreFocus();
+            RestoreMapFocus();
         }
     }
 }

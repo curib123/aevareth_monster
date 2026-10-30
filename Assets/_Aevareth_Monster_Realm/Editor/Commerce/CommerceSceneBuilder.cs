@@ -102,7 +102,6 @@ namespace Aevareth.Editor
             var coins=Read<Text>(header,"_coinBalance");if(coins!=null)CommerceUi.Region((RectTransform)coins.transform.parent,.25f,.20f,.65f,.82f);
             if(world!=null)
             {
-                var field=header.GetComponentInParent<AdventureFieldView>();if(field!=null)Set(field,"_gildedBagButton",bag);
                 var selector=header.GetComponentInParent<WorldSelectionView>();if(selector!=null)Set(selector,"_gildedBagButton",bag);
             }
             header.RefreshBalances();

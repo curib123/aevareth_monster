@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -141,8 +141,6 @@ namespace Aevareth.Tests.PlayMode
             var owner = ownerObject.AddComponent<WorldMapScreen>();
             Set(owner, "_session", session);
             Set(owner, "_currentMap", map);
-            var feedback = new GameObject("Feedback", typeof(RectTransform), typeof(Text));
-            Set(owner, "_feedbackLabel", feedback.GetComponent<Text>());
             var viewObject = new GameObject("Platformer view");
             viewObject.SetActive(false);
             var view = viewObject.AddComponent<PlatformerAdventureView>();
@@ -201,9 +199,8 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
                 Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("entry"));
                 Assert.That(session.Progress.Coins, Is.EqualTo(coins));
-                Assert.That(feedback.GetComponent<Text>().text, Is.Not.Empty);
                 Assert.That(notice.activeSelf, Is.True);
-                Assert.That(notice.GetComponent<Text>().text, Is.EqualTo(feedback.GetComponent<Text>().text));
+                Assert.That(notice.GetComponent<Text>().text, Is.Not.Empty);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.That(right.IsPressed, Is.False, "A touch held through the gate must not keep moving the player.");
@@ -217,7 +214,7 @@ namespace Aevareth.Tests.PlayMode
             finally
             {
                 Object.Destroy(point); Object.Destroy(recovery); Object.Destroy(player); Object.Destroy(checkpoint.gameObject);
-                Object.Destroy(feedback); Object.Destroy(ownerObject); Object.Destroy(map);
+                Object.Destroy(ownerObject); Object.Destroy(map);
                 Object.Destroy(viewObject);
                 Object.Destroy(controlsObject); Object.Destroy(events.gameObject);
             }

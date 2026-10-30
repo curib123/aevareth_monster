@@ -24,8 +24,13 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
-            if (_camera != null) _previousCameraPosition = _camera.position;
+            RebaseCamera();
             CacheRepeatedLayers();
+        }
+
+        public void RebaseCamera()
+        {
+            if (_camera != null) _previousCameraPosition = _camera.position;
         }
 
         private void CacheRepeatedLayers()

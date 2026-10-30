@@ -94,43 +94,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.IsOpen,Is.True);
         }
 
-        [Test] public void FirstJourneyExplainsOptionalTravelBeforeIntroducingBattleControls()
+        [Test] public void FirstJourneyExplainsPhysicalControlsAndJournalDirectionsBeforeBattle()
         {
             var prefab=Resources.Load<GameObject>("Aevareth/UI/FirstJourneyExperience");
             var instance=Object.Instantiate(prefab,_root.transform);
             var tutorial=instance.GetComponentInChildren<FirstWorldTutorialView>(true);
+            tutorial.Present(1,"Aelia","Leafkit",null,null);
+            string controls=string.Join(" ",tutorial.GetComponentsInChildren<TextMeshProUGUI>().Select(t=>t.text));
+            Assert.That(controls,Does.Contain("left and right").And.Contain("Jump").And.Contain("reach them"));
             tutorial.Present(2,"Aelia","Leafkit",null,null);
             string text=string.Join(" ",tutorial.GetComponentsInChildren<TextMeshProUGUI>().Select(t=>t.text));
-            Assert.That(text,Does.Contain("Side quests").And.Contain("Visit").And.Not.Contain("NEARBY").And.Not.Contain("four equipped moves"));
+            Assert.That(text,Does.Contain("Journal").And.Contain("Visit").And.Contain("walk there").And.Contain("Atlas").And.Not.Contain("four equipped moves"));
         }
 
-        [Test] public void EveryEventTypeHasADistinctBoundedNativeIconFromTheSharedStyle()
-        {
-            var style=Resources.Load<ScriptableObject>("Aevareth/UI/ExplorationNodeStyle");
-            Assert.That(style,Is.Not.Null);
-            var symbolFor=style.GetType().GetMethod("SymbolFor");Assert.That(symbolFor,Is.Not.Null);
-            var icon=new GameObject("Event icon",typeof(RectTransform),typeof(CanvasRenderer),typeof(MapElementGraphic));
-            icon.transform.SetParent(_root.transform,false);((RectTransform)icon.transform).sizeDelta=new Vector2(100,100);
-            var graphic=icon.GetComponent<MapElementGraphic>();
-            var signatures=new HashSet<string>();
-            var cases=new[]{(NodeTrigger.None,AdventureKind.Discovery),(NodeTrigger.Npc,(AdventureKind? )null),
-                (NodeTrigger.Wild,(AdventureKind?)null),(NodeTrigger.Treasure,(AdventureKind?)null),
-                (NodeTrigger.None,(AdventureKind?)AdventureKind.Camp),(NodeTrigger.Boss,(AdventureKind?)null),(NodeTrigger.Portal,(AdventureKind?)null)};
-            foreach(var entry in cases)
-            {
-                var node=new MapNodeDefinition{Trigger=entry.Item1};
-                var activity=entry.Item2.HasValue?new AdventureActivity{Kind=entry.Item2.Value}:null;
-                graphic.Symbol=(MapNodeSymbol)symbolFor.Invoke(style,new object[]{node,activity,false});
-                using(var vertices=new VertexHelper())
-                {
-                    typeof(MapElementGraphic).GetMethod("OnPopulateMesh",BindingFlags.Instance|BindingFlags.NonPublic,null,new[]{typeof(VertexHelper)},null).Invoke(graphic,new object[]{vertices});
-                    var stream=new List<UIVertex>();vertices.GetUIVertexStream(stream);
-                    Assert.That(stream.Count,Is.InRange(3,1500));
-                    Assert.That(signatures.Add(string.Join(";",stream.Select(v=>v.position.ToString("F3")))),Is.True,entry.ToString());
-                    foreach(var vertex in stream)
-                    {Assert.That(vertex.position.x,Is.InRange(-50,50));Assert.That(vertex.position.y,Is.InRange(-50,50));}
-                }
-            }
-        }
     }
 }

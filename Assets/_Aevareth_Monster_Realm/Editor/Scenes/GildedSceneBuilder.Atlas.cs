@@ -43,13 +43,6 @@ namespace Aevareth.Editor
             GildedArtBuilder.Format(Read<Text>(view,"_feedback"),21);
             foreach(var node in view.GetComponentsInChildren<WorldSelectionNodeView>(true))StyleRealm(node);
             var avatar=Read<Image>(view,"_avatarPortrait");AdventureUiBuilder.Place(avatar.rectTransform,0,44,110,110);
-            // Remove every player-facing dedicated collection launcher; collection/training data and APIs remain intact.
-            foreach(var field in canvas.GetComponentsInChildren<AdventureFieldView>(true))
-            {
-                var launcher=Read<Button>(field,"_companionsButton")??field.GetComponentsInChildren<Button>(true).FirstOrDefault(b=>b.name=="FieldCodexButton");
-                if(launcher!=null){Set(field,"_companionsButton",null);Set(field,"_codexButton",launcher);launcher.name="FieldCodexButton";launcher.gameObject.SetActive(true);launcher.onClick=new Button.ButtonClickedEvent();foreach(var text in launcher.GetComponentsInChildren<Text>(true))text.text="Codex";}
-            }
-            var hud=Read<MapAdventureHud>(owner,"_hud");if(hud!=null)Hide(Read<Button>(hud,"_monstersButton"));
             var settings=BuildAtlasSettings(canvas,owner);Set(owner,"_gildedSettings",settings);
             var catalog=ReadArray<MonsterDefinition>(owner,"_monsterCatalog");
             var guideSprites=catalog.Select(m=>m.Front).Where(s=>s!=null).Distinct().ToArray();vf.Update();SanctuaryUi.Array(vf,"_gildedGuideSprites",guideSprites);

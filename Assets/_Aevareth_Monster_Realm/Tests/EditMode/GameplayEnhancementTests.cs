@@ -37,55 +37,9 @@ namespace Aevareth.Tests.EditMode
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
-        [Test] public void FieldUnknownCreaturesRemainBlackBeforeDiscovery()
+        [Test] public void BattleUsesTheSharedGildedSurfaces()
         {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/World Map/World Map.unity");
-            try
-            {
-                var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");owner.PreviewMap(map);
-                var session=new WorldSession();session.SelectMap(map);var field=owner.GetComponentInChildren<AdventureFieldView>(true);
-                var wild=map.Nodes.First(n=>n.Trigger==NodeTrigger.Wild);
-                typeof(WorldProgress).GetMethod("SetCurrentNode",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
-                    .Invoke(session.Progress,new object[]{map.Id,wild.Id});
-                field.ConfigureSession(session);field.Open(map,wild,null,map.EncounterPool[0]);
-                var portrait=field.GetStopButton(wild.Id).transform.parent.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Field Location Character");
-                Assert.That(portrait.sprite,Is.Not.Null);Assert.That(portrait.color,Is.EqualTo(Color.black));
-            }
-            finally{EditorSceneManager.ClosePreviewScene(scene);}
-        }
-        [Test] public void EndingTravelPlacesTheAvatarAtTheCommittedArrivalBeforeARefresh()
-        {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/World Map/World Map.unity");
-            try
-            {
-                var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");owner.PreviewMap(map);
-                var session=new WorldSession();session.SelectMap(map);var current=session.GetCurrentNode(map);
-                Assert.That(session.CompleteNode(map,current),Is.True,session.LastError);
-                var destination=map.Nodes.First(n=>n.Id!=current.Id&&session.CanTravelTo(map,n,out _));
-                var field=owner.GetComponentInChildren<AdventureFieldView>(true);field.ConfigureSession(session);field.Open(map,current,null,map.EncounterPool[0]);
-                Assert.That(session.TryBeginTravel(map,destination.Id),Is.True);field.BeginTravel(destination.Id);field.SetTravelProgress(1);
-                Assert.That(session.ArriveAtNode(),Is.True);field.EndTravel();
-                Assert.That(field.HeroMapPosition,Is.EqualTo(field.GetNodePosition(destination.Id)),"The view must reconcile the committed arrival before rebuilding markers or camera framing.");
-            }
-            finally{EditorSceneManager.ClosePreviewScene(scene);}
-        }
-        [Test] public void ExplorationKeepsItsJournalIconAndBattleUsesTheSharedGildedSurfaces()
-        {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/World Map/World Map.unity");
-            try
-            {
-                var field=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<AdventureFieldView>(true)).Single();
-                var journal=field.GetComponentsInChildren<Button>(true).Single(b=>b.name=="FieldJournalButton");
-                var icon=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Icons/Navigation/nav_journal.png");
-                Assert.That(icon,Is.Not.Null);Assert.That(journal.image.sprite,Is.SameAs(icon));
-                Assert.That(journal.image.type,Is.EqualTo(Image.Type.Simple));Assert.That(journal.image.preserveAspect,Is.True);
-                Assert.That(journal.GetComponentsInChildren<Text>(),Is.Empty,"The authored Journal icon replaces the retired objective text strip.");
-                Assert.That(field.GetComponentsInChildren<CelestialNavigation>(true).Single().GetComponentsInChildren<Button>(true).Length,Is.EqualTo(3));
-            }
-            finally{EditorSceneManager.ClosePreviewScene(scene);}
-            scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();AevarethUiSkin.Apply(screen.transform,AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root+"Resources/Aevareth/UI/AevarethUiTheme.asset"));

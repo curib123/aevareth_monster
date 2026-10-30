@@ -103,31 +103,5 @@ namespace Aevareth.Tests
             return theme;
         }
 
-        [Test]
-        public void FieldStopTemplateIsPreservedBeforeItsPresenterIsAdded()
-        {
-            var theme = LoadTheme();
-            var go = new GameObject("FieldStop_Template", typeof(RectTransform), typeof(Button));
-            var ring = new GameObject("Golden Field Landing", typeof(RectTransform), typeof(Image));
-            ring.transform.SetParent(go.transform);
-            var label = new GameObject("Label", typeof(RectTransform), typeof(Text));
-            label.transform.SetParent(go.transform);
-            var image = ring.GetComponent<Image>();
-            var button = go.GetComponent<Button>();
-            image.sprite = theme.FindSprite("state_focus");
-            image.color = Color.cyan;
-            image.type = Image.Type.Simple;
-            button.targetGraphic = image;
-            try
-            {
-                Assert.That(go.GetComponent<FieldNodeView>(), Is.Null);
-                AevarethUiSkin.Apply(go.transform, theme);
-                Assert.That(image.sprite, Is.SameAs(theme.FindSprite("state_focus")));
-                Assert.That(image.color, Is.EqualTo(Color.cyan));
-                Assert.That(image.type, Is.EqualTo(Image.Type.Simple));
-                Assert.That(go.GetComponent<AevarethButtonFeedback>(), Is.Null);
-            }
-            finally { Object.DestroyImmediate(go); }
-        }
     }
 }
