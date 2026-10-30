@@ -38,7 +38,7 @@ namespace Aevareth.Tests.PlayMode
 
             yield return Click(FindButton("PlatformerJournalButton"));
             Assert.That(screen.IsModalOpen, Is.True);
-            yield return UiAuditRecorder.Capture("verdant-course-journal");
+            yield return UiAuditRecorder.Capture("realm-verdant-course-journal");
             yield return Click(VisibleLegacyRouteRealmCloseButton());
             yield return WaitFor(() => !screen.IsModalOpen, "Closing the journal must return to the course.");
             yield return Click(FindButton("PlatformerLocationsButton"));
@@ -63,12 +63,87 @@ namespace Aevareth.Tests.PlayMode
             var traveler = map.Nodes.Single(node => node.Id == "traveler");
             CompleteRequirements(map, traveler, new System.Collections.Generic.HashSet<string>());
             MoveFixtureToNode(map, traveler);
+            AppRoot.Instance.World.RequestExplorationReturn();
+            AppRoot.Instance.World.RequestPlatformerReturn();
             yield return ReloadExploration();
             var screen = CurrentMapScreen();
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id, Is.EqualTo("traveler"));
             Assert.That(FindButton("FieldWalkButton", false).gameObject.activeInHierarchy, Is.False);
             yield return Click(SceneComponent<AdventureFieldView>().GetStopButton("traveler"));
             Assert.That(screen.IsModalOpen, Is.True, "A saved side location must still open its original interaction.");
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator LeavingAWildBattleReturnsToTheVerdantCourseCheckpoint()
+        {
+            yield return OpenMap();
+            var map = CurrentMapScreen().CurrentMap;
+            var wild = map.Nodes.Single(node => node.Id == "wild-meadow");
+            CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            yield return ReloadExploration();
+            yield return Click(FindButton("FieldWalkButton"));
+            var course = SceneComponent<PlatformerAdventureView>();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, wild.Id));
+            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            var target = new Vector2(point.transform.position.x, body.position.y);
+            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
+            body.position = target;
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            var screen = CurrentMapScreen();
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null,
+                "The physical wild encounter must open. Player=" + body.position + "; trigger=" + point.GetComponent<Collider2D>().bounds +
+                "; current=" + AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id + "; can process=" + screen.CanProcessPlatformerStory +
+                "; modal=" + screen.IsModalOpen + "; error=" + AppRoot.Instance.World.LastError);
+            yield return WaitForScene(BattlePath);
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            var returned = SceneComponent<PlatformerAdventureView>();
+            Assert.That(returned.gameObject.activeInHierarchy, Is.True, "Battle return should resume the selected walking route.");
+            Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(wild.Id));
+            var checkpoint = returned.transform.Find("Emerald Falls Checkpoint");
+            Assert.That(returned.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position.x,
+                Is.EqualTo(checkpoint.position.x).Within(.1f));
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator GuardianUnlockRevealReturnsToTheVerdantCourse()
+        {
+            const int veteranLevel = 40;
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
+            yield return OpenMap(legacyRoute: true);
+            var map = CurrentMapScreen().CurrentMap;
+            var guardian = map.Nodes.Single(node => node.Id == "guardian");
+            CompleteRequirements(map, guardian, new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map, guardian);
+            yield return ReloadExploration();
+            yield return Click(FindButton("FieldWalkButton"));
+            var course = SceneComponent<PlatformerAdventureView>();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, guardian.Id));
+            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            var target = new Vector2(point.transform.position.x, body.position.y);
+            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
+            body.position = target;
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
+            yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            yield return WinCurrentBattle();
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            var screen = CurrentMapScreen();
+            Assert.That(screen.IsWorldUnlockOpen, Is.True);
+            yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => !screen.IsModalOpen, "The unlock reveal must return control to Verdant.");
+            Assert.That(screen.IsWorldSelectionOpen, Is.False);
+            Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
+            Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, guardian.Id), Is.True);
         }
 
         [UnityTest]

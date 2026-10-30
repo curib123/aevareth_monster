@@ -165,6 +165,7 @@ namespace Aevareth.UI
                 _currentMap = _session.Encounter.Map;
                 RefreshPresentation();
                 OpenExploration();
+                if (_session.ConsumePlatformerReturnIntent()) OpenPlatformerCourse();
                 _pendingNode = _session.Encounter.Node;
                 ShowEncounter();
             }
@@ -172,7 +173,12 @@ namespace Aevareth.UI
             {
                 _currentMap = _maps[_mapIndex];
                 RefreshPresentation();
-                if (_session.ConsumeExplorationReturnIntent()) OpenExploration();
+                bool returnToPlatformer = _session.ConsumePlatformerReturnIntent();
+                if (_session.ConsumeExplorationReturnIntent())
+                {
+                    OpenExploration();
+                    if (returnToPlatformer) OpenPlatformerCourse();
+                }
                 else if (_worldSelection != null) OpenWorldSelection();
                 else ChangeRegion(_mapIndex);
             }
@@ -787,12 +793,14 @@ namespace Aevareth.UI
                 ShowModalError("This screen is unavailable. Please try again.");
                 return;
             }
+            bool returnToPlatformer = path == _battleScenePath && _platformerView != null;
             _isLoading = true;
             SetTravelControls(false);
             try
             {
                 if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the scene.");
+                if (returnToPlatformer) _session.RequestPlatformerReturn();
             }
             catch (Exception exception)
             {

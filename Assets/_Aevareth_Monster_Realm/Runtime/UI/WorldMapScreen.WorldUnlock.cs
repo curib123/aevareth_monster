@@ -8,7 +8,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private WorldUnlockReveal _worldUnlock;
         private MapDefinition _unlockTarget, _unlockInspected;
-        private bool _unlockReturnField;
+        private bool _unlockReturnField, _unlockReturnPlatformer;
         private Vector2 _unlockCamera;
         private GameObject _unlockFocus;
         private int _unlockReturnFrame = -1;
@@ -22,6 +22,7 @@ namespace Aevareth.UI
             if (target == null) return;
             _unlockTarget = target;
             _unlockReturnField = IsFieldOpen;
+            _unlockReturnPlatformer = _platformerView != null;
             _unlockInspected = _worldSelection.InspectedMap;
             _unlockFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             _unlockCamera = _unlockReturnField && _fieldView.Scroll != null ? _fieldView.Scroll.content.anchoredPosition :
@@ -44,12 +45,12 @@ namespace Aevareth.UI
             _unlockReturnFrame = Time.frameCount;
             _worldSelection.SetCinematic(false);
             bool saved = !acknowledged || _session.TryAcknowledgeWorldUnlock(target);
-            if (_unlockReturnField)
+            if (_unlockReturnField || _unlockReturnPlatformer)
             {
                 _worldSelection.Close();
                 // No OpenExploration or scene load: the exact live field state remains in place.
-                _fieldView.RestoreFocus();
-                if (_fieldView.Scroll != null)
+                if (_unlockReturnField) _fieldView.RestoreFocus();
+                if (_unlockReturnField && _fieldView.Scroll != null)
                 {
                     _fieldView.Scroll.StopMovement();
                     _fieldView.Scroll.content.anchoredPosition = _unlockCamera;

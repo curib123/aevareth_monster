@@ -59,6 +59,7 @@ namespace Aevareth.Adventure
         private MapDefinition _travelMap;
         private NodeFacing _travelFacing;
         private bool _explorationReturnRequested;
+        private bool _platformerReturnRequested;
 
         public WorldProgress Progress { get; private set; } = new WorldProgress();
         public EncounterContext Encounter { get; private set; }
@@ -79,6 +80,15 @@ namespace Aevareth.Adventure
         {
             bool requested = _explorationReturnRequested;
             _explorationReturnRequested = false;
+            return requested;
+        }
+
+        public void RequestPlatformerReturn() => _platformerReturnRequested = true;
+
+        public bool ConsumePlatformerReturnIntent()
+        {
+            bool requested = _platformerReturnRequested;
+            _platformerReturnRequested = false;
             return requested;
         }
 

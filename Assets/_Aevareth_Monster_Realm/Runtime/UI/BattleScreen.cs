@@ -589,6 +589,7 @@ namespace Aevareth.UI
                 if (_battle != null && destination == _mapScenePath) _world.RequestExplorationReturn();
                 if (GildedLoadingScreen.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the world map.");
+                if (_battle == null || destination != _mapScenePath) _world.ConsumePlatformerReturnIntent();
             }
             catch (Exception exception)
             {
