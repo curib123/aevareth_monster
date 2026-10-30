@@ -7,11 +7,66 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace Aevareth.Tests.PlayMode
 {
     public sealed class PlatformerStoryPointTests
     {
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator ReachingAStoryPointPlaysTheAuthoredInteraction()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            map.Id = "animation-test-world";
+            map.Nodes = new[] {
+                new MapNodeDefinition { Id = "entry", NeighborNodeIds = new[] { "meeting" }, AllowReplay = false },
+                new MapNodeDefinition { Id = "meeting", NeighborNodeIds = new[] { "entry" }, AllowReplay = false }
+            };
+            var session = new WorldSession();
+            session.SelectMap(map);
+            Assert.That(session.VisitNode(map, "entry", 0), Is.EqualTo(NodeVisitResult.Empty));
+            var ownerObject = new GameObject("Story owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            Set(owner, "_session", session);
+            Set(owner, "_currentMap", map);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/PlatformerPlayer.prefab");
+            var player = Object.Instantiate(prefab, new Vector3(-3f, 0f, 0f), Quaternion.identity);
+            var body = player.GetComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            var pointObject = new GameObject("Story point");
+            pointObject.SetActive(false);
+            pointObject.AddComponent<BoxCollider2D>().isTrigger = true;
+            var point = pointObject.AddComponent<PlatformerStoryPoint>();
+            Set(point, "_owner", owner);
+            Set(point, "_player", body);
+            Set(point, "_worldId", map.Id);
+            Set(point, "_locationId", "meeting");
+            pointObject.SetActive(true);
+            try
+            {
+                body.position = Vector2.zero;
+                Physics2D.SyncTransforms();
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("meeting"));
+                var animator = player.GetComponentInChildren<Animator>(true);
+                float until = Time.realtimeSinceStartup + 1f;
+                while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Interact") && Time.realtimeSinceStartup < until)
+                    yield return null;
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Interact"), Is.True);
+            }
+            finally
+            {
+                Object.Destroy(pointObject); Object.Destroy(player); Object.Destroy(ownerObject); Object.Destroy(map);
+            }
+        }
+#endif
+
         [UnityTest]
         public IEnumerator OneStoryPointEntersTheEligibleRoadWitnessForEitherSavedChoice()
         {

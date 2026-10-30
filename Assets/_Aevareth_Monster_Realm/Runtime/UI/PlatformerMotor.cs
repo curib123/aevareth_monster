@@ -17,6 +17,9 @@ namespace Aevareth.UI
         private bool _jumpRequested;
         private bool _inputEnabled = true;
 
+        public bool Grounded => _body != null && _body.linearVelocity.y <= 0.05f && IsGrounded();
+        public float MoveSpeed => _moveSpeed;
+
         private void Awake()
         {
             if (_body == null) _body = GetComponent<Rigidbody2D>();

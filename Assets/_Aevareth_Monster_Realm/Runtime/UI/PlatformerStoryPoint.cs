@@ -56,6 +56,7 @@ namespace Aevareth.UI
             _handled = true;
             if (_owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId))
             {
+                _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
             else if (_respawn != null) _respawn.ReturnToCheckpoint();
