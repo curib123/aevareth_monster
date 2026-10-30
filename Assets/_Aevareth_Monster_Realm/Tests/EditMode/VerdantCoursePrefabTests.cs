@@ -74,6 +74,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue, Is.Not.Null);
             var fields = new SerializedObject(controls);
             Assert.That(fields.FindProperty("_motor").objectReferenceValue, Is.EqualTo(motor));
+            Assert.That(fields.FindProperty("_presentation").objectReferenceValue, Is.EqualTo(controls.GetComponent<CanvasGroup>()));
+            Assert.That(controls.GetComponent<CanvasGroup>(), Is.Not.Null);
             foreach (string field in new[] { "_left", "_right", "_jump" })
                 Assert.That(fields.FindProperty(field).objectReferenceValue, Is.Not.Null);
             var respawn = prefab.GetComponentInChildren<PlatformerRespawn>(true);

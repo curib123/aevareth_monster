@@ -9,7 +9,10 @@ namespace Aevareth.UI
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private PlatformerMotor _motor;
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
+        [SerializeField] private CanvasGroup _presentation;
         private bool _focused = true, _blocked, _waitForKeyboardRelease;
+        private float _visibleAlpha;
+        private bool _visibleInteractable, _visibleRaycasts;
         private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
         public void BindOwner(WorldMapScreen owner) => _owner = owner;
 
@@ -22,7 +25,14 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            if (_presentation != null)
+            {
+                _visibleAlpha = _presentation.alpha;
+                _visibleInteractable = _presentation.interactable;
+                _visibleRaycasts = _presentation.blocksRaycasts;
+            }
             _blocked = Blocked;
+            ApplyModalState();
             if (_motor != null) _motor.SetInputEnabled(!_blocked);
             if (_jump != null) _jump.Pressed += Jump;
         }
@@ -32,6 +42,8 @@ namespace Aevareth.UI
             if (_jump != null) _jump.Pressed -= Jump;
             ClearButtons();
             if (_motor != null) _motor.SetInputEnabled(false);
+            _blocked = false;
+            ApplyModalState();
         }
 
         private void OnApplicationFocus(bool focused)
@@ -51,6 +63,7 @@ namespace Aevareth.UI
                 _blocked = blocked;
                 if (blocked) ClearButtons();
                 _motor.SetInputEnabled(!blocked);
+                ApplyModalState();
             }
             if (_blocked) return;
             var keyboard = Keyboard.current;
@@ -80,5 +93,13 @@ namespace Aevareth.UI
             _motor.RequestJump();
         }
         private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
+
+        private void ApplyModalState()
+        {
+            if (_presentation == null) return;
+            _presentation.alpha = _blocked ? 0f : _visibleAlpha;
+            _presentation.interactable = !_blocked && _visibleInteractable;
+            _presentation.blocksRaycasts = !_blocked && _visibleRaycasts;
+        }
     }
 }

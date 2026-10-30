@@ -203,6 +203,35 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
 
+        [MenuItem("Tools/Aevareth/Bind Verdant Modal Controls")]
+        public static void BindModalControls()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before binding modal controls.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before binding modal controls.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
+                if (controls == null || controls.GetComponent<CanvasGroup>() != null)
+                    throw new InvalidOperationException("The course controls are missing or already have a modal group.");
+                ConfigureModalControls(controls);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The modal controls could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void ConfigureModalControls(PlatformerTouchControls controls)
+        {
+            var group = controls.gameObject.AddComponent<CanvasGroup>();
+            var fields = new SerializedObject(controls);
+            fields.FindProperty("_presentation").objectReferenceValue = group;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void ConfigureRespawnControls(GameObject course)
         {
             var respawn = course.GetComponent<PlatformerRespawn>();
@@ -1043,6 +1072,7 @@ namespace Aevareth.Editor
             fields.FindProperty("_right").objectReferenceValue = right;
             fields.FindProperty("_jump").objectReferenceValue = jump;
             fields.ApplyModifiedPropertiesWithoutUndo();
+            ConfigureModalControls(safe.GetComponent<PlatformerTouchControls>());
         }
 
         private static PlatformerTouchButton Control(string name, string label, Transform parent, Sprite artwork, Vector2 anchor, Vector2 position)

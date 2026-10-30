@@ -6205,6 +6205,7 @@ GameObject:
   - component: {fileID: 6365120829628121610}
   - component: {fileID: 3006950496801891237}
   - component: {fileID: 7508718033454428314}
+  - component: {fileID: 3686397877325796105}
   m_Layer: 5
   m_Name: Safe Controls
   m_TagString: Untagged
@@ -6264,6 +6265,19 @@ MonoBehaviour:
   _left: {fileID: 3772580914344428018}
   _right: {fileID: 5175969363240409643}
   _jump: {fileID: 6273561401945960413}
+  _presentation: {fileID: 3686397877325796105}
+--- !u!225 &3686397877325796105
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4839976245777407085}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4850076432779318464
 GameObject:
   m_ObjectHideFlags: 0
