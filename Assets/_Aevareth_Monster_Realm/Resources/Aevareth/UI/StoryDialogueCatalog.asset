@@ -22488,8 +22488,8 @@ MonoBehaviour:
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
       Text: Open Journal to review your quests, camps and clues. Choose Visit for
-        directions to an available destination, then walk there. Unfinished adventures
-        remain unavailable on the Atlas.
+        directions to an available destination, then walk there. New realms appear
+        on the Atlas when unlocked; some are still being prepared.
   - Key: tutorial/3
     Lines:
     - Speaker: Lira
