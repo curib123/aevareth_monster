@@ -29,7 +29,8 @@ namespace Aevareth.Tests.EditMode
             BattleSkill move = BattleSkills.ForElement(MapElement.Water)[0];
             var battle = new BattleState(player, enemy, false, 0, 1, 1, null,
                 new MonsterStats(1000, 32, 0, 0f), new[] { move });
-            int expected = Math.Max(1, (32 * move.PowerPercent * Elements.EffectivenessPercent(move.Element, enemy.Element) + 5000) / 10000 - 5);
+            // 32 * 125% = 40, then 5 defence, then water vs fire is 75%.
+            const int expected = 26;
             Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(expected));
             battle.TryUseSkill(0);
             Assert.That(battle.LastPlayerDamage, Is.EqualTo(expected));

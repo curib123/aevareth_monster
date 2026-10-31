@@ -344,10 +344,11 @@ namespace Aevareth.Adventure
         {
             int power = skill != null ? Math.Max(0, skill.PowerPercent) : 100;
             int effectiveness = skill != null ? caster.Rules.Effectiveness(skill.Element, target.Element) : 100;
-            long raw = (long)Offence(caster) * power * effectiveness;
+            long raw = (long)Offence(caster) * power;
             long defence = Defence(target);
             if (skill != null && skill.Behavior == SkillBehavior.Piercing) defence /= 2;
-            long damage = Math.Max(caster.Rules.minimumDamage, (raw + 5000L) / 10000L - defence * caster.Rules.defencePercent/100L);
+            long damage = Math.Max(caster.Rules.minimumDamage, (raw + 50L) / 100L - defence * caster.Rules.defencePercent/100L);
+            damage = Math.Max(caster.Rules.minimumDamage, (damage * effectiveness + 50L) / 100L);
             if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
             if (critical) damage = (damage * caster.Rules.criticalPercent + 50L) / 100L;
             return Saturate(damage);

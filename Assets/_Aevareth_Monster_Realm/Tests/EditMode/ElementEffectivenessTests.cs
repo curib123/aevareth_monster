@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class ElementEffectivenessTests
+    {
+        // Rows and columns follow the stable serialized MapElement ordering.
+        private static readonly string[] Expected =
+        {
+            "NAANNADNDD",
+            "DNDAAANNND",
+            "DANANANNDD",
+            "NDDNADAANN",
+            "NDNDNDAAAN",
+            "DDDAANNANN",
+            "ANNDDNNDAA",
+            "NNNDDDANAA",
+            "ANANDNDDNA",
+            "AAANNNDDDN"
+        };
+
+        public static IEnumerable<TestCaseData> EveryMatchup()
+        {
+            foreach (MapElement attack in Elements.All)
+            foreach (MapElement defend in Elements.All)
+            {
+                char value = Expected[(int)attack][(int)defend];
+                yield return new TestCaseData(attack, defend, value == 'A' ? 150 : value == 'D' ? 75 : 100);
+            }
+        }
+
+        [TestCaseSource(nameof(EveryMatchup))]
+        public void MatchupUsesTheSpecifiedV1Percent(MapElement attacker, MapElement defender, int expected)
+        {
+            Assert.That(Elements.EffectivenessPercent(attacker, defender), Is.EqualTo(expected));
+        }
+
+        [TestCaseSource(nameof(EveryMatchup))]
+        public void EveryMatchupAffectsTheActualSkillDamage(MapElement attacker, MapElement defender, int expected)
+        {
+            var player = Monster(attacker);
+            var target = Monster(defender);
+            try
+            {
+                target.Defence = 10;
+                var move = BattleSkills.ForElement(attacker)[0];
+                var battle = new BattleState(player, target, false, 0, 1, 1, null,
+                    new MonsterStats(1000, 32, 0, 0f), new[] { move });
+                int damage = (35 * expected + 50) / 100;
+                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(damage));
+                Assert.That(battle.TryUseSkill(0), Is.True);
+                Assert.That(battle.LastPlayerDamage, Is.EqualTo(damage));
+            }
+            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(target); }
+        }
+
+        [Test]
+        public void ElementMultiplierAppliesAfterDefence()
+        {
+            var player = Monster(MapElement.Fire);
+            var target = Monster(MapElement.Water);
+            try
+            {
+                target.Defence = 10;
+                var move = BattleSkills.ForElement(MapElement.Fire)[0];
+                var battle = new BattleState(player, target, false, 0, 1, 1, null,
+                    new MonsterStats(1000, 32, 0, 0f), new[] { move });
+                // Base 32 * 125% - 10 * 50% = 35; fire vs water = 150%.
+                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(53));
+                Assert.That(battle.TryUseSkill(0), Is.True);
+                Assert.That(battle.LastPlayerDamage, Is.EqualTo(53));
+            }
+            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(target); }
+        }
+
+        [Test]
+        public void LegacyCheckpointUsesV1BeforeCriticalAndShieldAbsorption()
+        {
+            var player = Monster(MapElement.Fire);
+            var target = Monster(MapElement.Water);
+            try
+            {
+                target.Defence = 10;
+                var stats = new MonsterStats(1000, 32, 0, .5f);
+                var battle = new BattleState(player, target, false, 1, 1, 1, null, stats);
+                var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.NonPublic | BindingFlags.Instance);
+                var restore = typeof(BattleState).GetMethod("RestoreSnapshot", BindingFlags.NonPublic | BindingFlags.Static);
+                var saved = (BattleSnapshot)capture.Invoke(battle, null);
+                saved.rules.strongPercent = 125;
+                saved.enemy.shield = 25;
+                saved.enemy.shieldTurns = 2;
+                var loaded = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(saved));
+                Assert.That(loaded.rules.strongPercent, Is.EqualTo(125), "The legacy value remains readable in saved data.");
+                var resumed = (BattleState)restore.Invoke(null, new object[] { loaded, player, target, stats });
+                Assert.That(resumed.PreviewSkillDamage(0), Is.EqualTo(53), "Current v1 rules apply after resuming.");
+                Assert.That(resumed.TryUseSkill(0), Is.True);
+                Assert.That(resumed.LastPlayerCritical, Is.True);
+                Assert.That(resumed.LastPlayerShieldAbsorbed, Is.EqualTo(25));
+                Assert.That(resumed.LastPlayerDamage, Is.EqualTo(55), "53 becomes 80 on a critical hit before the shield absorbs 25.");
+                Assert.That(resumed.EnemyHpAfterPlayerAction, Is.EqualTo(945));
+            }
+            finally { Object.DestroyImmediate(player); Object.DestroyImmediate(target); }
+        }
+
+        [Test]
+        public void InvalidElementValuesAreRejected()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)(-1), MapElement.Fire));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)10));
+        }
+
+        [Test]
+        public void MissingDuplicateAndUnknownConfigurationIsRejected()
+        {
+            var parse = typeof(Elements).GetMethod("ParseEffectiveness", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.That(parse, Is.Not.Null);
+            var asset = Resources.Load<TextAsset>("Aevareth/Adventure/ElementEffectiveness");
+            Assert.That(asset, Is.Not.Null);
+            string json = asset.text;
+            string missingRows = "{\"system\":\"AevarethElementEffectiveness\",\"version\":1,\"advantagePercent\":150,\"disadvantagePercent\":75,\"neutralPercent\":100,\"elements\":[]}";
+            string[] malformed =
+            {
+                null,
+                missingRows,
+                json.Replace("\"element\":\"Fire\"", "\"element\":\"Land\""),
+                json.Replace("\"element\":\"Fire\"", "\"element\":\"Unknown\""),
+                json.Replace("[\"Fire\",\"Water\",\"Ice\"]", "[\"Fire\",\"Fire\",\"Ice\"]")
+            };
+            foreach (string value in malformed)
+            {
+                if (value != null && value != missingRows) Assert.That(value, Is.Not.EqualTo(json));
+                var error = Assert.Throws<TargetInvocationException>(() => parse.Invoke(null, new object[] { value }));
+                Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
+            }
+        }
+
+        private static MonsterDefinition Monster(MapElement element)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id = monster.DisplayName = element.ToString();
+            monster.Element = element; monster.MaxHp = 1000; monster.Attack = 32;
+            monster.Defence = monster.CritPercent = 0; monster.Passive = PassiveKind.None;
+            return monster;
+        }
+    }
+}

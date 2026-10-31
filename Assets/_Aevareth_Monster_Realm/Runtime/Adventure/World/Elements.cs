@@ -1,10 +1,29 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Aevareth.Adventure
 {
     public static class Elements
     {
+        private const string EffectivenessPath = "Aevareth/Adventure/ElementEffectiveness";
+        private static int[,] _effectiveness;
+
+        [Serializable]
+        private sealed class EffectivenessConfiguration
+        {
+            public string system;
+            public int version, advantagePercent, disadvantagePercent, neutralPercent;
+            public EffectivenessRow[] elements;
+        }
+
+        [Serializable]
+        private sealed class EffectivenessRow
+        {
+            public string element;
+            public string[] advantage, disadvantage, neutral;
+        }
+
         public static IReadOnlyList<MapElement> All { get; } = Array.AsReadOnly(new[]
         {
             MapElement.Grass, MapElement.Water, MapElement.Fire, MapElement.Air, MapElement.Electric,
@@ -15,28 +34,68 @@ namespace Aevareth.Adventure
         public static bool IsValid(MapElement element) => (int)element >= 0 && (int)element < All.Count;
         public static int EffectivenessPercent(MapElement attacker, MapElement defender)
         {
-            if (!IsValid(attacker) || !IsValid(defender)) throw new ArgumentOutOfRangeException(nameof(attacker));
-            var rules=GameBalance.Current;
-            if (attacker == defender) return rules.NeutralPercent;
-            return Strong(attacker, defender) ? rules.StrongPercent : Strong(defender, attacker) ? rules.WeakPercent : rules.NeutralPercent;
+            if (!IsValid(attacker)) throw new ArgumentOutOfRangeException(nameof(attacker));
+            if (!IsValid(defender)) throw new ArgumentOutOfRangeException(nameof(defender));
+            if (_effectiveness == null) _effectiveness = LoadEffectiveness();
+            return _effectiveness[(int)attacker, (int)defender];
         }
 
-        internal static bool Strong(MapElement a, MapElement d)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetEffectiveness() => _effectiveness = null;
+
+        private static int[,] LoadEffectiveness()
         {
-            switch (a)
+            TextAsset asset = Resources.Load<TextAsset>(EffectivenessPath);
+            if (asset == null) throw new InvalidOperationException("Missing elemental effectiveness configuration: " + EffectivenessPath);
+            return ParseEffectiveness(asset.text);
+        }
+
+        private static int[,] ParseEffectiveness(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) throw new InvalidOperationException("Missing elemental effectiveness configuration data.");
+            EffectivenessConfiguration config;
+            try { config = JsonUtility.FromJson<EffectivenessConfiguration>(text); }
+            catch (Exception error) { throw new InvalidOperationException("Invalid elemental effectiveness configuration.", error); }
+            if (config == null || config.system != "AevarethElementEffectiveness" || config.version != 1 ||
+                config.neutralPercent != 100 || config.advantagePercent <= 100 || config.advantagePercent > 200 ||
+                config.disadvantagePercent <= 0 || config.disadvantagePercent >= 100 ||
+                config.elements == null || config.elements.Length != All.Count)
+                throw new InvalidOperationException("Invalid elemental effectiveness configuration header.");
+
+            var table = new int[All.Count, All.Count];
+            var seenRows = new bool[All.Count];
+            foreach (var row in config.elements)
             {
-                case MapElement.Grass: return d == MapElement.Water || d == MapElement.Electric;
-                case MapElement.Water: return d == MapElement.Fire || d == MapElement.Poison;
-                case MapElement.Fire: return d == MapElement.Grass || d == MapElement.Ice;
-                case MapElement.Air: return d == MapElement.Grass || d == MapElement.Poison;
-                case MapElement.Electric: return d == MapElement.Water || d == MapElement.Air;
-                case MapElement.Ice: return d == MapElement.Air || d == MapElement.Psychic;
-                case MapElement.Light: return d == MapElement.Dark || d == MapElement.Ice;
-                case MapElement.Dark: return d == MapElement.Psychic || d == MapElement.Electric;
-                case MapElement.Poison: return d == MapElement.Light || d == MapElement.Dark;
-                case MapElement.Psychic: return d == MapElement.Poison || d == MapElement.Light;
-                default: return false;
+                if (row == null) throw new InvalidOperationException("Elemental effectiveness contains an empty row.");
+                int attacker = ElementIndex(row.element);
+                if (seenRows[attacker]) throw new InvalidOperationException("Duplicate elemental effectiveness row: " + row.element);
+                seenRows[attacker] = true;
+                var seenTargets = new bool[All.Count];
+                FillRow(table, attacker, seenTargets, row.advantage, 3, config.advantagePercent);
+                FillRow(table, attacker, seenTargets, row.disadvantage, 3, config.disadvantagePercent);
+                FillRow(table, attacker, seenTargets, row.neutral, 4, config.neutralPercent);
             }
+            return table;
+        }
+
+        private static void FillRow(int[,] table, int attacker, bool[] seenTargets, string[] targets, int count, int percent)
+        {
+            if (targets == null || targets.Length != count)
+                throw new InvalidOperationException("Elemental effectiveness has an incomplete matchup category.");
+            foreach (string name in targets)
+            {
+                int defender = ElementIndex(name);
+                if (seenTargets[defender]) throw new InvalidOperationException("Duplicate elemental matchup: " + name);
+                seenTargets[defender] = true;
+                table[attacker, defender] = percent;
+            }
+        }
+
+        private static int ElementIndex(string name)
+        {
+            foreach (MapElement element in All)
+                if (string.Equals(DisplayName(element), name, StringComparison.Ordinal)) return (int)element;
+            throw new InvalidOperationException("Unknown elemental effectiveness element: " + name);
         }
     }
 }

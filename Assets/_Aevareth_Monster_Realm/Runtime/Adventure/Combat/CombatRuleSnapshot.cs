@@ -2,7 +2,7 @@ using System;
 
 namespace Aevareth.Adventure
 {
-    /// <summary>Accepted encounters keep their damage/capture rules across tuning updates and reloads.</summary>
+    /// <summary>Accepted encounters keep their non-elemental damage and capture rules across reloads.</summary>
     [Serializable]
     public sealed class CombatRuleSnapshot
     {
@@ -16,7 +16,7 @@ namespace Aevareth.Adventure
             Finite(captureResistancePenalty)&&captureResistancePenalty>=0&&captureResistancePenalty<=1&&Finite(captureMinimum)&&Finite(captureMaximum)&&captureMinimum>0&&captureMaximum<1&&captureMaximum>=captureMinimum;
         private static bool Finite(double value)=>!double.IsNaN(value)&&!double.IsInfinity(value);
         internal CombatRuleSnapshot Copy()=>(CombatRuleSnapshot)MemberwiseClone();
-        internal int Effectiveness(MapElement attacker,MapElement defender)=>attacker==defender?100:Elements.Strong(attacker,defender)?strongPercent:Elements.Strong(defender,attacker)?weakPercent:100;
+        internal int Effectiveness(MapElement attacker,MapElement defender)=>Elements.EffectivenessPercent(attacker,defender);
         internal static CombatRuleSnapshot From(GameBalance rules)=>new CombatRuleSnapshot{strongPercent=rules.StrongPercent,weakPercent=rules.WeakPercent,criticalPercent=rules.CriticalPercent,defencePercent=rules.DamageDefencePercent,minimumDamage=rules.MinimumDamage,renewalMaxHpPercent=rules.RenewalMaxHpPercent,renewalMaximumHeal=rules.RenewalMaximumHeal,renewalDamagePercent=rules.RenewalDamagePercent,
             captureBase=rules.CaptureBase,captureHpBonus=rules.CaptureHpBonus,captureMatchMultiplier=rules.CaptureMatchMultiplier,captureRarityPenalty=rules.CaptureRarityPenalty,captureResistancePenalty=rules.CaptureResistancePenalty,captureMinimum=rules.CaptureMinimum,captureMaximum=rules.CaptureMaximum};
     }

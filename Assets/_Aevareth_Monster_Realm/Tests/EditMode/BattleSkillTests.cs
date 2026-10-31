@@ -95,16 +95,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastMessage, Does.Contain(battle.Skills[index].DisplayName));
         }
 
-        [TestCase(MapElement.Grass, MapElement.Water, 1.25f)]
-        [TestCase(MapElement.Water, MapElement.Fire, 1.25f)]
-        [TestCase(MapElement.Fire, MapElement.Grass, 1.25f)]
+        [TestCase(MapElement.Grass, MapElement.Water, 1.5f)]
+        [TestCase(MapElement.Water, MapElement.Fire, 0.75f)]
+        [TestCase(MapElement.Fire, MapElement.Grass, 0.75f)]
         [TestCase(MapElement.Water, MapElement.Grass, 0.75f)]
-        [TestCase(MapElement.Fire, MapElement.Water, 0.75f)]
-        [TestCase(MapElement.Grass, MapElement.Fire, 0.75f)]
-        [TestCase(MapElement.Air, MapElement.Poison, 1.25f)]
-        [TestCase(MapElement.Light, MapElement.Dark, 1.25f)]
-        [TestCase(MapElement.Psychic, MapElement.Light, 1.25f)]
-        [TestCase(MapElement.Grass, MapElement.Psychic, 1f)]
+        [TestCase(MapElement.Fire, MapElement.Water, 1.5f)]
+        [TestCase(MapElement.Grass, MapElement.Fire, 1.5f)]
+        [TestCase(MapElement.Air, MapElement.Poison, 1f)]
+        [TestCase(MapElement.Light, MapElement.Dark, 0.75f)]
+        [TestCase(MapElement.Psychic, MapElement.Light, 0.75f)]
+        [TestCase(MapElement.Grass, MapElement.Psychic, 0.75f)]
         [TestCase(MapElement.Water, MapElement.Water, 1f)]
         public void SkillsUseTheTenElementEffectivenessTable(MapElement player, MapElement enemy, float multiplier)
         {
@@ -164,7 +164,7 @@ namespace Aevareth.Tests.EditMode
             for (int i = 0; i < 10; i++)
             {
                 Assert.That(battle.CanUseSkill(0), Is.True);
-                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(13));
+                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(8));
                 Assert.That(battle.EnemyIntent, Is.EqualTo(intent));
             }
             Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
@@ -181,7 +181,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerHp, Is.EqualTo(1000));
             Assert.That(battle.LastEnemyActed, Is.False);
             Assert.That(battle.Victory, Is.True);
-            Assert.That(battle.LastMessage, Does.Contain("Super effective"));
+            Assert.That(battle.LastMessage, Does.Contain("Resisted"));
             AssertFinishedBattleRejectsActions(battle);
         }
 

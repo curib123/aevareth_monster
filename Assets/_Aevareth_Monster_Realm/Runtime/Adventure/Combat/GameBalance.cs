@@ -22,7 +22,9 @@ namespace Aevareth.Adventure
         public int HpGrowthPercent=4,AttackGrowthPercent=3;
         public float AllocationSoftCap=20,MaximumAllocationBonus=.65f,MaximumCriticalBonus=.20f;
         public float EnemyTrainingFraction=.85f;
-        public int StrongPercent=125,WeakPercent=75,NeutralPercent=100,CriticalPercent=150;
+        // Kept serialized for old assets and encounter snapshots; elemental rules are owned by ElementEffectiveness.json.
+        [HideInInspector] public int StrongPercent=125,WeakPercent=75,NeutralPercent=100;
+        public int CriticalPercent=150;
         public int DamageDefencePercent=50,MinimumDamage=1;
         public float TrainerExperienceMultiplier=1.5f,BossExperienceMultiplier=2.5f;
         public float BattleExperienceScale=.5f,QuestExperienceScale=.08f;
