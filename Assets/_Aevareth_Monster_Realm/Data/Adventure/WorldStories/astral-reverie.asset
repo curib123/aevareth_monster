@@ -1,0 +1,4255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3775a374d1eda9d45a49e5f6ae037bae, type: 3}
+  m_Name: astral-reverie
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.RealmWorldStory
+  WorldId: astral-reverie
+  Chapters:
+  - MapId: astral-reverie
+    Title: The Memory That Holds the Concord
+    Index: 9
+    MinHours: 9
+    MaxHours: 12
+    MainActivityIds:
+    - astral-reverie-main-1
+    - astral-reverie-act-vow-provenance-witness
+    - astral-reverie-act-vow-provenance-record
+    - astral-reverie-act-vow-provenance-approach
+    - astral-reverie-act-vow-provenance-mechanism
+    - astral-reverie-act-vow-provenance-dispute
+    - astral-reverie-act-vow-provenance-action
+    - astral-reverie-act-vow-provenance-balance
+    - astral-reverie-act-vow-provenance-extension-1
+    - astral-reverie-act-vow-provenance-extension-2
+    - astral-reverie-act-vow-provenance-extension-3
+    - astral-reverie-act-vow-provenance-extension-4
+    - astral-reverie-act-vow-provenance-extension-5
+    - astral-reverie-act-vow-provenance-extension-6
+    - astral-reverie-act-vow-provenance-extension-7
+    - astral-reverie-act-vow-provenance-extension-8
+    - astral-reverie-act-vow-provenance-extension-9
+    - astral-reverie-act-vow-provenance-conclusion
+    - astral-reverie-main-2
+    - astral-reverie-act-memory-refuge-witness
+    - astral-reverie-act-memory-refuge-record
+    - astral-reverie-act-memory-refuge-approach
+    - astral-reverie-act-memory-refuge-mechanism
+    - astral-reverie-act-memory-refuge-dispute
+    - astral-reverie-act-memory-refuge-action
+    - astral-reverie-act-memory-refuge-balance
+    - astral-reverie-act-memory-refuge-extension-1
+    - astral-reverie-act-memory-refuge-extension-2
+    - astral-reverie-act-memory-refuge-extension-3
+    - astral-reverie-act-memory-refuge-extension-4
+    - astral-reverie-act-memory-refuge-extension-5
+    - astral-reverie-act-memory-refuge-extension-6
+    - astral-reverie-act-memory-refuge-extension-7
+    - astral-reverie-act-memory-refuge-extension-8
+    - astral-reverie-act-memory-refuge-extension-9
+    - astral-reverie-act-memory-refuge-conclusion
+    - astral-reverie-main-3
+    - astral-reverie-act-assembly-neighbor-witness
+    - astral-reverie-act-assembly-neighbor-record
+    - astral-reverie-act-assembly-neighbor-approach
+    - astral-reverie-act-assembly-neighbor-mechanism
+    - astral-reverie-act-assembly-neighbor-dispute
+    - astral-reverie-act-assembly-neighbor-action
+    - astral-reverie-act-assembly-neighbor-balance
+    - astral-reverie-act-assembly-neighbor-extension-1
+    - astral-reverie-act-assembly-neighbor-extension-2
+    - astral-reverie-act-assembly-neighbor-extension-3
+    - astral-reverie-act-assembly-neighbor-extension-4
+    - astral-reverie-act-assembly-neighbor-extension-5
+    - astral-reverie-act-assembly-neighbor-extension-6
+    - astral-reverie-act-assembly-neighbor-extension-7
+    - astral-reverie-act-assembly-neighbor-extension-8
+    - astral-reverie-act-assembly-neighbor-extension-9
+    - astral-reverie-act-assembly-neighbor-conclusion
+    - astral-reverie-main-4
+    - astral-reverie-main-5
+  Activities:
+  - Id: astral-reverie-main-1
+    MapId: astral-reverie
+    NodeId: trail-keeper-path-brook-1
+    Title: 'The Memory That Holds the Concord: The Evidence'
+    Speaker: Selene
+    Prompt: Selene's library contains ten damaged memory tablets. Their shared margin
+      shows a root sheltering a wave, a hearth warming a bridge and nine promises
+      leaving an empty space for the tenth. The missing memory concerns who benefits
+      from a concord, not who commands it.
+    QuestId: astral-reverie-promise
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: record
+      Caption: Record the evidence
+      Response: 'You recover the margin rule: remember a promise, hear its neighbor,
+        then leave room for a new voice. The dream rooms move only when you choose
+        their order.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-1-record
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 900
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-main-2
+    MapId: astral-reverie
+    NodeId: trail-keeper-path-brook-2
+    Title: 'The Memory That Holds the Concord: The First Road'
+    Speaker: Selene
+    Prompt: The observatory preserves the keepers' public vows; the library preserves
+      the companions those vows protected. Choose which archive to enter first. Each
+      supplies a different witness for the final assembly.
+    QuestId: astral-reverie-promise
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-1
+    - adventure-complete-astral-reverie-act-vow-provenance-conclusion
+    Choices:
+    - Id: route-a
+      Caption: Study the keepers' observatory
+      Response: The observatory preserves a signed record of shared promises. It
+        will let the assembly test its leaders against their own words.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-2-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Enter the companions' memory library
+      Response: The memory library preserves the names of creatures sheltered by
+        those promises. Their testimony will let the assembly judge what the concord
+        actually changed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-2-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1030
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-main-3
+    MapId: astral-reverie
+    NodeId: trail-wild-meadow-path-bridge-1
+    Title: 'The Memory That Holds the Concord: The Mechanism'
+    Speaker: Selene
+    Prompt: 'Three dream doors bear promise, neighbor and empty seat. Which order
+      reconstructs the damaged margin without making the final room a throne?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-2
+    - adventure-complete-astral-reverie-act-memory-refuge-conclusion
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A throne closes the last room to another voice. The margin deliberately
+        leaves a place unfinished.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The neighbor answers a remembered promise. Start with what was given,
+        then listen to its consequence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A throne closes the last room to another voice. The margin deliberately
+        leaves a place unfinished. The neighbor answers a remembered promise. Start
+        with what was given, then listen to its consequence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Remember the promise, hear the neighbor, leave a seat
+      Response: The star bridges reconnect through the missing room. A memory of
+        the Concord's first assembly rises from the dream library.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-3-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1290
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-route-a
+    MapId: astral-reverie
+    NodeId: adv-route-a
+    Title: Study the keepers' observatory
+    Speaker: Selene
+    Prompt: The observatory preserves a signed record of shared promises. It will
+      let the assembly test its leaders against their own words. Investigate the
+      route's evidence here before returning to resolve the shared mechanism.
+    QuestId: astral-reverie-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-astral-reverie-main-2-route-a
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The observatory preserves a signed record of shared promises. It
+        will let the assembly test its leaders against their own words.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-route-a-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1015
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-route-b
+    MapId: astral-reverie
+    NodeId: adv-route-b
+    Title: Enter the companions' memory library
+    Speaker: Selene
+    Prompt: The memory library preserves the names of creatures sheltered by those
+      promises. Their testimony will let the assembly judge what the concord actually
+      changed. Investigate the route's evidence here before returning to resolve
+      the shared mechanism.
+    QuestId: astral-reverie-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-astral-reverie-main-2-route-b
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The memory library preserves the names of creatures sheltered by
+        those promises. Their testimony will let the assembly judge what the concord
+        actually changed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-route-b-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1015
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-main-4
+    MapId: astral-reverie
+    NodeId: trail-wild-canopy-lorekeeper-1
+    Title: 'The Memory That Holds the Concord: The Shared Resolution'
+    Speaker: Selene
+    Prompt: The assembly's memory tries to replace every imperfect voice with one
+      flawless ruler. Present the signed vows or the companions' testimony to show
+      why a living concord must permit disagreement.
+    QuestId: astral-reverie-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-3
+    - adventure-complete-astral-reverie-act-assembly-neighbor-conclusion
+    Choices:
+    - Id: route-a
+      Caption: 'Use the help from: Study the keepers'' observatory'
+      Response: The observatory preserves a signed record of shared promises. It
+        will let the assembly test its leaders against their own words. The second
+        community now receives the same care.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-main-2-route-a
+      - adventure-complete-astral-reverie-route-a
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-4-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Use the help from: Enter the companions'' memory library'
+      Response: The memory library preserves the names of creatures sheltered by
+        those promises. Their testimony will let the assembly judge what the concord
+        actually changed. The first community now shares its aid with its neighbor.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-main-2-route-b
+      - adventure-complete-astral-reverie-route-b
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-4-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1430
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-main-5
+    MapId: astral-reverie
+    NodeId: trail-wild-ruins-path-rise-1
+    Title: 'The Memory That Holds the Concord: The Last Promise'
+    Speaker: Selene
+    Prompt: 'The final orrery offers a single perfect star or ten imperfect lights
+      answering one another. The empty seat remains beside them. Which ending preserves
+      the journeys you witnessed?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-4
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: A single star erases the neighbors the margin asked you to hear.
+        The empty seat is part of the answer. The evidence remains in your journal.
+        Review the first promise and try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Ten answering lights and a place for another
+      Response: The missing memory becomes a promise the living can keep. Selene
+        opens the road to the final guardian, then the Concord Homecoming. Return
+        Home after that journey to hear its new epilogue.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-main-5-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A single star erases the neighbors the margin asked you to hear.
+        The empty seat is part of the answer.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The evidence remains in your journal. Review the first promise and
+        try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 1710
+    Rewards:
+    - ItemId: prism-psychic
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-camp-wild-meadow
+    MapId: astral-reverie
+    NodeId: trail-path-brook-wild-meadow-1
+    Title: Shelter before wild meadow
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-wild-meadow-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-camp-wild-canopy
+    MapId: astral-reverie
+    NodeId: trail-path-bridge-wild-canopy-1
+    Title: Shelter before wild canopy
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-wild-canopy-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-camp-wild-ruins
+    MapId: astral-reverie
+    NodeId: trail-lorekeeper-wild-ruins-4
+    Title: Shelter before wild ruins
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-wild-ruins-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-camp-sentinel
+    MapId: astral-reverie
+    NodeId: trail-path-rise-sentinel-1
+    Title: Shelter before sentinel
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-sentinel-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-camp-guardian
+    MapId: astral-reverie
+    NodeId: trail-shrine-guardian-1
+    Title: Shelter before guardian
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-guardian-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-camp-sparring
+    MapId: astral-reverie
+    NodeId: adv-camp-sparring
+    Title: Shelter before sparring
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-camp-sparring-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-keepers-history-evidence
+    MapId: astral-reverie
+    NodeId: adv-keepers-history-evidence
+    Title: 'The Vows and Their Witnesses: Evidence'
+    Speaker: Selene
+    Prompt: Ten public vows fill the observatory, but several have no witness notes.
+      A companion's margin describes the refuge each vow actually changed.
+    QuestId: astral-reverie-keepers-history
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: Ten public vows fill the observatory, but several have no witness
+        notes. A companion's margin describes the refuge each vow actually changed.
+        This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-keepers-history-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-keepers-history-mechanism
+    MapId: astral-reverie
+    NodeId: adv-keepers-history-mechanism
+    Title: 'The Vows and Their Witnesses: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'What makes the history testable beyond its keepers'' claims?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-keepers-history
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-keepers-history-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A promise can be remembered honestly only when its consequences can
+        also be heard. Compare the recorded observation with the claim. You may review
+        the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Join each vow to its companion witness
+      Response: Join each vow to its companion witness. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-keepers-history-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A promise can be remembered honestly only when its consequences can
+        also be heard.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-keepers-history-resolution
+    MapId: astral-reverie
+    NodeId: adv-keepers-history-resolution
+    Title: 'The Vows and Their Witnesses: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Create a paired archive of vows
+      and witnesses with room for disagreement.
+
+
+      Let each realm keep its original
+      vow and circulate the companion testimonies among them.'
+    QuestId: astral-reverie-keepers-history
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-keepers-history-mechanism
+    Choices:
+    - Id: community
+      Caption: Create a paired archive of vows and witnesses with room for disagreement.
+      Response: Create a paired archive of vows and witnesses with room for disagreement.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-keepers-history-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Let each realm keep its original vow and circulate the companion testimonies
+        among them.
+      Response: Let each realm keep its original vow and circulate the companion
+        testimonies among them.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-keepers-history-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-companion-memory-evidence
+    MapId: astral-reverie
+    NodeId: adv-companion-memory-evidence
+    Title: 'The Companion Outside the Dream: Evidence'
+    Speaker: Selene
+    Prompt: A frightened companion appears outside every memory room. In each room
+      an empty place bears the same small paw mark.
+    QuestId: astral-reverie-companion-memory
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A frightened companion appears outside every memory room. In each
+        room an empty place bears the same small paw mark. This observation is now
+        recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-companion-memory-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-companion-memory-mechanism
+    MapId: astral-reverie
+    NodeId: adv-companion-memory-mechanism
+    Title: 'The Companion Outside the Dream: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'Which change lets the companion enter without rewriting its past?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-companion-memory
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-companion-memory-evidence
+    Choices:
+    - Id: solve
+      Caption: Open the places already marked for it
+      Response: Open the places already marked for it. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-companion-memory-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The repeated paw mark is an invitation left unfinished, not evidence
+        that the companion belongs nowhere.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The repeated paw mark is an invitation left unfinished, not evidence
+        that the companion belongs nowhere. Compare the recorded observation with
+        the claim. You may review the evidence and try again without losing an item
+        or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-companion-memory-resolution
+    MapId: astral-reverie
+    NodeId: adv-companion-memory-resolution
+    Title: 'The Companion Outside the Dream: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Invite it to choose its first memory
+      room and keep the remaining doors open.
+
+
+      Build a quiet shared room between
+      the memories so it can enter at its own pace.'
+    QuestId: astral-reverie-companion-memory
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-companion-memory-mechanism
+    Choices:
+    - Id: community
+      Caption: Invite it to choose its first memory room and keep the remaining doors
+        open.
+      Response: Invite it to choose its first memory room and keep the remaining
+        doors open.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-companion-memory-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Build a quiet shared room between the memories so it can enter at
+        its own pace.
+      Response: Build a quiet shared room between the memories so it can enter at
+        its own pace.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-companion-memory-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-contradictory-archive-evidence
+    MapId: astral-reverie
+    NodeId: adv-contradictory-archive-evidence
+    Title: 'Two True Accounts: Evidence'
+    Speaker: Selene
+    Prompt: One archive says the bridge was saved by a keeper; another credits the
+      workers. Their dated sketches show the keeper holding a signal while workers
+      repaired the span.
+    QuestId: astral-reverie-contradictory-archive
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: One archive says the bridge was saved by a keeper; another credits
+        the workers. Their dated sketches show the keeper holding a signal while
+        workers repaired the span. This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-contradictory-archive-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-contradictory-archive-mechanism
+    MapId: astral-reverie
+    NodeId: adv-contradictory-archive-mechanism
+    Title: 'Two True Accounts: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'Which conclusion preserves both pieces of evidence?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: astral-reverie-contradictory-archive
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-contradictory-archive-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Conflicting credit is not proof that one account is false. Compare
+        the actions shown in both sketches. Compare the recorded observation with
+        the claim. You may review the evidence and try again without losing an item
+        or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The signal and repairs were both necessary
+      Response: The signal and repairs were both necessary. The evidence supports
+        this route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-contradictory-archive-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Conflicting credit is not proof that one account is false. Compare
+        the actions shown in both sketches.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-contradictory-archive-resolution
+    MapId: astral-reverie
+    NodeId: adv-contradictory-archive-resolution
+    Title: 'Two True Accounts: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Publish the two accounts beside
+      a shared chronology rather than naming one sole hero.
+
+
+      Invite the descendants
+      to annotate a new account while preserving both originals.'
+    QuestId: astral-reverie-contradictory-archive
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-contradictory-archive-mechanism
+    Choices:
+    - Id: community
+      Caption: Publish the two accounts beside a shared chronology rather than naming
+        one sole hero.
+      Response: Publish the two accounts beside a shared chronology rather than naming
+        one sole hero.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-contradictory-archive-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Invite the descendants to annotate a new account while preserving
+        both originals.
+      Response: Invite the descendants to annotate a new account while preserving
+        both originals.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-contradictory-archive-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-dream-sequence-evidence
+    MapId: astral-reverie
+    NodeId: adv-dream-sequence-evidence
+    Title: 'Rooms That Remember Forward: Evidence'
+    Speaker: Selene
+    Prompt: Three dream rooms display a gift, its consequence and the person who
+      offered it. A note warns that the memory was rearranged to make the consequence
+      look like the cause.
+    QuestId: astral-reverie-dream-sequence
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: Three dream rooms display a gift, its consequence and the person
+        who offered it. A note warns that the memory was rearranged to make the consequence
+        look like the cause. This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-dream-sequence-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-dream-sequence-mechanism
+    MapId: astral-reverie
+    NodeId: adv-dream-sequence-mechanism
+    Title: 'Rooms That Remember Forward: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'Which order restores the causal memory?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-dream-sequence
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-dream-sequence-evidence
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A consequence can explain why a gift mattered; it cannot be the act
+        that came before it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A consequence can explain why a gift mattered; it cannot be the act
+        that came before it. Compare the recorded observation with the claim. You
+        may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Giver, gift, then consequence
+      Response: Giver, gift, then consequence. The evidence supports this route;
+        the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-dream-sequence-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-dream-sequence-resolution
+    MapId: astral-reverie
+    NodeId: adv-dream-sequence-resolution
+    Title: 'Rooms That Remember Forward: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the sequence and leave the
+      rearranged notes as evidence of the dream''s distortion.
+
+
+      Keep both
+      sequences accessible with a clear explanation so visitors can test the difference.'
+    QuestId: astral-reverie-dream-sequence
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-dream-sequence-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the sequence and leave the rearranged notes as evidence of
+        the dream's distortion.
+      Response: Restore the sequence and leave the rearranged notes as evidence of
+        the dream's distortion.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-dream-sequence-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Keep both sequences accessible with a clear explanation so visitors
+        can test the difference.
+      Response: Keep both sequences accessible with a clear explanation so visitors
+        can test the difference.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-dream-sequence-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-unwritten-letter-evidence
+    MapId: astral-reverie
+    NodeId: adv-unwritten-letter-evidence
+    Title: 'The Letter Selene Never Sent: Evidence'
+    Speaker: Selene
+    Prompt: An unsent letter asks the other keepers for help. Its erased ending claims
+      that asking would make Selene unworthy of the final sigil.
+    QuestId: astral-reverie-unwritten-letter
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: An unsent letter asks the other keepers for help. Its erased ending
+        claims that asking would make Selene unworthy of the final sigil. This observation
+        is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-unwritten-letter-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-unwritten-letter-mechanism
+    MapId: astral-reverie
+    NodeId: adv-unwritten-letter-mechanism
+    Title: 'The Letter Selene Never Sent: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'Which ending fits the ten realms'' shared promises?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: astral-reverie-unwritten-letter
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-unwritten-letter-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The concord was built by answering neighbors. Solitude is not a test
+        of worth written in its vows. Compare the recorded observation with the claim.
+        You may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Ask the neighboring keepers for help
+      Response: Ask the neighboring keepers for help. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-unwritten-letter-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The concord was built by answering neighbors. Solitude is not a test
+        of worth written in its vows.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-unwritten-letter-resolution
+    MapId: astral-reverie
+    NodeId: adv-unwritten-letter-resolution
+    Title: 'The Letter Selene Never Sent: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Help Selene send the letter with
+      the erased ending preserved honestly.
+
+
+      Invite the keepers to a conversation
+      and let Selene decide which words remain private.'
+    QuestId: astral-reverie-unwritten-letter
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-unwritten-letter-mechanism
+    Choices:
+    - Id: community
+      Caption: Help Selene send the letter with the erased ending preserved honestly.
+      Response: Help Selene send the letter with the erased ending preserved honestly.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-unwritten-letter-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Invite the keepers to a conversation and let Selene decide which words
+        remain private.
+      Response: Invite the keepers to a conversation and let Selene decide which
+        words remain private.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-unwritten-letter-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-star-cartographer-evidence
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-evidence
+    Title: 'The Star Missing from the Chart: Evidence'
+    Speaker: Selene
+    Prompt: A perfect star chart leaves no space for a newly discovered light. The
+      cartographer's older transparent sheet has open margins and corrections.
+    QuestId: astral-reverie-star-cartographer
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A perfect star chart leaves no space for a newly discovered light.
+        The cartographer's older transparent sheet has open margins and corrections.
+        This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-cartographer-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-cartographer-mechanism
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-mechanism
+    Title: 'The Star Missing from the Chart: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'Which chart can record a discovery without erasing an existing star?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-star-cartographer
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-cartographer-evidence
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Perfect completeness is the defect here. The open margin permits
+        another true observation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Perfect completeness is the defect here. The open margin permits
+        another true observation. Compare the recorded observation with the claim.
+        You may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The older chart with open margins
+      Response: The older chart with open margins. The evidence supports this route;
+        the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-cartographer-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-cartographer-resolution
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-resolution
+    Title: 'The Star Missing from the Chart: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the open-margin chart and
+      name its new star for the first observer.
+
+
+      Keep the perfect chart as
+      a historical model and build a new shared observation layer.'
+    QuestId: astral-reverie-star-cartographer
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-cartographer-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the open-margin chart and name its new star for the first
+        observer.
+      Response: Restore the open-margin chart and name its new star for the first
+        observer.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-cartographer-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Keep the perfect chart as a historical model and build a new shared
+        observation layer.
+      Response: Keep the perfect chart as a historical model and build a new shared
+        observation layer.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-cartographer-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-assembly-seat-evidence
+    MapId: astral-reverie
+    NodeId: adv-assembly-seat-evidence
+    Title: 'The Eleventh Seat: Evidence'
+    Speaker: Selene
+    Prompt: 'The final assembly has ten sigil chairs and an empty plain seat. An
+      inscription beneath the plain seat reads: for the one our present promises
+      have not yet heard.'
+    QuestId: astral-reverie-assembly-seat
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: 'The final assembly has ten sigil chairs and an empty plain seat.
+        An inscription beneath the plain seat reads: for the one our present promises
+        have not yet heard. This observation is now recorded for the investigation.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-assembly-seat-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-assembly-seat-mechanism
+    MapId: astral-reverie
+    NodeId: adv-assembly-seat-mechanism
+    Title: 'The Eleventh Seat: Test the Evidence'
+    Speaker: Selene
+    Prompt: 'What should the assembly do with the plain seat?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-assembly-seat
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-assembly-seat-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The seat is not a missing throne to fill with the strongest keeper.
+        Its inscription names a future voice. Compare the recorded observation with
+        the claim. You may review the evidence and try again without losing an item
+        or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep it open for an unheard traveler
+      Response: Keep it open for an unheard traveler. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-assembly-seat-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The seat is not a missing throne to fill with the strongest keeper.
+        Its inscription names a future voice.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 735
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-assembly-seat-resolution
+    MapId: astral-reverie
+    NodeId: adv-assembly-seat-resolution
+    Title: 'The Eleventh Seat: Your Resolution'
+    Speaker: Selene
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Leave the seat open and record an
+      invitation in every realm''s journal.
+
+
+      Give the seat to a rotating witness
+      while preserving another open place beside the circle.'
+    QuestId: astral-reverie-assembly-seat
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-assembly-seat-mechanism
+    Choices:
+    - Id: community
+      Caption: Leave the seat open and record an invitation in every realm's journal.
+      Response: Leave the seat open and record an invitation in every realm's journal.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-assembly-seat-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Give the seat to a rotating witness while preserving another open
+        place beside the circle.
+      Response: Give the seat to a rotating witness while preserving another open
+        place beside the circle.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-assembly-seat-resolution-custodians
+      Correct: 1
+    RewardCoins: 135
+    RewardExperience: 920
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-legendary-trace
+    MapId: astral-reverie
+    NodeId: adv-legendary-trace
+    Title: A New Trace in Astral Reverie
+    Speaker: Selene
+    Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
+      of The Memory That Holds the Concord. Trace the promise your journey restored,
+      or inspect the keeper's surviving records if this road predates your new journal.
+    QuestId: astral-reverie-legendary-investigation
+    Kind: 0
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: route-a
+      Caption: 'Revisit: Study the keepers'' observatory'
+      Response: The observatory preserves a signed record of shared promises. It
+        will let the assembly test its leaders against their own words. The hidden
+        guardian recognizes the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-main-2-route-a
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-trace-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Revisit: Enter the companions'' memory library'
+      Response: The memory library preserves the names of creatures sheltered by
+        those promises. Their testimony will let the assembly judge what the concord
+        actually changed. The hidden guardian recognizes the care recorded on that
+        road.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-main-2-route-b
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-trace-route-b
+      Correct: 1
+    - Id: records
+      Caption: Compare the keeper's surviving records
+      Response: 'You recover the margin rule: remember a promise, hear its neighbor,
+        then leave room for a new voice. The dream rooms move only when you choose
+        their order. The keeper identifies the hidden guardian''s refuge without
+        inventing choices you never made.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-trace-records
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1060
+    Rewards: []
+    Postgame: 1
+  - Id: astral-reverie-legendary-invitation
+    MapId: astral-reverie
+    NodeId: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Speaker: Selene
+    Prompt: 'The final orrery offers a single perfect star or ten imperfect lights
+      answering one another. The empty seat remains beside them. Which ending preserves
+      the journeys you witnessed?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-legendary-investigation
+    Kind: 1
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-astral-reverie-legendary-trace
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A single star erases the neighbors the margin asked you to hear.
+        The empty seat is part of the answer.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The guardian responds to the realm's promise, not possession of a
+        rare object. Review the trace and try another invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A single star erases the neighbors the margin asked you to hear.
+        The empty seat is part of the answer. The guardian responds to the realm's
+        promise, not possession of a rare object. Review the trace and try another
+        invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Ten answering lights and a place for another
+      Response: The hidden guardian accepts the invitation. Its refuge is now discoverable.
+        Any Prism can succeed; lowering HP and choosing an effective element improve
+        the visible chance.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-invitation-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1200
+    Rewards: []
+    Postgame: 1
+  - Id: astral-reverie-legendary-resolution
+    MapId: astral-reverie
+    NodeId: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Speaker: Selene
+    Prompt: The hidden guardian has accepted a bond. Record what its investigation
+      taught the realm; its existing species identity and every previously trained
+      companion remain intact.
+    QuestId: astral-reverie-legendary-investigation
+    Kind: 5
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-astral-reverie-legendary
+    Choices:
+    - Id: record
+      Caption: Record the guardian's place in the concord
+      Response: Astral Reverie adds a living witness to its restored promise. The
+        guardian's refuge remains part of the realm, not a prize removed from its
+        history.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-resolution-record
+      Correct: 1
+    RewardCoins: 180
+    RewardExperience: 1390
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 1
+  - Id: astral-reverie-champion-camp
+    MapId: astral-reverie
+    NodeId: adv-champion-camp
+    Title: Champion's Rest
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-champion-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: astral-reverie-elite-camp
+    MapId: astral-reverie
+    NodeId: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-elite-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: astral-reverie-legendary-camp
+    MapId: astral-reverie
+    NodeId: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-legendary-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-10-camp
+    MapId: astral-reverie
+    NodeId: adv-concord-tower-10-camp
+    Title: Tower 10 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-10-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-20-camp
+    MapId: astral-reverie
+    NodeId: adv-concord-tower-20-camp
+    Title: Tower 20 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-20-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-superboss-camp
+    MapId: astral-reverie
+    NodeId: adv-concord-superboss-camp
+    Title: The Open Seat Shelter
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-superboss-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: astral-reverie-act-vow-provenance-witness
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-witness
+    Title: 'Act I: The Observatory''s Perfect Account: Hear the Witness'
+    Speaker: Selene
+    Prompt: The observatory's history credits a single keeper with every restored
+      road. Ten neighboring archives preserve gifts, repairs and rescued companions
+      that the perfect account leaves outside its frame.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-1
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The observatory's history credits a single keeper with every restored
+        road. Ten neighboring archives preserve gifts, repairs and rescued companions
+        that the perfect account leaves outside its frame. The testimony is recorded
+        with its source; compare it with the independent record before deciding the
+        case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 525
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-record
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-record
+    Title: 'Act I: The Observatory''s Perfect Account: Inspect the Independent Record'
+    Speaker: Selene
+    Prompt: The archivist's key requires a claim, its independent witness and the
+      consequence that witness can inspect. A copied keeper's speech is not an independent
+      source, even when another library stores it.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The archivist's key requires a claim, its independent witness and
+        the consequence that witness can inspect. A copied keeper's speech is not
+        an independent source, even when another library stores it. Its symbols and
+        conditions remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-approach
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-approach
+    Title: 'Act I: The Observatory''s Perfect Account: Choose Your Investigation'
+    Speaker: Selene
+    Prompt: 'The observatory''s history credits a single keeper with every restored
+      road. Ten neighboring archives preserve gifts, repairs and rescued companions
+      that the perfect account leaves outside its frame.
+
+
+      Two approaches can
+      establish what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-record
+    Choices:
+    - Id: route-a
+      Caption: Compare the neighboring archives
+      Response: The neighboring records preserve distinct people, dates and repaired
+        places. Their differences make them useful witnesses rather than errors to
+        smooth into one voice.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Inspect the perfect account's source marks
+      Response: The source marks lead several confident claims back to the same copied
+        speech. You preserve the chain so repeated copies cannot masquerade as separate
+        testimony.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 655
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-mechanism
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-mechanism
+    Title: 'Act I: The Observatory''s Perfect Account: Restore the Working Mechanism'
+    Speaker: Selene
+    Prompt: 'The observatory panel offers a claim, a copied speech and an independent
+      repair record. Use the archivist''s key to build evidence for the road''s actual
+      consequence.
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-approach
+    Choices:
+    - Id: reverse
+      Caption: Count two copied keeper speeches as independent witnesses
+      Response: Two copies of one speech are one source. The repaired place and its
+        independent witness can test what the claim means.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Accept the claim without checking a consequence beyond the observatory
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Two copies of one speech are one source. The repaired place and its
+        independent witness can test what the claim means. The independent record
+        remains available. Its rule must fit the witness's actual conditions; forcing
+        the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Pair the claim with an independent witness and inspectable consequence
+      Response: Pair the claim with an independent witness and inspectable consequence.
+        The mechanism now follows the recorded condition; a keeper's practical trial
+        can test that it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 720
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-dispute
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-dispute
+    Title: 'Act I: The Observatory''s Perfect Account: Test the Contradiction'
+    Speaker: Selene
+    Prompt: 'The perfect account dismisses disagreement as damage to the concord.
+      The neighboring archives instead disagree about credit while agreeing on the
+      gifts and repairs that made the road usable.
+
+
+      A wrong arrangement is
+      safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-mechanism
+    - adventure-complete-astral-reverie-act-vow-provenance-trial-a
+    Choices:
+    - Id: solve
+      Caption: Different credit can coexist with corroborated shared work
+      Response: Different credit can coexist with corroborated shared work. The hearing
+        must now respond to what the evidence establishes instead of repeating the
+        original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A living history can preserve disagreement while testing concrete
+        events. The concord does not require one flattering author.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A living history can preserve disagreement while testing concrete
+        events. The concord does not require one flattering author. Compare the original
+        witness with the independent record, not merely the most confident accusation.
+        Both are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 785
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-action
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-action
+    Title: 'Act I: The Observatory''s Perfect Account: Act on the Finding'
+    Speaker: Selene
+    Prompt: 'The perfect account dismisses disagreement as damage to the concord.
+      The neighboring archives instead disagree about credit while agreeing on the
+      gifts and repairs that made the road usable.
+
+
+      The finding is recorded:
+      Different credit can coexist with corroborated shared work. Use the assistance
+      established on your chosen investigation route; an unrelated title or a stronger
+      companion cannot replace that evidence.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Compare the neighboring archives'
+      Response: The neighboring records preserve distinct people, dates and repaired
+        places. Their differences make them useful witnesses rather than errors to
+        smooth into one voice. You put that evidence to work while preserving the
+        other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-approach-route-a
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Inspect the perfect account''s source
+        marks'
+      Response: The source marks lead several confident claims back to the same copied
+        speech. You preserve the chain so repeated copies cannot masquerade as separate
+        testimony. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-approach-route-b
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 850
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-balance
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-balance
+    Title: 'Act I: The Observatory''s Perfect Account: Protect the Next Traveler'
+    Speaker: Selene
+    Prompt: 'The account can add witnesses but proposes deleting the old single-keeper
+      version. Which archive arrangement preserves how the correction was made?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-action
+    Choices:
+    - Id: solve
+      Caption: Keep the old claim beside its sources and the corrected account
+      Response: Keep the old claim beside its sources and the corrected account.
+        The practical protection remains in place after the first success; a second
+        keeper can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Correction is inspectable only when its earlier claim and supporting
+        evidence remain available. A cleaner story can hide the method.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Correction is inspectable only when its earlier claim and supporting
+        evidence remain available. A cleaner story can hide the method. Return to
+        the independent record's full conditions. A repaired opening is incomplete
+        if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 915
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-1
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-1
+    Title: 'Act I: The Observatory''s Perfect Account: The Overlooked Margin'
+    Speaker: Selene
+    Prompt: A companion's margin names the shelter opened by the road rather than
+      the keeper who celebrated it. Its perspective tests what changed for the people
+      the concord meant to serve. This independent margin changes how the act's first
+      conclusion must be preserved; inspect it before the final hearing.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-balance
+    - adventure-complete-astral-reverie-act-vow-provenance-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A companion''s margin names the shelter opened by the road rather
+        than the keeper who celebrated it. Its perspective tests what changed for
+        the people the concord meant to serve. Its practical requirement is recorded:
+        Include the sheltered companion as a witness to consequence.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 455
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-2
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-2
+    Title: 'Act I: The Observatory''s Perfect Account: Read the Margin''s Requirement'
+    Speaker: Selene
+    Prompt: 'A companion''s margin names the shelter opened by the road rather than
+      the keeper who celebrated it. Its perspective tests what changed for the people
+      the concord meant to serve. Which requirement follows from the margin you inspected
+      at the previous location?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-1
+    Choices:
+    - Id: solve
+      Caption: Include the sheltered companion as a witness to consequence
+      Response: Include the sheltered companion as a witness to consequence. The
+        overlooked evidence now has a working place in the plan, rather than a decorative
+        mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Two copies of one speech are one source. The repaired place and its
+        independent witness can test what the claim means.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. Two copies of one
+        speech are one source. The repaired place and its independent witness can
+        test what the claim means.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-3
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-3
+    Title: 'Act I: The Observatory''s Perfect Account: Who Can Verify the Correction?'
+    Speaker: Selene
+    Prompt: Two archive copies use identical ink damage and the same missing line
+      despite claiming different witnesses. A separate repair slate preserves the
+      line and a distinct author mark. Choose whether the affected witnesses or paired
+      independent keepers should present this new inspection; preserve its specific
+      result for the next mechanism.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: Different credit can coexist with corroborated shared work. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Include the sheltered companion as a witness to consequence. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 530
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-4
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-4
+    Title: 'Independent Inspection: vow provenance'
+    Speaker: Selene
+    Prompt: 'Which sources can independently corroborate the missing event?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-3
+    Choices:
+    - Id: force
+      Caption: Discard the repair slate because its wording differs
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Shared damage exposes a common copying source. Independence comes
+        from provenance, not the number of shelves. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The shared-copy chain and the distinct repair slate
+      Response: The shared-copy chain and the distinct repair slate. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Count the two damaged copies as two independent witnesses
+      Response: Shared damage exposes a common copying source. Independence comes
+        from provenance, not the number of shelves.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 605
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-5
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-5
+    Title: 'Act I: The Observatory''s Perfect Account: Care During the Repair'
+    Speaker: Selene
+    Prompt: A repaired road is documented on a bright-day survey, while the neighboring
+      archive records a return path hidden at dusk. The source key requires the conditions
+      of an observation to remain attached to it. People still need care while this
+      newly observed condition is corrected. Choose a temporary supervised arrangement
+      or a clearly marked alternate refuge, preserving the inspection result for
+      the next test.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: Keep the old claim beside its sources and the corrected account.
+        Shared witnesses keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Include the sheltered companion as a witness to consequence. The
+        alternate refuge keeps the affected people safe while independent keepers
+        verify the final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-6
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-6
+    Title: 'Independent Inspection: vow provenance'
+    Speaker: Selene
+    Prompt: 'Which account can establish the road''s usability without pretending
+      one condition covers every journey?
+
+
+      A wrong arrangement is safe to
+      reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-5
+    Choices:
+    - Id: solve
+      Caption: Preserve both surveys with their light conditions and inspect the
+        return path
+      Response: Preserve both surveys with their light conditions and inspect the
+        return path. The new inspection now has a tested consequence in the repair,
+        and its result remains available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-6-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Use the bright survey to dismiss the dusk account
+      Response: Different conditions can explain different observations. The account
+        must retain those conditions before making a broader claim.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Treat any difference as proof both witnesses lied
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Different conditions can explain different observations. The account
+        must retain those conditions before making a broader claim. The specific
+        inspection was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 625
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-7
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-7
+    Title: 'Act I: The Observatory''s Perfect Account: Preserve an Honest Disagreement'
+    Speaker: Selene
+    Prompt: A traveler confirms that a road opened but says its refuge still refuses
+      newcomers. The perfect account had treated road access and refuge access as
+      the same consequence. The corrected hearing must preserve this additional evidence
+      without hiding the earlier disagreement. Choose a paired account or an annotated
+      original and keep the new inspection result available for independent review.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-6
+    Choices:
+    - Id: paired
+      Caption: Keep the objection beside its independent answer
+      Response: Different credit can coexist with corroborated shared work. Both
+        positions remain visible, with the evidence that distinguishes them.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-7-paired
+      Correct: 1
+    - Id: annotated
+      Caption: Annotate the original claim with its sources and correction
+      Response: Include the sheltered companion as a witness to consequence. The
+        original survives with a traceable explanation of what its evidence did and
+        did not establish.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-7-annotated
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-8
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-8
+    Title: 'Independent Inspection: vow provenance'
+    Speaker: Selene
+    Prompt: 'Which correction keeps the two claims testable?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-7
+    Choices:
+    - Id: force
+      Caption: Delete the traveler's reply because the road exists
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Related outcomes are not identical. The traveler confirms one change
+        while supplying evidence about another. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Record opened travel and disputed refuge access separately
+      Response: Record opened travel and disputed refuge access separately. The new
+        inspection now has a tested consequence in the repair, and its result remains
+        available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-8-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Use the open road to declare the refuge welcoming
+      Response: Related outcomes are not identical. The traveler confirms one change
+        while supplying evidence about another.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 645
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-extension-9
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-extension-9
+    Title: 'Act I: The Observatory''s Perfect Account: Return to the Affected Neighbor'
+    Speaker: Selene
+    Prompt: A companion's margin names the shelter opened by the road rather than
+      the keeper who celebrated it. Its perspective tests what changed for the people
+      the concord meant to serve. Before the final assembly, return the tested finding
+      to the people it affects. Decide whether their reply belongs in a public addendum
+      or an independently held copy; neither may be mistaken for automatic agreement.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-8
+    Choices:
+    - Id: addendum
+      Caption: Preserve the neighbor's reply as a public addendum
+      Response: Different credit can coexist with corroborated shared work. The public
+        addendum records what changed and what the neighbor still questions.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-9-addendum
+      Correct: 1
+    - Id: copy
+      Caption: Let the neighbor retain an independently held reply
+      Response: Include the sheltered companion as a witness to consequence. The
+        neighbor keeps a reply that can be compared with the assembly's copy rather
+        than overwritten by it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-extension-9-copy
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 580
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-conclusion
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-conclusion
+    Title: 'Act I: The Observatory''s Perfect Account: The Lasting Resolution'
+    Speaker: Selene
+    Prompt: The observatory can remember shared work without demanding a perfect
+      story. Decide whether each realm should annotate the common account or hold
+      a paired account beside its independent local witnesses. The mechanism, witness,
+      contradiction and ongoing protection are all recorded; choose who will carry
+      that work after your party leaves.
+    QuestId: astral-reverie-act-vow-provenance
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-extension-9
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: Different credit can coexist with corroborated shared work. Keep
+        the old claim beside its sources and the corrected account. The community
+        preserves the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Include the sheltered companion as a witness to consequence. Two
+        independently held records preserve both the repair and the right to question
+        how it is maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-conclusion-paired
+      Correct: 1
+    RewardCoins: 178
+    RewardExperience: 1040
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-trial-a-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-trial-a-camp
+    Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-vow-provenance-trial-b-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-trial-b-camp
+    Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-vow-provenance-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-vow-provenance-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-witness
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-witness
+    Title: 'Act II: The Companion''s Unchosen Room: Hear the Witness'
+    Speaker: Selene
+    Prompt: A companion appears outside every dream room that claims to remember
+      it. Each room assigns it a brave role, while its own paw marks lead toward
+      a small quiet chamber the curators consider unfinished.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-2
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: A companion appears outside every dream room that claims to remember
+        it. Each room assigns it a brave role, while its own paw marks lead toward
+        a small quiet chamber the curators consider unfinished. The testimony is
+        recorded with its source; compare it with the independent record before deciding
+        the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 525
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-record
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-record
+    Title: 'Act II: The Companion''s Unchosen Room: Inspect the Independent Record'
+    Speaker: Selene
+    Prompt: The dream keeper's original guide separates offered memories from chosen
+      memories. A room is a refuge only if its visitor may enter, leave and decline
+      the story written there; a paw mark records an invitation, not consent.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The dream keeper's original guide separates offered memories from
+        chosen memories. A room is a refuge only if its visitor may enter, leave
+        and decline the story written there; a paw mark records an invitation, not
+        consent. Its symbols and conditions remain available in your journal for
+        the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-approach
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-approach
+    Title: 'Act II: The Companion''s Unchosen Room: Choose Your Investigation'
+    Speaker: Selene
+    Prompt: 'A companion appears outside every dream room that claims to remember
+      it. Each room assigns it a brave role, while its own paw marks lead toward
+      a small quiet chamber the curators consider unfinished.
+
+
+      Two approaches
+      can establish what happened. Choose whom to work beside first; their evidence
+      determines the assistance you can later use.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-record
+    Choices:
+    - Id: route-a
+      Caption: Follow the companion's quiet paw marks
+      Response: The companion rests at the quiet chamber without entering the heroic
+        rooms. You record its chosen approach rather than forcing its behavior to
+        fit a brave title.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Inspect the curators' offered roles
+      Response: The curators show that each role was written before the companion
+        arrived. Their offered stories can remain as invitations if the visitor can
+        refuse them.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 655
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-mechanism
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-mechanism
+    Title: 'Act II: The Companion''s Unchosen Room: Restore the Working Mechanism'
+    Speaker: Selene
+    Prompt: 'The dream panel marks offered rooms and chosen rooms alike. Use the
+      original guide to make a route where the companion may enter, leave or decline
+      without losing its place in the concord.
+
+
+      A wrong arrangement is safe
+      to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-approach
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: An invitation does not establish consent. The paw mark preserves
+        a place without assigning the visitor a role. The independent record remains
+        available. Its rule must fit the witness's actual conditions; forcing the
+        mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep the room offered until the companion chooses it
+      Response: Keep the room offered until the companion chooses it. The mechanism
+        now follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Count the paw-mark invitation as permanent consent
+      Response: An invitation does not establish consent. The paw mark preserves
+        a place without assigning the visitor a role.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Offer two doors that both impose the same heroic role
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 720
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-dispute
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-dispute
+    Title: 'Act II: The Companion''s Unchosen Room: Test the Contradiction'
+    Speaker: Selene
+    Prompt: 'A curator says the quiet chamber proves the companion has no memory
+      worth preserving. The guide and paw-mark route show an actual choice that the
+      heroic rooms did not offer.
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-mechanism
+    - adventure-complete-astral-reverie-act-memory-refuge-trial-a
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A dramatic role is not the measure of a life. The visitor's own route
+        provides evidence of what it chose. Compare the original witness with the
+        independent record, not merely the most confident accusation. Both are preserved
+        in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The quiet approach is a chosen memory, not an absence of value
+      Response: The quiet approach is a chosen memory, not an absence of value. The
+        hearing must now respond to what the evidence establishes instead of repeating
+        the original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A dramatic role is not the measure of a life. The visitor's own route
+        provides evidence of what it chose.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 785
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-action
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-action
+    Title: 'Act II: The Companion''s Unchosen Room: Act on the Finding'
+    Speaker: Selene
+    Prompt: 'A curator says the quiet chamber proves the companion has no memory
+      worth preserving. The guide and paw-mark route show an actual choice that the
+      heroic rooms did not offer.
+
+
+      The finding is recorded: The quiet approach
+      is a chosen memory, not an absence of value. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Follow the companion''s quiet paw marks'
+      Response: The companion rests at the quiet chamber without entering the heroic
+        rooms. You record its chosen approach rather than forcing its behavior to
+        fit a brave title. You put that evidence to work while preserving the other
+        community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-approach-route-a
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Inspect the curators'' offered roles'
+      Response: The curators show that each role was written before the companion
+        arrived. Their offered stories can remain as invitations if the visitor can
+        refuse them. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-approach-route-b
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 850
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-balance
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-balance
+    Title: 'Act II: The Companion''s Unchosen Room: Protect the Next Traveler'
+    Speaker: Selene
+    Prompt: 'The companion enters the quiet room, but a curator proposes closing
+      the exit to protect its new memory. Which part of the guide must remain true
+      after entry?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-action
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Consent is not a one-time trap. The refuge remains a place only while
+        the visitor's choices remain available. Return to the independent record's
+        full conditions. A repaired opening is incomplete if its protection disappears
+        for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The visitor must still be able to leave or decline the story
+      Response: The visitor must still be able to leave or decline the story. The
+        practical protection remains in place after the first success; a second keeper
+        can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Consent is not a one-time trap. The refuge remains a place only while
+        the visitor's choices remain available.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 915
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-1
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-1
+    Title: 'Act II: The Companion''s Unchosen Room: The Overlooked Margin'
+    Speaker: Selene
+    Prompt: A keeper's letter describes leaving a celebrated memory room to seek
+      a quieter life. The curator who wrote the letter later became a guardian of
+      other people's right to leave. This independent margin changes how the act's
+      first conclusion must be preserved; inspect it before the final hearing.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-balance
+    - adventure-complete-astral-reverie-act-memory-refuge-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A keeper''s letter describes leaving a celebrated memory room to
+        seek a quieter life. The curator who wrote the letter later became a guardian
+        of other people''s right to leave. Its practical requirement is recorded:
+        Preserve the right to leave as part of memory''s care.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 455
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-2
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-2
+    Title: 'Act II: The Companion''s Unchosen Room: Read the Margin''s Requirement'
+    Speaker: Selene
+    Prompt: 'A keeper''s letter describes leaving a celebrated memory room to seek
+      a quieter life. The curator who wrote the letter later became a guardian of
+      other people''s right to leave. Which requirement follows from the margin you
+      inspected at the previous location?
+
+
+      A wrong arrangement is safe to
+      reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-1
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: An invitation does not establish consent. The paw mark preserves
+        a place without assigning the visitor a role.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. An invitation does
+        not establish consent. The paw mark preserves a place without assigning the
+        visitor a role.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Preserve the right to leave as part of memory's care
+      Response: Preserve the right to leave as part of memory's care. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-3
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-3
+    Title: 'Act II: The Companion''s Unchosen Room: Who Can Verify the Correction?'
+    Speaker: Selene
+    Prompt: The dream room records an initial invitation but not the companion's
+      later refusal. The guide marks a continuing choice with an open circle rather
+      than a sealed first-answer stamp. Choose whether the affected witnesses or
+      paired independent keepers should present this new inspection; preserve its
+      specific result for the next mechanism.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The quiet approach is a chosen memory, not an absence of value. The
+        original witnesses present the correction with the margin preserved beside
+        their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve the right to leave as part of memory's care. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 530
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-4
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-4
+    Title: 'Independent Inspection: memory refuge'
+    Speaker: Selene
+    Prompt: 'Which record preserves the companion''s actual continuing choice?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-3
+    Choices:
+    - Id: solve
+      Caption: Keep the invitation and later refusal as distinct states
+      Response: Keep the invitation and later refusal as distinct states. The new
+        inspection now has a tested consequence in the repair, and its result remains
+        available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Treat the first invitation as permanent consent
+      Response: A later refusal changes the present state. Preserving both entries
+        makes the change understandable without trapping the visitor.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Erase the invitation so no choice history remains
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A later refusal changes the present state. Preserving both entries
+        makes the change understandable without trapping the visitor. The specific
+        inspection was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 605
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-5
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-5
+    Title: 'Act II: The Companion''s Unchosen Room: Care During the Repair'
+    Speaker: Selene
+    Prompt: A curator offers the companion two doors that lead to the same imposed
+      heroic room. The visitor's own quiet-room path is absent from the choice panel.
+      People still need care while this newly observed condition is corrected. Choose
+      a temporary supervised arrangement or a clearly marked alternate refuge, preserving
+      the inspection result for the next test.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: The visitor must still be able to leave or decline the story. Shared
+        witnesses keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Preserve the right to leave as part of memory's care. The alternate
+        refuge keeps the affected people safe while independent keepers verify the
+        final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-6
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-6
+    Title: 'Independent Inspection: memory refuge'
+    Speaker: Selene
+    Prompt: 'What must change before the panel offers a real choice of memory?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-5
+    Choices:
+    - Id: force
+      Caption: Rename the heroic room as quiet without changing its story
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The number of buttons does not establish meaningful alternatives.
+        The actual destinations and refusal option matter. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Include the quiet room and a way to decline every offered role
+      Response: Include the quiet room and a way to decline every offered role. The
+        new inspection now has a tested consequence in the repair, and its result
+        remains available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-6-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep two differently colored doors to the same imposed role
+      Response: The number of buttons does not establish meaningful alternatives.
+        The actual destinations and refusal option matter.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 625
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-7
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-7
+    Title: 'Act II: The Companion''s Unchosen Room: Preserve an Honest Disagreement'
+    Speaker: Selene
+    Prompt: The companion leaves its quiet room and later returns without choosing
+      a heroic title. The guide's open circle allows revision, while a curator calls
+      the return proof the first refusal was false. The corrected hearing must preserve
+      this additional evidence without hiding the earlier disagreement. Choose a
+      paired account or an annotated original and keep the new inspection result
+      available for independent review.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-6
+    Choices:
+    - Id: paired
+      Caption: Keep the objection beside its independent answer
+      Response: The quiet approach is a chosen memory, not an absence of value. Both
+        positions remain visible, with the evidence that distinguishes them.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-7-paired
+      Correct: 1
+    - Id: annotated
+      Caption: Annotate the original claim with its sources and correction
+      Response: Preserve the right to leave as part of memory's care. The original
+        survives with a traceable explanation of what its evidence did and did not
+        establish.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-7-annotated
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-8
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-8
+    Title: 'Independent Inspection: memory refuge'
+    Speaker: Selene
+    Prompt: 'What does the changed visit establish?
+
+
+      A wrong arrangement is
+      safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-7
+    Choices:
+    - Id: solve
+      Caption: A visitor can revise a choice without making its earlier refusal untrue
+      Response: A visitor can revise a choice without making its earlier refusal
+        untrue. The new inspection now has a tested consequence in the repair, and
+        its result remains available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-8-solve
+      Correct: 1
+    - Id: reverse
+      Caption: The first refusal never happened
+      Response: Choices have time and context. Revision does not erase an earlier
+        real state or authorize future coercion.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Returning grants the curator permanent control
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Choices have time and context. Revision does not erase an earlier
+        real state or authorize future coercion. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 645
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-extension-9
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-extension-9
+    Title: 'Act II: The Companion''s Unchosen Room: Return to the Affected Neighbor'
+    Speaker: Selene
+    Prompt: A keeper's letter describes leaving a celebrated memory room to seek
+      a quieter life. The curator who wrote the letter later became a guardian of
+      other people's right to leave. Before the final assembly, return the tested
+      finding to the people it affects. Decide whether their reply belongs in a public
+      addendum or an independently held copy; neither may be mistaken for automatic
+      agreement.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-8
+    Choices:
+    - Id: addendum
+      Caption: Preserve the neighbor's reply as a public addendum
+      Response: The quiet approach is a chosen memory, not an absence of value. The
+        public addendum records what changed and what the neighbor still questions.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-9-addendum
+      Correct: 1
+    - Id: copy
+      Caption: Let the neighbor retain an independently held reply
+      Response: Preserve the right to leave as part of memory's care. The neighbor
+        keeps a reply that can be compared with the assembly's copy rather than overwritten
+        by it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-extension-9-copy
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 580
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-conclusion
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-conclusion
+    Title: 'Act II: The Companion''s Unchosen Room: The Lasting Resolution'
+    Speaker: Selene
+    Prompt: The dream can hold a companion without deciding its life for it. Choose
+      whether to leave the quiet room unnamed at its request or let the companion
+      select a name later through its own keeper. The mechanism, witness, contradiction
+      and ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: astral-reverie-act-memory-refuge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-extension-9
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The quiet approach is a chosen memory, not an absence of value. The
+        visitor must still be able to leave or decline the story. The community preserves
+        the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve the right to leave as part of memory's care. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-conclusion-paired
+      Correct: 1
+    RewardCoins: 178
+    RewardExperience: 1040
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-trial-a-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-trial-a-camp
+    Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-memory-refuge-trial-b-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-trial-b-camp
+    Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-memory-refuge-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-memory-refuge-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-witness
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-witness
+    Title: 'Act III: The Assembly''s Open Seat: Hear the Witness'
+    Speaker: Selene
+    Prompt: The final assembly has ten sigil seats and one plain chair. A dream of
+      perfect agreement offers to replace the plain chair with a single throne that
+      would speak for every future traveler.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-main-3
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The final assembly has ten sigil seats and one plain chair. A dream
+        of perfect agreement offers to replace the plain chair with a single throne
+        that would speak for every future traveler. The testimony is recorded with
+        its source; compare it with the independent record before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 525
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-record
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-record
+    Title: 'Act III: The Assembly''s Open Seat: Inspect the Independent Record'
+    Speaker: Selene
+    Prompt: The founding margin requires each promise to hear a neighbor and leave
+      a place for a voice not yet present. Agreement must record who was heard; silence
+      cannot be counted as consent from someone barred from the room.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The founding margin requires each promise to hear a neighbor and
+        leave a place for a voice not yet present. Agreement must record who was
+        heard; silence cannot be counted as consent from someone barred from the
+        room. Its symbols and conditions remain available in your journal for the
+        mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-approach
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-approach
+    Title: 'Act III: The Assembly''s Open Seat: Choose Your Investigation'
+    Speaker: Selene
+    Prompt: 'The final assembly has ten sigil seats and one plain chair. A dream
+      of perfect agreement offers to replace the plain chair with a single throne
+      that would speak for every future traveler.
+
+
+      Two approaches can establish
+      what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-record
+    Choices:
+    - Id: route-a
+      Caption: Read the founding margin with the keepers
+      Response: The keepers preserve their disagreements beside the promises they
+        still share. Their record shows that a concord can act without making its
+        members identical.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Hear the travelers outside the dream assembly
+      Response: The waiting travelers identify questions no current sigil has answered.
+        Their testimony gives the plain chair a practical purpose beyond completing
+        the room's symmetry.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 655
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-mechanism
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-mechanism
+    Title: 'Act III: The Assembly''s Open Seat: Restore the Working Mechanism'
+    Speaker: Selene
+    Prompt: 'The assembly panel offers ten answering lights and a perfect single
+      throne. Use the founding margin to preserve a place for a neighbor whose question
+      has not yet entered the circle.
+
+
+      A wrong arrangement is safe to reset.
+      Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-approach
+    Choices:
+    - Id: solve
+      Caption: Keep ten answering lights and an open plain seat
+      Response: Keep ten answering lights and an open plain seat. The mechanism now
+        follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Replace the plain seat with the perfect single throne
+      Response: A throne that speaks for an absent voice cannot hear that voice.
+        The margin leaves a place precisely because the present circle is incomplete.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Count the unheard travelers' silence as agreement
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A throne that speaks for an absent voice cannot hear that voice.
+        The margin leaves a place precisely because the present circle is incomplete.
+        The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 720
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-dispute
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-dispute
+    Title: 'Act III: The Assembly''s Open Seat: Test the Contradiction'
+    Speaker: Selene
+    Prompt: 'The perfect dream calls the silent outside travelers proof that everyone
+      agrees. Their waiting testimony and the closed threshold show why absence cannot
+      establish their consent.
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-mechanism
+    - adventure-complete-astral-reverie-act-assembly-neighbor-trial-a
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Count who could actually reply. A room can manufacture silence by
+        excluding the voices it claims to represent. Compare the original witness
+        with the independent record, not merely the most confident accusation. Both
+        are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The assembly has not yet heard the people outside its threshold
+      Response: The assembly has not yet heard the people outside its threshold.
+        The hearing must now respond to what the evidence establishes instead of
+        repeating the original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Count who could actually reply. A room can manufacture silence by
+        excluding the voices it claims to represent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 785
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-action
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-action
+    Title: 'Act III: The Assembly''s Open Seat: Act on the Finding'
+    Speaker: Selene
+    Prompt: 'The perfect dream calls the silent outside travelers proof that everyone
+      agrees. Their waiting testimony and the closed threshold show why absence cannot
+      establish their consent.
+
+
+      The finding is recorded: The assembly has
+      not yet heard the people outside its threshold. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Read the founding margin with the keepers'
+      Response: The keepers preserve their disagreements beside the promises they
+        still share. Their record shows that a concord can act without making its
+        members identical. You put that evidence to work while preserving the other
+        community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-approach-route-a
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Hear the travelers outside the dream assembly'
+      Response: The waiting travelers identify questions no current sigil has answered.
+        Their testimony gives the plain chair a practical purpose beyond completing
+        the room's symmetry. You put that evidence to work while preserving the other
+        community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-approach-route-b
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 850
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-balance
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-balance
+    Title: 'Act III: The Assembly''s Open Seat: Protect the Next Traveler'
+    Speaker: Selene
+    Prompt: 'The plain seat is restored, but the first invited traveler is asked
+      to promise never to disagree. Which founding condition would that demand break?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-action
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: An open seat with a compulsory answer is another closed threshold.
+        Hearing includes the possibility of correction. Return to the independent
+        record's full conditions. A repaired opening is incomplete if its protection
+        disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The new neighbor must be heard rather than required to echo
+      Response: The new neighbor must be heard rather than required to echo. The
+        practical protection remains in place after the first success; a second keeper
+        can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: An open seat with a compulsory answer is another closed threshold.
+        Hearing includes the possibility of correction.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 915
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-1
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-1
+    Title: 'Act III: The Assembly''s Open Seat: The Overlooked Margin'
+    Speaker: Selene
+    Prompt: The last margin leaves space for a record after the assembly, asking
+      what its decision changed in the lives beyond the room. Its work ends with
+      a consequence to inspect, not a triumphant speech. This independent margin
+      changes how the act's first conclusion must be preserved; inspect it before
+      the final hearing.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-balance
+    - adventure-complete-astral-reverie-act-assembly-neighbor-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'The last margin leaves space for a record after the assembly, asking
+        what its decision changed in the lives beyond the room. Its work ends with
+        a consequence to inspect, not a triumphant speech. Its practical requirement
+        is recorded: Return to the affected neighbors and record the decision''s
+        consequence.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 455
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-2
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-2
+    Title: 'Act III: The Assembly''s Open Seat: Read the Margin''s Requirement'
+    Speaker: Selene
+    Prompt: 'The last margin leaves space for a record after the assembly, asking
+      what its decision changed in the lives beyond the room. Its work ends with
+      a consequence to inspect, not a triumphant speech. Which requirement follows
+      from the margin you inspected at the previous location?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-1
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. A throne that speaks
+        for an absent voice cannot hear that voice. The margin leaves a place precisely
+        because the present circle is incomplete.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Return to the affected neighbors and record the decision's consequence
+      Response: Return to the affected neighbors and record the decision's consequence.
+        The overlooked evidence now has a working place in the plan, rather than
+        a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: A throne that speaks for an absent voice cannot hear that voice.
+        The margin leaves a place precisely because the present circle is incomplete.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-3
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-3
+    Title: 'Act III: The Assembly''s Open Seat: Who Can Verify the Correction?'
+    Speaker: Selene
+    Prompt: The assembly notice uses sigil marks understood by the ten keepers but
+      unfamiliar to the waiting travelers. The plain chair's old notice includes
+      an ordinary-language key beside those marks. Choose whether the affected witnesses
+      or paired independent keepers should present this new inspection; preserve
+      its specific result for the next mechanism.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The assembly has not yet heard the people outside its threshold.
+        The original witnesses present the correction with the margin preserved beside
+        their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Return to the affected neighbors and record the decision's consequence.
+        Independent keepers compare the old claim, witness and repaired condition
+        without erasing their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 530
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-4
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-4
+    Title: 'Independent Inspection: assembly neighbor'
+    Speaker: Selene
+    Prompt: 'Which invitation can actually reach the unheard travelers?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-3
+    Choices:
+    - Id: reverse
+      Caption: Assume the keepers' symbols are universally understood
+      Response: An invitation must be understandable to its intended audience. The
+        old key supplies access without removing the sigils.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Count failure to answer the unreadable notice as consent
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: An invitation must be understandable to its intended audience. The
+        old key supplies access without removing the sigils. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Publish the ordinary-language key beside the sigil notice
+      Response: Publish the ordinary-language key beside the sigil notice. The new
+        inspection now has a tested consequence in the repair, and its result remains
+        available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-4-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 605
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-5
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-5
+    Title: 'Act III: The Assembly''s Open Seat: Care During the Repair'
+    Speaker: Selene
+    Prompt: The assembly's agreement count includes ten keepers and three empty traveler
+      places. A margin says only heard replies may enter the count; an empty seat
+      records an unfinished hearing. People still need care while this newly observed
+      condition is corrected. Choose a temporary supervised arrangement or a clearly
+      marked alternate refuge, preserving the inspection result for the next test.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: The new neighbor must be heard rather than required to echo. Shared
+        witnesses keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Return to the affected neighbors and record the decision's consequence.
+        The alternate refuge keeps the affected people safe while independent keepers
+        verify the final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-6
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-6
+    Title: 'Independent Inspection: assembly neighbor'
+    Speaker: Selene
+    Prompt: 'How should the agreement record treat the three empty places?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-5
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Absence is not a reply. The margin preserves an unfinished obligation
+        instead of inventing consent. The specific inspection was recorded at the
+        previous location. Compare its symbols, measurements and conditions before
+        choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Record them as unheard rather than agreeing
+      Response: Record them as unheard rather than agreeing. The new inspection now
+        has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-6-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Count every empty place as agreement
+      Response: Absence is not a reply. The margin preserves an unfinished obligation
+        instead of inventing consent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Remove the empty places so the count appears complete
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 625
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-7
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-7
+    Title: 'Act III: The Assembly''s Open Seat: Preserve an Honest Disagreement'
+    Speaker: Selene
+    Prompt: The final hearing preserves a traveler's question, but the published
+      conclusion quotes only the keepers' answer. An independent copy includes the
+      traveler's objection to that answer. The corrected hearing must preserve this
+      additional evidence without hiding the earlier disagreement. Choose a paired
+      account or an annotated original and keep the new inspection result available
+      for independent review.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-6
+    Choices:
+    - Id: paired
+      Caption: Keep the objection beside its independent answer
+      Response: The assembly has not yet heard the people outside its threshold.
+        Both positions remain visible, with the evidence that distinguishes them.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-7-paired
+      Correct: 1
+    - Id: annotated
+      Caption: Annotate the original claim with its sources and correction
+      Response: Return to the affected neighbors and record the decision's consequence.
+        The original survives with a traceable explanation of what its evidence did
+        and did not establish.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-7-annotated
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 550
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-8
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-8
+    Title: 'Independent Inspection: assembly neighbor'
+    Speaker: Selene
+    Prompt: 'Which record must accompany the conclusion before it can claim the traveler
+      was heard fairly?
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-7
+    Choices:
+    - Id: reverse
+      Caption: Publish only the answer as the traveler's agreement
+      Response: Hearing someone does not guarantee agreement. The independent copy
+        preserves the reply the favorable summary omitted.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Remove the question so no disagreement remains visible
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Hearing someone does not guarantee agreement. The independent copy
+        preserves the reply the favorable summary omitted. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Preserve the question, answer and continuing objection together
+      Response: Preserve the question, answer and continuing objection together.
+        The new inspection now has a tested consequence in the repair, and its result
+        remains available for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-8-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 645
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-extension-9
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-9
+    Title: 'Act III: The Assembly''s Open Seat: Return to the Affected Neighbor'
+    Speaker: Selene
+    Prompt: The last margin leaves space for a record after the assembly, asking
+      what its decision changed in the lives beyond the room. Its work ends with
+      a consequence to inspect, not a triumphant speech. Before the final assembly,
+      return the tested finding to the people it affects. Decide whether their reply
+      belongs in a public addendum or an independently held copy; neither may be
+      mistaken for automatic agreement.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-8
+    Choices:
+    - Id: addendum
+      Caption: Preserve the neighbor's reply as a public addendum
+      Response: The assembly has not yet heard the people outside its threshold.
+        The public addendum records what changed and what the neighbor still questions.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-9-addendum
+      Correct: 1
+    - Id: copy
+      Caption: Let the neighbor retain an independently held reply
+      Response: Return to the affected neighbors and record the decision's consequence.
+        The neighbor keeps a reply that can be compared with the assembly's copy
+        rather than overwritten by it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-extension-9-copy
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 580
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-conclusion
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-conclusion
+    Title: 'Act III: The Assembly''s Open Seat: The Lasting Resolution'
+    Speaker: Selene
+    Prompt: The assembly can face the final guardian as a living concord. Decide
+      whether its open-seat promise should travel Home with the companions or remain
+      in a public star archive with copies sent to every realm. The mechanism, witness,
+      contradiction and ongoing protection are all recorded; choose who will carry
+      that work after your party leaves.
+    QuestId: astral-reverie-act-assembly-neighbor
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-9
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The assembly has not yet heard the people outside its threshold.
+        The new neighbor must be heard rather than required to echo. The community
+        preserves the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Return to the affected neighbors and record the decision's consequence.
+        Two independently held records preserve both the repair and the right to
+        question how it is maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-conclusion-paired
+      Correct: 1
+    RewardCoins: 178
+    RewardExperience: 1040
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-trial-a-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-trial-a-camp
+    Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-act-assembly-neighbor-trial-b-camp
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-trial-b-camp
+    Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-astral-reverie-act-assembly-neighbor-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-act-assembly-neighbor-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  Quests:
+  - Id: astral-reverie-promise
+    MapId: astral-reverie
+    Title: The Memory That Holds the Concord
+    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
+      mechanisms and a witnessed resolution.
+    ActivityIds:
+    - astral-reverie-main-1
+    - astral-reverie-act-vow-provenance-witness
+    - astral-reverie-act-vow-provenance-record
+    - astral-reverie-act-vow-provenance-approach
+    - astral-reverie-act-vow-provenance-mechanism
+    - astral-reverie-act-vow-provenance-dispute
+    - astral-reverie-act-vow-provenance-action
+    - astral-reverie-act-vow-provenance-balance
+    - astral-reverie-act-vow-provenance-extension-1
+    - astral-reverie-act-vow-provenance-extension-2
+    - astral-reverie-act-vow-provenance-extension-3
+    - astral-reverie-act-vow-provenance-extension-4
+    - astral-reverie-act-vow-provenance-extension-5
+    - astral-reverie-act-vow-provenance-extension-6
+    - astral-reverie-act-vow-provenance-extension-7
+    - astral-reverie-act-vow-provenance-extension-8
+    - astral-reverie-act-vow-provenance-extension-9
+    - astral-reverie-act-vow-provenance-conclusion
+    - astral-reverie-main-2
+    - astral-reverie-act-memory-refuge-witness
+    - astral-reverie-act-memory-refuge-record
+    - astral-reverie-act-memory-refuge-approach
+    - astral-reverie-act-memory-refuge-mechanism
+    - astral-reverie-act-memory-refuge-dispute
+    - astral-reverie-act-memory-refuge-action
+    - astral-reverie-act-memory-refuge-balance
+    - astral-reverie-act-memory-refuge-extension-1
+    - astral-reverie-act-memory-refuge-extension-2
+    - astral-reverie-act-memory-refuge-extension-3
+    - astral-reverie-act-memory-refuge-extension-4
+    - astral-reverie-act-memory-refuge-extension-5
+    - astral-reverie-act-memory-refuge-extension-6
+    - astral-reverie-act-memory-refuge-extension-7
+    - astral-reverie-act-memory-refuge-extension-8
+    - astral-reverie-act-memory-refuge-extension-9
+    - astral-reverie-act-memory-refuge-conclusion
+    - astral-reverie-main-3
+    - astral-reverie-act-assembly-neighbor-witness
+    - astral-reverie-act-assembly-neighbor-record
+    - astral-reverie-act-assembly-neighbor-approach
+    - astral-reverie-act-assembly-neighbor-mechanism
+    - astral-reverie-act-assembly-neighbor-dispute
+    - astral-reverie-act-assembly-neighbor-action
+    - astral-reverie-act-assembly-neighbor-balance
+    - astral-reverie-act-assembly-neighbor-extension-1
+    - astral-reverie-act-assembly-neighbor-extension-2
+    - astral-reverie-act-assembly-neighbor-extension-3
+    - astral-reverie-act-assembly-neighbor-extension-4
+    - astral-reverie-act-assembly-neighbor-extension-5
+    - astral-reverie-act-assembly-neighbor-extension-6
+    - astral-reverie-act-assembly-neighbor-extension-7
+    - astral-reverie-act-assembly-neighbor-extension-8
+    - astral-reverie-act-assembly-neighbor-extension-9
+    - astral-reverie-act-assembly-neighbor-conclusion
+    - astral-reverie-main-4
+    - astral-reverie-main-5
+    Optional: 0
+  - Id: astral-reverie-keepers-history
+    MapId: astral-reverie
+    Title: The Vows and Their Witnesses
+    Summary: Ten public vows fill the observatory, but several have no witness notes.
+      A companion's margin describes the refuge each vow actually changed.
+    ActivityIds:
+    - astral-reverie-keepers-history-evidence
+    - astral-reverie-keepers-history-mechanism
+    - astral-reverie-keepers-history-resolution
+    Optional: 1
+  - Id: astral-reverie-companion-memory
+    MapId: astral-reverie
+    Title: The Companion Outside the Dream
+    Summary: A frightened companion appears outside every memory room. In each room
+      an empty place bears the same small paw mark.
+    ActivityIds:
+    - astral-reverie-companion-memory-evidence
+    - astral-reverie-companion-memory-mechanism
+    - astral-reverie-companion-memory-resolution
+    Optional: 1
+  - Id: astral-reverie-contradictory-archive
+    MapId: astral-reverie
+    Title: Two True Accounts
+    Summary: One archive says the bridge was saved by a keeper; another credits the
+      workers. Their dated sketches show the keeper holding a signal while workers
+      repaired the span.
+    ActivityIds:
+    - astral-reverie-contradictory-archive-evidence
+    - astral-reverie-contradictory-archive-mechanism
+    - astral-reverie-contradictory-archive-resolution
+    Optional: 1
+  - Id: astral-reverie-dream-sequence
+    MapId: astral-reverie
+    Title: Rooms That Remember Forward
+    Summary: Three dream rooms display a gift, its consequence and the person who
+      offered it. A note warns that the memory was rearranged to make the consequence
+      look like the cause.
+    ActivityIds:
+    - astral-reverie-dream-sequence-evidence
+    - astral-reverie-dream-sequence-mechanism
+    - astral-reverie-dream-sequence-resolution
+    Optional: 1
+  - Id: astral-reverie-unwritten-letter
+    MapId: astral-reverie
+    Title: The Letter Selene Never Sent
+    Summary: An unsent letter asks the other keepers for help. Its erased ending
+      claims that asking would make Selene unworthy of the final sigil.
+    ActivityIds:
+    - astral-reverie-unwritten-letter-evidence
+    - astral-reverie-unwritten-letter-mechanism
+    - astral-reverie-unwritten-letter-resolution
+    Optional: 1
+  - Id: astral-reverie-star-cartographer
+    MapId: astral-reverie
+    Title: The Star Missing from the Chart
+    Summary: A perfect star chart leaves no space for a newly discovered light. The
+      cartographer's older transparent sheet has open margins and corrections.
+    ActivityIds:
+    - astral-reverie-star-cartographer-evidence
+    - astral-reverie-star-cartographer-mechanism
+    - astral-reverie-star-cartographer-resolution
+    Optional: 1
+  - Id: astral-reverie-assembly-seat
+    MapId: astral-reverie
+    Title: The Eleventh Seat
+    Summary: 'The final assembly has ten sigil chairs and an empty plain seat. An
+      inscription beneath the plain seat reads: for the one our present promises
+      have not yet heard.'
+    ActivityIds:
+    - astral-reverie-assembly-seat-evidence
+    - astral-reverie-assembly-seat-mechanism
+    - astral-reverie-assembly-seat-resolution
+    Optional: 1
+  - Id: astral-reverie-legendary-investigation
+    MapId: astral-reverie
+    Title: The Hidden Guardian of Astral Reverie
+    Summary: Revisit the realm's evidence, carry its promise to a hidden guardian,
+      capture it with any elemental Prism, then record its place in the concord.
+    ActivityIds:
+    - astral-reverie-legendary-trace
+    - astral-reverie-legendary-invitation
+    - astral-reverie-legendary-resolution
+    Optional: 1
+  - Id: astral-reverie-act-vow-provenance
+    MapId: astral-reverie
+    Title: 'Act I: The Observatory''s Perfect Account'
+    Summary: The observatory's history credits a single keeper with every restored
+      road. Ten neighboring archives preserve gifts, repairs and rescued companions
+      that the perfect account leaves outside its frame. The archivist's key requires
+      a claim, its independent witness and the consequence that witness can inspect.
+      A copied keeper's speech is not an independent source, even when another library
+      stores it.
+    ActivityIds:
+    - astral-reverie-act-vow-provenance-witness
+    - astral-reverie-act-vow-provenance-record
+    - astral-reverie-act-vow-provenance-approach
+    - astral-reverie-act-vow-provenance-mechanism
+    - astral-reverie-act-vow-provenance-dispute
+    - astral-reverie-act-vow-provenance-action
+    - astral-reverie-act-vow-provenance-balance
+    - astral-reverie-act-vow-provenance-extension-1
+    - astral-reverie-act-vow-provenance-extension-2
+    - astral-reverie-act-vow-provenance-extension-3
+    - astral-reverie-act-vow-provenance-extension-4
+    - astral-reverie-act-vow-provenance-extension-5
+    - astral-reverie-act-vow-provenance-extension-6
+    - astral-reverie-act-vow-provenance-extension-7
+    - astral-reverie-act-vow-provenance-extension-8
+    - astral-reverie-act-vow-provenance-extension-9
+    - astral-reverie-act-vow-provenance-conclusion
+    Optional: 0
+  - Id: astral-reverie-act-memory-refuge
+    MapId: astral-reverie
+    Title: 'Act II: The Companion''s Unchosen Room'
+    Summary: A companion appears outside every dream room that claims to remember
+      it. Each room assigns it a brave role, while its own paw marks lead toward
+      a small quiet chamber the curators consider unfinished. The dream keeper's
+      original guide separates offered memories from chosen memories. A room is a
+      refuge only if its visitor may enter, leave and decline the story written there;
+      a paw mark records an invitation, not consent.
+    ActivityIds:
+    - astral-reverie-act-memory-refuge-witness
+    - astral-reverie-act-memory-refuge-record
+    - astral-reverie-act-memory-refuge-approach
+    - astral-reverie-act-memory-refuge-mechanism
+    - astral-reverie-act-memory-refuge-dispute
+    - astral-reverie-act-memory-refuge-action
+    - astral-reverie-act-memory-refuge-balance
+    - astral-reverie-act-memory-refuge-extension-1
+    - astral-reverie-act-memory-refuge-extension-2
+    - astral-reverie-act-memory-refuge-extension-3
+    - astral-reverie-act-memory-refuge-extension-4
+    - astral-reverie-act-memory-refuge-extension-5
+    - astral-reverie-act-memory-refuge-extension-6
+    - astral-reverie-act-memory-refuge-extension-7
+    - astral-reverie-act-memory-refuge-extension-8
+    - astral-reverie-act-memory-refuge-extension-9
+    - astral-reverie-act-memory-refuge-conclusion
+    Optional: 0
+  - Id: astral-reverie-act-assembly-neighbor
+    MapId: astral-reverie
+    Title: 'Act III: The Assembly''s Open Seat'
+    Summary: The final assembly has ten sigil seats and one plain chair. A dream
+      of perfect agreement offers to replace the plain chair with a single throne
+      that would speak for every future traveler. The founding margin requires each
+      promise to hear a neighbor and leave a place for a voice not yet present. Agreement
+      must record who was heard; silence cannot be counted as consent from someone
+      barred from the room.
+    ActivityIds:
+    - astral-reverie-act-assembly-neighbor-witness
+    - astral-reverie-act-assembly-neighbor-record
+    - astral-reverie-act-assembly-neighbor-approach
+    - astral-reverie-act-assembly-neighbor-mechanism
+    - astral-reverie-act-assembly-neighbor-dispute
+    - astral-reverie-act-assembly-neighbor-action
+    - astral-reverie-act-assembly-neighbor-balance
+    - astral-reverie-act-assembly-neighbor-extension-1
+    - astral-reverie-act-assembly-neighbor-extension-2
+    - astral-reverie-act-assembly-neighbor-extension-3
+    - astral-reverie-act-assembly-neighbor-extension-4
+    - astral-reverie-act-assembly-neighbor-extension-5
+    - astral-reverie-act-assembly-neighbor-extension-6
+    - astral-reverie-act-assembly-neighbor-extension-7
+    - astral-reverie-act-assembly-neighbor-extension-8
+    - astral-reverie-act-assembly-neighbor-extension-9
+    - astral-reverie-act-assembly-neighbor-conclusion
+    Optional: 0
+  Challenges:
+  - Id: astral-reverie-champion
+    MapId: astral-reverie
+    NodeId: adv-champion
+    Title: 'Astral Reverie: Champion''s Accord'
+    Description: Selene invites a stronger, fair rematch built around The floor combines
+      recovery, pressure and disruption. Every prepared option has a use; no capture
+      or inventory purchase is required. The original guardian blessing and its first
+      reward remain unchanged.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 1
+  - Id: astral-reverie-elite
+    MapId: astral-reverie
+    NodeId: adv-elite
+    Title: 'Astral Reverie: The Hidden Trial'
+    Description: An optional enclave tests the lesson of The Memory That Holds the
+      Concord. An aggressive challenger commits damage early. Survive its opening
+      and answer while its strongest option cools down. This encounter is never required
+      to finish the regional story.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-astral-reverie-champion
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: astral-reverie-legendary
+    MapId: astral-reverie
+    NodeId: adv-legendary
+    Title: The Hidden Guardian of Astral Reverie
+    Description: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-astral-reverie-legendary-trace
+    - adventure-complete-astral-reverie-legendary-invitation
+    TowerFloor: 0
+    Legendary: 1
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-10
+    MapId: astral-reverie
+    NodeId: adv-concord-tower-10
+    Title: 'Concord Tower 10: Keep the Concord'
+    Description: Foundation trial. The floor combines recovery, pressure and disruption.
+      Every prepared option has a use; no capture or inventory purchase is required.
+      Free rest is available before this floor. A clear is saved once; leaving preserves
+      every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-09
+    TowerFloor: 10
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-20
+    MapId: astral-reverie
+    NodeId: adv-concord-tower-20
+    Title: 'Concord Tower 20: Keep the Concord'
+    Description: Mastery trial. The floor combines recovery, pressure and disruption.
+      Every prepared option has a use; no capture or inventory purchase is required.
+      Free rest is available before this floor. A clear is saved once; leaving preserves
+      every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-19
+    TowerFloor: 20
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: concord-superboss
+    MapId: astral-reverie
+    NodeId: adv-concord-superboss
+    Title: The Unanswered Star
+    Description: The last star copies a promise without understanding the neighbor
+      who answers it. Read its adaptive sequence, protect your recovery turns and
+      break its setup before committing your strongest move. Defeat permits a free-rest
+      retry; victory preserves the concord's open eleventh seat.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-20
+    - adventure-complete-verdant-reach-champion
+    - adventure-complete-tideglass-coast-champion
+    - adventure-complete-emberfall-peaks-champion
+    - adventure-complete-zephyr-heights-champion
+    - adventure-complete-stormforge-reach-champion
+    - adventure-complete-frostveil-expanse-champion
+    - adventure-complete-dawnspire-sanctuary-champion
+    - adventure-complete-umbral-hollow-champion
+    - adventure-complete-venomfen-marsh-champion
+    - adventure-complete-astral-reverie-champion
+    - adventure-complete-verdant-reach-legendary
+    - adventure-complete-tideglass-coast-legendary
+    - adventure-complete-emberfall-peaks-legendary
+    - adventure-complete-zephyr-heights-legendary
+    - adventure-complete-stormforge-reach-legendary
+    - adventure-complete-frostveil-expanse-legendary
+    - adventure-complete-dawnspire-sanctuary-legendary
+    - adventure-complete-umbral-hollow-legendary
+    - adventure-complete-venomfen-marsh-legendary
+    - adventure-complete-astral-reverie-legendary
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 1
+    Champion: 0

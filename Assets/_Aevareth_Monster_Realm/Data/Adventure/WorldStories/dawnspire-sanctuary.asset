@@ -1,0 +1,3521 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3775a374d1eda9d45a49e5f6ae037bae, type: 3}
+  m_Name: dawnspire-sanctuary
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.RealmWorldStory
+  WorldId: dawnspire-sanctuary
+  Chapters:
+  - MapId: dawnspire-sanctuary
+    Title: The Garden Without Walls
+    Index: 6
+    MinHours: 7
+    MaxHours: 9
+    MainActivityIds:
+    - dawnspire-sanctuary-main-1
+    - dawnspire-sanctuary-act-founders-gate-witness
+    - dawnspire-sanctuary-act-founders-gate-record
+    - dawnspire-sanctuary-act-founders-gate-approach
+    - dawnspire-sanctuary-act-founders-gate-mechanism
+    - dawnspire-sanctuary-act-founders-gate-dispute
+    - dawnspire-sanctuary-act-founders-gate-action
+    - dawnspire-sanctuary-act-founders-gate-balance
+    - dawnspire-sanctuary-act-founders-gate-extension-1
+    - dawnspire-sanctuary-act-founders-gate-extension-2
+    - dawnspire-sanctuary-act-founders-gate-extension-3
+    - dawnspire-sanctuary-act-founders-gate-extension-4
+    - dawnspire-sanctuary-act-founders-gate-extension-5
+    - dawnspire-sanctuary-act-founders-gate-extension-6
+    - dawnspire-sanctuary-act-founders-gate-conclusion
+    - dawnspire-sanctuary-main-2
+    - dawnspire-sanctuary-act-public-water-witness
+    - dawnspire-sanctuary-act-public-water-record
+    - dawnspire-sanctuary-act-public-water-approach
+    - dawnspire-sanctuary-act-public-water-mechanism
+    - dawnspire-sanctuary-act-public-water-dispute
+    - dawnspire-sanctuary-act-public-water-action
+    - dawnspire-sanctuary-act-public-water-balance
+    - dawnspire-sanctuary-act-public-water-extension-1
+    - dawnspire-sanctuary-act-public-water-extension-2
+    - dawnspire-sanctuary-act-public-water-extension-3
+    - dawnspire-sanctuary-act-public-water-extension-4
+    - dawnspire-sanctuary-act-public-water-extension-5
+    - dawnspire-sanctuary-act-public-water-extension-6
+    - dawnspire-sanctuary-act-public-water-conclusion
+    - dawnspire-sanctuary-main-3
+    - dawnspire-sanctuary-act-open-council-witness
+    - dawnspire-sanctuary-act-open-council-record
+    - dawnspire-sanctuary-act-open-council-approach
+    - dawnspire-sanctuary-act-open-council-mechanism
+    - dawnspire-sanctuary-act-open-council-dispute
+    - dawnspire-sanctuary-act-open-council-action
+    - dawnspire-sanctuary-act-open-council-balance
+    - dawnspire-sanctuary-act-open-council-extension-1
+    - dawnspire-sanctuary-act-open-council-extension-2
+    - dawnspire-sanctuary-act-open-council-extension-3
+    - dawnspire-sanctuary-act-open-council-extension-4
+    - dawnspire-sanctuary-act-open-council-extension-5
+    - dawnspire-sanctuary-act-open-council-extension-6
+    - dawnspire-sanctuary-act-open-council-conclusion
+    - dawnspire-sanctuary-main-4
+    - dawnspire-sanctuary-main-5
+  Activities:
+  - Id: dawnspire-sanctuary-main-1
+    MapId: dawnspire-sanctuary
+    NodeId: trail-keeper-path-brook-1
+    Title: 'The Garden Without Walls: The Evidence'
+    Speaker: Avel
+    Prompt: The sanctuary's founding mural places an empty bench beside a spring
+      and an unbarred gate. Avel asks you to compare it with the newer crest that
+      hides the bench behind a wall. The older garden welcomed travelers before judging
+      their origin.
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: record
+      Caption: Record the evidence
+      Response: 'You sketch bench, spring, open gate: a place to rest, water to recover,
+        then free passage. The newer wall is an alteration, not the first vow.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-1-record
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 660
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-main-2
+    MapId: dawnspire-sanctuary
+    NodeId: trail-keeper-path-brook-2
+    Title: 'The Garden Without Walls: The First Road'
+    Speaker: Avel
+    Prompt: The gate wardens fear an unlit caravan; the orchard residents fear losing
+      their water. Choose which community to hear first, then bring its evidence
+      to a joint hearing.
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-1
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-conclusion
+    Choices:
+    - Id: route-a
+      Caption: Hear the travelers at the gate
+      Response: The travelers show the older entry seal, which promised refuge without
+        a crest. Their testimony can open the joint hearing.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Hear the orchard residents
+      Response: The orchard residents reveal an abandoned public channel. Their survey
+        proves that welcoming travelers need not empty the garden's spring.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 760
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-main-3
+    MapId: dawnspire-sanctuary
+    NodeId: trail-wild-meadow-path-bridge-1
+    Title: 'The Garden Without Walls: The Mechanism'
+    Speaker: Avel
+    Prompt: 'The mirror pool offers bench, spring and gate reflections. Arrange them
+      according to the older mural rather than the newer wall crest.
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-2
+    - adventure-complete-dawnspire-sanctuary-act-public-water-conclusion
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The newer crest makes a wall look ancient. Check the mural's empty
+        bench before deciding who belongs. A gate without rest or water is only a
+        road past the refuge. The founders provided care before departure.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Bench, spring, then open gate
+      Response: Reflected light reaches the public channel. The garden's closed districts
+        now share a visible source of water.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-3-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The newer crest makes a wall look ancient. Check the mural's empty
+        bench before deciding who belongs.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: A gate without rest or water is only a road past the refuge. The
+        founders provided care before departure.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 960
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-route-a
+    MapId: dawnspire-sanctuary
+    NodeId: adv-route-a
+    Title: Hear the travelers at the gate
+    Speaker: Avel
+    Prompt: The travelers show the older entry seal, which promised refuge without
+      a crest. Their testimony can open the joint hearing. Investigate the route's
+      evidence here before returning to resolve the shared mechanism.
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-dawnspire-sanctuary-main-2-route-a
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The travelers show the older entry seal, which promised refuge without
+        a crest. Their testimony can open the joint hearing.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-route-a-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 760
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-route-b
+    MapId: dawnspire-sanctuary
+    NodeId: adv-route-b
+    Title: Hear the orchard residents
+    Speaker: Avel
+    Prompt: The orchard residents reveal an abandoned public channel. Their survey
+      proves that welcoming travelers need not empty the garden's spring. Investigate
+      the route's evidence here before returning to resolve the shared mechanism.
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-dawnspire-sanctuary-main-2-route-b
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The orchard residents reveal an abandoned public channel. Their survey
+        proves that welcoming travelers need not empty the garden's spring.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-route-b-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 760
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-main-4
+    MapId: dawnspire-sanctuary
+    NodeId: trail-wild-canopy-lorekeeper-1
+    Title: 'The Garden Without Walls: The Shared Resolution'
+    Speaker: Avel
+    Prompt: At the joint hearing, present either the travelers' entry seal or the
+      orchard's public-channel survey. Your chosen evidence must protect both welcome
+      and water.
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-3
+    - adventure-complete-dawnspire-sanctuary-act-open-council-conclusion
+    Choices:
+    - Id: route-a
+      Caption: 'Use the help from: Hear the travelers at the gate'
+      Response: The travelers show the older entry seal, which promised refuge without
+        a crest. Their testimony can open the joint hearing. The second community
+        now receives the same care.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-a
+      - adventure-complete-dawnspire-sanctuary-route-a
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-4-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Use the help from: Hear the orchard residents'
+      Response: The orchard residents reveal an abandoned public channel. Their survey
+        proves that welcoming travelers need not empty the garden's spring. The first
+        community now shares its aid with its neighbor.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-b
+      - adventure-complete-dawnspire-sanctuary-route-b
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-4-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1070
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-main-5
+    MapId: dawnspire-sanctuary
+    NodeId: trail-wild-ruins-path-rise-1
+    Title: 'The Garden Without Walls: The Last Promise'
+    Speaker: Avel
+    Prompt: 'The Lumen Fountain asks whose reflection belongs in the garden: only
+      its founders, only its keepers or every traveler offered a place. Which restores
+      the first vow?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-4
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The empty bench waits for someone who has not arrived yet. It is
+        not reserved for the people already inside.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The evidence remains in your journal. Review the first promise and
+        try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The empty bench waits for someone who has not arrived yet. It is
+        not reserved for the people already inside. The evidence remains in your
+        journal. Review the first promise and try another arrangement; nothing has
+        been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Every traveler offered a place
+      Response: The public channel fills and the garden gate opens. Avel invites
+        the unlit caravan into the same refuge the orchard residents have restored.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-main-5-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1290
+    Rewards:
+    - ItemId: prism-light
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-wild-meadow
+    MapId: dawnspire-sanctuary
+    NodeId: trail-path-brook-wild-meadow-1
+    Title: Shelter before wild meadow
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-wild-meadow-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-wild-canopy
+    MapId: dawnspire-sanctuary
+    NodeId: trail-path-bridge-wild-canopy-1
+    Title: Shelter before wild canopy
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-wild-canopy-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-wild-ruins
+    MapId: dawnspire-sanctuary
+    NodeId: trail-lorekeeper-wild-ruins-4
+    Title: Shelter before wild ruins
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-wild-ruins-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-sentinel
+    MapId: dawnspire-sanctuary
+    NodeId: trail-path-rise-sentinel-1
+    Title: Shelter before sentinel
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-sentinel-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-guardian
+    MapId: dawnspire-sanctuary
+    NodeId: trail-shrine-guardian-1
+    Title: Shelter before guardian
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-guardian-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-camp-sparring
+    MapId: dawnspire-sanctuary
+    NodeId: adv-camp-sparring
+    Title: Shelter before sparring
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-camp-sparring-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-travelers-petition-evidence
+    MapId: dawnspire-sanctuary
+    NodeId: adv-travelers-petition-evidence
+    Title: 'The Petition at the Gate: Evidence'
+    Speaker: Avel
+    Prompt: A refused traveler's seal matches the founders' unbarred gate, while
+      the modern gate rule demands a later family crest.
+    QuestId: dawnspire-sanctuary-travelers-petition
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A refused traveler's seal matches the founders' unbarred gate, while
+        the modern gate rule demands a later family crest. This observation is now
+        recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-travelers-petition-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 400
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-travelers-petition-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-travelers-petition-mechanism
+    Title: 'The Petition at the Gate: Test the Evidence'
+    Speaker: Avel
+    Prompt: 'Which rule has the oldest claim in the sanctuary?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-travelers-petition
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-travelers-petition-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: A newer rule can be familiar without being the original vow. Compare
+        the seals' dates. Compare the recorded observation with the claim. You may
+        review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The founders' unbarred-gate promise
+      Response: The founders' unbarred-gate promise. The evidence supports this route;
+        the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-travelers-petition-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A newer rule can be familiar without being the original vow. Compare
+        the seals' dates.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-travelers-petition-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-travelers-petition-resolution
+    Title: 'The Petition at the Gate: Your Resolution'
+    Speaker: Avel
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the founding entry promise
+      and give the petitioners a voice in the garden council.
+
+
+      Create an independent
+      refuge entrance while the council records and corrects the disputed rule.'
+    QuestId: dawnspire-sanctuary-travelers-petition
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-travelers-petition-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the founding entry promise and give the petitioners a voice
+        in the garden council.
+      Response: Restore the founding entry promise and give the petitioners a voice
+        in the garden council.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-travelers-petition-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Create an independent refuge entrance while the council records and
+        corrects the disputed rule.
+      Response: Create an independent refuge entrance while the council records and
+        corrects the disputed rule.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-travelers-petition-resolution-custodians
+      Correct: 1
+    RewardCoins: 105
+    RewardExperience: 680
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-mural-forgery-evidence
+    MapId: dawnspire-sanctuary
+    NodeId: adv-mural-forgery-evidence
+    Title: 'Gold Paint Over an Empty Seat: Evidence'
+    Speaker: Avel
+    Prompt: Fresh gold hides an empty seat in the founding mural. A painter's invoice
+      dates the covering to the year the gates closed.
+    QuestId: dawnspire-sanctuary-mural-forgery
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: Fresh gold hides an empty seat in the founding mural. A painter's
+        invoice dates the covering to the year the gates closed. This observation
+        is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-mural-forgery-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 400
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-mural-forgery-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-mural-forgery-mechanism
+    Title: 'Gold Paint Over an Empty Seat: Test the Evidence'
+    Speaker: Avel
+    Prompt: 'What should the council see before trusting the newer mural?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: dawnspire-sanctuary-mural-forgery
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-mural-forgery-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Gold does not make an image ancient. The covered feature and its
+        date reveal the change. Compare the recorded observation with the claim.
+        You may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The covered seat and dated invoice
+      Response: The covered seat and dated invoice. The evidence supports this route;
+        the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-mural-forgery-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Gold does not make an image ancient. The covered feature and its
+        date reveal the change.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-mural-forgery-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-mural-forgery-resolution
+    Title: 'Gold Paint Over an Empty Seat: Your Resolution'
+    Speaker: Avel
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the empty seat with the
+      painter explaining the alteration publicly.
+
+
+      Preserve both layers behind
+      a clear panel so visitors can inspect how the vow was changed.'
+    QuestId: dawnspire-sanctuary-mural-forgery
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-mural-forgery-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the empty seat with the painter explaining the alteration
+        publicly.
+      Response: Restore the empty seat with the painter explaining the alteration
+        publicly.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-mural-forgery-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Preserve both layers behind a clear panel so visitors can inspect
+        how the vow was changed.
+      Response: Preserve both layers behind a clear panel so visitors can inspect
+        how the vow was changed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-mural-forgery-resolution-custodians
+      Correct: 1
+    RewardCoins: 105
+    RewardExperience: 680
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-aqueduct-garden-evidence
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-evidence
+    Title: 'Water for the Outer Beds: Evidence'
+    Speaker: Avel
+    Prompt: The outer garden withers while the fountain overflows. An aqueduct plan
+      marks a public branch sealed by a decorative crest.
+    QuestId: dawnspire-sanctuary-aqueduct-garden
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: The outer garden withers while the fountain overflows. An aqueduct
+        plan marks a public branch sealed by a decorative crest. This observation
+        is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-aqueduct-garden-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 400
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-aqueduct-garden-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-mechanism
+    Title: 'Water for the Outer Beds: Test the Evidence'
+    Speaker: Avel
+    Prompt: 'Which change shares water without emptying the spring?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: dawnspire-sanctuary-aqueduct-garden
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-evidence
+    Choices:
+    - Id: solve
+      Caption: Open the measured public branch
+      Response: Open the measured public branch. The evidence supports this route;
+        the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-aqueduct-garden-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The overflow proves capacity; the sealed branch explains exclusion
+        rather than scarcity.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The overflow proves capacity; the sealed branch explains exclusion
+        rather than scarcity. Compare the recorded observation with the claim. You
+        may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-aqueduct-garden-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-resolution
+    Title: 'Water for the Outer Beds: Your Resolution'
+    Speaker: Avel
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the outer beds as a shared
+      garden tended by residents and travelers.
+
+
+      Use the public branch for
+      a new refuge nursery while preserving the old outer beds as a memorial.'
+    QuestId: dawnspire-sanctuary-aqueduct-garden
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the outer beds as a shared garden tended by residents and
+        travelers.
+      Response: Restore the outer beds as a shared garden tended by residents and
+        travelers.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-aqueduct-garden-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Use the public branch for a new refuge nursery while preserving the
+        old outer beds as a memorial.
+      Response: Use the public branch for a new refuge nursery while preserving the
+        old outer beds as a memorial.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-aqueduct-garden-resolution-custodians
+      Correct: 1
+    RewardCoins: 105
+    RewardExperience: 680
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-shadow-archive-evidence
+    MapId: dawnspire-sanctuary
+    NodeId: adv-shadow-archive-evidence
+    Title: 'A Letter to the Hollow: Evidence'
+    Speaker: Avel
+    Prompt: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
+      lost children. Its return address points toward the garden's oldest open gate.
+    QuestId: dawnspire-sanctuary-shadow-archive
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
+        lost children. Its return address points toward the garden's oldest open
+        gate. This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-shadow-archive-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 400
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-shadow-archive-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-shadow-archive-mechanism
+    Title: 'A Letter to the Hollow: Test the Evidence'
+    Speaker: Avel
+    Prompt: 'What does the letter establish about the two realms?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: dawnspire-sanctuary-shadow-archive
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-shadow-archive-evidence
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Fearful rumors omit the actual rescue named in the letter. Read the
+        gratitude before choosing an accusation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Fearful rumors omit the actual rescue named in the letter. Read the
+        gratitude before choosing an accusation. Compare the recorded observation
+        with the claim. You may review the evidence and try again without losing
+        an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The sanctuary once relied on the hollow's care
+      Response: The sanctuary once relied on the hollow's care. The evidence supports
+        this route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-shadow-archive-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-shadow-archive-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-shadow-archive-resolution
+    Title: 'A Letter to the Hollow: Your Resolution'
+    Speaker: Avel
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Display a copy beside the gate and
+      send the original to the watchkeeper''s descendants.
+
+
+      Preserve the original
+      in a joint Light-Dark archive and invite both keepers to add testimony.'
+    QuestId: dawnspire-sanctuary-shadow-archive
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-shadow-archive-mechanism
+    Choices:
+    - Id: community
+      Caption: Display a copy beside the gate and send the original to the watchkeeper's
+        descendants.
+      Response: Display a copy beside the gate and send the original to the watchkeeper's
+        descendants.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-shadow-archive-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Preserve the original in a joint Light-Dark archive and invite both
+        keepers to add testimony.
+      Response: Preserve the original in a joint Light-Dark archive and invite both
+        keepers to add testimony.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-shadow-archive-resolution-custodians
+      Correct: 1
+    RewardCoins: 105
+    RewardExperience: 680
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-hearing-keeper-evidence
+    MapId: dawnspire-sanctuary
+    NodeId: adv-hearing-keeper-evidence
+    Title: 'The Keeper Who Listened: Evidence'
+    Speaker: Avel
+    Prompt: Three council minutes repeat the same objection, but only the oldest
+      minute records the affected travelers' reply in the margin.
+    QuestId: dawnspire-sanctuary-hearing-keeper
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: Three council minutes repeat the same objection, but only the oldest
+        minute records the affected travelers' reply in the margin. This observation
+        is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-hearing-keeper-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 400
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-hearing-keeper-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-hearing-keeper-mechanism
+    Title: 'The Keeper Who Listened: Test the Evidence'
+    Speaker: Avel
+    Prompt: 'Which record allows a fair new hearing?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-hearing-keeper
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-hearing-keeper-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Repeated accusation is not additional evidence. The missing reply
+        changes what the council can judge. Compare the recorded observation with
+        the claim. You may review the evidence and try again without losing an item
+        or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The minute containing both objection and reply
+      Response: The minute containing both objection and reply. The evidence supports
+        this route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-hearing-keeper-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Repeated accusation is not additional evidence. The missing reply
+        changes what the council can judge.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-hearing-keeper-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-hearing-keeper-resolution
+    Title: 'The Keeper Who Listened: Your Resolution'
+    Speaker: Avel
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the reply to every public
+      copy and reopen the hearing with the travelers present.
+
+
+      Ask an independent
+      garden mediator to record a new hearing beside the unaltered originals.'
+    QuestId: dawnspire-sanctuary-hearing-keeper
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-hearing-keeper-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the reply to every public copy and reopen the hearing with
+        the travelers present.
+      Response: Restore the reply to every public copy and reopen the hearing with
+        the travelers present.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-hearing-keeper-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Ask an independent garden mediator to record a new hearing beside
+        the unaltered originals.
+      Response: Ask an independent garden mediator to record a new hearing beside
+        the unaltered originals.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-hearing-keeper-resolution-custodians
+      Correct: 1
+    RewardCoins: 105
+    RewardExperience: 680
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-legendary-trace
+    MapId: dawnspire-sanctuary
+    NodeId: adv-legendary-trace
+    Title: A New Trace in Dawnspire Sanctuary
+    Speaker: Avel
+    Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
+      of The Garden Without Walls. Trace the promise your journey restored, or inspect
+      the keeper's surviving records if this road predates your new journal.
+    QuestId: dawnspire-sanctuary-legendary-investigation
+    Kind: 0
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: route-a
+      Caption: 'Revisit: Hear the travelers at the gate'
+      Response: The travelers show the older entry seal, which promised refuge without
+        a crest. Their testimony can open the joint hearing. The hidden guardian
+        recognizes the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-a
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-trace-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Revisit: Hear the orchard residents'
+      Response: The orchard residents reveal an abandoned public channel. Their survey
+        proves that welcoming travelers need not empty the garden's spring. The hidden
+        guardian recognizes the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-main-2-route-b
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-trace-route-b
+      Correct: 1
+    - Id: records
+      Caption: Compare the keeper's surviving records
+      Response: 'You sketch bench, spring, open gate: a place to rest, water to recover,
+        then free passage. The newer wall is an alteration, not the first vow. The
+        keeper identifies the hidden guardian''s refuge without inventing choices
+        you never made.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-trace-records
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 790
+    Rewards: []
+    Postgame: 1
+  - Id: dawnspire-sanctuary-legendary-invitation
+    MapId: dawnspire-sanctuary
+    NodeId: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Speaker: Avel
+    Prompt: 'The Lumen Fountain asks whose reflection belongs in the garden: only
+      its founders, only its keepers or every traveler offered a place. Which restores
+      the first vow?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-legendary-investigation
+    Kind: 1
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary-trace
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The empty bench waits for someone who has not arrived yet. It is
+        not reserved for the people already inside. The guardian responds to the
+        realm's promise, not possession of a rare object. Review the trace and try
+        another invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Every traveler offered a place
+      Response: The hidden guardian accepts the invitation. Its refuge is now discoverable.
+        Any Prism can succeed; lowering HP and choosing an effective element improve
+        the visible chance.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-invitation-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The empty bench waits for someone who has not arrived yet. It is
+        not reserved for the people already inside.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The guardian responds to the realm's promise, not possession of a
+        rare object. Review the trace and try another invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 900
+    Rewards: []
+    Postgame: 1
+  - Id: dawnspire-sanctuary-legendary-resolution
+    MapId: dawnspire-sanctuary
+    NodeId: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Speaker: Avel
+    Prompt: The hidden guardian has accepted a bond. Record what its investigation
+      taught the realm; its existing species identity and every previously trained
+      companion remain intact.
+    QuestId: dawnspire-sanctuary-legendary-investigation
+    Kind: 5
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary
+    Choices:
+    - Id: record
+      Caption: Record the guardian's place in the concord
+      Response: Dawnspire Sanctuary adds a living witness to its restored promise.
+        The guardian's refuge remains part of the realm, not a prize removed from
+        its history.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-resolution-record
+      Correct: 1
+    RewardCoins: 180
+    RewardExperience: 1060
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 1
+  - Id: dawnspire-sanctuary-champion-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-champion-camp
+    Title: Champion's Rest
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-champion-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: dawnspire-sanctuary-elite-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-elite-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: dawnspire-sanctuary-legendary-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-legendary-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-07-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-concord-tower-07-camp
+    Title: Tower 7 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-07-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-17-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-concord-tower-17-camp
+    Title: Tower 17 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-17-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: dawnspire-sanctuary-act-founders-gate-witness
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
+    Title: 'Act I: The Founders'' Unbarred Gate: Hear the Witness'
+    Speaker: Avel
+    Prompt: At the sanctuary gate a family crest is demanded from travelers carrying
+      the founders' older open-door seal. A guard shows a newer rule that was added
+      during a temporary garden closure.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-1
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: At the sanctuary gate a family crest is demanded from travelers carrying
+        the founders' older open-door seal. A guard shows a newer rule that was added
+        during a temporary garden closure. The testimony is recorded with its source;
+        compare it with the independent record before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 390
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-record
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-record
+    Title: 'Act I: The Founders'' Unbarred Gate: Inspect the Independent Record'
+    Speaker: Avel
+    Prompt: The founding charter promises water, rest and a hearing before exclusion.
+      Its open-door seal belongs to the traveler, while the later family crest records
+      a garden steward's office rather than a right to refuge.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The founding charter promises water, rest and a hearing before exclusion.
+        Its open-door seal belongs to the traveler, while the later family crest
+        records a garden steward's office rather than a right to refuge. Its symbols
+        and conditions remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 440
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-approach
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
+    Title: 'Act I: The Founders'' Unbarred Gate: Choose Your Investigation'
+    Speaker: Avel
+    Prompt: 'At the sanctuary gate a family crest is demanded from travelers carrying
+      the founders'' older open-door seal. A guard shows a newer rule that was added
+      during a temporary garden closure.
+
+
+      Two approaches can establish what
+      happened. Choose whom to work beside first; their evidence determines the assistance
+      you can later use.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
+    Choices:
+    - Id: route-a
+      Caption: Hear the refused travelers' account
+      Response: The travelers preserve the open-door seal beside a record of earlier
+        welcome. They ask for the hearing the charter promises, not a place above
+        the garden's residents.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Inspect the guard's closure orders
+      Response: The guard's order describes a temporary maintenance closure with
+        no change to the founding refuge vow. Its expiry was lost when the rule was
+        copied onto the permanent board.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
+    Title: 'Act I: The Founders'' Unbarred Gate: Restore the Working Mechanism'
+    Speaker: Avel
+    Prompt: 'The gate board confuses a steward''s crest with a traveler''s refuge
+      seal. Apply the founding charter to provide care and a hearing before deciding
+      any remaining dispute.
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
+    Choices:
+    - Id: reverse
+      Caption: Require a steward family crest before offering water
+      Response: The family crest identifies an office. It does not replace the older
+        care promised to a traveler.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Keep the temporary closure as the permanent refuge rule
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The family crest identifies an office. It does not replace the older
+        care promised to a traveler. The independent record remains available. Its
+        rule must fit the witness's actual conditions; forcing the mechanism cannot
+        supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Honor the open-door seal and provide water, rest and hearing
+      Response: Honor the open-door seal and provide water, rest and hearing. The
+        mechanism now follows the recorded condition; a keeper's practical trial
+        can test that it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-dispute
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
+    Title: 'Act I: The Founders'' Unbarred Gate: Test the Contradiction'
+    Speaker: Avel
+    Prompt: 'A council member argues that a rule''s public display makes it permanent.
+      The temporary order and copied board show how visibility can preserve a mistake
+      instead of authorizing it.
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-a
+    Choices:
+    - Id: solve
+      Caption: A copied temporary closure did not rewrite the founding charter
+      Response: A copied temporary closure did not rewrite the founding charter.
+        The hearing must now respond to what the evidence establishes instead of
+        repeating the original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Inspect the order's purpose and duration. A larger board cannot supply
+        authority missing from the original instruction.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Inspect the order's purpose and duration. A larger board cannot supply
+        authority missing from the original instruction. Compare the original witness
+        with the independent record, not merely the most confident accusation. Both
+        are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-action
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-action
+    Title: 'Act I: The Founders'' Unbarred Gate: Act on the Finding'
+    Speaker: Avel
+    Prompt: 'A council member argues that a rule''s public display makes it permanent.
+      The temporary order and copied board show how visibility can preserve a mistake
+      instead of authorizing it.
+
+
+      The finding is recorded: A copied temporary
+      closure did not rewrite the founding charter. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Hear the refused travelers'' account'
+      Response: The travelers preserve the open-door seal beside a record of earlier
+        welcome. They ask for the hearing the charter promises, not a place above
+        the garden's residents. You put that evidence to work while preserving the
+        other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-a
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Inspect the guard''s closure orders'
+      Response: The guard's order describes a temporary maintenance closure with
+        no change to the founding refuge vow. Its expiry was lost when the rule was
+        copied onto the permanent board. You put that evidence to work while preserving
+        the other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-b
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-balance
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
+    Title: 'Act I: The Founders'' Unbarred Gate: Protect the Next Traveler'
+    Speaker: Avel
+    Prompt: 'The travelers receive water, but the hearing is scheduled in a locked
+      residents-only room. Which condition still prevents the charter''s promised
+      hearing?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
+    Choices:
+    - Id: solve
+      Caption: The hearing room must be accessible to the people being heard
+      Response: The hearing room must be accessible to the people being heard. The
+        practical protection remains in place after the first success; a second keeper
+        can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: An invitation to an unreachable room repeats the gate's exclusion.
+        The founding care must work in practice.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: An invitation to an unreachable room repeats the gate's exclusion.
+        The founding care must work in practice. Return to the independent record's
+        full conditions. A repaired opening is incomplete if its protection disappears
+        for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 690
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-1
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Title: 'Act I: The Founders'' Unbarred Gate: The Overlooked Margin'
+    Speaker: Avel
+    Prompt: The first steward's record includes travelers becoming gardeners after
+      refuge was given freely. It does not require future service as the price of
+      being welcomed. This independent margin changes how the act's first conclusion
+      must be preserved; inspect it before the final hearing.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'The first steward''s record includes travelers becoming gardeners
+        after refuge was given freely. It does not require future service as the
+        price of being welcomed. Its practical requirement is recorded: Preserve
+        refuge as care rather than a debt of service.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 350
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-2
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
+    Title: 'Act I: The Founders'' Unbarred Gate: Read the Margin''s Requirement'
+    Speaker: Avel
+    Prompt: 'The first steward''s record includes travelers becoming gardeners after
+      refuge was given freely. It does not require future service as the price of
+      being welcomed. Which requirement follows from the margin you inspected at
+      the previous location?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
+    Choices:
+    - Id: solve
+      Caption: Preserve refuge as care rather than a debt of service
+      Response: Preserve refuge as care rather than a debt of service. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The family crest identifies an office. It does not replace the older
+        care promised to a traveler.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The family crest
+        identifies an office. It does not replace the older care promised to a traveler.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-3
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
+    Title: 'Act I: The Founders'' Unbarred Gate: Who Can Verify the Correction?'
+    Speaker: Avel
+    Prompt: A hearing notice is posted inside the residents-only gate that the petition
+      challenges. The petitioners can see its back but cannot read its time or room.
+      Choose whether the affected witnesses or paired independent keepers should
+      present this new inspection; preserve its specific result for the next mechanism.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: A copied temporary closure did not rewrite the founding charter.
+        The original witnesses present the correction with the margin preserved beside
+        their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve refuge as care rather than a debt of service. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-4
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
+    Title: 'Independent Inspection: founders gate'
+    Speaker: Avel
+    Prompt: 'Which placement makes the promised hearing accessible to its petitioners?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
+    Choices:
+    - Id: force
+      Caption: Publish only the favorable decision afterward
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A hearing notice must reach people before the hearing. The disputed
+        threshold cannot be its only access route. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Post the full notice outside the disputed gate as well
+      Response: Post the full notice outside the disputed gate as well. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the notice inside because residents can read it
+      Response: A hearing notice must reach people before the hearing. The disputed
+        threshold cannot be its only access route.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 470
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-5
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
+    Title: 'Act I: The Founders'' Unbarred Gate: Care During the Repair'
+    Speaker: Avel
+    Prompt: A traveler can enter the hearing room but cannot understand its steward-only
+      symbols. The founding seal's public key still names those symbols in ordinary
+      words. People still need care while this newly observed condition is corrected.
+      Choose a temporary supervised arrangement or a clearly marked alternate refuge,
+      preserving the inspection result for the next test.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: The hearing room must be accessible to the people being heard. Shared
+        witnesses keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Preserve refuge as care rather than a debt of service. The alternate
+        refuge keeps the affected people safe while independent keepers verify the
+        final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-extension-6
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
+    Title: 'Independent Inspection: founders gate'
+    Speaker: Avel
+    Prompt: 'Which addition makes the hearing''s procedure usable without requiring
+      steward status?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
+    Choices:
+    - Id: solve
+      Caption: Provide the public symbol key in ordinary words
+      Response: Provide the public symbol key in ordinary words. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-6-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the symbols private to preserve ceremony
+      Response: Physical entry is one part of access. The public key gives the procedure's
+        meaning to the people asked to use it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Ask a petitioner to agree before understanding them
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Physical entry is one part of access. The public key gives the procedure's
+        meaning to the people asked to use it. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-conclusion
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
+    Title: 'Act I: The Founders'' Unbarred Gate: The Lasting Resolution'
+    Speaker: Avel
+    Prompt: The gate can follow its founding promise again. Decide whether the corrected
+      rule should be read jointly by guards and travelers or displayed with the temporary
+      order's full history. The mechanism, witness, contradiction and ongoing protection
+      are all recorded; choose who will carry that work after your party leaves.
+    QuestId: dawnspire-sanctuary-act-founders-gate
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: A copied temporary closure did not rewrite the founding charter.
+        The hearing room must be accessible to the people being heard. The community
+        preserves the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve refuge as care rather than a debt of service. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-conclusion-paired
+      Correct: 1
+    RewardCoins: 142
+    RewardExperience: 800
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
+    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
+    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-witness
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-witness
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Hear the Witness'
+    Speaker: Avel
+    Prompt: The outer garden is told its spring cannot support another refuge. The
+      central fountain overflows while an old aqueduct branch ends behind a decorative
+      crest above the outer beds.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-2
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The outer garden is told its spring cannot support another refuge.
+        The central fountain overflows while an old aqueduct branch ends behind a
+        decorative crest above the outer beds. The testimony is recorded with its
+        source; compare it with the independent record before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 390
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-record
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-record
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Inspect the Independent Record'
+    Speaker: Avel
+    Prompt: The aqueduct plan distinguishes a measured public branch from an ornamental
+      overflow. It requires the public measure to be set before the ornament fills,
+      and its inspection mark belongs on both sides of the wall.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The aqueduct plan distinguishes a measured public branch from an
+        ornamental overflow. It requires the public measure to be set before the
+        ornament fills, and its inspection mark belongs on both sides of the wall.
+        Its symbols and conditions remain available in your journal for the mechanisms
+        ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 440
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-approach
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-approach
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Choose Your Investigation'
+    Speaker: Avel
+    Prompt: 'The outer garden is told its spring cannot support another refuge. The
+      central fountain overflows while an old aqueduct branch ends behind a decorative
+      crest above the outer beds.
+
+
+      Two approaches can establish what happened.
+      Choose whom to work beside first; their evidence determines the assistance
+      you can later use.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-record
+    Choices:
+    - Id: route-a
+      Caption: Measure the fountain's unused overflow
+      Response: The fountain keeper records water leaving the overflow unused. The
+        measurement separates a claim of shortage from the actual distribution of
+        the spring.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Trace the sealed branch above the outer beds
+      Response: The outer gardeners uncover a public measure behind the crest. Its
+        intact scale shows that a controlled shared branch was part of the original
+        plan.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Restore the Working Mechanism'
+    Speaker: Avel
+    Prompt: 'The aqueduct controls offer the measured public branch and the ornamental
+      overflow. Use the plan to supply the outer refuge before filling the display
+      basin.
+
+
+      A wrong arrangement is safe to reset. Review the recorded clues
+      or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-approach
+    Choices:
+    - Id: force
+      Caption: Seal the public branch because the outer beds grow poorly
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The display's abundance cannot prove the refuge's need is impossible.
+        The original plan gives the public measure first place. The independent record
+        remains available. Its rule must fit the witness's actual conditions; forcing
+        the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Set the public branch measure before the ornamental overflow
+      Response: Set the public branch measure before the ornamental overflow. The
+        mechanism now follows the recorded condition; a keeper's practical trial
+        can test that it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Fill the ornamental fountain before opening the public measure
+      Response: The display's abundance cannot prove the refuge's need is impossible.
+        The original plan gives the public measure first place.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-dispute
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-dispute
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Test the Contradiction'
+    Speaker: Avel
+    Prompt: 'A steward calls the outer beds wasteful because they receive less water
+      yet grow poorly. The sealed branch and unused overflow show that low supply
+      explains the condition being blamed on them.
+
+
+      A wrong arrangement is
+      safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-public-water-trial-a
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: An outcome caused by exclusion cannot justify the same exclusion.
+        Compare the sealed measure with the unused water above it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: An outcome caused by exclusion cannot justify the same exclusion.
+        Compare the sealed measure with the unused water above it. Compare the original
+        witness with the independent record, not merely the most confident accusation.
+        Both are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The outer beds were denied their measured supply
+      Response: The outer beds were denied their measured supply. The hearing must
+        now respond to what the evidence establishes instead of repeating the original
+        accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-dispute-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-action
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-action
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Act on the Finding'
+    Speaker: Avel
+    Prompt: 'A steward calls the outer beds wasteful because they receive less water
+      yet grow poorly. The sealed branch and unused overflow show that low supply
+      explains the condition being blamed on them.
+
+
+      The finding is recorded:
+      The outer beds were denied their measured supply. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Measure the fountain''s unused overflow'
+      Response: The fountain keeper records water leaving the overflow unused. The
+        measurement separates a claim of shortage from the actual distribution of
+        the spring. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-a
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Trace the sealed branch above the outer
+        beds'
+      Response: The outer gardeners uncover a public measure behind the crest. Its
+        intact scale shows that a controlled shared branch was part of the original
+        plan. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-b
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-balance
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-balance
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Protect the Next Traveler'
+    Speaker: Avel
+    Prompt: 'The restored public measure is visible only to the fountain keeper.
+      Which inspection arrangement follows the plan''s two-sided mark?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-action
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A shared channel needs shared evidence of its distribution. One-sided
+        access can conceal another closure.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A shared channel needs shared evidence of its distribution. One-sided
+        access can conceal another closure. Return to the independent record's full
+        conditions. A repaired opening is incomplete if its protection disappears
+        for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Let both inner and outer gardeners inspect the same measure
+      Response: Let both inner and outer gardeners inspect the same measure. The
+        practical protection remains in place after the first success; a second keeper
+        can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-balance-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 690
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-1
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Overlooked Margin'
+    Speaker: Avel
+    Prompt: A repair log records outer gardeners rescuing the fountain during a drought.
+      The public branch was reciprocal refuge infrastructure rather than an ornamental
+      favor. This independent margin changes how the act's first conclusion must
+      be preserved; inspect it before the final hearing.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    - adventure-complete-dawnspire-sanctuary-act-public-water-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A repair log records outer gardeners rescuing the fountain during
+        a drought. The public branch was reciprocal refuge infrastructure rather
+        than an ornamental favor. Its practical requirement is recorded: Restore
+        the outer gardeners'' repair work to the aqueduct history.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 350
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-2
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Read the Margin''s Requirement'
+    Speaker: Avel
+    Prompt: 'A repair log records outer gardeners rescuing the fountain during a
+      drought. The public branch was reciprocal refuge infrastructure rather than
+      an ornamental favor. Which requirement follows from the margin you inspected
+      at the previous location?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The display's abundance cannot prove the refuge's need is impossible.
+        The original plan gives the public measure first place.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The display's abundance
+        cannot prove the refuge's need is impossible. The original plan gives the
+        public measure first place.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Restore the outer gardeners' repair work to the aqueduct history
+      Response: Restore the outer gardeners' repair work to the aqueduct history.
+        The overlooked evidence now has a working place in the plan, rather than
+        a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-2-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-3
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Who Can Verify the Correction?'
+    Speaker: Avel
+    Prompt: The inner aqueduct scale uses deep marks and the outer copy uses half-depth
+      marks with twice the spacing. Comparing their raw numbers makes the same flow
+      appear unequal. Choose whether the affected witnesses or paired independent
+      keepers should present this new inspection; preserve its specific result for
+      the next mechanism.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The outer beds were denied their measured supply. The original witnesses
+        present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Restore the outer gardeners' repair work to the aqueduct history.
+        Independent keepers compare the old claim, witness and repaired condition
+        without erasing their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-4
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
+    Title: 'Independent Inspection: public water'
+    Speaker: Avel
+    Prompt: 'What must the joint inspectors compare before judging distribution from
+      the two scales?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Numbers require compatible units. The inspection identifies different
+        scale spacing before a claim about distribution is valid. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Convert both readings to the same flow measure
+      Response: Convert both readings to the same flow measure. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Assume equal numbers mean equal water
+      Response: Numbers require compatible units. The inspection identifies different
+        scale spacing before a claim about distribution is valid.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Trust whichever scale has the larger marks
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 470
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-5
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Care During the Repair'
+    Speaker: Avel
+    Prompt: A garden trial compares a shaded outer bed with a sunlit inner bed and
+      blames their difference entirely on water. The maintenance book requires comparable
+      light before testing the aqueduct's effect. People still need care while this
+      newly observed condition is corrected. Choose a temporary supervised arrangement
+      or a clearly marked alternate refuge, preserving the inspection result for
+      the next test.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: Let both inner and outer gardeners inspect the same measure. Shared
+        witnesses keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Restore the outer gardeners' repair work to the aqueduct history.
+        The alternate refuge keeps the affected people safe while independent keepers
+        verify the final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-extension-6
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
+    Title: 'Independent Inspection: public water'
+    Speaker: Avel
+    Prompt: 'Which comparison can test the repaired water distribution fairly?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
+    Choices:
+    - Id: reverse
+      Caption: Use the darkest bed against the brightest one
+      Response: The inspection identifies a second changing condition. Similar light
+        allows the water measure to be meaningfully compared.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Judge the channel only by the fountain's appearance
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The inspection identifies a second changing condition. Similar light
+        allows the water measure to be meaningfully compared. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Compare beds with similar light and measured water
+      Response: Compare beds with similar light and measured water. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-extension-6-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-conclusion
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
+    Title: 'Act II: The Aqueduct''s Hidden Branch: The Lasting Resolution'
+    Speaker: Avel
+    Prompt: The spring can serve its gardens and the people arriving beyond them.
+      Decide whether its public measure should be maintained by one mixed crew or
+      by paired independent witnesses. The mechanism, witness, contradiction and
+      ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: dawnspire-sanctuary-act-public-water
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The outer beds were denied their measured supply. Let both inner
+        and outer gardeners inspect the same measure. The community preserves the
+        complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Restore the outer gardeners' repair work to the aqueduct history.
+        Two independently held records preserve both the repair and the right to
+        question how it is maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-conclusion-paired
+      Correct: 1
+    RewardCoins: 142
+    RewardExperience: 800
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-trial-a-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-public-water-trial-b-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
+    Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-public-water-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-witness
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-witness
+    Title: 'Act III: The Hearing Beneath the Mural: Hear the Witness'
+    Speaker: Avel
+    Prompt: The garden council cites a mural that shows only its founders seated.
+      A painter's rubbing preserves an empty bench under fresh gold paint, and an
+      old minute records a traveler's unanswered petition.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-main-3
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The garden council cites a mural that shows only its founders seated.
+        A painter's rubbing preserves an empty bench under fresh gold paint, and
+        an old minute records a traveler's unanswered petition. The testimony is
+        recorded with its source; compare it with the independent record before deciding
+        the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 390
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-record
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-record
+    Title: 'Act III: The Hearing Beneath the Mural: Inspect the Independent Record'
+    Speaker: Avel
+    Prompt: The hearing rule requires a claim, the affected person's reply and an
+      inspectable record of the decision. The empty bench represents the next unheard
+      traveler, not a missing founder's throne.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The hearing rule requires a claim, the affected person's reply and
+        an inspectable record of the decision. The empty bench represents the next
+        unheard traveler, not a missing founder's throne. Its symbols and conditions
+        remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 440
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-approach
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-approach
+    Title: 'Act III: The Hearing Beneath the Mural: Choose Your Investigation'
+    Speaker: Avel
+    Prompt: 'The garden council cites a mural that shows only its founders seated.
+      A painter''s rubbing preserves an empty bench under fresh gold paint, and an
+      old minute records a traveler''s unanswered petition.
+
+
+      Two approaches
+      can establish what happened. Choose whom to work beside first; their evidence
+      determines the assistance you can later use.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-record
+    Choices:
+    - Id: route-a
+      Caption: Inspect the painter's older rubbing
+      Response: The painter preserves the gold layer with its date instead of simply
+        scraping it away. The rubbing and overpaint can now be compared by anyone
+        at the hearing.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Read the unanswered petition's minute
+      Response: The petition's margin contains the traveler's reply under a later
+        pasted summary. You recover the reply with its provenance intact rather than
+        replacing the entire old minute.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-mechanism
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
+    Title: 'Act III: The Hearing Beneath the Mural: Restore the Working Mechanism'
+    Speaker: Avel
+    Prompt: 'The hearing desk has room for a claim, a reply and a final record. Use
+      the rule to arrange a hearing that does not decide the petition before its
+      author can answer.
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-approach
+    Choices:
+    - Id: reverse
+      Caption: Publish the decision before reading the petitioner's reply
+      Response: A summary written before the reply is not the full hearing. The empty
+        bench is waiting for the person still unheard.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Keep the claim and final summary while omitting the reply
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A summary written before the reply is not the full hearing. The empty
+        bench is waiting for the person still unheard. The independent record remains
+        available. Its rule must fit the witness's actual conditions; forcing the
+        mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Hear claim and reply before making the inspectable record
+      Response: Hear claim and reply before making the inspectable record. The mechanism
+        now follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-dispute
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-dispute
+    Title: 'Act III: The Hearing Beneath the Mural: Test the Contradiction'
+    Speaker: Avel
+    Prompt: 'The council argues that restoring the bench would erase the founders''
+      history. The dated rubbing and preserved gold layer allow the alteration and
+      the original welcome to be seen together.
+
+
+      A wrong arrangement is safe
+      to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    - adventure-complete-dawnspire-sanctuary-act-open-council-trial-a
+    Choices:
+    - Id: solve
+      Caption: Preserving both layers makes the altered history inspectable
+      Response: Preserving both layers makes the altered history inspectable. The
+        hearing must now respond to what the evidence establishes instead of repeating
+        the original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A restoration need not pretend an alteration never occurred. The
+        evidence is stronger when its layers remain visible.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A restoration need not pretend an alteration never occurred. The
+        evidence is stronger when its layers remain visible. Compare the original
+        witness with the independent record, not merely the most confident accusation.
+        Both are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-action
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-action
+    Title: 'Act III: The Hearing Beneath the Mural: Act on the Finding'
+    Speaker: Avel
+    Prompt: 'The council argues that restoring the bench would erase the founders''
+      history. The dated rubbing and preserved gold layer allow the alteration and
+      the original welcome to be seen together.
+
+
+      The finding is recorded:
+      Preserving both layers makes the altered history inspectable. Use the assistance
+      established on your chosen investigation route; an unrelated title or a stronger
+      companion cannot replace that evidence.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Inspect the painter''s older rubbing'
+      Response: The painter preserves the gold layer with its date instead of simply
+        scraping it away. The rubbing and overpaint can now be compared by anyone
+        at the hearing. You put that evidence to work while preserving the other
+        community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-a
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Read the unanswered petition''s minute'
+      Response: The petition's margin contains the traveler's reply under a later
+        pasted summary. You recover the reply with its provenance intact rather than
+        replacing the entire old minute. You put that evidence to work while preserving
+        the other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-b
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-balance
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    Title: 'Act III: The Hearing Beneath the Mural: Protect the Next Traveler'
+    Speaker: Avel
+    Prompt: 'The petition is answered, but the council proposes keeping the full
+      minute private and publishing only its favorable summary. Which part of the
+      hearing rule would be lost?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-action
+    Choices:
+    - Id: solve
+      Caption: The inspectable record of claim, reply and decision
+      Response: The inspectable record of claim, reply and decision. The practical
+        protection remains in place after the first success; a second keeper can
+        now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A favorable conclusion cannot substitute for evidence people may
+        inspect. The rule protects future disagreements too.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A favorable conclusion cannot substitute for evidence people may
+        inspect. The rule protects future disagreements too. Return to the independent
+        record's full conditions. A repaired opening is incomplete if its protection
+        disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 690
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-1
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
+    Title: 'Act III: The Hearing Beneath the Mural: The Overlooked Margin'
+    Speaker: Avel
+    Prompt: An older minute shows a founder changing their decision after a visitor
+      replied. The council's authority once included the ability to be corrected.
+      This independent margin changes how the act's first conclusion must be preserved;
+      inspect it before the final hearing.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    - adventure-complete-dawnspire-sanctuary-act-open-council-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'An older minute shows a founder changing their decision after a
+        visitor replied. The council''s authority once included the ability to be
+        corrected. Its practical requirement is recorded: Preserve correction as
+        part of the council''s legitimate work.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 350
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-2
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
+    Title: 'Act III: The Hearing Beneath the Mural: Read the Margin''s Requirement'
+    Speaker: Avel
+    Prompt: 'An older minute shows a founder changing their decision after a visitor
+      replied. The council''s authority once included the ability to be corrected.
+      Which requirement follows from the margin you inspected at the previous location?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
+    Choices:
+    - Id: solve
+      Caption: Preserve correction as part of the council's legitimate work
+      Response: Preserve correction as part of the council's legitimate work. The
+        overlooked evidence now has a working place in the plan, rather than a decorative
+        mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: A summary written before the reply is not the full hearing. The empty
+        bench is waiting for the person still unheard.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. A summary written
+        before the reply is not the full hearing. The empty bench is waiting for
+        the person still unheard.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-3
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
+    Title: 'Act III: The Hearing Beneath the Mural: Who Can Verify the Correction?'
+    Speaker: Avel
+    Prompt: The restored minute contains the traveler's reply, but the council's
+      published copy still replaces it with a blank ruled space. Both copies carry
+      the same official date. Choose whether the affected witnesses or paired independent
+      keepers should present this new inspection; preserve its specific result for
+      the next mechanism.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: Preserving both layers makes the altered history inspectable. The
+        original witnesses present the correction with the margin preserved beside
+        their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve correction as part of the council's legitimate work. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-4
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
+    Title: 'Independent Inspection: open council'
+    Speaker: Avel
+    Prompt: 'Which source should a public correction preserve to establish the omitted
+      reply?
+
+
+      A wrong arrangement is safe to reset. Review the recorded clues
+      or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
+    Choices:
+    - Id: force
+      Caption: Rewrite both copies without recording the omission
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Matching dates do not prove matching content. Preserving both copies
+        shows precisely what the publication omitted. The specific inspection was
+        recorded at the previous location. Compare its symbols, measurements and
+        conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep the full reply and compare both same-date copies
+      Response: Keep the full reply and compare both same-date copies. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Treat the official date as proof the copies are identical
+      Response: Matching dates do not prove matching content. Preserving both copies
+        shows precisely what the publication omitted.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 470
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-5
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
+    Title: 'Act III: The Hearing Beneath the Mural: Care During the Repair'
+    Speaker: Avel
+    Prompt: The council archive preserves a correction but files it under a private
+      family name absent from the original claim. Its public index still points only
+      to the old summary. People still need care while this newly observed condition
+      is corrected. Choose a temporary supervised arrangement or a clearly marked
+      alternate refuge, preserving the inspection result for the next test.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
+    Choices:
+    - Id: supervised
+      Caption: Keep the repaired route under shared supervision
+      Response: The inspectable record of claim, reply and decision. Shared witnesses
+        keep this condition available while the hearing is completed.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-5-supervised
+      Correct: 1
+    - Id: alternate
+      Caption: Open a clearly marked alternate refuge during the hearing
+      Response: Preserve correction as part of the council's legitimate work. The
+        alternate refuge keeps the affected people safe while independent keepers
+        verify the final record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-5-alternate
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-extension-6
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
+    Title: 'Independent Inspection: open council'
+    Speaker: Avel
+    Prompt: 'How can a future traveler find the correction from the original disputed
+      claim?
+
+
+      A wrong arrangement is safe to reset. Review the recorded clues
+      or use the hint, then try again.'
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
+    Choices:
+    - Id: solve
+      Caption: Link the public index to the claim and its correction
+      Response: Link the public index to the claim and its correction. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-extension-6-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the correction under the private family name
+      Response: A preserved record can remain practically hidden. The index must
+        connect the original question to its corrected evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Replace the index with a celebration of the decision
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A preserved record can remain practically hidden. The index must
+        connect the original question to its corrected evidence. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-conclusion
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
+    Title: 'Act III: The Hearing Beneath the Mural: The Lasting Resolution'
+    Speaker: Avel
+    Prompt: The empty bench can return to the hearing. Decide whether the next session
+      should invite the old petitioners first or ask travelers to choose an independent
+      witness for every future minute. The mechanism, witness, contradiction and
+      ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: dawnspire-sanctuary-act-open-council
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: Preserving both layers makes the altered history inspectable. The
+        inspectable record of claim, reply and decision. The community preserves
+        the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve correction as part of the council's legitimate work. Two
+        independently held records preserve both the repair and the right to question
+        how it is maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-conclusion-paired
+      Correct: 1
+    RewardCoins: 142
+    RewardExperience: 800
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-trial-a-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
+    Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-act-open-council-trial-b-camp
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
+    Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-act-open-council-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  Quests:
+  - Id: dawnspire-sanctuary-promise
+    MapId: dawnspire-sanctuary
+    Title: The Garden Without Walls
+    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
+      mechanisms and a witnessed resolution.
+    ActivityIds:
+    - dawnspire-sanctuary-main-1
+    - dawnspire-sanctuary-act-founders-gate-witness
+    - dawnspire-sanctuary-act-founders-gate-record
+    - dawnspire-sanctuary-act-founders-gate-approach
+    - dawnspire-sanctuary-act-founders-gate-mechanism
+    - dawnspire-sanctuary-act-founders-gate-dispute
+    - dawnspire-sanctuary-act-founders-gate-action
+    - dawnspire-sanctuary-act-founders-gate-balance
+    - dawnspire-sanctuary-act-founders-gate-extension-1
+    - dawnspire-sanctuary-act-founders-gate-extension-2
+    - dawnspire-sanctuary-act-founders-gate-extension-3
+    - dawnspire-sanctuary-act-founders-gate-extension-4
+    - dawnspire-sanctuary-act-founders-gate-extension-5
+    - dawnspire-sanctuary-act-founders-gate-extension-6
+    - dawnspire-sanctuary-act-founders-gate-conclusion
+    - dawnspire-sanctuary-main-2
+    - dawnspire-sanctuary-act-public-water-witness
+    - dawnspire-sanctuary-act-public-water-record
+    - dawnspire-sanctuary-act-public-water-approach
+    - dawnspire-sanctuary-act-public-water-mechanism
+    - dawnspire-sanctuary-act-public-water-dispute
+    - dawnspire-sanctuary-act-public-water-action
+    - dawnspire-sanctuary-act-public-water-balance
+    - dawnspire-sanctuary-act-public-water-extension-1
+    - dawnspire-sanctuary-act-public-water-extension-2
+    - dawnspire-sanctuary-act-public-water-extension-3
+    - dawnspire-sanctuary-act-public-water-extension-4
+    - dawnspire-sanctuary-act-public-water-extension-5
+    - dawnspire-sanctuary-act-public-water-extension-6
+    - dawnspire-sanctuary-act-public-water-conclusion
+    - dawnspire-sanctuary-main-3
+    - dawnspire-sanctuary-act-open-council-witness
+    - dawnspire-sanctuary-act-open-council-record
+    - dawnspire-sanctuary-act-open-council-approach
+    - dawnspire-sanctuary-act-open-council-mechanism
+    - dawnspire-sanctuary-act-open-council-dispute
+    - dawnspire-sanctuary-act-open-council-action
+    - dawnspire-sanctuary-act-open-council-balance
+    - dawnspire-sanctuary-act-open-council-extension-1
+    - dawnspire-sanctuary-act-open-council-extension-2
+    - dawnspire-sanctuary-act-open-council-extension-3
+    - dawnspire-sanctuary-act-open-council-extension-4
+    - dawnspire-sanctuary-act-open-council-extension-5
+    - dawnspire-sanctuary-act-open-council-extension-6
+    - dawnspire-sanctuary-act-open-council-conclusion
+    - dawnspire-sanctuary-main-4
+    - dawnspire-sanctuary-main-5
+    Optional: 0
+  - Id: dawnspire-sanctuary-travelers-petition
+    MapId: dawnspire-sanctuary
+    Title: The Petition at the Gate
+    Summary: A refused traveler's seal matches the founders' unbarred gate, while
+      the modern gate rule demands a later family crest.
+    ActivityIds:
+    - dawnspire-sanctuary-travelers-petition-evidence
+    - dawnspire-sanctuary-travelers-petition-mechanism
+    - dawnspire-sanctuary-travelers-petition-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-mural-forgery
+    MapId: dawnspire-sanctuary
+    Title: Gold Paint Over an Empty Seat
+    Summary: Fresh gold hides an empty seat in the founding mural. A painter's invoice
+      dates the covering to the year the gates closed.
+    ActivityIds:
+    - dawnspire-sanctuary-mural-forgery-evidence
+    - dawnspire-sanctuary-mural-forgery-mechanism
+    - dawnspire-sanctuary-mural-forgery-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-aqueduct-garden
+    MapId: dawnspire-sanctuary
+    Title: Water for the Outer Beds
+    Summary: The outer garden withers while the fountain overflows. An aqueduct plan
+      marks a public branch sealed by a decorative crest.
+    ActivityIds:
+    - dawnspire-sanctuary-aqueduct-garden-evidence
+    - dawnspire-sanctuary-aqueduct-garden-mechanism
+    - dawnspire-sanctuary-aqueduct-garden-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-shadow-archive
+    MapId: dawnspire-sanctuary
+    Title: A Letter to the Hollow
+    Summary: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
+      lost children. Its return address points toward the garden's oldest open gate.
+    ActivityIds:
+    - dawnspire-sanctuary-shadow-archive-evidence
+    - dawnspire-sanctuary-shadow-archive-mechanism
+    - dawnspire-sanctuary-shadow-archive-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-hearing-keeper
+    MapId: dawnspire-sanctuary
+    Title: The Keeper Who Listened
+    Summary: Three council minutes repeat the same objection, but only the oldest
+      minute records the affected travelers' reply in the margin.
+    ActivityIds:
+    - dawnspire-sanctuary-hearing-keeper-evidence
+    - dawnspire-sanctuary-hearing-keeper-mechanism
+    - dawnspire-sanctuary-hearing-keeper-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-legendary-investigation
+    MapId: dawnspire-sanctuary
+    Title: The Hidden Guardian of Dawnspire Sanctuary
+    Summary: Revisit the realm's evidence, carry its promise to a hidden guardian,
+      capture it with any elemental Prism, then record its place in the concord.
+    ActivityIds:
+    - dawnspire-sanctuary-legendary-trace
+    - dawnspire-sanctuary-legendary-invitation
+    - dawnspire-sanctuary-legendary-resolution
+    Optional: 1
+  - Id: dawnspire-sanctuary-act-founders-gate
+    MapId: dawnspire-sanctuary
+    Title: 'Act I: The Founders'' Unbarred Gate'
+    Summary: At the sanctuary gate a family crest is demanded from travelers carrying
+      the founders' older open-door seal. A guard shows a newer rule that was added
+      during a temporary garden closure. The founding charter promises water, rest
+      and a hearing before exclusion. Its open-door seal belongs to the traveler,
+      while the later family crest records a garden steward's office rather than
+      a right to refuge.
+    ActivityIds:
+    - dawnspire-sanctuary-act-founders-gate-witness
+    - dawnspire-sanctuary-act-founders-gate-record
+    - dawnspire-sanctuary-act-founders-gate-approach
+    - dawnspire-sanctuary-act-founders-gate-mechanism
+    - dawnspire-sanctuary-act-founders-gate-dispute
+    - dawnspire-sanctuary-act-founders-gate-action
+    - dawnspire-sanctuary-act-founders-gate-balance
+    - dawnspire-sanctuary-act-founders-gate-extension-1
+    - dawnspire-sanctuary-act-founders-gate-extension-2
+    - dawnspire-sanctuary-act-founders-gate-extension-3
+    - dawnspire-sanctuary-act-founders-gate-extension-4
+    - dawnspire-sanctuary-act-founders-gate-extension-5
+    - dawnspire-sanctuary-act-founders-gate-extension-6
+    - dawnspire-sanctuary-act-founders-gate-conclusion
+    Optional: 0
+  - Id: dawnspire-sanctuary-act-public-water
+    MapId: dawnspire-sanctuary
+    Title: 'Act II: The Aqueduct''s Hidden Branch'
+    Summary: The outer garden is told its spring cannot support another refuge. The
+      central fountain overflows while an old aqueduct branch ends behind a decorative
+      crest above the outer beds. The aqueduct plan distinguishes a measured public
+      branch from an ornamental overflow. It requires the public measure to be set
+      before the ornament fills, and its inspection mark belongs on both sides of
+      the wall.
+    ActivityIds:
+    - dawnspire-sanctuary-act-public-water-witness
+    - dawnspire-sanctuary-act-public-water-record
+    - dawnspire-sanctuary-act-public-water-approach
+    - dawnspire-sanctuary-act-public-water-mechanism
+    - dawnspire-sanctuary-act-public-water-dispute
+    - dawnspire-sanctuary-act-public-water-action
+    - dawnspire-sanctuary-act-public-water-balance
+    - dawnspire-sanctuary-act-public-water-extension-1
+    - dawnspire-sanctuary-act-public-water-extension-2
+    - dawnspire-sanctuary-act-public-water-extension-3
+    - dawnspire-sanctuary-act-public-water-extension-4
+    - dawnspire-sanctuary-act-public-water-extension-5
+    - dawnspire-sanctuary-act-public-water-extension-6
+    - dawnspire-sanctuary-act-public-water-conclusion
+    Optional: 0
+  - Id: dawnspire-sanctuary-act-open-council
+    MapId: dawnspire-sanctuary
+    Title: 'Act III: The Hearing Beneath the Mural'
+    Summary: The garden council cites a mural that shows only its founders seated.
+      A painter's rubbing preserves an empty bench under fresh gold paint, and an
+      old minute records a traveler's unanswered petition. The hearing rule requires
+      a claim, the affected person's reply and an inspectable record of the decision.
+      The empty bench represents the next unheard traveler, not a missing founder's
+      throne.
+    ActivityIds:
+    - dawnspire-sanctuary-act-open-council-witness
+    - dawnspire-sanctuary-act-open-council-record
+    - dawnspire-sanctuary-act-open-council-approach
+    - dawnspire-sanctuary-act-open-council-mechanism
+    - dawnspire-sanctuary-act-open-council-dispute
+    - dawnspire-sanctuary-act-open-council-action
+    - dawnspire-sanctuary-act-open-council-balance
+    - dawnspire-sanctuary-act-open-council-extension-1
+    - dawnspire-sanctuary-act-open-council-extension-2
+    - dawnspire-sanctuary-act-open-council-extension-3
+    - dawnspire-sanctuary-act-open-council-extension-4
+    - dawnspire-sanctuary-act-open-council-extension-5
+    - dawnspire-sanctuary-act-open-council-extension-6
+    - dawnspire-sanctuary-act-open-council-conclusion
+    Optional: 0
+  Challenges:
+  - Id: dawnspire-sanctuary-champion
+    MapId: dawnspire-sanctuary
+    NodeId: adv-champion
+    Title: 'Dawnspire Sanctuary: Champion''s Accord'
+    Description: Avel invites a stronger, fair rematch built around A fast pressure
+      pattern leaves a short recovery opening. Read the visible turn state and prepare
+      an answer. The original guardian blessing and its first reward remain unchanged.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 1
+  - Id: dawnspire-sanctuary-elite
+    MapId: dawnspire-sanctuary
+    NodeId: adv-elite
+    Title: 'Dawnspire Sanctuary: The Hidden Trial'
+    Description: An optional enclave tests the lesson of The Garden Without Walls.
+      The floor combines recovery, pressure and disruption. Every prepared option
+      has a use; no capture or inventory purchase is required. This encounter is
+      never required to finish the regional story.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-champion
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: dawnspire-sanctuary-legendary
+    MapId: dawnspire-sanctuary
+    NodeId: adv-legendary
+    Title: The Hidden Guardian of Dawnspire Sanctuary
+    Description: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-dawnspire-sanctuary-legendary-trace
+    - adventure-complete-dawnspire-sanctuary-legendary-invitation
+    TowerFloor: 0
+    Legendary: 1
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-07
+    MapId: dawnspire-sanctuary
+    NodeId: adv-concord-tower-07
+    Title: 'Concord Tower 7: Choose Your Moment'
+    Description: Foundation trial. A fast pressure pattern leaves a short recovery
+      opening. Read the visible turn state and prepare an answer. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-06
+    TowerFloor: 7
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-17
+    MapId: dawnspire-sanctuary
+    NodeId: adv-concord-tower-17
+    Title: 'Concord Tower 17: Choose Your Moment'
+    Description: Mastery trial. A fast pressure pattern leaves a short recovery opening.
+      Read the visible turn state and prepare an answer. Free rest is available before
+      this floor. A clear is saved once; leaving preserves every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-16
+    TowerFloor: 17
+    Legendary: 0
+    Superboss: 0
+    Champion: 0

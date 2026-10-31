@@ -1,0 +1,3111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3775a374d1eda9d45a49e5f6ae037bae, type: 3}
+  m_Name: stormforge-reach
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.RealmWorldStory
+  WorldId: stormforge-reach
+  Chapters:
+  - MapId: stormforge-reach
+    Title: The Current We Share
+    Index: 4
+    MinHours: 6
+    MaxHours: 8
+    MainActivityIds:
+    - stormforge-reach-main-1
+    - stormforge-reach-act-commons-return-witness
+    - stormforge-reach-act-commons-return-record
+    - stormforge-reach-act-commons-return-approach
+    - stormforge-reach-act-commons-return-mechanism
+    - stormforge-reach-act-commons-return-dispute
+    - stormforge-reach-act-commons-return-action
+    - stormforge-reach-act-commons-return-balance
+    - stormforge-reach-act-commons-return-extension-1
+    - stormforge-reach-act-commons-return-extension-2
+    - stormforge-reach-act-commons-return-extension-3
+    - stormforge-reach-act-commons-return-extension-4
+    - stormforge-reach-act-commons-return-conclusion
+    - stormforge-reach-main-2
+    - stormforge-reach-act-tram-priority-witness
+    - stormforge-reach-act-tram-priority-record
+    - stormforge-reach-act-tram-priority-approach
+    - stormforge-reach-act-tram-priority-mechanism
+    - stormforge-reach-act-tram-priority-dispute
+    - stormforge-reach-act-tram-priority-action
+    - stormforge-reach-act-tram-priority-balance
+    - stormforge-reach-act-tram-priority-extension-1
+    - stormforge-reach-act-tram-priority-extension-2
+    - stormforge-reach-act-tram-priority-extension-3
+    - stormforge-reach-act-tram-priority-extension-4
+    - stormforge-reach-act-tram-priority-conclusion
+    - stormforge-reach-main-3
+    - stormforge-reach-act-machine-testimony-witness
+    - stormforge-reach-act-machine-testimony-record
+    - stormforge-reach-act-machine-testimony-approach
+    - stormforge-reach-act-machine-testimony-mechanism
+    - stormforge-reach-act-machine-testimony-dispute
+    - stormforge-reach-act-machine-testimony-action
+    - stormforge-reach-act-machine-testimony-balance
+    - stormforge-reach-act-machine-testimony-extension-1
+    - stormforge-reach-act-machine-testimony-extension-2
+    - stormforge-reach-act-machine-testimony-extension-3
+    - stormforge-reach-act-machine-testimony-extension-4
+    - stormforge-reach-act-machine-testimony-conclusion
+    - stormforge-reach-main-4
+    - stormforge-reach-main-5
+  Activities:
+  - Id: stormforge-reach-main-1
+    MapId: stormforge-reach
+    NodeId: trail-keeper-path-brook-1
+    Title: 'The Current We Share: The Evidence'
+    Speaker: Iona
+    Prompt: Iona's workshop ledger marks return wires with circles and supply wires
+      with arrows. An old fuse sketch shows why a circuit must close its return before
+      taking storm power. A third symbol marks the homes the forge once served.
+    QuestId: stormforge-reach-promise
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: record
+      Caption: Record the evidence
+      Response: 'You copy the safe circuit: earth the return, connect the homes,
+        then admit the supply. Switches are reversible and wrong circuits discharge
+        harmlessly.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-1-record
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 500
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-main-2
+    MapId: stormforge-reach
+    NodeId: trail-keeper-path-brook-2
+    Title: 'The Current We Share: The First Road'
+    Speaker: Iona
+    Prompt: The darkened commons needs safe light, while the stalled tram carries
+      stranded workers. Choose which circuit to repair first; its crew will help
+      finish the central relay.
+    QuestId: stormforge-reach-promise
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-1
+    - adventure-complete-stormforge-reach-act-commons-return-conclusion
+    Choices:
+    - Id: route-a
+      Caption: Light the commons first
+      Response: Commons electricians give you a measured grounding braid. It can
+        shield the central relay while every district reconnects.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-2-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Restore the workers' tram first
+      Response: The tram crew recovers a spare return coil. It can complete the central
+        relay without drawing power away from the commons.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-2-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 580
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-main-3
+    MapId: stormforge-reach
+    NodeId: trail-wild-meadow-path-bridge-1
+    Title: 'The Current We Share: The Mechanism'
+    Speaker: Iona
+    Prompt: 'The relay has return, homes and supply switches. The fuse sketch warns
+      that an ungrounded supply burns out the useful route. Set the safe connection.
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-2
+    - adventure-complete-stormforge-reach-act-tram-priority-conclusion
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The supply is last. Grounding is the first protection, not a reward
+        for finishing the circuit. Bypassing the homes recreates the hoarded storm.
+        Follow the shared circuit shown in the workshop ledger.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Return grounded, homes connected, supply last
+      Response: The conductor channels glow in sequence. A safe relay releases the
+        lightning trapped above the forge.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-3-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The supply is last. Grounding is the first protection, not a reward
+        for finishing the circuit.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Bypassing the homes recreates the hoarded storm. Follow the shared
+        circuit shown in the workshop ledger.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 740
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-route-a
+    MapId: stormforge-reach
+    NodeId: adv-route-a
+    Title: Light the commons first
+    Speaker: Iona
+    Prompt: Commons electricians give you a measured grounding braid. It can shield
+      the central relay while every district reconnects. Investigate the route's
+      evidence here before returning to resolve the shared mechanism.
+    QuestId: stormforge-reach-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-stormforge-reach-main-2-route-a
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: Commons electricians give you a measured grounding braid. It can
+        shield the central relay while every district reconnects.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-route-a-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-route-b
+    MapId: stormforge-reach
+    NodeId: adv-route-b
+    Title: Restore the workers' tram first
+    Speaker: Iona
+    Prompt: The tram crew recovers a spare return coil. It can complete the central
+      relay without drawing power away from the commons. Investigate the route's
+      evidence here before returning to resolve the shared mechanism.
+    QuestId: stormforge-reach-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-stormforge-reach-main-2-route-b
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The tram crew recovers a spare return coil. It can complete the central
+        relay without drawing power away from the commons.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-route-b-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 590
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-main-4
+    MapId: stormforge-reach
+    NodeId: trail-wild-canopy-lorekeeper-1
+    Title: 'The Current We Share: The Shared Resolution'
+    Speaker: Iona
+    Prompt: The old central coil has a gap. Fit the grounding braid or spare return
+      coil from your chosen district, then send power to both neighborhoods.
+    QuestId: stormforge-reach-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-3
+    - adventure-complete-stormforge-reach-act-machine-testimony-conclusion
+    Choices:
+    - Id: route-a
+      Caption: 'Use the help from: Light the commons first'
+      Response: Commons electricians give you a measured grounding braid. It can
+        shield the central relay while every district reconnects. The second community
+        now receives the same care.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-main-2-route-a
+      - adventure-complete-stormforge-reach-route-a
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-4-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Use the help from: Restore the workers'' tram first'
+      Response: The tram crew recovers a spare return coil. It can complete the central
+        relay without drawing power away from the commons. The first community now
+        shares its aid with its neighbor.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-main-2-route-b
+      - adventure-complete-stormforge-reach-route-b
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-4-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 830
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-main-5
+    MapId: stormforge-reach
+    NodeId: trail-wild-ruins-path-rise-1
+    Title: 'The Current We Share: The Last Promise'
+    Speaker: Iona
+    Prompt: 'The dynamo''s last switch can feed only the crown or split its current
+      through the already grounded homes. Which completes the first smiths'' design?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-4
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The circle marks a shared return. A crown-only circuit repeats the
+        failure described in Iona's ledger.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The evidence remains in your journal. Review the first promise and
+        try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The circle marks a shared return. A crown-only circuit repeats the
+        failure described in Iona's ledger. The evidence remains in your journal.
+        Review the first promise and try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Split the current through the homes
+      Response: Homes, tram and forge share one safe current. Iona records who helped
+        the relay so the guardian sees a restored circuit rather than a hoarded storm.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-main-5-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 1010
+    Rewards:
+    - ItemId: prism-electric
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-camp-wild-meadow
+    MapId: stormforge-reach
+    NodeId: trail-path-brook-wild-meadow-1
+    Title: Shelter before wild meadow
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-wild-meadow-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-camp-wild-canopy
+    MapId: stormforge-reach
+    NodeId: trail-path-bridge-wild-canopy-1
+    Title: Shelter before wild canopy
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-wild-canopy-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-camp-wild-ruins
+    MapId: stormforge-reach
+    NodeId: trail-lorekeeper-wild-ruins-4
+    Title: Shelter before wild ruins
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-wild-ruins-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-camp-sentinel
+    MapId: stormforge-reach
+    NodeId: trail-path-rise-sentinel-1
+    Title: Shelter before sentinel
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-sentinel-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-camp-guardian
+    MapId: stormforge-reach
+    NodeId: trail-shrine-guardian-1
+    Title: Shelter before guardian
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-guardian-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-camp-sparring
+    MapId: stormforge-reach
+    NodeId: adv-camp-sparring
+    Title: Shelter before sparring
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-camp-sparring-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-power-theft-evidence
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-evidence
+    Title: 'The Missing Light: Evidence'
+    Speaker: Iona
+    Prompt: A workshop meter records a surge while the commons lamp records a loss
+      at exactly the same relay position. A fused return wire bridges both readings.
+    QuestId: stormforge-reach-power-theft
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A workshop meter records a surge while the commons lamp records a
+        loss at exactly the same relay position. A fused return wire bridges both
+        readings. This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-power-theft-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-power-theft-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-mechanism
+    Title: 'The Missing Light: Test the Evidence'
+    Speaker: Iona
+    Prompt: 'What should be repaired before accusing the workshop?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: stormforge-reach-power-theft
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-power-theft-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Both records can be true without a thief. Follow the wire that joins
+        their meters. Compare the recorded observation with the claim. You may review
+        the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The fused shared return wire
+      Response: The fused shared return wire. The evidence supports this route; the
+        investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-power-theft-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Both records can be true without a thief. Follow the wire that joins
+        their meters.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-power-theft-resolution
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-resolution
+    Title: 'The Missing Light: Your Resolution'
+    Speaker: Iona
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Publish both readings with the repair
+      record; the workshop and commons share an inspection schedule.
+
+
+      Invite
+      both crews to repair the return together and leave the meters visible for future
+      checks.'
+    QuestId: stormforge-reach-power-theft
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-power-theft-mechanism
+    Choices:
+    - Id: community
+      Caption: Publish both readings with the repair record; the workshop and commons
+        share an inspection schedule.
+      Response: Publish both readings with the repair record; the workshop and commons
+        share an inspection schedule.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-power-theft-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Invite both crews to repair the return together and leave the meters
+        visible for future checks.
+      Response: Invite both crews to repair the return together and leave the meters
+        visible for future checks.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-power-theft-resolution-custodians
+      Correct: 1
+    RewardCoins: 85
+    RewardExperience: 520
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-automaton-name-evidence
+    MapId: stormforge-reach
+    NodeId: adv-automaton-name-evidence
+    Title: 'A Name Beyond the Serial: Evidence'
+    Speaker: Iona
+    Prompt: A maintenance automaton repeats an old worker's greeting. Its memory
+      strip distinguishes voluntary messages from factory instructions by a small
+      open circle.
+    QuestId: stormforge-reach-automaton-name
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A maintenance automaton repeats an old worker's greeting. Its memory
+        strip distinguishes voluntary messages from factory instructions by a small
+        open circle. This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-automaton-name-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-automaton-name-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-automaton-name-mechanism
+    Title: 'A Name Beyond the Serial: Test the Evidence'
+    Speaker: Iona
+    Prompt: 'Which strip contains the greeting it chose to keep?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: stormforge-reach-automaton-name
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-automaton-name-evidence
+    Choices:
+    - Id: solve
+      Caption: The greeting marked with an open circle
+      Response: The greeting marked with an open circle. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-automaton-name-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A serial number identifies a machine; the open circle identifies
+        the remembered choice.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A serial number identifies a machine; the open circle identifies
+        the remembered choice. Compare the recorded observation with the claim. You
+        may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-automaton-name-resolution
+    MapId: stormforge-reach
+    NodeId: adv-automaton-name-resolution
+    Title: 'A Name Beyond the Serial: Your Resolution'
+    Speaker: Iona
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Give the automaton a place in the
+      workers'' hall and preserve its chosen greeting.
+
+
+      Let it choose a new
+      workshop name while archiving the greeting with the worker''s family.'
+    QuestId: stormforge-reach-automaton-name
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-automaton-name-mechanism
+    Choices:
+    - Id: community
+      Caption: Give the automaton a place in the workers' hall and preserve its chosen
+        greeting.
+      Response: Give the automaton a place in the workers' hall and preserve its
+        chosen greeting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-automaton-name-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Let it choose a new workshop name while archiving the greeting with
+        the worker's family.
+      Response: Let it choose a new workshop name while archiving the greeting with
+        the worker's family.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-automaton-name-resolution-custodians
+      Correct: 1
+    RewardCoins: 85
+    RewardExperience: 520
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-storm-observatory-evidence
+    MapId: stormforge-reach
+    NodeId: adv-storm-observatory-evidence
+    Title: 'The Grounded Observatory: Evidence'
+    Speaker: Iona
+    Prompt: An observatory chart shows its telescope cable bypassing a grounding
+      ring. The stars remain visible through a detached manual eyepiece.
+    QuestId: stormforge-reach-storm-observatory
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: An observatory chart shows its telescope cable bypassing a grounding
+        ring. The stars remain visible through a detached manual eyepiece. This observation
+        is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-storm-observatory-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-storm-observatory-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-storm-observatory-mechanism
+    Title: 'The Grounded Observatory: Test the Evidence'
+    Speaker: Iona
+    Prompt: 'How can the observatory reopen safely without waiting for calm weather?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-storm-observatory
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-storm-observatory-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The chart shows an electrical fault, not a requirement for the sky
+        to become quiet. Compare the recorded observation with the claim. You may
+        review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Ground the cable and use the manual eyepiece
+      Response: Ground the cable and use the manual eyepiece. The evidence supports
+        this route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-storm-observatory-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The chart shows an electrical fault, not a requirement for the sky
+        to become quiet.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-storm-observatory-resolution
+    MapId: stormforge-reach
+    NodeId: adv-storm-observatory-resolution
+    Title: 'The Grounded Observatory: Your Resolution'
+    Speaker: Iona
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Reopen the observatory as a public
+      school; the grounding chart stays beside the telescope.
+
+
+      Move the eyepiece
+      to the commons and keep the tower for safe instrument maintenance.'
+    QuestId: stormforge-reach-storm-observatory
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-storm-observatory-mechanism
+    Choices:
+    - Id: community
+      Caption: Reopen the observatory as a public school; the grounding chart stays
+        beside the telescope.
+      Response: Reopen the observatory as a public school; the grounding chart stays
+        beside the telescope.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-storm-observatory-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Move the eyepiece to the commons and keep the tower for safe instrument
+        maintenance.
+      Response: Move the eyepiece to the commons and keep the tower for safe instrument
+        maintenance.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-storm-observatory-resolution-custodians
+      Correct: 1
+    RewardCoins: 85
+    RewardExperience: 520
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-underforge-evidence
+    MapId: stormforge-reach
+    NodeId: adv-underforge-evidence
+    Title: 'The Door Below the Tram: Evidence'
+    Speaker: Iona
+    Prompt: A tram service diagram labels a square as a service latch and a triangle
+      as the brake release. The square matches a door beneath the station.
+    QuestId: stormforge-reach-underforge
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A tram service diagram labels a square as a service latch and a triangle
+        as the brake release. The square matches a door beneath the station. This
+        observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-underforge-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-underforge-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-underforge-mechanism
+    Title: 'The Door Below the Tram: Test the Evidence'
+    Speaker: Iona
+    Prompt: 'Which control opens the underforge without releasing the tram?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-underforge
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-underforge-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The triangle moves the tram. Read the service legend before touching
+        the brake. Compare the recorded observation with the claim. You may review
+        the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Use the square service latch
+      Response: Use the square service latch. The evidence supports this route; the
+        investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-underforge-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The triangle moves the tram. Read the service legend before touching
+        the brake.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 410
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-underforge-resolution
+    MapId: stormforge-reach
+    NodeId: adv-underforge-resolution
+    Title: 'The Door Below the Tram: Your Resolution'
+    Speaker: Iona
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Open a public maintenance tour through
+      the underforge with the workers as guides.
+
+
+      Restore the underforge as
+      a quiet repair shelter and publish its safe entrance diagram.'
+    QuestId: stormforge-reach-underforge
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-underforge-mechanism
+    Choices:
+    - Id: community
+      Caption: Open a public maintenance tour through the underforge with the workers
+        as guides.
+      Response: Open a public maintenance tour through the underforge with the workers
+        as guides.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-underforge-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Restore the underforge as a quiet repair shelter and publish its safe
+        entrance diagram.
+      Response: Restore the underforge as a quiet repair shelter and publish its
+        safe entrance diagram.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-underforge-resolution-custodians
+      Correct: 1
+    RewardCoins: 85
+    RewardExperience: 520
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-legendary-trace
+    MapId: stormforge-reach
+    NodeId: adv-legendary-trace
+    Title: A New Trace in Stormforge Reach
+    Speaker: Iona
+    Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
+      of The Current We Share. Trace the promise your journey restored, or inspect
+      the keeper's surviving records if this road predates your new journal.
+    QuestId: stormforge-reach-legendary-investigation
+    Kind: 0
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: route-a
+      Caption: 'Revisit: Light the commons first'
+      Response: Commons electricians give you a measured grounding braid. It can
+        shield the central relay while every district reconnects. The hidden guardian
+        recognizes the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-main-2-route-a
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-trace-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Revisit: Restore the workers'' tram first'
+      Response: The tram crew recovers a spare return coil. It can complete the central
+        relay without drawing power away from the commons. The hidden guardian recognizes
+        the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-main-2-route-b
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-trace-route-b
+      Correct: 1
+    - Id: records
+      Caption: Compare the keeper's surviving records
+      Response: 'You copy the safe circuit: earth the return, connect the homes,
+        then admit the supply. Switches are reversible and wrong circuits discharge
+        harmlessly. The keeper identifies the hidden guardian''s refuge without inventing
+        choices you never made.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-trace-records
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 610
+    Rewards: []
+    Postgame: 1
+  - Id: stormforge-reach-legendary-invitation
+    MapId: stormforge-reach
+    NodeId: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Speaker: Iona
+    Prompt: 'The dynamo''s last switch can feed only the crown or split its current
+      through the already grounded homes. Which completes the first smiths'' design?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-legendary-investigation
+    Kind: 1
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary-trace
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The circle marks a shared return. A crown-only circuit repeats the
+        failure described in Iona's ledger. The guardian responds to the realm's
+        promise, not possession of a rare object. Review the trace and try another
+        invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Split the current through the homes
+      Response: The hidden guardian accepts the invitation. Its refuge is now discoverable.
+        Any Prism can succeed; lowering HP and choosing an effective element improve
+        the visible chance.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-invitation-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The circle marks a shared return. A crown-only circuit repeats the
+        failure described in Iona's ledger.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The guardian responds to the realm's promise, not possession of a
+        rare object. Review the trace and try another invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 700
+    Rewards: []
+    Postgame: 1
+  - Id: stormforge-reach-legendary-resolution
+    MapId: stormforge-reach
+    NodeId: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Speaker: Iona
+    Prompt: The hidden guardian has accepted a bond. Record what its investigation
+      taught the realm; its existing species identity and every previously trained
+      companion remain intact.
+    QuestId: stormforge-reach-legendary-investigation
+    Kind: 5
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary
+    Choices:
+    - Id: record
+      Caption: Record the guardian's place in the concord
+      Response: Stormforge Reach adds a living witness to its restored promise. The
+        guardian's refuge remains part of the realm, not a prize removed from its
+        history.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-resolution-record
+      Correct: 1
+    RewardCoins: 180
+    RewardExperience: 840
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 1
+  - Id: stormforge-reach-champion-camp
+    MapId: stormforge-reach
+    NodeId: adv-champion-camp
+    Title: Champion's Rest
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-champion-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: stormforge-reach-elite-camp
+    MapId: stormforge-reach
+    NodeId: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-elite-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: stormforge-reach-legendary-camp
+    MapId: stormforge-reach
+    NodeId: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-legendary-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-05-camp
+    MapId: stormforge-reach
+    NodeId: adv-concord-tower-05-camp
+    Title: Tower 5 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-05-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-15-camp
+    MapId: stormforge-reach
+    NodeId: adv-concord-tower-15-camp
+    Title: Tower 15 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-15-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: stormforge-reach-act-commons-return-witness
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-witness
+    Title: 'Act I: The Commons'' Missing Return: Hear the Witness'
+    Speaker: Iona
+    Prompt: The commons pays for current but its lamps dim whenever the upper forge
+      brightens. Two meter books agree on the amount supplied, while scorch marks
+      join their separate return terminals.
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-1
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The commons pays for current but its lamps dim whenever the upper
+        forge brightens. Two meter books agree on the amount supplied, while scorch
+        marks join their separate return terminals. The testimony is recorded with
+        its source; compare it with the independent record before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-record
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-record
+    Title: 'Act I: The Commons'' Missing Return: Inspect the Independent Record'
+    Speaker: Iona
+    Prompt: The circuit maker's sheet requires a dedicated safe return for each occupied
+      district before their supply branches meet. A shared fuse may protect the junction,
+      but it cannot replace the missing return wire.
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The circuit maker's sheet requires a dedicated safe return for each
+        occupied district before their supply branches meet. A shared fuse may protect
+        the junction, but it cannot replace the missing return wire. Its symbols
+        and conditions remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-approach
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-approach
+    Title: 'Act I: The Commons'' Missing Return: Choose Your Investigation'
+    Speaker: Iona
+    Prompt: 'The commons pays for current but its lamps dim whenever the upper forge
+      brightens. Two meter books agree on the amount supplied, while scorch marks
+      join their separate return terminals.
+
+
+      Two approaches can establish
+      what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-record
+    Choices:
+    - Id: route-a
+      Caption: Inspect the commons' return terminal
+      Response: The commons electrician preserves the scorched terminal beside the
+        meter reading. It shows a path failure rather than an unexplained loss of
+        paid current.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Trace the upper forge's meter circuit
+      Response: The forge crew uncovers a repair that joined both returns behind
+        one fuse. Their supply reading was accurate while its route home was unsafe.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-mechanism
+    Title: 'Act I: The Commons'' Missing Return: Restore the Working Mechanism'
+    Speaker: Iona
+    Prompt: 'The junction offers two district returns, one shared fuse and the supply.
+      Follow the maker''s sheet to establish independent safe paths before admitting
+      the shared current.
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-approach
+    Choices:
+    - Id: solve
+      Caption: Restore both returns before joining the supply
+      Response: Restore both returns before joining the supply. The mechanism now
+        follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Join both returns behind one larger fuse
+      Response: The fuse protects a junction; it is not the missing wire. Both districts
+        require a return before the supply closes.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Admit the supply before inspecting either district's return
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The fuse protects a junction; it is not the missing wire. Both districts
+        require a return before the supply closes. The independent record remains
+        available. Its rule must fit the witness's actual conditions; forcing the
+        mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-dispute
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-dispute
+    Title: 'Act I: The Commons'' Missing Return: Test the Contradiction'
+    Speaker: Iona
+    Prompt: 'A bill collector claims matching supply readings prove the commons received
+      equal light. The scorched joined terminals explain why supplied current and
+      useful service are different.
+
+
+      A wrong arrangement is safe to reset.
+      Review the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    - adventure-complete-stormforge-reach-act-commons-return-trial-a
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Follow the full circuit instead of only the paid entry. The terminals
+        show where the service actually failed. Compare the original witness with
+        the independent record, not merely the most confident accusation. Both are
+        preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: A supply reading cannot prove a safe working return
+      Response: A supply reading cannot prove a safe working return. The hearing
+        must now respond to what the evidence establishes instead of repeating the
+        original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Follow the full circuit instead of only the paid entry. The terminals
+        show where the service actually failed.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 460
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-action
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-action
+    Title: 'Act I: The Commons'' Missing Return: Act on the Finding'
+    Speaker: Iona
+    Prompt: 'A bill collector claims matching supply readings prove the commons received
+      equal light. The scorched joined terminals explain why supplied current and
+      useful service are different.
+
+
+      The finding is recorded: A supply reading
+      cannot prove a safe working return. Use the assistance established on your
+      chosen investigation route; an unrelated title or a stronger companion cannot
+      replace that evidence.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Inspect the commons'' return terminal'
+      Response: The commons electrician preserves the scorched terminal beside the
+        meter reading. It shows a path failure rather than an unexplained loss of
+        paid current. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-approach-route-a
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Trace the upper forge''s meter circuit'
+      Response: The forge crew uncovers a repair that joined both returns behind
+        one fuse. Their supply reading was accurate while its route home was unsafe.
+        You put that evidence to work while preserving the other community's right
+        to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-approach-route-b
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 500
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-balance
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-balance
+    Title: 'Act I: The Commons'' Missing Return: Protect the Next Traveler'
+    Speaker: Iona
+    Prompt: 'The two returns work, but the collector proposes sealing their inspection
+      cover to prevent tampering. Which protection preserves the maker''s safety
+      rule?
+
+
+      A wrong arrangement is safe to reset. Review the recorded clues
+      or use the hint, then try again.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-action
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: A sealed fault can remain invisible until another scorch. Shared
+        inspection protects the route without exposing live wires to casual handling.
+        Return to the independent record's full conditions. A repaired opening is
+        incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep a witnessed inspection cover for both districts
+      Response: Keep a witnessed inspection cover for both districts. The practical
+        protection remains in place after the first success; a second keeper can
+        now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A sealed fault can remain invisible until another scorch. Shared
+        inspection protects the route without exposing live wires to casual handling.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-extension-1
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-extension-1
+    Title: 'Act I: The Commons'' Missing Return: The Overlooked Margin'
+    Speaker: Iona
+    Prompt: An apprentice's correction uses an open circle to mark an inspected return
+      and an unfilled square for work still pending. A copied diagram had colored
+      both shapes alike. This independent margin changes how the act's first conclusion
+      must be preserved; inspect it before the final hearing.
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    - adventure-complete-stormforge-reach-act-commons-return-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'An apprentice''s correction uses an open circle to mark an inspected
+        return and an unfilled square for work still pending. A copied diagram had
+        colored both shapes alike. Its practical requirement is recorded: Preserve
+        the distinct inspected and pending symbols.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 280
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-extension-2
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-extension-2
+    Title: 'Act I: The Commons'' Missing Return: Read the Margin''s Requirement'
+    Speaker: Iona
+    Prompt: 'An apprentice''s correction uses an open circle to mark an inspected
+      return and an unfilled square for work still pending. A copied diagram had
+      colored both shapes alike. Which requirement follows from the margin you inspected
+      at the previous location?
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-1
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The fuse protects
+        a junction; it is not the missing wire. Both districts require a return before
+        the supply closes.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Preserve the distinct inspected and pending symbols
+      Response: Preserve the distinct inspected and pending symbols. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The fuse protects a junction; it is not the missing wire. Both districts
+        require a return before the supply closes.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-extension-3
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-extension-3
+    Title: 'Act I: The Commons'' Missing Return: Who Can Verify the Correction?'
+    Speaker: Iona
+    Prompt: An electrician compares both meters against an unpowered reference and
+      finds one needle above zero. The difference is present even when both supply
+      switches are open. Choose whether the affected witnesses or paired independent
+      keepers should present this new inspection; preserve its specific result for
+      the next mechanism.
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: A supply reading cannot prove a safe working return. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve the distinct inspected and pending symbols. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 330
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-extension-4
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-extension-4
+    Title: 'Independent Inspection: commons return'
+    Speaker: Iona
+    Prompt: 'One commons meter records current while disconnected. What must be corrected
+      before its number can establish unequal service?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-3
+    Choices:
+    - Id: reverse
+      Caption: Increase supply until both numbers match
+      Response: The unpowered reference shows the instrument's baseline. Supply changes
+        cannot correct a false zero.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Charge the district for the recorded idle current
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The unpowered reference shows the instrument's baseline. Supply changes
+        cannot correct a false zero. The specific inspection was recorded at the
+        previous location. Compare its symbols, measurements and conditions before
+        choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Correct the unpowered meter's zero offset
+      Response: Correct the unpowered meter's zero offset. The new inspection now
+        has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-extension-4-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-conclusion
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-conclusion
+    Title: 'Act I: The Commons'' Missing Return: The Lasting Resolution'
+    Speaker: Iona
+    Prompt: The commons can receive the service its meter promised. Decide whether
+      its corrected circuit should be taught at the public relay or held in paired
+      commons-and-forge maintenance books. The mechanism, witness, contradiction
+      and ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: stormforge-reach-act-commons-return
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-extension-4
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: A supply reading cannot prove a safe working return. Keep a witnessed
+        inspection cover for both districts. The community preserves the complete
+        evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve the distinct inspected and pending symbols. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-conclusion-paired
+      Correct: 1
+    RewardCoins: 118
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-trial-a-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
+    Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-commons-return-trial-b-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
+    Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-commons-return-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-commons-return-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-witness
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-witness
+    Title: 'Act II: The Workers'' Stalled Tram: Hear the Witness'
+    Speaker: Iona
+    Prompt: A tram carrying repair workers is stalled below a ceremonial forge lift.
+      Both requests bear a priority stamp, but only the tram's request is tied to
+      an occupied carriage without a safe foot exit.
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-2
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: A tram carrying repair workers is stalled below a ceremonial forge
+        lift. Both requests bear a priority stamp, but only the tram's request is
+        tied to an occupied carriage without a safe foot exit. The testimony is recorded
+        with its source; compare it with the independent record before deciding the
+        case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-record
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-record
+    Title: 'Act II: The Workers'' Stalled Tram: Inspect the Independent Record'
+    Speaker: Iona
+    Prompt: The transport charter gives safe evacuation priority over ceremonial
+      scheduling. Its switch plan requires the empty bypass to be confirmed before
+      power moves, and a visible brake mark must remain beside every occupied carriage.
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The transport charter gives safe evacuation priority over ceremonial
+        scheduling. Its switch plan requires the empty bypass to be confirmed before
+        power moves, and a visible brake mark must remain beside every occupied carriage.
+        Its symbols and conditions remain available in your journal for the mechanisms
+        ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-approach
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-approach
+    Title: 'Act II: The Workers'' Stalled Tram: Choose Your Investigation'
+    Speaker: Iona
+    Prompt: 'A tram carrying repair workers is stalled below a ceremonial forge lift.
+      Both requests bear a priority stamp, but only the tram''s request is tied to
+      an occupied carriage without a safe foot exit.
+
+
+      Two approaches can establish
+      what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-record
+    Choices:
+    - Id: route-a
+      Caption: Inspect the occupied tram carriage
+      Response: The workers identify a blocked foot landing beneath their brake mark.
+        Their need concerns a safe exit rather than a desire to win a scheduling
+        argument.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Read the forge lift's scheduling orders
+      Response: The scheduling clerk preserves the festival order beside the evacuation
+        charter. They agree to distinguish ceremonial priority from the transport
+        rule protecting occupants.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-mechanism
+    Title: 'Act II: The Workers'' Stalled Tram: Restore the Working Mechanism'
+    Speaker: Iona
+    Prompt: 'The station switch can feed the bypass, tram or ceremonial lift. Use
+      the charter to establish a safe route for the occupied carriage before moving
+      power between the requests.
+
+
+      A wrong arrangement is safe to reset. Review
+      the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-approach
+    Choices:
+    - Id: solve
+      Caption: Confirm the empty bypass, protect the brake, then feed the tram
+      Response: Confirm the empty bypass, protect the brake, then feed the tram.
+        The mechanism now follows the recorded condition; a keeper's practical trial
+        can test that it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Power the ceremonial lift before inspecting the occupied tram
+      Response: A stamped priority cannot replace an evacuation route. The carriage
+        remains occupied until its safe landing is restored.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Release the tram brake before confirming the bypass
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A stamped priority cannot replace an evacuation route. The carriage
+        remains occupied until its safe landing is restored. The independent record
+        remains available. Its rule must fit the witness's actual conditions; forcing
+        the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-dispute
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-dispute
+    Title: 'Act II: The Workers'' Stalled Tram: Test the Contradiction'
+    Speaker: Iona
+    Prompt: 'The lift steward says a delay proves favoritism toward the tram workers.
+      The blocked foot landing and evacuation charter show a condition that the empty
+      ceremonial lift does not share.
+
+
+      A wrong arrangement is safe to reset.
+      Review the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    - adventure-complete-stormforge-reach-act-tram-priority-trial-a
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Equal stamps do not make different safety conditions identical. Compare
+        who can leave each vehicle safely. Compare the original witness with the
+        independent record, not merely the most confident accusation. Both are preserved
+        in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The occupied carriage has an unresolved evacuation need
+      Response: The occupied carriage has an unresolved evacuation need. The hearing
+        must now respond to what the evidence establishes instead of repeating the
+        original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Equal stamps do not make different safety conditions identical. Compare
+        who can leave each vehicle safely.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 460
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-action
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-action
+    Title: 'Act II: The Workers'' Stalled Tram: Act on the Finding'
+    Speaker: Iona
+    Prompt: 'The lift steward says a delay proves favoritism toward the tram workers.
+      The blocked foot landing and evacuation charter show a condition that the empty
+      ceremonial lift does not share.
+
+
+      The finding is recorded: The occupied
+      carriage has an unresolved evacuation need. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Inspect the occupied tram carriage'
+      Response: The workers identify a blocked foot landing beneath their brake mark.
+        Their need concerns a safe exit rather than a desire to win a scheduling
+        argument. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-approach-route-a
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Read the forge lift''s scheduling orders'
+      Response: The scheduling clerk preserves the festival order beside the evacuation
+        charter. They agree to distinguish ceremonial priority from the transport
+        rule protecting occupants. You put that evidence to work while preserving
+        the other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-approach-route-b
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 500
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-balance
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-balance
+    Title: 'Act II: The Workers'' Stalled Tram: Protect the Next Traveler'
+    Speaker: Iona
+    Prompt: 'The tram moves again, but its brake legend would be hidden under the
+      new festival banner. What must stay visible before passengers return?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-action
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: A working motor does not make emergency information optional. The
+        charter protects the next occupied journey too. Return to the independent
+        record's full conditions. A repaired opening is incomplete if its protection
+        disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The brake and evacuation route legend
+      Response: The brake and evacuation route legend. The practical protection remains
+        in place after the first success; a second keeper can now test your response
+        to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A working motor does not make emergency information optional. The
+        charter protects the next occupied journey too.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-extension-1
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-extension-1
+    Title: 'Act II: The Workers'' Stalled Tram: The Overlooked Margin'
+    Speaker: Iona
+    Prompt: A station record shows that workers previously used the tram to rescue
+      the forge lift crew. Their mutual-aid route predates the current priority dispute.
+      This independent margin changes how the act's first conclusion must be preserved;
+      inspect it before the final hearing.
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    - adventure-complete-stormforge-reach-act-tram-priority-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A station record shows that workers previously used the tram to
+        rescue the forge lift crew. Their mutual-aid route predates the current priority
+        dispute. Its practical requirement is recorded: Restore the station''s mutual-aid
+        route to both schedules.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 280
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-extension-2
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-extension-2
+    Title: 'Act II: The Workers'' Stalled Tram: Read the Margin''s Requirement'
+    Speaker: Iona
+    Prompt: 'A station record shows that workers previously used the tram to rescue
+      the forge lift crew. Their mutual-aid route predates the current priority dispute.
+      Which requirement follows from the margin you inspected at the previous location?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-1
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. A stamped priority
+        cannot replace an evacuation route. The carriage remains occupied until its
+        safe landing is restored.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Restore the station's mutual-aid route to both schedules
+      Response: Restore the station's mutual-aid route to both schedules. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: A stamped priority cannot replace an evacuation route. The carriage
+        remains occupied until its safe landing is restored.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-extension-3
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-extension-3
+    Title: 'Act II: The Workers'' Stalled Tram: Who Can Verify the Correction?'
+    Speaker: Iona
+    Prompt: The station's occupancy lamp is wired to the motor switch, not the carriage-door
+      sensor. It goes dark when the stalled tram still contains passengers. Choose
+      whether the affected witnesses or paired independent keepers should present
+      this new inspection; preserve its specific result for the next mechanism.
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The occupied carriage has an unresolved evacuation need. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Restore the station's mutual-aid route to both schedules. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 330
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-extension-4
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-extension-4
+    Title: 'Independent Inspection: tram priority'
+    Speaker: Iona
+    Prompt: 'The evacuation board treats a dark occupancy lamp as proof that the
+      carriage is empty. Which connection should provide that information?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-3
+    Choices:
+    - Id: reverse
+      Caption: Keep using the stopped motor as the empty signal
+      Response: A stopped carriage may remain occupied. The new inspection separates
+        motor state from the people inside.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Ask the ceremonial schedule to decide occupancy
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A stopped carriage may remain occupied. The new inspection separates
+        motor state from the people inside. The specific inspection was recorded
+        at the previous location. Compare its symbols, measurements and conditions
+        before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Use the carriage-door occupancy sensor
+      Response: Use the carriage-door occupancy sensor. The new inspection now has
+        a tested consequence in the repair, and its result remains available for
+        independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-extension-4-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-conclusion
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-conclusion
+    Title: 'Act II: The Workers'' Stalled Tram: The Lasting Resolution'
+    Speaker: Iona
+    Prompt: The station can serve work and celebration with a visible safety rule.
+      Decide whether to adopt a shared scheduling board or paired schedules linked
+      by one evacuation record. The mechanism, witness, contradiction and ongoing
+      protection are all recorded; choose who will carry that work after your party
+      leaves.
+    QuestId: stormforge-reach-act-tram-priority
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-extension-4
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The occupied carriage has an unresolved evacuation need. The brake
+        and evacuation route legend. The community preserves the complete evidence
+        and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Restore the station's mutual-aid route to both schedules. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-conclusion-paired
+      Correct: 1
+    RewardCoins: 118
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-trial-a-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
+    Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-tram-priority-trial-b-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
+    Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-tram-priority-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-tram-priority-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-witness
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-witness
+    Title: 'Act III: The Witness in the Workshop: Hear the Witness'
+    Speaker: Iona
+    Prompt: A maintenance automaton repeats a warning that its owner calls a faulty
+      command. The workshop's incident book records the same warning in a worker's
+      handwriting before that worker disappeared from the payroll.
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-main-3
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: A maintenance automaton repeats a warning that its owner calls a
+        faulty command. The workshop's incident book records the same warning in
+        a worker's handwriting before that worker disappeared from the payroll. The
+        testimony is recorded with its source; compare it with the independent record
+        before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-record
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-record
+    Title: 'Act III: The Witness in the Workshop: Inspect the Independent Record'
+    Speaker: Iona
+    Prompt: The memory-strip key marks imposed instructions with a solid gear and
+      retained messages with an open circle. The key also requires a copied witness
+      record before a repair may erase a damaged strip.
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The memory-strip key marks imposed instructions with a solid gear
+        and retained messages with an open circle. The key also requires a copied
+        witness record before a repair may erase a damaged strip. Its symbols and
+        conditions remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-approach
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-approach
+    Title: 'Act III: The Witness in the Workshop: Choose Your Investigation'
+    Speaker: Iona
+    Prompt: 'A maintenance automaton repeats a warning that its owner calls a faulty
+      command. The workshop''s incident book records the same warning in a worker''s
+      handwriting before that worker disappeared from the payroll.
+
+
+      Two approaches
+      can establish what happened. Choose whom to work beside first; their evidence
+      determines the assistance you can later use.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-record
+    Choices:
+    - Id: route-a
+      Caption: Compare the automaton's retained message
+      Response: The automaton chooses to replay the warning beside its open-circle
+        mark. You record its message without replacing it with the owner's preferred
+        version.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Search the worker's incident entries
+      Response: The worker's incident entry names the same ungrounded bench as the
+        warning. Its date establishes that the message predates the current repair
+        dispute.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-mechanism
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-mechanism
+    Title: 'Act III: The Witness in the Workshop: Restore the Working Mechanism'
+    Speaker: Iona
+    Prompt: 'The repair panel offers a solid-gear command reset and an open-circle
+      memory copy. Use the strip key to preserve the witness before attempting any
+      destructive repair.
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-approach
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The warning is marked as retained memory. A command reset must not
+        erase the evidence whose meaning is under dispute. The independent record
+        remains available. Its rule must fit the witness's actual conditions; forcing
+        the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Copy the open-circle witness record before resetting commands
+      Response: Copy the open-circle witness record before resetting commands. The
+        mechanism now follows the recorded condition; a keeper's practical trial
+        can test that it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Reset all retained messages as factory commands
+      Response: The warning is marked as retained memory. A command reset must not
+        erase the evidence whose meaning is under dispute.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Copy the solid-gear command and discard the open-circle memory
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-dispute
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Title: 'Act III: The Witness in the Workshop: Test the Contradiction'
+    Speaker: Iona
+    Prompt: 'The owner treats the message''s repetition as proof that it cannot be
+      testimony. The strip key and earlier handwritten incident record provide independent
+      evidence for what it preserves.
+
+
+      A wrong arrangement is safe to reset.
+      Review the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    - adventure-complete-stormforge-reach-act-machine-testimony-trial-a
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Judge the message's provenance and corroboration. Repetition alone
+        does not turn a witness record into a factory instruction. Compare the original
+        witness with the independent record, not merely the most confident accusation.
+        Both are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: A repeated memory can still preserve an independently recorded event
+      Response: A repeated memory can still preserve an independently recorded event.
+        The hearing must now respond to what the evidence establishes instead of
+        repeating the original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Judge the message's provenance and corroboration. Repetition alone
+        does not turn a witness record into a factory instruction.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 460
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-action
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-action
+    Title: 'Act III: The Witness in the Workshop: Act on the Finding'
+    Speaker: Iona
+    Prompt: 'The owner treats the message''s repetition as proof that it cannot be
+      testimony. The strip key and earlier handwritten incident record provide independent
+      evidence for what it preserves.
+
+
+      The finding is recorded: A repeated
+      memory can still preserve an independently recorded event. Use the assistance
+      established on your chosen investigation route; an unrelated title or a stronger
+      companion cannot replace that evidence.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Compare the automaton''s retained message'
+      Response: The automaton chooses to replay the warning beside its open-circle
+        mark. You record its message without replacing it with the owner's preferred
+        version. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-approach-route-a
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Search the worker''s incident entries'
+      Response: The worker's incident entry names the same ungrounded bench as the
+        warning. Its date establishes that the message predates the current repair
+        dispute. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-approach-route-b
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 500
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-balance
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-balance
+    Title: 'Act III: The Witness in the Workshop: Protect the Next Traveler'
+    Speaker: Iona
+    Prompt: 'The automaton''s damaged strip can now be repaired, but the worker''s
+      name is absent from the public warning. Which record must accompany the repaired
+      message?
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-action
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The witness is a connection between records. Removing either source
+        would make the repaired message harder to verify. Return to the independent
+        record's full conditions. A repaired opening is incomplete if its protection
+        disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep both the worker's name and the automaton's retained testimony
+      Response: Keep both the worker's name and the automaton's retained testimony.
+        The practical protection remains in place after the first success; a second
+        keeper can now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The witness is a connection between records. Removing either source
+        would make the repaired message harder to verify.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 540
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-extension-1
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-extension-1
+    Title: 'Act III: The Witness in the Workshop: The Overlooked Margin'
+    Speaker: Iona
+    Prompt: A workshop letter records the worker teaching the automaton to choose
+      which useful messages to keep. The open circle represented that choice rather
+      than an owner's certification. This independent margin changes how the act's
+      first conclusion must be preserved; inspect it before the final hearing.
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    - adventure-complete-stormforge-reach-act-machine-testimony-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A workshop letter records the worker teaching the automaton to choose
+        which useful messages to keep. The open circle represented that choice rather
+        than an owner''s certification. Its practical requirement is recorded: Preserve
+        the witness''s ability to choose what it retains.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 280
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-extension-2
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-extension-2
+    Title: 'Act III: The Witness in the Workshop: Read the Margin''s Requirement'
+    Speaker: Iona
+    Prompt: 'A workshop letter records the worker teaching the automaton to choose
+      which useful messages to keep. The open circle represented that choice rather
+      than an owner''s certification. Which requirement follows from the margin you
+      inspected at the previous location?
+
+
+      A wrong arrangement is safe to
+      reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-1
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The warning is marked as retained memory. A command reset must not
+        erase the evidence whose meaning is under dispute.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The warning is marked
+        as retained memory. A command reset must not erase the evidence whose meaning
+        is under dispute.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Preserve the witness's ability to choose what it retains
+      Response: Preserve the witness's ability to choose what it retains. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 340
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-extension-3
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-extension-3
+    Title: 'Act III: The Witness in the Workshop: Who Can Verify the Correction?'
+    Speaker: Iona
+    Prompt: A memory copy shares the original worker's message but not its source
+      identifier. The repair console warns that two identical messages can belong
+      to separate incidents. Choose whether the affected witnesses or paired independent
+      keepers should present this new inspection; preserve its specific result for
+      the next mechanism.
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: A repeated memory can still preserve an independently recorded event.
+        The original witnesses present the correction with the margin preserved beside
+        their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve the witness's ability to choose what it retains. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 330
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-extension-4
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-extension-4
+    Title: 'Independent Inspection: machine testimony'
+    Speaker: Iona
+    Prompt: 'The automaton''s copied warning needs a source identity before it can
+      corroborate a particular event. Which record preserves that distinction?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-3
+    Choices:
+    - Id: solve
+      Caption: Keep the message with its source identifier and date
+      Response: Keep the message with its source identifier and date. The new inspection
+        now has a tested consequence in the repair, and its result remains available
+        for independent checking.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-extension-4-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Treat every identical warning as the same incident
+      Response: Matching words do not establish a matching source. The identifier
+        and date connect the warning to the recorded incident.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Discard the original after copying its words
+      Response: The specific inspection was recorded at the previous location. Compare
+        its symbols, measurements and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Matching words do not establish a matching source. The identifier
+        and date connect the warning to the recorded incident. The specific inspection
+        was recorded at the previous location. Compare its symbols, measurements
+        and conditions before choosing another arrangement.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 380
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-conclusion
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-conclusion
+    Title: 'Act III: The Witness in the Workshop: The Lasting Resolution'
+    Speaker: Iona
+    Prompt: The workshop can repair its equipment without erasing its witnesses.
+      Decide whether the warning belongs in a public safety lesson or a joint worker-and-automaton
+      testimony archive. The mechanism, witness, contradiction and ongoing protection
+      are all recorded; choose who will carry that work after your party leaves.
+    QuestId: stormforge-reach-act-machine-testimony
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-extension-4
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: A repeated memory can still preserve an independently recorded event.
+        Keep both the worker's name and the automaton's retained testimony. The community
+        preserves the complete evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve the witness's ability to choose what it retains. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-conclusion-paired
+      Correct: 1
+    RewardCoins: 118
+    RewardExperience: 640
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-trial-a-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
+    Title: 'Act III: The Witness in the Workshop: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-act-machine-testimony-trial-b-camp
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
+    Title: 'Act III: The Witness in the Workshop: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-act-machine-testimony-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-act-machine-testimony-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  Quests:
+  - Id: stormforge-reach-promise
+    MapId: stormforge-reach
+    Title: The Current We Share
+    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
+      mechanisms and a witnessed resolution.
+    ActivityIds:
+    - stormforge-reach-main-1
+    - stormforge-reach-act-commons-return-witness
+    - stormforge-reach-act-commons-return-record
+    - stormforge-reach-act-commons-return-approach
+    - stormforge-reach-act-commons-return-mechanism
+    - stormforge-reach-act-commons-return-dispute
+    - stormforge-reach-act-commons-return-action
+    - stormforge-reach-act-commons-return-balance
+    - stormforge-reach-act-commons-return-extension-1
+    - stormforge-reach-act-commons-return-extension-2
+    - stormforge-reach-act-commons-return-extension-3
+    - stormforge-reach-act-commons-return-extension-4
+    - stormforge-reach-act-commons-return-conclusion
+    - stormforge-reach-main-2
+    - stormforge-reach-act-tram-priority-witness
+    - stormforge-reach-act-tram-priority-record
+    - stormforge-reach-act-tram-priority-approach
+    - stormforge-reach-act-tram-priority-mechanism
+    - stormforge-reach-act-tram-priority-dispute
+    - stormforge-reach-act-tram-priority-action
+    - stormforge-reach-act-tram-priority-balance
+    - stormforge-reach-act-tram-priority-extension-1
+    - stormforge-reach-act-tram-priority-extension-2
+    - stormforge-reach-act-tram-priority-extension-3
+    - stormforge-reach-act-tram-priority-extension-4
+    - stormforge-reach-act-tram-priority-conclusion
+    - stormforge-reach-main-3
+    - stormforge-reach-act-machine-testimony-witness
+    - stormforge-reach-act-machine-testimony-record
+    - stormforge-reach-act-machine-testimony-approach
+    - stormforge-reach-act-machine-testimony-mechanism
+    - stormforge-reach-act-machine-testimony-dispute
+    - stormforge-reach-act-machine-testimony-action
+    - stormforge-reach-act-machine-testimony-balance
+    - stormforge-reach-act-machine-testimony-extension-1
+    - stormforge-reach-act-machine-testimony-extension-2
+    - stormforge-reach-act-machine-testimony-extension-3
+    - stormforge-reach-act-machine-testimony-extension-4
+    - stormforge-reach-act-machine-testimony-conclusion
+    - stormforge-reach-main-4
+    - stormforge-reach-main-5
+    Optional: 0
+  - Id: stormforge-reach-power-theft
+    MapId: stormforge-reach
+    Title: The Missing Light
+    Summary: A workshop meter records a surge while the commons lamp records a loss
+      at exactly the same relay position. A fused return wire bridges both readings.
+    ActivityIds:
+    - stormforge-reach-power-theft-evidence
+    - stormforge-reach-power-theft-mechanism
+    - stormforge-reach-power-theft-resolution
+    Optional: 1
+  - Id: stormforge-reach-automaton-name
+    MapId: stormforge-reach
+    Title: A Name Beyond the Serial
+    Summary: A maintenance automaton repeats an old worker's greeting. Its memory
+      strip distinguishes voluntary messages from factory instructions by a small
+      open circle.
+    ActivityIds:
+    - stormforge-reach-automaton-name-evidence
+    - stormforge-reach-automaton-name-mechanism
+    - stormforge-reach-automaton-name-resolution
+    Optional: 1
+  - Id: stormforge-reach-storm-observatory
+    MapId: stormforge-reach
+    Title: The Grounded Observatory
+    Summary: An observatory chart shows its telescope cable bypassing a grounding
+      ring. The stars remain visible through a detached manual eyepiece.
+    ActivityIds:
+    - stormforge-reach-storm-observatory-evidence
+    - stormforge-reach-storm-observatory-mechanism
+    - stormforge-reach-storm-observatory-resolution
+    Optional: 1
+  - Id: stormforge-reach-underforge
+    MapId: stormforge-reach
+    Title: The Door Below the Tram
+    Summary: A tram service diagram labels a square as a service latch and a triangle
+      as the brake release. The square matches a door beneath the station.
+    ActivityIds:
+    - stormforge-reach-underforge-evidence
+    - stormforge-reach-underforge-mechanism
+    - stormforge-reach-underforge-resolution
+    Optional: 1
+  - Id: stormforge-reach-legendary-investigation
+    MapId: stormforge-reach
+    Title: The Hidden Guardian of Stormforge Reach
+    Summary: Revisit the realm's evidence, carry its promise to a hidden guardian,
+      capture it with any elemental Prism, then record its place in the concord.
+    ActivityIds:
+    - stormforge-reach-legendary-trace
+    - stormforge-reach-legendary-invitation
+    - stormforge-reach-legendary-resolution
+    Optional: 1
+  - Id: stormforge-reach-act-commons-return
+    MapId: stormforge-reach
+    Title: 'Act I: The Commons'' Missing Return'
+    Summary: The commons pays for current but its lamps dim whenever the upper forge
+      brightens. Two meter books agree on the amount supplied, while scorch marks
+      join their separate return terminals. The circuit maker's sheet requires a
+      dedicated safe return for each occupied district before their supply branches
+      meet. A shared fuse may protect the junction, but it cannot replace the missing
+      return wire.
+    ActivityIds:
+    - stormforge-reach-act-commons-return-witness
+    - stormforge-reach-act-commons-return-record
+    - stormforge-reach-act-commons-return-approach
+    - stormforge-reach-act-commons-return-mechanism
+    - stormforge-reach-act-commons-return-dispute
+    - stormforge-reach-act-commons-return-action
+    - stormforge-reach-act-commons-return-balance
+    - stormforge-reach-act-commons-return-extension-1
+    - stormforge-reach-act-commons-return-extension-2
+    - stormforge-reach-act-commons-return-extension-3
+    - stormforge-reach-act-commons-return-extension-4
+    - stormforge-reach-act-commons-return-conclusion
+    Optional: 0
+  - Id: stormforge-reach-act-tram-priority
+    MapId: stormforge-reach
+    Title: 'Act II: The Workers'' Stalled Tram'
+    Summary: A tram carrying repair workers is stalled below a ceremonial forge lift.
+      Both requests bear a priority stamp, but only the tram's request is tied to
+      an occupied carriage without a safe foot exit. The transport charter gives
+      safe evacuation priority over ceremonial scheduling. Its switch plan requires
+      the empty bypass to be confirmed before power moves, and a visible brake mark
+      must remain beside every occupied carriage.
+    ActivityIds:
+    - stormforge-reach-act-tram-priority-witness
+    - stormforge-reach-act-tram-priority-record
+    - stormforge-reach-act-tram-priority-approach
+    - stormforge-reach-act-tram-priority-mechanism
+    - stormforge-reach-act-tram-priority-dispute
+    - stormforge-reach-act-tram-priority-action
+    - stormforge-reach-act-tram-priority-balance
+    - stormforge-reach-act-tram-priority-extension-1
+    - stormforge-reach-act-tram-priority-extension-2
+    - stormforge-reach-act-tram-priority-extension-3
+    - stormforge-reach-act-tram-priority-extension-4
+    - stormforge-reach-act-tram-priority-conclusion
+    Optional: 0
+  - Id: stormforge-reach-act-machine-testimony
+    MapId: stormforge-reach
+    Title: 'Act III: The Witness in the Workshop'
+    Summary: A maintenance automaton repeats a warning that its owner calls a faulty
+      command. The workshop's incident book records the same warning in a worker's
+      handwriting before that worker disappeared from the payroll. The memory-strip
+      key marks imposed instructions with a solid gear and retained messages with
+      an open circle. The key also requires a copied witness record before a repair
+      may erase a damaged strip.
+    ActivityIds:
+    - stormforge-reach-act-machine-testimony-witness
+    - stormforge-reach-act-machine-testimony-record
+    - stormforge-reach-act-machine-testimony-approach
+    - stormforge-reach-act-machine-testimony-mechanism
+    - stormforge-reach-act-machine-testimony-dispute
+    - stormforge-reach-act-machine-testimony-action
+    - stormforge-reach-act-machine-testimony-balance
+    - stormforge-reach-act-machine-testimony-extension-1
+    - stormforge-reach-act-machine-testimony-extension-2
+    - stormforge-reach-act-machine-testimony-extension-3
+    - stormforge-reach-act-machine-testimony-extension-4
+    - stormforge-reach-act-machine-testimony-conclusion
+    Optional: 0
+  Challenges:
+  - Id: stormforge-reach-champion
+    MapId: stormforge-reach
+    NodeId: adv-champion
+    Title: 'Stormforge Reach: Champion''s Accord'
+    Description: Iona invites a stronger, fair rematch built around An adaptive opponent
+      notices your most repeated tactic. Change the sequence instead of relying on
+      a single move. The original guardian blessing and its first reward remain unchanged.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 1
+  - Id: stormforge-reach-elite
+    MapId: stormforge-reach
+    NodeId: adv-elite
+    Title: 'Stormforge Reach: The Hidden Trial'
+    Description: An optional enclave tests the lesson of The Current We Share. A
+      low-health opponent still threatens a counter. Protect your remaining HP rather
+      than assuming the last hit is free. This encounter is never required to finish
+      the regional story.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-champion
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: stormforge-reach-legendary
+    MapId: stormforge-reach
+    NodeId: adv-legendary
+    Title: The Hidden Guardian of Stormforge Reach
+    Description: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-stormforge-reach-legendary-trace
+    - adventure-complete-stormforge-reach-legendary-invitation
+    TowerFloor: 0
+    Legendary: 1
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-05
+    MapId: stormforge-reach
+    NodeId: adv-concord-tower-05
+    Title: 'Concord Tower 5: Answer the Counter'
+    Description: Foundation trial. An adaptive opponent notices your most repeated
+      tactic. Change the sequence instead of relying on a single move. Free rest
+      is available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-04
+    TowerFloor: 5
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-15
+    MapId: stormforge-reach
+    NodeId: adv-concord-tower-15
+    Title: 'Concord Tower 15: Answer the Counter'
+    Description: Mastery trial. An adaptive opponent notices your most repeated tactic.
+      Change the sequence instead of relying on a single move. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-14
+    TowerFloor: 15
+    Legendary: 0
+    Superboss: 0
+    Champion: 0

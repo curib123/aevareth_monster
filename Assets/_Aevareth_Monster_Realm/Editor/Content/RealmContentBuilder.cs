@@ -42,6 +42,9 @@ namespace Aevareth.Editor
         {
             ValidateEnvironment();
             string output=OutputDirectory(); // Resolve and reject unsafe output before touching authored assets.
+            var existing=AssetDatabase.LoadAssetAtPath<RealmAdventureCatalog>(Root+"/Resources/Aevareth/Adventure/RealmAdventureCatalog.asset");
+            if(existing!=null&&existing.WorldStories.Count>0)
+                throw new InvalidOperationException("The catalog uses independent world stories; edit those assets instead of rebuilding it.");
             var maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
             if(maps.Any(map=>map==null))throw new InvalidOperationException("All ten existing maps are required; this builder never replaces missing production maps.");
             var original=maps.ToDictionary(map=>map.Id,map=>new Original(map),StringComparer.Ordinal);

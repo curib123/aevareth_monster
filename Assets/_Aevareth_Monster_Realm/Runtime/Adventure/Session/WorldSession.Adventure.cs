@@ -33,17 +33,39 @@ namespace Aevareth.Adventure
         {
             // Existing victories remain valid for saves predating the expanded chapters.
             if (!Progress.HasStoryFlag(AdventureFlags.Initialized) || PostgameRules.IsLegacy(Progress)) return true;
-            foreach (var chapter in AdventureCatalog?.Chapters ?? Array.Empty<RealmChapter>())
+            var catalog = AdventureCatalog;
+            if (catalog == null || !catalog.IsWorldStoryValid(mapId)) return false;
+            bool chapterComplete = false;
+            foreach (var chapter in catalog?.Chapters ?? Array.Empty<RealmChapter>())
             {
                 if (chapter == null || chapter.MapId != mapId) continue;
                 if (chapter.MainActivityIds == null || chapter.MainActivityIds.Length == 0) return false;
                 foreach (string id in chapter.MainActivityIds)
                     if (!IsAdventureComplete(id)) return false;
+                chapterComplete = true;
+                break;
+            }
+            if (!chapterComplete) return false;
+            foreach (var quest in catalog.Quests ?? Array.Empty<RealmQuest>())
+            {
+                if (quest == null || quest.MapId != mapId || quest.Optional) continue;
+                if (quest.ActivityIds == null || quest.ActivityIds.Length == 0) return false;
+                foreach (string id in quest.ActivityIds)
+                    if (!IsAdventureComplete(id)) return false;
+            }
+            return true;
+        }
+        private bool MainStoryComplete
+        {
+            get
+            {
+                if (!PostgameRules.MainAdventureComplete(Progress)) return false;
+                foreach (string worldId in PostgameRules.WorldIds)
+                    if (!HasCompletedWorldStory(worldId)) return false;
                 return true;
             }
-            return false;
         }
-        public bool PostgameUnlocked=>PostgameRules.MainAdventureComplete(Progress)&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
+        public bool PostgameUnlocked=>MainStoryComplete&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
         public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
         private bool AdventureFail(string id,string text){_adventureResponseId=id;_adventureResponse=text;return CommerceFail(text);}
@@ -136,7 +158,7 @@ namespace Aevareth.Adventure
             if(!CommitCommerce(updated))return AdventureFail(activityId,LastError);
             _adventureResponse=choice.Response;RecoveryRevision++;return true;
         }
-        public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&PostgameRules.MainAdventureComplete(Progress)&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
+        public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&MainStoryComplete&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
         public bool TryCompleteEpilogue(RealmAdventureCatalog catalog,string transactionId)
         {
             if(PostgameUnlocked)return true;
@@ -176,6 +198,9 @@ namespace Aevareth.Adventure
         private string AdventureNodeLockedReason(MapDefinition map,MapNodeDefinition node)
         {
             if(map==null||node==null)return string.Empty;_adventureMaps[map.Id]=map;
+            if (Progress.HasStoryFlag(AdventureFlags.Initialized) && !PostgameRules.IsLegacy(Progress) &&
+                AdventureCatalog != null && !AdventureCatalog.IsWorldStoryValid(map.Id))
+                return "This realm's story is unavailable. Your progress is preserved.";
             if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!(node.Id=="guardian"&&PostgameRules.IsLegacy(Progress)))
                 if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
             return string.Empty;
@@ -218,7 +243,8 @@ namespace Aevareth.Adventure
                 if(catalog?.Challenges!=null)foreach(var c in catalog.Challenges)if(c!=null&&c.TowerFloor>0&&!IsAdventureComplete(c.Id))return "The Concord endures · "+c.Title+" awaits in the Battle Tower. Champion and legendary investigations are available in your Journal.";
                 return "The Concord endures · challenge the remaining champions, complete legendary investigations and meet the optional Concord superboss.";
             }
-            if(PostgameRules.MainAdventureComplete(Progress))return "Ten voices, one home · gather at Home to hear the Concord epilogue with your companions.";
+            if(MainStoryComplete)return "Ten voices, one home · gather at Home to hear the Concord epilogue with your companions.";
+            if(PostgameRules.MainAdventureComplete(Progress))return "Complete the remaining world stories and required quests before the Concord Homecoming.";
             if(Progress.HasStoryFlag(AdventureFlags.Initialized)&&catalog?.Chapters!=null)
                 foreach(var chapter in catalog.Chapters)if(chapter!=null&&chapter.MapId==Progress.CurrentMapId&&chapter.MainActivityIds!=null)
                     foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return chapter.Title+" · "+activity.Title+". Follow its clue in the Journey Journal.";}

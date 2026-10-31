@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         {
             string[] worlds={"verdant-reach","tideglass-coast","emberfall-peaks","zephyr-heights","stormforge-reach","frostveil-expanse","dawnspire-sanctuary","umbral-hollow","venomfen-marsh","astral-reverie"};
             string[] story={"lanterns-heart-failing","lanterns-sea-beacon","lanterns-echo-pearl","lanterns-hidden-root-open","lanterns-root-spark","lanterns-beacon-restored","lanterns-homecoming","sanctuary-epilogue","concord-homecoming"};
-            string flags=string.Join(",",story.Concat(epilogue?new[]{AdventureFlags.EpilogueDone}:Array.Empty<string>()).Select(f=>"\""+f+"\""));
+            string flags=string.Join(",",story.Concat(new[]{"realm-expansion-legacy-cohort"}).Concat(epilogue?new[]{AdventureFlags.EpilogueDone}:Array.Empty<string>()).Select(f=>"\""+f+"\""));
             File.WriteAllText(_path,"{\"version\":13,\"currentMapId\":\"verdant-reach\",\"coins\":10,\"completedNodes\":["+string.Join(",",worlds.Select(w=>"\""+w+"/guardian\""))+"],\"storyFlags\":["+flags+"],\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"study\"}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":100}]}");
             _world=new WorldSession(_path);Assert.That(Call("TryInitializeAdventure",_catalog,_commerce,"leafkit",new[]{_monster}),Is.EqualTo(true));Call("GetAdventureActivity",_map,_map.Nodes[0]);
         }

@@ -85,11 +85,103 @@ namespace Aevareth.Tests.EditMode
             Assert.That(incomplete.TryEnterWorld(tideglass), Is.False);
             Assert.That(new WorldSession(_savePath).IsWorldUnlocked(tideglass), Is.False);
 
-            SaveWithFlags(new[] { AdventureFlags.Initialized }.Concat(chapter.MainActivityIds.Select(AdventureFlags.Done)));
+            var mandatory = RealmAdventureCatalog.Load().Quests.Where(q => q.MapId == verdant.Id && !q.Optional)
+                .SelectMany(q => q.ActivityIds);
+            SaveWithFlags(new[] { AdventureFlags.Initialized }.Concat(chapter.MainActivityIds.Concat(mandatory).Distinct().Select(AdventureFlags.Done)));
             var complete = new WorldSession(_savePath);
             Assert.That(complete.IsWorldCompleted(verdant), Is.True);
             Assert.That(complete.IsWorldUnlocked(tideglass), Is.True);
             Assert.That(new WorldSession(_savePath).IsWorldUnlocked(tideglass), Is.True);
+        }
+
+        [Test]
+        public void EveryChapterGatesItsSuccessorAndTheTenthCanGateAFutureWorld()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
+            var catalog = RealmAdventureCatalog.Load();
+            var future = World("future-world", RealmAdventureContent.WorldIds.Last());
+            for (int i = 0; i < RealmAdventureContent.WorldIds.Length; i++)
+            {
+                string id = RealmAdventureContent.WorldIds[i];
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + id + ".asset");
+                var next = i + 1 < RealmAdventureContent.WorldIds.Length
+                    ? AssetDatabase.LoadAssetAtPath<MapDefinition>(root + RealmAdventureContent.WorldIds[i + 1] + ".asset") : future;
+                var chapter = catalog.Chapters.Single(c => c.MapId == id);
+                var mandatory = catalog.Quests.Where(q => q.MapId == id && !q.Optional).SelectMany(q => q.ActivityIds);
+                var completed = chapter.MainActivityIds.Concat(mandatory).Where(activity => activity != chapter.MainActivityIds.Last()).Distinct();
+                var flags = new[] { AdventureFlags.Initialized }.Concat(PostgameRules.FinalStoryFlags)
+                    .Concat(completed.Select(AdventureFlags.Done)).ToList();
+                void Save()
+                {
+                    File.WriteAllText(_savePath, "{\"version\":13,\"currentMapId\":\"" + id + "\",\"completedNodes\":[\"" + id + "/guardian\"],\"storyFlags\":[" +
+                        string.Join(",", flags.Select(flag => "\"" + flag + "\"")) + "]}");
+                }
+                Save();
+                var incomplete = new WorldSession(_savePath);
+                Assert.That(incomplete.IsWorldCompleted(map), Is.False, id);
+                Assert.That(incomplete.IsWorldUnlocked(next), Is.False, id);
+                flags.Add(AdventureFlags.Done(chapter.MainActivityIds.Last()));
+                Save();
+                var complete = new WorldSession(_savePath);
+                Assert.That(complete.IsWorldCompleted(map), Is.True, id);
+                Assert.That(complete.IsWorldUnlocked(next), Is.True, id);
+            }
+        }
+
+        [Test]
+        public void ARequiredWorldQuestMustFinishEvenWhenTheChapterAndGuardianAreComplete()
+        {
+            var map = World("quest-world");
+            var next = World("quest-next", map.Id);
+            var catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            _assets.Add(catalog);
+            catalog.Chapters = new[] { new RealmChapter { MapId = map.Id, MainActivityIds = new[] { "chapter-step" } } };
+            catalog.Quests = new[] { new RealmQuest { MapId = map.Id, Id = "required-quest", Optional = false, ActivityIds = new[] { "quest-step" } } };
+            void Save(bool questComplete)
+            {
+                string flags = "\"" + AdventureFlags.Initialized + "\",\"" + AdventureFlags.Done("chapter-step") + "\"" +
+                    ",\"atlas-unlock-earned-quest-world-guardian\"" +
+                    (questComplete ? ",\"" + AdventureFlags.Done("quest-step") + "\"" : string.Empty);
+                File.WriteAllText(_savePath, "{\"version\":13,\"currentMapId\":\"quest-world\",\"completedNodes\":[\"quest-world/guardian\"],\"storyFlags\":[" + flags + "]}");
+            }
+            WorldSession Load()
+            {
+                var session = new WorldSession(_savePath);
+                typeof(WorldSession).GetField("_adventureCatalog", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(session, catalog);
+                return session;
+            }
+            Save(false);
+            var incomplete = Load();
+            Assert.That(incomplete.IsWorldUnlocked(next), Is.False);
+            Assert.That(incomplete.PendingWorldUnlock(new[] { map, next }), Is.Null);
+            Save(true);
+            var complete = Load();
+            Assert.That(complete.IsWorldUnlocked(next), Is.True);
+            Assert.That(complete.PendingWorldUnlock(new[] { map, next }), Is.SameAs(next));
+            Assert.That(complete.TryAcknowledgeWorldUnlock(next), Is.True);
+            Assert.That(Load().PendingWorldUnlock(new[] { map, next }), Is.Null);
+        }
+
+        [Test]
+        public void PostgameCannotOpenWhileAnyModernWorldStoryIsIncomplete()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            string completed = string.Join(",", RealmAdventureContent.WorldIds.Select(id => "\"" + id + "/guardian\""));
+            var flags = new[] { AdventureFlags.Initialized }.Concat(PostgameRules.FinalStoryFlags).ToList();
+            void Save() => File.WriteAllText(_savePath, "{\"version\":13,\"currentMapId\":\"verdant-reach\",\"completedNodes\":[" + completed +
+                "],\"storyFlags\":[" + string.Join(",", flags.Select(flag => "\"" + flag + "\"")) + "]}");
+            Save();
+            var incomplete = new WorldSession(_savePath);
+            Assert.That(incomplete.CanBeginEpilogue(catalog), Is.False);
+            Assert.That(incomplete.GetQuestObjective(), Does.Contain("remaining world stories"));
+            flags.Add(AdventureFlags.EpilogueDone);
+            Save();
+            Assert.That(new WorldSession(_savePath).PostgameUnlocked, Is.False);
+            flags.AddRange(catalog.Chapters.SelectMany(chapter => chapter.MainActivityIds).Select(AdventureFlags.Done));
+            flags.AddRange(catalog.Quests.Where(quest => !quest.Optional).SelectMany(quest => quest.ActivityIds).Select(AdventureFlags.Done));
+            flags = flags.Distinct().ToList();
+            Save();
+            Assert.That(new WorldSession(_savePath).PostgameUnlocked, Is.True);
         }
 
         [Test]

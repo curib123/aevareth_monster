@@ -1,0 +1,2938 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3775a374d1eda9d45a49e5f6ae037bae, type: 3}
+  m_Name: zephyr-heights
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.RealmWorldStory
+  WorldId: zephyr-heights
+  Chapters:
+  - MapId: zephyr-heights
+    Title: The Wind Organ's Promise
+    Index: 3
+    MinHours: 5.5
+    MaxHours: 7.5
+    MainActivityIds:
+    - zephyr-heights-main-1
+    - zephyr-heights-act-anchor-rights-witness
+    - zephyr-heights-act-anchor-rights-record
+    - zephyr-heights-act-anchor-rights-approach
+    - zephyr-heights-act-anchor-rights-mechanism
+    - zephyr-heights-act-anchor-rights-dispute
+    - zephyr-heights-act-anchor-rights-action
+    - zephyr-heights-act-anchor-rights-balance
+    - zephyr-heights-act-anchor-rights-extension-1
+    - zephyr-heights-act-anchor-rights-extension-2
+    - zephyr-heights-act-anchor-rights-extension-3
+    - zephyr-heights-act-anchor-rights-conclusion
+    - zephyr-heights-main-2
+    - zephyr-heights-act-weather-record-witness
+    - zephyr-heights-act-weather-record-record
+    - zephyr-heights-act-weather-record-approach
+    - zephyr-heights-act-weather-record-mechanism
+    - zephyr-heights-act-weather-record-dispute
+    - zephyr-heights-act-weather-record-action
+    - zephyr-heights-act-weather-record-balance
+    - zephyr-heights-act-weather-record-extension-1
+    - zephyr-heights-act-weather-record-extension-2
+    - zephyr-heights-act-weather-record-extension-3
+    - zephyr-heights-act-weather-record-conclusion
+    - zephyr-heights-main-3
+    - zephyr-heights-act-garden-access-witness
+    - zephyr-heights-act-garden-access-record
+    - zephyr-heights-act-garden-access-approach
+    - zephyr-heights-act-garden-access-mechanism
+    - zephyr-heights-act-garden-access-dispute
+    - zephyr-heights-act-garden-access-action
+    - zephyr-heights-act-garden-access-balance
+    - zephyr-heights-act-garden-access-extension-1
+    - zephyr-heights-act-garden-access-extension-2
+    - zephyr-heights-act-garden-access-extension-3
+    - zephyr-heights-act-garden-access-conclusion
+    - zephyr-heights-main-4
+    - zephyr-heights-main-5
+  Activities:
+  - Id: zephyr-heights-main-1
+    MapId: zephyr-heights
+    NodeId: trail-keeper-path-brook-1
+    Title: 'The Wind Organ''s Promise: The Evidence'
+    Speaker: Sora
+    Prompt: Three organ pipes bear the marks of anchor, bridge and bell. A pilgrim's
+      rubbing explains that the anchor steadies the terrace, the bridge carries its
+      neighbor and only then can the bell safely call across the heights.
+    QuestId: zephyr-heights-promise
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: record
+      Caption: Record the evidence
+      Response: You record anchor, bridge, bell. Wind vanes respond to deliberate
+        turns; there is no weather timer or narrow timing window.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-1-record
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 420
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-main-2
+    MapId: zephyr-heights
+    NodeId: trail-keeper-path-brook-2
+    Title: 'The Wind Organ''s Promise: The First Road'
+    Speaker: Sora
+    Prompt: A monastery terrace drifts away from a garden island. You can establish
+      the lower rope anchors or repair the upper bell framework first; each group
+      offers a different way to carry the organ's final note.
+    QuestId: zephyr-heights-promise
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-1
+    - adventure-complete-zephyr-heights-act-anchor-rights-conclusion
+    Choices:
+    - Id: route-a
+      Caption: Secure the lower rope anchors
+      Response: The rope pilgrims teach you a paired knot. It lets two terraces share
+        the strain when the organ draws its strongest breath.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-2-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Repair the upper bell framework
+      Response: The bellwrights lend a resonant brace. It holds the organ's last
+        pipe steady while the neighboring terrace crosses.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-2-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 490
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-main-3
+    MapId: zephyr-heights
+    NodeId: trail-wild-meadow-path-bridge-1
+    Title: 'The Wind Organ''s Promise: The Mechanism'
+    Speaker: Sora
+    Prompt: 'Turn the organ vanes to send breath through three marked pipes. Which
+      order prevents the bell''s call from pulling apart an unanchored bridge?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-2
+    - adventure-complete-zephyr-heights-act-weather-record-conclusion
+    Choices:
+    - Id: solve
+      Caption: Anchor, bridge, then bell
+      Response: The organ's first chord steadies the lower spans. A previously broken
+        loop now has a safe return crossing.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-3-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A bell is the invitation after safety is restored. It cannot substitute
+        for the first anchor.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The bridge needs a stable terrace on either side. Read the pilgrim's
+        marks from foundation to voice.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A bell is the invitation after safety is restored. It cannot substitute
+        for the first anchor. The bridge needs a stable terrace on either side. Read
+        the pilgrim's marks from foundation to voice.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 630
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-route-a
+    MapId: zephyr-heights
+    NodeId: adv-route-a
+    Title: Secure the lower rope anchors
+    Speaker: Sora
+    Prompt: The rope pilgrims teach you a paired knot. It lets two terraces share
+      the strain when the organ draws its strongest breath. Investigate the route's
+      evidence here before returning to resolve the shared mechanism.
+    QuestId: zephyr-heights-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-zephyr-heights-main-2-route-a
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The rope pilgrims teach you a paired knot. It lets two terraces share
+        the strain when the organ draws its strongest breath.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-route-a-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 505
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-route-b
+    MapId: zephyr-heights
+    NodeId: adv-route-b
+    Title: Repair the upper bell framework
+    Speaker: Sora
+    Prompt: The bellwrights lend a resonant brace. It holds the organ's last pipe
+      steady while the neighboring terrace crosses. Investigate the route's evidence
+      here before returning to resolve the shared mechanism.
+    QuestId: zephyr-heights-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-choice-zephyr-heights-main-2-route-b
+    Choices:
+    - Id: witness
+      Caption: Work with this route's witnesses
+      Response: The bellwrights lend a resonant brace. It holds the organ's last
+        pipe steady while the neighboring terrace crosses.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-route-b-witness
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 505
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-main-4
+    MapId: zephyr-heights
+    NodeId: trail-wild-canopy-lorekeeper-1
+    Title: 'The Wind Organ''s Promise: The Shared Resolution'
+    Speaker: Sora
+    Prompt: The final pipe shakes as two terraces pull against one another. Apply
+      the paired knot or resonant brace earned on your chosen route.
+    QuestId: zephyr-heights-promise
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-3
+    - adventure-complete-zephyr-heights-act-garden-access-conclusion
+    Choices:
+    - Id: route-a
+      Caption: 'Use the help from: Secure the lower rope anchors'
+      Response: The rope pilgrims teach you a paired knot. It lets two terraces share
+        the strain when the organ draws its strongest breath. The second community
+        now receives the same care.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-main-2-route-a
+      - adventure-complete-zephyr-heights-route-a
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-4-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Use the help from: Repair the upper bell framework'
+      Response: The bellwrights lend a resonant brace. It holds the organ's last
+        pipe steady while the neighboring terrace crosses. The first community now
+        shares its aid with its neighbor.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-main-2-route-b
+      - adventure-complete-zephyr-heights-route-b
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-4-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 710
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-main-5
+    MapId: zephyr-heights
+    NodeId: trail-wild-ruins-path-rise-1
+    Title: 'The Wind Organ''s Promise: The Last Promise'
+    Speaker: Sora
+    Prompt: 'At the Gale Belfry one rope pulls alone and a second distributes its
+      weight across two terraces. Which arrangement expresses the organ''s promise?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-promise
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-4
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The evidence remains in your journal. Review the first promise and
+        try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The pilgrim's vow says each rope carries another. Pulling harder
+        on one anchor repeats the old failure. The evidence remains in your journal.
+        Review the first promise and try another arrangement; nothing has been spent.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Share the pull between both terraces
+      Response: The sky bells ring over stable bridges. Sora hears both islands answer,
+        and the guardian's road opens to a restored community.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-main-5-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The pilgrim's vow says each rope carries another. Pulling harder
+        on one anchor repeats the old failure.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 870
+    Rewards:
+    - ItemId: prism-air
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-camp-wild-meadow
+    MapId: zephyr-heights
+    NodeId: trail-path-brook-wild-meadow-1
+    Title: Shelter before wild meadow
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-wild-meadow-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-camp-wild-canopy
+    MapId: zephyr-heights
+    NodeId: trail-path-bridge-wild-canopy-1
+    Title: Shelter before wild canopy
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-wild-canopy-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-camp-wild-ruins
+    MapId: zephyr-heights
+    NodeId: trail-lorekeeper-wild-ruins-4
+    Title: Shelter before wild ruins
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-wild-ruins-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-camp-sentinel
+    MapId: zephyr-heights
+    NodeId: trail-path-rise-sentinel-1
+    Title: Shelter before sentinel
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-sentinel-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-camp-guardian
+    MapId: zephyr-heights
+    NodeId: trail-shrine-guardian-1
+    Title: Shelter before guardian
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-guardian-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-camp-sparring
+    MapId: zephyr-heights
+    NodeId: adv-camp-sparring
+    Title: Shelter before sparring
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags: []
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-camp-sparring-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-courier-testimony-evidence
+    MapId: zephyr-heights
+    NodeId: adv-courier-testimony-evidence
+    Title: 'Letters Across the Cloud Sea: Evidence'
+    Speaker: Sora
+    Prompt: A courier is blamed for a missing medicine letter. The delivery knot
+      is intact, but a bell tower's address was repainted after the parcel left.
+    QuestId: zephyr-heights-courier-testimony
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A courier is blamed for a missing medicine letter. The delivery knot
+        is intact, but a bell tower's address was repainted after the parcel left.
+        This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-courier-testimony-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 250
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-courier-testimony-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-courier-testimony-mechanism
+    Title: 'Letters Across the Cloud Sea: Test the Evidence'
+    Speaker: Sora
+    Prompt: 'Which evidence explains the failed delivery without inventing a thief?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-courier-testimony
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-courier-testimony-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: An intact seal does not prove arrival; check whether the destination
+        changed. Compare the recorded observation with the claim. You may review
+        the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Compare the old address with the intact knot
+      Response: Compare the old address with the intact knot. The evidence supports
+        this route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-courier-testimony-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: An intact seal does not prove arrival; check whether the destination
+        changed.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 345
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-courier-testimony-resolution
+    MapId: zephyr-heights
+    NodeId: adv-courier-testimony-resolution
+    Title: 'Letters Across the Cloud Sea: Your Resolution'
+    Speaker: Sora
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Deliver the letter with the old
+      and new addresses recorded; the tower keeps a forwarding ledger.
+
+
+      Ask
+      the tower to collect the medicine with a public correction to the courier''s
+      record.'
+    QuestId: zephyr-heights-courier-testimony
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-courier-testimony-mechanism
+    Choices:
+    - Id: community
+      Caption: Deliver the letter with the old and new addresses recorded; the tower
+        keeps a forwarding ledger.
+      Response: Deliver the letter with the old and new addresses recorded; the tower
+        keeps a forwarding ledger.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-courier-testimony-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Ask the tower to collect the medicine with a public correction to
+        the courier's record.
+      Response: Ask the tower to collect the medicine with a public correction to
+        the courier's record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-courier-testimony-resolution-custodians
+      Correct: 1
+    RewardCoins: 75
+    RewardExperience: 440
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-bell-history-evidence
+    MapId: zephyr-heights
+    NodeId: adv-bell-history-evidence
+    Title: 'The Unstruck Bell: Evidence'
+    Speaker: Sora
+    Prompt: A small bell has no striker. Its inscription says it rings when a neighboring
+      bell answers through a hollow bridge beam.
+    QuestId: zephyr-heights-bell-history
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A small bell has no striker. Its inscription says it rings when a
+        neighboring bell answers through a hollow bridge beam. This observation is
+        now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-bell-history-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 250
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-bell-history-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-bell-history-mechanism
+    Title: 'The Unstruck Bell: Test the Evidence'
+    Speaker: Sora
+    Prompt: 'What restores the small bell''s intended voice?
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-bell-history
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-bell-history-evidence
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Adding a heavy striker would hide the old design. Look for the neighbor
+        in its inscription. Compare the recorded observation with the claim. You
+        may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Align it with the answering bridge beam
+      Response: Align it with the answering bridge beam. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-bell-history-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Adding a heavy striker would hide the old design. Look for the neighbor
+        in its inscription.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 345
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-bell-history-resolution
+    MapId: zephyr-heights
+    NodeId: adv-bell-history-resolution
+    Title: 'The Unstruck Bell: Your Resolution'
+    Speaker: Sora
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the answering beam; both
+      bells are named together in the monastery record.
+
+
+      Move the small bell
+      beside the bridge''s surviving hollow beam and preserve the broken one as evidence.'
+    QuestId: zephyr-heights-bell-history
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-bell-history-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the answering beam; both bells are named together in the monastery
+        record.
+      Response: Restore the answering beam; both bells are named together in the
+        monastery record.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-bell-history-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Move the small bell beside the bridge's surviving hollow beam and
+        preserve the broken one as evidence.
+      Response: Move the small bell beside the bridge's surviving hollow beam and
+        preserve the broken one as evidence.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-bell-history-resolution-custodians
+      Correct: 1
+    RewardCoins: 75
+    RewardExperience: 440
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-lower-gardens-evidence
+    MapId: zephyr-heights
+    NodeId: adv-lower-gardens-evidence
+    Title: 'A Path for Grounded Wings: Evidence'
+    Speaker: Sora
+    Prompt: A flightless companion waits beneath an aerial gate. An old gardener's
+      plan shows a ramp hidden behind a folded hanging bed.
+    QuestId: zephyr-heights-lower-gardens
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: A flightless companion waits beneath an aerial gate. An old gardener's
+        plan shows a ramp hidden behind a folded hanging bed. This observation is
+        now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-lower-gardens-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 250
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-lower-gardens-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-lower-gardens-mechanism
+    Title: 'A Path for Grounded Wings: Test the Evidence'
+    Speaker: Sora
+    Prompt: 'Which route lets the companion enter without requiring it to fly?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-lower-gardens
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-lower-gardens-evidence
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The missing ability is not the problem; the garden already contains
+        an accessible route.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The missing ability is not the problem; the garden already contains
+        an accessible route. Compare the recorded observation with the claim. You
+        may review the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Unfold the gardener's ramp
+      Response: Unfold the gardener's ramp. The evidence supports this route; the
+        investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-lower-gardens-mechanism-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 345
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-lower-gardens-resolution
+    MapId: zephyr-heights
+    NodeId: adv-lower-gardens-resolution
+    Title: 'A Path for Grounded Wings: Your Resolution'
+    Speaker: Sora
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Restore the ramp as a public entrance;
+      the gardeners keep it open for every grounded traveler.
+
+
+      Extend the
+      lower garden toward the companion and mark the ramp for a later shared ascent.'
+    QuestId: zephyr-heights-lower-gardens
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-lower-gardens-mechanism
+    Choices:
+    - Id: community
+      Caption: Restore the ramp as a public entrance; the gardeners keep it open
+        for every grounded traveler.
+      Response: Restore the ramp as a public entrance; the gardeners keep it open
+        for every grounded traveler.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-lower-gardens-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Extend the lower garden toward the companion and mark the ramp for
+        a later shared ascent.
+      Response: Extend the lower garden toward the companion and mark the ramp for
+        a later shared ascent.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-lower-gardens-resolution-custodians
+      Correct: 1
+    RewardCoins: 75
+    RewardExperience: 440
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-wind-sails-evidence
+    MapId: zephyr-heights
+    NodeId: adv-wind-sails-evidence
+    Title: 'Sails Without a Race: Evidence'
+    Speaker: Sora
+    Prompt: Two practice sails pull opposite ways. Their knots use identical strength,
+      but one vane points at the wind's source and the other at its destination.
+    QuestId: zephyr-heights-wind-sails
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: preserve
+      Caption: Preserve this evidence
+      Response: Two practice sails pull opposite ways. Their knots use identical
+        strength, but one vane points at the wind's source and the other at its destination.
+        This observation is now recorded for the investigation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-wind-sails-evidence-preserve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 250
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-wind-sails-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-wind-sails-mechanism
+    Title: 'Sails Without a Race: Test the Evidence'
+    Speaker: Sora
+    Prompt: 'Which adjustment lets the training sails share the load?
+
+
+      A wrong
+      arrangement is safe to reset. Review the recorded clues or use the hint, then
+      try again.'
+    QuestId: zephyr-heights-wind-sails
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-wind-sails-evidence
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the recorded observation with the claim. You may review the
+        evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: More force would tighten the disagreement. Compare direction before
+        strength. Compare the recorded observation with the claim. You may review
+        the evidence and try again without losing an item or reward.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Align both vanes toward the same source
+      Response: Align both vanes toward the same source. The evidence supports this
+        route; the investigation can reach a resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-wind-sails-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: More force would tighten the disagreement. Compare direction before
+        strength.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 345
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-wind-sails-resolution
+    MapId: zephyr-heights
+    NodeId: adv-wind-sails-resolution
+    Title: 'Sails Without a Race: Your Resolution'
+    Speaker: Sora
+    Prompt: 'The investigation has established what happened. Choose how the people
+      involved will preserve its result.
+
+
+      Set a cooperative sail exercise;
+      the pilgrims keep its instructions beside the practice bridge.
+
+
+      Turn
+      one sail into a sheltered signal flag and use the other to teach the shared-load
+      knot.'
+    QuestId: zephyr-heights-wind-sails
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-wind-sails-mechanism
+    Choices:
+    - Id: community
+      Caption: Set a cooperative sail exercise; the pilgrims keep its instructions
+        beside the practice bridge.
+      Response: Set a cooperative sail exercise; the pilgrims keep its instructions
+        beside the practice bridge.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-wind-sails-resolution-community
+      Correct: 1
+    - Id: custodians
+      Caption: Turn one sail into a sheltered signal flag and use the other to teach
+        the shared-load knot.
+      Response: Turn one sail into a sheltered signal flag and use the other to teach
+        the shared-load knot.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-wind-sails-resolution-custodians
+      Correct: 1
+    RewardCoins: 75
+    RewardExperience: 440
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-legendary-trace
+    MapId: zephyr-heights
+    NodeId: adv-legendary-trace
+    Title: A New Trace in Zephyr Heights
+    Speaker: Sora
+    Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
+      of The Wind Organ's Promise. Trace the promise your journey restored, or inspect
+      the keeper's surviving records if this road predates your new journal.
+    QuestId: zephyr-heights-legendary-investigation
+    Kind: 0
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: route-a
+      Caption: 'Revisit: Secure the lower rope anchors'
+      Response: The rope pilgrims teach you a paired knot. It lets two terraces share
+        the strain when the organ draws its strongest breath. The hidden guardian
+        recognizes the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-main-2-route-a
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-trace-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Revisit: Repair the upper bell framework'
+      Response: The bellwrights lend a resonant brace. It holds the organ's last
+        pipe steady while the neighboring terrace crosses. The hidden guardian recognizes
+        the care recorded on that road.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-main-2-route-b
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-trace-route-b
+      Correct: 1
+    - Id: records
+      Caption: Compare the keeper's surviving records
+      Response: You record anchor, bridge, bell. Wind vanes respond to deliberate
+        turns; there is no weather timer or narrow timing window. The keeper identifies
+        the hidden guardian's refuge without inventing choices you never made.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-trace-records
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 520
+    Rewards: []
+    Postgame: 1
+  - Id: zephyr-heights-legendary-invitation
+    MapId: zephyr-heights
+    NodeId: adv-legendary-invitation
+    Title: An Invitation, Not a Claim
+    Speaker: Sora
+    Prompt: 'At the Gale Belfry one rope pulls alone and a second distributes its
+      weight across two terraces. Which arrangement expresses the organ''s promise?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-legendary-investigation
+    Kind: 1
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary-trace
+    Choices:
+    - Id: solve
+      Caption: Share the pull between both terraces
+      Response: The hidden guardian accepts the invitation. Its refuge is now discoverable.
+        Any Prism can succeed; lowering HP and choosing an effective element improve
+        the visible chance.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-invitation-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The pilgrim's vow says each rope carries another. Pulling harder
+        on one anchor repeats the old failure.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The guardian responds to the realm's promise, not possession of a
+        rare object. Review the trace and try another invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The pilgrim's vow says each rope carries another. Pulling harder
+        on one anchor repeats the old failure. The guardian responds to the realm's
+        promise, not possession of a rare object. Review the trace and try another
+        invitation.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 600
+    Rewards: []
+    Postgame: 1
+  - Id: zephyr-heights-legendary-resolution
+    MapId: zephyr-heights
+    NodeId: adv-legendary-resolution
+    Title: A Place for the Hidden Guardian
+    Speaker: Sora
+    Prompt: The hidden guardian has accepted a bond. Record what its investigation
+      taught the realm; its existing species identity and every previously trained
+      companion remain intact.
+    QuestId: zephyr-heights-legendary-investigation
+    Kind: 5
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary
+    Choices:
+    - Id: record
+      Caption: Record the guardian's place in the concord
+      Response: Zephyr Heights adds a living witness to its restored promise. The
+        guardian's refuge remains part of the realm, not a prize removed from its
+        history.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-resolution-record
+      Correct: 1
+    RewardCoins: 180
+    RewardExperience: 730
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 1
+  - Id: zephyr-heights-champion-camp
+    MapId: zephyr-heights
+    NodeId: adv-champion-camp
+    Title: Champion's Rest
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-champion-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: zephyr-heights-elite-camp
+    MapId: zephyr-heights
+    NodeId: adv-elite-camp
+    Title: Hidden Trial Shelter
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-elite-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: zephyr-heights-legendary-camp
+    MapId: zephyr-heights
+    NodeId: adv-legendary-camp
+    Title: Guardian Investigation Camp
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-legendary-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-04-camp
+    MapId: zephyr-heights
+    NodeId: adv-concord-tower-04-camp
+    Title: Tower 4 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-04-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: concord-tower-14-camp
+    MapId: zephyr-heights
+    NodeId: adv-concord-tower-14-camp
+    Title: Tower 14 Rest Landing
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-concord-epilogue
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-concord-tower-14-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 1
+  - Id: zephyr-heights-act-anchor-rights-witness
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-witness
+    Title: 'Act I: The Pilgrims'' Anchor Court: Hear the Witness'
+    Speaker: Sora
+    Prompt: A monastery claims the strongest bridge anchor and asks the lower terrace
+      to cut its own rope. Pilgrim wear marks show that travelers once crossed in
+      both directions from a shared stone bed.
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-1
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: A monastery claims the strongest bridge anchor and asks the lower
+        terrace to cut its own rope. Pilgrim wear marks show that travelers once
+        crossed in both directions from a shared stone bed. The testimony is recorded
+        with its source; compare it with the independent record before deciding the
+        case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 255
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-record
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-record
+    Title: 'Act I: The Pilgrims'' Anchor Court: Inspect the Independent Record'
+    Speaker: Sora
+    Prompt: An anchor charter assigns one line to each terrace and a third line to
+      mutual rescue. Its diagram marks the central stone as a common load bed, not
+      the private property of the highest tower.
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: An anchor charter assigns one line to each terrace and a third line
+        to mutual rescue. Its diagram marks the central stone as a common load bed,
+        not the private property of the highest tower. Its symbols and conditions
+        remain available in your journal for the mechanisms ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-approach
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-approach
+    Title: 'Act I: The Pilgrims'' Anchor Court: Choose Your Investigation'
+    Speaker: Sora
+    Prompt: 'A monastery claims the strongest bridge anchor and asks the lower terrace
+      to cut its own rope. Pilgrim wear marks show that travelers once crossed in
+      both directions from a shared stone bed.
+
+
+      Two approaches can establish
+      what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-record
+    Choices:
+    - Id: route-a
+      Caption: Hear the lower terrace's rope keepers
+      Response: The lower keepers preserve a rescue knot that takes strain from either
+        side. Their practice proves the third line was built for a neighbor rather
+        than a toll collector.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Inspect the monastery's common anchor bed
+      Response: Under the monastery's crest the stone still bears three equal grooves.
+        You reveal them without removing either terrace's working line.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 325
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-mechanism
+    Title: 'Act I: The Pilgrims'' Anchor Court: Restore the Working Mechanism'
+    Speaker: Sora
+    Prompt: 'Three grooves can carry two terrace lines and a rescue line. Use the
+      charter to arrange a crossing that does not make one side dependent on the
+      other''s permission.
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-approach
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The central stone shares load. Cutting a neighbor's line would contradict
+        the third groove's rescue purpose. The independent record remains available.
+        Its rule must fit the witness's actual conditions; forcing the mechanism
+        cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep both terrace lines and the mutual rescue line
+      Response: Keep both terrace lines and the mutual rescue line. The mechanism
+        now follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Give the upper tower both terrace lines
+      Response: The central stone shares load. Cutting a neighbor's line would contradict
+        the third groove's rescue purpose.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Move the mutual rescue rope into a private toll groove
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 360
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-dispute
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-dispute
+    Title: 'Act I: The Pilgrims'' Anchor Court: Test the Contradiction'
+    Speaker: Sora
+    Prompt: 'The court treats the highest tower as the oldest owner. The charter''s
+      equal lines and the common bed''s wear marks instead explain the bridge''s
+      original design.
+
+
+      A wrong arrangement is safe to reset. Review the recorded
+      clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    - adventure-complete-zephyr-heights-act-anchor-rights-trial-a
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The working grooves and charter record function. A tower's position
+        is not a deed to a neighbor's crossing. Compare the original witness with
+        the independent record, not merely the most confident accusation. Both are
+        preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Height does not grant ownership of a shared anchor
+      Response: Height does not grant ownership of a shared anchor. The hearing must
+        now respond to what the evidence establishes instead of repeating the original
+        accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The working grooves and charter record function. A tower's position
+        is not a deed to a neighbor's crossing.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 395
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-action
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-action
+    Title: 'Act I: The Pilgrims'' Anchor Court: Act on the Finding'
+    Speaker: Sora
+    Prompt: 'The court treats the highest tower as the oldest owner. The charter''s
+      equal lines and the common bed''s wear marks instead explain the bridge''s
+      original design.
+
+
+      The finding is recorded: Height does not grant ownership
+      of a shared anchor. Use the assistance established on your chosen investigation
+      route; an unrelated title or a stronger companion cannot replace that evidence.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Hear the lower terrace''s rope keepers'
+      Response: The lower keepers preserve a rescue knot that takes strain from either
+        side. Their practice proves the third line was built for a neighbor rather
+        than a toll collector. You put that evidence to work while preserving the
+        other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-approach-route-a
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Inspect the monastery''s common anchor
+        bed'
+      Response: Under the monastery's crest the stone still bears three equal grooves.
+        You reveal them without removing either terrace's working line. You put that
+        evidence to work while preserving the other community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-approach-route-b
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 430
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-balance
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-balance
+    Title: 'Act I: The Pilgrims'' Anchor Court: Protect the Next Traveler'
+    Speaker: Sora
+    Prompt: 'The court can reopen the bridge under a toll or under the charter''s
+      rescue duty. Which keeps the third line available during an ordinary crossing?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-action
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A rescue line cannot depend on a payment dispute without losing its
+        stated purpose. Both terrace lines remain protected. Return to the independent
+        record's full conditions. A repaired opening is incomplete if its protection
+        disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep rescue access independent of any toll
+      Response: Keep rescue access independent of any toll. The practical protection
+        remains in place after the first success; a second keeper can now test your
+        response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A rescue line cannot depend on a payment dispute without losing its
+        stated purpose. Both terrace lines remain protected.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 465
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-extension-1
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-extension-1
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Overlooked Margin'
+    Speaker: Sora
+    Prompt: A pilgrim's copy assigns a named witness at either end before any line
+      is moved. The duty prevents a repair on one side from surprising travelers
+      on the other. This independent margin changes how the act's first conclusion
+      must be preserved; inspect it before the final hearing.
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    - adventure-complete-zephyr-heights-act-anchor-rights-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'A pilgrim''s copy assigns a named witness at either end before any
+        line is moved. The duty prevents a repair on one side from surprising travelers
+        on the other. Its practical requirement is recorded: Require named witnesses
+        at both ends before moving a line.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 245
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-extension-2
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-extension-2
+    Title: 'Act I: The Pilgrims'' Anchor Court: Read the Margin''s Requirement'
+    Speaker: Sora
+    Prompt: 'A pilgrim''s copy assigns a named witness at either end before any line
+      is moved. The duty prevents a repair on one side from surprising travelers
+      on the other. Which requirement follows from the margin you inspected at the
+      previous location?
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-1
+    Choices:
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The central stone shares load. Cutting a neighbor's line would contradict
+        the third groove's rescue purpose.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The central stone
+        shares load. Cutting a neighbor's line would contradict the third groove's
+        rescue purpose.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Require named witnesses at both ends before moving a line
+      Response: Require named witnesses at both ends before moving a line. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-extension-3
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-extension-3
+    Title: 'Act I: The Pilgrims'' Anchor Court: Who Can Verify the Correction?'
+    Speaker: Sora
+    Prompt: A rope inspector measures three equal grooves, but one new iron clamp
+      grips both terrace lines together. The rescue line remains independent beneath
+      it. Choose whether the affected witnesses or paired independent keepers should
+      present this new inspection; preserve its specific result for the next mechanism.
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: Height does not grant ownership of a shared anchor. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Require named witnesses at both ends before moving a line. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-conclusion
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    Title: 'Act I: The Pilgrims'' Anchor Court: The Lasting Resolution'
+    Speaker: Sora
+    Prompt: The anchor court can recognize both terraces. Decide whether its restored
+      charter should hang at the common bed or travel in paired copies with each
+      rope keeper. The mechanism, witness, contradiction and ongoing protection are
+      all recorded; choose who will carry that work after your party leaves.
+    QuestId: zephyr-heights-act-anchor-rights
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: Height does not grant ownership of a shared anchor. Keep rescue access
+        independent of any toll. The community preserves the complete evidence and
+        its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Require named witnesses at both ends before moving a line. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-conclusion-paired
+      Correct: 1
+    RewardCoins: 106
+    RewardExperience: 560
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-trial-a-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
+    Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-anchor-rights-trial-b-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
+    Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-anchor-rights-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-witness
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-witness
+    Title: 'Act II: The Bellwright''s False Calm: Hear the Witness'
+    Speaker: Sora
+    Prompt: The sky bells ring a calm-weather message while a sheltered orchard's
+      flags strain sideways. The bellwright's record uses a tower vane that was locked
+      for a festival, not the lower garden's working vane.
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-2
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The sky bells ring a calm-weather message while a sheltered orchard's
+        flags strain sideways. The bellwright's record uses a tower vane that was
+        locked for a festival, not the lower garden's working vane. The testimony
+        is recorded with its source; compare it with the independent record before
+        deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 255
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-record
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-record
+    Title: 'Act II: The Bellwright''s False Calm: Inspect the Independent Record'
+    Speaker: Sora
+    Prompt: The old weather book requires two independent vanes before a bell signal
+      is cleared. A fixed festival vane must be labeled display-only, and silence
+      means inspect the readings rather than wait for a real storm to end.
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: The old weather book requires two independent vanes before a bell
+        signal is cleared. A fixed festival vane must be labeled display-only, and
+        silence means inspect the readings rather than wait for a real storm to end.
+        Its symbols and conditions remain available in your journal for the mechanisms
+        ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-approach
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-approach
+    Title: 'Act II: The Bellwright''s False Calm: Choose Your Investigation'
+    Speaker: Sora
+    Prompt: 'The sky bells ring a calm-weather message while a sheltered orchard''s
+      flags strain sideways. The bellwright''s record uses a tower vane that was
+      locked for a festival, not the lower garden''s working vane.
+
+
+      Two approaches
+      can establish what happened. Choose whom to work beside first; their evidence
+      determines the assistance you can later use.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-record
+    Choices:
+    - Id: route-a
+      Caption: Inspect the tower's festival vane
+      Response: The tower keeper reveals the locking pin and preserves the festival
+        label. Removing the pin restores an instrument rather than demanding a change
+        in the weather.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Compare the orchard's lower flags
+      Response: The orchard keeper records the lower vane beside the strained flags.
+        Its independent reading gives the bellwright a second witness to compare.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 325
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-mechanism
+    Title: 'Act II: The Bellwright''s False Calm: Restore the Working Mechanism'
+    Speaker: Sora
+    Prompt: 'The bell panel accepts one fixed display reading or two independent
+      working readings. Follow the weather book before clearing the signal across
+      the pilgrim bridges.
+
+
+      A wrong arrangement is safe to reset. Review the
+      recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-approach
+    Choices:
+    - Id: force
+      Caption: Clear the signal after checking only the tower dial
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The festival vane can remain part of the celebration if it is no
+        longer treated as an independent instrument. The independent record remains
+        available. Its rule must fit the witness's actual conditions; forcing the
+        mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Compare two working vanes and label the display
+      Response: Compare two working vanes and label the display. The mechanism now
+        follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Use the fixed festival vane as the deciding reading
+      Response: The festival vane can remain part of the celebration if it is no
+        longer treated as an independent instrument.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 360
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-dispute
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-dispute
+    Title: 'Act II: The Bellwright''s False Calm: Test the Contradiction'
+    Speaker: Sora
+    Prompt: 'A bell apprentice is accused of sending a false warning. The locked
+      vane and the orchard flags show that the clear signal, not the apprentice''s
+      caution, lacked independent evidence.
+
+
+      A wrong arrangement is safe to
+      reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    - adventure-complete-zephyr-heights-act-weather-record-trial-a
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A calm message can be wrong. Check the independence of its measurements
+        instead of punishing the person who questioned it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: A calm message can be wrong. Check the independence of its measurements
+        instead of punishing the person who questioned it. Compare the original witness
+        with the independent record, not merely the most confident accusation. Both
+        are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The clear signal relied on a locked display instrument
+      Response: The clear signal relied on a locked display instrument. The hearing
+        must now respond to what the evidence establishes instead of repeating the
+        original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-dispute-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 395
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-action
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-action
+    Title: 'Act II: The Bellwright''s False Calm: Act on the Finding'
+    Speaker: Sora
+    Prompt: 'A bell apprentice is accused of sending a false warning. The locked
+      vane and the orchard flags show that the clear signal, not the apprentice''s
+      caution, lacked independent evidence.
+
+
+      The finding is recorded: The
+      clear signal relied on a locked display instrument. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Inspect the tower''s festival vane'
+      Response: The tower keeper reveals the locking pin and preserves the festival
+        label. Removing the pin restores an instrument rather than demanding a change
+        in the weather. You put that evidence to work while preserving the other
+        community's right to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-approach-route-a
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Compare the orchard''s lower flags'
+      Response: The orchard keeper records the lower vane beside the strained flags.
+        Its independent reading gives the bellwright a second witness to compare.
+        You put that evidence to work while preserving the other community's right
+        to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-approach-route-b
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 430
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-balance
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-balance
+    Title: 'Act II: The Bellwright''s False Calm: Protect the Next Traveler'
+    Speaker: Sora
+    Prompt: 'The two working vanes disagree because one remains sheltered by a new
+      banner. What should the bellwright do before using their agreement as proof?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-action
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Agreement is meaningful only when each vane can measure freely. The
+        banner is a correctable local condition.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Agreement is meaningful only when each vane can measure freely. The
+        banner is a correctable local condition. Return to the independent record's
+        full conditions. A repaired opening is incomplete if its protection disappears
+        for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Remove the obstruction and inspect both instruments
+      Response: Remove the obstruction and inspect both instruments. The practical
+        protection remains in place after the first success; a second keeper can
+        now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-balance-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 465
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-extension-1
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-extension-1
+    Title: 'Act II: The Bellwright''s False Calm: The Overlooked Margin'
+    Speaker: Sora
+    Prompt: The weather book's margin requires a record of who cleared a signal and
+      which readings they used. It preserves uncertainty rather than pretending that
+      every warning is perfect. This independent margin changes how the act's first
+      conclusion must be preserved; inspect it before the final hearing.
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    - adventure-complete-zephyr-heights-act-weather-record-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'The weather book''s margin requires a record of who cleared a signal
+        and which readings they used. It preserves uncertainty rather than pretending
+        that every warning is perfect. Its practical requirement is recorded: Record
+        the readings and the person who cleared the signal.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 245
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-extension-2
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-extension-2
+    Title: 'Act II: The Bellwright''s False Calm: Read the Margin''s Requirement'
+    Speaker: Sora
+    Prompt: 'The weather book''s margin requires a record of who cleared a signal
+      and which readings they used. It preserves uncertainty rather than pretending
+      that every warning is perfect. Which requirement follows from the margin you
+      inspected at the previous location?
+
+
+      A wrong arrangement is safe to
+      reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-1
+    Choices:
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: The festival vane can remain part of the celebration if it is no
+        longer treated as an independent instrument.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. The festival vane
+        can remain part of the celebration if it is no longer treated as an independent
+        instrument.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Record the readings and the person who cleared the signal
+      Response: Record the readings and the person who cleared the signal. The overlooked
+        evidence now has a working place in the plan, rather than a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-extension-2-solve
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-extension-3
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-extension-3
+    Title: 'Act II: The Bellwright''s False Calm: Who Can Verify the Correction?'
+    Speaker: Sora
+    Prompt: A bell apprentice turns both vanes by hand and finds that the tower dial
+      moves twice as far for the same turn. Its replacement gear has twice the teeth
+      of the original marked gear. Choose whether the affected witnesses or paired
+      independent keepers should present this new inspection; preserve its specific
+      result for the next mechanism.
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The clear signal relied on a locked display instrument. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Record the readings and the person who cleared the signal. Independent
+        keepers compare the old claim, witness and repaired condition without erasing
+        their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-conclusion
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-conclusion
+    Title: 'Act II: The Bellwright''s False Calm: The Lasting Resolution'
+    Speaker: Sora
+    Prompt: The bells can speak from working evidence. Decide whether the apprentice
+      should teach the new comparison lesson or share it with the festival keepers
+      whose vane had become a display. The mechanism, witness, contradiction and
+      ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: zephyr-heights-act-weather-record
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-extension-3
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The clear signal relied on a locked display instrument. Remove the
+        obstruction and inspect both instruments. The community preserves the complete
+        evidence and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Record the readings and the person who cleared the signal. Two independently
+        held records preserve both the repair and the right to question how it is
+        maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-conclusion-paired
+      Correct: 1
+    RewardCoins: 106
+    RewardExperience: 560
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-trial-a-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
+    Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-weather-record-trial-b-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
+    Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-weather-record-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-weather-record-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-witness
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-witness
+    Title: 'Act III: The Monastery''s Lower Door: Hear the Witness'
+    Speaker: Sora
+    Prompt: The monastery calls its garden open to all pilgrims, yet a grounded companion
+      cannot reach the bell stair. An unused ramp is folded behind a planter bearing
+      the founders' open-door mark.
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-main-3
+    Choices:
+    - Id: listen
+      Caption: Hear the witness and preserve the account
+      Response: The monastery calls its garden open to all pilgrims, yet a grounded
+        companion cannot reach the bell stair. An unused ramp is folded behind a
+        planter bearing the founders' open-door mark. The testimony is recorded with
+        its source; compare it with the independent record before deciding the case.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-witness-listen
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 255
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-record
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-record
+    Title: 'Act III: The Monastery''s Lower Door: Inspect the Independent Record'
+    Speaker: Sora
+    Prompt: A gardener's plan gives the ramp a lower landing, a resting shelf and
+      an upper bell threshold. The planter is a movable counterweight; locking it
+      in place removes the entrance without changing the welcoming sign.
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-witness
+    Choices:
+    - Id: inspect
+      Caption: Inspect and record the original evidence
+      Response: A gardener's plan gives the ramp a lower landing, a resting shelf
+        and an upper bell threshold. The planter is a movable counterweight; locking
+        it in place removes the entrance without changing the welcoming sign. Its
+        symbols and conditions remain available in your journal for the mechanisms
+        ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-record-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-approach
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-approach
+    Title: 'Act III: The Monastery''s Lower Door: Choose Your Investigation'
+    Speaker: Sora
+    Prompt: 'The monastery calls its garden open to all pilgrims, yet a grounded
+      companion cannot reach the bell stair. An unused ramp is folded behind a planter
+      bearing the founders'' open-door mark.
+
+
+      Two approaches can establish
+      what happened. Choose whom to work beside first; their evidence determines
+      the assistance you can later use.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-record
+    Choices:
+    - Id: route-a
+      Caption: Walk the lower approach with the companion
+      Response: The companion shows where the climb becomes impossible. You record
+        the actual route rather than assuming that a visible welcome sign creates
+        access.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-approach-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: Inspect the gardener's folded ramp
+      Response: The gardener identifies the planter's original hinge and resting
+        shelf. Together you can unfold the ramp without disturbing the garden beds.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-approach-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 325
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-mechanism
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-mechanism
+    Title: 'Act III: The Monastery''s Lower Door: Restore the Working Mechanism'
+    Speaker: Sora
+    Prompt: 'The folded entrance has three sections. Use the gardener''s plan to
+      establish a continuous approach from the lower landing through its resting
+      shelf to the bell threshold.
+
+
+      A wrong arrangement is safe to reset.
+      Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-approach
+    Choices:
+    - Id: solve
+      Caption: Unfold landing, resting shelf and upper threshold
+      Response: Unfold landing, resting shelf and upper threshold. The mechanism
+        now follows the recorded condition; a keeper's practical trial can test that
+        it remains safe under pressure.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-mechanism-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Unfold only the upper threshold
+      Response: Opening only the top section makes the entrance look available while
+        leaving the lower gap. Follow the whole approach.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Keep the planter locked and add a larger welcome sign
+      Response: The independent record remains available. Its rule must fit the witness's
+        actual conditions; forcing the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: hint
+      Caption: Review the clue
+      Response: Opening only the top section makes the entrance look available while
+        leaving the lower gap. Follow the whole approach. The independent record
+        remains available. Its rule must fit the witness's actual conditions; forcing
+        the mechanism cannot supply missing evidence.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 360
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-dispute
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-dispute
+    Title: 'Act III: The Monastery''s Lower Door: Test the Contradiction'
+    Speaker: Sora
+    Prompt: 'A steward says the garden cannot exclude anyone because its sign is
+      unchanged. The grounded companion''s route and the locked counterweight show
+      why a sign and an entrance are different evidence.
+
+
+      A wrong arrangement
+      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    - adventure-complete-zephyr-heights-act-garden-access-trial-a
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: Inspect what a traveler can actually traverse. The folded lower section
+        interrupts the route despite the words above it. Compare the original witness
+        with the independent record, not merely the most confident accusation. Both
+        are preserved in the act's earlier journal entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: The unchanged sign does not prove a usable entrance
+      Response: The unchanged sign does not prove a usable entrance. The hearing
+        must now respond to what the evidence establishes instead of repeating the
+        original accusation.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-dispute-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: Inspect what a traveler can actually traverse. The folded lower section
+        interrupts the route despite the words above it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Compare the original witness with the independent record, not merely
+        the most confident accusation. Both are preserved in the act's earlier journal
+        entries.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 395
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-action
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-action
+    Title: 'Act III: The Monastery''s Lower Door: Act on the Finding'
+    Speaker: Sora
+    Prompt: 'A steward says the garden cannot exclude anyone because its sign is
+      unchanged. The grounded companion''s route and the locked counterweight show
+      why a sign and an entrance are different evidence.
+
+
+      The finding is recorded:
+      The unchanged sign does not prove a usable entrance. Use the assistance established
+      on your chosen investigation route; an unrelated title or a stronger companion
+      cannot replace that evidence.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-dispute
+    Choices:
+    - Id: route-a
+      Caption: 'Apply the assistance from: Walk the lower approach with the companion'
+      Response: The companion shows where the climb becomes impossible. You record
+        the actual route rather than assuming that a visible welcome sign creates
+        access. You put that evidence to work while preserving the other community's
+        right to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-approach-route-a
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-action-route-a
+      Correct: 1
+    - Id: route-b
+      Caption: 'Apply the assistance from: Inspect the gardener''s folded ramp'
+      Response: The gardener identifies the planter's original hinge and resting
+        shelf. Together you can unfold the ramp without disturbing the garden beds.
+        You put that evidence to work while preserving the other community's right
+        to be heard.
+      RequiredFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-approach-route-b
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-action-route-b
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 430
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-balance
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-balance
+    Title: 'Act III: The Monastery''s Lower Door: Protect the Next Traveler'
+    Speaker: Sora
+    Prompt: 'The ramp now reaches the bell threshold, but a market stall blocks its
+      resting shelf. Which arrangement keeps the gardener''s intended entrance usable?
+
+
+      A
+      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
+      then try again.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-action
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: A shelf is functional access, not spare floor space. Restoring it
+        requires keeping the entire approach usable. Return to the independent record's
+        full conditions. A repaired opening is incomplete if its protection disappears
+        for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Keep the resting shelf clear as part of the route
+      Response: Keep the resting shelf clear as part of the route. The practical
+        protection remains in place after the first success; a second keeper can
+        now test your response to a changed tactical pattern.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-balance-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: A shelf is functional access, not spare floor space. Restoring it
+        requires keeping the entire approach usable.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Return to the independent record's full conditions. A repaired opening
+        is incomplete if its protection disappears for the next person who uses it.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 465
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-extension-1
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-extension-1
+    Title: 'Act III: The Monastery''s Lower Door: The Overlooked Margin'
+    Speaker: Sora
+    Prompt: The founders' visitor book includes wheel-carriers and small grounded
+      creatures among the first gardeners. Accessibility was part of the original
+      garden, not a favor added afterward. This independent margin changes how the
+      act's first conclusion must be preserved; inspect it before the final hearing.
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    - adventure-complete-zephyr-heights-act-garden-access-trial-b
+    Choices:
+    - Id: inspect
+      Caption: Compare the overlooked margin
+      Response: 'The founders'' visitor book includes wheel-carriers and small grounded
+        creatures among the first gardeners. Accessibility was part of the original
+        garden, not a favor added afterward. Its practical requirement is recorded:
+        Preserve the founders'' varied visitors in the public garden record.'
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-extension-1-inspect
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 245
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-extension-2
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-extension-2
+    Title: 'Act III: The Monastery''s Lower Door: Read the Margin''s Requirement'
+    Speaker: Sora
+    Prompt: 'The founders'' visitor book includes wheel-carriers and small grounded
+      creatures among the first gardeners. Accessibility was part of the original
+      garden, not a favor added afterward. Which requirement follows from the margin
+      you inspected at the previous location?
+
+
+      A wrong arrangement is safe
+      to reset. Review the recorded clues or use the hint, then try again.'
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-1
+    Choices:
+    - Id: hint
+      Caption: Review the clue
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness. Opening only the
+        top section makes the entrance look available while leaving the lower gap.
+        Follow the whole approach.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: solve
+      Caption: Preserve the founders' varied visitors in the public garden record
+      Response: Preserve the founders' varied visitors in the public garden record.
+        The overlooked evidence now has a working place in the plan, rather than
+        a decorative mention.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-extension-2-solve
+      Correct: 1
+    - Id: reverse
+      Caption: Keep the current public arrangement
+      Response: The margin concerns a condition missing from the public account.
+        Compare its exact subject with the act's first witness.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: force
+      Caption: Use the most recent claim without its independent record
+      Response: Opening only the top section makes the entrance look available while
+        leaving the lower gap. Follow the whole approach.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 300
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-extension-3
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-extension-3
+    Title: 'Act III: The Monastery''s Lower Door: Who Can Verify the Correction?'
+    Speaker: Sora
+    Prompt: The reopened ramp reaches the garden, but its upper latch is placed above
+      the smallest traveler's reach. A loop drawn in the gardener's margin belongs
+      below the latch. Choose whether the affected witnesses or paired independent
+      keepers should present this new inspection; preserve its specific result for
+      the next mechanism.
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-2
+    Choices:
+    - Id: witnesses
+      Caption: Let the affected witnesses present their evidence
+      Response: The unchanged sign does not prove a usable entrance. The original
+        witnesses present the correction with the margin preserved beside their account.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-extension-3-witnesses
+      Correct: 1
+    - Id: independent
+      Caption: Ask paired independent keepers to present the comparison
+      Response: Preserve the founders' varied visitors in the public garden record.
+        Independent keepers compare the old claim, witness and repaired condition
+        without erasing their differences.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-extension-3-independent
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 290
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-conclusion
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-conclusion
+    Title: 'Act III: The Monastery''s Lower Door: The Lasting Resolution'
+    Speaker: Sora
+    Prompt: The lower door can finally match the monastery's welcome. Decide whether
+      the companion should open the first shared garden lesson or choose a quiet
+      visit before a public celebration. The mechanism, witness, contradiction and
+      ongoing protection are all recorded; choose who will carry that work after
+      your party leaves.
+    QuestId: zephyr-heights-act-garden-access
+    Kind: 2
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-extension-3
+    Choices:
+    - Id: public
+      Caption: Preserve the work as a shared public promise
+      Response: The unchanged sign does not prove a usable entrance. Keep the resting
+        shelf clear as part of the route. The community preserves the complete evidence
+        and its chosen public resolution.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-conclusion-public
+      Correct: 1
+    - Id: paired
+      Caption: Entrust paired keepers with independent copies
+      Response: Preserve the founders' varied visitors in the public garden record.
+        Two independently held records preserve both the repair and the right to
+        question how it is maintained.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-conclusion-paired
+      Correct: 1
+    RewardCoins: 106
+    RewardExperience: 560
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-trial-a-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
+    Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-mechanism
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-trial-a-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-act-garden-access-trial-b-camp
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
+    Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
+    Speaker: A Lantern Road Tender
+    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
+      every owned companion's HP and actual configured skill uses. You may return
+      whenever you need; no clock, currency or purchase controls this shelter.
+    QuestId: 
+    Kind: 4
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-act-garden-access-balance
+    Choices:
+    - Id: rest
+      Caption: Rest and restore the whole collection
+      Response: Every owned companion can recover here. Continue when you choose;
+        the road asks for no waiting.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-act-garden-access-trial-b-camp-rest
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    Rewards: []
+    Postgame: 0
+  Quests:
+  - Id: zephyr-heights-promise
+    MapId: zephyr-heights
+    Title: The Wind Organ's Promise
+    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
+      mechanisms and a witnessed resolution.
+    ActivityIds:
+    - zephyr-heights-main-1
+    - zephyr-heights-act-anchor-rights-witness
+    - zephyr-heights-act-anchor-rights-record
+    - zephyr-heights-act-anchor-rights-approach
+    - zephyr-heights-act-anchor-rights-mechanism
+    - zephyr-heights-act-anchor-rights-dispute
+    - zephyr-heights-act-anchor-rights-action
+    - zephyr-heights-act-anchor-rights-balance
+    - zephyr-heights-act-anchor-rights-extension-1
+    - zephyr-heights-act-anchor-rights-extension-2
+    - zephyr-heights-act-anchor-rights-extension-3
+    - zephyr-heights-act-anchor-rights-conclusion
+    - zephyr-heights-main-2
+    - zephyr-heights-act-weather-record-witness
+    - zephyr-heights-act-weather-record-record
+    - zephyr-heights-act-weather-record-approach
+    - zephyr-heights-act-weather-record-mechanism
+    - zephyr-heights-act-weather-record-dispute
+    - zephyr-heights-act-weather-record-action
+    - zephyr-heights-act-weather-record-balance
+    - zephyr-heights-act-weather-record-extension-1
+    - zephyr-heights-act-weather-record-extension-2
+    - zephyr-heights-act-weather-record-extension-3
+    - zephyr-heights-act-weather-record-conclusion
+    - zephyr-heights-main-3
+    - zephyr-heights-act-garden-access-witness
+    - zephyr-heights-act-garden-access-record
+    - zephyr-heights-act-garden-access-approach
+    - zephyr-heights-act-garden-access-mechanism
+    - zephyr-heights-act-garden-access-dispute
+    - zephyr-heights-act-garden-access-action
+    - zephyr-heights-act-garden-access-balance
+    - zephyr-heights-act-garden-access-extension-1
+    - zephyr-heights-act-garden-access-extension-2
+    - zephyr-heights-act-garden-access-extension-3
+    - zephyr-heights-act-garden-access-conclusion
+    - zephyr-heights-main-4
+    - zephyr-heights-main-5
+    Optional: 0
+  - Id: zephyr-heights-courier-testimony
+    MapId: zephyr-heights
+    Title: Letters Across the Cloud Sea
+    Summary: A courier is blamed for a missing medicine letter. The delivery knot
+      is intact, but a bell tower's address was repainted after the parcel left.
+    ActivityIds:
+    - zephyr-heights-courier-testimony-evidence
+    - zephyr-heights-courier-testimony-mechanism
+    - zephyr-heights-courier-testimony-resolution
+    Optional: 1
+  - Id: zephyr-heights-bell-history
+    MapId: zephyr-heights
+    Title: The Unstruck Bell
+    Summary: A small bell has no striker. Its inscription says it rings when a neighboring
+      bell answers through a hollow bridge beam.
+    ActivityIds:
+    - zephyr-heights-bell-history-evidence
+    - zephyr-heights-bell-history-mechanism
+    - zephyr-heights-bell-history-resolution
+    Optional: 1
+  - Id: zephyr-heights-lower-gardens
+    MapId: zephyr-heights
+    Title: A Path for Grounded Wings
+    Summary: A flightless companion waits beneath an aerial gate. An old gardener's
+      plan shows a ramp hidden behind a folded hanging bed.
+    ActivityIds:
+    - zephyr-heights-lower-gardens-evidence
+    - zephyr-heights-lower-gardens-mechanism
+    - zephyr-heights-lower-gardens-resolution
+    Optional: 1
+  - Id: zephyr-heights-wind-sails
+    MapId: zephyr-heights
+    Title: Sails Without a Race
+    Summary: Two practice sails pull opposite ways. Their knots use identical strength,
+      but one vane points at the wind's source and the other at its destination.
+    ActivityIds:
+    - zephyr-heights-wind-sails-evidence
+    - zephyr-heights-wind-sails-mechanism
+    - zephyr-heights-wind-sails-resolution
+    Optional: 1
+  - Id: zephyr-heights-legendary-investigation
+    MapId: zephyr-heights
+    Title: The Hidden Guardian of Zephyr Heights
+    Summary: Revisit the realm's evidence, carry its promise to a hidden guardian,
+      capture it with any elemental Prism, then record its place in the concord.
+    ActivityIds:
+    - zephyr-heights-legendary-trace
+    - zephyr-heights-legendary-invitation
+    - zephyr-heights-legendary-resolution
+    Optional: 1
+  - Id: zephyr-heights-act-anchor-rights
+    MapId: zephyr-heights
+    Title: 'Act I: The Pilgrims'' Anchor Court'
+    Summary: A monastery claims the strongest bridge anchor and asks the lower terrace
+      to cut its own rope. Pilgrim wear marks show that travelers once crossed in
+      both directions from a shared stone bed. An anchor charter assigns one line
+      to each terrace and a third line to mutual rescue. Its diagram marks the central
+      stone as a common load bed, not the private property of the highest tower.
+    ActivityIds:
+    - zephyr-heights-act-anchor-rights-witness
+    - zephyr-heights-act-anchor-rights-record
+    - zephyr-heights-act-anchor-rights-approach
+    - zephyr-heights-act-anchor-rights-mechanism
+    - zephyr-heights-act-anchor-rights-dispute
+    - zephyr-heights-act-anchor-rights-action
+    - zephyr-heights-act-anchor-rights-balance
+    - zephyr-heights-act-anchor-rights-extension-1
+    - zephyr-heights-act-anchor-rights-extension-2
+    - zephyr-heights-act-anchor-rights-extension-3
+    - zephyr-heights-act-anchor-rights-conclusion
+    Optional: 0
+  - Id: zephyr-heights-act-weather-record
+    MapId: zephyr-heights
+    Title: 'Act II: The Bellwright''s False Calm'
+    Summary: The sky bells ring a calm-weather message while a sheltered orchard's
+      flags strain sideways. The bellwright's record uses a tower vane that was locked
+      for a festival, not the lower garden's working vane. The old weather book requires
+      two independent vanes before a bell signal is cleared. A fixed festival vane
+      must be labeled display-only, and silence means inspect the readings rather
+      than wait for a real storm to end.
+    ActivityIds:
+    - zephyr-heights-act-weather-record-witness
+    - zephyr-heights-act-weather-record-record
+    - zephyr-heights-act-weather-record-approach
+    - zephyr-heights-act-weather-record-mechanism
+    - zephyr-heights-act-weather-record-dispute
+    - zephyr-heights-act-weather-record-action
+    - zephyr-heights-act-weather-record-balance
+    - zephyr-heights-act-weather-record-extension-1
+    - zephyr-heights-act-weather-record-extension-2
+    - zephyr-heights-act-weather-record-extension-3
+    - zephyr-heights-act-weather-record-conclusion
+    Optional: 0
+  - Id: zephyr-heights-act-garden-access
+    MapId: zephyr-heights
+    Title: 'Act III: The Monastery''s Lower Door'
+    Summary: The monastery calls its garden open to all pilgrims, yet a grounded
+      companion cannot reach the bell stair. An unused ramp is folded behind a planter
+      bearing the founders' open-door mark. A gardener's plan gives the ramp a lower
+      landing, a resting shelf and an upper bell threshold. The planter is a movable
+      counterweight; locking it in place removes the entrance without changing the
+      welcoming sign.
+    ActivityIds:
+    - zephyr-heights-act-garden-access-witness
+    - zephyr-heights-act-garden-access-record
+    - zephyr-heights-act-garden-access-approach
+    - zephyr-heights-act-garden-access-mechanism
+    - zephyr-heights-act-garden-access-dispute
+    - zephyr-heights-act-garden-access-action
+    - zephyr-heights-act-garden-access-balance
+    - zephyr-heights-act-garden-access-extension-1
+    - zephyr-heights-act-garden-access-extension-2
+    - zephyr-heights-act-garden-access-extension-3
+    - zephyr-heights-act-garden-access-conclusion
+    Optional: 0
+  Challenges:
+  - Id: zephyr-heights-champion
+    MapId: zephyr-heights
+    NodeId: adv-champion
+    Title: 'Zephyr Heights: Champion''s Accord'
+    Description: Sora invites a stronger, fair rematch built around A controller
+      taxes repeated attacks. Vary your actions and preserve enough uses to finish
+      after the disruption. The original guardian blessing and its first reward remain
+      unchanged.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 1
+  - Id: zephyr-heights-elite
+    MapId: zephyr-heights
+    NodeId: adv-elite
+    Title: 'Zephyr Heights: The Hidden Trial'
+    Description: An optional enclave tests the lesson of The Wind Organ's Promise.
+      A fast pressure pattern leaves a short recovery opening. Read the visible turn
+      state and prepare an answer. This encounter is never required to finish the
+      regional story.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-champion
+    TowerFloor: 0
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: zephyr-heights-legendary
+    MapId: zephyr-heights
+    NodeId: adv-legendary
+    Title: The Hidden Guardian of Zephyr Heights
+    Description: A revered member of an existing native species answers the restored
+      promise. It uses its canonical produced form and artwork. Capture is the goal;
+      if this species is already owned, a successful capture still completes the
+      investigation without replacing its training.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-zephyr-heights-legendary-trace
+    - adventure-complete-zephyr-heights-legendary-invitation
+    TowerFloor: 0
+    Legendary: 1
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-04
+    MapId: zephyr-heights
+    NodeId: adv-concord-tower-04
+    Title: 'Concord Tower 4: Preserve Your Uses'
+    Description: Foundation trial. A controller taxes repeated attacks. Vary your
+      actions and preserve enough uses to finish after the disruption. Free rest
+      is available before this floor. A clear is saved once; leaving preserves every
+      earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-03
+    TowerFloor: 4
+    Legendary: 0
+    Superboss: 0
+    Champion: 0
+  - Id: concord-tower-14
+    MapId: zephyr-heights
+    NodeId: adv-concord-tower-14
+    Title: 'Concord Tower 14: Preserve Your Uses'
+    Description: Mastery trial. A controller taxes repeated attacks. Vary your actions
+      and preserve enough uses to finish after the disruption. Free rest is available
+      before this floor. A clear is saved once; leaving preserves every earned floor.
+    RequiredFlags:
+    - adventure-concord-epilogue
+    - adventure-complete-concord-tower-13
+    TowerFloor: 14
+    Legendary: 0
+    Superboss: 0
+    Champion: 0

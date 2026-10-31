@@ -33,6 +33,83 @@ namespace Aevareth.Tests.EditMode
             Assert.That(previous,Is.GreaterThanOrEqualTo(7));
         }
 
+        [Test] public void SavedStoryCatalogUsesIndependentWorldAssets()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            Assert.That(catalog, Is.Not.Null);
+            Assert.That(catalog.HasValidWorldStories(), Is.True);
+            var worlds = new SerializedObject(catalog).FindProperty("_worldStories");
+            Assert.That(worlds, Is.Not.Null, "The saved catalog needs authored world story references.");
+            Assert.That(worlds.arraySize, Is.EqualTo(10));
+            var paths = new HashSet<string>();
+            for (int i = 0; i < worlds.arraySize; i++)
+            {
+                var asset = worlds.GetArrayElementAtIndex(i).objectReferenceValue;
+                Assert.That(asset, Is.Not.Null);
+                Assert.That(paths.Add(AssetDatabase.GetAssetPath(asset)), Is.True, "Every world needs its own story asset.");
+                var fields = new SerializedObject(asset);
+                string worldId = fields.FindProperty("WorldId").stringValue;
+                Assert.That(worldId, Is.EqualTo(RealmAdventureContent.WorldIds[i]));
+                foreach (string collection in new[] { "Chapters", "Activities", "Quests", "Challenges" })
+                {
+                    var entries = fields.FindProperty(collection);
+                    Assert.That(entries.arraySize, Is.GreaterThan(0), worldId + "/" + collection);
+                    for (int j = 0; j < entries.arraySize; j++)
+                        Assert.That(entries.GetArrayElementAtIndex(j).FindPropertyRelative("MapId").stringValue, Is.EqualTo(worldId));
+                }
+            }
+            Assert.That(catalog.Chapters.Length, Is.EqualTo(10));
+            Assert.That(catalog.Activities.Length, Is.EqualTo(785));
+            Assert.That(catalog.Quests.Length, Is.EqualTo(95));
+            Assert.That(catalog.Challenges.Length, Is.EqualTo(51));
+        }
+
+        [Test] public void EditingOneWorldStoryDoesNotChangeAnotherWorld()
+        {
+            var source = RealmAdventureCatalog.Load();
+            var copy = UnityEngine.Object.Instantiate(source);
+            var verdant = UnityEngine.Object.Instantiate(source.WorldStories[0]);
+            var tideglass = UnityEngine.Object.Instantiate(source.WorldStories[1]);
+            try
+            {
+                var catalogFields = new SerializedObject(copy);
+                var worlds = catalogFields.FindProperty("_worldStories");
+                worlds.GetArrayElementAtIndex(0).objectReferenceValue = verdant;
+                worlds.GetArrayElementAtIndex(1).objectReferenceValue = tideglass;
+                catalogFields.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.HasValidWorldStories(), Is.True);
+                string tideglassBefore = JsonUtility.ToJson(tideglass);
+                string id = verdant.Activities[0].Id;
+                string originalTitle = copy.FindActivity(id).Title;
+                var storyFields = new SerializedObject(verdant);
+                storyFields.FindProperty("Activities").GetArrayElementAtIndex(0).FindPropertyRelative("Title").stringValue = originalTitle + " (edited)";
+                storyFields.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.FindActivity(id).Title, Is.EqualTo(originalTitle + " (edited)"));
+                Assert.That(JsonUtility.ToJson(tideglass), Is.EqualTo(tideglassBefore));
+                storyFields.FindProperty("WorldId").stringValue = "broken-world";
+                storyFields.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.HasValidWorldStories(), Is.False, "A story asset cannot claim another world's identity.");
+                Assert.That(copy.IsWorldStoryValid("verdant-reach"), Is.False);
+                Assert.That(copy.IsWorldStoryValid("tideglass-coast"), Is.True);
+                Assert.That(copy.FindActivity(tideglass.Activities[0].Id), Is.Not.Null);
+                var session = new WorldSession();
+                var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                Assert.That(session.TryInitializeAdventure(copy, CommerceCatalog.Load(), "leafkit", new[] { starter }), Is.True, session.LastError);
+                storyFields.FindProperty("WorldId").stringValue = "verdant-reach";
+                storyFields.FindProperty("Activities").GetArrayElementAtIndex(0).FindPropertyRelative("Id").stringValue = tideglass.Activities[0].Id;
+                storyFields.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(copy.IsWorldStoryValid("verdant-reach"), Is.False);
+                Assert.That(copy.IsWorldStoryValid("tideglass-coast"), Is.False);
+                Assert.That(copy.IsWorldStoryValid("emberfall-peaks"), Is.True);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(copy);
+                UnityEngine.Object.DestroyImmediate(verdant);
+                UnityEngine.Object.DestroyImmediate(tideglass);
+            }
+        }
+
         [Test] public void EveryPuzzleHasRecoverableWrongAnswersAndDistinctAuthoredClues()
         {
             var puzzles=_catalog.Activities.Where(a=>a.Kind==AdventureKind.Puzzle).ToArray();
