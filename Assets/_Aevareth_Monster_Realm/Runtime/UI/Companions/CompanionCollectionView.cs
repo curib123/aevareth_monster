@@ -43,23 +43,33 @@ namespace Aevareth.UI
         private Action _closed;
         private Button _listeningCloseButton;
         private GameObject _lastFocus;
-        private string _trainingMonsterId;
-        private int _trainingClosedFrame = -1;
+        private Func<string, Action, bool> _openDetails;
+        private GameObject _detailsFocus;
+        private Vector2 _detailsOffset;
+        private bool _detailsOpen, _scrollWasEnabled;
+        private int _detailsClosedFrame = -1, _detailsGeneration;
         private float _nextRecoveryRefresh;
 
         public bool IsOpen { get; private set; }
         public CompanionTrainingView TrainingView => _trainingView;
 
         public void Open(WorldSession session, string starterId, MonsterDefinition[] catalog,
-            Action selectionChanged, Action closed)
+            Action selectionChanged, Action closed, Func<string, Action, bool> openDetails = null)
         {
-            if (_trainingView != null) _trainingView.Close();
-            _trainingClosedFrame = -1;
+            if (_detailsOpen)
+            {
+                if (_scroll != null) _scroll.enabled = _scrollWasEnabled;
+                SetCollectionInteractable(true);
+            }
+            _detailsOpen = false;
+            _detailsGeneration++;
+            _detailsClosedFrame = -1;
             _session = session;
             _starterId = starterId;
             _catalog = catalog ?? Array.Empty<MonsterDefinition>();
             _selectionChanged = selectionChanged;
             _closed = closed;
+            _openDetails = openDetails;
             IsOpen = true;
             gameObject.SetActive(true);
             BindCloseButton();
@@ -72,7 +82,7 @@ namespace Aevareth.UI
 
         public bool TrySelectCompanion(string monsterId)
         {
-            if (!IsOpen || _session == null || (_trainingView != null && _trainingView.IsOpen)) return false;
+            if (!IsOpen || _session == null || _detailsOpen) return false;
             string previousId = _session.GetActiveMonster(_starterId, _catalog)?.Id;
             if (!_session.TrySetActiveMonster(monsterId, _starterId, _catalog))
             {
@@ -89,62 +99,88 @@ namespace Aevareth.UI
         }
 
         public bool TryOpenTraining(string monsterId)
+            => TryOpenDetails(monsterId);
+
+        public bool TryOpenDetails(string monsterId)
         {
-            if (!IsOpen || _session == null || _trainingView == null || _trainingView.IsOpen) return false;
+            if (!IsOpen || _session == null || _openDetails == null || _detailsOpen) return false;
             foreach (Row row in _rows)
             {
                 if (row.Monster.Id != monsterId) continue;
-                _trainingMonsterId = monsterId;
+                var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+                _detailsFocus = selected != null && selected.transform.IsChildOf(row.Button.transform)
+                    ? selected : row.TrainingButton != null ? row.TrainingButton.gameObject : row.Button.gameObject;
+                _detailsOffset = _content != null ? _content.anchoredPosition : Vector2.zero;
+                _scrollWasEnabled = _scroll != null && _scroll.enabled;
+                _detailsOpen = true;
+                int generation = ++_detailsGeneration;
                 if (_scroll != null) { _scroll.StopMovement(); _scroll.enabled = false; }
-                _trainingView.Open(_session, _starterId, _catalog, monsterId, OnTrainingChanged, OnTrainingClosed);
-                return true;
+                SetCollectionInteractable(false);
+                try
+                {
+                    if (_openDetails(monsterId, () => OnDetailsClosed(generation))) return true;
+                }
+                catch { OnDetailsClosed(generation); throw; }
+                OnDetailsClosed(generation);
+                return false;
             }
             return false;
         }
 
-        private void OnTrainingChanged()
+        private void SetCollectionInteractable(bool enabled)
         {
-            foreach (Row row in _rows) RefreshRow(row);
-            RefreshActive();
-            _selectionChanged?.Invoke();
+            if (_closeButton != null) _closeButton.interactable = enabled;
+            foreach (var row in _rows)
+            {
+                if (row.Button != null) row.Button.interactable = enabled;
+                if (row.TrainingButton != null) row.TrainingButton.interactable = enabled;
+            }
         }
 
-        private void OnTrainingClosed()
+        private void OnDetailsClosed(int generation)
         {
-            // Both overlays observe the same Cancel action; only the top one closes this frame.
-            _trainingClosedFrame = Time.frameCount;
-            if (_scroll != null) _scroll.enabled = true;
-            if (!IsOpen || EventSystem.current == null) return;
-            if (Time.unscaledTime >= _nextRecoveryRefresh)
-            { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
-            foreach (Row row in _rows)
-                if (row.Monster.Id == _trainingMonsterId && row.TrainingButton != null)
-                {
-                    EventSystem.current.SetSelectedGameObject(row.TrainingButton.gameObject);
-                    _lastFocus = row.TrainingButton.gameObject;
-                    RevealRow((RectTransform)row.Button.transform);
-                    return;
-                }
-            FocusActive();
+            if (!_detailsOpen || generation != _detailsGeneration) return;
+            _detailsOpen = false;
+            _detailsGeneration++;
+            _detailsClosedFrame = Time.frameCount;
+            if (!IsOpen) return;
+            foreach (var row in _rows) RefreshRow(row);
+            RefreshActive();
+            _selectionChanged?.Invoke();
+            SetCollectionInteractable(true);
+            if (_scroll != null) _scroll.enabled = _scrollWasEnabled;
+            if (_content != null) _content.anchoredPosition = _detailsOffset;
+            if (EventSystem.current != null && _detailsFocus != null && _detailsFocus.activeInHierarchy)
+            {
+                EventSystem.current.SetSelectedGameObject(_detailsFocus);
+                _lastFocus = _detailsFocus;
+            }
+            else FocusActive();
+            _detailsFocus = null;
         }
 
         public void Close()
         {
             if (!IsOpen) return;
             IsOpen = false;
-            if (_trainingView != null) _trainingView.Close();
+            if (_detailsOpen)
+            {
+                if (_scroll != null) _scroll.enabled = _scrollWasEnabled;
+                SetCollectionInteractable(true);
+            }
+            _detailsOpen = false;
+            _detailsGeneration++;
             Action closed = _closed;
             _closed = null;
             _selectionChanged = null;
+            _openDetails = null;
             gameObject.SetActive(false);
             closed?.Invoke();
         }
 
         public void OnCancel(BaseEventData eventData)
         {
-            if (_trainingView != null && _trainingView.IsOpen)
-            { _trainingView.Close(); eventData.Use(); return; }
-            if (_trainingClosedFrame == Time.frameCount) { eventData.Use(); return; }
+            if (_detailsOpen || _detailsClosedFrame == Time.frameCount) { eventData.Use(); return; }
             Close();
             eventData.Use();
         }
@@ -153,7 +189,13 @@ namespace Aevareth.UI
         {
             bool wasOpen = IsOpen;
             IsOpen = false;
-            if (_trainingView != null) _trainingView.Close();
+            if (_detailsOpen)
+            {
+                if (_scroll != null) _scroll.enabled = _scrollWasEnabled;
+                SetCollectionInteractable(true);
+            }
+            _detailsOpen = false;
+            _detailsGeneration++;
             UnbindCloseButton();
             ClearRows();
             _lastFocus = null;
@@ -162,6 +204,7 @@ namespace Aevareth.UI
             Action closed = _closed;
             _closed = null;
             _selectionChanged = null;
+            _openDetails = null;
             closed?.Invoke();
         }
 
@@ -170,7 +213,7 @@ namespace Aevareth.UI
             if (!IsOpen || EventSystem.current == null) return;
             if (Time.unscaledTime >= _nextRecoveryRefresh)
             { _nextRecoveryRefresh = Time.unscaledTime + .5f; foreach (var row in _rows) RefreshRow(row); RefreshActive(); }
-            if ((_trainingView != null && _trainingView.IsOpen) || _trainingClosedFrame == Time.frameCount) return;
+            if (_detailsOpen || _detailsClosedFrame == Time.frameCount) return;
             // The UI module sends Cancel to the focused Button rather than bubbling it to this view.
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel != null && input.cancel.action != null &&
@@ -220,7 +263,7 @@ namespace Aevareth.UI
                     row.Listener = () => TrySelectCompanion(id);
                     button.onClick.AddListener(row.Listener);
                     Transform training = button.transform.Find("TrainButton");
-                    if (training != null && _trainingView != null)
+                    if (training != null && _openDetails != null)
                     {
                         row.TrainingButton = training.GetComponent<Button>();
                         row.TrainingListener = () => TryOpenTraining(id);

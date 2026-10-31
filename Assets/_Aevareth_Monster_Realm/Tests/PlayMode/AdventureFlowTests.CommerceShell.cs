@@ -59,6 +59,41 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("Monster Allocate Offence",false).gameObject.activeInHierarchy,Is.True);
             view.Close();yield return null;Assert.That(map.IsWorldSelectionOpen,Is.True);
         }
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator DisablingWorldMapClosesNestedMonsterViewAndAllowsReopen()
+        {
+            yield return LoadScene(MapPath);
+            var map = CurrentMapScreen();
+            Assert.That(map.IsWorldSelectionOpen, Is.True);
+            map.OpenCompanions();
+            yield return null;
+            var collection = SceneComponent<CompanionCollectionView>();
+            Assert.That(collection.IsOpen, Is.True);
+            Assert.That(collection.TryOpenDetails("flampio"), Is.True);
+            yield return null;
+            var codex = SceneComponent<MonsterCodexView>();
+            Assert.That(codex.IsDetailOpen, Is.True);
+            Assert.That(collection.IsOpen, Is.True);
+
+            map.enabled = false;
+            yield return null;
+            Assert.That(collection.IsOpen, Is.False, "Disabling the owner closes the underlying collection.");
+            Assert.That(codex.IsOpen, Is.False, "The shared monster view must not remain orphaned on the canvas.");
+            map.enabled = true;
+            yield return null;
+            Assert.That(map.IsModalOpen, Is.False);
+            map.OpenCompanions();
+            yield return null;
+            Assert.That(collection.IsOpen, Is.True, "The collection can reopen after its owner is re-enabled.");
+            Assert.That(collection.TryOpenDetails("flampio"), Is.True);
+            yield return null;
+            Assert.That(codex.IsDetailOpen, Is.True);
+            codex.Close();
+            yield return null;
+            Assert.That(collection.IsOpen, Is.True, "Normal detail close still returns to the collection.");
+            collection.Close();
+        }
+
         [UnityTest]
         public IEnumerator HomeMonsterDetailsUsesTheSameCodexViewAndKeepsLockedFormsBlack()
         {
@@ -66,7 +101,7 @@ namespace Aevareth.Tests.PlayMode
             var home=SceneComponent<HomeScreen>();string saved=System.IO.File.ReadAllText(WorldPath);
             home.OpenActiveMonsterDetails();yield return null;
             var codex=SceneComponent<MonsterCodexView>();
-            Assert.That(codex.IsDetailOpen,Is.True);Assert.That(home.CollectionView.TrainingView.IsOpen,Is.False);
+            Assert.That(codex.IsDetailOpen,Is.True);Assert.That(home.CollectionView.TrainingView,Is.Null);
             codex.SelectForm(1);yield return null;
             Assert.That(codex.GetComponentsInChildren<UnityEngine.UI.Image>().Single(image=>image.name=="CodexMonsterArt").color,Is.EqualTo(UnityEngine.Color.black));
             Assert.That(codex.GetComponentsInChildren<Button>().Any(button=>button.name=="CodexBackArtButton"),Is.False);

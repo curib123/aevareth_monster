@@ -39,11 +39,11 @@ namespace Aevareth.UI
             if (_buttons.Length == 4 && _buttons[2] != null) _buttons[2].onClick.RemoveListener(Companions);
             if (_buttons[_buttons.Length - 1] != null) _buttons[_buttons.Length - 1].onClick.RemoveListener(Codex);
         }
-        private void CloseTraining(){ if(_training==null)return;_training.Close();_collection?.Close(); }
-        private void Home() { CloseTraining(); if (_worldMap != null) { _worldMap.GoHomeFromGildedUi(); return; } _codex?.Close(); _home?.CloseCompanions(); _home?.GetComponent<HomeHubScreen>()?.ShowHome(); }
-        private void Adventure() { CloseTraining(); if (_worldMap != null) { _codex?.Close(); _worldMap.CommerceNavigationReady(); _worldMap.ShowWorldMap(); return; } _codex?.Close(); _home?.OpenWorldAtlas(); }
+        private void CloseOwnedPages() { _codex?.Close(); _collection?.Close(); }
+        private void Home() { CloseOwnedPages(); if (_worldMap != null) { _worldMap.GoHomeFromGildedUi(); return; } _home?.CloseCompanions(); _home?.GetComponent<HomeHubScreen>()?.ShowHome(); }
+        private void Adventure() { CloseOwnedPages(); if (_worldMap != null) { _worldMap.CommerceNavigationReady(); _worldMap.ShowWorldMap(); return; } _home?.OpenWorldAtlas(); }
         private void Companions() { _codex?.Close(); _home?.OpenCompanions(); }
-        private void Codex() { CloseTraining(); if (_worldMap != null) { _worldMap.OpenCodex(); return; } if (_codex == null || !_codex.IsOpen) _home?.OpenCodex(); }
+        private void Codex() { if (_codex != null && _codex.IsOpen) return; _collection?.Close(); if (_worldMap != null) { _worldMap.OpenCodex(); return; } _home?.OpenCodex(); }
         private void LateUpdate()
         {
             if (!Application.isPlaying) return;

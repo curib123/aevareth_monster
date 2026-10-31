@@ -15,6 +15,114 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Home Monster Tap")]
+        public static void AuthorHomeMonsterTap()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path=Root+"Home/Home.unity";
+            var scene=SceneManager.GetSceneByPath(path);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+            try
+            {
+                var home=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<HomeScreen>(true)).Single();
+                var hub=home.GetComponent<HomeHubScreen>();
+                if(hub==null)throw new InvalidOperationException("The Home hub is missing.");
+                ConfigureHomeMonsterTap(home,hub);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the Home scene.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        internal static Button ConfigureHomeMonsterTap(HomeScreen home,HomeHubScreen hub)
+        {
+            var homeData=new SerializedObject(home);var hubData=new SerializedObject(hub);
+            var portrait=homeData.FindProperty("_starterPortrait").objectReferenceValue as Image;
+            var hero=hubData.FindProperty("_hero").objectReferenceValue as Image;
+            var chrome=hubData.FindProperty("_chrome");
+            if(portrait==null||portrait!=hero||chrome==null||!portrait.transform.IsChildOf(hub.transform))
+                throw new InvalidOperationException("The authored Home monster portrait is incomplete.");
+            var button=portrait.GetComponent<Button>();
+            if(button==null)
+            {
+                button=portrait.gameObject.AddComponent<Button>();
+                button.transition=Selectable.Transition.None;
+            }
+            portrait.raycastTarget=true;button.targetGraphic=portrait;
+            bool bound=false;
+            for(int i=0;i<button.onClick.GetPersistentEventCount();i++)
+                if(button.onClick.GetPersistentTarget(i)==home&&button.onClick.GetPersistentMethodName(i)==nameof(HomeScreen.OpenActiveMonsterDetails))bound=true;
+            if(!bound)UnityEditor.Events.UnityEventTools.AddPersistentListener(button.onClick,home.OpenActiveMonsterDetails);
+            bool included=false;
+            for(int i=0;i<chrome.arraySize;i++)if(chrome.GetArrayElementAtIndex(i).objectReferenceValue==button)included=true;
+            if(!included){int index=chrome.arraySize;chrome.InsertArrayElementAtIndex(index);chrome.GetArrayElementAtIndex(index).objectReferenceValue=button;}
+            hubData.ApplyModifiedPropertiesWithoutUndo();
+            return button;
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Remove Superseded Companion Training Screens")]
+        public static void RemoveCompanionTrainingScreens()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string[] names={"Home/Home","World Map/World Map"};
+            var scenes=new Scene[names.Length];var opened=new bool[names.Length];
+            var obsolete=new CompanionTrainingView[names.Length];
+            var references=new System.Collections.Generic.List<(Component owner,string path)>[names.Length];
+            try
+            {
+                for(int i=0;i<names.Length;i++)
+                {
+                    string path=Root+names[i]+".unity";scenes[i]=SceneManager.GetSceneByPath(path);
+                    opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                    var roots=scenes[i].GetRootGameObjects();
+                    var views=roots.SelectMany(root=>root.GetComponentsInChildren<CompanionTrainingView>(true)).ToArray();
+                    if(views.Length>1)throw new InvalidOperationException("Multiple companion training screens in "+path);
+                    if(views.Length==0)
+                    {
+                        if(roots.SelectMany(root=>root.GetComponentsInChildren<Transform>(true)).Any(item=>item.name=="CompanionTrainingModal"))
+                            throw new InvalidOperationException("An incomplete companion training screen remains in "+path);
+                        continue;
+                    }
+                    var view=views[0];
+                    if(view.name!="CompanionTrainingModal"||view.gameObject.activeSelf)
+                        throw new InvalidOperationException("The superseded training screen does not match the expected inactive modal in "+path);
+                    obsolete[i]=view;references[i]=new System.Collections.Generic.List<(Component,string)>();
+                    foreach(var owner in roots.SelectMany(root=>root.GetComponentsInChildren<Component>(true)))
+                    {
+                        if(owner==null)throw new InvalidOperationException("A missing component prevents reference verification in "+path);
+                        if(owner is Transform||owner.transform.IsChildOf(view.transform))continue;
+                        var data=new SerializedObject(owner);var property=data.GetIterator();
+                        while(property.Next(true))
+                        {
+                            if(property.propertyType!=SerializedPropertyType.ObjectReference)continue;
+                            var target=property.objectReferenceValue;
+                            var targetTransform=target is Component component?component.transform:target is GameObject go?go.transform:null;
+                            if(targetTransform==null||!targetTransform.IsChildOf(view.transform))continue;
+                            if(!(owner is CompanionCollectionView)||property.propertyPath!="_trainingView"||target!=view)
+                                throw new InvalidOperationException("Unexpected reference to the training screen: "+owner.name+"."+property.propertyPath);
+                            references[i].Add((owner,property.propertyPath));
+                        }
+                    }
+                }
+                for(int i=0;i<names.Length;i++)
+                {
+                    if(obsolete[i]==null)continue;
+                    foreach(var reference in references[i])
+                    {
+                        Undo.RecordObject(reference.owner,"Remove superseded companion training");
+                        var data=new SerializedObject(reference.owner);
+                        data.FindProperty(reference.path).objectReferenceValue=null;data.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                    Undo.DestroyObjectImmediate(obsolete[i].gameObject);
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Monster Element Matchups")]
         public static void AuthorElementMatchups()
         {
@@ -23,7 +131,7 @@ namespace Aevareth.Editor
             if(theme==null)throw new InvalidOperationException("The shared monster UI theme is missing.");
             string[] names={"Home/Home","World Map/World Map"};
             var scenes=new Scene[names.Length];var opened=new bool[names.Length];
-            var codex=new MonsterCodexView[names.Length];var training=new CompanionTrainingView[names.Length];
+            var codex=new MonsterCodexView[names.Length];
             try
             {
                 for(int i=0;i<names.Length;i++)
@@ -33,23 +141,16 @@ namespace Aevareth.Editor
                     if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
                     var roots=scenes[i].GetRootGameObjects();
                     codex[i]=roots.SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
-                    training[i]=roots.SelectMany(root=>root.GetComponentsInChildren<CompanionTrainingView>(true)).Single();
-                    var c=new SerializedObject(codex[i]);var t=new SerializedObject(training[i]);
+                    var c=new SerializedObject(codex[i]);
                     var growth=(RectTransform)c.FindProperty("_monsterGrowth").objectReferenceValue;
-                    var group=(GameObject)t.FindProperty("_growthGroup").objectReferenceValue;
-                    var template=(Button)t.FindProperty("_skillTemplate").objectReferenceValue;
-                    if(growth==null||growth.Find("Monster Growth Stats Panel")==null||group==null||group.GetComponent<VerticalLayoutGroup>()==null||
-                       template==null||template.GetComponent<SkillCardPanel>()==null)
-                        throw new InvalidOperationException("The authored monster growth and training controls are incomplete: "+path);
+                    if(growth==null||growth.Find("Monster Growth Stats Panel")==null)
+                        throw new InvalidOperationException("The authored monster growth controls are incomplete: "+path);
                     foreach(string name in new[]{"Offence","Defence","Hp","Critical"})
                         if(growth.Find("Monster Stat "+name)==null)throw new InvalidOperationException("Missing growth row "+name+" in "+path);
-                    var card=new SerializedObject(template.GetComponent<SkillCardPanel>());
-                    foreach(string field in new[]{"_title","_role","_effect","_uses","_state","_artwork"})
-                        if(card.FindProperty(field).objectReferenceValue==null)throw new InvalidOperationException("Missing skill template "+field+" in "+path);
                 }
                 for(int i=0;i<names.Length;i++)
                 {
-                    var c=new SerializedObject(codex[i]);var t=new SerializedObject(training[i]);
+                    var c=new SerializedObject(codex[i]);
                     var growth=(RectTransform)c.FindProperty("_monsterGrowth").objectReferenceValue;
                     var label=growth.Find("Monster Element Matchups")?.GetComponent<Text>()??
                         CommerceUi.Text("Monster Element Matchups",growth,string.Empty,theme,.04f,.005f,.96f,.145f,24);
@@ -61,36 +162,6 @@ namespace Aevareth.Editor
                     var notice=(Text)c.FindProperty("_monsterSkillNotice").objectReferenceValue;
                     if(notice!=null){notice.color=CommerceUi.Ink;notice.alignment=TextAnchor.MiddleLeft;notice.resizeTextForBestFit=false;}
 
-                    var group=(GameObject)t.FindProperty("_growthGroup").objectReferenceValue;
-                    var trainingLabel=group.transform.Find("Training Element Matchups")?.GetComponent<Text>()??
-                        CommerceUi.Text("Training Element Matchups",group.transform,string.Empty,theme,0,0,1,1,24);
-                    trainingLabel.alignment=TextAnchor.MiddleLeft;trainingLabel.raycastTarget=false;
-                    trainingLabel.fontSize=trainingLabel.resizeTextMaxSize=30;trainingLabel.resizeTextForBestFit=false;trainingLabel.color=CommerceUi.Ink;
-                    var trainingHeight=trainingLabel.GetComponent<LayoutElement>()??trainingLabel.gameObject.AddComponent<LayoutElement>();
-                    trainingHeight.minHeight=trainingHeight.preferredHeight=110;
-                    t.FindProperty("_elementMatchups").objectReferenceValue=trainingLabel;t.ApplyModifiedPropertiesWithoutUndo();
-
-                    var template=(Button)t.FindProperty("_skillTemplate").objectReferenceValue;
-                    var card=new SerializedObject(template.GetComponent<SkillCardPanel>());
-                    var skillLabel=template.transform.Find("Skill Element Matchups")?.GetComponent<Text>()??
-                        CommerceUi.Text("Skill Element Matchups",template.transform,string.Empty,theme,.27f,.29f,.96f,.54f,28);
-                    skillLabel.alignment=TextAnchor.MiddleLeft;skillLabel.raycastTarget=false;
-                    skillLabel.fontSize=skillLabel.resizeTextMaxSize=28;skillLabel.resizeTextForBestFit=false;skillLabel.color=CommerceUi.Ink;
-                    CommerceUi.Region(skillLabel.rectTransform,.27f,.29f,.96f,.54f);
-                    card.FindProperty("_matchup").objectReferenceValue=skillLabel;card.ApplyModifiedPropertiesWithoutUndo();
-                    foreach(var region in new[]{("_title",.27f,.84f,.96f,.97f,34),("_role",.315f,.72f,.96f,.84f,25),
-                        ("_effect",.27f,.54f,.96f,.72f,25),("_uses",.27f,.19f,.96f,.29f,26),("_state",.27f,.07f,.96f,.19f,24)})
-                    {
-                        var text=(Text)card.FindProperty(region.Item1).objectReferenceValue;
-                        CommerceUi.Region(text.rectTransform,region.Item2,region.Item3,region.Item4,region.Item5);
-                        text.alignment=TextAnchor.MiddleLeft;text.fontSize=text.resizeTextMaxSize=region.Item6;
-                        text.resizeTextMinSize=Mathf.Min(20,region.Item6);text.resizeTextForBestFit=true;text.color=CommerceUi.Ink;
-                        foreach(var shadow in text.GetComponents<Shadow>())shadow.enabled=false;
-                    }
-                    var role=card.FindProperty("_roleIcon").objectReferenceValue as SkillRoleIcon;
-                    if(role!=null)CommerceUi.Region(role.rectTransform,.27f,.72f,.305f,.84f);
-                    var cardHeight=template.GetComponent<LayoutElement>()??template.gameObject.AddComponent<LayoutElement>();
-                    cardHeight.minHeight=cardHeight.preferredHeight=420;
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
                 }
@@ -129,19 +200,6 @@ namespace Aevareth.Editor
                 view.ApplyLayout();CommerceUi.Reveal(scroll,notice.gameObject);
                 StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"monster-skill-details.png"),view.ApplyLayout);
                 view.Close();
-                var training=home.CollectionView.TrainingView;
-                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-                if(training==null||monster==null)throw new InvalidOperationException("The authored training view is incomplete.");
-                training.Open(session,"leafkit",new[]{monster},"leafkit",null,null);
-                var t=new SerializedObject(training);var trainingScroll=(ScrollRect)t.FindProperty("_scroll").objectReferenceValue;
-                var growth=(Text)t.FindProperty("_elementMatchups").objectReferenceValue;
-                training.ApplyLayout();CommerceUi.Reveal(trainingScroll,growth.gameObject);
-                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"training-growth.png"),training.ApplyLayout);
-                typeof(CompanionTrainingView).GetMethod("ShowTab",flags).Invoke(training,new object[]{true});
-                var first=training.GetComponentsInChildren<SkillCardPanel>(true).First(panel=>panel.Skill!=null&&panel.Skill.PowerPercent>0&&panel.name.StartsWith("TrainSkill_",StringComparison.Ordinal));
-                training.ApplyLayout();CommerceUi.Reveal(trainingScroll,first.gameObject);
-                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"training-skills.png"),training.ApplyLayout);
-                training.Close();
             }
             finally{StartupSceneBuilder.RestoreScenes(previous);}
         }

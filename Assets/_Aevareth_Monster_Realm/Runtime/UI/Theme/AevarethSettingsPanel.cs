@@ -407,13 +407,13 @@ namespace Aevareth.UI
             }
             Text helpText = Label("Help Instructions", _helpPage.transform,
                 "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\n" +
-                "AT HOME\nSelect collection cards to choose your active monster, or their artwork to train. Rest restores HP and move uses for free. Camps also offer Rest and Prism resupply.\n\n" +
+                "AT HOME\nSelect collection cards to choose your active monster, or tap their artwork to open monster details. Rest restores HP and move uses for free. Camps also offer Rest and Prism resupply.\n\n" +
                 "IN BATTLE\nChoose an equipped move. Open Prisms and select a Prism for a legal wild monster. Its shown chance depends on HP, element and rarity. An accepted attempt costs one Prism and one turn; cancel spends nothing.\n\n" +
                 "MOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.\n\n" +
                 "Reduced UI flashes softens UI celebrations and battle hit tint.",
                 BodySize, TextColor, 0.10f, 0.25f, 0.90f, 0.81f);
             helpText.alignment = TextAnchor.UpperLeft;
-            if(gilded)helpText.text="EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nTap a collection card to select it, or its artwork to train. Use Rest at Home or camp for free HP and skill-use recovery. Rest also offers emergency Prism resupply.\n\nIN BATTLE\nChoose an equipped move. Open Prisms to select any elemental Prism for a legal wild monster. Check its chance before using one Prism and your turn. Cancel spends nothing.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.";
+            if(gilded)helpText.text="EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nTap a collection card to select it, or its artwork to open monster details. Use Rest at Home or camp for free HP and skill-use recovery. Rest also offers emergency Prism resupply.\n\nIN BATTLE\nChoose an equipped move. Open Prisms to select any elemental Prism for a legal wild monster. Check its chance before using one Prism and your turn. Cancel spends nothing.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.";
             helpText.lineSpacing = 1.05f;
             _helpBack = MakeButton("SettingsHelpBackButton", _helpPage.transform, "BACK TO SETTINGS", 0.08f, 0.13f, 0.92f, 0.22f, false);
             _close = MakeButton("SettingsCloseButton", panel, "CLOSE", 0.08f, 0.035f, 0.92f, 0.11f, true);

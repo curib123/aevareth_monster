@@ -179,6 +179,7 @@ namespace Aevareth.UI
                 _worldSelection.SetInteraction(true);
             }
             if (_collectionView != null) _collectionView.Close();
+            if (_gildedCodex != null) _gildedCodex.Close();
             if (_session != null && _session.IsTravelling) _session.CancelTravel();
             Bind(ref _listeningContinue, null, ContinueDialogue);
             Bind(ref _listeningBattle, null, BeginBattle);
@@ -268,7 +269,9 @@ namespace Aevareth.UI
                     _worldSelection.RestoreCamera(atlasCamera);
                 }
                 else RestoreMapFocus();
-            });
+            }, (monsterId, closed) =>
+                _gildedCodex != null && !_isLoading && !IsTravelling &&
+                _gildedCodex.OpenDetail(_session, starter, monsterId, closed));
         }
 
         public void ShowMapDetails()

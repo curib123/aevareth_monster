@@ -150,7 +150,7 @@ namespace Aevareth.UI
             else{if(_worldMap!=null)_worldMap.OpenCodex();else _home?.OpenCodex();}
         }
         private void DismissOwnedPages()
-        {foreach(var training in GetComponentsInChildren<CompanionTrainingView>(true))training.Close();foreach(var codex in GetComponentsInChildren<MonsterCodexView>(true))codex.Close();foreach(var collection in GetComponentsInChildren<CompanionCollectionView>(true))collection.Close();}
+        {foreach(var codex in GetComponentsInChildren<MonsterCodexView>(true))codex.Close();foreach(var collection in GetComponentsInChildren<CompanionCollectionView>(true))collection.Close();}
         private void ReturnToTitle()
         { Close();_cancelFrame=-1;_worldMap?.CommerceNavigationReady();DismissOwnedPages();if(_home!=null)_home.ReturnToTitle();else GildedLoadingScreen.LoadSceneAsync(JourneyStartup.TitleScene,LoadSceneMode.Single); }
         public void Close()

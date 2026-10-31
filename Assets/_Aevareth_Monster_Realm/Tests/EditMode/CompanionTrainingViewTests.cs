@@ -160,15 +160,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(buildCollection, Is.Not.Null);
             var args = new object[] { (RectTransform)_canvas.transform, null, null, null };
             var collection = (CompanionCollectionView)buildCollection.Invoke(null, args);
-            collection.Open(session, _monster.Id, new[] { _monster }, null, null);
-            _view = collection.TrainingView;
+            Action closeDetails = null;
+            collection.Open(session, _monster.Id, new[] { _monster }, null, null,
+                (id, closed) => { closeDetails = closed; return id == _monster.Id; });
             Assert.That(collection.TryOpenTraining(_monster.Id), Is.True);
-            Assert.That(_view.IsOpen, Is.True);
+            Assert.That(closeDetails, Is.Not.Null);
             Assert.That(session.Progress.ActiveMonsterId, Is.Empty);
 
             collection.OnCancel(new BaseEventData(null));
+            closeDetails();
             collection.OnCancel(new BaseEventData(null));
-            Assert.That(_view.IsOpen, Is.False);
             Assert.That(collection.IsOpen, Is.True, "The same Cancel frame must not close both overlays.");
             Assert.That(session.Progress.ActiveMonsterId, Is.Empty);
             collection.Close();

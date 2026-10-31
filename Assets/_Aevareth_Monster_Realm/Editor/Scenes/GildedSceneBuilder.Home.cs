@@ -39,7 +39,8 @@ namespace Aevareth.Editor
             plate.GetComponent<Image>().raycastTarget=true;
             details.onClick=new Button.ButtonClickedEvent();
             UnityEditor.Events.UnityEventTools.AddPersistentListener(details.onClick,home.OpenActiveMonsterDetails);
-            var controls=ReadArray<Button>(hub,"_chrome").Where(b=>b!=null).Concat(new[]{details}).Distinct().ToArray();hf.Update();SanctuaryUi.Array(hf,"_chrome",controls);hf.ApplyModifiedPropertiesWithoutUndo();
+            var heroDetails=MonsterViewAuthoring.ConfigureHomeMonsterTap(home,hub);
+            var controls=ReadArray<Button>(hub,"_chrome").Where(b=>b!=null).Concat(new[]{details,heroDetails}).Distinct().ToArray();hf.Update();SanctuaryUi.Array(hf,"_chrome",controls);hf.ApplyModifiedPropertiesWithoutUndo();
             Hide(Read<RectTransform>(hub,"_titleButton"));
 
             var collection=Read<RectTransform>(hub,"_collection");

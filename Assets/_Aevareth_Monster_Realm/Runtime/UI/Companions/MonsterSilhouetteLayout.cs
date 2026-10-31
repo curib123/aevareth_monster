@@ -11,7 +11,8 @@ namespace Aevareth.UI
 
         public static void FitTinted(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum, Color tint)
         {
-            image.sprite = sprite; image.enabled = sprite != null; image.raycastTarget = false;
+            image.sprite = sprite; image.enabled = sprite != null;
+            if (image.GetComponent<Button>() == null) image.raycastTarget = false;
             if (sprite == null) return;
             if (visible.width <= 0 || visible.height <= 0) visible = new Rect(0,0,1,1);
             Vector2 pixels = sprite.rect.size;

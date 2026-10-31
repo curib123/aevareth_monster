@@ -103,6 +103,32 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator WorldAtlasCollectionDetailsReturnToCollectionThenRestoreAtlas()
+        {
+            yield return LoadScene(MapPath);
+            var map=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();
+            atlas.RestoreCamera(new Vector2(-1450,-180));yield return null;
+            Vector2 camera=atlas.Scroll.content.anchoredPosition;var inspected=atlas.InspectedMap;
+            string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
+            map.OpenCompanions();yield return null;
+            var collection=SceneComponent<CompanionCollectionView>();Assert.That(collection.IsOpen,Is.True);
+            var row=collection.GetComponentsInChildren<Button>(true).First(button=>button.name.StartsWith("Companion_",StringComparison.Ordinal)&&button.gameObject.activeInHierarchy);
+            var details=row.transform.Find("TrainButton").GetComponent<Button>();
+            EventSystem.current.SetSelectedGameObject(details.gameObject);details.onClick.Invoke();yield return null;
+            var codex=SceneComponent<MonsterCodexView>();
+            Assert.That(codex.IsDetailOpen,Is.True);Assert.That(collection.IsOpen,Is.True);
+            Assert.That(row.interactable,Is.False);
+            codex.Close();yield return null;
+            Assert.That(collection.IsOpen,Is.True);Assert.That(row.interactable,Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(details.gameObject));
+            collection.Close();yield return null;
+            Assert.That(atlas.Scroll.content.anchoredPosition,Is.EqualTo(camera));
+            Assert.That(atlas.InspectedMap,Is.SameAs(inspected));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+
+        [UnityTest]
         public IEnumerator WorldAtlasNativeDragOverRealmAndTerrainMovesBothAxesWithoutChoosingOrSaving()
         {
             yield return LoadScene(MapPath);

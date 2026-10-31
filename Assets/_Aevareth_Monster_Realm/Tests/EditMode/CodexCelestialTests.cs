@@ -220,42 +220,33 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("Home/Home")][TestCase("World Map/World Map")]
-        public void TrainingUsesAuthoredMatchupsForMonsterAndSkillElements(string path)
+        public void SharedMonsterViewUsesAuthoredMatchupsForMonsterAndSkillElements(string path)
         {
             var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
             try
             {
-                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CompanionTrainingView>(true)).Single();
-                var data=new SerializedObject(view);var growth=(GameObject)data.FindProperty("_growthGroup").objectReferenceValue;
-                var label=(Text)data.FindProperty("_elementMatchups").objectReferenceValue;
-                Assert.That(label,Is.Not.Null);Assert.That(label.transform.parent,Is.SameAs(growth.transform));
-                Assert.That(label.GetComponent<LayoutElement>()?.preferredHeight,Is.GreaterThan(0));
-                Assert.That(label.fontSize,Is.GreaterThanOrEqualTo(30));
-                var template=(Button)data.FindProperty("_skillTemplate").objectReferenceValue;
-                var card=template.GetComponent<SkillCardPanel>();var cardData=new SerializedObject(card);
-                var skillLabel=(Text)cardData.FindProperty("_matchup").objectReferenceValue;
-                Assert.That(skillLabel,Is.Not.Null);
-                Assert.That(skillLabel.fontSize,Is.GreaterThanOrEqualTo(28));
-                Assert.That(template.GetComponent<LayoutElement>().preferredHeight,Is.GreaterThanOrEqualTo(420));
-                foreach(string field in new[]{"_title","_role","_effect","_uses","_state"})
-                {
-                    var text=(Text)cardData.FindProperty(field).objectReferenceValue;
-                    Assert.That(text.alignment,Is.EqualTo(TextAnchor.MiddleLeft),field);
-                    Assert.That(text.rectTransform.anchorMax.y<=skillLabel.rectTransform.anchorMin.y||
-                        text.rectTransform.anchorMin.y>=skillLabel.rectTransform.anchorMax.y,Is.True,field);
-                }
-                Assert.That(((Text)cardData.FindProperty("_state").objectReferenceValue).rectTransform.anchorMin.y,Is.GreaterThanOrEqualTo(.05f),"Keep the state inside the painted card rim.");
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data=new SerializedObject(view);
+                var label=(Text)data.FindProperty("_monsterElementMatchups").objectReferenceValue;
+                var notice=(Text)data.FindProperty("_monsterSkillNotice").objectReferenceValue;
+                Assert.That(label,Is.Not.Null);Assert.That(notice,Is.Not.Null);
                 File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-                view.Open(new WorldSession(_path),"leafkit",new[]{monster},"leafkit",null,null);
+                Assert.That(view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{}),Is.True);
+                var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                var switchTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",flags);
+                var choose=typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill",flags);
+                switchTab.Invoke(view,new object[]{2});
+                Assert.That(label.gameObject.activeSelf,Is.True);
                 Assert.That(label.text,Is.EqualTo(ElementMatchupText.ForElement(monster.Element)));
-                var attack=BattleSkills.NativeLearnset(MapElement.Fire)[0];
-                var copy=view.GetComponentsInChildren<SkillCardPanel>(true).Single(item=>item.Skill==attack);
-                var copyLabel=(Text)new SerializedObject(copy).FindProperty("_matchup").objectReferenceValue;
-                Assert.That(copyLabel.text,Is.EqualTo(ElementMatchupText.ForSkill(attack).TrimStart('\n')));
-                var support=BattleSkills.NativeLearnset(MapElement.Fire)[2];
-                var supportCard=view.GetComponentsInChildren<SkillCardPanel>(true).Single(item=>item.Skill==support);
-                Assert.That(((Text)new SerializedObject(supportCard).FindProperty("_matchup").objectReferenceValue).gameObject.activeSelf,Is.False);
+                switchTab.Invoke(view,new object[]{1});
+                var attack=BattleSkills.NativeLearnset(MapElement.Fire)[5];
+                choose.Invoke(view,new object[]{Enumerable.Range(0,BattleSkills.All.Count).First(i=>BattleSkills.All[i]==attack)});
+                Assert.That(notice.text,Does.Contain(ElementMatchupText.ForElement(attack.Element)));
+                var support=BattleSkills.NativeLearnset(MapElement.Grass)[2];
+                choose.Invoke(view,new object[]{Enumerable.Range(0,BattleSkills.All.Count).First(i=>BattleSkills.All[i]==support)});
+                Assert.That(notice.text,Does.Contain(support.DisplayName));
+                Assert.That(notice.text,Does.Not.Contain("Attacks strong vs"));
                 view.Close();
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}

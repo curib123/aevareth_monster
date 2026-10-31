@@ -6,6 +6,27 @@
       "replacement": "Prefabs/UI/CommerceShell.prefab",
       "reason": "Commerce owns current settings; the previous standalone Home settings host is test-only.",
       "retainedFor": "EditorFirstSkinTests compatibility and authored-binding coverage; do not delete while those tests consume it."
+    },
+    {
+      "asset": "Runtime/UI/Companions/CompanionTrainingView.cs",
+      "guid": "1a7ea72201e54272a3597a3f12fe5702",
+      "replacement": "Runtime/UI/Companions/MonsterCodexView.cs",
+      "reason": "The standalone training screen is replaced by shared monster details in the Codex.",
+      "retainedFor": "Legacy test and authoring references until their compatibility paths are migrated; no saved screen may instantiate it."
+    },
+    {
+      "asset": "Runtime/UI/Companions/CompanionTrainingView.Commerce.cs",
+      "guid": "030ddb2fdfb045f1a2339bb7180c7d46",
+      "replacement": "Runtime/UI/Companions/MonsterCodexView.cs",
+      "reason": "The standalone training presentation is replaced by shared monster details in the Codex.",
+      "retainedFor": "The legacy training partial remains necessary while its compatibility class and authoring references are retained."
+    },
+    {
+      "asset": "Editor/Commerce/CompanionTrainingBuilder.cs",
+      "guid": "00f7cffe587a4860baa39528e1eae9a7",
+      "replacement": "Editor/Monsters/MonsterViewAuthoring.cs",
+      "reason": "New screens must use the shared Codex monster view rather than recreate the retired training modal.",
+      "retainedFor": "Legacy editor and test compatibility until those references are migrated; do not call from screen builders."
     }
   ]
 }

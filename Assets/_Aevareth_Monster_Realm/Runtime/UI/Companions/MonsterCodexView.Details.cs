@@ -110,7 +110,7 @@ namespace Aevareth.UI
             }
             _backArt.gameObject.SetActive(false);
             if(_overview!=null)_overview.gameObject.SetActive(false);
-            if(_skillsTab!=null)_skillsTab.gameObject.SetActive(_monsterPresentation==null&&_entry.Owned&&_train!=null);
+            if(_skillsTab!=null)_skillsTab.gameObject.SetActive(_monsterPresentation==null&&_entry.Owned);
             if(_readMore!=null)_readMore.gameObject.SetActive(false);
             if(_runes!=null)_runes.gameObject.SetActive(_monsterPresentation==null&&_entry.Discovered);
             if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned&&(_monsterPresentation==null?!growth:skills));
@@ -130,6 +130,8 @@ namespace Aevareth.UI
             if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+BattleSkills.All.Count;}
             if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.Discovered&&skills);
             foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered&&skills);
+            if(_skillFilterRoot!=null)_skillFilterRoot.gameObject.SetActive(_entry.Discovered&&skills);
+            if(_skillFilterEmpty!=null)_skillFilterEmpty.gameObject.SetActive(false);
             if(_monsterSkillNotice!=null)_monsterSkillNotice.gameObject.SetActive(_entry.Discovered&&skills&&!string.IsNullOrEmpty(_monsterSkillNotice.text));
             if(_statsGrid!=null)_statsGrid.gameObject.SetActive(_entry.Discovered&&overview);
             foreach(var panel in _equippedPanels)if(panel!=null){panel.gameObject.SetActive(_entry.Owned&&(_monsterPresentation==null?!growth:skills));var button=panel.GetComponent<Button>();if(button!=null)button.interactable=skills&&!string.IsNullOrEmpty(_pendingMonsterSkill);}
@@ -170,6 +172,7 @@ namespace Aevareth.UI
             // Entries are immutable read-only snapshots, including learned skills,
             // equipped slots and finite uses. Form/back previews change none of them.
             if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
+            if(skills)ApplySkillFilters(false);
             LayoutDetails(_frame.rect.size);ConfigureNavigation();
         }
         private void PopulateDetailSkills()

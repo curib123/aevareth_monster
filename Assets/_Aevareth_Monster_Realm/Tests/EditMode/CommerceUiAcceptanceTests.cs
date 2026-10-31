@@ -129,14 +129,13 @@ namespace Aevareth.Tests.EditMode
         {
             var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);Assert.That(theme.Elements.Length,Is.EqualTo(10));Assert.That(theme.Elements.All(sprite=>sprite!=null),Is.True);Assert.That(theme.Elements.Distinct().Count(),Is.EqualTo(10));
         }
-        [Test] public void TrainingHealthBarShowsTheActualInjuredFractionWithoutASprite()
+        [Test] public void MonsterDetailsHealthBarShowsTheActualInjuredFraction()
         {
             File.WriteAllText(_path,"{\"version\":11,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");_session=new WorldSession(_path);
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var home=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<HomeScreen>(true)).Single();
-            var monsters=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            var training=home.CollectionView.TrainingView;training.Open(_session,"leafkit",monsters,"leafkit",null,null);
-            var fill=training.GetComponentsInChildren<Image>(true).Single(image=>image.name=="Current HP");
-            Assert.That(fill.rectTransform.anchorMax.x-fill.rectTransform.anchorMin.x,Is.EqualTo(.90f*10f/72f).Within(.001f),"The painted HP bar must not look full while the label shows10/72.");training.Close();
+            var codex=home.GetComponentInChildren<MonsterCodexView>(true);Assert.That(codex.OpenDetail(_session,"leafkit","leafkit",null),Is.True);
+            var data=new SerializedObject(codex);var fill=(RectTransform)data.FindProperty("_monsterHpFill").objectReferenceValue;
+            Assert.That(fill.anchorMax.x,Is.EqualTo(10f/72f).Within(.001f),"The HP bar must reflect the injured companion.");codex.Close();
         }
         [TestCase("Home/Home")][TestCase("World Map/World Map")]
         public void EachSceneHeaderHasOneRealWalletAndFunctionalBagAndIdentityBindings(string path)

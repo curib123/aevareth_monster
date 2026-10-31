@@ -66,7 +66,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator NativeSearchClearAndFocusedEscapeStayReadOnlyAndInsideTheTrainingModal()
+        public IEnumerator NativeSearchClearAndFocusedEscapeStayReadOnlyWithinSharedMonsterView()
         {
             const string homePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
             Assert.That(Application.CanStreamedLevelBeLoaded(homePath), Is.True);
@@ -74,40 +74,43 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => EventSystem.current != null && EventSystem.current.currentInputModule != null &&
                 Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group => group.gameObject.scene == SceneManager.GetActiveScene() &&
                     group.isActiveAndEnabled && group.GetComponent<Canvas>() != null).All(group => group.alpha >= .99f));
-            Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name=="CompanionsButton"&&b.isActiveAndEnabled),Is.False);
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id=="leafkit");
-            yield return Click(card.DetailsButton);var home=Object.FindAnyObjectByType<HomeScreen>();Object.FindAnyObjectByType<MonsterCodexView>().Close();home.OpenMonsterTraining("leafkit");yield return null;var collection=home.CollectionView;
-            Assert.That(collection.IsOpen,Is.False,"Growth/Skills opens directly above the inline collection.");
-            yield return Click(Find<Button>("CompanionTrainingSkillsTab"));
-            InputField search = Find<InputField>("TrainingSearchInput");
+            yield return Click(card.DetailsButton);
+            var home=Object.FindAnyObjectByType<HomeScreen>();var view=Object.FindAnyObjectByType<MonsterCodexView>();
+            Assert.That(view.IsDetailOpen,Is.True);Assert.That(home.CollectionView.IsOpen,Is.False);
+            yield return Click(Find<Button>("Monster Skills Tab"));
+            InputField search=Find<InputField>("Monster Skill Search");var scroll=Find<ScrollRect>("Codex Skill Library");
+            CommerceUi.Reveal(scroll,search.gameObject);yield return null;
             string profile = File.ReadAllText(ProfilePath), world = File.ReadAllText(WorldPath);
             yield return Click(search);
             Assert.That(search.isFocused, Is.True);
             yield return Type(search, "bubble");
-            Assert.That(collection.TrainingView.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(1));
+            Assert.That(view.GetComponentsInChildren<SkillCardPanel>().Count(panel=>panel.name.StartsWith("CodexSkill_")),Is.EqualTo(1));
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(search.gameObject));
-            yield return Click(Find<Button>("TrainingClearSearch"));
+            yield return Click(Find<Button>("Monster Skill Clear"));
             Assert.That(search.text, Is.Empty);
             Assert.That(search.isFocused, Is.True, "Clear must return to the stable search field without rebuilding it.");
-            Assert.That(collection.TrainingView.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
+            Assert.That(view.GetComponentsInChildren<SkillCardPanel>().Count(panel=>panel.name.StartsWith("CodexSkill_")),Is.EqualTo(120));
             yield return Type(search, "nothing matches this name");
-            Assert.That(Find<Text>("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.True);
-            yield return Click(Find<Button>("TrainingResetFilters"));
+            Assert.That(Find<Text>("Monster Skill Filter Empty").gameObject.activeInHierarchy, Is.True);
+            yield return Click(Find<Button>("Monster Skill Reset"));
             Assert.That(search.text, Is.Empty);
             Assert.That(search.isFocused, Is.True);
-            Assert.That(Find<Text>("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.False);
-            yield return Click(Find<Button>("CompanionTrainingSkillsTab"));
-            Assert.That(search.isFocused, Is.False);
-            InputSystem.QueueTextEvent(_keyboard, 'x'); yield return null;
-            Assert.That(search.text, Is.Empty, "Text events outside the focused input must not become a search.");
-            yield return Click(search); yield return Type(search, "bubble");
+            Assert.That(Find<Text>("Monster Skill Filter Empty").gameObject.activeInHierarchy, Is.False);
+            yield return Type(search, "bubble");
             yield return PressEscape();
-            Assert.That(collection.TrainingView.IsOpen, Is.False);
-            Assert.That(collection.IsOpen||home.IsCollectionOpen,Is.False,"Search Escape closes the direct training page and returns to the inline collection.");
+            Assert.That(search.isFocused,Is.False);
+            Assert.That(view.IsDetailOpen,Is.True,"The first Escape leaves the search without dismissing the detail.");
+            string unfocusedText=search.text;
+            InputSystem.QueueTextEvent(_keyboard,'x');yield return null;
+            Assert.That(search.text,Is.EqualTo(unfocusedText),"Text sent after leaving the search must not change the filter.");
+            yield return PressEscape();
+            Assert.That(view.IsOpen,Is.False);
+            Assert.That(home.IsCollectionOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(card.DetailsButton.gameObject));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
-            Assert.That(collection.IsOpen, Is.False);
+            Assert.That(home.CollectionView.IsOpen, Is.False);
             Assert.That(Find<Button>("ExploreButton").interactable, Is.True);
         }
         private static IEnumerator Type(InputField field, string value)

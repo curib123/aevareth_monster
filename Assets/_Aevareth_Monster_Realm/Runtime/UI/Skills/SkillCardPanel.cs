@@ -11,7 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private SkillRoleIcon _roleIcon;
         [SerializeField] private SkillRoleIcon _cornerRoleIcon;
         [SerializeField] private Image _libraryLockIcon;
-        [SerializeField] private Text _title,_role,_effect,_uses,_state,_matchup;
+        [SerializeField] private Text _title,_role,_effect,_uses,_state;
         [SerializeField] private CelestialPanelGraphic _shell,_socket;
         [SerializeField] private GameObject _focus;
         [SerializeField] private RectTransform _iconArea;
@@ -126,18 +126,13 @@ namespace Aevareth.UI
             if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
-            if(_matchup!=null)
-            {
-                _matchup.text=ElementMatchupText.ForSkill(skill).TrimStart('\n');
-                _matchup.gameObject.SetActive(!compact&&!string.IsNullOrEmpty(_matchup.text));
-            }
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
             _state.text=skill==null?"Choose a learned move":(depleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
             _state.gameObject.SetActive(!string.IsNullOrEmpty(_state.text));
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
             if(_shell!=null)_shell.Element=skill!=null?skill.Element:MapElement.Grass;
             _state.color=depleted?_depletedStateColor:locked?_lockedStateColor:_availableStateColor;
-            _effect.gameObject.SetActive(!compact&&skill!=null);if(!compact&&_matchup==null&&TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=220;if(!authoredBattleLayout&&(_matchup==null||compact))Layout(compact);
+            _effect.gameObject.SetActive(!compact&&skill!=null);if(!compact&&TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=220;if(!authoredBattleLayout)Layout(compact);
         }
         private void Layout(bool compact)
         {

@@ -21,9 +21,12 @@ namespace Aevareth.Tests.EditMode
         private EventSystem _events, _previousEvents;
         private CompanionCollectionView _collection;
         private string _directory, _path;
+        private string _detailsId;
+        private Action _detailsClosed;
 
         [SetUp] public void SetUp()
         {
+            _detailsId = null; _detailsClosed = null;
             _directory = Path.Combine(Path.GetTempPath(), "aevareth-collection-navigation-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "world.json");
             _canvas = new GameObject("Collection Navigation Test Canvas", typeof(RectTransform), typeof(Canvas));
@@ -82,7 +85,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void HorizontalMovesChooseTrainingAndVerticalMovesPreserveThatColumn()
+        public void HorizontalMovesChooseMonsterDetailsAndVerticalMovesPreserveThatColumn()
         {
             Open(3);
             _events.SetSelectedGameObject(Row(0).gameObject);
@@ -96,12 +99,38 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_events.currentSelectedGameObject, Is.SameAs(Train(1).gameObject));
             Move(MoveDirection.Left);
             Assert.That(_events.currentSelectedGameObject, Is.SameAs(Row(1).gameObject));
-            Assert.That(_collection.TrainingView.IsOpen, Is.False, "Moving focus never activates a companion or opens training.");
+            Assert.That(_detailsId, Is.Null, "Moving focus never activates a companion or opens details.");
             Assert.That(new WorldSession(_path).Progress.ActiveMonsterId, Is.Empty);
             _events.SetSelectedGameObject(Train(0).gameObject); Move(MoveDirection.Up);
             Assert.That(_events.currentSelectedGameObject, Is.SameAs(CloseButton.gameObject));
             _events.SetSelectedGameObject(Train(2).gameObject); Move(MoveDirection.Down);
             Assert.That(_events.currentSelectedGameObject, Is.SameAs(CloseButton.gameObject));
+        }
+
+        [Test]
+        public void DetailRedirectReturnsToTheSameRowAndScrollWithoutSelectingACompanion()
+        {
+            Open(3);
+            var training = Train(1);
+            _events.SetSelectedGameObject(training.gameObject);
+            var content = training.transform.parent.parent as RectTransform;
+            Assert.That(content, Is.Not.Null);
+            var offset = new Vector2(0, 47);
+            content.anchoredPosition = offset;
+            training.onClick.Invoke();
+            Assert.That(_detailsId, Is.EqualTo(_catalog[1].Id));
+            Assert.That(_detailsClosed, Is.Not.Null);
+            Assert.That(_collection.IsOpen, Is.True);
+            Assert.That(Row(1).interactable, Is.False);
+            _collection.OnCancel(new BaseEventData(_events));
+            Assert.That(_collection.IsOpen, Is.True, "Cancel is handled by the upper details view.");
+            _detailsClosed();
+            Assert.That(Row(1).interactable, Is.True);
+            Assert.That(_events.currentSelectedGameObject, Is.SameAs(training.gameObject));
+            Assert.That(content.anchoredPosition, Is.EqualTo(offset));
+            Assert.That(new WorldSession(_path).Progress.ActiveMonsterId, Is.Empty);
+            _collection.OnCancel(new BaseEventData(_events));
+            Assert.That(_collection.IsOpen, Is.True, "One Cancel cannot close both views.");
         }
 
         [TestCase(0)] [TestCase(1)]
@@ -125,7 +154,8 @@ namespace Aevareth.Tests.EditMode
             }
             string captures = string.Join(",", _catalog.Skip(1).Select(monster => "\"" + monster.Id + "\""));
             File.WriteAllText(_path, "{\"version\":8,\"capturedMonsterIds\":[" + captures + "]}");
-            _collection.Open(new WorldSession(_path), count > 0 ? _catalog[0].Id : string.Empty, _catalog.ToArray(), null, null);
+            _collection.Open(new WorldSession(_path), count > 0 ? _catalog[0].Id : string.Empty, _catalog.ToArray(), null, null,
+                (id, closed) => { _detailsId = id; _detailsClosed = closed; return true; });
         }
         private Button Row(int index) => _collection.GetComponentsInChildren<Button>()
             .Single(button => button.name == "Companion_" + _catalog[index].Id);

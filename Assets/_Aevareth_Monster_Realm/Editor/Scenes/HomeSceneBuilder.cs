@@ -120,20 +120,21 @@ namespace Aevareth.Editor
                     session.TryBeginTravel(previewMap, "rest"); session.ArriveAtNode();
                     session.TryBeginTravel(previewMap, "camp"); session.ArriveAtNode();
                 }
-                collection.Open(session, "leafkit", catalog, null, null);
+                var codex = canvas.GetComponentInChildren<MonsterCodexView>(true);
+                collection.Open(session, "leafkit", catalog, null, null,
+                    (id, closed) => codex != null && codex.OpenDetail(session, "leafkit", id, closed));
                 RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-portrait.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, prefix + "-tall.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, prefix + "-tablet.png"));
                 RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-editor-wide.png"));
                 if (collection.TryOpenTraining("leafkit"))
                 {
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-growth-portrait.png"), collection.TrainingView.ApplyLayout);
-                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-training-growth-wide.png"), collection.TrainingView.ApplyLayout);
-                    collection.TrainingView.GetComponentsInChildren<Button>(true)
-                        .Single(button => button.name == "CompanionTrainingSkillsTab").onClick.Invoke();
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-skills-portrait.png"), collection.TrainingView.ApplyLayout);
-                    RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, prefix + "-training-skills-wide.png"), collection.TrainingView.ApplyLayout);
-                    collection.TrainingView.Close();
+                    typeof(MonsterCodexView).GetMethod("ShowMonsterTab",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
+                        .Invoke(codex,new object[]{2});
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-growth-portrait.png"), codex.ApplyLayout);
+                    codex.SetTab(true);
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, prefix + "-training-skills-portrait.png"), codex.ApplyLayout);
+                    codex.Close();
                 }
             }
             finally
@@ -423,7 +424,8 @@ namespace Aevareth.Editor
             Set(serialized, "_summary", summary);
             Set(serialized, "_status", status);
             Set(serialized, "_emptyLabel", empty);
-            Set(serialized, "_trainingView", CompanionTrainingBuilder.Build(canvas));
+            // Monster training is presented by the shared Codex detail view.
+            Set(serialized, "_trainingView", null);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             blocker.gameObject.SetActive(false);
             return view;

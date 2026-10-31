@@ -151,9 +151,11 @@ namespace Aevareth.Editor
             }
             host.Preview(session,profile,3);Render(canvas,"05-avatar-identity",host.ApplyLayout);host.Close();
             host.Preview(session,profile,4);Render(canvas,"08-settings",host.ApplyLayout);host.Close();
-            var training=home.CollectionView.TrainingView;training.Open(session,"leafkit",monsters,"leafkit",null,null);Render(canvas,"06-monster-growth",training.ApplyLayout);
-            Read<Button>(training,"_skillsTab").onClick.Invoke();Render(canvas,"07-monster-skills",training.ApplyLayout);training.Close();
-            var codex=Read<MonsterCodexView>(home,"_codexView");codex.Open(session,"leafkit",null);Render(canvas,"10-codex",codex.ApplyLayout);codex.Close();
+            var codex=Read<MonsterCodexView>(home,"_codexView");
+            if(!codex.OpenDetail(session,"leafkit","leafkit",null))throw new InvalidOperationException("The monster details preview is unavailable.");
+            typeof(MonsterCodexView).GetMethod("ShowMonsterTab",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(codex,new object[]{2});Render(canvas,"06-monster-growth",codex.ApplyLayout);
+            codex.SetTab(true);Render(canvas,"07-monster-skills",codex.ApplyLayout);codex.Close();
+            codex.Open(session,"leafkit",null);Render(canvas,"10-codex",codex.ApplyLayout);codex.Close();
             EditorSceneManager.OpenScene(Root+"/Scenes/Starter Selection/Starter Selection.unity");canvas=Canvas();Render(canvas,"09-starter-selection",canvas.GetComponent<ChoiceSelectionLayout>().ApplyLayout);
             EditorSceneManager.OpenScene(Root+"/Scenes/Battle/Battle.unity");canvas=Canvas();catalog=CommerceCatalog.Load();var player=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/flampio.asset");var enemy=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/leafkit.asset");var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/verdant-reach.asset");
             canvas.GetComponent<BattleScreen>().PreviewBattle(map,enemy,player,false);var battle=new BattleState(player,enemy,false,0);var items=canvas.GetComponent<BattleItemView>();items.Preview(session,battle);items.Select(catalog.Items.Last());Render(canvas,"04-battle-items",()=>{canvas.GetComponent<PortraitFrame>()?.ApplyLayout();canvas.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();});items.Close();

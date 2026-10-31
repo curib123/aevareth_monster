@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 1a7ea72201e54272a3597a3f12fe5702
+labels:
+- aevareth-obsolete
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData:
+  assetBundleName:
+  assetBundleVariant:
