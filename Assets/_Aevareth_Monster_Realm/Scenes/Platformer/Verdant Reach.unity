@@ -119,6 +119,311 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &45000885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1602798617418252373, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000886 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5784163326340216212, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000887 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5460455320604246819, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000888 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 320657515360501171, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000889 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4837264741522517750, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000890 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8757646680940199718, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000891 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6695716789138089171, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000892 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1600066959280001271, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000893 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4333281664068037798, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000894 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5794558713672377359, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000895 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 961663881590291636, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000896 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5239491959553997836, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000897 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8721788784140541475, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000898 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6305548470295243938, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000899 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3021989083449457637, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000900 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1964016588152897484, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000901 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6226208829221358901, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000902 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1021725991346671849, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000903 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5211422296480201654, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000904 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5001683328140833501, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000905 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1726448452290712488, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000906 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6085326686972364772, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 669781061801106411, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000908 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1178788447632549150, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2676211194195723254, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000910 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4530019786038983531, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000911 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5784804841355686910, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000912 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5286209491893068752, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000913 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2159088913728104949, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000914 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7290363041924970971, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2329190048787378799, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000916 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2758985354020036518, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000917 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5905518408812636249, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000918 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4215156636810526357, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000919 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5719680610665729010, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000920 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 647707351781300124, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000921 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1238449547637102068, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000922 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8810461739060704367, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000923 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6206497027243360185, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000924 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 659522684480931449, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000925 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4601113177904502140, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000926 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7451390128260054904, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000927 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4553408227882427779, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000928 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1713423801239010351, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000929 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5547948673134903919, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000930 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 1900440377329446389, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000931 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3141843674212424774, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000932 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3383420474643069309, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000933 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7488678750751268648, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000934 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8239854927084702082, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000935 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 21217701856516360, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000936 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7678355695768215984, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000937 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1337857576012897313, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000938 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4533308913700223231, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000939 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3164139229636878128, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000940 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2020652190405802631, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000941 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4687549624263679934, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000942 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4826159584047914936, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000943 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1218585631723508066, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &45000944 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2751846224396618717, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &45000945 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8693468588479580806, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1158095096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,6 +583,192 @@ MonoBehaviour:
     LocationId: guardian
     AlternativeLocationId: 
     Identity: 
+  - Visual: {fileID: 45000945}
+    Trigger: {fileID: 45000944}
+    WorldId: verdant-reach
+    LocationId: trail-keeper-path-brook-1
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000943}
+    Trigger: {fileID: 45000942}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-record
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000941}
+    Trigger: {fileID: 45000940}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-approach
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000939}
+    Trigger: {fileID: 45000938}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-mechanism
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000937}
+    Trigger: {fileID: 45000936}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-dispute
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000935}
+    Trigger: {fileID: 45000934}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-action
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000933}
+    Trigger: {fileID: 45000932}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-balance
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000931}
+    Trigger: {fileID: 45000930}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-ranger-network-conclusion
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000929}
+    Trigger: {fileID: 45000928}
+    WorldId: verdant-reach
+    LocationId: trail-keeper-path-brook-2
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000927}
+    Trigger: {fileID: 45000926}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-record
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000925}
+    Trigger: {fileID: 45000924}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-approach
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000923}
+    Trigger: {fileID: 45000922}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-mechanism
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000921}
+    Trigger: {fileID: 45000920}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-dispute
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000919}
+    Trigger: {fileID: 45000918}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-action
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000917}
+    Trigger: {fileID: 45000916}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-balance
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000915}
+    Trigger: {fileID: 45000914}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-willow-refuge-conclusion
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000913}
+    Trigger: {fileID: 45000912}
+    WorldId: verdant-reach
+    LocationId: trail-wild-meadow-path-brook-1
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 45000911}
+    Trigger: {fileID: 45000910}
+    WorldId: verdant-reach
+    LocationId: trail-wild-meadow-path-bridge-1
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000909}
+    Trigger: {fileID: 45000908}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-record
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000907}
+    Trigger: {fileID: 45000906}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-approach
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000905}
+    Trigger: {fileID: 45000904}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-mechanism
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000903}
+    Trigger: {fileID: 45000902}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-dispute
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000901}
+    Trigger: {fileID: 45000900}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-action
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000899}
+    Trigger: {fileID: 45000898}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-balance
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000897}
+    Trigger: {fileID: 45000896}
+    WorldId: verdant-reach
+    LocationId: adv-verdant-reach-act-hollow-witness-conclusion
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000895}
+    Trigger: {fileID: 45000894}
+    WorldId: verdant-reach
+    LocationId: trail-path-bridge-wild-canopy-1
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 45000893}
+    Trigger: {fileID: 45000892}
+    WorldId: verdant-reach
+    LocationId: trail-wild-canopy-lorekeeper-1
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000891}
+    Trigger: {fileID: 45000890}
+    WorldId: verdant-reach
+    LocationId: trail-wild-ruins-lorekeeper-1
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 45000889}
+    Trigger: {fileID: 45000888}
+    WorldId: verdant-reach
+    LocationId: trail-wild-ruins-path-rise-1
+    AlternativeLocationId:
+    Identity: lira
+  - Visual: {fileID: 45000887}
+    Trigger: {fileID: 45000886}
+    WorldId: verdant-reach
+    LocationId: trail-sentinel-path-rise-1
+    AlternativeLocationId:
+    Identity: shelter-tender
+  - Visual: {fileID: 45000885}
+    Trigger: {fileID: 1950403808}
+    WorldId: verdant-reach
+    LocationId: trail-shrine-guardian-1
+    AlternativeLocationId:
+    Identity: shelter-tender
 --- !u!1001 &1328273597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -416,6 +907,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1158095096}
   m_SourcePrefab: {fileID: 100100000, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+--- !u!61 &1950403808 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5139318654914362195, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1950403809 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4113046731608586405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}

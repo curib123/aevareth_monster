@@ -113,6 +113,62 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void EveryVerdantHumanDialogueHasItsMatchingCourseAvatarAndPortrait()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var actors = (PlatformerStoryPresentation.Actor[])typeof(PlatformerStoryPresentation)
+                    .GetField("_actors", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(course.GetComponent<PlatformerStoryPresentation>());
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/verdant-reach.asset");
+                var adventure = RealmAdventureCatalog.Load();
+                var dialogue = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+                int checkedLocations = 0;
+                foreach (var node in map.Nodes.Where(n => n != null && points.Any(p => p.Matches(map.Id, n.Id))))
+                {
+                    var activity = !string.IsNullOrEmpty(node.AdventureId) ? adventure.FindActivity(node.AdventureId) : adventure.FindAt(map.Id, node.Id);
+                    string speaker = activity != null ? activity.Speaker : node.Speaker;
+                    string identity = speaker == "Lira" || speaker == "Lira, Grove Keeper" ? "lira" :
+                        speaker == "A Lantern Road Tender" ? "shelter-tender" : speaker == "The Practical Keeper" ? "practical-keeper" :
+                        speaker == "The Neighbor's Witness" ? "neighbor-witness" : speaker == "The Shrine Sentinel" ? "sentinel" : null;
+                    if (identity == null) continue;
+                    string portraitName = identity == "lira" ? "guide-lira" : identity == "shelter-tender" ? "verdant-lantern-tender" :
+                        identity == "practical-keeper" ? "verdant-practical-keeper" : identity == "neighbor-witness" ? "verdant-neighbor-witness" : "verdant-shrine-sentinel";
+                    var portrait = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Art/UI/Adventure/Reference/" + portraitName + ".png");
+                    Assert.That(portrait, Is.Not.Null, speaker + " needs a detailed portrait.");
+                    var actor = actors.SingleOrDefault(a => a.Identity == identity && (a.LocationId == node.Id || a.AlternativeLocationId == node.Id));
+                    Assert.That(actor.Visual, Is.Not.Null, node.Id + " needs its speaker's authored chibi avatar.");
+                    var visual = actor.Visual.GetComponent<SpriteRenderer>();
+                    Assert.That(visual != null ? visual.sprite : null, Is.Not.Null, node.Id);
+                    Assert.That(visual.sprite, Is.Not.SameAs(portrait), node.Id + " must use distinct chibi and dialogue art.");
+                    var expectedChibi = identity == "lira" ? "lira-platformer.png" : identity == "shelter-tender" ? "verdant-lantern-tender.png" : "verdant-platformer-npcs.png";
+                    Assert.That(AssetDatabase.GetAssetPath(visual.sprite), Does.EndWith("/" + expectedChibi), node.Id);
+                    string expectedSlice = identity == "practical-keeper" ? "PracticalKeeper" : identity == "neighbor-witness" ? "NeighborWitness" :
+                        identity == "sentinel" ? "ShrineSentinel" : null;
+                    if (expectedSlice != null) Assert.That(visual.sprite.name, Is.EqualTo(expectedSlice), node.Id);
+                    string key = activity != null ? "activity/" + activity.Id + "/prompt" : "node/" + map.Id + "/" + node.Id + "/base";
+                    var lines = dialogue.Resolve(key, speaker, node.Portrait, activity != null ? activity.Prompt : node.Dialogue);
+                    Assert.That(lines, Is.Not.Empty, key);
+                    foreach (var line in lines)
+                    {
+                        Assert.That(line.Speaker, Is.EqualTo(speaker), key);
+                        Assert.That(dialogue.PortraitFor(line), Is.SameAs(portrait), key);
+                    }
+                    if (activity != null)
+                        foreach (var choice in activity.Choices ?? System.Array.Empty<AdventureChoice>())
+                            foreach (var line in dialogue.Resolve("activity/" + activity.Id + "/response/" + choice.Id, speaker, node.Portrait, choice.Response))
+                                Assert.That(dialogue.PortraitFor(line), Is.SameAs(portrait), activity.Id + "/" + choice.Id);
+                    checkedLocations++;
+                }
+                Assert.That(checkedLocations, Is.GreaterThan(35), "The complete course should have a paired avatar and portrait at each human dialogue.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void SavedWorldSceneBindsStoryCharactersAndEncounterCreatures()
         {
             var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);

@@ -293,7 +293,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Shrine Sentinel
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 92dbe5855c7d69a4b9c7e6ff2a53df75, type: 3}
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
@@ -942,7 +942,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1040,7 +1040,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1232,7 +1232,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1328,7 +1328,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1360,7 +1360,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1521,7 +1521,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1553,7 +1553,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1585,7 +1585,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1951,7 +1951,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -1984,7 +1984,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 4b969aa784145c74aa4264ca9c5530da, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
@@ -2019,7 +2019,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -2052,7 +2052,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
@@ -2357,7 +2357,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -2390,7 +2390,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 4b969aa784145c74aa4264ca9c5530da, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
@@ -2425,7 +2425,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -2458,7 +2458,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
@@ -2763,7 +2763,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -2796,7 +2796,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 4b969aa784145c74aa4264ca9c5530da, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
@@ -2831,7 +2831,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -2864,7 +2864,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
@@ -3193,7 +3193,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -3261,7 +3261,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -3330,7 +3330,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -3401,7 +3401,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
@@ -3468,7 +3468,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: 
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     WildPool: []
