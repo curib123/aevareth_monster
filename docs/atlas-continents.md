@@ -2,17 +2,17 @@
 
 The World Map scene keeps the Atlas viewport, scroll content, world markers and
 screen controls as the existing owners. `World Selection Islands` contains an
-`Atlas Continent Artwork` layer beneath the markers. Its ocean image and each
+`Atlas Continent Artwork` layer beneath the markers. Its sky image and each
 continent prefab are non-interactive, so pointer and touch input still reach the
 existing Atlas controls.
 
-The initial ocean and ten continent images in
+The sky and ten continent images in
 `Assets/_Aevareth_Monster_Realm/Art/Worlds/Atlas/Continents/` were generated for
 this Atlas. Each continent is a separate, transparent-edged Sprite; its matching
 prefab is in `Prefabs/UI/AtlasContinents/`. Treat the source image and its Unity
 `.meta` file as a pair when moving or replacing it, so existing references remain
 valid. The images are production artwork, not a source of story or gameplay
-data.
+data. The sky retains the `ocean.png` asset path to preserve its existing GUID.
 
 ## Edit an existing continent
 
@@ -25,7 +25,7 @@ data.
    The `AtlasContinent` component references that Image and the corresponding
    `MapDefinition`; its revealed color is Inspector-configurable. Apply prefab
    overrides only when they are intended for every use of that prefab.
-3. Preview the scene at portrait sizes and check adjacent coastlines, markers,
+3. Preview the scene at portrait sizes and check adjacent islands, markers,
    and both axes of scrolling. When the Atlas opens, story-unlocked maps show
    their artwork and locked maps use a black silhouette; the existing unlock
    reveal animates the same continent. The scene's initial black tint is an

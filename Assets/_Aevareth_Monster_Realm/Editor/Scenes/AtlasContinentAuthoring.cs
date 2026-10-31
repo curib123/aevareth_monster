@@ -116,7 +116,8 @@ namespace Aevareth.Editor
             {
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[i], layer);
                 var rect = (RectTransform)instance.transform;
-                AdventureUiBuilder.Place(rect, nodes[i].Position.x, nodes[i].Position.y, 670f, 510f);
+                Vector2 size = nodes[i].Map.Id == "verdant-reach" ? new Vector2(850f, 650f) : new Vector2(670f, 510f);
+                AdventureUiBuilder.Place(rect, nodes[i].Position.x, nodes[i].Position.y, size.x, size.y);
             }
             var oldPainting = content.Find(LegacyName);
             if (oldPainting != null) oldPainting.gameObject.SetActive(false);

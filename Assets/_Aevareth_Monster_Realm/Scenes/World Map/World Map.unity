@@ -39909,11 +39909,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 25783776880547717, guid: fd9cdad6ba4467a44a16eae7096b9082, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 670
+      value: 850
       objectReference: {fileID: 0}
     - target: {fileID: 25783776880547717, guid: fd9cdad6ba4467a44a16eae7096b9082, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 510
+      value: 650
       objectReference: {fileID: 0}
     - target: {fileID: 25783776880547717, guid: fd9cdad6ba4467a44a16eae7096b9082, type: 3}
       propertyPath: m_LocalPosition.x
