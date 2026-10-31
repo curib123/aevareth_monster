@@ -220,11 +220,11 @@ namespace Aevareth.UI
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
             foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
             Place(root, "EnemyName", center, height - 140f * scale, 760f * scale, 54f * scale);
-            Place(root, "Enemy HP Track", center, height - 191f * scale, 680f * scale, 44f * scale);
-            Place(root, "EnemyHp", center + 270f * scale, height - 237f * scale, 150f * scale, 40f * scale);
+            Place(root, "Enemy HP Track", center - 90f * scale, height - 191f * scale, 520f * scale, 44f * scale);
+            Place(root, "EnemyHp", center + 270f * scale, height - 191f * scale, 150f * scale, 40f * scale);
             Place(root, "PlayerName", center, 685f * scale+itemLift, 760f * scale, 54f * scale);
             // Bar and its adjacent count form one centered group, as in the supplied reference.
-            Place(root, "Player HP Track", center - 67f * scale, 632f * scale+itemLift, 550f * scale, 44f * scale);
+            Place(root, "Player HP Track", center - 90f * scale, 632f * scale+itemLift, 520f * scale, 44f * scale);
             Place(root, "PlayerHp", center + 270f * scale, 632f * scale+itemLift, 150f * scale, 40f * scale);
             bool hasItems=root.Find("BattleItemsButton")!=null;
             PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);

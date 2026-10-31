@@ -41,15 +41,19 @@ namespace Aevareth.Tests.EditMode
             }
             finally{Object.DestroyImmediate(go);Object.DestroyImmediate(catalog);}
         }
-        [Test] public void BattlePreviewLauncherDoesNotQuoteAnUnselectedFreeCaptureChance()
+        [Test] public void BattlePreviewActionsRemainIconOnly()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");screen.PreviewBattle(map,map.EncounterPool[1],map.EncounterPool[0],true);
-                var button=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Button>(true)).Single(b=>b.name=="BattleCaptureButton");
-                Assert.That(button.GetComponentInChildren<Text>().text,Is.EqualTo("PRISMS").IgnoreCase);
+                foreach(string name in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton"})
+                {
+                    var button=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Button>(true)).Single(b=>b.name==name);
+                    foreach(var label in button.GetComponentsInChildren<Text>(true))
+                        Assert.That(label.enabled && label.gameObject.activeSelf,Is.False,name);
+                }
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

@@ -57,8 +57,6 @@ namespace Aevareth.UI
                 Label(content.Find(prefix + "Name")?.GetComponent<Text>(), 36, true);
                 Label(content.Find(prefix + "Hp")?.GetComponent<Text>(), 31);
             }
-            ApplyAction(content.Find("BattleCaptureButton")?.GetComponent<Button>(), "capture");
-            ApplyAction(content.Find("BattleRetreatButton")?.GetComponent<Button>(), "retreat");
             foreach (BattleSkillCardView card in content.GetComponentsInChildren<BattleSkillCardView>(true))
             {
                 foreach (string hidden in new[] { "SkillMetadata", "SkillEffect", "SkillAffinity", "Element Accent" })
@@ -87,38 +85,6 @@ namespace Aevareth.UI
             if(shared!=null){shared.EnsureVisuals();return;}
             var theme=CommerceUiTheme.Load();
             if(theme!=null)ButtonFace(button,theme.Paper);
-        }
-
-        private static void ApplyAction(Button button, string action)
-        {
-            if (button == null) return;
-            ButtonFace(button, Sprite("button_" + action));
-            foreach (Image image in button.GetComponentsInChildren<Image>(true))
-                if (image.transform != button.transform && image.name != "Reference Action Icon") image.enabled = false;
-            Transform existing = button.transform.Find("Reference Action Icon");
-            Image icon;
-            if (existing != null) icon = existing.GetComponent<Image>();
-            else
-            {
-                var go = new GameObject("Reference Action Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-                go.transform.SetParent(button.transform, false);
-                icon = go.GetComponent<Image>();
-            }
-            if (icon != null)
-            {
-                icon.sprite = Sprite("icon_" + action); icon.color = Color.white; icon.preserveAspect = true; icon.raycastTarget = false;
-                RectTransform rect = icon.rectTransform;
-                rect.anchorMin = rect.anchorMax = new Vector2(.145f, .5f); rect.pivot = Vector2.one * .5f;
-                rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(58, 58);
-            }
-            Text label = button.GetComponentInChildren<Text>(true);
-            Label(label, 38, true);
-            if (label != null)
-            {
-                label.rectTransform.anchorMin = new Vector2(.24f, .12f);
-                label.rectTransform.anchorMax = new Vector2(.96f, .88f);
-                label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
-            }
         }
 
         private static void ButtonFace(Button button, Sprite sprite)

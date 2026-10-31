@@ -124,7 +124,13 @@ namespace Aevareth.Tests.EditMode
                 }
                 AssertInside(content, (RectTransform)content.Find("BattleCaptureButton"));
                 AssertInside(content, (RectTransform)content.Find("BattleRetreatButton"));
-                Assert.That(((RectTransform)content.Find("Enemy HP Track")).anchoredPosition.x, Is.EqualTo(width * .5f).Within(.01f));
+                foreach (string prefix in new[] { "Enemy", "Player" })
+                {
+                    var track = (RectTransform)content.Find(prefix + " HP Track");
+                    var count = (RectTransform)content.Find(prefix + "Hp");
+                    Assert.That(count.anchoredPosition.y, Is.EqualTo(track.anchoredPosition.y).Within(.01f), prefix);
+                    Assert.That(Bounds(content, count).xMin, Is.GreaterThan(Bounds(content, track).xMax), prefix);
+                }
                 Assert.That(((RectTransform)content.Find("PlayerName")).anchoredPosition.x, Is.EqualTo(width * .5f).Within(.01f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -138,9 +144,15 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset");
-                AevarethUiSkin.Apply(screen.transform, theme);
-                AevarethUiSkin.Apply(screen.transform, theme);
                 var content = screen.transform.Find("Portrait Content");
+                var actions = new[] { "BattleCaptureButton", "BattleItemsButton", "BattleRetreatButton" };
+                var sprites = new[] { "battle_action_prism", "battle_action_items", "battle_action_retreat" };
+                var expected = sprites.Select(name => AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/" + name + ".png")).ToArray();
+                var hpPanel = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_monster_hp_panel.png");
+                Assert.That(hpPanel, Is.Not.Null);
+                Assert.That(expected, Has.All.Not.Null);
+                AevarethUiSkin.Apply(screen.transform, theme);
+                AevarethUiSkin.Apply(screen.transform, theme);
                 foreach (string name in new[] { "Enemy Status Panel", "Player Status Panel", "Battle Control Shade",
                     "BattleSoundButton", "BattleMotionButton", "Battle Message Panel" })
                     Assert.That(content.Find(name).gameObject.activeSelf, Is.False, name);
@@ -148,10 +160,24 @@ namespace Aevareth.Tests.EditMode
                 foreach (string prefix in new[] { "Enemy", "Player" })
                     Assert.That(content.Find(prefix + " HP Track").GetComponentsInChildren<RectTransform>(true)
                         .Count(rect => rect.name == "HP Interior"), Is.EqualTo(1));
-                Assert.That(content.Find("BattleCaptureButton").GetComponent<Button>().targetGraphic
-                    .GetComponent<Image>().sprite.name, Is.EqualTo("CleanButton"));
-                Assert.That(content.Find("BattleRetreatButton").GetComponent<Button>().targetGraphic
-                    .GetComponent<Image>().sprite.name, Is.EqualTo("CleanButton"));
+                for (int i = 0; i < actions.Length; i++)
+                {
+                    var button = content.Find(actions[i]).GetComponent<Button>();
+                    Assert.That(((Image)button.targetGraphic).sprite, Is.SameAs(expected[i]), actions[i]);
+                    foreach (var label in button.GetComponentsInChildren<Text>(true))
+                        Assert.That(label.enabled && label.gameObject.activeSelf, Is.False, actions[i]);
+                }
+                foreach (string name in new[] { "Gilded Enemy Readability", "Gilded Player Readability" })
+                    Assert.That(content.Find(name).GetComponent<Image>().sprite, Is.SameAs(hpPanel), name);
+                foreach (string prefix in new[] { "Enemy", "Player" })
+                {
+                    var count = content.Find(prefix + "Hp").GetComponent<Text>();
+                    Assert.That(count.color.r, Is.LessThan(.2f), prefix);
+                    Assert.That(count.color.g, Is.LessThan(.25f), prefix);
+                    Assert.That(count.color.b, Is.LessThan(.25f), prefix);
+                    Assert.That(count.fontSize, Is.GreaterThanOrEqualTo(30), prefix);
+                    Assert.That(count.fontStyle, Is.EqualTo(FontStyle.Bold), prefix);
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

@@ -49,6 +49,26 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SavedBattleActionsAndHealthRemainBoundToTheirPresenters()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var content=screen.transform.Find("Portrait Content");var data=new SerializedObject(screen);
+                foreach(var pair in new[]{("_captureButton","BattleCaptureButton"),("_itemButton","BattleItemsButton"),("_retreatButton","BattleRetreatButton")})
+                    Assert.That(data.FindProperty(pair.Item1).objectReferenceValue,Is.SameAs(content.Find(pair.Item2).GetComponent<Button>()),pair.Item1);
+                foreach(string prefix in new[]{"enemy","player"})
+                {
+                    string title=char.ToUpperInvariant(prefix[0])+prefix.Substring(1);
+                    Assert.That(data.FindProperty("_"+prefix+"Hp").objectReferenceValue,Is.SameAs(content.Find(title+"Hp").GetComponent<Text>()));
+                    Assert.That(data.FindProperty("_"+prefix+"HpFill").objectReferenceValue,Is.SameAs(content.Find(title+" HP Track/HP Interior/"+title+" HP Fill").GetComponent<RectTransform>()));
+                }
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
         public void SavedBattleElementBadgesFollowEachFighterWithoutBlockingInput()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
