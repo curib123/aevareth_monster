@@ -138,7 +138,7 @@ namespace Aevareth.Tests.EditMode
             var parallaxFields = new SerializedObject(parallax);
             Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow.transform));
             var layers = parallaxFields.FindProperty("_layers");
-            Assert.That(layers.arraySize, Is.EqualTo(10));
+            Assert.That(layers.arraySize, Is.EqualTo(13));
             for (int i = 0; i < layers.arraySize; i++)
                 Assert.That(layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue, Is.Not.Null);
             var fields = new SerializedObject(controls);

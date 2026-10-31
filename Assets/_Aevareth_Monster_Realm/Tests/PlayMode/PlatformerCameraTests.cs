@@ -73,11 +73,13 @@ namespace Aevareth.Tests.PlayMode
             root.SetActive(false);
             var camera = new GameObject("Camera");
             var far = new GameObject("Far");
+            var mid = new GameObject("Mid");
             var near = new GameObject("Near");
             var parallax = root.AddComponent<PlatformerParallax>();
             Set(parallax, "_camera", camera.transform);
             Set(parallax, "_layers", new[] {
                 new PlatformerParallax.Layer { Transform = far.transform, Factor = new Vector2(.75f, .5f) },
+                new PlatformerParallax.Layer { Transform = mid.transform, Factor = new Vector2(.5f, .25f) },
                 new PlatformerParallax.Layer { Transform = near.transform, Factor = new Vector2(.25f, 0f) }
             });
             root.SetActive(true);
@@ -88,10 +90,12 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 Assert.That(far.transform.position.x, Is.EqualTo(6f).Within(.01f));
                 Assert.That(far.transform.position.y, Is.EqualTo(2f).Within(.01f));
+                Assert.That(mid.transform.position.x, Is.EqualTo(4f).Within(.01f));
+                Assert.That(mid.transform.position.y, Is.EqualTo(1f).Within(.01f));
                 Assert.That(near.transform.position.x, Is.EqualTo(2f).Within(.01f));
                 Assert.That(near.transform.position.y, Is.EqualTo(0f).Within(.01f));
             }
-            finally { Object.Destroy(root); Object.Destroy(camera); Object.Destroy(far); Object.Destroy(near); }
+            finally { Object.Destroy(root); Object.Destroy(camera); Object.Destroy(far); Object.Destroy(mid); Object.Destroy(near); }
         }
 
         private static void Set(object target, string field, object value) =>

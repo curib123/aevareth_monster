@@ -11,7 +11,7 @@ namespace Aevareth.UI
         public struct Layer
         {
             public Transform Transform;
-            [Tooltip("Fraction of camera movement applied to this layer on each axis.")]
+            [Tooltip("Fraction of camera movement applied on each axis. Higher values appear farther away; matching tiles must share a factor.")]
             public Vector2 Factor;
         }
 

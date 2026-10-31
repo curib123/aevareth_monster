@@ -14,6 +14,52 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
 
+        [MenuItem("Tools/Aevareth/Add Verdant Midground Parallax")]
+        public static void AddMidgroundParallax()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the midground.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the midground.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                CreateMidgroundParallax(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The midground could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void CreateMidgroundParallax(GameObject course)
+        {
+            if (course.transform.Find("Midground Foliage") != null)
+                throw new InvalidOperationException("The midground already exists; edit it in the Inspector.");
+            var canopy = course.transform.Find("Forest Canopy");
+            var source = canopy != null ? canopy.GetComponent<SpriteRenderer>() : null;
+            var component = course.GetComponent<PlatformerParallax>();
+            if (source == null || source.sprite == null || component == null)
+                throw new InvalidOperationException("The existing canopy or parallax component is missing.");
+            var serialized = new SerializedObject(component);
+            var layers = serialized.FindProperty("_layers");
+            float width = source.sprite.bounds.size.x * canopy.localScale.x;
+            for (int i = 0; i < 3; i++)
+            {
+                var tile = Scenery(i == 0 ? "Midground Foliage" : "Midground Foliage Extension " + i,
+                    course.transform, source.sprite, new Vector3(i * width, 6.5f, 0f),
+                    new Vector3(canopy.localScale.x, .6f, canopy.localScale.z), -5);
+                var renderer = tile.GetComponent<SpriteRenderer>();
+                renderer.flipX = i % 2 != 0;
+                renderer.color = new Color(.78f, .88f, .82f, 1f);
+                layers.InsertArrayElementAtIndex(layers.arraySize);
+                var entry = layers.GetArrayElementAtIndex(layers.arraySize - 1);
+                entry.FindPropertyRelative("Transform").objectReferenceValue = tile;
+                entry.FindPropertyRelative("Factor").vector2Value = new Vector2(.55f, .3f);
+            }
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         [MenuItem("Tools/Aevareth/Author Verdant Course Prefab")]
         public static void Author()
         {
@@ -94,6 +140,7 @@ namespace Aevareth.Editor
                 CreateStoryPoints(course, body, ground);
                 CreateFeedback(course);
                 CreateNavigation(course);
+                CreateMidgroundParallax(course);
                 course.SetActive(true);
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
                     throw new InvalidOperationException("The Verdant course prefab could not be saved.");

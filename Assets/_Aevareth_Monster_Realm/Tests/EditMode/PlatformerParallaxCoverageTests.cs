@@ -10,6 +10,29 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerParallaxCoverageTests
     {
         [Test]
+        public void VerdantPrefabHasThreeAuthoredDepthsUsingExistingScenery()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var parallax = new SerializedObject(prefab.GetComponent<PlatformerParallax>());
+            var layers = parallax.FindProperty("_layers");
+            var groups = new[] { "Distant Valley", "Midground Foliage", "Forest Canopy" };
+            var factors = new[] { .8f, .55f, .3f };
+            for (int group = 0; group < groups.Length; group++)
+            {
+                var entries = Enumerable.Range(0, layers.arraySize).Select(i => layers.GetArrayElementAtIndex(i))
+                    .Where(p => ((Transform)p.FindPropertyRelative("Transform").objectReferenceValue).name.StartsWith(groups[group])).ToArray();
+                Assert.That(entries.Length, Is.GreaterThanOrEqualTo(3), groups[group]);
+                foreach (var entry in entries)
+                    Assert.That(entry.FindPropertyRelative("Factor").vector2Value.x, Is.EqualTo(factors[group]).Within(.001f));
+            }
+            var mid = prefab.transform.Find("Midground Foliage").GetComponent<SpriteRenderer>();
+            Assert.That(mid.sprite, Is.EqualTo(prefab.transform.Find("Forest Canopy").GetComponent<SpriteRenderer>().sprite));
+            Assert.That(mid.sortingOrder, Is.GreaterThan(prefab.transform.Find("Distant Valley").GetComponent<SpriteRenderer>().sortingOrder));
+            Assert.That(mid.sortingOrder, Is.LessThan(prefab.transform.Find("Forest Canopy").GetComponent<SpriteRenderer>().sortingOrder));
+        }
+
+        [Test]
         public void VerdantPrefabCoversThePortraitViewportThroughoutTheCourse()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -29,7 +52,7 @@ namespace Aevareth.Tests.EditMode
                     float x = position.x;
                     camera.position = new Vector3(x, position.y, camera.position.z);
                     Invoke(parallax, "LateUpdate");
-                    foreach (string name in new[] { "Distant Valley", "Forest Canopy" })
+                    foreach (string name in new[] { "Distant Valley", "Midground Foliage", "Forest Canopy" })
                     {
                         var tiles = renderers.Where(r => r.name.StartsWith(name)).OrderBy(r => r.bounds.center.x).ToArray();
                         Assert.That(tiles.Length, Is.GreaterThanOrEqualTo(3), name);
