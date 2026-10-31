@@ -160,7 +160,7 @@ MonoBehaviour:
     Effect: 0
     Percent: 50
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: b0b4e25449d9f5247a2fbb771bccd4a4, type: 3}
+    Icon: {fileID: 21300000, guid: bd08f0c782b24e02b1bc1a97ce95d797, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: empower-elixir
@@ -170,7 +170,7 @@ MonoBehaviour:
     Effect: 2
     Percent: 30
     DurationTurns: 5
-    Icon: {fileID: 21300000, guid: 1fc3ed34a05d23d4fae31b1dfa11131d, type: 3}
+    Icon: {fileID: 21300000, guid: 040e423de95f4ccca4dab92f4de56e97, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: weakening-flask
@@ -180,7 +180,7 @@ MonoBehaviour:
     Effect: 3
     Percent: 25
     DurationTurns: 5
-    Icon: {fileID: 21300000, guid: 818e9c59abcf6254aba69323c2101d48, type: 3}
+    Icon: {fileID: 21300000, guid: 12d629bb62294eebab5412d9f6c6c305, type: 3}
     IsPrism: 0
     PrismElement: 0
   _monsterPrice: 250
