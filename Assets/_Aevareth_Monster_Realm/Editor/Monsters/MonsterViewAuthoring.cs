@@ -169,6 +169,57 @@ namespace Aevareth.Editor
             finally {for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
         }
 
+        /// <summary>Capture the saved Home and shared monster views with an isolated three-monster fixture.</summary>
+        public static void RenderHomeAndMonsterViews()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string sessionToken=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if(string.IsNullOrWhiteSpace(sessionToken)||string.IsNullOrWhiteSpace(output)||
+               (Path.GetFullPath(output).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar)
+                   .StartsWith(Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("A scoped test session and preview output outside Assets are required.");
+            Directory.CreateDirectory(output);
+            string fixture=Path.Combine(output,"preview-profile.json");
+            if(File.Exists(fixture))throw new InvalidOperationException("Preview fixture already exists; use a new output directory.");
+            File.WriteAllText(fixture,"{\"version\":11,\"activeMonsterId\":\"leafkit\",\"capturedMonsterIds\":[\"aquafin\",\"flampio\"]}");
+            var previous=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(Root+"Home/Home.unity",OpenSceneMode.Single);
+                var canvas=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Canvas>()).Single();
+                var home=canvas.GetComponent<HomeScreen>();var hub=canvas.GetComponent<HomeHubScreen>();
+                var gallery=canvas.GetComponentInChildren<MonsterRestCollection>(true);
+                var view=canvas.GetComponentInChildren<MonsterCodexView>(true);
+                var catalog=AssetDatabase.FindAssets("t:MonsterDefinition").Select(AssetDatabase.GUIDToAssetPath)
+                    .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(monster=>monster!=null).ToArray();
+                var session=new WorldSession(fixture);var active=catalog.Single(monster=>monster.Id=="leafkit");
+                if(home==null||hub==null||gallery==null||view==null||canvas.worldCamera==null||
+                   session.GetOwnedMonsters("leafkit",catalog).Count!=3)
+                    throw new InvalidOperationException("The saved Home presentation or three-monster fixture is incomplete.");
+                var homeData=new SerializedObject(home);
+                ((Image)homeData.FindProperty("_starterPortrait").objectReferenceValue).sprite=active.Front;
+                ((Text)homeData.FindProperty("_starterName").objectReferenceValue).text=active.DisplayName;
+                hub.RefreshParty(session,active);gallery.Bind(session,"leafkit",catalog);hub.ShowHome();
+                var scroll=(ScrollRect)new SerializedObject(gallery).FindProperty("_scroll").objectReferenceValue;
+                Action<float,string> renderHome=(position,name)=>StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,
+                    Path.Combine(output,name),()=>{hub.ApplyLayout();Canvas.ForceUpdateCanvases();scroll.horizontalNormalizedPosition=position;});
+                renderHome(0,"home-collection-start.png");renderHome(1,"home-collection-end.png");
+                if(!view.OpenDetail(session,"leafkit","leafkit",null))
+                    throw new InvalidOperationException("The saved monster view could not be opened.");
+                var showTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                if(showTab==null)throw new InvalidOperationException("The monster view tabs are unavailable.");
+                string[] names={"overview","skills","growth"};
+                for(int i=0;i<names.Length;i++)
+                {
+                    showTab.Invoke(view,new object[]{i});
+                    StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-"+names[i]+".png"),view.ApplyLayout);
+                }
+                view.Close();
+            }
+            finally{StartupSceneBuilder.RestoreScenes(previous);}
+        }
+
         public static void RenderElementMatchupsPreview()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
