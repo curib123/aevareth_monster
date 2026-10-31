@@ -44,7 +44,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(image.raycastTarget,Is.False,continent.name);
                 Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(continent),Is.Not.Null,continent.name);
             }
-            Assert.That(_atlas.GetComponentsInChildren<UnityEngine.UI.Image>(true).Any(i=>i.gameObject.activeSelf && i.sprite!=null && i.sprite.name=="realm-atlas-v1"), Is.False);
+            Assert.That(_atlas.Scroll.content.Find("Painted Medieval World Atlas"), Is.Null,
+                "The retired static painting should not remain in the saved Atlas.");
             Assert.That(_atlas.GetComponentInParent<PortraitFrame>(), Is.Not.Null, "The atlas must retain the portrait composition even on a wide display.");
         }
         [Test] public void LockedRealmUsesABlackTerrainSilhouette()

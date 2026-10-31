@@ -19,6 +19,8 @@ namespace Aevareth.Editor
         private const string Art = Root + "/Art/Worlds/Atlas/Continents";
         private const string Prefabs = Root + "/Prefabs/UI/AtlasContinents";
         private const string LayerName = "Atlas Continent Artwork";
+        private const string LegacyName = "Painted Medieval World Atlas";
+        private const string LegacyArt = Root + "/Art/Worlds/Atlas/realm-atlas-v1.png";
 
         [MenuItem("Tools/Aevareth/Project/Author Modular Atlas Background")]
         public static void Author()
@@ -36,6 +38,56 @@ namespace Aevareth.Editor
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Atlas continent layer.");
             }
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Remove Retired Atlas Painting")]
+        public static void RemoveRetiredPainting()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                if (view.Scroll == null || view.Scroll.content == null) throw new InvalidOperationException("The existing Atlas scroll content is required.");
+                if (!RemoveLegacyPainting(view.Scroll.content, view.GetComponentsInChildren<WorldSelectionNodeView>(true))) return;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save removal of the retired Atlas painting.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        internal static bool RemoveLegacyPainting(RectTransform content, WorldSelectionNodeView[] nodes)
+        {
+            var candidates = content.Cast<Transform>().Where(child => child.name == LegacyName).ToArray();
+            if (candidates.Length == 0) return false;
+            if (candidates.Length != 1) throw new InvalidOperationException("The retired Atlas painting is ambiguous.");
+            var old = candidates[0];
+            var oldImage = old.GetComponent<Image>();
+            if (old.gameObject.activeSelf || old.childCount != 0 || oldImage == null || oldImage.sprite == null ||
+                AssetDatabase.GetAssetPath(oldImage.sprite) != LegacyArt ||
+                old.GetComponents<Component>().Any(component => !(component is RectTransform) && !(component is CanvasRenderer) && !(component is Image)))
+                throw new InvalidOperationException("The retired painting no longer matches the disabled legacy image.");
+            var layer = content.Find(LayerName);
+            if (layer == null || !layer.gameObject.activeSelf || nodes == null || nodes.Length == 0 || nodes.Any(node => node == null || node.Map == null))
+                throw new InvalidOperationException("The complete authored continent layer and Atlas markers are required.");
+            var ocean = layer.Find("Atlas Ocean")?.GetComponent<Image>();
+            if (ocean == null || !ocean.gameObject.activeSelf || !ocean.enabled || ocean.sprite == null)
+                throw new InvalidOperationException("The authored Atlas ocean is missing.");
+            var continents = layer.GetComponentsInChildren<AtlasContinent>(true);
+            foreach (var node in nodes)
+            {
+                var matches = continents.Where(continent => continent.Map == node.Map).ToArray();
+                if (matches.Length != 1) throw new InvalidOperationException("The Atlas needs one authored continent for " + node.Map.Id + ".");
+                var continent = matches[0];
+                var image = new SerializedObject(continent).FindProperty("_artwork").objectReferenceValue as Image;
+                if (!continent.gameObject.activeSelf || image == null || !image.enabled || !image.gameObject.activeSelf || image.sprite == null ||
+                    !image.transform.IsChildOf(continent.transform))
+                    throw new InvalidOperationException("The authored continent artwork is missing for " + node.Map.Id + ".");
+            }
+            Object.DestroyImmediate(old.gameObject);
+            return true;
         }
 
         internal static void AuthorLayer(RectTransform content, WorldSelectionNodeView[] nodes)
@@ -66,7 +118,7 @@ namespace Aevareth.Editor
                 var rect = (RectTransform)instance.transform;
                 AdventureUiBuilder.Place(rect, nodes[i].Position.x, nodes[i].Position.y, 670f, 510f);
             }
-            var oldPainting = content.Find("Painted Medieval World Atlas");
+            var oldPainting = content.Find(LegacyName);
             if (oldPainting != null) oldPainting.gameObject.SetActive(false);
         }
 
