@@ -9,12 +9,6 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class BattleSkillCardView : MonoBehaviour
     {
-        private static readonly Color Ivory = new Color(0.97f, 0.95f, 0.89f);
-        private static readonly Color Quiet = new Color(0.78f, 0.81f, 0.80f);
-        private static readonly Color Gold = new Color(0.91f, 0.79f, 0.53f);
-        private static readonly Color Advantage = new Color(0.64f, 0.91f, 0.72f);
-        private static readonly Color Resisted = new Color(0.96f, 0.73f, 0.58f);
-
         [SerializeField] private Image _rune;
         [SerializeField] private Sprite[] _elementFrames = Array.Empty<Sprite>();
         [SerializeField] private Image _elementAccent;
@@ -24,12 +18,16 @@ namespace Aevareth.UI
         [SerializeField] private Text _effect;
         [SerializeField] private Text _affinity;
         [SerializeField] private Text _availability;
+        [SerializeField] private Image _effectivenessIcon;
+        [SerializeField] private Sprite _advantageIcon;
+        [SerializeField] private Sprite _neutralIcon;
+        [SerializeField] private Sprite _disadvantageIcon;
 
         public void Refresh(BattleState battle,int slot,BattleSkillPresentationCatalog catalog,bool selecting)
         {
             bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
             var shared=SkillCardPanel.Attach(GetComponent<Button>());
-            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;return;}
+            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;if(_effectivenessIcon!=null)_effectivenessIcon.enabled=false;return;}
             BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot),cooldown=battle.GetSkillCooldown(slot);
             string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":cooldown>0?"Cooldown · "+cooldown+" turns":"Ready";
             shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true,true);
@@ -38,7 +36,16 @@ namespace Aevareth.UI
             if(_rune!=null){_rune.sprite=SkillArtworkView.Resolve(skill);_rune.enabled=false;}
             if(_name!=null)_name.text=skill.DisplayName;
             if(_cost!=null)_cost.text=uses+"/"+skill.MaxUses;
+            UpdateEffectiveness(skill.Element,battle.EnemyElement);
             BattleHudStyle.ApplyCard(GetComponent<Button>(),skill);
+        }
+
+        public void UpdateEffectiveness(MapElement attacker,MapElement defender)
+        {
+            if(_effectivenessIcon==null)return;
+            int percent=Elements.EffectivenessPercent(attacker,defender);
+            _effectivenessIcon.sprite=percent>100?_advantageIcon:percent<100?_disadvantageIcon:_neutralIcon;
+            _effectivenessIcon.enabled=_effectivenessIcon.sprite!=null;
         }
 
         public static string EffectHint(BattleSkill skill, int normalHitDamage, int maximumHp)
@@ -79,7 +86,8 @@ namespace Aevareth.UI
             if (skill.Kind == SkillKind.Buff) return "SELF SUPPORT";
             if (skill.Kind == SkillKind.Shield) return "SELF SHIELD";
             int effectiveness = Elements.EffectivenessPercent(skill.Element, defender);
-            return effectiveness > 100 ? "ADVANTAGE +25%" : effectiveness < 100 ? "RESISTED −25%" : "NEUTRAL";
+            return effectiveness > 100 ? "ADVANTAGE +" + (effectiveness-100) + "%" :
+                effectiveness < 100 ? "RESISTED −" + (100-effectiveness) + "%" : "NEUTRAL";
         }
 
         public static string AvailabilityHint(BattleState battle, int slot, bool selecting = false)
@@ -93,11 +101,5 @@ namespace Aevareth.UI
             return reason.Length == 0 ? "Ready" : reason;
         }
 
-        private static void Set(Text target, string text, Color color)
-        {
-            if (target == null) return;
-            target.text = text;
-            target.color = color;
-        }
     }
 }

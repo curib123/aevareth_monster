@@ -1148,6 +1148,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(state.Skills[index].Role.ToString()));
                 Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo(state.GetSkillUses(index)+" / "+state.Skills[index].MaxUses+" uses"));
                 Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.False);Assert.That(card.Icon.enabled,Is.True);
+                AssertBattleEffectivenessIcon(card, state, index);
             }
             int damage = state.PreviewSkillDamage(1);
             yield return Click(FindButton("BattleMoveButton1"));
@@ -1176,6 +1177,22 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CaptureRenderedGraphic(effect).Vertices, Is.Empty, "Completed effects must clear.");
             Assert.That(state.GetSkillUses(1), Is.EqualTo(state.Skills[1].MaxUses-1), "One click spends one use.");
             Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses(starter,state.Skills[1]),Is.EqualTo(state.GetSkillUses(1)));
+            for (int index = 0; index < 4; index++)
+                AssertBattleEffectivenessIcon(FindButton("BattleMoveButton" + index).GetComponent<SkillCardPanel>(), state, index);
+        }
+
+        private static void AssertBattleEffectivenessIcon(SkillCardPanel card, BattleState state, int index)
+        {
+            var socket = card.transform.Find("Effectiveness Indicator");
+            Assert.That(socket, Is.Not.Null, card.name);
+            var image = socket.GetComponent<Image>();
+            Assert.That(image, Is.Not.Null, card.name);
+            Assert.That(image.isActiveAndEnabled, Is.True, card.name);
+            Assert.That(image.raycastTarget, Is.False, card.name);
+            int percent = Elements.EffectivenessPercent(state.Skills[index].Element, state.EnemyElement);
+            string expected = percent > 100 ? "effectiveness_advantage" : percent < 100 ? "effectiveness_disadvantage" : "effectiveness_neutral";
+            Assert.That(image.sprite, Is.Not.Null, card.name);
+            Assert.That(image.sprite.name, Is.EqualTo(expected), card.name);
         }
 
         [UnityTest]

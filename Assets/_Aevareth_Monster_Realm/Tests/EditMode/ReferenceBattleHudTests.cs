@@ -121,6 +121,19 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(rect.sizeDelta.x, Is.EqualTo(((RectTransform)cards[0].transform).sizeDelta.x).Within(.01f));
                     AssertInside(content, rect);
                     Assert.That(cards[i].transform.Find("Skill Rune").GetComponent<Image>().preserveAspect, Is.True);
+                    var indicator = cards[i].transform.Find("Effectiveness Indicator") as RectTransform;
+                    Assert.That(indicator, Is.Not.Null);
+                    AssertInside(content, indicator);
+                    Rect indicatorBounds = Bounds(content, indicator);
+                    foreach (string labelName in new[] { "Skill Title", "Skill Uses", "Skill State" })
+                    {
+                        var label = cards[i].GetComponentsInChildren<Text>(true).Single(t => t.name == labelName);
+                        Assert.That(indicatorBounds.Overlaps(Bounds(content, label.rectTransform)), Is.False, labelName);
+                    }
+                    var art = (RectTransform)cards[i].GetComponentInChildren<SkillArtworkView>(true).transform;
+                    var role = cards[i].GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
+                    Assert.That(indicatorBounds.Overlaps(Bounds(content, art)), Is.False, "artwork");
+                    Assert.That(indicatorBounds.Overlaps(Bounds(content, role)), Is.False, "role icon");
                 }
                 AssertInside(content, (RectTransform)content.Find("BattleCaptureButton"));
                 AssertInside(content, (RectTransform)content.Find("BattleRetreatButton"));

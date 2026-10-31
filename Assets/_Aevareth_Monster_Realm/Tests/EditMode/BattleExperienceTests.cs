@@ -31,10 +31,58 @@ namespace Aevareth.Tests.EditMode
             BattleSkill land = BattleSkills.ForElement(MapElement.Grass)[0];
             BattleState battle = Battle(new[] { water, land }, MapElement.Fire);
             Assert.That(battle.PlayerElement, Is.EqualTo(MapElement.Grass));
-            Assert.That(BattleSkillCardView.AffinityHint(water, battle.EnemyElement), Does.Contain("ADVANTAGE"));
-            Assert.That(BattleSkillCardView.AffinityHint(land, battle.EnemyElement), Does.Contain("RESISTED"));
+            Assert.That(BattleSkillCardView.AffinityHint(water, battle.EnemyElement), Does.Contain("RESISTED"));
+            Assert.That(BattleSkillCardView.AffinityHint(land, battle.EnemyElement), Does.Contain("ADVANTAGE +50%"));
             Assert.That(BattleSkillCardView.EffectHint(water, battle.PreviewSkillDamage(0), battle.PlayerMaxHp),
                 Does.Contain("normal hit"));
+        }
+
+        [Test]
+        public void AuthoredEffectivenessIconsTrackEveryMatchupAndBattleReconfiguration()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                var panel = InScene<BattleSkillPanel>(scene).Single();
+                var cards = panel.GetComponentsInChildren<BattleSkillCardView>(true).OrderBy(card => card.name).ToArray();
+                Assert.That(cards, Has.Length.EqualTo(4));
+                foreach (var card in cards)
+                {
+                    var data = new SerializedObject(card);
+                    var icon = data.FindProperty("_effectivenessIcon").objectReferenceValue as Image;
+                    var advantage = data.FindProperty("_advantageIcon").objectReferenceValue as Sprite;
+                    var neutral = data.FindProperty("_neutralIcon").objectReferenceValue as Sprite;
+                    var disadvantage = data.FindProperty("_disadvantageIcon").objectReferenceValue as Sprite;
+                    Assert.That(icon, Is.Not.Null); Assert.That(advantage, Is.Not.Null);
+                    Assert.That(neutral, Is.Not.Null); Assert.That(disadvantage, Is.Not.Null);
+                    Assert.That(new[] { advantage, neutral, disadvantage }.Distinct().Count(), Is.EqualTo(3));
+                    Assert.That(icon.raycastTarget, Is.False);
+                    var role = card.GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
+                    var title = card.GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill Title").rectTransform;
+                    Assert.That(icon.rectTransform.anchorMin.y, Is.GreaterThanOrEqualTo(role.anchorMax.y));
+                    Assert.That(icon.rectTransform.anchorMin.x, Is.GreaterThan(title.anchorMax.x));
+                    foreach (var attacker in Elements.All)
+                    foreach (var defender in Elements.All)
+                    {
+                        card.UpdateEffectiveness(attacker, defender);
+                        int percent = Elements.EffectivenessPercent(attacker, defender);
+                        Assert.That(icon.sprite, Is.SameAs(percent > 100 ? advantage : percent < 100 ? disadvantage : neutral), attacker + " / " + defender);
+                        Assert.That(icon.enabled, Is.True);
+                    }
+                }
+                var first = Battle(new[] { BattleSkills.ForElement(MapElement.Grass)[0] }, MapElement.Fire);
+                panel.Configure(first, null, null);
+                var firstIcon = (Image)new SerializedObject(cards[0]).FindProperty("_effectivenessIcon").objectReferenceValue;
+                Assert.That(firstIcon.sprite.name, Is.EqualTo("effectiveness_advantage"));
+                Assert.That(((Image)new SerializedObject(cards[1]).FindProperty("_effectivenessIcon").objectReferenceValue).enabled, Is.False);
+                var second = Battle(new[] { BattleSkills.ForElement(MapElement.Water)[0] }, MapElement.Fire);
+                panel.Configure(second, null, null);
+                Assert.That(firstIcon.sprite.name, Is.EqualTo("effectiveness_disadvantage"));
+                var third = Battle(new[] { BattleSkills.ForElement(MapElement.Fire)[2] }, MapElement.Fire);
+                panel.Configure(third, null, null);
+                Assert.That(firstIcon.sprite.name, Is.EqualTo("effectiveness_neutral"));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]

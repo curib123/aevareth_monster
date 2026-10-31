@@ -126,7 +126,6 @@ namespace Aevareth.UI
                 _moveLabels[i].text = skill.DisplayName + "\n" + Elements.DisplayName(skill.Element) + " · " +
                     _battle.GetSkillUses(i) + "/" + skill.MaxUses + " uses · " + skill.Kind + "\n" +
                     BattleSkillCardView.EffectHint(skill, _battle.PreviewSkillDamage(i), _battle.PlayerMaxHp) + "\n" +
-                    BattleSkillCardView.AffinityHint(skill, _battle.EnemyElement) + " · " +
                     BattleSkillCardView.AvailabilityHint(_battle, i, _selecting);
             }
             SetText(_hint, affordable ? "Uses carry between battles. Rest at Home or camp to refill."
