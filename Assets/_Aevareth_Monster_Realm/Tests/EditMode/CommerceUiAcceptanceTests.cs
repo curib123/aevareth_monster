@@ -39,6 +39,31 @@ namespace Aevareth.Tests.EditMode
             _viewRoot=new GameObject("Native Inventory Test",typeof(RectTransform));((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(941,1672);
             _view=_viewRoot.AddComponent<InventoryShopView>();_view.Author(_theme);_view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);return _view;
         }
+        [Test] public void ShopTabsRestoreAuthoredIdleAppearanceAndUseConfiguredSelectedStyle()
+        {
+            _viewRoot=new GameObject("Styled shop",typeof(RectTransform));((RectTransform)_viewRoot.transform).sizeDelta=new Vector2(941,1672);
+            _view=_viewRoot.AddComponent<InventoryShopView>();_view.Author(_theme);
+            var tabs=_viewRoot.GetComponentsInChildren<Button>(true);
+            var items=tabs.Single(button=>button.name=="Shop Items Tab");var monsters=tabs.Single(button=>button.name=="Shop Monsters Tab");
+            var texture=new Texture2D(2,2);var idleSprite=Sprite.Create(texture,new Rect(0,0,2,2),Vector2.one*.5f);
+            var selectedSprite=Sprite.Create(texture,new Rect(0,0,2,2),Vector2.one*.5f);
+            try
+            {
+                var idleColor=new Color(.18f,.27f,.32f);var selectedColor=new Color(.84f,.73f,.52f);
+                foreach(var tab in new[]{items,monsters}){tab.image.sprite=idleSprite;tab.image.pixelsPerUnitMultiplier=2f;tab.GetComponentInChildren<Text>().color=idleColor;}
+                var serialized=new SerializedObject(_view);serialized.FindProperty("_selectedTabSprite").objectReferenceValue=selectedSprite;
+                serialized.FindProperty("_selectedTabPixelsPerUnit").floatValue=4f;serialized.FindProperty("_selectedTabTextColor").colorValue=selectedColor;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                _view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);_view.ShowShop(true);
+                Assert.That(items.image.sprite,Is.SameAs(selectedSprite));Assert.That(items.image.pixelsPerUnitMultiplier,Is.EqualTo(4f));
+                Assert.That(items.GetComponentInChildren<Text>().color,Is.EqualTo(selectedColor));
+                _view.ShowMonsters(true);
+                Assert.That(items.image.sprite,Is.SameAs(idleSprite));Assert.That(items.image.pixelsPerUnitMultiplier,Is.EqualTo(2f));
+                Assert.That(items.GetComponentInChildren<Text>().color,Is.EqualTo(idleColor));Assert.That(monsters.image.sprite,Is.SameAs(selectedSprite));
+                _view.ShowMonsters(false);Assert.That(monsters.image.sprite,Is.SameAs(idleSprite));Assert.That(items.image.sprite,Is.SameAs(selectedSprite));
+            }
+            finally{Object.DestroyImmediate(idleSprite);Object.DestroyImmediate(selectedSprite);Object.DestroyImmediate(texture);}
+        }
         [TestCase(false)][TestCase(true)] public void CloseMedallionRetainsExistingActionAfterRepeatedStyling(bool submit)
         {
             _viewRoot=new GameObject("Close Control Test",typeof(RectTransform));

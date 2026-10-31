@@ -21,6 +21,10 @@ namespace Aevareth.UI
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private Text _title, _status;
         [SerializeField] private Button _switch, _itemsTab, _monstersTab;
+        [SerializeField] private Sprite _selectedTabSprite;
+        [SerializeField] private float _selectedTabPixelsPerUnit=5f;
+        [SerializeField] private Color _selectedTabTextColor=new Color(.96f,.89f,.68f);
+        [SerializeField] private bool _showSelectedTabFrame;
         [SerializeField] private Button _productTemplate, _targetTemplate;
         [SerializeField] private RectTransform _detailTemplate;
         [SerializeField] private Text _empty;
@@ -33,6 +37,15 @@ namespace Aevareth.UI
         private int _quantity=1, _lastActionFrame=-1;
         private const float ProductHeight=286, ProductGap=18;
         private bool _shop, _monsterTab, _confirmation, _targets;
+        private TabAppearance _itemsIdle, _monstersIdle;
+        private bool _tabAppearanceCaptured;
+        private struct TabAppearance
+        {
+            public Sprite Sprite;
+            public float PixelsPerUnit;
+            public Color TextColor;
+            public bool FrameVisible;
+        }
         public bool IsShop => _shop;
         public int Quantity => _quantity;
         public ScrollRect ListScroll => _scroll;
@@ -127,7 +140,24 @@ namespace Aevareth.UI
             _scroll.StopMovement();_scroll.verticalNormalizedPosition=1;CommerceUi.Navigate(transform);
         }
         private void StyleShopTab(Button button,bool selected)
-        {var image=button.image;image.sprite=selected?_theme.Primary:_theme.Paper;image.overrideSprite=null;image.pixelsPerUnitMultiplier=selected?5:3;var frame=button.transform.Find("Gilded Frame");if(frame!=null)frame.gameObject.SetActive(!selected);button.GetComponentInChildren<Text>().color=selected?new Color(.96f,.89f,.68f):CommerceUi.Ink;}
+        {
+            if(!_tabAppearanceCaptured)
+            {
+                _itemsIdle=CaptureTabAppearance(_itemsTab);_monstersIdle=CaptureTabAppearance(_monstersTab);
+                _tabAppearanceCaptured=true;
+            }
+            var idle=button==_itemsTab?_itemsIdle:_monstersIdle;
+            var image=button.image;image.sprite=selected?(_selectedTabSprite!=null?_selectedTabSprite:_theme.Primary):idle.Sprite;
+            image.overrideSprite=null;image.pixelsPerUnitMultiplier=selected?_selectedTabPixelsPerUnit:idle.PixelsPerUnit;
+            var frame=button.transform.Find("Gilded Frame");if(frame!=null)frame.gameObject.SetActive(selected?_showSelectedTabFrame:idle.FrameVisible);
+            button.GetComponentInChildren<Text>().color=selected?_selectedTabTextColor:idle.TextColor;
+        }
+        private static TabAppearance CaptureTabAppearance(Button button)
+        {
+            var image=button.image;var frame=button.transform.Find("Gilded Frame");
+            return new TabAppearance{Sprite=image.sprite,PixelsPerUnit=image.pixelsPerUnitMultiplier,
+                TextColor=button.GetComponentInChildren<Text>().color,FrameVisible=frame!=null&&frame.gameObject.activeSelf};
+        }
         private Button Product(string name,int index,float width,float height,float gap,Action action)
         {
             // Stable authored catalog identities bound the pool and retain each card's designer styling.
