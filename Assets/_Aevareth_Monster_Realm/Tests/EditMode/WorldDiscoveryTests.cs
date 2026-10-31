@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -63,6 +64,32 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.CompleteNode(water, water.Nodes[1]), Is.True);
             Assert.That(session.IsWorldUnlocked(fire), Is.True);
             Assert.That(new WorldSession(_savePath).IsWorldUnlocked(fire), Is.True);
+        }
+
+        [Test]
+        public void ModernWorldCompletionRequiresTheEntireAuthoredChapterAfterGuardianVictory()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
+            var verdant = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "verdant-reach.asset");
+            var tideglass = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "tideglass-coast.asset");
+            var chapter = RealmAdventureCatalog.Load().Chapters.Single(c => c.MapId == verdant.Id);
+            void SaveWithFlags(IEnumerable<string> flags)
+            {
+                string savedFlags = string.Join(",", flags.Select(f => "\"" + f + "\""));
+                File.WriteAllText(_savePath, "{\"version\":13,\"currentMapId\":\"verdant-reach\",\"completedNodes\":[\"verdant-reach/guardian\"],\"storyFlags\":[" + savedFlags + "]}");
+            }
+            SaveWithFlags(new[] { AdventureFlags.Initialized });
+            var incomplete = new WorldSession(_savePath);
+            Assert.That(incomplete.IsWorldCompleted(verdant), Is.False);
+            Assert.That(incomplete.IsWorldUnlocked(tideglass), Is.False);
+            Assert.That(incomplete.TryEnterWorld(tideglass), Is.False);
+            Assert.That(new WorldSession(_savePath).IsWorldUnlocked(tideglass), Is.False);
+
+            SaveWithFlags(new[] { AdventureFlags.Initialized }.Concat(chapter.MainActivityIds.Select(AdventureFlags.Done)));
+            var complete = new WorldSession(_savePath);
+            Assert.That(complete.IsWorldCompleted(verdant), Is.True);
+            Assert.That(complete.IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(new WorldSession(_savePath).IsWorldUnlocked(tideglass), Is.True);
         }
 
         [Test]

@@ -18,6 +18,20 @@ namespace Aevareth.Adventure
                         if(!IsAdventureComplete(id))return AdventureCatalog.FindActivity(id);
             return null;
         }
+        private bool HasCompletedWorldStory(string mapId)
+        {
+            // Existing victories remain valid for saves predating the expanded chapters.
+            if (!Progress.HasStoryFlag(AdventureFlags.Initialized) || PostgameRules.IsLegacy(Progress)) return true;
+            foreach (var chapter in AdventureCatalog?.Chapters ?? Array.Empty<RealmChapter>())
+            {
+                if (chapter == null || chapter.MapId != mapId) continue;
+                if (chapter.MainActivityIds == null || chapter.MainActivityIds.Length == 0) return false;
+                foreach (string id in chapter.MainActivityIds)
+                    if (!IsAdventureComplete(id)) return false;
+                return true;
+            }
+            return false;
+        }
         public bool PostgameUnlocked=>PostgameRules.MainAdventureComplete(Progress)&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
         public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;

@@ -446,12 +446,12 @@ namespace Aevareth.Adventure
             string adventureWorldReason=AdventureWorldLockedReason(map);if(adventureWorldReason.Length>0)return adventureWorldReason;
             string requiredNode = string.IsNullOrWhiteSpace(map.RequiredWorldNodeId)
                 ? "guardian" : map.RequiredWorldNodeId;
-            if (Progress.HasCompleted(map.RequiredWorldId, requiredNode))
+            if (Progress.HasCompleted(map.RequiredWorldId, requiredNode) && HasCompletedWorldStory(map.RequiredWorldId))
                 return string.Empty;
             string name = map.RequiredWorldId == "verdant-reach" ? "Verdant Reach" :
                 map.RequiredWorldId == "tideglass-coast" ? "Tideglass Coast" :
                 map.RequiredWorldId == "emberfall-peaks" ? "Emberfall Peaks" : map.RequiredWorldId;
-            return "Defeat the guardian of " + name + " to unlock this world.";
+            return "Complete the main story and defeat the guardian of " + name + " to unlock this world.";
         }
 
         public bool IsWorldCompleted(MapDefinition map)
@@ -459,7 +459,7 @@ namespace Aevareth.Adventure
             ValidateMap(map);
             if (map.Nodes != null)
                 foreach (MapNodeDefinition node in map.Nodes)
-                    if (node != null && node.Trigger == NodeTrigger.Boss && Progress.HasCompleted(map.Id, node.Id))
+                    if (node != null && node.Trigger == NodeTrigger.Boss && Progress.HasCompleted(map.Id, node.Id) && HasCompletedWorldStory(map.Id))
                         return true;
             return false;
         }
