@@ -46,9 +46,9 @@ MonoBehaviour:
   CaptureMaximum: 0.95
   FreePrismFloor: 3
   PrismPrice: 30
-  RepeatWildCoins: 8
-  RepeatTrainerCoins: 15
-  RepeatBossCoins: 25
+  RepeatWildCoins: 10
+  RepeatTrainerCoins: 18
+  RepeatBossCoins: 30
   EvolutionTwo: 10
   EvolutionThree: 20
   EvolutionFour: 40

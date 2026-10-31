@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using System.Collections.Generic;
 using Aevareth.Adventure;
@@ -43,9 +43,17 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(vital.gameObject.activeSelf, Is.True);
                 Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×2"));
                 Assert.That(greater.gameObject.activeSelf, Is.False);
+                panel.Show("Custom", "", new PlatformerRewardAmounts(5,
+                    new PlatformerRewardItem(ItemIds.EmpowerTonic, 2),
+                    new PlatformerRewardItem(ItemIds.Prism(MapElement.Grass), 3)));
+                var catalog = CommerceCatalog.Load();
+                Assert.That(vital.Find("Icon").GetComponent<Image>().sprite, Is.SameAs(catalog.FindItem(ItemIds.EmpowerTonic).Icon));
+                Assert.That(greater.Find("Icon").GetComponent<Image>().sprite, Is.SameAs(catalog.FindItem(ItemIds.Prism(MapElement.Grass)).Icon));
+                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("\u00d72"));
+                Assert.That(greater.Find("Amount").GetComponent<Text>().text, Is.EqualTo("\u00d73"));
                 panel.Show("Empty", "Treasure collected.", default);
                 Assert.That(vital.gameObject.activeSelf, Is.False);
-                Assert.That(panel.transform.Find("Reward Card/Rewards").gameObject.activeSelf, Is.True);
+                Assert.That(panel.transform.Find("Reward Card/Rewards").gameObject.activeSelf, Is.False);
             }
             finally { Object.Destroy(panel.gameObject); }
             yield return null;

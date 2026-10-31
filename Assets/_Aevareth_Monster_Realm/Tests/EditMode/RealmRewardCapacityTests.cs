@@ -44,6 +44,22 @@ namespace Aevareth.Tests.EditMode
             var reopened=new WorldSession(_path);Assert.That(reopened.Progress.HasCompleted(_map.Id,"guardian"),Is.True);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
             Assert.That(reopened.CompleteNode(_map,_map.Nodes[0]),Is.True,reopened.LastError);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
         }
+        [Test] public void CustomTreasurePersistsAndCannotBeReclaimedAfterReload()
+        {
+            Load("[]");
+            var node = _map.Nodes[0];
+            node.Trigger = NodeTrigger.Treasure;
+            node.RewardCoins = 25;
+            node.UseCustomTreasureRewards = true;
+            node.TreasureRewards = new[] { new ItemGrant { ItemId = ItemIds.EmpowerTonic, Count = 2 } };
+            Assert.That(_world.CompleteNode(_map, node), Is.True, _world.LastError);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(125));
+            Assert.That(reopened.Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(2));
+            Assert.That(reopened.CompleteNode(_map, node), Is.True, reopened.LastError);
+            Assert.That(new WorldSession(_path).Progress.Coins, Is.EqualTo(125));
+            Assert.That(new WorldSession(_path).Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(2));
+        }
         [Test] public void TreasureAtPotionCapacityCommitsWithoutDroppingExistingStack()
         {
             Load("[{\"itemId\":\"vital-draught\",\"count\":2147483647}]");_map.Nodes[0].Trigger=NodeTrigger.Treasure;_map.Nodes[0].RewardCoins=0;

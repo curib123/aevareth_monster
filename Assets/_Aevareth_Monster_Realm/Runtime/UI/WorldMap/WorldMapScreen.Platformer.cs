@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
@@ -233,23 +233,32 @@ namespace Aevareth.UI
             var before = _session.Progress;
             bool wasComplete = before.HasCompleted(_currentMap.Id, node.Id);
             int coins = before.Coins;
-            int vital = before.GetItemCount(ItemIds.VitalDraught);
-            int greater = before.GetItemCount(ItemIds.GreaterVitalDraught);
+            var grants = node.ChestItems ?? Array.Empty<ItemGrant>();
+            var previous = new int[grants.Length];
+            for (int i = 0; i < grants.Length; i++)
+                if (grants[i] != null) previous[i] = before.GetItemCount(grants[i].ItemId);
             if (!TryEnterPlatformerLocation(locationId) || !_session.Progress.HasCompleted(_currentMap.Id, node.Id))
                 return false;
             title = node.Title;
             collected = !wasComplete;
             if (!collected) return true;
             var after = _session.Progress;
-            amounts = new PlatformerRewardAmounts(Math.Max(0, after.Coins - coins),
-                Math.Max(0, after.GetItemCount(ItemIds.VitalDraught) - vital),
-                Math.Max(0, after.GetItemCount(ItemIds.GreaterVitalDraught) - greater));
+            var catalog = CommerceCatalog.Load();
+            var earned = new List<PlatformerRewardItem>();
             var lines = new List<string>();
-            if (after.Coins > coins) lines.Add("+" + (after.Coins - coins) + " coins");
-            if (after.GetItemCount(ItemIds.VitalDraught) > vital)
-                lines.Add("Vital Draught ×" + (after.GetItemCount(ItemIds.VitalDraught) - vital));
-            if (after.GetItemCount(ItemIds.GreaterVitalDraught) > greater)
-                lines.Add("Greater Vital Draught ×" + (after.GetItemCount(ItemIds.GreaterVitalDraught) - greater));
+            int coinDelta = Math.Max(0, after.Coins - coins);
+            if (coinDelta > 0) lines.Add("+" + coinDelta + " coins");
+            for (int i = 0; i < grants.Length; i++)
+            {
+                var grant = grants[i];
+                if (grant == null) continue;
+                int count = Math.Max(0, after.GetItemCount(grant.ItemId) - previous[i]);
+                if (count <= 0) continue;
+                earned.Add(new PlatformerRewardItem(grant.ItemId, count));
+                lines.Add((catalog?.FindItem(grant.ItemId)?.DisplayName ?? grant.ItemId) + " \u00d7" + count);
+            }
+            amounts = new PlatformerRewardAmounts(coinDelta, earned.Count > 0 ? earned[0] : default,
+                earned.Count > 1 ? earned[1] : default);
             rewards = lines.Count > 0 ? string.Join("\n", lines) : "Treasure collected.";
             return true;
         }

@@ -108,6 +108,56 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ConfiguredChestItemsAreGrantedOnceAndReportedFromInventory()
+        {
+            var node = _map.Nodes[1];
+            var enabled = typeof(MapNodeDefinition).GetField("UseCustomTreasureRewards");
+            var items = typeof(MapNodeDefinition).GetField("TreasureRewards");
+            Assert.That(enabled, Is.Not.Null, "Chest rewards should be editable on the map node.");
+            Assert.That(items, Is.Not.Null);
+            enabled.SetValue(node, true);
+            items.SetValue(node, new[] { new ItemGrant { ItemId = ItemIds.EmpowerTonic, Count = 2 }, new ItemGrant { ItemId = ItemIds.Prism(MapElement.Grass), Count = 3 } });
+            Assert.That(Collect("cache", out bool collected, out _, out string rewards), Is.True);
+            Assert.That(collected, Is.True);
+            Assert.That(_session.Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(2));
+            Assert.That(_session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(3));
+            Assert.That(_session.Progress.GetItemCount(ItemIds.VitalDraught), Is.Zero);
+            Assert.That(rewards, Does.Contain("Empower Tonic").And.Contain("Prism"));
+            Assert.That(Collect("cache", out collected, out _, out _), Is.True);
+            Assert.That(collected, Is.False);
+            Assert.That(_session.Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void InvalidConfiguredChestDoesNotCompleteOrGrantCoins()
+        {
+            var node = _map.Nodes[1];
+            var enabled = typeof(MapNodeDefinition).GetField("UseCustomTreasureRewards");
+            var items = typeof(MapNodeDefinition).GetField("TreasureRewards");
+            Assert.That(enabled, Is.Not.Null);
+            enabled.SetValue(node, true);
+            items.SetValue(node, new[] { new ItemGrant { ItemId = "missing-item", Count = 1 } });
+            Assert.That(_session.CompleteNode(_map, node), Is.False);
+            Assert.That(_session.Progress.HasCompleted(_map.Id, node.Id), Is.False);
+            Assert.That(_session.Progress.Coins, Is.Zero);
+        }
+
+        [Test]
+        public void CustomChestRejectsDuplicateItemsAndMoreThanTwoItemSlots()
+        {
+            var node = _map.Nodes[1];
+            node.UseCustomTreasureRewards = true;
+            node.TreasureRewards = new[] { new ItemGrant { ItemId = ItemIds.VitalDraught, Count = 1 },
+                new ItemGrant { ItemId = ItemIds.VitalDraught, Count = 2 } };
+            Assert.That(_session.CompleteNode(_map, node), Is.False);
+            node.TreasureRewards = new[] { new ItemGrant { ItemId = ItemIds.VitalDraught, Count = 1 },
+                new ItemGrant { ItemId = ItemIds.GreaterVitalDraught, Count = 1 },
+                new ItemGrant { ItemId = ItemIds.EmpowerTonic, Count = 1 } };
+            Assert.That(_session.CompleteNode(_map, node), Is.False);
+            Assert.That(_session.Progress.Coins, Is.Zero);
+        }
+
+        [Test]
         public void LockedTreasureCannotOpenOrChangeRewards()
         {
             Assert.That(Collect("locked", out bool collected, out _, out _), Is.False);

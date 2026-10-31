@@ -699,7 +699,13 @@ MonoBehaviour:
     NeighborNodeIds:
     - crossroads
     AllowReplay: 0
-    RewardCoins: 90
+    RewardCoins: 75
+    UseCustomTreasureRewards: 1
+    TreasureRewards:
+    - ItemId: vital-draught
+      Count: 1
+    - ItemId: greater-vital-draught
+      Count: 1
     EventId: verdant-reach/treasure-hollow
     QuestId: 
     RequiredStoryFlag: 

@@ -36,7 +36,7 @@ namespace Aevareth.Adventure
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
-        public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=8,RepeatTrainerCoins=15,RepeatBossCoins=25;
+        public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=10,RepeatTrainerCoins=18,RepeatBossCoins=30;
         public int EvolutionTwo=10,EvolutionThree=20,EvolutionFour=40,EvolutionFive=80;
         public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&

@@ -678,6 +678,13 @@ namespace Aevareth.Adventure
                 return false;
             }
 
+            if (node.Trigger == NodeTrigger.Treasure && !Progress.HasCompleted(map.Id, node.Id) &&
+                !node.HasValidTreasureRewards(CommerceCatalog.Load()))
+            {
+                LastError = "This chest has invalid reward configuration.";
+                return false;
+            }
+
             WorldProgress updated = Progress.Copy();
             updated.CurrentMapId = map.Id;
             NodeStoryPhase phase = GetActiveStoryPhase(map, node);

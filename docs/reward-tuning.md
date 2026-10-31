@@ -1,0 +1,15 @@
+﻿# Reward tuning
+
+Rewards are committed through the existing world progress transaction. A chest or other one-time node is paid once; changing its data does not pay it again to players who already completed it. Existing saves and item IDs remain in use.
+
+## Exploration chests
+
+Open `Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset` in the Unity Inspector and find the `treasure-hollow` node. `Reward Coins` sets its coins. Enable `Use Custom Treasure Rewards` and enter zero, one, or two distinct item IDs and positive counts under `Treasure Rewards`. The IDs and sprites come from `Resources/Aevareth/Commerce/CommerceCatalog.asset`. The authored panel has two item slots plus coins; invalid IDs, missing sprites, duplicate IDs, nonpositive counts, or more than two entries prevent a new claim until corrected. With the override off, existing maps retain the original one Vital Draught and one Greater Vital Draught bundle. No scene or prefab rebuild is needed to tune these values.
+
+The Verdant Foxfire Cache gives 75 coins, one Vital Draught, and one Greater Vital Draught. Their current shop prices are 20 and 45 coins respectively, so the bundle is worth 140 coins at shop prices. Previously it was worth 155. This makes the optional cache useful without providing as much immediate currency as before. Already collected caches stay collected.
+
+## Other rewards
+
+In `Resources/Aevareth/Adventure/GameBalance.asset`, `Repeat Wild Coins`, `Repeat Trainer Coins`, and `Repeat Boss Coins` control repeat battle payouts. They are now 10, 18, and 30 respectively (previously 8, 15, and 25). At the current 30-coin prism price, three repeat wild victories buy one prism. First victory coin amounts remain on each map node; battle and quest experience scaling is also in GameBalance. Adventure activity rewards are authored on their corresponding world story assets and use the existing activity transaction. Shop prices and item definitions are in CommerceCatalog.
+
+This is a starting economy tuning based on existing shop prices, not a measured full-campaign or device playtest. The authored platformer currently covers Verdant Reach; unfinished worlds remain unavailable. Guardian prism grants, the legacy lantern story bundle, and Codex milestone amounts still use existing fixed rules; changing those requires implementation work. The reward panel supports at most two distinct item types per chest unless its authored UI is extended.

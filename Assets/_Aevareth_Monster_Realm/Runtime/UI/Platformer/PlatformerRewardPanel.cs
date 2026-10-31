@@ -4,11 +4,22 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
+    public readonly struct PlatformerRewardItem
+    {
+        public readonly string ItemId;
+        public readonly int Count;
+        public PlatformerRewardItem(string itemId, int count) { ItemId = itemId; Count = count; }
+    }
+
     public readonly struct PlatformerRewardAmounts
     {
-        public readonly int Coins, VitalDraughts, GreaterVitalDraughts;
+        public readonly int Coins;
+        public readonly PlatformerRewardItem FirstItem, SecondItem;
         public PlatformerRewardAmounts(int coins, int vitalDraughts, int greaterVitalDraughts)
-        { Coins = coins; VitalDraughts = vitalDraughts; GreaterVitalDraughts = greaterVitalDraughts; }
+            : this(coins, new PlatformerRewardItem(Adventure.ItemIds.VitalDraught, vitalDraughts),
+                new PlatformerRewardItem(Adventure.ItemIds.GreaterVitalDraught, greaterVitalDraughts)) { }
+        public PlatformerRewardAmounts(int coins, PlatformerRewardItem firstItem, PlatformerRewardItem secondItem)
+        { Coins = coins; FirstItem = firstItem; SecondItem = secondItem; }
     }
 
     /// <summary>Binds saved treasure rewards to the authored course overlay.</summary>
@@ -22,6 +33,13 @@ namespace Aevareth.UI
             {
                 if (Root != null) Root.SetActive(amount > 0);
                 if (Amount != null) Amount.text = prefix + amount;
+            }
+            public void BindItem(PlatformerRewardItem reward, Adventure.CommerceCatalog catalog)
+            {
+                Bind(reward.Count, "\u00d7");
+                if (Root == null || reward.Count <= 0) return;
+                var icon = Root.transform.Find("Icon")?.GetComponent<Image>();
+                if (icon != null) icon.sprite = catalog?.FindItem(reward.ItemId)?.Icon;
             }
         }
 
@@ -44,11 +62,11 @@ namespace Aevareth.UI
             if (_title != null) _title.text = title;
             if (_rewards != null) _rewards.text = rewards;
             bool hasSlots = _coins?.Root != null && _vitalDraught?.Root != null && _greaterVitalDraught?.Root != null;
-            bool hasRewards = amounts.Coins > 0 || amounts.VitalDraughts > 0 || amounts.GreaterVitalDraughts > 0;
             _coins?.Bind(amounts.Coins, "+");
-            _vitalDraught?.Bind(amounts.VitalDraughts, "×");
-            _greaterVitalDraught?.Bind(amounts.GreaterVitalDraughts, "×");
-            if (_rewards != null) _rewards.gameObject.SetActive(!hasSlots || !hasRewards);
+            var catalog = Adventure.CommerceCatalog.Load();
+            _vitalDraught?.BindItem(amounts.FirstItem, catalog);
+            _greaterVitalDraught?.BindItem(amounts.SecondItem, catalog);
+            if (_rewards != null) _rewards.gameObject.SetActive(!hasSlots);
             gameObject.SetActive(true);
             if (_cardAnimator != null) _cardAnimator.Play("RewardAppear", 0, 0f);
         }
