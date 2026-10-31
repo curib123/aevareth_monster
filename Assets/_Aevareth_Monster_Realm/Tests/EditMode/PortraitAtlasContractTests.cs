@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -27,11 +28,23 @@ namespace Aevareth.Tests.EditMode
                 EditorSceneManager.RestoreSceneManagerSetup(_previous);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
-        [Test] public void LiteralWidePaintedAtlasPansInBothAxesInsideThePortraitFrame()
+        [Test] public void ModularAtlasPansInBothAxesInsideThePortraitFrame()
         {
             Assert.That(_atlas.Scroll.horizontal && _atlas.Scroll.vertical, Is.True);
             Assert.That(_atlas.Scroll.content.rect.width/_atlas.Scroll.content.rect.height, Is.EqualTo(2f).Within(.01));
-            Assert.That(_atlas.GetComponentsInChildren<UnityEngine.UI.Image>(true).Any(i=>i.sprite!=null && i.sprite.name=="realm-atlas-v1"), Is.True);
+            var continents=_atlas.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
+            var nodes=_atlas.GetComponentsInChildren<WorldSelectionNodeView>(true);
+            Assert.That(continents.Length,Is.EqualTo(10));
+            Assert.That(continents.Select(continent=>continent.Map),Is.EquivalentTo(nodes.Select(node=>node.Map)));
+            foreach(var continent in continents)
+            {
+                var image=new SerializedObject(continent).FindProperty("_artwork").objectReferenceValue as UnityEngine.UI.Image;
+                Assert.That(image,Is.Not.Null,continent.name);
+                Assert.That(image.sprite,Is.Not.Null,continent.name);
+                Assert.That(image.raycastTarget,Is.False,continent.name);
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(continent),Is.Not.Null,continent.name);
+            }
+            Assert.That(_atlas.GetComponentsInChildren<UnityEngine.UI.Image>(true).Any(i=>i.gameObject.activeSelf && i.sprite!=null && i.sprite.name=="realm-atlas-v1"), Is.False);
             Assert.That(_atlas.GetComponentInParent<PortraitFrame>(), Is.Not.Null, "The atlas must retain the portrait composition even on a wide display.");
         }
         [Test] public void LockedRealmUsesABlackTerrainSilhouette()
@@ -41,6 +54,21 @@ namespace Aevareth.Tests.EditMode
             _screen.PreviewWorldSelection(first);
             var locked=nodes.OrderBy(n=>n.Map.Element).Skip(1).First();
             Assert.That(locked.GetComponentInChildren<UnityEngine.UI.RawImage>(true).color, Is.EqualTo(Color.black));
+        }
+        [Test] public void ReauthoringKeepsDesignerContinentPlacementAndArtwork()
+        {
+            var continents=_atlas.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
+            Assert.That(continents.Length,Is.GreaterThan(1));
+            var rect=(RectTransform)continents[0].transform;
+            var image=(UnityEngine.UI.Image)new SerializedObject(continents[0]).FindProperty("_artwork").objectReferenceValue;
+            var replacement=(UnityEngine.UI.Image)new SerializedObject(continents[1]).FindProperty("_artwork").objectReferenceValue;
+            rect.anchoredPosition+=new Vector2(27,19); image.sprite=replacement.sprite;
+            Vector2 position=rect.anchoredPosition; Sprite sprite=image.sprite;
+            var author=System.Type.GetType("Aevareth.Editor.AtlasContinentAuthoring, Aevareth.Editor")
+                .GetMethod("AuthorLayer",BindingFlags.Static|BindingFlags.NonPublic);
+            author.Invoke(null,new object[]{_atlas.Scroll.content,_atlas.GetComponentsInChildren<WorldSelectionNodeView>(true)});
+            Assert.That(rect.anchoredPosition,Is.EqualTo(position));
+            Assert.That(image.sprite,Is.SameAs(sprite));
         }
         [Test] public void DefaultDesktopAndWebWindowsArePortrait()
         {

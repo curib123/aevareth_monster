@@ -36,6 +36,7 @@ namespace Aevareth.UI
         private WorldSession _session;
         private MapDefinition _current, _inspected;
         private bool _revealMonsters, _available = true, _walking;
+        private AtlasContinent[] _continents = Array.Empty<AtlasContinent>();
         private float _avatarTime;
         private Vector2 _lastLayoutSize;
 
@@ -154,6 +155,12 @@ namespace Aevareth.UI
             _session = session;
             _current = current;
             _revealMonsters = revealMonsters;
+            _continents = _worldScroll != null && _worldScroll.content != null
+                ? _worldScroll.content.GetComponentsInChildren<AtlasContinent>(true)
+                : Array.Empty<AtlasContinent>();
+            foreach (var continent in _continents)
+                if (continent != null) continent.SetUnlocked(continent.Map != null &&
+                    !string.IsNullOrWhiteSpace(continent.Map.Id) && IsUnlocked(continent.Map));
             if (_avatarPortrait != null) { _avatarPortrait.sprite = avatar; _avatarPortrait.enabled = avatar != null; }
             foreach (WorldSelectionNodeView node in _nodes)
             {
@@ -313,6 +320,11 @@ namespace Aevareth.UI
         }
 
         private bool IsUnlocked(MapDefinition map) => _session != null ? _session.IsWorldUnlocked(map) : map != null && string.IsNullOrWhiteSpace(map.RequiredWorldId);
+        internal void SetContinentUnlockProgress(MapDefinition map, float progress)
+        {
+            foreach (var continent in _continents)
+                if (continent != null && continent.Map == map) continent.SetUnlockProgress(progress);
+        }
         private string LockedReason(MapDefinition map)
         {
             if (_session != null) return _session.GetWorldLockedReason(map);

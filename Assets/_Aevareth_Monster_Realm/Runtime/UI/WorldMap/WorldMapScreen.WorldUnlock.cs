@@ -30,7 +30,8 @@ namespace Aevareth.UI
             _worldSelection.SetCinematic(true);
             _worldSelection.FocusRealm(target);
             _worldSelection.SetInteraction(false);
-            _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock);
+            _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock,
+                progress => _worldSelection.SetContinentUnlockProgress(target, progress));
         }
 
         private void ReturnFromWorldUnlock(bool acknowledged)

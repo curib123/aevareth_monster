@@ -19,16 +19,18 @@ namespace Aevareth.UI
         [SerializeField] private AudioSource _audio;
         [SerializeField] private AudioClip _chime;
         private Action<bool> _closed;
+        private Action<float> _continentProgress;
         private WorldSelectionNodeView _node;
         private float _elapsed;
         private bool _reducedMotion;
         public bool IsOpen => gameObject.activeInHierarchy && _closed != null;
         public float Progress => Mathf.Clamp01(_elapsed / 4.2f);
 
-        public void Begin(MapDefinition map, WorldSelectionNodeView node, Action<bool> closed)
+        public void Begin(MapDefinition map, WorldSelectionNodeView node, Action<bool> closed, Action<float> continentProgress = null)
         {
             Interrupt();
             _closed = closed;
+            _continentProgress = continentProgress;
             _node = node;
             _elapsed = 0;
             _reducedMotion = AevarethUiPreferences.ReducedMotion;
@@ -56,6 +58,8 @@ namespace Aevareth.UI
             if (_audio != null) _audio.Stop();
             if (_node != null) _node.RestoreAppearance();
             _node = null;
+            _continentProgress?.Invoke(1f);
+            _continentProgress = null;
             Action<bool> callback = _closed;
             _closed = null;
             callback?.Invoke(false);
@@ -67,6 +71,8 @@ namespace Aevareth.UI
             if (_closed == null) return;
             Action<bool> callback = _closed;
             _closed = null;
+            _continentProgress?.Invoke(1f);
+            _continentProgress = null;
             gameObject.SetActive(false);
             callback(acknowledged);
         }
@@ -84,6 +90,7 @@ namespace Aevareth.UI
             float light = _reducedMotion ? 1 : Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-.65f)/1.55f));
             if (_terrain != null) _terrain.color = Color.Lerp(Color.black,Color.white,light);
             if (_node != null) _node.SetUnlockProgress(light);
+            _continentProgress?.Invoke(light);
             if (_phase != null) _phase.text = elapsed < 1.25f && !_reducedMotion ? "THE ANCIENT SEAL AWAKENS" : "A NEW REALM IS OPEN";
             if (_runes != null) _runes.SetFrame(elapsed,light,_reducedMotion);
             if (_composition != null)

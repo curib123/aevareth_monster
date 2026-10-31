@@ -39,9 +39,6 @@ namespace Aevareth.Editor
             content.sizeDelta = new Vector2(3600,1800);
             content.localScale = Vector3.one * .75f;
             content.anchoredPosition = Vector2.zero;
-            Image painting = CreateImage("Painted Medieval World Atlas", content,
-                AssetDatabase.LoadAssetAtPath<Sprite>(AdventureUiBuilder.Root+"/Art/Worlds/Atlas/realm-atlas-v1.png"));
-            Stretch(painting.rectTransform); painting.raycastTarget=false;
             ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.viewport=viewport.rectTransform; scroll.content=content;
             scroll.horizontal=scroll.vertical=true;
@@ -57,6 +54,7 @@ namespace Aevareth.Editor
             var nodes = new WorldSelectionNodeView[maps.Length];
             for (int i = 0; i < maps.Length; i++)
                 nodes[i] = BuildWorldNode(content, maps[i], positions[i], i);
+            AtlasContinentAuthoring.AuthorLayer(content, nodes);
 
             RectTransform avatar = CreateRect("World Travel Avatar", content);
             AdventureUiBuilder.Place(avatar, positions[0].x + 96f, positions[0].y - 88f, 1, 1);

@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 38e11fc962dcc984b9c0ee8313373238
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4072507406277066511
+    second: venomfen-marsh_0
+  - first:
+      213: 7505410436069435936
+    second: venomfen-marsh_1
+  - first:
+      213: -8343076618325424265
+    second: venomfen-marsh_2
+  - first:
+      213: 8093222220904829533
+    second: venomfen-marsh_3
+  - first:
+      213: -100181846410302781
+    second: venomfen-marsh_4
+  - first:
+      213: 5108495899850061365
+    second: venomfen-marsh_5
+  - first:
+      213: 8102235379301601261
+    second: venomfen-marsh_6
+  - first:
+      213: -5440163964886307783
+    second: venomfen-marsh_7
+  - first:
+      213: 5414522607836152488
+    second: venomfen-marsh_8
+  - first:
+      213: -428159906247751815
+    second: venomfen-marsh_9
+  - first:
+      213: -1072111645817737783
+    second: venomfen-marsh_10
+  - first:
+      213: 7028826438440363118
+    second: venomfen-marsh_11
+  - first:
+      213: 7300650568293974860
+    second: venomfen-marsh_12
+  - first:
+      213: -727497013829290615
+    second: venomfen-marsh_13
+  - first:
+      213: 1404276149248026200
+    second: venomfen-marsh_14
+  - first:
+      213: -6048139069265873907
+    second: venomfen-marsh_15
+  - first:
+      213: -1737508270617957948
+    second: venomfen-marsh_16
+  - first:
+      213: 3901156787488685618
+    second: venomfen-marsh_17
+  - first:
+      213: -2262067383064665320
+    second: venomfen-marsh_18
+  - first:
+      213: -4932184425878042673
+    second: venomfen-marsh_19
+  - first:
+      213: -8047422378345455093
+    second: venomfen-marsh_20
+  - first:
+      213: 7629892487638653345
+    second: venomfen-marsh_21
+  - first:
+      213: -6626691656473561770
+    second: venomfen-marsh_22
+  - first:
+      213: -6033843292887905827
+    second: venomfen-marsh_23
+  - first:
+      213: -574653992449534580
+    second: venomfen-marsh_24
+  - first:
+      213: -8205942747675296220
+    second: venomfen-marsh_25
+  - first:
+      213: -4530490035773715738
+    second: venomfen-marsh_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: venomfen-marsh_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1529
+        height: 1017
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0fba40b8e3748830800000000000000
+      internalID: 4072507406277066511
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 980
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02aad67b603982860800000000000000
+      internalID: 7505410436069435936
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 981
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77788d6e400773c80800000000000000
+      internalID: -8343076618325424265
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1003
+        width: 34
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52945deab6e05070800000000000000
+      internalID: 8093222220904829533
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_4
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 1003
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca65c734251c9ef0800000000000000
+      internalID: -100181846410302781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 1008
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5363a1774f505e640800000000000000
+      internalID: 5108495899850061365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_6
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 999
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defcfd5662ce07070800000000000000
+      internalID: 8102235379301601261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_7
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1000
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c221972b7a084b0800000000000000
+      internalID: -5440163964886307783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_8
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 991
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2456cdf9f342b40800000000000000
+      internalID: 5414522607836152488
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_9
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 973
+        width: 118
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977c90175dede0af0800000000000000
+      internalID: -428159906247751815
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_10
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 997
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd697f63281f11f0800000000000000
+      internalID: -1072111645817737783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_11
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 993
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64ac1bc7686b8160800000000000000
+      internalID: 7028826438440363118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_12
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 989
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c438a68e20f115560800000000000000
+      internalID: 7300650568293974860
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_13
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 975
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9853c83025967e5f0800000000000000
+      internalID: -727497013829290615
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_14
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 988
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8566b72b7bdfc7310800000000000000
+      internalID: 1404276149248026200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_15
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 985
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04fe389f81b01ca0800000000000000
+      internalID: -6048139069265873907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 975
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9638ffe6123e7e0800000000000000
+      internalID: -1737508270617957948
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_17
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 987
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23efd53dd61b32630800000000000000
+      internalID: 3901156787488685618
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_18
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 968
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813ee6633b58b90e0800000000000000
+      internalID: -2262067383064665320
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_19
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 977
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc743d0856c5d8bb0800000000000000
+      internalID: -4932184425878042673
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_20
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 958
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02a035ebffc15090800000000000000
+      internalID: -8047422378345455093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_21
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 975
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a99f18eac2d2e960800000000000000
+      internalID: 7629892487638653345
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_22
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 965
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65539d35c034904a0800000000000000
+      internalID: -6626691656473561770
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_23
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 975
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd90b096e7b734ca0800000000000000
+      internalID: -6033843292887905827
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_24
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 23
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85194f0d3b6608f0800000000000000
+      internalID: -574653992449534580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_25
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 11
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42efe954c82ae1e80800000000000000
+      internalID: -8205942747675296220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomfen-marsh_26
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 17
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eac247e0577021c0800000000000000
+      internalID: -4530490035773715738
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      venomfen-marsh_0: 4072507406277066511
+      venomfen-marsh_1: 7505410436069435936
+      venomfen-marsh_10: -1072111645817737783
+      venomfen-marsh_11: 7028826438440363118
+      venomfen-marsh_12: 7300650568293974860
+      venomfen-marsh_13: -727497013829290615
+      venomfen-marsh_14: 1404276149248026200
+      venomfen-marsh_15: -6048139069265873907
+      venomfen-marsh_16: -1737508270617957948
+      venomfen-marsh_17: 3901156787488685618
+      venomfen-marsh_18: -2262067383064665320
+      venomfen-marsh_19: -4932184425878042673
+      venomfen-marsh_2: -8343076618325424265
+      venomfen-marsh_20: -8047422378345455093
+      venomfen-marsh_21: 7629892487638653345
+      venomfen-marsh_22: -6626691656473561770
+      venomfen-marsh_23: -6033843292887905827
+      venomfen-marsh_24: -574653992449534580
+      venomfen-marsh_25: -8205942747675296220
+      venomfen-marsh_26: -4530490035773715738
+      venomfen-marsh_3: 8093222220904829533
+      venomfen-marsh_4: -100181846410302781
+      venomfen-marsh_5: 5108495899850061365
+      venomfen-marsh_6: 8102235379301601261
+      venomfen-marsh_7: -5440163964886307783
+      venomfen-marsh_8: 5414522607836152488
+      venomfen-marsh_9: -428159906247751815
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
