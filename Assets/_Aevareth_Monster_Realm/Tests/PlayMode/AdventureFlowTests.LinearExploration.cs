@@ -16,6 +16,104 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator VerdantStoryWithATrainedCompanionReachesItsGuardianAndUnlocksTideglass()
+        {
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
+            yield return OpenMap();
+            var catalog = RealmAdventureCatalog.Load();
+            var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
+            var world = AppRoot.Instance.World;
+            var tideglass = WorldMaps().Single(m => m.Id == "tideglass-coast");
+            Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Initialized), Is.True);
+            Assert.That(world.IsWorldUnlocked(tideglass), Is.False);
+
+            yield return VisitVerdantStop("keeper", false);
+            foreach (string id in chapter.MainActivityIds)
+            {
+                if (id == "verdant-reach-main-3")
+                {
+                    yield return VisitVerdantStop("path-brook", false);
+                    yield return VisitVerdantStop("trail-wild-meadow-path-brook-1", false);
+                    yield return VisitVerdantStop("wild-meadow", true);
+                }
+                if (id == "verdant-reach-main-4")
+                {
+                    yield return VisitVerdantStop("path-bridge", false);
+                    yield return VisitVerdantStop("trail-path-bridge-wild-canopy-1", false);
+                    yield return VisitVerdantStop("wild-canopy", true);
+                }
+                if (id == "verdant-reach-main-5")
+                {
+                    yield return VisitVerdantStop("lorekeeper", false);
+                    yield return VisitVerdantStop("trail-wild-ruins-lorekeeper-1", false);
+                    yield return VisitVerdantStop("wild-ruins", true);
+                }
+                var activity = catalog.FindActivity(id);
+                yield return VisitVerdantStop(activity.NodeId, false);
+                Assert.That(world.IsAdventureComplete(id), Is.True, id);
+                Assert.That(world.IsWorldUnlocked(tideglass), Is.False, id);
+                if (id == "verdant-reach-main-2")
+                {
+                    string choice = world.Progress.HasStoryFlag("adventure-choice-verdant-reach-main-2-route-a") ? "route-a" : "route-b";
+                    yield return VisitVerdantStop("adv-" + choice, false);
+                }
+                string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
+                if (trial != null)
+                {
+                    string section = id.Contains("-ranger-network-") ? "ranger-network" : id.Contains("-willow-refuge-") ? "willow-refuge" : "hollow-witness";
+                    string trialId = "adv-verdant-reach-act-" + section + "-trial-" + trial;
+                    yield return VisitVerdantStop(trialId + "-camp", false);
+                    yield return VisitVerdantStop(trialId, true);
+                }
+            }
+            yield return VisitVerdantStop("path-rise", false);
+            yield return VisitVerdantStop("trail-sentinel-path-rise-1", false);
+            yield return VisitVerdantStop("sentinel", true);
+            yield return VisitVerdantStop("shrine", false);
+            yield return VisitVerdantStop("trail-shrine-guardian-1", false);
+            yield return VisitVerdantStop("guardian", true);
+            Assert.That(world.IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(new WorldSession(WorldPath).IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
+            Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()), Is.Null,
+                "The acknowledged reveal must not replay after reloading.");
+            CurrentMapScreen().ShowWorldMap();
+            yield return EnterWorld(tideglass.Id);
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
+            Assert.That(world.IsWorldCompleted(tideglass), Is.False);
+            Assert.That(world.IsWorldUnlocked(WorldMaps().Single(m => m.Id == "emberfall-peaks")), Is.False);
+        }
+
+        private IEnumerator VisitVerdantStop(string id, bool battle)
+        {
+            var map = CurrentMapScreen().CurrentMap;
+            var node = map.Nodes.Single(n => n.Id == id);
+            yield return ReachCourseLocation(node);
+            if (battle)
+            {
+                if (node.Trigger != NodeTrigger.Wild) yield return Click(FindButton("MapBattleButton"));
+                yield return WaitForScene(BattlePath);
+                yield return WinCurrentBattle();
+                yield return Click(FindButton("BattleReturnButton"));
+                yield return WaitForScene(MapPath);
+                yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen || CurrentMapScreen().IsWorldUnlockOpen,
+                    "The course must reopen after " + id, 30);
+                if (CurrentMapScreen().IsWorldUnlockOpen)
+                {
+                    yield return Click(FindButton("WorldUnlockSkipButton"));
+                    yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The reveal must return to Verdant.");
+                }
+            }
+            else
+            {
+                for (int section = 0; section < 20 && CurrentMapScreen().IsModalOpen; section++)
+                    yield return FinishStorySection();
+                yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The interaction must close at " + id);
+            }
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator CourseJournalAndWorldNavigationPreserveTheSavedLocation()
         {
