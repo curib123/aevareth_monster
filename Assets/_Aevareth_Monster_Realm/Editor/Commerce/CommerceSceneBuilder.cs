@@ -74,6 +74,7 @@ namespace Aevareth.Editor
             if(home!=null)Set(home,"_editPartyButton",null);
             foreach(var training in canvas.GetComponentsInChildren<CompanionTrainingView>(true))UpgradeTraining(canvas,training,host,home,world);
             foreach(var header in canvas.GetComponentsInChildren<CelestialHeader>(true))WireHeader(header,host,world);
+            CelestialChromeBuilder.AuthorSceneJournal(canvas);
             foreach(var codex in canvas.GetComponentsInChildren<MonsterCodexView>(true))
             {
                 foreach(var panel in codex.LibraryRoot.GetComponentsInChildren<MonsterCardPanel>(true))Flag(panel,"_commerceCodexGrid",true);

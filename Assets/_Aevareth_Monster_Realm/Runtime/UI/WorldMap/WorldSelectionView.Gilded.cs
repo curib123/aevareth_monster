@@ -30,19 +30,13 @@ namespace Aevareth.UI
                 if(nav.selectOnDown==_enterButton||nav.selectOnDown==null)nav.selectOnDown=_gildedDestinations[1];
                 if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton!=null?_recenterButton:_gildedSettingsButton;node.Button.navigation=nav;
             }
-            Selectable upper=_enterButton!=null&&_enterButton.IsInteractable()?_enterButton:first;
+            Selectable upper=first;
             for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
-            GildedLink(_enterButton,_gildedDestinations[0],_gildedDestinations[2],first,_gildedDestinations[1]);
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
-            if(_realmJournalButton!=null)
-            {
-                GildedLink(_realmJournalButton,_recenterButton,_enterButton,_gildedSettingsButton,_gildedDestinations[1]);
-                var nav=_gildedSettingsButton.navigation;nav.selectOnDown=_realmJournalButton;_gildedSettingsButton.navigation=nav;
-                nav=_enterButton.navigation;nav.selectOnRight=_realmJournalButton;_enterButton.navigation=nav;
-            }
+            GildedLink(_gildedBagButton,_gildedProfileButton,_realmJournalButton!=null?_realmJournalButton:_gildedSettingsButton,_gildedDestinations[0],first);
+            GildedLink(_realmJournalButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
+            GildedLink(_gildedSettingsButton,_realmJournalButton!=null?_realmJournalButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
         }
         private void FitGildedGuidePortraits()
         {
@@ -54,13 +48,11 @@ namespace Aevareth.UI
                 if(_gildedGuideSprites!=null&&_gildedGuideRects!=null)
                     for(int i=0;i<Mathf.Min(_gildedGuideSprites.Length,_gildedGuideRects.Length);i++)if(_gildedGuideSprites[i]==image.sprite){bounds=_gildedGuideRects[i];break;}
                 var well=(RectTransform)image.transform.parent;Vector2 size=well.rect.size;
-                MonsterSilhouetteLayout.FitTinted(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.13f),new Vector2(size.x*.72f,size.y*.72f),image.color);
+                MonsterSilhouetteLayout.FitTinted(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.10f),new Vector2(size.x*.80f,size.y*.80f),image.color);
             }
         }
         private void ApplyGildedAtlasLayout(Vector2 size, bool preserveCenter, Vector2 inspectedPoint)
         {
-            _gildedLayout?.SetReferencePlacement(_realmJournalButton != null ? (RectTransform)_realmJournalButton.transform : null,
-                new Rect(20, 174, 174, 126));
             _gildedLayout?.ApplyLayout();
             if (_chromeHeader != null)
             {
@@ -89,9 +81,10 @@ namespace Aevareth.UI
                 }
                 if (_gildedGuideGlyph != null)
                     CommerceUi.Region(_gildedGuideGlyph.rectTransform, .035f, .70f, .15f, .97f);
+                float diameter = Mathf.Min(w * .18f, h * .60f);
                 for (int i = 0; i < _portraits.Length; i++)
                     if (_portraits[i] != null) PortraitResponsiveLayout.Place((RectTransform)_portraits[i].transform.parent,
-                        w * (.16f + i * .17f), h * .52f, w * .145f, h * .30f);
+                        w * (.10f + i * .20f), h * .34f, diameter, diameter);
             }
             GildedLayout.Place(_enterButton != null ? (RectTransform)_enterButton.transform : null, new Rect(62, 1366, 817, 94), size);
             GildedLayout.Place(_recenterButton != null ? (RectTransform)_recenterButton.transform : null, new Rect(795, 174, 126, 126), size);

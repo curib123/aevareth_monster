@@ -109,6 +109,7 @@ namespace Aevareth.Editor
                 Set(atlas,"_realmJournalButton",null);Array(host,"_journalButtons",new Button[0]);Array(host,"_restButtons",new Button[0]);
                 atlas.ApplyLayout();
             }
+            CelestialChromeBuilder.AuthorSceneJournal(canvas);
         }
         private static void UpgradeStarter(Canvas canvas)
         {

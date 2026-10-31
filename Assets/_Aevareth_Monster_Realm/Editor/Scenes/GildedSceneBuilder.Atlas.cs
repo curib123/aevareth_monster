@@ -32,16 +32,13 @@ namespace Aevareth.Editor
             Hide((RectTransform)guide.transform,"World Details Eyebrow");Hide(Read<Text>(view,"_description"));Hide(Read<Text>(view,"_status"));Hide(Read<Text>(view,"_discovery"));
             GildedArtBuilder.Format(Read<Text>(view,"_title"),43,true);
             foreach(var name in ReadArray<Text>(view,"_names"))Hide(name);
-            foreach(var portrait in ReadArray<Image>(view,"_portraits"))
-            {
-                var well=portrait.transform.parent;GildedArtBuilder.StyleSurface(well.GetComponent<Image>());
-                well.Find("Gilded Ornament").SetAsFirstSibling();
-            }
+            StyleAtlasPortraits(view);
             var glyph=CreateImage("Gilded Realm Guide Element",guide.transform,FantasyUiStyle.Sprite("Elements/element_land.png"));
             SanctuaryUi.Region(glyph.rectTransform,.035f,.39f,.19f,.93f);glyph.preserveAspect=true;glyph.color=MapElementGraphic.ElementColor(MapElement.Grass);
             Set(view,"_gildedGuideGlyph",glyph);
             var vf=new SerializedObject(view);SanctuaryUi.Array(vf,"_gildedElements",Elements.All.Select(e=>FantasyUiStyle.Sprite("Elements/element_"+(e==MapElement.Grass?"land":e.ToString().ToLowerInvariant())+".png")).ToArray());vf.ApplyModifiedPropertiesWithoutUndo();
             GildedArtBuilder.Primary(Read<Button>(view,"_enterButton"),"Explore world");
+            Hide(Read<Button>(view,"_enterButton"));
             var recenter=Read<Button>(view,"_recenterButton");Back(recenter);
             var recenterGlyph=recenter.GetComponentInChildren<Image>(true);recenter.GetComponent<Image>().sprite=AdventureUiBuilder.Circle;recenter.GetComponent<Image>().color=GildedArtBuilder.Ink;
             var backArt=recenter.transform.Find("Gilded Back Medallion").GetComponent<Image>();backArt.sprite=FantasyUiStyle.Sprite("Icons/States/state_focus.png");backArt.color=GildedArtBuilder.Gold;SanctuaryUi.Region(backArt.rectTransform,.20f,.20f,.80f,.80f);
@@ -60,7 +57,7 @@ namespace Aevareth.Editor
             var dock=MakeMapDock(controls.transform,owner,codex,1);Set(view,"_gildedDock",dock.transform);
             vf.Update();SanctuaryUi.Array(vf,"_gildedDestinations",dock.GetComponentsInChildren<Button>(true));vf.ApplyModifiedPropertiesWithoutUndo();
             var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,0,941,152)));
-            Set(view,"_gildedLayout",layout);SimplifyAtlas(view);view.ApplyLayout();
+            Set(view,"_gildedLayout",layout);SimplifyAtlas(view);CelestialChromeBuilder.AuthorSceneJournal(canvas);view.ApplyLayout();
         }
 
         private static void SimplifyAtlas(WorldSelectionView view)
@@ -68,13 +65,22 @@ namespace Aevareth.Editor
             // Preserve the authored controls and their unrelated bindings, but detach them
             // from the atlas presenter so cinematic transitions cannot show them again.
             var fields=new SerializedObject(view);
-            foreach(var entry in new[]{("_chromeHeader", "Atlas Header"), ("_recenterButton", "WorldSelectionRecenterButton"), ("_realmJournalButton", "Realm Journal Button")})
+            foreach(var entry in new[]{("_chromeHeader", "Atlas Header"), ("_recenterButton", "WorldSelectionRecenterButton")})
             {
                 var property=fields.FindProperty(entry.Item1);
                 var component=property.objectReferenceValue as Component;
                 var target=component!=null?component.transform:view.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name==entry.Item2);
                 if(target!=null)target.gameObject.SetActive(false);
                 property.objectReferenceValue=null;
+            }
+            var journal=fields.FindProperty("_realmJournalButton");
+            var journalButton=journal.objectReferenceValue as Button;
+            var header=fields.FindProperty("_gildedHeader").objectReferenceValue as Transform;
+            if(journalButton==null||header==null||!journalButton.transform.IsChildOf(header))
+            {
+                var legacy=journalButton!=null?journalButton.transform:view.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="Realm Journal Button");
+                if(legacy!=null)legacy.gameObject.SetActive(false);
+                journal.objectReferenceValue=null;
             }
             var glyph=fields.FindProperty("_gildedGuideGlyph").objectReferenceValue as Image;
             if(glyph!=null)glyph.gameObject.SetActive(false);
@@ -83,7 +89,7 @@ namespace Aevareth.Editor
             if(host!=null)
             {
                 var hostFields=new SerializedObject(host);
-                hostFields.FindProperty("_journalButtons").arraySize=0;
+                SanctuaryUi.Array(hostFields,"_journalButtons",journal.objectReferenceValue!=null?new Object[]{journal.objectReferenceValue}:new Object[0]);
                 hostFields.ApplyModifiedPropertiesWithoutUndo();
             }
         }
@@ -118,8 +124,8 @@ namespace Aevareth.Editor
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
                 var portraits=ReadArray<Image>(view,"_portraits");
-                if(portraits.Length!=5||portraits.Any(p=>p==null||p.transform.parent==null||p.transform.parent.Find("Gilded Ornament")==null))
-                    throw new System.InvalidOperationException("The five authored atlas portrait wells and their ornaments are required.");
+                if(portraits.Length!=5||portraits.Any(p=>p==null||p.transform.parent==null))
+                    throw new System.InvalidOperationException("The five authored atlas portrait wells are required.");
                 var fields=new SerializedObject(view);
                 var sprites=fields.FindProperty("_gildedGuideSprites");var bounds=fields.FindProperty("_gildedGuideRects");
                 if(sprites==null||bounds==null||sprites.arraySize!=bounds.arraySize)
@@ -131,7 +137,7 @@ namespace Aevareth.Editor
                     bounds.GetArrayElementAtIndex(i).rectValue=FantasyUiStyle.VisibleRect(sprite);
                 }
                 fields.ApplyModifiedPropertiesWithoutUndo();
-                foreach(var portrait in portraits)portrait.transform.parent.Find("Gilded Ornament").SetAsFirstSibling();
+                StyleAtlasPortraits(view);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the atlas portrait layering.");
             }
@@ -158,9 +164,7 @@ namespace Aevareth.Editor
             Set(node,"_gildedElement",element);Set(node,"_gildedFace",face);
             var locked=CreateImage("Gilded Realm Lock",visual,FantasyUiStyle.Sprite("Icons/States/state_lock.png"));AdventureUiBuilder.Place(locked.rectTransform,0,0,70,70);locked.color=GildedArtBuilder.Gold;locked.preserveAspect=true;Set(node,"_gildedLock",locked.gameObject);
             Read<Text>(node,"_lock").enabled=false;Hide(Read<Text>(node,"_status"));
-            var nameplate=visual.Find("World Island Nameplate").GetComponent<Image>();GildedArtBuilder.StyleSurface(nameplate,"ButtonBorder",true);
-            AdventureUiBuilder.Place(nameplate.rectTransform,0,-130,300,60);
-            var title=Read<Text>(node,"_title");SanctuaryUi.Region(title.rectTransform,.03f,.06f,.97f,.94f);GildedArtBuilder.Format(title,25,true,new Color(.97f,.91f,.74f));
+            AtlasMarkerAuthoring.StyleMarker(node);
         }
 
         private static GildedSettingsView BuildAtlasSettings(Canvas canvas,WorldMapScreen owner)

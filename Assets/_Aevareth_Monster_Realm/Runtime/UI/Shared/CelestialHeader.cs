@@ -17,7 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private MonsterCodexView _codex;
         [SerializeField] private bool _ownsSettingsAction;
         [SerializeField] private CommerceHost _commerceHost;
-        [SerializeField] private Button _bagButton;
+        [SerializeField] private Button _bagButton, _journalButton;
         private int _lastCoinBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
@@ -68,7 +68,9 @@ namespace Aevareth.UI
             rect.anchorMin = rect.anchorMax = new Vector2(.09f, .525f);
             rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = Vector2.one * size;
-            FitAction(_bagButton, .76f, size);
+            if (_journalButton != null) size = Mathf.Min(size, header.rect.width * .105f);
+            FitAction(_bagButton, _journalButton != null ? .70f : .76f, size);
+            FitAction(_journalButton, .81f, size);
             // The retained settings slot is only a positioning parent; the action itself
             // gets the same generous target as the avatar and bag on every screen.
             if (_settingsButton != null && _settingsButton.transform.parent != transform)
@@ -89,7 +91,7 @@ namespace Aevareth.UI
                 if (balance != null)
                 {
                     balance.anchorMin = new Vector2(.235f, .24f);
-                    balance.anchorMax = new Vector2(.61f, .81f);
+                    balance.anchorMax = new Vector2(_journalButton != null ? .62f : .61f, .81f);
                     balance.offsetMin = balance.offsetMax = Vector2.zero;
                 }
             }

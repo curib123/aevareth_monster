@@ -164,7 +164,9 @@ namespace Aevareth.UI
                 bool unlocked = IsUnlocked(map);
                 string state = !unlocked ? "LOCKED" : current != null && current.Id == map.Id ? "CURRENT" :
                     _session != null && _session.IsWorldCompleted(map) ? "COMPLETED" : "AVAILABLE";
-                node.Configure(this, map, state, !unlocked);
+                bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
+                node.Configure(this, map, state, !unlocked || !ready);
+                node.SetGuided(unlocked && ready && current != null && current.Id == map.Id);
             }
             SetFade(0f);
             SetInteraction(true);
@@ -337,7 +339,7 @@ namespace Aevareth.UI
             if(_chromeHeader!=null) _chromeHeader.gameObject.SetActive(!active);
             if(_chromeGuide!=null) _chromeGuide.gameObject.SetActive(!active);
             if(_feedback!=null) _feedback.gameObject.SetActive(!active);
-            foreach(var button in new[]{_homeButton,_enterButton,_companionsButton})
+            foreach(var button in new[]{_homeButton,_companionsButton})
                 if(button!=null) button.gameObject.SetActive(!active);
         }
         private void Recenter() { if(_available) FocusRealm(_current); }

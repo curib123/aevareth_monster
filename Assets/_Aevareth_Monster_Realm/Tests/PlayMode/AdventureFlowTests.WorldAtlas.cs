@@ -21,6 +21,42 @@ namespace Aevareth.Tests.PlayMode
         private Action _restoreAtlasPreferences;
 
         [UnityTest]
+        public IEnumerator CurrentAtlasMarkerPulsesAndRespectsReducedMotionAndFlash()
+        {
+            string motion = AevarethUiPreferences.ReducedMotionKey, flash = AevarethUiPreferences.ReducedFlashKey;
+            bool hadMotion = PlayerPrefs.HasKey(motion), hadFlash = PlayerPrefs.HasKey(flash);
+            int oldMotion = PlayerPrefs.GetInt(motion), oldFlash = PlayerPrefs.GetInt(flash);
+            _restoreAtlasPreferences = () =>
+            {
+                if (hadMotion) PlayerPrefs.SetInt(motion, oldMotion); else PlayerPrefs.DeleteKey(motion);
+                if (hadFlash) PlayerPrefs.SetInt(flash, oldFlash); else PlayerPrefs.DeleteKey(flash);
+            };
+            PlayerPrefs.SetInt(motion, 0); PlayerPrefs.SetInt(flash, 0);
+            yield return LoadScene(MapPath);
+            var atlas = SceneComponent<WorldSelectionView>();
+            var node = atlas.GetNode(CurrentMapScreen().CurrentMap);
+            var glow = node.transform.Find("World Island Visual/World Island Glow").GetComponent<Image>();
+            Assert.That(glow.enabled, Is.True, "The playable current world needs visible guidance.");
+            float low = 1f, high = 0f, end = Time.realtimeSinceStartup + 1f;
+            while (Time.realtimeSinceStartup < end)
+            {
+                low = Mathf.Min(low, glow.color.a); high = Mathf.Max(high, glow.color.a);
+                yield return null;
+            }
+            Assert.That(high - low, Is.GreaterThan(.04f), "Guidance must visibly pulse over time.");
+            foreach (string preference in new[] { motion, flash })
+            {
+                PlayerPrefs.SetInt(preference, 1);
+                yield return null;
+                Color still = glow.color; Vector3 scale = glow.rectTransform.localScale;
+                yield return new WaitForSecondsRealtime(.3f);
+                Assert.That(glow.color, Is.EqualTo(still), preference);
+                Assert.That(glow.rectTransform.localScale, Is.EqualTo(scale), preference);
+                PlayerPrefs.SetInt(preference, 0);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AtlasEntryOpensTheAuthoredPlatformAdventureDirectly()
         {
             yield return LoadScene(MapPath);

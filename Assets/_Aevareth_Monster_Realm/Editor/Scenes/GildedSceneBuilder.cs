@@ -44,6 +44,7 @@ namespace Aevareth.Editor
                 var canvas = SceneCanvas();
                 var catalog = ReadArray<MonsterDefinition>(canvas.GetComponent<HomeScreen>(), "_monsterCatalog");
                 UpgradeHome(canvas, catalog);
+                CelestialChromeBuilder.AuthorSceneJournal(canvas);
                 EditorSceneManager.SaveScene(homeScene); AssetDatabase.SaveAssets();
                 RenderHome(canvas, catalog);
 

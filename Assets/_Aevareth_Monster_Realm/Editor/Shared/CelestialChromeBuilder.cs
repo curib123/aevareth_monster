@@ -1,6 +1,7 @@
 using System.Linq;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
@@ -9,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Editor
 {
     /// <summary>Explicit presentation-only chrome authoring, shared by Home and the Codex library.</summary>
-    internal static class CelestialChromeBuilder
+    public static class CelestialChromeBuilder
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         internal static readonly Color Ink = new Color(.018f, .039f, .085f);
@@ -17,6 +18,78 @@ namespace Aevareth.Editor
         internal static readonly Color Gold = new Color(.94f, .79f, .49f);
         internal static readonly Color Paper = new Color(.88f, .93f, 1f);
         private static AevarethUiTheme Theme => AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "/Resources/Aevareth/UI/AevarethUiTheme.asset");
+
+        [MenuItem("Tools/Aevareth/Project/Author Journal Header Buttons")]
+        public static void AuthorJournalHeaders()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            foreach (string path in new[] { Root + "/Scenes/Home/Home.unity", Root + "/Scenes/World Map/World Map.unity" })
+            {
+                var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+                bool opened = !scene.IsValid() || !scene.isLoaded;
+                if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                try
+                {
+                    var canvas = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Canvas>(true))
+                        .Single(item => item.GetComponent<RealmAdventureHost>() != null);
+                    AuthorSceneJournal(canvas);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save " + path);
+                }
+                finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+            }
+        }
+
+        internal static void AuthorSceneJournal(Canvas canvas)
+        {
+            var host = canvas.GetComponent<RealmAdventureHost>();
+            if (host == null) return;
+            var home = canvas.GetComponent<HomeHubScreen>();
+            Component owner = home != null ? (Component)home : canvas.GetComponentInChildren<WorldSelectionView>(true);
+            if (owner == null) throw new System.InvalidOperationException("The Home or Atlas owner is missing.");
+            var ownerFields = new SerializedObject(owner);
+            var headerRef = ownerFields.FindProperty(home != null ? "_header" : "_gildedHeader").objectReferenceValue as Transform;
+            var header = headerRef != null ? headerRef.GetComponent<CelestialHeader>() : null;
+            if (header == null) throw new System.InvalidOperationException("The active scene header is missing.");
+            var journal = AuthorJournalHeader(header, host);
+            if (home == null) Set(ownerFields, "_realmJournalButton", journal);
+            else
+            {
+                var controls = ownerFields.FindProperty("_chrome");
+                var retained = Enumerable.Range(0, controls.arraySize).Select(i => controls.GetArrayElementAtIndex(i).objectReferenceValue)
+                    .Where(button => button != null).Concat(new Object[] { journal }).Distinct().ToArray();
+                SanctuaryUi.Array(ownerFields, "_chrome", retained);
+            }
+            ownerFields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Button AuthorJournalHeader(CelestialHeader header, RealmAdventureHost host)
+        {
+            var fields = new SerializedObject(header);
+            var bag = fields.FindProperty("_bagButton").objectReferenceValue as Button ??
+                header.GetComponentsInChildren<Button>(true).SingleOrDefault(button => button.name.EndsWith("Celestial Inventory Bag"));
+            if (bag == null || Theme == null || Theme.FindSprite("nav_journal") == null)
+                throw new System.InvalidOperationException("The header bag or journal artwork is missing.");
+            var journal = fields.FindProperty("_journalButton").objectReferenceValue as Button;
+            if (journal == null)
+            {
+                journal = Object.Instantiate(bag, header.transform);
+                journal.name = "Celestial Journal Button";
+                journal.onClick = new Button.ButtonClickedEvent();
+            }
+            var icon = journal.GetComponentsInChildren<Image>(true).Single(image => image.name.Contains("Action Icon"));
+            icon.sprite = Theme.FindSprite("nav_journal");
+            Set(fields, "_journalButton", journal);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var hostFields = new SerializedObject(host);
+            var buttons = hostFields.FindProperty("_journalButtons");
+            var retained = Enumerable.Range(0, buttons.arraySize).Select(i => buttons.GetArrayElementAtIndex(i).objectReferenceValue)
+                .Where(button => button != null).Concat(new Object[] { journal }).Distinct().ToArray();
+            SanctuaryUi.Array(hostFields, "_journalButtons", retained);
+            hostFields.ApplyModifiedPropertiesWithoutUndo();
+            header.RefreshAvatar();
+            return journal;
+        }
 
         internal static void UpgradeHome(Canvas canvas)
         {

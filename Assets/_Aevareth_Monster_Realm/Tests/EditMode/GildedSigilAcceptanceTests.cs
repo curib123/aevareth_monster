@@ -60,7 +60,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(nodes.Length, Is.EqualTo(10));
             var buttons = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Button>(true)).ToArray();
             Assert.That(buttons.Where(b => b.name == "WorldSelectionCompanionsButton").Any(), Is.False);
-            Assert.That(buttons.Single(b=>b.name=="FieldCodexButton").gameObject.activeSelf,Is.True,"Keep the shared field Codex destination.");
+            Assert.That(buttons.Single(b=>b.name=="MonsterCodexButton").gameObject.activeSelf,Is.True,"Keep the Atlas Codex destination.");
             Assert.That(buttons.Any(b=>b.name=="FieldCompanionsButton"&&b.gameObject.activeSelf),Is.False,"Do not restore the retired Companions launcher.");
         }
 
@@ -73,11 +73,16 @@ namespace Aevareth.Tests.EditMode
             var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/verdant-reach.asset");
             owner.PreviewWorldSelection(map);Canvas.ForceUpdateCanvases();view.ApplyLayout();Canvas.ForceUpdateCanvases();
             var fields=new SerializedObject(view);
-            foreach(var field in new[]{"_chromeHeader","_recenterButton","_realmJournalButton"})
+            foreach(var field in new[]{"_chromeHeader","_recenterButton"})
                 Assert.That(fields.FindProperty(field).objectReferenceValue,Is.Null,field);
             var host=view.GetComponentInParent<RealmAdventureHost>(true);
             Assert.That(host,Is.Not.Null);
-            Assert.That(new SerializedObject(host).FindProperty("_journalButtons").arraySize,Is.Zero);
+            var journal=fields.FindProperty("_realmJournalButton").objectReferenceValue as Button;
+            var journalButtons=new SerializedObject(host).FindProperty("_journalButtons");
+            Assert.That(journal,Is.Not.Null);
+            Assert.That(Enumerable.Range(0,journalButtons.arraySize).Any(i=>journalButtons.GetArrayElementAtIndex(i).objectReferenceValue==journal),Is.True);
+            var header=(RectTransform)fields.FindProperty("_gildedHeader").objectReferenceValue;
+            Assert.That(journal.transform.IsChildOf(header),Is.True);
             foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button","Gilded Realm Guide Element"})
             {
                 var control=view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name);
@@ -86,7 +91,6 @@ namespace Aevareth.Tests.EditMode
             view.SetCinematic(true);view.SetCinematic(false);
             foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button"})
                 Assert.That(view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name).gameObject.activeSelf,Is.False,name);
-            var header=(RectTransform)fields.FindProperty("_gildedHeader").objectReferenceValue;
             var viewport=((ScrollRect)fields.FindProperty("_worldScroll").objectReferenceValue).GetComponent<RectTransform>();
             var corners=new Vector3[4];header.GetWorldCorners(corners);float bottom=corners[0].y;
             viewport.GetWorldCorners(corners);Assert.That(corners[1].y,Is.EqualTo(bottom).Within(.01f));
@@ -98,7 +102,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AtlasOrnamentsRenderBehindEveryMonsterPortrait()
+        public void AtlasMonsterPortraitsUseFiveCircularWells()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
             var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
@@ -108,15 +112,17 @@ namespace Aevareth.Tests.EditMode
             {
                 var portrait=portraits.GetArrayElementAtIndex(i).objectReferenceValue as Image;
                 Assert.That(portrait,Is.Not.Null);
-                var ornament=portrait.transform.parent.Find("Gilded Ornament");
-                Assert.That(ornament,Is.Not.Null);
-                Assert.That(ornament.GetSiblingIndex(),Is.LessThan(portrait.transform.GetSiblingIndex()),
-                    "The sliced parchment border must not cover the monster artwork.");
+                var well=portrait.transform.parent.GetComponent<Image>();
+                Assert.That(well.sprite,Is.Not.Null);
+                Assert.That(well.sprite.name,Is.EqualTo("state_node"));
+                var face=well.transform.Find("Portrait Circle Interior");
+                Assert.That(face,Is.Not.Null);
+                Assert.That(face.GetSiblingIndex(),Is.LessThan(portrait.transform.GetSiblingIndex()));
             }
         }
 
         [Test]
-        public void AtlasCurrentPortraitArtworkStaysInsideWellsAndAboveExploreButton()
+        public void AtlasCurrentPortraitArtworkFitsTheEnlargedCircularWells()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
             var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
@@ -126,7 +132,8 @@ namespace Aevareth.Tests.EditMode
             var fields=new SerializedObject(view);var portraits=fields.FindProperty("_portraits");
             var sprites=fields.FindProperty("_gildedGuideSprites");var bounds=fields.FindProperty("_gildedGuideRects");
             var button=(Button)fields.FindProperty("_enterButton").objectReferenceValue;
-            var corners=new Vector3[4];button.GetComponent<RectTransform>().GetWorldCorners(corners);float buttonTop=corners[2].y;
+            Assert.That(button.gameObject.activeSelf,Is.False);
+            var corners=new Vector3[4];
             var measure=Type.GetType("Aevareth.Editor.FantasyUiStyle, Aevareth.Editor").GetMethod("VisibleRect",BindingFlags.Static|BindingFlags.NonPublic);
             for(int i=0;i<portraits.arraySize;i++)
             {
@@ -136,11 +143,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(actual.x,Is.EqualTo(expected.x).Within(.002f));Assert.That(actual.y,Is.EqualTo(expected.y).Within(.002f));
                 Assert.That(actual.width,Is.EqualTo(expected.width).Within(.002f));Assert.That(actual.height,Is.EqualTo(expected.height).Within(.002f));
                 var rect=portrait.rectTransform.rect;var well=(RectTransform)portrait.transform.parent;
+                Assert.That(well.rect.width,Is.EqualTo(well.rect.height).Within(.01f));
+                Assert.That(well.rect.width,Is.GreaterThan(140f));
                 well.GetWorldCorners(corners);float wellBottom=corners[0].y,wellTop=corners[2].y;
                 float artBottom=portrait.rectTransform.TransformPoint(new Vector3(0,rect.yMin+rect.height*expected.yMin,0)).y;
                 float artTop=portrait.rectTransform.TransformPoint(new Vector3(0,rect.yMin+rect.height*expected.yMax,0)).y;
                 Assert.That(artBottom,Is.GreaterThanOrEqualTo(wellBottom-.001f),sprite.name+" leaves its well");
-                Assert.That(artBottom,Is.GreaterThan(buttonTop),sprite.name+" overlaps the Explore button");
                 Assert.That(artTop,Is.LessThanOrEqualTo(wellTop+.001f),sprite.name+" exceeds its well");
             }
         }

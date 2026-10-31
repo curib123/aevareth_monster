@@ -11,6 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _button;
         [SerializeField] private RectTransform _visual;
         [SerializeField] private Image _ring;
+        [SerializeField] private Image _guidanceGlow;
         [SerializeField] private RawImage _terrain;
         [SerializeField] private Text _title;
         [SerializeField] private Text _status;
@@ -23,7 +24,7 @@ namespace Aevareth.UI
         private bool _hovered, _focused, _inspected;
         private Color _accent;
         private Color _elementAccent;
-        private bool _locked;
+        private bool _locked, _guided;
 
         public Button Button => _button;
         public MapDefinition Map => _map;
@@ -63,6 +64,13 @@ namespace Aevareth.UI
             ApplyHighlight(true);
         }
 
+        public void SetGuided(bool value)
+        {
+            _guided = value;
+            if (_guidanceGlow != null) _guidanceGlow.enabled = value;
+            ApplyHighlight(true);
+        }
+
         public void SetInspected(bool value) { _inspected = value; ApplyHighlight(!Application.isPlaying); }
         public void SetInteraction(bool available) { if (_button != null) _button.interactable = available; }
         public void OnPointerEnter(PointerEventData eventData)
@@ -84,7 +92,7 @@ namespace Aevareth.UI
 
         private void ApplyCompactMarker()
         {
-            ((RectTransform)transform).sizeDelta = new Vector2(400f, 456f);
+            ((RectTransform)transform).sizeDelta = new Vector2(190f, 190f);
             if (_visual != null)
             {
                 _visual.anchorMin = _visual.anchorMax = new Vector2(.5f, .5f);
@@ -98,20 +106,7 @@ namespace Aevareth.UI
                 _gildedElement.rectTransform.offsetMax = Vector2.one * -27f;
             }
             if (_gildedLock != null) ((RectTransform)_gildedLock.transform).sizeDelta = new Vector2(46f, 46f);
-            var plate = _title != null ? _title.transform.parent as RectTransform : null;
-            if (plate != null) PortraitResponsiveLayout.Place(plate, 0f, -142f, 400f, 164f);
-            if (_title != null)
-            {
-                _title.rectTransform.anchorMin = new Vector2(.035f, .035f);
-                _title.rectTransform.anchorMax = new Vector2(.965f, .965f);
-                _title.rectTransform.offsetMin = _title.rectTransform.offsetMax = Vector2.zero;
-                _title.fontSize = _title.resizeTextMaxSize = 44;
-                _title.resizeTextMinSize = 44;
-                _title.resizeTextForBestFit = false;
-                _title.horizontalOverflow = HorizontalWrapMode.Wrap;
-                _title.verticalOverflow = VerticalWrapMode.Truncate;
-                _title.alignment = TextAnchor.MiddleCenter;
-            }
+
         }
         public void OnDeselect(BaseEventData eventData) { _focused = false; }
 
@@ -125,6 +120,15 @@ namespace Aevareth.UI
         private void ApplyHighlight(bool immediate)
         {
             bool emphasized = _hovered || _focused || _inspected;
+            if (_guidanceGlow != null && _guided)
+            {
+                bool still = AevarethUiPreferences.ReducedMotion || AevarethUiPreferences.ReducedFlash || !Application.isPlaying;
+                float pulse = still ? .6f :
+                    .48f + .18f * Mathf.Sin(Time.unscaledTime * 2f);
+                _guidanceGlow.color = new Color(1f, .78f, .33f, pulse);
+                _guidanceGlow.rectTransform.localScale = Vector3.one *
+                    (still ? 1f : 1f + .045f * Mathf.Sin(Time.unscaledTime * 2f));
+            }
             if (_visual != null)
             {
                 Vector3 scale = Vector3.one * (emphasized ? 1.055f : 1f);
