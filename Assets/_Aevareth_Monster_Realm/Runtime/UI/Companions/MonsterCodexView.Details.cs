@@ -87,7 +87,12 @@ namespace Aevareth.UI
             for(int i=0;i<_monsterTabButtons.Length;i++)if(_monsterTabButtons[i]!=null)
             {
                 _monsterTabButtons[i].interactable=i==0||_entry.Discovered;
-                if(_monsterTabButtons[i].image!=null){_monsterTabButtons[i].image.sprite=i==_monsterTab?_monsterTabSelected:_monsterTabUnselected;_monsterTabButtons[i].image.color=Color.white;}
+                if(_monsterTabButtons[i].image!=null)
+                {
+                    _monsterTabButtons[i].image.sprite=i<_monsterTabFaces.Length&&_monsterTabFaces[i]!=null
+                        ?_monsterTabFaces[i]:(i==_monsterTab?_monsterTabSelected:_monsterTabUnselected);
+                    _monsterTabButtons[i].image.color=Color.white;
+                }
                 if(i<_monsterTabIcons.Length&&_monsterTabIcons[i]!=null)_monsterTabIcons[i].color=i==_monsterTab?_monsterTabSelectedColor:_monsterTabUnselectedColor;
                 if(i<_monsterTabLabels.Length&&_monsterTabLabels[i]!=null)_monsterTabLabels[i].color=i==_monsterTab?_monsterTabSelectedColor:_monsterTabUnselectedColor;
                 if(i<_monsterTabIndicators.Length&&_monsterTabIndicators[i]!=null)_monsterTabIndicators[i].SetActive(i==_monsterTab);

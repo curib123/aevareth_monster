@@ -15,6 +15,85 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Dedicated Monster Tabs")]
+        public static void AuthorDedicatedMonsterTabs()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string artwork="Assets/_Aevareth_Monster_Realm/Art/UI/MonsterView/";
+            string[] ids={"overview","skills","growth"};
+            foreach(string id in ids)
+            {
+                string path=artwork+"monster_tab_"+id+".png";
+                var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+                if(importer==null)throw new InvalidOperationException("Missing monster tab artwork: "+path);
+                if(importer.textureType!=TextureImporterType.Sprite||importer.spriteImportMode!=SpriteImportMode.Single||
+                   !importer.alphaIsTransparency||importer.mipmapEnabled||importer.wrapMode!=TextureWrapMode.Clamp||importer.filterMode!=FilterMode.Bilinear)
+                {
+                    importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+                    importer.alphaIsTransparency=true;importer.mipmapEnabled=false;
+                    importer.wrapMode=TextureWrapMode.Clamp;importer.filterMode=FilterMode.Bilinear;
+                    importer.SaveAndReimport();
+                }
+            }
+            var faces=ids.Select(id=>AssetDatabase.LoadAssetAtPath<Sprite>(artwork+"monster_tab_"+id+".png")).ToArray();
+            if(faces.Any(face=>face==null))throw new InvalidOperationException("All three dedicated monster tab sprites are required.");
+            string[] names={"Home/Home","World Map/World Map"};
+            var scenes=new Scene[names.Length];var opened=new bool[names.Length];var views=new MonsterCodexView[names.Length];
+            try
+            {
+                for(int i=0;i<names.Length;i++)
+                {
+                    string path=Root+names[i]+".unity";scenes[i]=SceneManager.GetSceneByPath(path);
+                    opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                    views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(views[i]);var buttons=data.FindProperty("_monsterTabButtons");
+                    var markers=data.FindProperty("_monsterTabIndicators");var labels=data.FindProperty("_monsterTabLabels");
+                    if(buttons.arraySize!=3||markers.arraySize!=3||labels.arraySize!=3)
+                        throw new InvalidOperationException("Three authored monster tabs are required in "+path);
+                    for(int j=0;j<3;j++)
+                    {
+                        var button=(Button)buttons.GetArrayElementAtIndex(j).objectReferenceValue;
+                        var marker=markers.GetArrayElementAtIndex(j).objectReferenceValue as GameObject;
+                        var label=labels.GetArrayElementAtIndex(j).objectReferenceValue as Text;
+                        if(button==null||button.image==null||marker==null||marker.GetComponent<Image>()==null||label==null||
+                           !marker.transform.IsChildOf(button.transform)||!label.transform.IsChildOf(button.transform))
+                            throw new InvalidOperationException("A monster tab is incomplete in "+path);
+                    }
+                }
+                for(int i=0;i<views.Length;i++)
+                {
+                    var data=new SerializedObject(views[i]);var buttons=data.FindProperty("_monsterTabButtons");
+                    var markers=data.FindProperty("_monsterTabIndicators");var labels=data.FindProperty("_monsterTabLabels");
+                    for(int j=0;j<3;j++)
+                    {
+                        var button=(Button)buttons.GetArrayElementAtIndex(j).objectReferenceValue;
+                        button.image.sprite=faces[j];button.image.type=Image.Type.Simple;button.image.preserveAspect=false;
+                        button.image.color=Color.white;button.targetGraphic=button.image;
+                        var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=Color.white;
+                        colors.selectedColor=Color.white;colors.pressedColor=new Color(.82f,.82f,.82f,1f);
+                        colors.disabledColor=new Color(.54f,.54f,.54f,.85f);button.colors=colors;
+                        foreach(string old in new[]{"Approved Tab Frame","Gilded Frame","Tab Icon"})
+                        {var child=button.transform.Find(old);if(child!=null)child.gameObject.SetActive(false);}
+                        var label=(Text)labels.GetArrayElementAtIndex(j).objectReferenceValue;
+                        label.alignment=TextAnchor.MiddleCenter;label.fontSize=30;label.resizeTextForBestFit=true;
+                        label.resizeTextMinSize=22;label.resizeTextMaxSize=30;label.raycastTarget=false;
+                        CommerceUi.Region(label.rectTransform,.29f,.16f,.96f,.91f);
+                        var marker=((GameObject)markers.GetArrayElementAtIndex(j).objectReferenceValue).GetComponent<Image>();
+                        marker.sprite=null;marker.color=new Color(.98f,.79f,.36f,1f);marker.raycastTarget=false;
+                        CommerceUi.Region(marker.rectTransform,.32f,.08f,.91f,.12f);marker.transform.SetAsLastSibling();
+                    }
+                    Array(data,"_monsterTabFaces",faces);
+                    data.FindProperty("_monsterTabSelectedColor").colorValue=new Color(1f,.86f,.53f,1f);
+                    data.FindProperty("_monsterTabUnselectedColor").colorValue=new Color(.90f,.88f,.79f,1f);
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Home Monster Tap")]
         public static void AuthorHomeMonsterTap()
         {
