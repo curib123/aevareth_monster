@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Collections;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -104,21 +103,6 @@ namespace Aevareth.Tests.EditMode
                 Object.DestroyImmediate(source);
                 EditorSceneManager.CloseScene(scene, true);
             }
-        }
-
-        [Test]
-        public void PassageToAnUnbuiltWorldStopsBeforeStartingTravel()
-        {
-            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
-            try
-            {
-                var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var passage = new MapNodeDefinition { TargetWorldId = "tideglass-coast" };
-                var routine = (IEnumerator)typeof(WorldMapScreen).GetMethod("TravelThroughPortal", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(owner, new object[] { passage });
-                Assert.That(routine.MoveNext(), Is.False, "An unfinished destination must be rejected before travel or a save transaction starts.");
-            }
-            finally { EditorSceneManager.CloseScene(scene, true); }
         }
 
         [Test]

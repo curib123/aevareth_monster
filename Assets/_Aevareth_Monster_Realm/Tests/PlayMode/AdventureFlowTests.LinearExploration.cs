@@ -142,6 +142,44 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
+        public IEnumerator AReadyPassageDoesNotAutomaticallyTravelToAnotherWorld()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var map = screen.CurrentMap;
+            var guardian = map.Nodes.Single(node => node.Id == "guardian");
+            var passage = map.Nodes.Single(node => node.Id == "world-passage");
+            CompleteFixtureNode(map, guardian, new System.Collections.Generic.HashSet<string>());
+            Assert.That(world.TryBeginPlatformerTravel(map, passage.Id), Is.True, world.LastError);
+            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+            var destination = ScriptableObject.CreateInstance<MapDefinition>();
+            var mapsField = typeof(WorldMapScreen).GetField("_maps", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var originalMaps = (MapDefinition[])mapsField.GetValue(screen);
+            string originalTarget = passage.TargetWorldId;
+            try
+            {
+                destination.Id = map.Id;
+                destination.Nodes = new[] { map.Nodes.Single(node => node.Id == "arrival") };
+                mapsField.SetValue(screen, new[] { destination });
+                passage.TargetWorldId = destination.Id;
+                Assert.That(screen.CanEnterPlatformerWorld(destination), Is.True);
+                typeof(WorldMapScreen).GetMethod("DispatchNode", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(screen, new object[] { passage, false });
+                Assert.That(screen.IsSelectingWorld, Is.False, "A passage must never begin an automatic world transfer.");
+                yield return null;
+                Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
+                Assert.That(screen.IsPlatformerOpen, Is.True);
+            }
+            finally
+            {
+                passage.TargetWorldId = originalTarget;
+                mapsField.SetValue(screen, originalMaps);
+                Object.Destroy(destination);
+            }
+        }
+
+        [UnityTest, Timeout(240000)]
         public IEnumerator VerdantPassageWaitsForTheNextWorldToBeReady()
         {
             yield return OpenMap(legacyRoute: true);
@@ -167,7 +205,7 @@ namespace Aevareth.Tests.PlayMode
             body.position = target;
             Physics2D.SyncTransforms();
             yield return WaitFor(() => course.GetComponentsInChildren<UnityEngine.UI.Text>(true)
-                .Any(text => text.text.Contains("exploration is not ready")), "The passage must explain why Tideglass is unavailable.");
+                .Any(text => text.text.Contains("World Map to choose")), "The passage must direct the player to choose a destination on the Atlas.");
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
             Assert.That(screen.IsSelectingWorld, Is.False);
             Assert.That(course.gameObject.activeInHierarchy, Is.True);

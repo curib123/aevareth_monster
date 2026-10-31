@@ -470,13 +470,7 @@ namespace Aevareth.UI
                         ShowEncounter();
                         break;
                     case NodeVisitResult.Portal:
-                        var portalDestination = Array.Find(_maps, map => map != null && map.Id == node.TargetWorldId);
-                        if (!HasPlatformerCheckpointCoverage(portalDestination))
-                        {
-                            ShowFeedback("This world's exploration is not ready yet.");
-                            break;
-                        }
-                        _worldTravelRoutine = StartCoroutine(TravelThroughPortal(node));
+                        ShowFeedback("Open the World Map to choose your next destination.");
                         break;
                 }
             }
@@ -484,34 +478,6 @@ namespace Aevareth.UI
             {
                 ShowFeedback("This location could not open: " + exception.Message);
             }
-        }
-
-        private IEnumerator TravelThroughPortal(MapNodeDefinition portal)
-        {
-            MapDefinition destination = Array.Find(_maps, map => map != null && map.Id == portal.TargetWorldId);
-            if (!HasPlatformerCheckpointCoverage(destination) || !CanEnterPlatformerWorld(destination))
-            {
-                ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
-                _worldTravelRoutine = null;
-                yield break;
-            }
-            yield return null;
-            SetTravelControls(false);
-            if (_session.TryUsePortal(_currentMap, portal, destination))
-            {
-                AevarethUiRuntime.PlayCue("sfx_world_portal");
-                ClosePlatformerCourse();
-                _currentMap = destination;
-                _mapIndex = Array.IndexOf(_maps, destination);
-                _encounterSeeds.Clear();
-                _worldTravelRoutine = null;
-                RefreshPresentation();
-                OpenExploration(true);
-            }
-            else ShowFeedback(_session.LastError);
-            _worldTravelRoutine = null;
-            SetTravelControls(true);
-            RestoreMapFocus();
         }
 
         public void ContinueDialogue()
