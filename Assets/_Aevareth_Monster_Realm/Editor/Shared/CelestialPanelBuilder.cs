@@ -113,6 +113,7 @@ namespace Aevareth.Editor
             Set(serialized, "_shell", shell); Set(serialized, "_socket", socket);
             Set(serialized, "_iconArea", socketArea); Set(serialized, "_focus", focus.gameObject);
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            panel.AuthorRoleIcon();
             focus.gameObject.SetActive(false);
             panel.Show(null, null, -1, null, false, compact);
             return panel;

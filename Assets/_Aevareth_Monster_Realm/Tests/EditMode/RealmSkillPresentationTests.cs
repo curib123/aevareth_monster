@@ -3,12 +3,73 @@ using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 namespace Aevareth.Tests.EditMode
 {
     public sealed class RealmSkillPresentationTests
     {
+        [Test] public void SavedSkillCardsBindRoleIconsInBothMonsterViewsAndBattle()
+        {
+            const string root="Assets/_Aevareth_Monster_Realm/";
+            var scenes=new[]{"Scenes/Home/Home.unity","Scenes/World Map/World Map.unity","Scenes/Battle/Battle.unity"};
+            foreach(string path in scenes)
+            {
+                var scene=EditorSceneManager.OpenPreviewScene(root+path);
+                try
+                {
+                    var cards=scene.GetRootGameObjects().SelectMany(item=>item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
+                    if(path.Contains("Battle/"))Assert.That(cards.Length,Is.EqualTo(4),path);
+                    else Assert.That(cards.Length,Is.GreaterThan(0),path);
+                    foreach(var card in cards)AssertAuthoredRoleIcon(card,path);
+                }
+                finally{EditorSceneManager.ClosePreviewScene(scene);}
+            }
+            string prefabPath=root+"Prefabs/UI/Components/AevarethCelestialSkillCard.prefab";
+            var prefab=PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                var cards=prefab.GetComponentsInChildren<SkillCardPanel>(true);
+                Assert.That(cards.Length,Is.EqualTo(1),prefabPath);
+                AssertAuthoredRoleIcon(cards[0],prefabPath);
+            }
+            finally{PrefabUtility.UnloadPrefabContents(prefab);}
+        }
+
+        private static void AssertAuthoredRoleIcon(SkillCardPanel card,string location)
+        {
+            var binding=new SerializedObject(card).FindProperty("_roleIcon");
+            Assert.That(binding,Is.Not.Null,location+" / "+card.name);
+            var icon=binding.objectReferenceValue as SkillRoleIcon;
+            Assert.That(icon,Is.Not.Null,location+" / "+card.name);
+            Assert.That(icon.transform.IsChildOf(card.transform),Is.True,location+" / "+card.name);
+            Assert.That(icon.raycastTarget,Is.False,location+" / "+card.name);
+        }
+
+        [Test] public void SkillRoleIconTracksEveryRoleAndClearsForEmptyCards()
+        {
+            var go=new GameObject("Role skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());
+                var icon=go.GetComponentInChildren<SkillRoleIcon>(true);
+                Assert.That(icon,Is.Not.Null);
+                foreach(SkillRole role in System.Enum.GetValues(typeof(SkillRole)))
+                {
+                    var skill=BattleSkills.All.First(s=>s.Role==role);
+                    panel.Show(skill,null,1,"Ready",false,true);
+                    Assert.That(icon.gameObject.activeSelf,Is.True,role.ToString());
+                    Assert.That(icon.Role,Is.EqualTo(role));
+                    Assert.That(go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(role.ToString()));
+                    panel.LayoutArchive(480,true,false);
+                    Assert.That(icon.gameObject.activeSelf,Is.True,role.ToString());
+                }
+                panel.Show(null,null,0,"",true,true);
+                Assert.That(icon.gameObject.activeSelf,Is.False);
+            }
+            finally{Object.DestroyImmediate(go);}
+        }
         [Test] public void CircularCardShowsActualFiniteUsesAndReadableDepletionWithoutMutatingRules()
         {
             var go=new GameObject("Skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));

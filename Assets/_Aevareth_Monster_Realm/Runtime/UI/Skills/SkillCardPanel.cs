@@ -8,6 +8,7 @@ namespace Aevareth.UI
     public sealed class SkillCardPanel : MonoBehaviour,ISelectHandler,IDeselectHandler
     {
         [SerializeField] private Image _icon;
+        [SerializeField] private SkillRoleIcon _roleIcon;
         [SerializeField] private Text _title,_role,_effect,_uses,_state;
         [SerializeField] private CelestialPanelGraphic _shell,_socket;
         [SerializeField] private GameObject _focus;
@@ -48,9 +49,10 @@ namespace Aevareth.UI
         }
         public void EnsureVisuals()
         {
-            if(_artwork!=null)return;
             if(Application.isPlaying)return;
 #if UNITY_EDITOR
+            AuthorRoleIcon();
+            if(_artwork!=null)return;
             var theme=CommerceUiTheme.Load();
             if(_iconArea!=null)_iconArea.gameObject.SetActive(false);
             _artwork=SkillArtworkView.Create(transform);_icon=_artwork.Icon;
@@ -72,6 +74,22 @@ namespace Aevareth.UI
             }
 #endif
         }
+        /// <summary>Add the reusable role symbol while explicitly authoring a saved card.</summary>
+        public void AuthorRoleIcon()
+        {
+#if UNITY_EDITOR
+            if(Application.isPlaying||_roleIcon!=null)return;
+            var existing=transform.Find("Skill Role Icon");
+            if(existing!=null)_roleIcon=existing.GetComponent<SkillRoleIcon>();
+            if(_roleIcon==null)
+            {
+                var child=new GameObject("Skill Role Icon",typeof(RectTransform),typeof(CanvasRenderer),typeof(SkillRoleIcon));
+                child.layer=gameObject.layer;child.transform.SetParent(transform,false);_roleIcon=child.GetComponent<SkillRoleIcon>();
+                _roleIcon.color=new Color(.10f,.23f,.24f);_roleIcon.raycastTarget=false;
+                child.SetActive(false);
+            }
+#endif
+        }
         public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false)
         {
             EnsureVisuals();
@@ -79,7 +97,8 @@ namespace Aevareth.UI
             _archiveValid=false;_skill=skill;_shownUses=uses;bool depleted=skill!=null&&uses==0;
             _artwork.Show(skill,locked||depleted);
             _title.text=skill?.DisplayName??"Empty slot";
-            _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Role+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
+            _role.text=skill!=null?Elements.DisplayName(skill.Element)+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
+            if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null);if(skill!=null)_roleIcon.SetRole(skill.Role);}
             _effect.text=skill?.Description??string.Empty;
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
             _state.text=skill==null?"Choose a learned move":(depleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
@@ -93,7 +112,8 @@ namespace Aevareth.UI
         {
             CommerceUi.Region((RectTransform)_artwork.transform,.025f,.12f,.245f,.88f);
             CommerceUi.Region(_title.rectTransform,compact?.275f:.26f,compact?.62f:.77f,.98f,.98f);
-            CommerceUi.Region(_role.rectTransform,compact?.275f:.26f,compact?.42f:.64f,.98f,compact?.63f:.77f);
+            CommerceUi.Region(_role.rectTransform,compact?.34f:.315f,compact?.42f:.64f,.98f,compact?.63f:.77f);
+            if(_roleIcon!=null)CommerceUi.Region(_roleIcon.rectTransform,compact?.275f:.26f,compact?.42f:.64f,compact?.33f:.305f,compact?.63f:.77f);
             CommerceUi.Region(_effect.rectTransform,.26f,.43f,.98f,.64f);
             CommerceUi.Region(_uses.rectTransform,compact?.275f:.26f,compact?.20f:.30f,.98f,.43f);
             CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,0,.98f,compact?.22f:.30f);
@@ -108,7 +128,7 @@ namespace Aevareth.UI
             _role.gameObject.SetActive((!compact||showRole)&&_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
             if(_skill!=null)
             {
-                _role.text=Elements.DisplayName(_skill.Element)+" \u00b7 "+_skill.Role+
+                _role.text=Elements.DisplayName(_skill.Element)+
                     (!compact&&_skill.CooldownTurns>0?" \u00b7 Cooldown "+_skill.CooldownTurns+" turns":string.Empty);
                 _uses.text=_shownUses<0?_skill.MaxUses+" uses":Mathf.Clamp(_shownUses,0,_skill.MaxUses)+" / "+_skill.MaxUses+" uses";
             }
@@ -121,8 +141,16 @@ namespace Aevareth.UI
                     _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
             }
             if(unchanged)return _archiveHeight;
-            ArchiveLine(_title,textLeft,textWidth,ref top,libraryRow?32:compact?38:42);
-            if(!compact||showRole)ArchiveLine(_role,textLeft,textWidth,ref top,libraryRow?24:32);
+            bool roleLine=!compact||showRole;
+            ArchiveLine(_title,textLeft,textWidth-(roleLine?0:40),ref top,libraryRow?32:compact?38:42);
+            float roleTop=top;
+            if(roleLine)ArchiveLine(_role,textLeft+36,textWidth-36,ref top,libraryRow?24:32);
+            if(_roleIcon!=null&&_skill!=null)
+            {
+                var roleRect=_roleIcon.rectTransform;roleRect.anchorMin=roleRect.anchorMax=new Vector2(0,1);roleRect.pivot=new Vector2(0,1);
+                roleRect.anchoredPosition=new Vector2(roleLine?textLeft:textLeft+textWidth-32,-(roleLine?roleTop:libraryRow?12:18));
+                roleRect.sizeDelta=new Vector2(28,28);
+            }
             if(!compact)ArchiveLine(_effect,textLeft,textWidth,ref top,40);
             ArchiveLine(_uses,textLeft,textWidth,ref top,libraryRow?26:36);
             ArchiveLine(_state,textLeft,textWidth,ref top,libraryRow?24:compact?32:34);

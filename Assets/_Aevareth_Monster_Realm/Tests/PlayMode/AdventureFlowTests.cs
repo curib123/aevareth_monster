@@ -1142,6 +1142,10 @@ namespace Aevareth.Tests.PlayMode
                     .GetComponentsInChildren<Text>().Select(text => text.text));
                 Assert.That(label, Does.Contain(state.Skills[index].DisplayName));
                 var card=FindButton("BattleMoveButton"+index).GetComponent<SkillCardPanel>();Assert.That(card,Is.Not.Null);Assert.That(card.Skill,Is.SameAs(state.Skills[index]));
+                var roleIcon=card.GetComponentInChildren<SkillRoleIcon>(true);
+                Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
+                Assert.That(roleIcon.Role,Is.EqualTo(state.Skills[index].Role));
+                Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(state.Skills[index].Role.ToString()));
                 Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo(state.GetSkillUses(index)+" / "+state.Skills[index].MaxUses+" uses"));
                 Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Ready"));Assert.That(card.Icon.enabled,Is.True);
             }

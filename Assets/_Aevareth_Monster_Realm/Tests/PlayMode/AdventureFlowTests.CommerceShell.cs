@@ -29,6 +29,10 @@ namespace Aevareth.Tests.PlayMode
             var known=session.Progress.GetKnownSkillIds(monster);
             var skill=BattleSkills.All.First(s=>!known.Contains(s.Id)&&SkillLearning.Eligible(s,monster,session.Progress.GetMonsterLevel(monster.Id),session.Progress.GetMonsterStats(monster)));
             var move=FindButton("CodexSkill_"+skill.Id);
+            var roleIcon=move.GetComponentInChildren<SkillRoleIcon>(true);
+            Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
+            Assert.That(roleIcon.Role,Is.EqualTo(skill.Role));
+            Assert.That(move.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(move.gameObject);yield return null;yield return null;
             yield return Click(move);
             Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(skill.Id));
@@ -36,6 +40,10 @@ namespace Aevareth.Tests.PlayMode
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(slot.gameObject);yield return null;yield return null;
             yield return Click(slot);
             Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(skill.Id));
+            var slotRole=slot.GetComponentInChildren<SkillRoleIcon>(true);
+            Assert.That(slotRole,Is.Not.Null);Assert.That(slotRole.isActiveAndEnabled,Is.True);
+            Assert.That(slotRole.Role,Is.EqualTo(skill.Role));
+            Assert.That(slot.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
             Assert.That(SceneComponent<MonsterCodexView>(),Is.SameAs(view));
         }
 
