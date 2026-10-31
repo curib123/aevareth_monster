@@ -33,7 +33,10 @@ namespace Aevareth.Tests.EditMode
         [Test] public void IntroAndTutorialResourceRetainsAllSevenSceneIndices()
         {
             Assert.That(AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Resources/Aevareth/UI/FirstJourneyExperience.prefab"),Is.Not.Null);
-            Assert.That(EditorBuildSettings.scenes.Count(s=>s.enabled),Is.EqualTo(7));
+            var established = new[] { "Bootstrap/Bootstrap", "Onboarding/Onboarding", "Character Creation/Character Creation",
+                "Starter Selection/Starter Selection", "Home/Home", "World Map/World Map", "Battle/Battle" };
+            Assert.That(EditorBuildSettings.scenes.Where(s=>s.enabled).Take(established.Length).Select(s=>s.path),
+                Is.EqualTo(established.Select(path=>Root+"Scenes/"+path+".unity")));
         }
         [Test] public void ProgressFillRendersItsActualPartialWidth()
         {

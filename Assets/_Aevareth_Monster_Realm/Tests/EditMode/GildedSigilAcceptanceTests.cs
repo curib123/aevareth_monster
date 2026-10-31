@@ -157,7 +157,7 @@ namespace Aevareth.Tests.EditMode
         public void LoadingPresentationIsReusableWithoutAddingAScene()
         {
             Assert.That(AssetDatabase.LoadAssetAtPath<GameObject>(Root + "/Resources/Aevareth/UI/GildedLoading.prefab"), Is.Not.Null);
-            Assert.That(EditorBuildSettings.scenes.Count(s => s.enabled), Is.EqualTo(7));
+            Assert.That(EditorBuildSettings.scenes.Any(s => s.enabled && s.path.Contains("GildedLoading")), Is.False);
         }
 
         [TestCase(1080,1920)]

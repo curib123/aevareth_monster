@@ -19,7 +19,13 @@ namespace Aevareth.Editor
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Build from the idle validation Editor.");
             for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++){var scene=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);if(scene.isLoaded&&scene.isDirty&&scene.rootCount>0)throw new InvalidOperationException("Preserve modified validation scenes before building.");}
             string output=Path.Combine(project,"Builds/RealmAdventureWindows/AevarethRealmValidation.exe");Directory.CreateDirectory(Path.GetDirectoryName(output));
-            string[] scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();if(scenes.Length!=7)throw new InvalidOperationException("Preserve the seven established build scenes.");
+            string[] scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
+            string[] established={"Bootstrap/Bootstrap","Onboarding/Onboarding","Character Creation/Character Creation",
+                "Starter Selection/Starter Selection","Home/Home","World Map/World Map","Battle/Battle"};
+            if(!scenes.Take(established.Length).SequenceEqual(established.Select(path=>"Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity"))||
+                !scenes.Contains("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity")||
+                !scenes.Contains("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity"))
+                throw new InvalidOperationException("Preserve the established build scenes and independent courses.");
             var previous=PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone);
             try
             {

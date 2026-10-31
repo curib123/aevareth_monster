@@ -34,9 +34,13 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Use new APK/receipt paths outside Assets and an existing signing key.");
 
             string[] scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
-            if (scenes.Length != 7 || !scenes[0].EndsWith("/Bootstrap/Bootstrap.unity") ||
+            string[] established = { "Bootstrap/Bootstrap", "Onboarding/Onboarding", "Character Creation/Character Creation",
+                "Starter Selection/Starter Selection", "Home/Home", "World Map/World Map", "Battle/Battle" };
+            if (!scenes.Take(established.Length).SequenceEqual(established.Select(path => "Assets/_Aevareth_Monster_Realm/Scenes/" + path + ".unity")) ||
+                !scenes.Contains("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity") ||
+                !scenes.Contains("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity") ||
                 scenes.Any(scene => !scene.StartsWith("Assets/_Aevareth_Monster_Realm/Scenes/") || !File.Exists(scene)))
-                throw new InvalidOperationException("All seven authored game scenes must be enabled, Bootstrap first.");
+                throw new InvalidOperationException("The authored game and platformer scenes must be enabled, Bootstrap first.");
 
             // The runner restores the complete isolated ProjectSettings file after Unity exits.
             // No scene authoring, gameplay mutation, save loading or package update occurs here.
