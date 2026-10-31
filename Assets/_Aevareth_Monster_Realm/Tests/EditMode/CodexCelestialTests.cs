@@ -105,8 +105,15 @@ namespace Aevareth.Tests.EditMode
                 var data=new SerializedObject(view);
                 var grid=(RectTransform)data.FindProperty("_statsGrid").objectReferenceValue;
                 var notes=(RectTransform)data.FindProperty("_monsterFieldNotesPanel").objectReferenceValue;
+                var matchup=(Text)data.FindProperty("_monsterElementMatchups").objectReferenceValue;
                 Assert.That(grid,Is.Not.Null);
                 Assert.That(notes,Is.Not.Null);
+                Assert.That(matchup,Is.Not.Null,"Growth owns an authored matchup label.");
+                Assert.That(matchup.fontSize,Is.GreaterThanOrEqualTo(30));
+                var growth=(RectTransform)data.FindProperty("_monsterGrowth").objectReferenceValue;
+                Assert.That(matchup.transform.parent,Is.SameAs(growth));
+                foreach(string name in new[]{"Offence","Defence","Hp","Critical"})
+                    Assert.That(((RectTransform)growth.Find("Monster Stat "+name)).anchorMin.y,Is.GreaterThanOrEqualTo(matchup.rectTransform.anchorMax.y),name);
                 var table=grid.Find("Monster Stats Table");
                 Assert.That(table,Is.Not.Null,"The stats need their own authored table.");
                 Assert.That(table.GetComponent<Image>()?.sprite,Is.Not.Null);
@@ -155,14 +162,23 @@ namespace Aevareth.Tests.EditMode
                 switchTab.Invoke(view,new object[]{1});
                 Assert.That(grid.gameObject.activeSelf,Is.False);
                 Assert.That(notes.gameObject.activeSelf,Is.False);
+                var skill=BattleSkills.NativeLearnset(MapElement.Fire).First(item=>item.PowerPercent>0&&item.UnlockLevel==40);
+                int index=Enumerable.Range(0,BattleSkills.All.Count).First(i=>BattleSkills.All[i]==skill);
+                typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,new object[]{index});
+                var notice=(Text)data.FindProperty("_monsterSkillNotice").objectReferenceValue;
+                Assert.That(notice.text,Does.Contain(ElementMatchupText.ForElement(MapElement.Fire)),"Skill details use the selected move element.");
                 switchTab.Invoke(view,new object[]{2});
                 Assert.That(grid.gameObject.activeSelf,Is.False);
                 Assert.That(notes.gameObject.activeSelf,Is.False);
+                Assert.That(matchup.gameObject.activeSelf,Is.True);
+                Assert.That(matchup.text,Is.EqualTo(ElementMatchupText.ForElement(MapElement.Grass)));
                 for(int i=0;i<buttons.arraySize;i++)
                     Assert.That(((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).interactable,Is.True,"Available points keep each growth button usable.");
                 switchTab.Invoke(view,new object[]{0});
                 Assert.That(grid.gameObject.activeSelf,Is.True);
                 Assert.That(notes.gameObject.activeSelf,Is.True);
+                Assert.That(matchup.gameObject.activeSelf,Is.False);
+                Assert.That(((Text)data.FindProperty("_detailBody").objectReferenceValue).text,Does.Contain(ElementMatchupText.ForElement(MapElement.Grass)));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
@@ -175,7 +191,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice"})
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
                 foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterElementIcons",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
@@ -199,6 +215,48 @@ namespace Aevareth.Tests.EditMode
                 var border=fill.parent.Find("Monster HP Border");
                 Assert.That(border,Is.Not.Null,"The health gauge frame must be authored.");
                 Assert.That(border.GetSiblingIndex(),Is.LessThan(fill.GetSiblingIndex()),"The health fill must render above its frame.");
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [TestCase("Home/Home")][TestCase("World Map/World Map")]
+        public void TrainingUsesAuthoredMatchupsForMonsterAndSkillElements(string path)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CompanionTrainingView>(true)).Single();
+                var data=new SerializedObject(view);var growth=(GameObject)data.FindProperty("_growthGroup").objectReferenceValue;
+                var label=(Text)data.FindProperty("_elementMatchups").objectReferenceValue;
+                Assert.That(label,Is.Not.Null);Assert.That(label.transform.parent,Is.SameAs(growth.transform));
+                Assert.That(label.GetComponent<LayoutElement>()?.preferredHeight,Is.GreaterThan(0));
+                Assert.That(label.fontSize,Is.GreaterThanOrEqualTo(30));
+                var template=(Button)data.FindProperty("_skillTemplate").objectReferenceValue;
+                var card=template.GetComponent<SkillCardPanel>();var cardData=new SerializedObject(card);
+                var skillLabel=(Text)cardData.FindProperty("_matchup").objectReferenceValue;
+                Assert.That(skillLabel,Is.Not.Null);
+                Assert.That(skillLabel.fontSize,Is.GreaterThanOrEqualTo(28));
+                Assert.That(template.GetComponent<LayoutElement>().preferredHeight,Is.GreaterThanOrEqualTo(420));
+                foreach(string field in new[]{"_title","_role","_effect","_uses","_state"})
+                {
+                    var text=(Text)cardData.FindProperty(field).objectReferenceValue;
+                    Assert.That(text.alignment,Is.EqualTo(TextAnchor.MiddleLeft),field);
+                    Assert.That(text.rectTransform.anchorMax.y<=skillLabel.rectTransform.anchorMin.y||
+                        text.rectTransform.anchorMin.y>=skillLabel.rectTransform.anchorMax.y,Is.True,field);
+                }
+                Assert.That(((Text)cardData.FindProperty("_state").objectReferenceValue).rectTransform.anchorMin.y,Is.GreaterThanOrEqualTo(.05f),"Keep the state inside the painted card rim.");
+                File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                view.Open(new WorldSession(_path),"leafkit",new[]{monster},"leafkit",null,null);
+                Assert.That(label.text,Is.EqualTo(ElementMatchupText.ForElement(monster.Element)));
+                var attack=BattleSkills.NativeLearnset(MapElement.Fire)[0];
+                var copy=view.GetComponentsInChildren<SkillCardPanel>(true).Single(item=>item.Skill==attack);
+                var copyLabel=(Text)new SerializedObject(copy).FindProperty("_matchup").objectReferenceValue;
+                Assert.That(copyLabel.text,Is.EqualTo(ElementMatchupText.ForSkill(attack).TrimStart('\n')));
+                var support=BattleSkills.NativeLearnset(MapElement.Fire)[2];
+                var supportCard=view.GetComponentsInChildren<SkillCardPanel>(true).Single(item=>item.Skill==support);
+                Assert.That(((Text)new SerializedObject(supportCard).FindProperty("_matchup").objectReferenceValue).gameObject.activeSelf,Is.False);
+                view.Close();
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
@@ -238,6 +296,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.OpenDetail(new WorldSession(_path),"leafkit",representatives[1].Id,null),Is.True);
             Assert.That(icon.gameObject.activeSelf,Is.False,"Unknown monsters must not disclose their element.");
             Assert.That(icon.sprite,Is.Null);
+            var matchups=(Text)data.FindProperty("_monsterElementMatchups").objectReferenceValue;
+            Assert.That(matchups.gameObject.activeSelf,Is.False);
+            Assert.That(matchups.text,Is.Empty);
+            Assert.That(((Text)data.FindProperty("_detailBody").objectReferenceValue).text,Does.Not.Contain("Attacks strong vs"));
         }
 
         [Test] public void MonsterTitleKeepsAuthoredTextSettingsWhenDetailsRefresh()

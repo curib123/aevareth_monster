@@ -17,7 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private RectTransform _content;
         [SerializeField] private GameObject _growthGroup, _skillGroup;
-        [SerializeField] private Text _title, _identity, _points, _evolution, _passive, _status;
+        [SerializeField] private Text _title, _identity, _points, _evolution, _passive, _status, _elementMatchups;
         [SerializeField] private Image _portrait;
         [SerializeField] private Button _close, _growthTab, _skillsTab, _elementFilter, _knownFilter;
         [SerializeField] private Text _elementFilterLabel, _knownFilterLabel, _equipmentHint;
@@ -264,6 +264,7 @@ namespace Aevareth.UI
                 _title.text = "Companion training"; _identity.text = string.Empty;
                 _points.text = "Choose a companion from your collection.";
                 _evolution.text = _passive.text = string.Empty;
+                if(_elementMatchups!=null)_elementMatchups.text=string.Empty;
                 _portrait.sprite = null; _portrait.enabled = false;
                 foreach (Text value in _statValues) value.text = string.Empty;
                 foreach (Button button in _statButtons) button.interactable = false;
@@ -299,6 +300,7 @@ namespace Aevareth.UI
             }
             _evolution.text = EvolutionSummary(_monster, level);
             _passive.text = "COMPANION PASSIVE\n" + PassiveRules.Description(_monster.Passive);
+            if(_elementMatchups!=null)_elementMatchups.text=ElementMatchupText.ForElement(_monster.Element);
 
             var known = new HashSet<string>(progress.GetKnownSkillIds(_monster), StringComparer.Ordinal);
             var equipped = progress.GetEquippedSkills(_monster);

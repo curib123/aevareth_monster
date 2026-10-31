@@ -15,6 +15,148 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Monster Element Matchups")]
+        public static void AuthorElementMatchups()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme=CommerceUiTheme.Load();
+            if(theme==null)throw new InvalidOperationException("The shared monster UI theme is missing.");
+            string[] names={"Home/Home","World Map/World Map"};
+            var scenes=new Scene[names.Length];var opened=new bool[names.Length];
+            var codex=new MonsterCodexView[names.Length];var training=new CompanionTrainingView[names.Length];
+            try
+            {
+                for(int i=0;i<names.Length;i++)
+                {
+                    string path=Root+names[i]+".unity";scenes[i]=SceneManager.GetSceneByPath(path);
+                    opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                    var roots=scenes[i].GetRootGameObjects();
+                    codex[i]=roots.SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    training[i]=roots.SelectMany(root=>root.GetComponentsInChildren<CompanionTrainingView>(true)).Single();
+                    var c=new SerializedObject(codex[i]);var t=new SerializedObject(training[i]);
+                    var growth=(RectTransform)c.FindProperty("_monsterGrowth").objectReferenceValue;
+                    var group=(GameObject)t.FindProperty("_growthGroup").objectReferenceValue;
+                    var template=(Button)t.FindProperty("_skillTemplate").objectReferenceValue;
+                    if(growth==null||growth.Find("Monster Growth Stats Panel")==null||group==null||group.GetComponent<VerticalLayoutGroup>()==null||
+                       template==null||template.GetComponent<SkillCardPanel>()==null)
+                        throw new InvalidOperationException("The authored monster growth and training controls are incomplete: "+path);
+                    foreach(string name in new[]{"Offence","Defence","Hp","Critical"})
+                        if(growth.Find("Monster Stat "+name)==null)throw new InvalidOperationException("Missing growth row "+name+" in "+path);
+                    var card=new SerializedObject(template.GetComponent<SkillCardPanel>());
+                    foreach(string field in new[]{"_title","_role","_effect","_uses","_state","_artwork"})
+                        if(card.FindProperty(field).objectReferenceValue==null)throw new InvalidOperationException("Missing skill template "+field+" in "+path);
+                }
+                for(int i=0;i<names.Length;i++)
+                {
+                    var c=new SerializedObject(codex[i]);var t=new SerializedObject(training[i]);
+                    var growth=(RectTransform)c.FindProperty("_monsterGrowth").objectReferenceValue;
+                    var label=growth.Find("Monster Element Matchups")?.GetComponent<Text>()??
+                        CommerceUi.Text("Monster Element Matchups",growth,string.Empty,theme,.04f,.005f,.96f,.145f,24);
+                    label.alignment=TextAnchor.MiddleLeft;label.fontSize=label.resizeTextMaxSize=30;label.resizeTextForBestFit=false;
+                    label.color=CommerceUi.Ink;
+                    label.raycastTarget=false;label.gameObject.SetActive(false);CommerceUi.Region(label.rectTransform,.04f,.005f,.96f,.145f);
+                    c.FindProperty("_monsterElementMatchups").objectReferenceValue=label;c.ApplyModifiedPropertiesWithoutUndo();
+                    ArrangeGrowthMatchups(growth);
+                    var notice=(Text)c.FindProperty("_monsterSkillNotice").objectReferenceValue;
+                    if(notice!=null){notice.color=CommerceUi.Ink;notice.alignment=TextAnchor.MiddleLeft;notice.resizeTextForBestFit=false;}
+
+                    var group=(GameObject)t.FindProperty("_growthGroup").objectReferenceValue;
+                    var trainingLabel=group.transform.Find("Training Element Matchups")?.GetComponent<Text>()??
+                        CommerceUi.Text("Training Element Matchups",group.transform,string.Empty,theme,0,0,1,1,24);
+                    trainingLabel.alignment=TextAnchor.MiddleLeft;trainingLabel.raycastTarget=false;
+                    trainingLabel.fontSize=trainingLabel.resizeTextMaxSize=30;trainingLabel.resizeTextForBestFit=false;trainingLabel.color=CommerceUi.Ink;
+                    var trainingHeight=trainingLabel.GetComponent<LayoutElement>()??trainingLabel.gameObject.AddComponent<LayoutElement>();
+                    trainingHeight.minHeight=trainingHeight.preferredHeight=110;
+                    t.FindProperty("_elementMatchups").objectReferenceValue=trainingLabel;t.ApplyModifiedPropertiesWithoutUndo();
+
+                    var template=(Button)t.FindProperty("_skillTemplate").objectReferenceValue;
+                    var card=new SerializedObject(template.GetComponent<SkillCardPanel>());
+                    var skillLabel=template.transform.Find("Skill Element Matchups")?.GetComponent<Text>()??
+                        CommerceUi.Text("Skill Element Matchups",template.transform,string.Empty,theme,.27f,.29f,.96f,.54f,28);
+                    skillLabel.alignment=TextAnchor.MiddleLeft;skillLabel.raycastTarget=false;
+                    skillLabel.fontSize=skillLabel.resizeTextMaxSize=28;skillLabel.resizeTextForBestFit=false;skillLabel.color=CommerceUi.Ink;
+                    CommerceUi.Region(skillLabel.rectTransform,.27f,.29f,.96f,.54f);
+                    card.FindProperty("_matchup").objectReferenceValue=skillLabel;card.ApplyModifiedPropertiesWithoutUndo();
+                    foreach(var region in new[]{("_title",.27f,.84f,.96f,.97f,34),("_role",.315f,.72f,.96f,.84f,25),
+                        ("_effect",.27f,.54f,.96f,.72f,25),("_uses",.27f,.19f,.96f,.29f,26),("_state",.27f,.07f,.96f,.19f,24)})
+                    {
+                        var text=(Text)card.FindProperty(region.Item1).objectReferenceValue;
+                        CommerceUi.Region(text.rectTransform,region.Item2,region.Item3,region.Item4,region.Item5);
+                        text.alignment=TextAnchor.MiddleLeft;text.fontSize=text.resizeTextMaxSize=region.Item6;
+                        text.resizeTextMinSize=Mathf.Min(20,region.Item6);text.resizeTextForBestFit=true;text.color=CommerceUi.Ink;
+                        foreach(var shadow in text.GetComponents<Shadow>())shadow.enabled=false;
+                    }
+                    var role=card.FindProperty("_roleIcon").objectReferenceValue as SkillRoleIcon;
+                    if(role!=null)CommerceUi.Region(role.rectTransform,.27f,.72f,.305f,.84f);
+                    var cardHeight=template.GetComponent<LayoutElement>()??template.gameObject.AddComponent<LayoutElement>();
+                    cardHeight.minHeight=cardHeight.preferredHeight=420;
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
+                }
+            }
+            finally {for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
+        public static void RenderElementMatchupsPreview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string sessionToken=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if(string.IsNullOrEmpty(sessionToken)||string.IsNullOrWhiteSpace(output)||
+               (Path.GetFullPath(output).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar)
+                   .StartsWith(Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("A scoped test session and preview output outside Assets are required.");
+            Directory.CreateDirectory(output);
+            var previous=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(Root+"Home/Home.unity",OpenSceneMode.Single);
+                var canvas=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Canvas>()).Single();
+                var home=canvas.GetComponent<HomeScreen>();var view=canvas.GetComponentInChildren<MonsterCodexView>(true);
+                var session=new WorldSession();
+                if(home==null||canvas.worldCamera==null||view==null||!view.OpenDetail(session,"leafkit","leafkit",null))
+                    throw new InvalidOperationException("The saved Home monster presentation is incomplete.");
+                var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+                typeof(MonsterCodexView).GetMethod("ShowMonsterTab",flags).Invoke(view,new object[]{2});
+                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"monster-growth.png"),view.ApplyLayout);
+                view.SetTab(true);
+                var skill=BattleSkills.NativeLearnset(MapElement.Fire).First(item=>item.PowerPercent>0&&item.UnlockLevel==40);
+                int skillIndex=Enumerable.Range(0,BattleSkills.All.Count).First(i=>BattleSkills.All[i]==skill);
+                typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill",flags).Invoke(view,new object[]{skillIndex});
+                var data=new SerializedObject(view);var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                var notice=(Text)data.FindProperty("_monsterSkillNotice").objectReferenceValue;
+                view.ApplyLayout();CommerceUi.Reveal(scroll,notice.gameObject);
+                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"monster-skill-details.png"),view.ApplyLayout);
+                view.Close();
+                var training=home.CollectionView.TrainingView;
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                if(training==null||monster==null)throw new InvalidOperationException("The authored training view is incomplete.");
+                training.Open(session,"leafkit",new[]{monster},"leafkit",null,null);
+                var t=new SerializedObject(training);var trainingScroll=(ScrollRect)t.FindProperty("_scroll").objectReferenceValue;
+                var growth=(Text)t.FindProperty("_elementMatchups").objectReferenceValue;
+                training.ApplyLayout();CommerceUi.Reveal(trainingScroll,growth.gameObject);
+                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"training-growth.png"),training.ApplyLayout);
+                typeof(CompanionTrainingView).GetMethod("ShowTab",flags).Invoke(training,new object[]{true});
+                var first=training.GetComponentsInChildren<SkillCardPanel>(true).First(panel=>panel.Skill!=null&&panel.Skill.PowerPercent>0&&panel.name.StartsWith("TrainSkill_",StringComparison.Ordinal));
+                training.ApplyLayout();CommerceUi.Reveal(trainingScroll,first.gameObject);
+                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"training-skills.png"),training.ApplyLayout);
+                training.Close();
+            }
+            finally{StartupSceneBuilder.RestoreScenes(previous);}
+        }
+
+        private static void ArrangeGrowthMatchups(RectTransform growth)
+        {
+            CommerceUi.Region((RectTransform)growth.Find("Monster Growth Stats Panel"),.02f,.15f,.98f,.80f);
+            string[] names={"Offence","Defence","Hp","Critical"};
+            for(int i=0;i<names.Length;i++)
+            {
+                float top=.79f-i*.16f;
+                CommerceUi.Region((RectTransform)growth.Find("Monster Stat "+names[i]),.04f,top-.16f,.96f,top);
+            }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Style Approved Monster View")]
         public static void StyleApprovedMonsterView()
         {
@@ -304,7 +446,8 @@ namespace Aevareth.Editor
             CommerceUi.Region(hpBorderImage.rectTransform,0,0,1,1);hpBorderImage.transform.SetAsFirstSibling();
 
             var pointsPanel=GrowthPanel(growth,"Monster Growth Points Panel",theme,.02f,.82f,.98f,.99f);
-            var statsPanel=GrowthPanel(growth,"Monster Growth Stats Panel",theme,.02f,.04f,.98f,.80f);
+            bool hasMatchups=data.FindProperty("_monsterElementMatchups").objectReferenceValue!=null;
+            var statsPanel=GrowthPanel(growth,"Monster Growth Stats Panel",theme,.02f,hasMatchups?.15f:.04f,.98f,.80f);
             pointsPanel.SetAsFirstSibling();statsPanel.SetAsFirstSibling();
             var growthFace=growth.GetComponent<Image>();if(growthFace!=null){growthFace.color=Color.clear;growthFace.raycastTarget=false;}
             var growthFrame=growth.Find("Gilded Frame");if(growthFrame!=null)growthFrame.gameObject.SetActive(false);
@@ -317,7 +460,7 @@ namespace Aevareth.Editor
             CommerceUi.Region(points.rectTransform,.07f,.83f,.93f,.92f);
             for(int i=0;i<growthRows.Length;i++)
             {
-                float top=.79f-i*.185f,bottom=top-.185f;
+                float step=hasMatchups?.16f:.185f;float top=.79f-i*step,bottom=top-step;
                 CommerceUi.Region(growthRows[i],.04f,bottom,.96f,top);
                 var face=growthRows[i].GetComponent<Image>();face.color=Color.clear;face.raycastTarget=false;
                 var frame=growthRows[i].Find("Gilded Frame");if(frame!=null)frame.gameObject.SetActive(false);

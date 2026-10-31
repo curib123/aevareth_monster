@@ -36,16 +36,16 @@ namespace Aevareth.UI
             if(_monsterTab!=1||_entry==null||!_entry.Discovered||index<0||index>=BattleSkills.All.Count)return;
             if(!string.IsNullOrEmpty(_pendingMonsterSkill)){_pendingMonsterSkill=null;RefreshDetail();}
             var skill=BattleSkills.All[index];
-            SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Description);
+            SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Description+ElementMatchupText.ForSkill(skill));
             if(!_entry.Owned||_monsterSession==null)return;
             if(!SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats))
-            {SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Requirements+"\n"+skill.Description);return;}
+            {SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Requirements+"\n"+skill.Description+ElementMatchupText.ForSkill(skill));return;}
             foreach(var equipped in _entry.EquippedSkills)if(equipped!=null&&equipped.Id==skill.Id)
                 return;
             if(!_monsterSession.TryLearnSkill(_entry.Id,skill.Id,_monsterStarter,_catalog))
             {SetMonsterSkillNotice(_monsterSession.LastError);return;}
             _pendingMonsterSkill=skill.Id;RefreshMonsterSnapshot();
-            SetMonsterSkillNotice(skill.DisplayName+" · Choose an equipped slot");
+            SetMonsterSkillNotice(skill.DisplayName+" · Choose an equipped slot"+ElementMatchupText.ForSkill(skill));
         }
         private void EquipMonsterSkill(int slot)
         {
@@ -121,6 +121,11 @@ namespace Aevareth.UI
             if(_monsterFieldNotesPanel!=null)_monsterFieldNotesPanel.gameObject.SetActive(overview);
             if(_detailScroll!=null)_detailScroll.gameObject.SetActive(!growth);
             if(_monsterGrowth!=null)_monsterGrowth.gameObject.SetActive(growth&&_entry.Discovered);
+            if(_monsterElementMatchups!=null)
+            {
+                _monsterElementMatchups.gameObject.SetActive(growth&&_entry.Discovered);
+                _monsterElementMatchups.text=_entry.Discovered?ElementMatchupText.ForElement(_entry.Monster.Element):string.Empty;
+            }
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();
             if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+BattleSkills.All.Count;}
             if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.Discovered&&skills);
@@ -151,6 +156,7 @@ namespace Aevareth.UI
             _formLabel.text=_monsterPresentation!=null?"Evolution Stage":(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
             _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
                 (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
+            _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
             ShowStatGrid(stats);

@@ -83,7 +83,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _monsterHeroSlot,_monsterHpBar;
         [SerializeField] private Sprite _unknownHeroBackground;
         [SerializeField] private Image[] _monsterFormArt=Array.Empty<Image>();
-        [SerializeField] private Text _monsterSkillNotice;
+        [SerializeField] private Text _monsterSkillNotice, _monsterElementMatchups;
         private WorldSession _monsterSession;
         private string _monsterStarter,_pendingMonsterSkill;
         private int _monsterTab;
