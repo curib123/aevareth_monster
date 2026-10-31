@@ -121,10 +121,9 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"The actual world entrance opens the field.");
             var session=AppRoot.Instance.World;string nodeId=session.Progress.GetCurrentNodeId(worldId),profile=File.ReadAllText(ProfilePath);int coins=session.Progress.Coins;
             AssertRetiredTrainingRoutes();
-            yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&Find<Button>("PlatformerJournalButton").IsInteractable(),"Field journal input is ready after entering the saved field.");
-            yield return FocusAndClick(Find<Button>("PlatformerJournalButton"));
-            yield return WaitFor(()=>SceneComponent<AdventureJournalView>().IsOpen,"The native field journal pointer opens its authored modal.");
-            yield return Click(Find<Button>("Journal Return Home"));yield return LoadSceneWait(HomePath);
+            yield return WaitFor(()=>!screen.IsLoading&&!screen.IsTravelling&&!screen.IsModalOpen&&CourseButton("Pause Button").IsInteractable(),"Pause input is ready after entering the saved course.");
+            yield return FocusAndClick(CourseButton("Pause Button"));
+            yield return FocusAndClick(CourseButton("Home"));yield return LoadSceneWait(HomePath);
             var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
             yield return FocusAndClick(Find<Button>("Monster Allocate Defence"));var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,0);
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(cross.Id));
@@ -144,6 +143,8 @@ namespace Aevareth.Tests.PlayMode
             if(!screen.IsPlatformerOpen)yield return Click(Find<Button>("WorldNode_"+worldId));yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld&&screen.CurrentMap.Id==worldId,"Return to the saved field.");
             Assert.That(session.Progress.GetCurrentNodeId(worldId),Is.EqualTo(nodeId));Assert.That(session.Progress.Coins,Is.EqualTo(coins));Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+        private static Button CourseButton(string name) => SceneComponent<PlatformerAdventureView>()
+            .GetComponentsInChildren<Button>(true).Single(button => button.name == name);
         private IEnumerator OpenTrainingWithPointer(CompanionCollectionView collection)
         {
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster.Id==TraineeId);EventSystem.current.SetSelectedGameObject(card.gameObject);yield return null;yield return null;

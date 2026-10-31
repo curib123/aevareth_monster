@@ -52,8 +52,9 @@ namespace Aevareth.UI
         private Button _listeningContinue, _listeningBattle, _listeningLater;
 
         public MapDefinition CurrentMap => _currentMap;
+        public string PlatformerObjective => _session?.GetQuestObjective();
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (_platformerView != null && _platformerView.IsRewardOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (_platformerView != null && (_platformerView.IsRewardOpen || _platformerView.IsPauseOpen)) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
@@ -600,6 +601,7 @@ namespace Aevareth.UI
         private void RefreshPresentation()
         {
             if (_currentMap == null) return;
+            _platformerView?.RefreshObjective();
             var frame = GetComponent<PortraitFrame>();
             if (frame != null) frame.ApplyLayout();
             if (IsPlatformerOpen) TryPresentPendingWorldUnlock();

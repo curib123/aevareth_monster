@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Serialization;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace Aevareth.UI
 {
@@ -16,14 +17,20 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
         [FormerlySerializedAs("_locationsButton"), SerializeField] private Button _homeButton;
         [SerializeField] private Button _worldsButton, _journalButton;
+        [SerializeField] private Button _pauseButton, _pauseBackdropButton, _codexButton;
+        [SerializeField] private GameObject _pauseRoot;
+        [SerializeField] private PlatformerObjectivePanel _objectivePanel;
         [SerializeField] private GameObject _feedbackRoot;
         [SerializeField] private Text _feedbackLabel;
         [SerializeField] private PlatformerRewardPanel _rewardPanel;
         [SerializeField] private float _feedbackSeconds = 5f;
         private Coroutine _feedbackRoutine;
+        private bool _paused;
+        private float _previousTimeScale;
 
         public Camera CourseCamera => _camera != null ? _camera.GetComponent<Camera>() : null;
         public bool IsRewardOpen => _rewardPanel != null && _rewardPanel.IsOpen;
+        public bool IsPauseOpen => _paused;
 
         private void OnEnable()
         {
@@ -31,6 +38,9 @@ namespace Aevareth.UI
             if (_homeButton != null) _homeButton.onClick.AddListener(OpenHome);
             if (_worldsButton != null) _worldsButton.onClick.AddListener(OpenWorlds);
             if (_journalButton != null) _journalButton.onClick.AddListener(OpenJournal);
+            if (_pauseButton != null) _pauseButton.onClick.AddListener(OpenPause);
+            if (_pauseBackdropButton != null) _pauseBackdropButton.onClick.AddListener(ClosePause);
+            if (_codexButton != null) _codexButton.onClick.AddListener(OpenCodex);
         }
 
         public void Bind(WorldMapScreen owner)
@@ -39,6 +49,7 @@ namespace Aevareth.UI
             _owner = owner;
             if (isActiveAndEnabled && owner != null) owner.RegisterPlatformerView(this);
             if (_controls != null) _controls.BindOwner(owner);
+            if (_objectivePanel != null) _objectivePanel.Bind(owner);
             if (_storyPoints == null) return;
             foreach (var point in _storyPoints)
                 if (point != null) point.BindOwner(owner);
@@ -46,9 +57,13 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            ClosePause();
             if (_homeButton != null) _homeButton.onClick.RemoveListener(OpenHome);
             if (_worldsButton != null) _worldsButton.onClick.RemoveListener(OpenWorlds);
             if (_journalButton != null) _journalButton.onClick.RemoveListener(OpenJournal);
+            if (_pauseButton != null) _pauseButton.onClick.RemoveListener(OpenPause);
+            if (_pauseBackdropButton != null) _pauseBackdropButton.onClick.RemoveListener(ClosePause);
+            if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
             if (_owner != null) _owner.UnregisterPlatformerView(this);
             if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
             _feedbackRoutine = null;
@@ -56,14 +71,45 @@ namespace Aevareth.UI
             if (_rewardPanel != null) _rewardPanel.Close();
         }
 
-        private void OpenHome() => _owner?.GoHome();
-        private void OpenWorlds() => _owner?.ShowWorldMap();
+        private void Update()
+        {
+            if (_paused && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                ClosePause();
+        }
+
+        private void OpenPause()
+        {
+            if (_paused || _pauseRoot == null || _owner == null || _owner.IsLoading ||
+                _owner.IsTravelling || _owner.IsModalOpen) return;
+            _controls?.CancelHeldInput();
+            _previousTimeScale = Time.timeScale;
+            _paused = true;
+            Time.timeScale = 0f;
+            _pauseRoot.SetActive(true);
+            if (EventSystem.current != null && _homeButton != null)
+                EventSystem.current.SetSelectedGameObject(_homeButton.gameObject);
+        }
+
+        private void ClosePause()
+        {
+            if (!_paused) return;
+            _paused = false;
+            Time.timeScale = _previousTimeScale;
+            if (_pauseRoot != null) _pauseRoot.SetActive(false);
+            if (isActiveAndEnabled) RestoreFocus();
+        }
+
+        private void OpenHome() { ClosePause(); _owner?.GoHome(); }
+        private void OpenWorlds() { ClosePause(); _owner?.ShowWorldMap(); }
+        private void OpenCodex() { ClosePause(); _owner?.OpenCodex(); }
         private void OpenJournal() => _owner?.ShowMapDetails();
+        public void RefreshObjective() => _objectivePanel?.Refresh();
 
         public void RestoreFocus()
         {
-            if (EventSystem.current != null && _worldsButton != null)
-                EventSystem.current.SetSelectedGameObject(_worldsButton.gameObject);
+            var button = _pauseButton != null ? _pauseButton : _worldsButton;
+            if (EventSystem.current != null && button != null)
+                EventSystem.current.SetSelectedGameObject(button.gameObject);
         }
 
         public bool SupportsLocation(string worldId, string locationId)

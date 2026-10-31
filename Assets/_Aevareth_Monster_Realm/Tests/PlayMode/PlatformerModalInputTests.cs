@@ -13,6 +13,122 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class PlatformerModalInputTests
     {
+        [UnityTest]
+        public IEnumerator PauseFreezesAirbornePhysicsAndRestoresTimeOnResumeAndDisable()
+        {
+            float originalScale = Time.timeScale;
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            var course = new GameObject("Course");
+            course.SetActive(false);
+            var view = course.AddComponent<PlatformerAdventureView>();
+            var open = new GameObject("Pause", typeof(RectTransform), typeof(Image), typeof(Button));
+            var backdrop = new GameObject("Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
+            var panel = new GameObject("Pause panel");
+            panel.SetActive(false);
+            var player = new GameObject("Airborne player");
+            var body = player.AddComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            body.linearVelocity = Vector2.up * 3f;
+            try
+            {
+                Set(view, "_pauseButton", open.GetComponent<Button>());
+                Set(view, "_pauseBackdropButton", backdrop.GetComponent<Button>());
+                Set(view, "_pauseRoot", panel);
+                view.Bind(owner);
+                course.SetActive(true);
+                Time.timeScale = .65f;
+                yield return new WaitForFixedUpdate();
+
+                open.GetComponent<Button>().onClick.Invoke();
+                Assert.That(panel.activeSelf, Is.True);
+                Assert.That(owner.IsModalOpen, Is.True);
+                Assert.That(Time.timeScale, Is.Zero);
+                Vector2 position = body.position;
+                yield return new WaitForSecondsRealtime(.12f);
+                Assert.That(body.position, Is.EqualTo(position));
+
+                backdrop.GetComponent<Button>().onClick.Invoke();
+                Assert.That(panel.activeSelf, Is.False);
+                Assert.That(Time.timeScale, Is.EqualTo(.65f));
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.position.y, Is.GreaterThan(position.y));
+
+                open.GetComponent<Button>().onClick.Invoke();
+                course.SetActive(false);
+                Assert.That(Time.timeScale, Is.EqualTo(.65f));
+                Assert.That(panel.activeSelf, Is.False);
+            }
+            finally
+            {
+                Time.timeScale = originalScale;
+                Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(open);
+                Object.Destroy(backdrop); Object.Destroy(panel); Object.Destroy(player);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PauseClearsHeldMovementUntilPressedAgain()
+        {
+            float originalScale = Time.timeScale;
+            var ownerObject = new GameObject("Adventure owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            var player = new GameObject("Player");
+            var body = player.AddComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            var motor = player.AddComponent<PlatformerMotor>();
+            var course = new GameObject("Course");
+            course.SetActive(false);
+            var view = course.AddComponent<PlatformerAdventureView>();
+            var controls = course.AddComponent<PlatformerTouchControls>();
+            var right = new GameObject("Right").AddComponent<PlatformerTouchButton>();
+            var open = new GameObject("Pause", typeof(RectTransform), typeof(Image), typeof(Button));
+            var backdrop = new GameObject("Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
+            var panel = new GameObject("Pause panel");
+            panel.SetActive(false);
+            var events = new GameObject("EventSystem").AddComponent<EventSystem>();
+            var pointer = new PointerEventData(events) { pointerId = 1 };
+            try
+            {
+                Set(controls, "_motor", motor);
+                Set(controls, "_right", right);
+                Set(view, "_controls", controls);
+                Set(view, "_pauseButton", open.GetComponent<Button>());
+                Set(view, "_pauseBackdropButton", backdrop.GetComponent<Button>());
+                Set(view, "_pauseRoot", panel);
+                view.Bind(owner);
+                course.SetActive(true);
+                Time.timeScale = 1f;
+                right.OnPointerDown(pointer);
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
+
+                open.GetComponent<Button>().onClick.Invoke();
+                yield return null;
+                Assert.That(owner.IsModalOpen, Is.True);
+                Assert.That(body.linearVelocity.x, Is.Zero.Within(.01f));
+                backdrop.GetComponent<Button>().onClick.Invoke();
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.Zero.Within(.01f));
+                right.OnPointerUp(pointer);
+                right.OnPointerDown(pointer);
+                yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
+            }
+            finally
+            {
+                Time.timeScale = originalScale;
+                Object.Destroy(course); Object.Destroy(ownerObject); Object.Destroy(player);
+                Object.Destroy(right.gameObject); Object.Destroy(open); Object.Destroy(backdrop);
+                Object.Destroy(panel); Object.Destroy(events.gameObject);
+            }
+        }
+
 #if UNITY_EDITOR
         [UnityTest]
         public IEnumerator StoryModalReceivesTouchesInsteadOfTheOverlaidMovementControls()

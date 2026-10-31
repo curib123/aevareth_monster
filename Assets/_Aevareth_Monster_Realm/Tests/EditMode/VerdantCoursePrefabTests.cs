@@ -3,11 +3,80 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class VerdantCoursePrefabTests
     {
+        [Test]
+        public void WayfarerHudKeepsAuthoredControlsAndModalBoundInSafeAreas()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            var canvas = prefab.transform.Find("Platformer HUD");
+            Assert.That(canvas, Is.Not.Null);
+            var safe = canvas.Find("Safe Controls");
+            var overlay = canvas.Find("Safe Wayfarer HUD");
+            Assert.That(safe, Is.Not.Null);
+            Assert.That(overlay, Is.Not.Null);
+            Assert.That(safe.GetComponent<AevarethSafeArea>(), Is.Not.Null);
+            Assert.That(overlay.GetComponent<AevarethSafeArea>(), Is.Not.Null);
+            Assert.That(safe.GetComponent<CanvasGroup>(), Is.Not.Null);
+
+            var view = new SerializedObject(prefab.GetComponent<PlatformerAdventureView>());
+            var pause = view.FindProperty("_pauseButton").objectReferenceValue as Button;
+            var pauseRoot = view.FindProperty("_pauseRoot").objectReferenceValue as GameObject;
+            var backdrop = view.FindProperty("_pauseBackdropButton").objectReferenceValue as Button;
+            var objective = view.FindProperty("_objectivePanel").objectReferenceValue as PlatformerObjectivePanel;
+            Assert.That(pause, Is.Not.Null);
+            Assert.That(pause.transform.IsChildOf(safe), Is.True);
+            Assert.That(pauseRoot, Is.Not.Null);
+            Assert.That(pauseRoot.activeSelf, Is.False);
+            Assert.That(pauseRoot.transform.IsChildOf(overlay), Is.True);
+            Assert.That(pauseRoot.transform.IsChildOf(safe), Is.False);
+            Assert.That(backdrop, Is.Not.Null);
+            Assert.That(backdrop.transform.IsChildOf(pauseRoot.transform), Is.True);
+            Assert.That(objective, Is.Not.Null);
+            Assert.That(objective.transform.IsChildOf(safe), Is.True);
+            var objectiveFields = new SerializedObject(objective);
+            Assert.That(objectiveFields.FindProperty("_worldName").objectReferenceValue, Is.Not.Null);
+            Assert.That(objectiveFields.FindProperty("_objective").objectReferenceValue, Is.Not.Null);
+            var worldPanel = (RectTransform)objective.transform;
+            Assert.That(worldPanel.GetComponent<Image>().type, Is.EqualTo(Image.Type.Simple));
+            var titleRect = (RectTransform)((Text)objectiveFields.FindProperty("_worldName").objectReferenceValue).transform;
+            var objectiveRect = (RectTransform)((Text)objectiveFields.FindProperty("_objective").objectReferenceValue).transform;
+            Assert.That(titleRect.anchoredPosition.y - titleRect.sizeDelta.y * .5f,
+                Is.GreaterThan(objectiveRect.anchoredPosition.y + objectiveRect.sizeDelta.y * .5f), "Title and objective must not overlap.");
+            foreach (var textRect in new[] { titleRect, objectiveRect })
+                Assert.That(Mathf.Abs(textRect.anchoredPosition.y) + textRect.sizeDelta.y * .5f,
+                    Is.LessThanOrEqualTo(worldPanel.sizeDelta.y * .5f - 24f), "Text must stay within the opaque parchment face.");
+            Assert.That(pauseRoot.transform.Find("Navigation Panel").GetComponent<Image>().type, Is.EqualTo(Image.Type.Simple));
+            Assert.That(view.FindProperty("_journalButton").objectReferenceValue, Is.Null);
+
+            foreach (string field in new[] { "_homeButton", "_worldsButton", "_codexButton" })
+            {
+                var button = view.FindProperty(field).objectReferenceValue as Button;
+                Assert.That(button, Is.Not.Null, field);
+                Assert.That(button.transform.IsChildOf(pauseRoot.transform), Is.True, field);
+                Assert.That(button.GetComponentsInChildren<Text>(true), Is.Empty, field);
+                Assert.That(button.transform.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, field);
+                Assert.That(((RectTransform)button.transform).sizeDelta.x, Is.GreaterThanOrEqualTo(160f), field);
+            }
+            Assert.That(pause.GetComponentsInChildren<Text>(true), Is.Empty);
+            Assert.That(pause.transform.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null);
+            foreach (string name in new[] { "Left", "Right", "Jump" })
+            {
+                var control = safe.Find(name);
+                Assert.That(control, Is.Not.Null, name);
+                Assert.That(control.GetComponent<PlatformerTouchButton>(), Is.Not.Null, name);
+                Assert.That(control.GetComponentsInChildren<Text>(true), Is.Empty, name);
+                Assert.That(control.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, name);
+                Assert.That(((RectTransform)control).sizeDelta.x, Is.GreaterThanOrEqualTo(160f), name);
+                Assert.That(((RectTransform)control).sizeDelta.y, Is.GreaterThanOrEqualTo(160f), name);
+            }
+        }
+
         [Test]
         public void EveryAuthoredCheckpointIsOnSolidGroundAndOutsideOtherStoryTriggers()
         {

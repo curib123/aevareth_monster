@@ -18,16 +18,17 @@ namespace Aevareth.UI
         public void OpenCodex()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _session == null || _gildedCodex == null) return;
-            Vector2 offset = _worldSelection.Scroll.content.anchoredPosition;
-            var inspected = _worldSelection.InspectedMap;
             bool fromPlatformer=IsPlatformerOpen;
+            Vector2 offset = _worldSelection != null && _worldSelection.Scroll != null && _worldSelection.Scroll.content != null
+                ? _worldSelection.Scroll.content.anchoredPosition : Vector2.zero;
+            var inspected = _worldSelection != null ? _worldSelection.InspectedMap : null;
             SetTravelControls(false);
             _gildedCodex.Open(_session, AppRoot.Instance != null ? AppRoot.Instance.Profile.StarterId : string.Empty, () =>
             {
                 if (!isActiveAndEnabled) return;
                 _gildedReturnFrame = Time.frameCount; SetTravelControls(true);
                 if(fromPlatformer&&IsPlatformerOpen)_platformerView.RestoreFocus();
-                else{_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}
+                else if (_worldSelection != null) {_worldSelection.Inspect(inspected); _worldSelection.RestoreFocus(inspected); _worldSelection.RestoreCamera(offset);}
             },OpenMonsterTraining);
         }
         private void OpenMonsterTraining(string monsterId)

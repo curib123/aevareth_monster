@@ -29,12 +29,14 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(canvas.worldCamera, Is.EqualTo(course.CourseCamera));
             int highestScenery = course.GetComponentsInChildren<SpriteRenderer>().Max(renderer => renderer.sortingOrder);
             Assert.That(canvas.sortingOrder, Is.GreaterThan(highestScenery), "Story panels must draw above course scenery.");
-            yield return Click(FindButton("PlatformerJournalButton"));
+            screen.ShowMapDetails();
+            yield return null;
             Assert.That(screen.IsModalOpen, Is.True);
             yield return Click(VisibleLegacyRouteRealmCloseButton());
             yield return WaitFor(() => !screen.IsModalOpen, "Closing the journal must return to the course.");
             Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
-            yield return Click(FindButton("PlatformerWorldsButton"));
+            yield return Click(CoursePauseButton("Pause Button"));
+            yield return Click(CoursePauseButton("Adventure"));
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(course.gameObject.activeInHierarchy, Is.False);
             Assert.That(canvas.worldCamera, Is.Not.EqualTo(course.CourseCamera));

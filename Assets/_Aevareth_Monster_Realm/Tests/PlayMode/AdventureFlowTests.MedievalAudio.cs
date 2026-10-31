@@ -116,7 +116,8 @@ namespace Aevareth.Tests.PlayMode
                 // Existing field visibility/discovery commits are part of entry, before this passive baseline.
                 byte[] fieldWorld = File.ReadAllBytes(WorldPath);
                 float time = source.time, started = Time.realtimeSinceStartup;
-                yield return Click(FindButton("PlatformerJournalButton"));
+                screen.ShowMapDetails();
+                yield return null;
                 Assert.That(SceneComponent<RealmAdventureHost>().IsOpen, Is.True);
                 MedievalAssertSameBed(director, source, clip, "bgm_world_verdant_reach", time, started);
                 yield return Click(ActiveCommerceButton("Close Realm Panel"));

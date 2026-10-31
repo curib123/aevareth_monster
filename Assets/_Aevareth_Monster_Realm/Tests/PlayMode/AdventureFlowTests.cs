@@ -1555,7 +1555,8 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator OpenJourneyWorldSelection()
         {
-            yield return Click(FindButton("PlatformerWorldsButton"));
+            yield return Click(CoursePauseButton("Pause Button"));
+            yield return Click(CoursePauseButton("Adventure"));
             yield return WaitFor(() => CurrentMapScreen().IsWorldSelectionOpen && !CurrentMapScreen().IsModalOpen,
                 "Course navigation must return to the world atlas.");
         }
@@ -1563,7 +1564,10 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator ReturnHomeFromJourney()
         {
             if (CurrentMapScreen().IsPlatformerOpen)
-                yield return Click(FindButton("PlatformerHomeButton"));
+            {
+                yield return Click(CoursePauseButton("Pause Button"));
+                yield return Click(CoursePauseButton("Home"));
+            }
             else CurrentMapScreen().GoHome();
         }
 

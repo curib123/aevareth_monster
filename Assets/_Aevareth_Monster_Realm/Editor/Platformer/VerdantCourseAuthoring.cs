@@ -979,6 +979,253 @@ namespace Aevareth.Editor
             return go.GetComponent<Button>();
         }
 
+        [MenuItem("Tools/Aevareth/Author Wayfarer Course HUD")]
+        public static void AuthorWayfarerHud()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the course HUD.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring the course HUD.");
+
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                BuildWayfarerHud(course);
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The Wayfarer course HUD could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void BuildWayfarerHud(GameObject course)
+        {
+            var canvas = course.transform.Find("Platformer HUD");
+            var safe = canvas != null ? canvas.Find("Safe Controls") : null;
+            var view = course.GetComponent<PlatformerAdventureView>();
+            if (safe == null || view == null || canvas.Find("Safe Wayfarer HUD") != null)
+                throw new InvalidOperationException("The original course HUD is missing or has already been redesigned.");
+
+            var medallion = Required<Sprite>("Art/UI/Generated/Buttons/wayfarer_medallion.png");
+            var parchment = Required<Sprite>("Art/UI/Generated/Panels/wayfarer_parchment.png");
+            var arrow = Required<Sprite>("Art/UI/Generated/Icons/States/state_arrow.png");
+            var pauseIcon = Required<Sprite>("Art/UI/Generated/Icons/States/state_pause.png");
+            var homeIcon = Required<Sprite>("Art/UI/Generated/Icons/Navigation/nav_home.png");
+            var mapIcon = Required<Sprite>("Art/UI/Generated/Icons/Navigation/nav_map.png");
+            var codexIcon = Required<Sprite>("Art/UI/Generated/Icons/Navigation/nav_codex.png");
+            var font = Required<Font>("Art/UI/Selection/Enhanced/Fonts/Cinzel.ttf");
+
+            RestyleControl(safe.Find("Left"), medallion, arrow, 180f);
+            RestyleControl(safe.Find("Right"), medallion, arrow, 0f);
+            RestyleControl(safe.Find("Jump"), medallion, arrow, 90f);
+
+            var overlay = NewRect("Safe Wayfarer HUD", canvas);
+            overlay.gameObject.AddComponent<AevarethSafeArea>();
+            Stretch(overlay);
+
+            var worldPanel = NewImage("World Name Panel", safe, parchment, new Vector2(720f, 218f));
+            worldPanel.type = Image.Type.Simple;
+            worldPanel.raycastTarget = false;
+            var worldRect = (RectTransform)worldPanel.transform;
+            worldRect.anchorMin = worldRect.anchorMax = worldRect.pivot = new Vector2(.5f, 1f);
+            worldRect.anchoredPosition = new Vector2(0f, -24f);
+            var title = WayfarerText("World Name", worldRect, font, 42, FontStyle.Bold, new Vector2(0f, 42f), new Vector2(620f, 52f));
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = 32;
+            title.resizeTextMaxSize = 42;
+            title.text = "Verdant Reach";
+            var objective = WayfarerText("Quest Objective", worldRect, font, 28, FontStyle.Normal, new Vector2(0f, -30f), new Vector2(610f, 80f));
+            objective.resizeTextForBestFit = true;
+            objective.resizeTextMinSize = 22;
+            objective.resizeTextMaxSize = 28;
+            objective.text = "Follow the forest path";
+            var objectivePanel = worldPanel.gameObject.AddComponent<PlatformerObjectivePanel>();
+            var objectiveFields = new SerializedObject(objectivePanel);
+            objectiveFields.FindProperty("_worldName").objectReferenceValue = title;
+            objectiveFields.FindProperty("_objective").objectReferenceValue = objective;
+            objectiveFields.ApplyModifiedPropertiesWithoutUndo();
+
+            var pause = WayfarerButton("Pause Button", safe, medallion, pauseIcon, 0f);
+            var pauseRect = (RectTransform)pause.transform;
+            pauseRect.anchorMin = pauseRect.anchorMax = pauseRect.pivot = new Vector2(1f, 1f);
+            pauseRect.anchoredPosition = new Vector2(-28f, -28f);
+            pauseRect.sizeDelta = new Vector2(142f, 142f);
+
+            var modal = NewRect("Pause Modal", overlay);
+            Stretch(modal);
+            var backdrop = NewImage("Backdrop", modal, null, Vector2.zero);
+            Stretch((RectTransform)backdrop.transform);
+            backdrop.color = new Color(.10f, .075f, .05f, .72f);
+            var backdropButton = backdrop.gameObject.AddComponent<Button>();
+            backdropButton.transition = Selectable.Transition.None;
+            var panel = NewImage("Navigation Panel", modal, parchment, new Vector2(790f, 330f));
+            panel.type = Image.Type.Simple;
+            panel.raycastTarget = true;
+            var panelRect = (RectTransform)panel.transform;
+            panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = new Vector2(.5f, .5f);
+            panelRect.anchoredPosition = Vector2.zero;
+
+            var home = MoveNavigation(safe, "PlatformerHomeButton", panelRect, "Home", medallion, homeIcon, -230f);
+            var worlds = MoveNavigation(safe, "PlatformerWorldsButton", panelRect, "Adventure", medallion, mapIcon, 0f);
+            var codex = MoveNavigation(safe, "PlatformerJournalButton", panelRect, "Codex", medallion, codexIcon, 230f);
+            modal.gameObject.SetActive(false);
+
+            var fields = new SerializedObject(view);
+            fields.FindProperty("_pauseButton").objectReferenceValue = pause;
+            fields.FindProperty("_pauseBackdropButton").objectReferenceValue = backdropButton;
+            fields.FindProperty("_pauseRoot").objectReferenceValue = modal.gameObject;
+            fields.FindProperty("_homeButton").objectReferenceValue = home;
+            fields.FindProperty("_worldsButton").objectReferenceValue = worlds;
+            fields.FindProperty("_codexButton").objectReferenceValue = codex;
+            fields.FindProperty("_journalButton").objectReferenceValue = null;
+            fields.FindProperty("_objectivePanel").objectReferenceValue = objectivePanel;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+
+            var feedback = safe.Find("Feedback Notice") as RectTransform;
+            if (feedback != null) feedback.anchoredPosition = new Vector2(0f, -260f);
+        }
+
+        [MenuItem("Tools/Aevareth/Refine Wayfarer Course HUD")]
+        public static void RefineWayfarerHud()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before refining the course HUD.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before refining the course HUD.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var world = course.transform.Find("Platformer HUD/Safe Controls/World Name Panel");
+                var modal = course.transform.Find("Platformer HUD/Safe Wayfarer HUD/Pause Modal/Navigation Panel");
+                var title = world != null ? world.Find("World Name") : null;
+                var objective = world != null ? world.Find("Quest Objective") : null;
+                if (world == null || modal == null || title == null || objective == null ||
+                    ((RectTransform)world).sizeDelta != new Vector2(720f, 188f) ||
+                    ((RectTransform)modal).sizeDelta != new Vector2(790f, 290f) ||
+                    world.GetComponent<Image>().type != Image.Type.Sliced || modal.GetComponent<Image>().type != Image.Type.Sliced)
+                    throw new InvalidOperationException("The expected initial Wayfarer HUD is missing or has already been edited; preserve the current Inspector design.");
+                ((RectTransform)world).sizeDelta = new Vector2(720f, 218f);
+                world.GetComponent<Image>().type = Image.Type.Simple;
+                ((RectTransform)modal).sizeDelta = new Vector2(790f, 330f);
+                modal.GetComponent<Image>().type = Image.Type.Simple;
+                var titleRect = (RectTransform)title;
+                titleRect.anchoredPosition = new Vector2(0f, 42f);
+                titleRect.sizeDelta = new Vector2(620f, 52f);
+                var titleText = title.GetComponent<Text>();
+                titleText.fontSize = 42;
+                titleText.resizeTextForBestFit = true;
+                titleText.resizeTextMinSize = 32;
+                titleText.resizeTextMaxSize = 42;
+                var objectiveRect = (RectTransform)objective;
+                objectiveRect.anchoredPosition = new Vector2(0f, -30f);
+                objectiveRect.sizeDelta = new Vector2(610f, 80f);
+                var objectiveText = objective.GetComponent<Text>();
+                objectiveText.fontSize = 28;
+                objectiveText.resizeTextForBestFit = true;
+                objectiveText.resizeTextMinSize = 22;
+                objectiveText.resizeTextMaxSize = 28;
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The refined Wayfarer HUD could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void RestyleControl(Transform control, Sprite medallion, Sprite arrow, float angle)
+        {
+            if (control == null || control.GetComponent<PlatformerTouchButton>() == null)
+                throw new InvalidOperationException("A course touch control is missing.");
+            control.GetComponent<Image>().sprite = medallion;
+            var label = control.Find("Label");
+            if (label != null) UnityEngine.Object.DestroyImmediate(label.gameObject);
+            AddWayfarerIcon(control, arrow, angle);
+        }
+
+        private static Button MoveNavigation(Transform oldParent, string oldName, Transform parent, string name,
+            Sprite medallion, Sprite icon, float x)
+        {
+            var existing = oldParent.Find(oldName);
+            if (existing == null || existing.GetComponent<Button>() == null)
+                throw new InvalidOperationException("A course navigation button is missing: " + oldName);
+            existing.SetParent(parent, false);
+            existing.name = name;
+            var rect = (RectTransform)existing;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.anchoredPosition = new Vector2(x, 0f);
+            rect.sizeDelta = new Vector2(180f, 180f);
+            var image = existing.GetComponent<Image>();
+            image.sprite = medallion;
+            image.type = Image.Type.Simple;
+            image.preserveAspect = true;
+            var label = existing.Find("Label");
+            if (label != null) UnityEngine.Object.DestroyImmediate(label.gameObject);
+            AddWayfarerIcon(existing, icon, 0f);
+            return existing.GetComponent<Button>();
+        }
+
+        private static Button WayfarerButton(string name, Transform parent, Sprite background, Sprite icon, float angle)
+        {
+            var image = NewImage(name, parent, background, new Vector2(160f, 160f));
+            image.preserveAspect = true;
+            var button = image.gameObject.AddComponent<Button>();
+            AddWayfarerIcon(image.transform, icon, angle);
+            return button;
+        }
+
+        private static void AddWayfarerIcon(Transform parent, Sprite sprite, float angle)
+        {
+            var icon = NewImage("Icon", parent, sprite, Vector2.zero);
+            var rect = (RectTransform)icon.transform;
+            rect.anchorMin = new Vector2(.22f, .22f);
+            rect.anchorMax = new Vector2(.78f, .78f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            rect.localRotation = Quaternion.Euler(0f, 0f, angle);
+            icon.color = new Color(.32f, .19f, .10f, 1f);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+        }
+
+        private static Text WayfarerText(string name, Transform parent, Font font, int size, FontStyle style,
+            Vector2 position, Vector2 dimensions)
+        {
+            var rect = NewRect(name, parent);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = dimensions;
+            var text = rect.gameObject.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = size;
+            text.fontStyle = style;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = new Color(.28f, .16f, .09f);
+            text.raycastTarget = false;
+            return text;
+        }
+
+        private static RectTransform NewRect(string name, Transform parent)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.layer = 5;
+            go.transform.SetParent(parent, false);
+            return (RectTransform)go.transform;
+        }
+
+        private static Image NewImage(string name, Transform parent, Sprite sprite, Vector2 size)
+        {
+            var rect = NewRect(name, parent);
+            rect.sizeDelta = size;
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            return image;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
         private static void CreateFeedback(GameObject course)
         {
             var parent = course.transform.Find("Platformer HUD/Safe Controls");

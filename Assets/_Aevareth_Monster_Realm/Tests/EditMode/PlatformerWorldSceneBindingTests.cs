@@ -136,10 +136,25 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(PrefabUtility.IsPartOfPrefabInstance(course), Is.True);
                 Assert.That(new SerializedObject(course).FindProperty("_owner").objectReferenceValue, Is.EqualTo(owner));
                 Assert.That(new SerializedObject(owner).FindProperty("_verdantCourse").objectReferenceValue, Is.EqualTo(course));
-                Assert.That(new SerializedObject(course).FindProperty("_controls").objectReferenceValue, Is.Not.Null);
-                foreach (string field in new[] { "_homeButton", "_worldsButton", "_journalButton" })
-                    Assert.That(new SerializedObject(course).FindProperty(field).objectReferenceValue, Is.Not.Null, field);
-                var points = new SerializedObject(course).FindProperty("_storyPoints");
+                var courseFields = new SerializedObject(course);
+                Assert.That(courseFields.FindProperty("_controls").objectReferenceValue, Is.Not.Null);
+                foreach (string field in new[] { "_pauseButton", "_pauseBackdropButton", "_homeButton", "_worldsButton", "_codexButton", "_objectivePanel" })
+                    Assert.That(courseFields.FindProperty(field).objectReferenceValue, Is.Not.Null, field);
+                Assert.That(courseFields.FindProperty("_journalButton").objectReferenceValue, Is.Null);
+                var modal = (GameObject)courseFields.FindProperty("_pauseRoot").objectReferenceValue;
+                Assert.That(modal, Is.Not.Null);
+                Assert.That(modal.activeSelf, Is.False);
+                var safeControls = course.transform.Find("Platformer HUD/Safe Controls");
+                var safeOverlay = course.transform.Find("Platformer HUD/Safe Wayfarer HUD");
+                Assert.That(safeControls, Is.Not.Null);
+                Assert.That(safeOverlay, Is.Not.Null);
+                Assert.That(modal.transform.IsChildOf(safeOverlay), Is.True);
+                Assert.That(modal.transform.IsChildOf(safeControls), Is.False);
+                Assert.That(((Component)courseFields.FindProperty("_pauseButton").objectReferenceValue).transform.IsChildOf(safeControls), Is.True);
+                Assert.That(((Component)courseFields.FindProperty("_objectivePanel").objectReferenceValue).transform.IsChildOf(safeControls), Is.True);
+                foreach (string field in new[] { "_homeButton", "_worldsButton", "_codexButton", "_pauseBackdropButton" })
+                    Assert.That(((Component)courseFields.FindProperty(field).objectReferenceValue).transform.IsChildOf(modal.transform), Is.True, field);
+                var points = courseFields.FindProperty("_storyPoints");
                 Assert.That(points.arraySize, Is.GreaterThanOrEqualTo(60));
                 for (int i = 0; i < points.arraySize; i++)
                     Assert.That(points.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);

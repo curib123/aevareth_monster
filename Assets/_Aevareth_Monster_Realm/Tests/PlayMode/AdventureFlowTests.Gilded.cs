@@ -122,14 +122,15 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.Enter);
             yield return WaitFor(()=>screen.IsPlatformerOpen&&!screen.IsSelectingWorld,"Keyboard realm selection must enter the field.");
             var course=SceneComponent<PlatformerAdventureView>();
-            EventSystem.current.SetSelectedGameObject(FindButton("PlatformerJournalButton").gameObject);
+            EventSystem.current.SetSelectedGameObject(CoursePauseButton("Pause Button").gameObject);
             yield return null;
             var player=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
             Vector2 hero=player.position;world=File.ReadAllText(WorldPath);
-            yield return PressCollectionKey(Key.Enter);Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
-            Assert.That(screen.IsModalOpen, Is.True);
+            yield return PressCollectionKey(Key.Enter);Assert.That(screen.IsModalOpen, Is.True);
+            EventSystem.current.SetSelectedGameObject(CoursePauseButton("Codex").gameObject);
+            yield return PressCollectionKey(Key.Enter);Assert.That(SceneComponent<MonsterCodexView>().IsOpen,Is.True);
             yield return PressCollectionKey(Key.Escape);yield return null;
-            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.False);Assert.That(screen.IsPlatformerOpen,Is.True);
+            Assert.That(SceneComponent<MonsterCodexView>().IsOpen,Is.False);Assert.That(screen.IsPlatformerOpen,Is.True);
             Assert.That(player.position.x,Is.EqualTo(hero.x));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
