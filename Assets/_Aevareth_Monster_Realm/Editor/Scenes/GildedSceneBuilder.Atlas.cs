@@ -2,6 +2,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
@@ -31,7 +32,11 @@ namespace Aevareth.Editor
             Hide((RectTransform)guide.transform,"World Details Eyebrow");Hide(Read<Text>(view,"_description"));Hide(Read<Text>(view,"_status"));Hide(Read<Text>(view,"_discovery"));
             GildedArtBuilder.Format(Read<Text>(view,"_title"),43,true);
             foreach(var name in ReadArray<Text>(view,"_names"))Hide(name);
-            foreach(var portrait in ReadArray<Image>(view,"_portraits"))GildedArtBuilder.StyleSurface(portrait.transform.parent.GetComponent<Image>());
+            foreach(var portrait in ReadArray<Image>(view,"_portraits"))
+            {
+                var well=portrait.transform.parent;GildedArtBuilder.StyleSurface(well.GetComponent<Image>());
+                well.Find("Gilded Ornament").SetAsFirstSibling();
+            }
             var glyph=CreateImage("Gilded Realm Guide Element",guide.transform,FantasyUiStyle.Sprite("Elements/element_land.png"));
             SanctuaryUi.Region(glyph.rectTransform,.035f,.39f,.19f,.93f);glyph.preserveAspect=true;glyph.color=MapElementGraphic.ElementColor(MapElement.Grass);
             Set(view,"_gildedGuideGlyph",glyph);
@@ -56,6 +61,38 @@ namespace Aevareth.Editor
             vf.Update();SanctuaryUi.Array(vf,"_gildedDestinations",dock.GetComponentsInChildren<Button>(true));vf.ApplyModifiedPropertiesWithoutUndo();
             var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,0,941,152)));
             Set(view,"_gildedLayout",layout);view.ApplyLayout();
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Fix Atlas Portrait Layering")]
+        public static void AuthorAtlasPortraitLayering()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path=Root+"/Scenes/World Map/World Map.unity";
+            var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                var portraits=ReadArray<Image>(view,"_portraits");
+                if(portraits.Length!=5||portraits.Any(p=>p==null||p.transform.parent==null||p.transform.parent.Find("Gilded Ornament")==null))
+                    throw new System.InvalidOperationException("The five authored atlas portrait wells and their ornaments are required.");
+                var fields=new SerializedObject(view);
+                var sprites=fields.FindProperty("_gildedGuideSprites");var bounds=fields.FindProperty("_gildedGuideRects");
+                if(sprites==null||bounds==null||sprites.arraySize!=bounds.arraySize)
+                    throw new System.InvalidOperationException("The atlas sprite bounds must match their sprite catalog.");
+                for(int i=0;i<sprites.arraySize;i++)
+                {
+                    var sprite=sprites.GetArrayElementAtIndex(i).objectReferenceValue as Sprite;
+                    if(sprite==null)throw new System.InvalidOperationException("An atlas portrait sprite is missing at index "+i+".");
+                    bounds.GetArrayElementAtIndex(i).rectValue=FantasyUiStyle.VisibleRect(sprite);
+                }
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                foreach(var portrait in portraits)portrait.transform.parent.Find("Gilded Ornament").SetAsFirstSibling();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the atlas portrait layering.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
         private static CelestialNavigation MakeMapDock(Transform parent,WorldMapScreen owner,MonsterCodexView codex,int active)

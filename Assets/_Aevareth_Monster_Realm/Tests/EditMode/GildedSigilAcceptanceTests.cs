@@ -2,6 +2,7 @@ using System.Linq;
 using System;
 using System.IO;
 using System.Reflection;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -61,6 +62,54 @@ namespace Aevareth.Tests.EditMode
             Assert.That(buttons.Where(b => b.name == "WorldSelectionCompanionsButton").Any(), Is.False);
             Assert.That(buttons.Single(b=>b.name=="FieldCodexButton").gameObject.activeSelf,Is.True,"Keep the shared field Codex destination.");
             Assert.That(buttons.Any(b=>b.name=="FieldCompanionsButton"&&b.gameObject.activeSelf),Is.False,"Do not restore the retired Companions launcher.");
+        }
+
+        [Test]
+        public void AtlasOrnamentsRenderBehindEveryMonsterPortrait()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
+            var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+            var portraits=new SerializedObject(view).FindProperty("_portraits");
+            Assert.That(portraits.arraySize,Is.EqualTo(5));
+            for(int i=0;i<portraits.arraySize;i++)
+            {
+                var portrait=portraits.GetArrayElementAtIndex(i).objectReferenceValue as Image;
+                Assert.That(portrait,Is.Not.Null);
+                var ornament=portrait.transform.parent.Find("Gilded Ornament");
+                Assert.That(ornament,Is.Not.Null);
+                Assert.That(ornament.GetSiblingIndex(),Is.LessThan(portrait.transform.GetSiblingIndex()),
+                    "The sliced parchment border must not cover the monster artwork.");
+            }
+        }
+
+        [Test]
+        public void AtlasCurrentPortraitArtworkStaysInsideWellsAndAboveExploreButton()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
+            var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+            var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+            var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/verdant-reach.asset");
+            owner.PreviewWorldSelection(map,true);Canvas.ForceUpdateCanvases();view.ApplyLayout();Canvas.ForceUpdateCanvases();
+            var fields=new SerializedObject(view);var portraits=fields.FindProperty("_portraits");
+            var sprites=fields.FindProperty("_gildedGuideSprites");var bounds=fields.FindProperty("_gildedGuideRects");
+            var button=(Button)fields.FindProperty("_enterButton").objectReferenceValue;
+            var corners=new Vector3[4];button.GetComponent<RectTransform>().GetWorldCorners(corners);float buttonTop=corners[2].y;
+            var measure=Type.GetType("Aevareth.Editor.FantasyUiStyle, Aevareth.Editor").GetMethod("VisibleRect",BindingFlags.Static|BindingFlags.NonPublic);
+            for(int i=0;i<portraits.arraySize;i++)
+            {
+                var portrait=(Image)portraits.GetArrayElementAtIndex(i).objectReferenceValue;var sprite=map.EncounterPool[i].Front;
+                int index=Enumerable.Range(0,sprites.arraySize).Single(j=>sprites.GetArrayElementAtIndex(j).objectReferenceValue==sprite);
+                Rect actual=bounds.GetArrayElementAtIndex(index).rectValue, expected=(Rect)measure.Invoke(null,new object[]{sprite});
+                Assert.That(actual.x,Is.EqualTo(expected.x).Within(.002f));Assert.That(actual.y,Is.EqualTo(expected.y).Within(.002f));
+                Assert.That(actual.width,Is.EqualTo(expected.width).Within(.002f));Assert.That(actual.height,Is.EqualTo(expected.height).Within(.002f));
+                var rect=portrait.rectTransform.rect;var well=(RectTransform)portrait.transform.parent;
+                well.GetWorldCorners(corners);float wellBottom=corners[0].y,wellTop=corners[2].y;
+                float artBottom=portrait.rectTransform.TransformPoint(new Vector3(0,rect.yMin+rect.height*expected.yMin,0)).y;
+                float artTop=portrait.rectTransform.TransformPoint(new Vector3(0,rect.yMin+rect.height*expected.yMax,0)).y;
+                Assert.That(artBottom,Is.GreaterThanOrEqualTo(wellBottom-.001f),sprite.name+" leaves its well");
+                Assert.That(artBottom,Is.GreaterThan(buttonTop),sprite.name+" overlaps the Explore button");
+                Assert.That(artTop,Is.LessThanOrEqualTo(wellTop+.001f),sprite.name+" exceeds its well");
+            }
         }
 
         [Test]

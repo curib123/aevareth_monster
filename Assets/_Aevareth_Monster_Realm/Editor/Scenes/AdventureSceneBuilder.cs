@@ -144,23 +144,25 @@ namespace Aevareth.Editor
                 EditorSceneManager.OpenScene(MapPath, OpenSceneMode.Single);
                 Canvas canvas = CanvasInScene();
                 WorldMapScreen screen = canvas.GetComponent<WorldMapScreen>();
+                WorldSelectionView selection = canvas.GetComponentInChildren<WorldSelectionView>(true);
+                if (selection == null) throw new InvalidOperationException("The World Map scene has no world selection view.");
                 MapDefinition map = RequireExistingMaps()[0];
                 screen.PreviewWorldSelection(map);
                 PrimeText(canvas);
-                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-portrait.png"));
-                RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "world-selection-tall.png"));
-                RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "world-selection-tablet.png"));
-                RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "world-selection-wide.png"));
+                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-portrait.png"), selection.ApplyLayout);
+                RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "world-selection-tall.png"), selection.ApplyLayout);
+                RenderPreview(canvas, canvas.worldCamera, 1536, 2048, Path.Combine(output, "world-selection-tablet.png"), selection.ApplyLayout);
+                RenderPreview(canvas, canvas.worldCamera, 1920, 1080, Path.Combine(output, "world-selection-wide.png"), selection.ApplyLayout);
                 foreach (string id in RegionIds.Skip(1))
                 {
                     map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
                     screen.PreviewWorldSelection(map);
                     PrimeText(canvas);
-                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-locked-selection.png"));
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-locked-selection.png"), selection.ApplyLayout);
                 }
                 screen.PreviewWorldSelection(RequireExistingMaps()[0], true);
                 PrimeText(canvas);
-                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-discovered.png"));
+                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "world-selection-discovered.png"), selection.ApplyLayout);
             }
             finally { RestoreScenes(previous); }
         }

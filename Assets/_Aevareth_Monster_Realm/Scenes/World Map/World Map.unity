@@ -1600,6 +1600,9 @@ MonoBehaviour:
   _focus: {fileID: 1755582479}
   _iconArea: {fileID: 1273651337}
   _artwork: {fileID: 1872044144}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &7612234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3350,6 +3353,9 @@ MonoBehaviour:
   _focus: {fileID: 830060651}
   _iconArea: {fileID: 1917421935}
   _artwork: {fileID: 1072832299}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &23905940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3764,8 +3770,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 165110875}
   - {fileID: 2098509400}
+  - {fileID: 165110875}
   m_Father: {fileID: 1480967445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9714,6 +9720,9 @@ MonoBehaviour:
   _focus: {fileID: 58202586}
   _iconArea: {fileID: 1419452332}
   _artwork: {fileID: 1686951692}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &43521763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10603,6 +10612,9 @@ MonoBehaviour:
   _focus: {fileID: 1536780796}
   _iconArea: {fileID: 749548109}
   _artwork: {fileID: 1104645437}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &46750976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11989,6 +12001,9 @@ MonoBehaviour:
   _focus: {fileID: 2019510372}
   _iconArea: {fileID: 739135557}
   _artwork: {fileID: 1918811483}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &53448703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12288,6 +12303,9 @@ MonoBehaviour:
   _focus: {fileID: 1040743827}
   _iconArea: {fileID: 1794020481}
   _artwork: {fileID: 544730462}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &55320763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16158,6 +16176,9 @@ MonoBehaviour:
   _focus: {fileID: 2026259131}
   _iconArea: {fileID: 877259330}
   _artwork: {fileID: 101576724}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &70514027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21856,6 +21877,9 @@ MonoBehaviour:
   _focus: {fileID: 806127726}
   _iconArea: {fileID: 723081682}
   _artwork: {fileID: 1533578972}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &104026400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26446,6 +26470,9 @@ MonoBehaviour:
   _focus: {fileID: 799795582}
   _iconArea: {fileID: 2086457163}
   _artwork: {fileID: 265441347}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &143606869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29890,6 +29917,9 @@ MonoBehaviour:
   _focus: {fileID: 1925321013}
   _iconArea: {fileID: 489431082}
   _artwork: {fileID: 639474197}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &160188477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30515,6 +30545,9 @@ MonoBehaviour:
   _focus: {fileID: 66899890}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 197046249}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!1 &163936806
 GameObject:
   m_ObjectHideFlags: 0
@@ -32036,6 +32069,9 @@ MonoBehaviour:
   _focus: {fileID: 734741613}
   _iconArea: {fileID: 1199362750}
   _artwork: {fileID: 164398793}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &172562675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32866,6 +32902,9 @@ MonoBehaviour:
   _focus: {fileID: 988591298}
   _iconArea: {fileID: 1114652820}
   _artwork: {fileID: 565025892}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &176974759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33794,6 +33833,9 @@ MonoBehaviour:
   _focus: {fileID: 1107415909}
   _iconArea: {fileID: 451914879}
   _artwork: {fileID: 1824395272}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &185265843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35497,6 +35539,9 @@ MonoBehaviour:
   _focus: {fileID: 838036559}
   _iconArea: {fileID: 899500022}
   _artwork: {fileID: 1921712748}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &198118287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37141,6 +37186,9 @@ MonoBehaviour:
   _focus: {fileID: 1415088642}
   _iconArea: {fileID: 723788758}
   _artwork: {fileID: 691011450}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &209095407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38245,6 +38293,9 @@ MonoBehaviour:
   _focus: {fileID: 2009398897}
   _iconArea: {fileID: 461244952}
   _artwork: {fileID: 1094552206}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &216601085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39322,6 +39373,9 @@ MonoBehaviour:
   _focus: {fileID: 1881425076}
   _iconArea: {fileID: 194026323}
   _artwork: {fileID: 1707967910}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &221187421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44581,6 +44635,9 @@ MonoBehaviour:
   _focus: {fileID: 1917278216}
   _iconArea: {fileID: 1534300545}
   _artwork: {fileID: 2066908804}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &236633791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45721,6 +45778,9 @@ MonoBehaviour:
   _focus: {fileID: 1938925668}
   _iconArea: {fileID: 2707702}
   _artwork: {fileID: 419687199}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &245889302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47347,6 +47407,9 @@ MonoBehaviour:
   _focus: {fileID: 80560698}
   _iconArea: {fileID: 666383626}
   _artwork: {fileID: 554436988}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &260595033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47529,6 +47592,9 @@ MonoBehaviour:
   _focus: {fileID: 269700540}
   _iconArea: {fileID: 1388567496}
   _artwork: {fileID: 1107004289}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &261725402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48496,6 +48562,9 @@ MonoBehaviour:
   _focus: {fileID: 502458722}
   _iconArea: {fileID: 1671246361}
   _artwork: {fileID: 1582140815}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &269294816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50047,6 +50116,9 @@ MonoBehaviour:
   _focus: {fileID: 212433559}
   _iconArea: {fileID: 1278428642}
   _artwork: {fileID: 1706421705}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &281500607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51999,6 +52071,9 @@ MonoBehaviour:
   _focus: {fileID: 1494736734}
   _iconArea: {fileID: 1692329130}
   _artwork: {fileID: 1918614556}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &300100358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52971,6 +53046,9 @@ MonoBehaviour:
   _focus: {fileID: 1797278664}
   _iconArea: {fileID: 1185052292}
   _artwork: {fileID: 1570810901}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &308238459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53570,6 +53648,9 @@ MonoBehaviour:
   _focus: {fileID: 1344591947}
   _iconArea: {fileID: 675374067}
   _artwork: {fileID: 1177326446}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &312136807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62774,6 +62855,9 @@ MonoBehaviour:
   _focus: {fileID: 2054594497}
   _iconArea: {fileID: 2102503819}
   _artwork: {fileID: 172583627}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &341756315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72483,6 +72567,9 @@ MonoBehaviour:
   _focus: {fileID: 304842778}
   _iconArea: {fileID: 1738047747}
   _artwork: {fileID: 1459416339}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &371991605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72756,255 +72843,255 @@ MonoBehaviour:
   - {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   _gildedGuideRects:
   - serializedVersion: 2
-    x: 0.07425343
-    y: 0.10183639
-    width: 0.8692494
-    height: 0.8330551
+    x: 0.22841
+    y: 0.046744574
+    width: 0.5552865
+    height: 0.4156928
   - serializedVersion: 2
-    x: 0.089444
-    y: 0.08032787
-    width: 0.8509267
-    height: 0.8680328
+    x: 0.2288477
+    y: 0.046721313
+    width: 0.5535858
+    height: 0.44590163
   - serializedVersion: 2
-    x: 0.2734694
-    y: 0.22413793
-    width: 0.4808163
-    height: 0.49835798
+    x: 0.23510204
+    y: 0.04761905
+    width: 0.5542857
+    height: 0.52791464
   - serializedVersion: 2
-    x: 0.23178227
-    y: 0.19257951
-    width: 0.64003515
-    height: 0.6333922
+    x: 0.20632133
+    y: 0.029151943
+    width: 0.6031606
+    height: 0.55212015
   - serializedVersion: 2
-    x: 0.12246553
-    y: 0.041837573
-    width: 0.80210865
-    height: 0.9040197
+    x: 0.30981347
+    y: 0.035274815
+    width: 0.40470394
+    height: 0.56439704
   - serializedVersion: 2
-    x: 0.19680403
-    y: 0.17926933
-    width: 0.57779646
-    height: 0.5140187
+    x: 0.22119428
+    y: 0.00084961765
+    width: 0.5592935
+    height: 0.4664401
   - serializedVersion: 2
-    x: 0.2605178
-    y: 0.21601334
-    width: 0.513754
-    height: 0.57130945
+    x: 0.22977346
+    y: 0.03002502
+    width: 0.55582523
+    height: 0.44120103
   - serializedVersion: 2
-    x: 0.20907298
-    y: 0.51994854
-    width: 0.760355
-    height: 0.46203345
+    x: 0.2613412
+    y: 0.04118404
+    width: 0.6301775
+    height: 0.6138996
   - serializedVersion: 2
-    x: 0.27592117
-    y: 0.26362735
-    width: 0.46015424
-    height: 0.62636274
+    x: 0.23307626
+    y: 0.025768086
+    width: 0.5261354
+    height: 0.61446977
   - serializedVersion: 2
-    x: 0.17842324
-    y: 0.21804512
-    width: 0.6954357
-    height: 0.50710106
+    x: 0.23236515
+    y: 0.009189641
+    width: 0.5394191
+    height: 0.4695071
   - serializedVersion: 2
-    x: 0.22038111
-    y: 0.096856415
-    width: 0.58906376
-    height: 0.76720476
+    x: 0.27091962
+    y: 0.006796941
+    width: 0.45981777
+    height: 0.5853866
   - serializedVersion: 2
-    x: 0.24525186
-    y: 0.17996743
-    width: 0.49215522
-    height: 0.58061886
+    x: 0.20809248
+    y: 0.045602605
+    width: 0.5681255
+    height: 0.48534203
   - serializedVersion: 2
-    x: 0.08385482
-    y: 0.25490198
-    width: 0.60575724
-    height: 0.7352941
+    x: 0.0075093866
+    y: 0.04684096
+    width: 0.79349184
+    height: 0.71568626
   - serializedVersion: 2
-    x: 0.26705012
-    y: 0.20987654
-    width: 0.49876747
-    height: 0.5899471
+    x: 0.2604766
+    y: 0.02733686
+    width: 0.51109284
+    height: 0.43474427
   - serializedVersion: 2
-    x: 0.16808873
-    y: 0.21670802
-    width: 0.6697952
-    height: 0.5624483
+    x: 0.2380546
+    y: 0.030603806
+    width: 0.52474403
+    height: 0.5037221
   - serializedVersion: 2
-    x: 0.25118035
-    y: 0.18466195
-    width: 0.49952787
-    height: 0.47729567
+    x: 0.19452314
+    y: 0
+    width: 0.5967894
+    height: 0.540054
   - serializedVersion: 2
-    x: 0.27074236
-    y: 0.31113663
-    width: 0.4165939
-    height: 0.684271
+    x: 0.19126637
+    y: 0.022962112
+    width: 0.6
+    height: 0.6934558
   - serializedVersion: 2
-    x: 0.17364202
-    y: 0.29612756
-    width: 0.76046306
-    height: 0.6651481
+    x: 0.22974177
+    y: 0.06378132
+    width: 0.61353517
+    height: 0.62528473
   - serializedVersion: 2
-    x: 0.13801453
-    y: 0.15827923
-    width: 0.76916873
-    height: 0.66071427
+    x: 0.24293785
+    y: 0.04788961
+    width: 0.5254237
+    height: 0.49350646
   - serializedVersion: 2
-    x: 0.2460251
-    y: 0.23590633
-    width: 0.5690377
-    height: 0.41370335
+    x: 0.23682009
+    y: 0
+    width: 0.57824266
+    height: 0.46419328
   - serializedVersion: 2
-    x: 0.17671347
-    y: 0.125
-    width: 0.6350124
-    height: 0.7878289
+    x: 0.209744
+    y: 0.04605263
+    width: 0.56234515
+    height: 0.37911183
   - serializedVersion: 2
-    x: 0.13699754
-    y: 0.22854188
-    width: 0.7645611
-    height: 0.7600827
+    x: 0.23215751
+    y: 0.061013445
+    width: 0.5635767
+    height: 0.69700104
   - serializedVersion: 2
-    x: 0.13229252
-    y: 0.23728813
-    width: 0.7666393
-    height: 0.7487538
-  - serializedVersion: 2
-    x: 0.23853211
-    y: 0.22572815
-    width: 0.56046706
-    height: 0.5339806
-  - serializedVersion: 2
-    x: 0.18551669
-    y: 0.19967532
-    width: 0.66151345
-    height: 0.59415585
-  - serializedVersion: 2
-    x: 0.074285716
-    y: 0.11102107
-    width: 0.8718368
-    height: 0.7876823
-  - serializedVersion: 2
-    x: 0.15390813
-    y: 0.347166
-    width: 0.73327965
-    height: 0.5384615
-  - serializedVersion: 2
-    x: 0.14423852
-    y: 0.15857606
-    width: 0.8009669
-    height: 0.6739482
-  - serializedVersion: 2
-    x: 0.0664488
-    y: 0.23108809
-    width: 0.8627451
-    height: 0.7544041
-  - serializedVersion: 2
-    x: 0.21326616
-    y: 0.25846153
-    width: 0.675063
-    height: 0.72307694
-  - serializedVersion: 2
-    x: 0.20641448
-    y: 0.1734694
-    width: 0.72203946
-    height: 0.63095236
-  - serializedVersion: 2
-    x: 0.19770303
-    y: 0.1642797
-    width: 0.54388845
-    height: 0.62426287
-  - serializedVersion: 2
-    x: 0.07935223
-    y: 0.12088816
-    width: 0.87125504
-    height: 0.75164473
-  - serializedVersion: 2
-    x: 0.23480433
-    y: 0.22876367
-    width: 0.5278934
-    height: 0.5012616
-  - serializedVersion: 2
-    x: 0.21597894
-    y: 0.2599492
-    width: 0.6628622
-    height: 0.4343776
-  - serializedVersion: 2
-    x: 0.22596548
-    y: 0.116240725
-    width: 0.66803616
-    height: 0.71228355
-  - serializedVersion: 2
-    x: 0.05086705
-    y: 0.32919955
-    width: 0.8439306
-    height: 0.66516346
-  - serializedVersion: 2
-    x: 0.115694165
-    y: 0.22531645
-    width: 0.5503018
-    height: 0.5063291
-  - serializedVersion: 2
-    x: 0.15876974
-    y: 0.15857606
-    width: 0.7664173
-    height: 0.6156958
-  - serializedVersion: 2
-    x: 0.20486985
-    y: 0.21474878
-    width: 0.56507134
-    height: 0.55348456
-  - serializedVersion: 2
-    x: 0.27280197
-    y: 0.1821248
-    width: 0.50534105
-    height: 0.5767285
-  - serializedVersion: 2
-    x: 0.2264151
-    y: 0.18444996
-    width: 0.6054143
-    height: 0.5963606
-  - serializedVersion: 2
-    x: 0.16867469
-    y: 0.22294776
-    width: 0.68353415
-    height: 0.5755597
-  - serializedVersion: 2
-    x: 0.2907679
-    y: 0.2827225
-    width: 0.4512511
-    height: 0.39528796
-  - serializedVersion: 2
-    x: 0.20709105
-    y: 0.20888157
-    width: 0.60032237
-    height: 0.56990135
-  - serializedVersion: 2
-    x: 0.1630529
-    y: 0.2984127
-    width: 0.7137901
-    height: 0.66878307
-  - serializedVersion: 2
-    x: 0.2808047
-    y: 0.28751048
-    width: 0.5155071
-    height: 0.37803856
-  - serializedVersion: 2
-    x: 0.17489879
-    y: 0.15574469
-    width: 0.69068825
-    height: 0.72680855
+    x: 0.22843057
+    y: 0.056829512
+    width: 0.54642564
+    height: 0.50548357
   - serializedVersion: 2
     x: 0.21601334
-    y: 0.256734
-    width: 0.57297754
-    height: 0.5185185
+    y: 0.046925567
+    width: 0.558799
+    height: 0.4854369
   - serializedVersion: 2
-    x: 0.13715711
-    y: 0.16768028
-    width: 0.8154614
-    height: 0.7315378
+    x: 0.23108219
+    y: 0.046266235
+    width: 0.5573637
+    height: 0.5032467
+  - serializedVersion: 2
+    x: 0.23346938
+    y: 0.04132901
+    width: 0.557551
+    height: 0.4910859
+  - serializedVersion: 2
+    x: 0.2304593
+    y: 0.04352227
+    width: 0.548751
+    height: 0.62145746
+  - serializedVersion: 2
+    x: 0.2272361
+    y: 0.046925567
+    width: 0.5551974
+    height: 0.46116504
+  - serializedVersion: 2
+    x: 0.100217864
+    y: 0.05803109
+    width: 0.71023965
+    height: 0.665285
+  - serializedVersion: 2
+    x: 0.19899245
+    y: 0.05948718
+    width: 0.5793451
+    height: 0.6830769
+  - serializedVersion: 2
+    x: 0.203125
+    y: 0.04761905
+    width: 0.56167763
+    height: 0.4591837
+  - serializedVersion: 2
+    x: 0.20508614
+    y: 0.04886268
+    width: 0.5652174
+    height: 0.41954505
+  - serializedVersion: 2
+    x: 0.25182188
+    y: 0.046875
+    width: 0.51093113
+    height: 0.44407895
+  - serializedVersion: 2
+    x: 0.22314738
+    y: 0.015979815
+    width: 0.5320566
+    height: 0.47350714
+  - serializedVersion: 2
+    x: 0.2309043
+    y: 0.032176122
+    width: 0.6022827
+    height: 0.4419983
+  - serializedVersion: 2
+    x: 0.2128184
+    y: 0.028029678
+    width: 0.5645029
+    height: 0.45507008
+  - serializedVersion: 2
+    x: 0.030057803
+    y: 0.056369785
+    width: 0.7965318
+    height: 0.524239
+  - serializedVersion: 2
+    x: 0.06539235
+    y: 0.021940928
+    width: 0.6619718
+    height: 0.50886077
+  - serializedVersion: 2
+    x: 0.20864506
+    y: 0.046116505
+    width: 0.5735661
+    height: 0.52831715
+  - serializedVersion: 2
+    x: 0.19647355
+    y: 0.045380875
+    width: 0.58018476
+    height: 0.4578606
+  - serializedVersion: 2
+    x: 0.22021364
+    y: 0.02866779
+    width: 0.5571076
+    height: 0.5817875
+  - serializedVersion: 2
+    x: 0.2264151
+    y: 0.026468156
+    width: 0.5709598
+    height: 0.45574856
+  - serializedVersion: 2
+    x: 0.24497992
+    y: 0.025186567
+    width: 0.51646584
+    height: 0.40951493
+  - serializedVersion: 2
+    x: 0.21742882
+    y: 0.02443281
+    width: 0.5910268
+    height: 0.5680628
+  - serializedVersion: 2
+    x: 0.24496374
+    y: 0.028782895
+    width: 0.520548
+    height: 0.5567434
+  - serializedVersion: 2
+    x: 0.21856028
+    y: 0.06031746
+    width: 0.59843886
+    height: 0.5037037
+  - serializedVersion: 2
+    x: 0.2372171
+    y: 0.02849958
+    width: 0.5775356
+    height: 0.46437553
+  - serializedVersion: 2
+    x: 0.22995952
+    y: 0.029787235
+    width: 0.55627525
+    height: 0.5693617
+  - serializedVersion: 2
+    x: 0.22768974
+    y: 0.0479798
+    width: 0.5504587
+    height: 0.46632996
+  - serializedVersion: 2
+    x: 0.2094763
+    y: 0.03388358
+    width: 0.5719036
+    height: 0.51172894
   _gildedDestinations:
   - {fileID: 2096125320}
   - {fileID: 456606558}
@@ -73389,6 +73476,9 @@ MonoBehaviour:
   _focus: {fileID: 503718757}
   _iconArea: {fileID: 1649190172}
   _artwork: {fileID: 1934838181}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &374877944
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75091,6 +75181,9 @@ MonoBehaviour:
   _focus: {fileID: 1897013728}
   _iconArea: {fileID: 1717374262}
   _artwork: {fileID: 633958513}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &389390645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77331,6 +77424,9 @@ MonoBehaviour:
   _focus: {fileID: 1700756227}
   _iconArea: {fileID: 1524487893}
   _artwork: {fileID: 190557896}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &405345164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78011,6 +78107,9 @@ MonoBehaviour:
   _focus: {fileID: 686249980}
   _iconArea: {fileID: 2083610879}
   _artwork: {fileID: 589151078}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &411591008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79151,6 +79250,9 @@ MonoBehaviour:
   _focus: {fileID: 2109005320}
   _iconArea: {fileID: 1686760431}
   _artwork: {fileID: 2069928680}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &420021063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79349,6 +79451,9 @@ MonoBehaviour:
   _focus: {fileID: 894442657}
   _iconArea: {fileID: 453045105}
   _artwork: {fileID: 1191697706}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &423770681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87166,8 +87271,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 794642242}
   - {fileID: 1191161743}
+  - {fileID: 794642242}
   m_Father: {fileID: 1480967445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -89035,6 +89140,9 @@ MonoBehaviour:
   _focus: {fileID: 1614699036}
   _iconArea: {fileID: 62368405}
   _artwork: {fileID: 1451423149}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &488372014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90619,6 +90727,9 @@ MonoBehaviour:
   _focus: {fileID: 1087755384}
   _iconArea: {fileID: 1638131700}
   _artwork: {fileID: 1221886450}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &496596002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92349,6 +92460,9 @@ MonoBehaviour:
   _focus: {fileID: 245453084}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 1890831921}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!1 &511277432
 GameObject:
   m_ObjectHideFlags: 0
@@ -96468,6 +96582,9 @@ MonoBehaviour:
   _focus: {fileID: 1205318818}
   _iconArea: {fileID: 934237891}
   _artwork: {fileID: 1952874449}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &527146999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103235,6 +103352,9 @@ MonoBehaviour:
   _focus: {fileID: 965988604}
   _iconArea: {fileID: 234868703}
   _artwork: {fileID: 96917189}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &558364409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103817,6 +103937,9 @@ MonoBehaviour:
   _focus: {fileID: 1338258811}
   _iconArea: {fileID: 388932427}
   _artwork: {fileID: 1586296707}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &563034406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109850,6 +109973,9 @@ MonoBehaviour:
   _focus: {fileID: 1311823303}
   _iconArea: {fileID: 878273466}
   _artwork: {fileID: 5969449}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &591509635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111627,6 +111753,9 @@ MonoBehaviour:
   _focus: {fileID: 1916367350}
   _iconArea: {fileID: 1296066704}
   _artwork: {fileID: 1033743208}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &600140456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111772,6 +111901,9 @@ MonoBehaviour:
   _focus: {fileID: 424769146}
   _iconArea: {fileID: 776078445}
   _artwork: {fileID: 1384535217}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &602509391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113221,6 +113353,9 @@ MonoBehaviour:
   _focus: {fileID: 2053154999}
   _iconArea: {fileID: 1237511351}
   _artwork: {fileID: 977583602}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &617127809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113731,6 +113866,9 @@ MonoBehaviour:
   _focus: {fileID: 1894361467}
   _iconArea: {fileID: 1187447179}
   _artwork: {fileID: 309763317}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &620095837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114139,6 +114277,9 @@ MonoBehaviour:
   _focus: {fileID: 930337963}
   _iconArea: {fileID: 1949799482}
   _artwork: {fileID: 722993743}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &622149876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118685,6 +118826,9 @@ MonoBehaviour:
   _focus: {fileID: 1900216757}
   _iconArea: {fileID: 621584745}
   _artwork: {fileID: 1019404174}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &659253449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120214,6 +120358,9 @@ MonoBehaviour:
   _focus: {fileID: 1847825725}
   _iconArea: {fileID: 805770057}
   _artwork: {fileID: 364567247}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &666411769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120673,6 +120820,9 @@ MonoBehaviour:
   _focus: {fileID: 1637528244}
   _iconArea: {fileID: 105939532}
   _artwork: {fileID: 923222151}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &669296495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121572,6 +121722,9 @@ MonoBehaviour:
   _focus: {fileID: 1526715048}
   _iconArea: {fileID: 843619392}
   _artwork: {fileID: 515916890}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &673867050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122560,6 +122713,9 @@ MonoBehaviour:
   _focus: {fileID: 1357345589}
   _iconArea: {fileID: 1666354977}
   _artwork: {fileID: 358623629}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &681081073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129537,6 +129693,9 @@ MonoBehaviour:
   _focus: {fileID: 1931623745}
   _iconArea: {fileID: 918635268}
   _artwork: {fileID: 764056312}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &723638869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129788,6 +129947,9 @@ MonoBehaviour:
   _focus: {fileID: 1527654254}
   _iconArea: {fileID: 1673342486}
   _artwork: {fileID: 1424299268}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &724292400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130092,6 +130254,9 @@ MonoBehaviour:
   _focus: {fileID: 366222860}
   _iconArea: {fileID: 1995298676}
   _artwork: {fileID: 485349172}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &725027017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133766,6 +133931,9 @@ MonoBehaviour:
   _focus: {fileID: 1556758407}
   _iconArea: {fileID: 1656965396}
   _artwork: {fileID: 584678369}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &748716154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134102,6 +134270,9 @@ MonoBehaviour:
   _focus: {fileID: 2067027631}
   _iconArea: {fileID: 1306296466}
   _artwork: {fileID: 1313495476}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &751161116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134902,6 +135073,9 @@ MonoBehaviour:
   _focus: {fileID: 1557194820}
   _iconArea: {fileID: 711351892}
   _artwork: {fileID: 476335115}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &757312785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135511,6 +135685,9 @@ MonoBehaviour:
   _focus: {fileID: 589647122}
   _iconArea: {fileID: 982720333}
   _artwork: {fileID: 1682343447}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &763736446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135955,6 +136132,9 @@ MonoBehaviour:
   _focus: {fileID: 317033791}
   _iconArea: {fileID: 1946479752}
   _artwork: {fileID: 268601396}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &764980310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138751,6 +138931,9 @@ MonoBehaviour:
   _focus: {fileID: 1449037119}
   _iconArea: {fileID: 2000289055}
   _artwork: {fileID: 1453008660}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &786722872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144445,6 +144628,9 @@ MonoBehaviour:
   _focus: {fileID: 244897914}
   _iconArea: {fileID: 921834267}
   _artwork: {fileID: 314084192}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &829202098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153268,6 +153454,9 @@ MonoBehaviour:
   _focus: {fileID: 1823494048}
   _iconArea: {fileID: 1525085575}
   _artwork: {fileID: 909854278}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &884872234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153413,6 +153602,9 @@ MonoBehaviour:
   _focus: {fileID: 1390723249}
   _iconArea: {fileID: 261634701}
   _artwork: {fileID: 456456871}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &885397373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157570,6 +157762,9 @@ MonoBehaviour:
   _focus: {fileID: 1007407145}
   _iconArea: {fileID: 314961878}
   _artwork: {fileID: 1986023786}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &902273896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158979,6 +159174,9 @@ MonoBehaviour:
   _focus: {fileID: 1105128146}
   _iconArea: {fileID: 453028264}
   _artwork: {fileID: 1214271509}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &911584853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163370,6 +163568,9 @@ MonoBehaviour:
   _focus: {fileID: 728463081}
   _iconArea: {fileID: 1541696780}
   _artwork: {fileID: 491972249}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &951023830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165194,6 +165395,9 @@ MonoBehaviour:
   _focus: {fileID: 229162258}
   _iconArea: {fileID: 303619828}
   _artwork: {fileID: 2094549214}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &965550319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174099,8 +174303,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 662363123}
   - {fileID: 511778569}
+  - {fileID: 662363123}
   m_Father: {fileID: 1480967445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -183433,6 +183637,9 @@ MonoBehaviour:
   _focus: {fileID: 1431715165}
   _iconArea: {fileID: 866023846}
   _artwork: {fileID: 1994668976}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1081106159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183578,6 +183785,9 @@ MonoBehaviour:
   _focus: {fileID: 1464847855}
   _iconArea: {fileID: 1130839704}
   _artwork: {fileID: 2063987233}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1081293601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188692,6 +188902,9 @@ MonoBehaviour:
   _focus: {fileID: 628103056}
   _iconArea: {fileID: 853904595}
   _artwork: {fileID: 963126005}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1123341595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188991,6 +189204,9 @@ MonoBehaviour:
   _focus: {fileID: 1408161946}
   _iconArea: {fileID: 264400327}
   _artwork: {fileID: 1997886891}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1124164669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191905,6 +192121,9 @@ MonoBehaviour:
   _focus: {fileID: 1045098456}
   _iconArea: {fileID: 1577742739}
   _artwork: {fileID: 387787363}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1136310369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192351,6 +192570,9 @@ MonoBehaviour:
   _focus: {fileID: 151526766}
   _iconArea: {fileID: 197636587}
   _artwork: {fileID: 1198786220}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1138349947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196058,6 +196280,9 @@ MonoBehaviour:
   _focus: {fileID: 1989701727}
   _iconArea: {fileID: 1651455095}
   _artwork: {fileID: 201385920}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1171997853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202333,6 +202558,9 @@ MonoBehaviour:
   _focus: {fileID: 2101838301}
   _iconArea: {fileID: 1897098638}
   _artwork: {fileID: 1583593179}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1188735584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210158,6 +210386,9 @@ MonoBehaviour:
   _focus: {fileID: 1021449548}
   _iconArea: {fileID: 1519648286}
   _artwork: {fileID: 729815227}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1234565448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212931,6 +213162,9 @@ MonoBehaviour:
   _focus: {fileID: 1429376193}
   _iconArea: {fileID: 475221067}
   _artwork: {fileID: 398413741}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1259494418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215084,6 +215318,9 @@ MonoBehaviour:
   _focus: {fileID: 1931774886}
   _iconArea: {fileID: 1095623125}
   _artwork: {fileID: 734151747}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1276114892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216934,6 +217171,9 @@ MonoBehaviour:
   _focus: {fileID: 124638573}
   _iconArea: {fileID: 81962229}
   _artwork: {fileID: 769586406}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1285910817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219916,6 +220156,9 @@ MonoBehaviour:
   _focus: {fileID: 918176362}
   _iconArea: {fileID: 389394965}
   _artwork: {fileID: 1230908661}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1310818017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221242,6 +221485,9 @@ MonoBehaviour:
   _focus: {fileID: 2039395178}
   _iconArea: {fileID: 719472902}
   _artwork: {fileID: 104469346}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1317385748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222355,6 +222601,9 @@ MonoBehaviour:
   _focus: {fileID: 1931913651}
   _iconArea: {fileID: 1774187486}
   _artwork: {fileID: 1761821859}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1322033883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223658,6 +223907,9 @@ MonoBehaviour:
   _focus: {fileID: 1730610752}
   _iconArea: {fileID: 1764303290}
   _artwork: {fileID: 31049378}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1334548965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227080,6 +227332,9 @@ MonoBehaviour:
   _focus: {fileID: 1968474889}
   _iconArea: {fileID: 494810905}
   _artwork: {fileID: 381347812}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1349634119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231159,6 +231414,9 @@ MonoBehaviour:
   _focus: {fileID: 1462766268}
   _iconArea: {fileID: 2138726142}
   _artwork: {fileID: 50172283}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1390591631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234084,6 +234342,9 @@ MonoBehaviour:
   _focus: {fileID: 597540941}
   _iconArea: {fileID: 1132364740}
   _artwork: {fileID: 1760207741}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1399906164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240076,6 +240337,9 @@ MonoBehaviour:
   _focus: {fileID: 1195058162}
   _iconArea: {fileID: 450123495}
   _artwork: {fileID: 437077620}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1420094676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244738,6 +245002,9 @@ MonoBehaviour:
   _focus: {fileID: 725396594}
   _iconArea: {fileID: 1591183435}
   _artwork: {fileID: 1782261583}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1442638537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254504,6 +254771,9 @@ MonoBehaviour:
   _focus: {fileID: 648597688}
   _iconArea: {fileID: 1146531557}
   _artwork: {fileID: 1682443065}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1494930418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255632,6 +255902,9 @@ MonoBehaviour:
   _focus: {fileID: 1879382577}
   _iconArea: {fileID: 340901734}
   _artwork: {fileID: 1292688464}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1504954867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265686,8 +265959,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1439554919}
   - {fileID: 1574835621}
+  - {fileID: 1439554919}
   m_Father: {fileID: 1480967445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -270452,6 +270725,9 @@ MonoBehaviour:
   _focus: {fileID: 119734225}
   _iconArea: {fileID: 321595657}
   _artwork: {fileID: 15067478}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1575729735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273231,6 +273507,9 @@ MonoBehaviour:
   _focus: {fileID: 1475195545}
   _iconArea: {fileID: 1080495168}
   _artwork: {fileID: 1875345771}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1595813251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273763,6 +274042,9 @@ MonoBehaviour:
   _focus: {fileID: 1914109947}
   _iconArea: {fileID: 950554209}
   _artwork: {fileID: 861954182}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1601557819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275257,6 +275539,9 @@ MonoBehaviour:
   _focus: {fileID: 1370579514}
   _iconArea: {fileID: 2088516761}
   _artwork: {fileID: 994470906}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1610697788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278697,6 +278982,9 @@ MonoBehaviour:
   _focus: {fileID: 1989038946}
   _iconArea: {fileID: 1545530511}
   _artwork: {fileID: 178365097}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1625778598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282151,6 +282439,9 @@ MonoBehaviour:
   _focus: {fileID: 1194752100}
   _iconArea: {fileID: 1172859193}
   _artwork: {fileID: 986226769}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1638702254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284982,6 +285273,9 @@ MonoBehaviour:
   _focus: {fileID: 757937554}
   _iconArea: {fileID: 36980831}
   _artwork: {fileID: 969947949}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1653598257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293533,6 +293827,9 @@ MonoBehaviour:
   _focus: {fileID: 27885548}
   _iconArea: {fileID: 1324470347}
   _artwork: {fileID: 159235674}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1681949710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -295491,6 +295788,9 @@ MonoBehaviour:
   _focus: {fileID: 302974919}
   _iconArea: {fileID: 1913644059}
   _artwork: {fileID: 511776021}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1697730658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298080,6 +298380,9 @@ MonoBehaviour:
   _focus: {fileID: 1667171169}
   _iconArea: {fileID: 896519489}
   _artwork: {fileID: 325846209}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1707115264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299193,6 +299496,9 @@ MonoBehaviour:
   _focus: {fileID: 339469190}
   _iconArea: {fileID: 718915537}
   _artwork: {fileID: 478719947}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1714190884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300712,8 +301018,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1852023474}
   - {fileID: 984221443}
+  - {fileID: 1852023474}
   m_Father: {fileID: 1480967445}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -302718,6 +303024,9 @@ MonoBehaviour:
   _focus: {fileID: 1153937409}
   _iconArea: {fileID: 391324055}
   _artwork: {fileID: 1641423872}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1743382010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303446,6 +303755,9 @@ MonoBehaviour:
   _focus: {fileID: 650842969}
   _iconArea: {fileID: 256893424}
   _artwork: {fileID: 988040198}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1746621551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304733,6 +305045,9 @@ MonoBehaviour:
   _focus: {fileID: 1572012853}
   _iconArea: {fileID: 970002398}
   _artwork: {fileID: 402961637}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1756178105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312229,6 +312544,9 @@ MonoBehaviour:
   _focus: {fileID: 597426972}
   _iconArea: {fileID: 593980158}
   _artwork: {fileID: 2043495890}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1792012416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313603,6 +313921,9 @@ MonoBehaviour:
   _focus: {fileID: 1676414387}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 107477581}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!1 &1801744160
 GameObject:
   m_ObjectHideFlags: 0
@@ -317393,6 +317714,9 @@ MonoBehaviour:
   _focus: {fileID: 1680542156}
   _iconArea: {fileID: 1570769751}
   _artwork: {fileID: 857113126}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1824613103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319844,6 +320168,9 @@ MonoBehaviour:
   _focus: {fileID: 657450597}
   _iconArea: {fileID: 499002058}
   _artwork: {fileID: 1786642699}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1831354537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320812,6 +321139,9 @@ MonoBehaviour:
   _focus: {fileID: 1024172020}
   _iconArea: {fileID: 1942946060}
   _artwork: {fileID: 1674095252}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1835537888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323345,6 +323675,9 @@ MonoBehaviour:
   _focus: {fileID: 810224870}
   _iconArea: {fileID: 1063135063}
   _artwork: {fileID: 188850633}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1844541455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327299,6 +327632,9 @@ MonoBehaviour:
   _focus: {fileID: 1020333375}
   _iconArea: {fileID: 626845877}
   _artwork: {fileID: 268678764}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1873422809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331752,6 +332088,9 @@ MonoBehaviour:
   _focus: {fileID: 1259064275}
   _iconArea: {fileID: 1723483867}
   _artwork: {fileID: 938723416}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1910241070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334841,6 +335180,9 @@ MonoBehaviour:
   _focus: {fileID: 1945509395}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 1339588198}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!1 &1934083735
 GameObject:
   m_ObjectHideFlags: 0
@@ -336271,6 +336613,9 @@ MonoBehaviour:
   _focus: {fileID: 1175114254}
   _iconArea: {fileID: 138608780}
   _artwork: {fileID: 1412955491}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1941984309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339766,6 +340111,9 @@ MonoBehaviour:
   _focus: {fileID: 482762003}
   _iconArea: {fileID: 1522163206}
   _artwork: {fileID: 46427755}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1953001989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345767,6 +346115,9 @@ MonoBehaviour:
   _focus: {fileID: 1193235678}
   _iconArea: {fileID: 908293685}
   _artwork: {fileID: 500890690}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &1977001863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351203,6 +351554,9 @@ MonoBehaviour:
   _focus: {fileID: 1208392891}
   _iconArea: {fileID: 138257569}
   _artwork: {fileID: 1253191020}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2016470670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353146,6 +353500,9 @@ MonoBehaviour:
   _focus: {fileID: 859074560}
   _iconArea: {fileID: 824474772}
   _artwork: {fileID: 2117359519}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2033639282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -356130,6 +356487,9 @@ MonoBehaviour:
   _focus: {fileID: 1112116342}
   _iconArea: {fileID: 702891105}
   _artwork: {fileID: 878997890}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2056973215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357762,6 +358122,9 @@ MonoBehaviour:
   _focus: {fileID: 518329149}
   _iconArea: {fileID: 1388998342}
   _artwork: {fileID: 583956401}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2067344341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357907,6 +358270,9 @@ MonoBehaviour:
   _focus: {fileID: 824797690}
   _iconArea: {fileID: 454454268}
   _artwork: {fileID: 1707485250}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2067868302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358052,6 +358418,9 @@ MonoBehaviour:
   _focus: {fileID: 1030708395}
   _iconArea: {fileID: 1152823736}
   _artwork: {fileID: 715079912}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2068690840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358197,6 +358566,9 @@ MonoBehaviour:
   _focus: {fileID: 1620658612}
   _iconArea: {fileID: 580577445}
   _artwork: {fileID: 324391087}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2069130321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361007,6 +361379,9 @@ MonoBehaviour:
   _focus: {fileID: 1187622925}
   _iconArea: {fileID: 1937241631}
   _artwork: {fileID: 185546140}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2078538252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361535,6 +361910,9 @@ MonoBehaviour:
   _focus: {fileID: 950087515}
   _iconArea: {fileID: 371463965}
   _artwork: {fileID: 233431438}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2081213826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362348,6 +362726,9 @@ MonoBehaviour:
   _focus: {fileID: 970896238}
   _iconArea: {fileID: 1032261091}
   _artwork: {fileID: 1193167020}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2085994240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366180,6 +366561,9 @@ MonoBehaviour:
   _focus: {fileID: 471597607}
   _iconArea: {fileID: 864787703}
   _artwork: {fileID: 1790427826}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!114 &2115791593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372360,6 +372744,9 @@ MonoBehaviour:
   _focus: {fileID: 1864020034}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 1454672525}
+  _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
+  _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
+  _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
 --- !u!1 &2146989719
 GameObject:
   m_ObjectHideFlags: 0
