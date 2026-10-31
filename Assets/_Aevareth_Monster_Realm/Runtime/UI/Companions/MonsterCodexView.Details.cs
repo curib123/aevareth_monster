@@ -177,7 +177,7 @@ namespace Aevareth.UI
                 BattleSkill skill=i<_entry.EquippedSkills.Count?_entry.EquippedSkills[i]:null;
                 _equippedPanels[i].SetCornerRoleVisible(true);
                 _equippedPanels[i].SetLibraryLockVisible(false);
-                _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),"Slot "+(i+1),false,true);
+                _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),string.Empty,false,true);
             }
             for(int i=0;i<_skillPanels.Length;i++)
             {

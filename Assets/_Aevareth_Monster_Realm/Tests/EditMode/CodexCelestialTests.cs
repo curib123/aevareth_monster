@@ -46,7 +46,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(panels.Length,Is.EqualTo(4));
             Assert.That(panels.Select(p=>((BattleSkill)p.GetType().GetProperty("Skill").GetValue(p)).Id),Is.EqualTo(new[]{"water-bubble-shot","grass-vine-lash","grass-grove-focus","grass-root-aegis"}));
             Assert.That(panels[0].GetComponentsInChildren<Text>().Any(t=>t.text.Replace(" ",string.Empty).Contains("18/25")),Is.True,"Current uses come from the owned companion.");
-            Assert.That(panels.Select(p=>p.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").text),Is.EqualTo(new[]{"Slot 1","Slot 2","Slot 3","Slot 4"}));
+            Assert.That(panels.All(p=>!p.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf),Is.True,"Equipped cards do not display slot labels.");
             Assert.That(library.GetComponent<ScrollRect>(),Is.Not.Null);
             Assert.That(library.GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             var scroll=library.GetComponent<ScrollRect>();
@@ -66,6 +66,18 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Find("Stat Defence Value").GetComponent<Text>().text,Is.EqualTo(stats.Defence.ToString()));
             Assert.That(Find("Stat Critical Value").GetComponent<Text>().text,Is.EqualTo((stats.CriticalChance*100f).ToString("0.#")+"%"));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+
+        [Test] public void DepletedEquippedSkillStillShowsRestHintWithoutSlotLabel()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"water-bubble-shot\"]}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"water-bubble-shot\",\"grass-vine-lash\",\"grass-grove-focus\",\"grass-root-aegis\"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\"water-bubble-shot\",\"spent\":25}]}");
+            _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");_view.SetTab(true);
+            var card=Find("Codex Equipped Skills").GetComponentsInChildren<SkillCardPanel>(true).First();
+            Assert.That(card.Skill.Id,Is.EqualTo("water-bubble-shot"));
+            Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Uses").text,Does.Contain("0 / 25"));
+            var state=card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State");
+            Assert.That(state.gameObject.activeSelf,Is.True);
+            Assert.That(state.text,Does.Contain("Depleted").And.Contain("Rest").And.Not.Contain("Slot"));
         }
 
         [Test] public void SharedMonsterDetailsExposeAuthoredOverviewSkillsAndGrowthTabs()
