@@ -14,6 +14,30 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
+        public void BattleSkillFramesAreAuthoredAndDoNotInterceptMoveInput()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
+                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
+                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);Assert.That(cards.Length,Is.EqualTo(4));
+                foreach(var card in cards)
+                {
+                    var border=card.transform.Find("Battle Skill Frame");Assert.That(border,Is.Not.Null,card.name);
+                    var image=border.GetComponent<Image>();Assert.That(image,Is.Not.Null);
+                    Assert.That(image.sprite,Is.SameAs(theme.Border));Assert.That(image.type,Is.EqualTo(Image.Type.Sliced));
+                    Assert.That(image.fillCenter,Is.False);Assert.That(image.raycastTarget,Is.False);
+                    Assert.That(border.GetSiblingIndex(),Is.Zero);
+                    var button=card.GetComponent<Button>();Assert.That(button.targetGraphic,Is.SameAs(card.GetComponent<Image>()));
+                }
+            }
+            finally {EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
         public void ReadyBattleCardsDoNotRepeatTheirSlotNumbers()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");

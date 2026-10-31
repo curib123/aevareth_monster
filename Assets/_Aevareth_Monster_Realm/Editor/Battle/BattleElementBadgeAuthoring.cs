@@ -104,6 +104,49 @@ namespace Aevareth.Editor
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
+        [MenuItem("Tools/Aevareth/Project/Frame Battle Skill Cards")]
+        public static void FrameBattleSkillCards()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme=CommerceUiTheme.Load();
+            if(theme==null||theme.Border==null)throw new InvalidOperationException("The authored paper border is missing.");
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
+                if(cards.Length!=4||cards.Any(card=>card.GetComponent<Button>()==null||card.GetComponent<SkillCardPanel>()==null))
+                    throw new InvalidOperationException("The four existing Battle skill cards are required.");
+                foreach(var card in cards)
+                {
+                    var existing=card.transform.Find("Battle Skill Frame");
+                    if(existing!=null&&existing.GetComponent<Image>()==null)
+                        throw new InvalidOperationException("An existing battle skill frame is incomplete: "+card.name);
+                }
+                bool changed=false;
+                foreach(var card in cards)
+                {
+                    if(card.transform.Find("Battle Skill Frame")!=null)continue;
+                    var frame=new GameObject("Battle Skill Frame",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+                    frame.layer=card.gameObject.layer;frame.transform.SetParent(card.transform,false);frame.transform.SetAsFirstSibling();
+                    var image=frame.GetComponent<Image>();image.sprite=theme.Border;image.type=Image.Type.Sliced;
+                    image.fillCenter=false;image.pixelsPerUnitMultiplier=3f;image.raycastTarget=false;
+                    image.color=new Color(1f,1f,1f,.8f);
+                    var rect=image.rectTransform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;
+                    rect.offsetMin=rect.offsetMax=Vector2.zero;
+                    changed=true;
+                }
+                if(changed)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
+                }
+            }
+            finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
         private static void ValidateExisting(Transform parent, string name)
         {
             var existing = parent.Find(name);
