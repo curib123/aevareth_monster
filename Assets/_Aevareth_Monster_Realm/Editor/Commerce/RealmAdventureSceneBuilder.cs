@@ -106,10 +106,7 @@ namespace Aevareth.Editor
             else
             {
                 var atlas=Read<WorldSelectionView>(world,"_worldSelection");var controls=Read<CanvasGroup>(atlas,"_controls");Remove(controls.transform,"Realm Journal Button");
-                var journal=CommerceUi.Button("Realm Journal Button",controls.transform,"Journal",theme,0,0,1,1,null,false,26);
-                // It occupies the left corner of the existing heading row; the atlas remains portrait-only.
-                var layout=atlas.GetComponent<GildedLayout>();AppendPlacement(layout,(RectTransform)journal.transform,new Rect(20,174,112,100));
-                Set(atlas,"_realmJournalButton",journal);Array(host,"_journalButtons",new[]{journal});Array(host,"_restButtons",new Button[0]);
+                Set(atlas,"_realmJournalButton",null);Array(host,"_journalButtons",new Button[0]);Array(host,"_restButtons",new Button[0]);
                 atlas.ApplyLayout();
             }
         }

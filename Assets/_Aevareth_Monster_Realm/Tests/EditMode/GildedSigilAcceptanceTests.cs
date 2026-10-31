@@ -65,6 +65,39 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void AtlasMapReachesHeaderAndRemovedControlsStayHidden()
+        {
+            var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
+            var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+            var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+            var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/verdant-reach.asset");
+            owner.PreviewWorldSelection(map);Canvas.ForceUpdateCanvases();view.ApplyLayout();Canvas.ForceUpdateCanvases();
+            var fields=new SerializedObject(view);
+            foreach(var field in new[]{"_chromeHeader","_recenterButton","_realmJournalButton"})
+                Assert.That(fields.FindProperty(field).objectReferenceValue,Is.Null,field);
+            var host=view.GetComponentInParent<RealmAdventureHost>(true);
+            Assert.That(host,Is.Not.Null);
+            Assert.That(new SerializedObject(host).FindProperty("_journalButtons").arraySize,Is.Zero);
+            foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button","Gilded Realm Guide Element"})
+            {
+                var control=view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name);
+                Assert.That(control.gameObject.activeSelf,Is.False,name);
+            }
+            view.SetCinematic(true);view.SetCinematic(false);
+            foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button"})
+                Assert.That(view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name).gameObject.activeSelf,Is.False,name);
+            var header=(RectTransform)fields.FindProperty("_gildedHeader").objectReferenceValue;
+            var viewport=((ScrollRect)fields.FindProperty("_worldScroll").objectReferenceValue).GetComponent<RectTransform>();
+            var corners=new Vector3[4];header.GetWorldCorners(corners);float bottom=corners[0].y;
+            viewport.GetWorldCorners(corners);Assert.That(corners[1].y,Is.EqualTo(bottom).Within(.01f));
+            var title=((Text)fields.FindProperty("_title").objectReferenceValue).rectTransform;
+            var status=((Text)fields.FindProperty("_status").objectReferenceValue).rectTransform;
+            var guide=((Image)fields.FindProperty("_chromeGuide").objectReferenceValue).rectTransform;
+            Assert.That(title.anchoredPosition.x,Is.EqualTo(guide.rect.width*.5f).Within(.01f));
+            Assert.That(status.anchoredPosition.x,Is.EqualTo(guide.rect.width*.5f).Within(.01f));
+        }
+
+        [Test]
         public void AtlasOrnamentsRenderBehindEveryMonsterPortrait()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");

@@ -37,29 +37,31 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator WorldAtlasJournalPreservesTheManuallyPannedCamera()
+        public IEnumerator WorldAtlasCodexPreservesTheManuallyPannedCameraWithoutUtilityButtons()
         {
+            _keyboard=InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(MapPath);
             var atlas=SceneComponent<WorldSelectionView>();
+            atlas.SetCinematic(true);atlas.SetCinematic(false);
+            foreach(string name in new[]{"Realm Journal Button","WorldSelectionRecenterButton"})
+                Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button=>button.name==name&&
+                    button.gameObject.scene==atlas.gameObject.scene&&button.gameObject.activeInHierarchy),Is.False,
+                    name+" must remain hidden after an Atlas cinematic.");
             atlas.RestoreCamera(new Vector2(-1450,-180));
             yield return null;
             Vector2 camera=atlas.Scroll.content.anchoredPosition;
             MapDefinition inspected=atlas.InspectedMap;
             string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             Vector2 avatar=atlas.AvatarPosition;
-            yield return Click(FindButton("Realm Journal Button"));
+            yield return Click(FindButton("MonsterCodexButton"));
             Assert.That(CurrentMapScreen().IsModalOpen,Is.True);
-            Assert.That(SceneComponent<AdventureJournalView>().IsOpen,Is.True);
+            Assert.That(SceneComponent<MonsterCodexView>().IsOpen,Is.True);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
-            yield return Click(VisibleLegacyRouteRealmCloseButton());
-            yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Closing the Journal must restore the same atlas.");
-            yield return WaitFor(()=>FindButton("Realm Journal Button",false).isActiveAndEnabled&&FindButton("Realm Journal Button",false).IsInteractable(),
-                "The Journal's closing-frame guard must restore its native button before focus is checked.");
+            yield return PressCollectionKey(Key.Escape);
+            yield return WaitFor(()=>!CurrentMapScreen().IsModalOpen,"Closing the Codex must restore the same atlas.");
             Assert.That(atlas.Scroll.content.anchoredPosition,Is.EqualTo(camera));
             Assert.That(atlas.InspectedMap,Is.SameAs(inspected));
             Assert.That(atlas.AvatarPosition,Is.EqualTo(avatar));
-            yield return WaitFor(()=>EventSystem.current.currentSelectedGameObject==FindButton("Realm Journal Button").gameObject,
-                "Journal close must restore keyboard focus after the closing-frame input guard.");
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }

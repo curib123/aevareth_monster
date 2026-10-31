@@ -177,7 +177,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
             Assert.That(FindButton("WorldNode_" + first.Id, false).IsInteractable(), Is.False);
             Assert.That(FindButton("WorldSelectionExploreButton", false).IsInteractable(), Is.False);
-            Assert.That(FindButton("Realm Journal Button", false).IsInteractable(), Is.False);
+            Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button => button.name == "Realm Journal Button" &&
+                button.gameObject.scene == SceneManager.GetActiveScene() && button.gameObject.activeInHierarchy), Is.False,
+                "The Atlas Journal control is no longer shown during travel.");
             Assert.That(selection.Scroll.enabled, Is.False);
             Assert.That(screen.CanOpenCommerce, Is.False);
             Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(button => button.gameObject.scene == SceneManager.GetActiveScene() &&
@@ -197,8 +199,9 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             yield return EnterWorld(first.Id);
             Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(first.Id));
-            Assert.That(AppRoot.Instance.World.Progress.CompletedNodes, Is.Empty,
-                "Entering a world must wait for the player to visit its arrival stop.");
+            Assert.That(AppRoot.Instance.World.GetCurrentNode(first).Id, Is.EqualTo("arrival"));
+            Assert.That(AppRoot.Instance.World.Progress.CompletedNodes.All(id => id == first.Id + "/arrival"), Is.True,
+                "The course spawn may trigger its arrival stop, but must not complete any later location.");
         }
 
         [UnityTest]

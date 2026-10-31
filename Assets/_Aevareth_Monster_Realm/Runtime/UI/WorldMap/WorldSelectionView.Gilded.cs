@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _gildedBagButton;
         [SerializeField] private Button _realmJournalButton;
         [SerializeField] private RectTransform _gildedHeader;
+        [SerializeField] private float _atlasMapTop = 152f;
         private static void GildedLink(Button button,Selectable left,Selectable right,Selectable up,Selectable down)
         {if(button!=null)button.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnLeft=left,selectOnRight=right,selectOnUp=up,selectOnDown=down};}
         private void ConfigureGildedNavigation()
@@ -27,7 +28,7 @@ namespace Aevareth.UI
                 if(nav.selectOnLeft==null)nav.selectOnLeft=_gildedDestinations[0];
                 if(nav.selectOnRight==null)nav.selectOnRight=_gildedDestinations[2];
                 if(nav.selectOnDown==_enterButton||nav.selectOnDown==null)nav.selectOnDown=_gildedDestinations[1];
-                if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton;node.Button.navigation=nav;
+                if(nav.selectOnUp==null)nav.selectOnUp=_recenterButton!=null?_recenterButton:_gildedSettingsButton;node.Button.navigation=nav;
             }
             Selectable upper=_enterButton!=null&&_enterButton.IsInteractable()?_enterButton:first;
             for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
@@ -35,7 +36,7 @@ namespace Aevareth.UI
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
             GildedLink(_gildedBagButton,_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_recenterButton,_gildedDestinations[2],first);
+            GildedLink(_gildedSettingsButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
             if(_realmJournalButton!=null)
             {
                 GildedLink(_realmJournalButton,_recenterButton,_enterButton,_gildedSettingsButton,_gildedDestinations[1]);
@@ -65,7 +66,7 @@ namespace Aevareth.UI
             {
                 PlaceNamed(_chromeHeader, "World Selection Heading", size.x * .5f, size.y * (1 - 228f / 1672f), size.x * .57f, 74);
             }
-            float bottom = size.y * (1 - 1200f / 1672f), top = size.y * (1 - 316f / 1672f);
+            float bottom = size.y * (1 - 1200f / 1672f), top = size.y * (1 - _atlasMapTop / 1672f);
             if (_worldScroll != null)
             {
                 PortraitResponsiveLayout.Place((RectTransform)_worldScroll.transform, size.x * .5f, (bottom + top) * .5f, size.x, top - bottom);
@@ -77,14 +78,14 @@ namespace Aevareth.UI
                 var guide = _chromeGuide.rectTransform;
                 GildedLayout.Place(guide, new Rect(25, 1200, 891, 268), size);
                 float w = guide.rect.width, h = guide.rect.height;
-                PortraitResponsiveLayout.Place(_title.rectTransform, w * .58f, h * .89f, w * .72f, h * .18f);
+                PortraitResponsiveLayout.Place(_title.rectTransform, w * .5f, h * .89f, w * .9f, h * .18f);
                 if (_status != null)
                 {
                     _status.gameObject.SetActive(true);
                     _status.color = CommerceUi.Ink;
                     _status.fontSize = _status.resizeTextMaxSize = 26;
                     _status.resizeTextMinSize = 24;
-                    PortraitResponsiveLayout.Place(_status.rectTransform, w * .58f, h * .75f, w * .72f, h * .12f);
+                    PortraitResponsiveLayout.Place(_status.rectTransform, w * .5f, h * .75f, w * .9f, h * .12f);
                 }
                 if (_gildedGuideGlyph != null)
                     CommerceUi.Region(_gildedGuideGlyph.rectTransform, .035f, .70f, .15f, .97f);

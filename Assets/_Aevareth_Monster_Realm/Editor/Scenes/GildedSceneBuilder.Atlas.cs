@@ -60,7 +60,50 @@ namespace Aevareth.Editor
             var dock=MakeMapDock(controls.transform,owner,codex,1);Set(view,"_gildedDock",dock.transform);
             vf.Update();SanctuaryUi.Array(vf,"_gildedDestinations",dock.GetComponentsInChildren<Button>(true));vf.ApplyModifiedPropertiesWithoutUndo();
             var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,0,941,152)));
-            Set(view,"_gildedLayout",layout);view.ApplyLayout();
+            Set(view,"_gildedLayout",layout);SimplifyAtlas(view);view.ApplyLayout();
+        }
+
+        private static void SimplifyAtlas(WorldSelectionView view)
+        {
+            // Preserve the authored controls and their unrelated bindings, but detach them
+            // from the atlas presenter so cinematic transitions cannot show them again.
+            var fields=new SerializedObject(view);
+            foreach(var entry in new[]{("_chromeHeader", "Atlas Header"), ("_recenterButton", "WorldSelectionRecenterButton"), ("_realmJournalButton", "Realm Journal Button")})
+            {
+                var property=fields.FindProperty(entry.Item1);
+                var component=property.objectReferenceValue as Component;
+                var target=component!=null?component.transform:view.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name==entry.Item2);
+                if(target!=null)target.gameObject.SetActive(false);
+                property.objectReferenceValue=null;
+            }
+            var glyph=fields.FindProperty("_gildedGuideGlyph").objectReferenceValue as Image;
+            if(glyph!=null)glyph.gameObject.SetActive(false);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var host=view.GetComponentInParent<RealmAdventureHost>(true);
+            if(host!=null)
+            {
+                var hostFields=new SerializedObject(host);
+                hostFields.FindProperty("_journalButtons").arraySize=0;
+                hostFields.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Simplify Atlas Header")]
+        public static void AuthorSimplifiedAtlas()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path=Root+"/Scenes/World Map/World Map.unity";
+            var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                SimplifyAtlas(view);view.ApplyLayout();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the simplified atlas.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
         [MenuItem("Tools/Aevareth/Project/Fix Atlas Portrait Layering")]
