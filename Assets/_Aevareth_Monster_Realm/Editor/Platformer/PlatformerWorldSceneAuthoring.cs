@@ -14,6 +14,160 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string CoursePath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab";
+        private const string PlatformerScenes = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer";
+        private const string VerdantScene = PlatformerScenes + "/Verdant Reach.unity";
+        private const string TideglassScene = PlatformerScenes + "/Tideglass Coast.unity";
+        private const string PlaceholderPath = "Assets/_Aevareth_Monster_Realm/Prefabs/TideglassPlaceholder.prefab";
+
+        [MenuItem("Tools/Aevareth/Project/Author Independent Platformer Scenes")]
+        public static void AuthorIndependentScenes()
+        {
+            RequireIdleCleanScenes();
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(VerdantScene) != null)
+                throw new InvalidOperationException("The Verdant scene already exists; edit it in the Inspector.");
+            var verdant = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
+            var first = AssetDatabase.LoadAssetAtPath<Aevareth.Adventure.MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var second = AssetDatabase.LoadAssetAtPath<Aevareth.Adventure.MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/tideglass-coast.asset");
+            if (verdant == null || first == null || second == null) throw new InvalidOperationException("Course or world data is missing.");
+            if (!AssetDatabase.IsValidFolder(PlatformerScenes)) AssetDatabase.CreateFolder("Assets/_Aevareth_Monster_Realm/Scenes", "Platformer");
+            var placeholder = AssetDatabase.LoadAssetAtPath<GameObject>(PlaceholderPath);
+            if (placeholder == null) placeholder = CreatePlaceholder();
+            var placeholderView = placeholder.GetComponent<PlatformerAdventureView>();
+            if (placeholderView == null || placeholderView.CourseCamera == null ||
+                !placeholderView.SupportsLocation("tideglass-coast", "arrival") ||
+                placeholderView.GetComponentsInChildren<PlatformerStoryPoint>(true).Length != 0)
+                throw new InvalidOperationException("The existing placeholder does not match the expected empty Tideglass entry.");
+            var initial = SceneManager.GetActiveScene();
+            if (Application.isBatchMode && SceneManager.sceneCount == 1 && string.IsNullOrEmpty(initial.path) &&
+                !initial.isDirty && initial.rootCount == 0)
+                EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(TideglassScene) == null) SaveCourseScene(TideglassScene, placeholder);
+
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            Scene courseScene = default;
+            try
+            {
+                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+                var roots = scene.GetRootGameObjects();
+                var owner = roots.SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var old = roots.SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var fields = new SerializedObject(owner);
+                if (fields.FindProperty("_verdantCourse").objectReferenceValue != old || old.transform.parent != null ||
+                    PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(old.gameObject) != CoursePath)
+                    throw new InvalidOperationException("The existing course binding is not the expected Verdant prefab.");
+                courseScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                var viewFields = new SerializedObject(old);
+                viewFields.FindProperty("_owner").objectReferenceValue = null;
+                viewFields.ApplyModifiedPropertiesWithoutUndo();
+                var presentation = old.GetComponent<PlatformerStoryPresentation>();
+                if (presentation == null) throw new InvalidOperationException("The authored Verdant story presentation is missing.");
+                var presentationFields = new SerializedObject(presentation);
+                presentationFields.FindProperty("_owner").objectReferenceValue = null;
+                presentationFields.ApplyModifiedPropertiesWithoutUndo();
+                fields.FindProperty("_verdantCourse").objectReferenceValue = null;
+                var courses = fields.FindProperty("_courseScenes");
+                courses.arraySize = 2;
+                var maps = new[] { first, second };
+                var templates = new[] { AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath).GetComponent<PlatformerAdventureView>(),
+                    AssetDatabase.LoadAssetAtPath<GameObject>(PlaceholderPath).GetComponent<PlatformerAdventureView>() };
+                var paths = new[] { VerdantScene, TideglassScene };
+                for (int i = 0; i < maps.Length; i++)
+                {
+                    var entry = courses.GetArrayElementAtIndex(i);
+                    entry.FindPropertyRelative("Map").objectReferenceValue = maps[i];
+                    entry.FindPropertyRelative("Template").objectReferenceValue = templates[i];
+                    entry.FindPropertyRelative("ScenePath").stringValue = paths[i];
+                }
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                SceneManager.MoveGameObjectToScene(old.gameObject, courseScene);
+                EditorSceneManager.MarkSceneDirty(courseScene);
+                if (!EditorSceneManager.SaveScene(courseScene, VerdantScene)) throw new InvalidOperationException("The Verdant scene could not be saved.");
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
+            }
+            finally
+            {
+                if (courseScene.IsValid() && courseScene.isLoaded) EditorSceneManager.CloseScene(courseScene, true);
+                if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
+            }
+            var buildScenes = EditorBuildSettings.scenes.ToList();
+            foreach (string path in new[] { VerdantScene, TideglassScene })
+                if (!buildScenes.Any(item => item.path == path)) buildScenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void SaveCourseScene(string path, GameObject prefab)
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            try
+            {
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                instance.SetActive(false);
+                if (!EditorSceneManager.SaveScene(scene, path)) throw new InvalidOperationException("Could not save " + path);
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static GameObject CreatePlaceholder()
+        {
+            var root = new GameObject("Tideglass Placeholder", typeof(PlatformerAdventureView));
+            root.SetActive(false);
+            try
+            {
+                var cameraObject = new GameObject("Placeholder Camera", typeof(Camera), typeof(PlatformerCamera));
+                cameraObject.transform.SetParent(root.transform, false);
+                cameraObject.transform.localPosition = new Vector3(0f, 0f, -10f);
+                var camera = cameraObject.GetComponent<Camera>();
+                camera.orthographic = true;
+                camera.backgroundColor = new Color(.06f, .15f, .19f);
+                var canvasObject = new GameObject("Placeholder HUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+                canvasObject.transform.SetParent(root.transform, false);
+                canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+                canvasObject.GetComponent<Canvas>().sortingOrder = 100;
+                var scaler = canvasObject.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1080f, 1920f);
+                var safe = new GameObject("Safe Area", typeof(RectTransform), typeof(AevarethSafeArea));
+                safe.transform.SetParent(canvasObject.transform, false);
+                var safeRect = (RectTransform)safe.transform;
+                safeRect.anchorMin = Vector2.zero; safeRect.anchorMax = Vector2.one;
+                safeRect.offsetMin = safeRect.offsetMax = Vector2.zero;
+                var title = PlaceholderText("Title", safe.transform, "TIDEGLASS COAST", 64, new Vector2(0f, 270f), new Vector2(900f, 120f));
+                var notice = PlaceholderText("Notice", safe.transform, "The shores of Tideglass are still being prepared.\nReturn to the World Map to continue your journey.", 38, new Vector2(0f, 80f), new Vector2(850f, 230f));
+                title.color = new Color(.93f, .83f, .55f); notice.color = new Color(.88f, .92f, .88f);
+                var buttonObject = new GameObject("World Map Button", typeof(RectTransform), typeof(Image), typeof(Button));
+                buttonObject.transform.SetParent(safe.transform, false);
+                var rect = (RectTransform)buttonObject.transform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = new Vector2(0f, -180f); rect.sizeDelta = new Vector2(560f, 140f);
+                buttonObject.GetComponent<Image>().color = new Color(.25f, .34f, .29f);
+                var label = PlaceholderText("Label", buttonObject.transform, "WORLD MAP", 42, Vector2.zero, new Vector2(500f, 100f));
+                label.color = new Color(.96f, .88f, .64f); label.raycastTarget = false;
+                var fields = new SerializedObject(root.GetComponent<PlatformerAdventureView>());
+                fields.FindProperty("_camera").objectReferenceValue = cameraObject.GetComponent<PlatformerCamera>();
+                fields.FindProperty("_worldsButton").objectReferenceValue = buttonObject.GetComponent<Button>();
+                fields.FindProperty("_placeholderWorldId").stringValue = "tideglass-coast";
+                fields.FindProperty("_placeholderEntryId").stringValue = "arrival";
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                return PrefabUtility.SaveAsPrefabAsset(root, PlaceholderPath) ?? throw new InvalidOperationException("Could not save the placeholder.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        private static Text PlaceholderText(string name, Transform parent, string value, int size, Vector2 position, Vector2 dimensions)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.anchoredPosition = position; rect.sizeDelta = dimensions;
+            var text = go.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.text = value; text.fontSize = size; text.alignment = TextAnchor.MiddleCenter;
+            return text;
+        }
         private static readonly string[] TopDownRoots =
         {
             "Full Screen Exploration", "Map Header Sky Environment", "Map Route Viewport",
@@ -39,6 +193,8 @@ namespace Aevareth.Editor
         public static void RemoveTopDownAdventure()
         {
             RequireIdleCleanScenes();
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(VerdantScene) != null)
+                throw new InvalidOperationException("The platformer already has an independent scene; the old migration must not run again.");
             RequireNoOtherAssetDependencies(true);
             StoryDialogueBuilder.AuthorPlatformerTutorialInstructions();
             var scene = SceneManager.GetSceneByPath(ScenePath);
@@ -124,6 +280,8 @@ namespace Aevareth.Editor
         public static void ConnectCourse()
         {
             RequireIdleCleanScenes();
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(VerdantScene) != null)
+                throw new InvalidOperationException("The course is already bound through the independent-scene registry.");
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             try
@@ -158,6 +316,8 @@ namespace Aevareth.Editor
         public static void PlaceCourse()
         {
             RequireIdleCleanScenes();
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(VerdantScene) != null)
+                throw new InvalidOperationException("The course already lives in its independent scene.");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
             if (prefab == null) throw new InvalidOperationException("The Verdant course prefab is missing.");
             var scene = SceneManager.GetSceneByPath(ScenePath);

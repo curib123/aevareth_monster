@@ -1,13 +1,25 @@
 ﻿using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using Aevareth.Adventure;
+using UnityEngine.SceneManagement;
 
 namespace Aevareth.UI
 {
     public sealed partial class WorldMapScreen
     {
+        [Serializable]
+        private sealed class CourseScene
+        {
+            public MapDefinition Map;
+            public PlatformerAdventureView Template;
+            public string ScenePath;
+        }
+        [SerializeField] private CourseScene[] _courseScenes = Array.Empty<CourseScene>();
         [SerializeField] private PlatformerAdventureView _verdantCourse;
+        private PlatformerAdventureView _activeCourse;
+        private readonly Dictionary<string, PlatformerAdventureView> _loadedCourses = new Dictionary<string, PlatformerAdventureView>(StringComparer.Ordinal);
         [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
         private Canvas _platformerCanvas;
@@ -19,25 +31,62 @@ namespace Aevareth.UI
         private bool _resumeCourse;
         private Vector3 _resumeCourseCamera;
 
-        public bool CanOfferPlatformerCourse => _verdantCourse != null && _session != null && _currentMap != null &&
-            _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
+        public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
+            _activeCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
+
+        private CourseScene FindCourseScene(MapDefinition map)
+        {
+            if (map == null || _courseScenes == null) return null;
+            foreach (var entry in _courseScenes)
+                if (entry?.Map != null && entry.Map.Id == map.Id) return entry;
+            return null;
+        }
+
+        private IEnumerator LoadPlatformerCourse(MapDefinition map)
+        {
+            var entry = FindCourseScene(map);
+            if (entry == null || entry.Template == null || string.IsNullOrWhiteSpace(entry.ScenePath)) yield break;
+            if (_loadedCourses.TryGetValue(map.Id, out var cached) && cached != null) yield break;
+            if (!Application.CanStreamedLevelBeLoaded(entry.ScenePath)) yield break;
+            var scene = SceneManager.GetSceneByPath(entry.ScenePath);
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                AsyncOperation operation = null;
+                try { operation = SceneManager.LoadSceneAsync(entry.ScenePath, LoadSceneMode.Additive); }
+                catch (Exception exception) { Debug.LogWarning("Could not load the platformer course: " + exception.Message); }
+                if (operation == null) yield break;
+                yield return operation;
+                scene = SceneManager.GetSceneByPath(entry.ScenePath);
+            }
+            if (!scene.IsValid() || !scene.isLoaded) yield break;
+            PlatformerAdventureView course = null;
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var candidate = root.GetComponent<PlatformerAdventureView>();
+                if (candidate == null) continue;
+                if (course != null) { course = null; break; }
+                course = candidate;
+            }
+            var location = _session != null ? _session.GetCurrentNode(map) : map.Nodes != null && map.Nodes.Length > 0 ? map.Nodes[0] : null;
+            if (course != null && course.CourseCamera != null && location != null && course.SupportsLocation(map.Id, location.Id) &&
+                gameObject.scene.IsValid() && gameObject.scene.isLoaded)
+            {
+                course.gameObject.SetActive(false);
+                SceneManager.MoveGameObjectToScene(course.gameObject, gameObject.scene);
+                _loadedCourses[map.Id] = course;
+                if (_maps != null && _maps.Length > 0 && _maps[0] != null && map.Id == _maps[0].Id) _verdantCourse = course;
+            }
+            yield return SceneManager.UnloadSceneAsync(scene);
+        }
 
         public bool CanEnterPlatformerWorld(MapDefinition map)
         {
-            if (map == null || map.Nodes == null || map.Nodes.Length == 0 || _verdantCourse == null ||
-                _verdantCourse.CourseCamera == null) return false;
+            var entry = FindCourseScene(map);
+            var template = entry != null ? entry.Template : _verdantCourse;
+            if (map == null || map.Nodes == null || map.Nodes.Length == 0 || template == null ||
+                template.CourseCamera == null || (entry != null && string.IsNullOrWhiteSpace(entry.ScenePath))) return false;
             var location = _session != null ? _session.GetCurrentNode(map) : map.Nodes[0];
-            return location != null && _verdantCourse.SupportsLocation(map.Id, location.Id);
-        }
-
-        private bool HasPlatformerCheckpointCoverage(MapDefinition map)
-        {
-            if (_verdantCourse == null || _verdantCourse.CourseCamera == null || map == null ||
-                map.Nodes == null || map.Nodes.Length == 0) return false;
-            foreach (var node in map.Nodes)
-                if (node == null || string.IsNullOrWhiteSpace(node.Id) ||
-                    !_verdantCourse.SupportsLocation(map.Id, node.Id)) return false;
-            return true;
+            return location != null && template.SupportsLocation(map.Id, location.Id);
         }
 
         public void OpenPlatformerCourse()
@@ -49,13 +98,13 @@ namespace Aevareth.UI
         private void OpenPlatformerCourse(bool returningFromBattle)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling ||
-                !CanOfferPlatformerCourse || _verdantCourse.gameObject.activeSelf) return;
+                !CanOfferPlatformerCourse || _activeCourse.gameObject.activeSelf) return;
             var canvas = GetComponent<Canvas>();
-            var camera = _verdantCourse.CourseCamera;
+            var camera = _activeCourse.CourseCamera;
             if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
             if (!PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
             ActivatePlatformerCourse(canvas, camera);
-            if (_verdantCourse.TryRestoreSavedLocation()) return;
+            if (_activeCourse.TryRestoreSavedLocation()) return;
             ClosePlatformerCourse();
             OpenWorldSelection();
             ShowFeedback("The walking route could not restore your location.");
@@ -75,14 +124,14 @@ namespace Aevareth.UI
             if (_previousCanvasCamera != null && _previousCanvasCamera != camera) _previousCanvasCamera.enabled = false;
             canvas.worldCamera = camera;
             canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, _platformerCanvasSortingOrder);
-            _verdantCourse.Bind(this);
-            _verdantCourse.gameObject.SetActive(true);
+            _activeCourse.Bind(this);
+            _activeCourse.gameObject.SetActive(true);
         }
 
         private void SuspendPlatformerCourse()
         {
             _resumeCourse = IsPlatformerOpen;
-            if (_resumeCourse) _resumeCourseCamera = _verdantCourse.CourseCamera.transform.position;
+            if (_resumeCourse) _resumeCourseCamera = _activeCourse.CourseCamera.transform.position;
             ClosePlatformerCourse();
         }
 
@@ -91,16 +140,16 @@ namespace Aevareth.UI
             if (!_resumeCourse) return;
             _resumeCourse = false;
             var canvas = GetComponent<Canvas>();
-            var camera = _verdantCourse != null ? _verdantCourse.CourseCamera : null;
+            var camera = _activeCourse != null ? _activeCourse.CourseCamera : null;
             if (canvas == null || camera == null) return;
             ActivatePlatformerCourse(canvas, camera);
             camera.transform.position = _resumeCourseCamera;
-            foreach (var parallax in _verdantCourse.GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
+            foreach (var parallax in _activeCourse.GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
         }
 
         private void ClosePlatformerCourse()
         {
-            if (_verdantCourse != null && _verdantCourse.gameObject.activeSelf) _verdantCourse.gameObject.SetActive(false);
+            if (_activeCourse != null && _activeCourse.gameObject.activeSelf) _activeCourse.gameObject.SetActive(false);
             if (_platformerCanvas != null)
             {
                 _platformerCanvas.worldCamera = _previousCanvasCamera;

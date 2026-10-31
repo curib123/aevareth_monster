@@ -13,7 +13,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void AuthoringRefusesToDuplicateExistingAtmosphere()
         {
-            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);
             try
             {
                 var error = Assert.Throws<System.InvalidOperationException>(() => VerdantAmbientAuthoring.Author());
@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SavedCourseContainsBoundedLeavesAndFirefliesFollowingTheCamera()
         {
-            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);
             try
             {
                 var course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();

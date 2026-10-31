@@ -5,6 +5,7 @@ using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Aevareth.Editor
 {
@@ -18,11 +19,14 @@ namespace Aevareth.Editor
             Directory.CreateDirectory(output);
             string stage = File.Exists(output + "/before.png") ? "after" : "before";
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            var courseScene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
             try
             {
                 var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var canvas = owner.GetComponent<Canvas>();
-                var course = (PlatformerAdventureView)new SerializedObject(owner).FindProperty("_verdantCourse").objectReferenceValue;
+                var course = courseScene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                SceneManager.MoveGameObjectToScene(course.gameObject, scene);
+                typeof(WorldMapScreen).GetField("_activeCourse", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, course);
                 var camera = course.CourseCamera;
                 camera.scene = scene;
                 var player = course.GetComponentsInChildren<Rigidbody2D>(true).Single();
@@ -35,7 +39,7 @@ namespace Aevareth.Editor
                     "; atlasBackdropAlpha=" + background.GetComponent<UnityEngine.UI.Image>().color.a);
                 Debug.Log("PLATFORMER_OVERLAY_CAPTURED: " + stage + "; atlasBackdropActive=" + background.gameObject.activeSelf);
             }
-            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            finally { EditorSceneManager.ClosePreviewScene(courseScene); EditorSceneManager.ClosePreviewScene(scene); }
         }
     }
 }

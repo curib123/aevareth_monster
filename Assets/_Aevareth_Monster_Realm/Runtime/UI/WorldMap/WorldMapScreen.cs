@@ -50,6 +50,7 @@ namespace Aevareth.UI
         private bool _battleRecoveryRequired;
         private int _lastNodeCommandFrame = -1;
         private Button _listeningContinue, _listeningBattle, _listeningLater;
+        private bool _courseSetupPending;
 
         public MapDefinition CurrentMap => _currentMap;
         public string PlatformerObjective => _session?.GetQuestObjective();
@@ -63,6 +64,20 @@ namespace Aevareth.UI
         public bool IsPlatformerOpen => _platformerView != null && _platformerView.gameObject.activeInHierarchy;
         public Vector2 PlayerMapPosition => _worldSelection != null ? _worldSelection.AvatarPosition : Vector2.zero;
         public RectTransform PlayerAvatar => _worldSelection != null ? _worldSelection.Avatar : null;
+
+        private void Awake()
+        {
+            if (!Application.isPlaying) return;
+            _courseSetupPending = true;
+            GildedLoadingScreen.BeginSceneSetup();
+        }
+
+        private void FinishCourseSetup()
+        {
+            if (!_courseSetupPending) return;
+            _courseSetupPending = false;
+            GildedLoadingScreen.EndSceneSetup();
+        }
 
         private void OnEnable()
         {
@@ -82,6 +97,34 @@ namespace Aevareth.UI
         }
 
         private void Start()
+        {
+            StartCoroutine(InitializeAfterCourseLoads());
+        }
+
+        private IEnumerator InitializeAfterCourseLoads()
+        {
+            try
+            {
+                var root = AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
+                var initial = _maps != null && _maps.Length > 0 ? _maps[0] : null;
+                if (root.SavedProfile.OnboardingStage >= JourneyOnboardingStage.Complete && _maps != null)
+                    foreach (var map in _maps)
+                        if (map != null && map.Id == root.World.Progress.CurrentMapId && FindCourseScene(map) != null)
+                        { initial = map; break; }
+                if (initial != null && FindCourseScene(initial) != null)
+                {
+                    yield return LoadPlatformerCourse(initial);
+                    _loadedCourses.TryGetValue(initial.Id, out _activeCourse);
+                }
+                else _activeCourse = _verdantCourse;
+                InitializeWorldMap();
+                if (_activeCourse == null)
+                    ShowFeedback("The first walking route could not be loaded. Your progress is preserved.");
+            }
+            finally { FinishCourseSetup(); }
+        }
+
+        private void InitializeWorldMap()
         {
             BindButtons();
             AppRoot root = AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
@@ -125,7 +168,7 @@ namespace Aevareth.UI
             {
                 SetTravelControls(false);
                 ShowFeedback(!string.IsNullOrEmpty(_session.LastError)?_session.LastError:"The adventure catalog is unavailable. Your save is preserved.");
-                _firstJourney=FirstJourneyFlow.CreateWorldRecovery(this,root,Start);
+                _firstJourney=FirstJourneyFlow.CreateWorldRecovery(this,root,InitializeWorldMap);
                 return;
             }
             _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
@@ -164,6 +207,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            FinishCourseSetup();
             SuspendPlatformerCourse();
             _storyDialogue?.Close();
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
@@ -187,7 +231,7 @@ namespace Aevareth.UI
             Bind(ref _listeningLater, null, MaybeLater);
         }
 
-        private void OnDestroy() => ClosePlatformerCourse();
+        private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); }
 
         public bool IsNodeUnlocked(MapNodeDefinition node) => node != null && IsUnlocked(node);
 
@@ -211,6 +255,27 @@ namespace Aevareth.UI
                 OpenWorldSelection();
                 ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
                 return;
+            }
+            if (_loadedCourses.TryGetValue(_currentMap.Id, out var course) && course != null) _activeCourse = course;
+            else if (_verdantCourse != null && _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id))
+                _activeCourse = _verdantCourse;
+            else
+            {
+                if (_worldTravelRoutine == null) _worldTravelRoutine = StartCoroutine(LoadAndOpenExploration(_currentMap, returningFromBattle));
+                return;
+            }
+            OpenPlatformerCourse(returningFromBattle);
+        }
+
+        private IEnumerator LoadAndOpenExploration(MapDefinition map, bool returningFromBattle)
+        {
+            yield return LoadPlatformerCourse(map);
+            _worldTravelRoutine = null;
+            if (map != _currentMap || !_loadedCourses.TryGetValue(map.Id, out _activeCourse) || _activeCourse == null)
+            {
+                OpenWorldSelection();
+                ShowFeedback("This platform adventure could not load. Your saved progress is preserved.");
+                yield break;
             }
             OpenPlatformerCourse(returningFromBattle);
         }
@@ -393,6 +458,21 @@ namespace Aevareth.UI
                 _worldSelection.SetFade(elapsed / 0.35f);
                 yield return null;
             }
+            yield return LoadPlatformerCourse(destination);
+            _loadedCourses.TryGetValue(destination.Id, out var loadedCourse);
+            string savedLocation = _session.GetCurrentNode(destination)?.Id;
+            bool ready = loadedCourse != null && loadedCourse.SupportsLocation(destination.Id, savedLocation) ||
+                _verdantCourse != null && _verdantCourse.SupportsLocation(destination.Id, savedLocation);
+            if (!ready)
+            {
+                _worldTravelRoutine = null;
+                _worldSelection.SetFade(0f);
+                _worldSelection.SetAvatarPosition(_worldTravelOrigin);
+                SetTravelControls(true);
+                ShowFeedback("This platform adventure could not load. Your saved progress is preserved.");
+                _worldSelection.RestoreFocus(destination);
+                yield break;
+            }
             bool committed = false;
             string error = string.Empty;
             try
@@ -421,7 +501,7 @@ namespace Aevareth.UI
             var destination = FindNode(nodeId);
             if (_isLoading || IsTravelling || _session == null || destination == null ||
                 !_session.IsNodeVisible(_currentMap, destination) || !_session.IsUnlocked(_currentMap, destination)) return;
-            if (_verdantCourse == null || !_verdantCourse.SupportsLocation(_currentMap.Id, nodeId))
+            if (_activeCourse == null || !_activeCourse.SupportsLocation(_currentMap.Id, nodeId))
             {
                 ShowFeedback("This part of the adventure is not available yet. Your saved progress is preserved.");
                 return;

@@ -1871,6 +1871,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(loading, Is.Not.Null);
             yield return loading;
             yield return WaitForScene(path);
+            if (path == MapPath)
+                yield return WaitFor(() => CurrentMapScreen() != null && CurrentMapScreen().CurrentMap != null,
+                    "The independent starting course must load before the world is ready.");
             RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
 

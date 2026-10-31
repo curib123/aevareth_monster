@@ -12,7 +12,7 @@ namespace Aevareth.Editor
     /// <summary>Authors the bounded, camera-following atmosphere in the existing Verdant scene instance.</summary>
     public static class VerdantAmbientAuthoring
     {
-        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity";
         private const string ArtRoot = "Assets/_Aevareth_Monster_Realm/Art/VFX/";
         private const string PrefabPath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantAtmosphere.prefab";
 

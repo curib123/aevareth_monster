@@ -24,6 +24,12 @@ namespace Aevareth.UI
         private WorldProgress _progress;
         private bool[] _available;
 
+        public void BindOwner(WorldMapScreen owner)
+        {
+            _owner = owner;
+            _progress = null;
+        }
+
         private void OnEnable()
         {
             _progress = null;

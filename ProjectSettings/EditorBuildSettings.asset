@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity
     guid: 72d139bc1e79458cbfb897235675cef0
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity
+    guid: 12da6fc0b32072b41bcfd8ca7ccdc801
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity
+    guid: 38476587e1bc4fd40b611fed8cc60e57
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

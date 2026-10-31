@@ -45,6 +45,7 @@ namespace Aevareth.Tests.EditMode
             string blocked = Path.Combine(temporary, "blocked");
             Directory.CreateDirectory(blocked);
             var scene = EditorSceneManager.OpenScene(Root + "Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var courseScene = EditorSceneManager.OpenScene(Root + "Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);
             try
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
@@ -55,7 +56,7 @@ namespace Aevareth.Tests.EditMode
                 var screen = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(screen, session);
                 screen.PreviewMap(map);
-                var course = screen.GetComponentInChildren<PlatformerAdventureView>(true);
+                var course = courseScene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 course.gameObject.SetActive(true);
                 course.Bind(screen);
                 typeof(WorldMapScreen).GetMethod("ShowFeedback", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(screen, new object[] { session.LastError });
@@ -66,6 +67,7 @@ namespace Aevareth.Tests.EditMode
             }
             finally
             {
+                EditorSceneManager.CloseScene(courseScene, true);
                 EditorSceneManager.CloseScene(scene, true);
                 File.Delete(blocked); Directory.Delete(temporary);
             }

@@ -6,6 +6,7 @@ using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -73,7 +74,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(240000)]
         public IEnumerator LeavingAWildBattleReturnsToTheVerdantCourseCheckpoint()
         {
-            yield return OpenMap();
+            yield return OpenMap(legacyRoute: true);
             var map = CurrentMapScreen().CurrentMap;
             var wild = map.Nodes.Single(node => node.Id == "wild-meadow");
             CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
@@ -139,6 +140,72 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.IsWorldSelectionOpen, Is.False);
             Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
             Assert.That(AppRoot.Instance.World.Progress.HasCompleted(map.Id, guardian.Id), Is.True);
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator MissingCourseSceneDoesNotCommitAtlasTravel()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var map = screen.CurrentMap;
+            CompleteFixtureNode(map, map.Nodes.Single(node => node.Id == "guardian"), new System.Collections.Generic.HashSet<string>());
+            screen.ShowWorldMap();
+            var entries = (System.Array)typeof(WorldMapScreen).GetField("_courseScenes", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(screen);
+            object tideglass = entries.GetValue(1);
+            var path = tideglass.GetType().GetField("ScenePath");
+            string original = (string)path.GetValue(tideglass);
+            string saved = System.IO.File.ReadAllText(WorldPath);
+            try
+            {
+                path.SetValue(tideglass, "Assets/missing-tideglass.unity");
+                Assert.That(screen.SelectWorld("tideglass-coast"), Is.True);
+                yield return WaitFor(() => !screen.IsSelectingWorld, "A missing scene must return control to the Atlas.");
+                Assert.That(screen.IsWorldSelectionOpen, Is.True);
+                Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
+                Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            }
+            finally { path.SetValue(tideglass, original); }
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator UnlockedTideglassIsEnteredManuallyAndCannotCompleteItsPlaceholder()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var verdant = screen.CurrentMap;
+            var guardian = verdant.Nodes.Single(node => node.Id == "guardian");
+            CompleteFixtureNode(verdant, guardian, new System.Collections.Generic.HashSet<string>());
+            screen.RefreshAdventurePresentation();
+            yield return null;
+            if (screen.IsWorldUnlockOpen) { yield return Click(FindButton("WorldUnlockSkipButton")); yield return null; }
+            var maps = WorldMaps();
+            var tideglass = maps.Single(map => map.Id == "tideglass-coast");
+            var emberfall = maps.Single(map => map.Id == "emberfall-peaks");
+            Assert.That(world.IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(verdant.Id));
+            screen.ShowWorldMap();
+            yield return EnterWorld(tideglass.Id);
+            var placeholder = Resources.FindObjectsOfTypeAll<PlatformerAdventureView>()
+                .Single(view => view.gameObject.scene == SceneManager.GetActiveScene() && view.gameObject.activeInHierarchy);
+            Assert.That(placeholder.SupportsLocation(tideglass.Id, "arrival"), Is.True);
+            Assert.That(placeholder.GetComponentsInChildren<PlatformerStoryPoint>(true), Is.Empty);
+            Assert.That(world.IsWorldCompleted(tideglass), Is.False);
+            Assert.That(world.IsWorldUnlocked(emberfall), Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
+            world.RequestExplorationReturn();
+            yield return LoadScene(MapPath);
+            screen = CurrentMapScreen();
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap.Id == tideglass.Id,
+                "The saved placeholder entry must reopen without changing its checkpoint.");
+            Assert.That(Resources.FindObjectsOfTypeAll<PlatformerAdventureView>().Any(view =>
+                view.gameObject.scene == SceneManager.GetActiveScene() && view.SupportsLocation(verdant.Id, "arrival")), Is.False,
+                "Resuming Tideglass must not require loading Verdant's independent course.");
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(emberfall), Is.False);
+            screen.ShowWorldMap();
+            yield return EnterWorld(verdant.Id);
+            Assert.That(screen.CurrentMap.Id, Is.EqualTo(verdant.Id));
         }
 
         [UnityTest, Timeout(240000)]

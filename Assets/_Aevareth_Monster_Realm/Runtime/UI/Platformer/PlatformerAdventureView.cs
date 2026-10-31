@@ -15,6 +15,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchControls _controls;
         [SerializeField] private PlatformerCamera _camera;
         [SerializeField] private PlatformerStoryPoint[] _storyPoints = Array.Empty<PlatformerStoryPoint>();
+        [SerializeField] private string _placeholderWorldId, _placeholderEntryId;
         [FormerlySerializedAs("_locationsButton"), SerializeField] private Button _homeButton;
         [SerializeField] private Button _worldsButton, _journalButton;
         [SerializeField] private Button _pauseButton, _pauseBackdropButton, _codexButton;
@@ -47,6 +48,7 @@ namespace Aevareth.UI
         {
             if (_owner != null && _owner != owner) _owner.UnregisterPlatformerView(this);
             _owner = owner;
+            GetComponent<PlatformerStoryPresentation>()?.BindOwner(owner);
             if (isActiveAndEnabled && owner != null) owner.RegisterPlatformerView(this);
             if (_controls != null) _controls.BindOwner(owner);
             if (_objectivePanel != null) _objectivePanel.Bind(owner);
@@ -114,6 +116,8 @@ namespace Aevareth.UI
 
         public bool SupportsLocation(string worldId, string locationId)
         {
+            if (!string.IsNullOrWhiteSpace(_placeholderWorldId) && worldId == _placeholderWorldId && locationId == _placeholderEntryId)
+                return true;
             if (_storyPoints == null) return false;
             foreach (var point in _storyPoints)
                 if (point != null && point.Matches(worldId, locationId)) return true;
@@ -141,6 +145,8 @@ namespace Aevareth.UI
         {
             if (_owner == null || _storyPoints == null ||
                 !_owner.TryGetPlatformerLocation(out string worldId, out string locationId)) return false;
+            if (!string.IsNullOrWhiteSpace(_placeholderWorldId) && worldId == _placeholderWorldId && locationId == _placeholderEntryId)
+                return true;
             foreach (var point in _storyPoints)
             {
                 if (point == null || !point.Matches(worldId, locationId)) continue;

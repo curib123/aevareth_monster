@@ -14,15 +14,19 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _progressMarker;
         [SerializeField] private CanvasGroup _fade;
         private static GildedLoadingScreen _instance;
+        private static int _pendingSceneSetup;
         private AsyncOperation _operation;
         private float _displayedProgress,_finishTime;
         private bool _completed;
         private int _lastPercent=-1;
-        public static bool IsVisible=>_instance!=null;
+        public static bool IsVisible=>_instance!=null || _pendingSceneSetup > 0;
         public float DisplayedProgress=>_displayedProgress;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => _instance = null;
+        private static void ResetStatics() { _instance = null; _pendingSceneSetup = 0; }
+
+        internal static void BeginSceneSetup() => _pendingSceneSetup++;
+        internal static void EndSceneSetup() => _pendingSceneSetup = Mathf.Max(0, _pendingSceneSetup - 1);
 
         public static AsyncOperation LoadSceneAsync(string path, LoadSceneMode mode = LoadSceneMode.Single)
         {
@@ -67,7 +71,7 @@ namespace Aevareth.UI
             _displayedProgress=Mathf.MoveTowards(_displayedProgress,target,Time.unscaledDeltaTime*3f);
             ApplyProgress(_displayedProgress);
             if(EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(null);
-            if(!_operation.isDone||_displayedProgress<1)return;
+            if(!_operation.isDone||_displayedProgress<1||_pendingSceneSetup>0)return;
             _finishTime+=Time.unscaledDeltaTime;
             if(_fade!=null)_fade.alpha=1-Mathf.Clamp01(_finishTime/.18f);
             if(_finishTime>=.18f)Destroy(gameObject);

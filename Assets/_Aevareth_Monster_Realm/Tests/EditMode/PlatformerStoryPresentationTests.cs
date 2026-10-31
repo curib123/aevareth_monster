@@ -115,7 +115,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SavedWorldSceneBindsStoryCharactersAndEncounterCreatures()
         {
-            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);
             try
             {
                 var course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
@@ -124,8 +124,7 @@ namespace Aevareth.Tests.EditMode
                 var presenter = course.GetComponent(type);
                 Assert.That(presenter, Is.Not.Null);
                 var fields = new SerializedObject(presenter);
-                var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                Assert.That(fields.FindProperty("_owner").objectReferenceValue, Is.EqualTo(owner));
+                Assert.That(fields.FindProperty("_owner").objectReferenceValue, Is.Null, "The loaded course binds the current owner at runtime.");
                 Assert.That(fields.FindProperty("_player").objectReferenceValue,
                     Is.EqualTo(course.GetComponentInChildren<PlatformerMotor>(true).transform));
                 var actors = fields.FindProperty("_actors");

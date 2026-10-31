@@ -8,10 +8,10 @@ using UnityEngine.SceneManagement;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Wires the existing course characters to their authored story points in the World Map scene.</summary>
+    /// <summary>Wires the existing course characters to their authored story points.</summary>
     public static class VerdantStoryPresentationAuthoring
     {
-        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity";
 
         [MenuItem("Tools/Aevareth/Bind Verdant Story Presentation")]
         public static void Bind()
@@ -25,13 +25,11 @@ namespace Aevareth.Editor
             {
                 if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
                 var roots = scene.GetRootGameObjects();
-                var owner = roots.SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var course = roots.SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 if (course.GetComponent<PlatformerStoryPresentation>() != null)
                     throw new InvalidOperationException("The course presentation is already bound; edit its references in the Inspector.");
                 var presenter = Undo.AddComponent<PlatformerStoryPresentation>(course.gameObject);
                 var fields = new SerializedObject(presenter);
-                fields.FindProperty("_owner").objectReferenceValue = owner;
                 fields.FindProperty("_player").objectReferenceValue = course.GetComponentInChildren<PlatformerMotor>(true).transform;
                 var actors = fields.FindProperty("_actors");
                 void Add(string visualName, string pointName, string identity = "")
