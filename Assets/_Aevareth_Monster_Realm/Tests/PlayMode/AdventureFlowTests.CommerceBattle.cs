@@ -13,6 +13,18 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest] public IEnumerator BattleElementBadgesMatchTheActiveFighters()
+        {
+            yield return OpenWildBattle(MapElement.Grass);
+            var battle=CurrentBattleScreen();
+            var enemy=FindComponent<Image>("Enemy Element Badge");
+            var player=FindComponent<Image>("Player Element Badge");
+            Assert.That(enemy.enabled&&player.enabled,Is.True);
+            Assert.That(enemy.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.EnemyElement).ToLowerInvariant()));
+            Assert.That(player.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.PlayerElement).ToLowerInvariant()));
+            Assert.That(enemy.raycastTarget||player.raycastTarget,Is.False);
+        }
+
         [UnityTest] public IEnumerator ExpandedFlaskUsesTheExistingBattleDrawerAndSavesItsFiveTurnEffect()
         {
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":200}");

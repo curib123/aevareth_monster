@@ -16,6 +16,9 @@ namespace Aevareth.UI
         [SerializeField] private Image _background;
         [SerializeField] private Image _enemyArt;
         [SerializeField] private Image _playerArt;
+        [SerializeField] private Image _enemyElementIcon;
+        [SerializeField] private Image _playerElementIcon;
+        [SerializeField] private Sprite[] _monsterElementIcons = Array.Empty<Sprite>();
         [SerializeField] private BattleStageLayout _stageLayout;
         [SerializeField] private Text _encounterType;
         [SerializeField] private Text _locationLabel;
@@ -223,6 +226,8 @@ namespace Aevareth.UI
             PreparePresentation(_encounter.Map);
             SetArt(_enemyArt, _encounter.Enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
+            SetMonsterElementIcon(_enemyElementIcon, _encounter.Enemy);
+            SetMonsterElementIcon(_playerElementIcon, player);
             if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, _encounter.Enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             // Configure fits each visible silhouette and moves its pivot to the feet.
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
@@ -732,6 +737,8 @@ namespace Aevareth.UI
             PreparePresentation(map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
+            SetMonsterElementIcon(_enemyElementIcon, enemy);
+            SetMonsterElementIcon(_playerElementIcon, player);
             if (_stageLayout != null) _stageLayout.Configure(map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -853,6 +860,14 @@ namespace Aevareth.UI
 
         private void SetText(Text target, string value)
         {if(target==null)return;target.text=value;if(target==_message)GetComponent<GildedBattleView>()?.Apply();}
+        private void SetMonsterElementIcon(Image target, MonsterDefinition monster)
+        {
+            if (target == null) return;
+            int index = monster != null ? (int)monster.Element : -1;
+            Sprite icon = index >= 0 && _monsterElementIcons != null && index < _monsterElementIcons.Length ? _monsterElementIcons[index] : null;
+            target.sprite = icon;
+            target.enabled = icon != null;
+        }
         private static void SetArt(Image target, Sprite value) { if (target != null) { target.sprite = value; target.enabled = value != null; } }
         private static void SetFill(RectTransform target, int hp, int max)
         {

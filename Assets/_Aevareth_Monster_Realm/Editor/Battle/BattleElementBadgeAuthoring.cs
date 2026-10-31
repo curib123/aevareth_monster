@@ -1,0 +1,129 @@
+using System;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Explicit additive authoring for the existing battle identity badges.</summary>
+    public static class BattleElementBadgeAuthoring
+    {
+        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+
+        public static void RenderPreview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string session=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if(string.IsNullOrEmpty(session)||string.IsNullOrEmpty(output)||
+               Path.GetFullPath(output).StartsWith(Application.dataPath,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("A scoped test session and preview output outside Assets are required.");
+            Directory.CreateDirectory(output);
+            var previous=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Single);
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var canvas=screen.GetComponent<Canvas>();
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+                var enemy=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                var player=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
+                if(canvas==null||canvas.worldCamera==null||map==null||enemy==null||player==null)
+                    throw new InvalidOperationException("The battle preview references are incomplete.");
+                screen.PreviewBattle(map,enemy,player,true);
+                var layout=screen.GetComponent<BattleStageLayout>();
+                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"battle-elements.png"),
+                    layout!=null?new Action(layout.RefreshItemDrawerLayout):null);
+            }
+            finally
+            {
+                if(previous.Any(item=>item.isLoaded&&!string.IsNullOrEmpty(item.path)))EditorSceneManager.RestoreSceneManagerSetup(previous);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Battle Element Badges")]
+        public static void Author()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var sprites = Elements.All.Select(element => FantasyUiStyle.Sprite("Elements/element_" +
+                (element == MapElement.Grass ? "land" : element.ToString().ToLowerInvariant()) + ".png")).ToArray();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var enemyName = (Text)data.FindProperty("_enemyName").objectReferenceValue;
+                var playerName = (Text)data.FindProperty("_playerName").objectReferenceValue;
+                if (enemyName == null || playerName == null) throw new InvalidOperationException("The authored battle name labels are missing.");
+                ValidateExisting(enemyName.transform, "Enemy Element Badge");
+                ValidateExisting(playerName.transform, "Player Element Badge");
+                data.FindProperty("_enemyElementIcon").objectReferenceValue = Badge(enemyName.transform, "Enemy Element Badge");
+                data.FindProperty("_playerElementIcon").objectReferenceValue = Badge(playerName.transform, "Player Element Badge");
+                var icons = data.FindProperty("_monsterElementIcons");
+                icons.arraySize = sprites.Length;
+                for (int i = 0; i < sprites.Length; i++) icons.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];
+                data.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Restore Battle Action Labels")]
+        public static void RestoreUnrelatedActionLabels()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var transforms=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Transform>(true));
+                var labels=new[]{"BattleCaptureButton","BattleRetreatButton"}.Select(name=>
+                    transforms.Single(item=>item.name==name).Find("Label") as RectTransform).ToArray();
+                if(labels.Any(label=>label==null||label.anchorMin!=Vector2.zero||label.anchorMax!=Vector2.zero||
+                    label.anchoredPosition!=new Vector2(158f,66f)||label.sizeDelta!=new Vector2(288f,112f)))
+                    throw new InvalidOperationException("The battle labels do not match the known authoring normalization; no repair was applied.");
+                foreach(var label in labels)
+                {
+                    label.anchorMin=new Vector2(.24f,.12f);label.anchorMax=new Vector2(.96f,.88f);
+                    label.anchoredPosition=Vector2.zero;label.sizeDelta=Vector2.zero;
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        private static void ValidateExisting(Transform parent, string name)
+        {
+            var existing = parent.Find(name);
+            if (existing != null && (existing.GetComponent<Image>() == null || existing.GetComponent<AspectRatioFitter>() == null))
+                throw new InvalidOperationException("The existing battle element badge is incomplete: " + name);
+        }
+
+        private static Image Badge(Transform parent, string name)
+        {
+            var existing = parent.Find(name);
+            var image = existing != null ? existing.GetComponent<Image>() :
+                new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
+            if (existing == null) image.transform.SetParent(parent, false);
+            var rect = image.rectTransform;
+            rect.anchorMin = new Vector2(0f, 0f); rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(1f, .5f); rect.sizeDelta = Vector2.zero; rect.anchoredPosition = Vector2.zero;
+            var aspect = image.GetComponent<AspectRatioFitter>();
+            aspect.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth; aspect.aspectRatio = 1f;
+            image.sprite = null; image.enabled = false; image.preserveAspect = true; image.raycastTarget = false; image.color = Color.white;
+            return image;
+        }
+    }
+}
