@@ -119,6 +119,17 @@ namespace Aevareth.UI
             if(_stats!=null)_stats.gameObject.SetActive(_entry.Discovered&&overview&&_monsterPresentation==null);
             if(_detailBody!=null)_detailBody.gameObject.SetActive(overview);
             if(_monsterFieldNotesPanel!=null)_monsterFieldNotesPanel.gameObject.SetActive(overview);
+            if(_familyStory!=null)_familyStory.text=_entry.Discovered?_entry.Monster.FamilyDescription:string.Empty;
+            if(_familyStoryPanel!=null)_familyStoryPanel.gameObject.SetActive(overview&&_entry.Discovered&&_familyStory!=null&&!string.IsNullOrWhiteSpace(_familyStory.text));
+            if(_familyStoryPanel!=null&&_entry.Discovered)
+            {
+                int element=(int)_entry.Monster.Element;var face=_familyStoryPanel.GetComponent<Image>();
+                if(face!=null&&element>=0&&element<_familyStorySkins.Length&&_familyStorySkins[element]!=null)face.sprite=_familyStorySkins[element];
+            }
+            UpdateOverviewArt(_familyStoryArt,_entry.Discovered&&_monsterHeroBackground!=null?_monsterHeroBackground.sprite:null);
+            if(_monsterHabitatPanel!=null)_monsterHabitatPanel.gameObject.SetActive(false);
+            if(_monsterHabitat!=null)_monsterHabitat.text=string.Empty;
+            UpdateOverviewArt(_monsterHabitatArt,_entry.Discovered&&_monsterHeroBackground!=null?_monsterHeroBackground.sprite:null);
             if(_detailScroll!=null)_detailScroll.gameObject.SetActive(!growth);
             if(_monsterGrowth!=null)_monsterGrowth.gameObject.SetActive(growth&&_entry.Discovered);
             if(_monsterElementMatchups!=null)
@@ -156,8 +167,11 @@ namespace Aevareth.UI
                 if(backLabel!=null)backLabel.text=_back?"View front":"View back";
             }
             _formLabel.text=_monsterPresentation!=null?"Evolution Stage":(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
+            bool showHabitat=overview&&form.Unlocked&&_monsterHabitatPanel!=null&&_monsterHabitat!=null&&!string.IsNullOrEmpty(_entry.HabitatSummary);
+            if(_monsterHabitat!=null)_monsterHabitat.text=showHabitat?_entry.HabitatSummary:string.Empty;
+            if(_monsterHabitatPanel!=null)_monsterHabitatPanel.gameObject.SetActive(showHabitat);
             _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
-                (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
+                (showHabitat||string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
@@ -174,6 +188,13 @@ namespace Aevareth.UI
             if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
             if(skills)ApplySkillFilters(false);
             LayoutDetails(_frame.rect.size);ConfigureNavigation();
+        }
+        private static void UpdateOverviewArt(Image image,Sprite sprite)
+        {
+            if(image==null)return;
+            image.sprite=sprite;
+            var fitter=image.GetComponent<AspectRatioFitter>();
+            if(fitter!=null&&sprite!=null&&sprite.rect.height>0f)fitter.aspectRatio=sprite.rect.width/sprite.rect.height;
         }
         private void PopulateDetailSkills()
         {

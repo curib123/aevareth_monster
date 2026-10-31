@@ -57,7 +57,10 @@ namespace Aevareth.UI
         private Canvas _layoutCanvas;
         private CommerceHost _commerceHost;
         private Text _skillLibraryLabel;
-        [SerializeField] private RectTransform _statsGrid, _monsterFieldNotesPanel;
+        [SerializeField] private RectTransform _statsGrid, _monsterFieldNotesPanel, _familyStoryPanel, _monsterHabitatPanel;
+        [SerializeField] private Text _familyStory, _monsterHabitat;
+        [SerializeField] private Image _familyStoryArt, _monsterHabitatArt;
+        [SerializeField] private Sprite[] _familyStorySkins=Array.Empty<Sprite>();
         [SerializeField] private Text[] _statValues=new Text[4];
         [SerializeField] private float _monsterStatsGridHeight=140f, _monsterFieldNotesPadding=24f;
         [SerializeField] private GameObject _monsterPresentation;
@@ -464,6 +467,10 @@ namespace Aevareth.UI
             if(_entry==null||!_entry.Discovered)DetailFieldNotes(rowWidth,ref top);
             else if(_monsterTab==0)
             {
+                DetailFamilyStory(rowWidth,ref top);
+                DetailAuthoredText(_stats,rowWidth,ref top);
+                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
+                {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.18f,220f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
                 DetailAuthoredText(_formLabel,rowWidth,ref top);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
@@ -478,10 +485,7 @@ namespace Aevareth.UI
                     }
                 }
                 if(count>0)top+=formHeight+16f;
-                DetailAuthoredText(_stats,rowWidth,ref top);
-                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
-                {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.30f,380f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
-                DetailFieldNotes(rowWidth,ref top);
+                DetailOverviewNotes(rowWidth,ref top);
             }
             if(_entry!=null&&_entry.Discovered&&_monsterTab==1)
             {
@@ -508,6 +512,33 @@ namespace Aevareth.UI
             }
             SetContentSize(content,top+24);
             if(_detailScroll.verticalScrollbar!=null)_detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
+        }
+        private void DetailFamilyStory(float width,ref float top)
+        {
+            if(_familyStoryPanel==null||_familyStory==null||!_familyStoryPanel.gameObject.activeSelf)return;
+            PlaceTop(_familyStoryPanel,width*.5f,top,width,200f);
+            Canvas.ForceUpdateCanvases();
+            // The authored story body occupies the lower half of the panel.
+            float height=Mathf.Max(200f,(_familyStory.preferredHeight+8f)*2f);
+            PlaceTop(_familyStoryPanel,width*.5f,top,width,height);
+            top+=height+20f;
+        }
+        private void DetailOverviewNotes(float width,ref float top)
+        {
+            if(_monsterHabitatPanel==null||!_monsterHabitatPanel.gameObject.activeSelf||_monsterFieldNotesPanel==null||_detailBody==null)
+            {DetailFieldNotes(width,ref top);return;}
+            const float gap=16f;
+            float columnWidth=(width-gap)*.5f,inset=Mathf.Max(0f,_monsterFieldNotesPadding),notesX=columnWidth+gap+columnWidth*.5f;
+            PlaceTop(_detailBody.rectTransform,notesX,top+inset,Mathf.Max(1f,columnWidth-inset*2f),48f);
+            float textHeight=Mathf.Max(_detailBody.fontSize*1.35f,_detailBody.preferredHeight+8f);
+            PlaceTop(_monsterHabitatPanel,columnWidth*.5f,top,columnWidth,260f);
+            Canvas.ForceUpdateCanvases();
+            float habitatHeight=_monsterHabitat!=null?(_monsterHabitat.preferredHeight+8f)*4f:0f;
+            float height=Mathf.Max(260f,textHeight+inset*2f,habitatHeight);
+            PlaceTop(_monsterHabitatPanel,columnWidth*.5f,top,columnWidth,height);
+            PlaceTop(_monsterFieldNotesPanel,notesX,top,columnWidth,height);
+            PlaceTop(_detailBody.rectTransform,notesX,top+inset,Mathf.Max(1f,columnWidth-inset*2f),textHeight);
+            top+=height+16f;
         }
         private void DetailFieldNotes(float width,ref float top)
         {

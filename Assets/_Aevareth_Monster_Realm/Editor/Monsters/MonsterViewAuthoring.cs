@@ -169,6 +169,116 @@ namespace Aevareth.Editor
             finally {for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
         }
 
+        [MenuItem("Tools/Aevareth/Project/Author Monster Family Overview")]
+        public static void AuthorFamilyOverview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme=CommerceUiTheme.Load();
+            if(theme==null||theme.Paper==null||theme.Border==null)throw new InvalidOperationException("The monster UI theme is incomplete.");
+            string[] names={"Home/Home","World Map/World Map"};
+            var scenes=new Scene[names.Length];var opened=new bool[names.Length];
+            var views=new MonsterCodexView[names.Length];
+            try
+            {
+                for(int i=0;i<names.Length;i++)
+                {
+                    string path=Root+names[i]+".unity";scenes[i]=SceneManager.GetSceneByPath(path);
+                    opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                    views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(views[i]);
+                    var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                    var grid=(RectTransform)data.FindProperty("_statsGrid").objectReferenceValue;
+                    if(scroll==null||scroll.content==null||grid==null||grid.parent!=scroll.content||grid.Find("Monster Stats Table")==null)
+                        throw new InvalidOperationException("The authored overview is incomplete in "+path);
+                    foreach(string stat in new[]{"HP","Offence","Defence","Critical"})
+                        if(grid.Find("Monster Stat Icon "+stat)==null||grid.Find("Stat "+stat)==null||grid.Find("Stat "+stat+" Value")==null)
+                            throw new InvalidOperationException("The overview stat "+stat+" is missing in "+path);
+                }
+                for(int i=0;i<views.Length;i++)
+                {
+                    var data=new SerializedObject(views[i]);
+                    var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                    var grid=(RectTransform)data.FindProperty("_statsGrid").objectReferenceValue;
+                    var panel=scroll.content.Find("Monster Family Story Panel") as RectTransform;
+                    if(panel==null)panel=CommerceUi.Surface("Monster Family Story Panel",scroll.content,theme).rectTransform;
+                    var storyFace=panel.GetComponent<Image>();storyFace.raycastTarget=false;storyFace.type=Image.Type.Sliced;
+                    var oldFrame=panel.Find("Gilded Frame");if(oldFrame!=null)oldFrame.gameObject.SetActive(false);
+                    string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic"};
+                    var skins=elements.Select(element=>AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_"+element+".png")).ToArray();
+                    if(skins.Any(sprite=>sprite==null))throw new InvalidOperationException("An elemental story frame is missing.");
+                    storyFace.sprite=skins[0];
+                    var art=AuthorOverviewArt(panel,"Family Story Artwork","Family Story Background",theme.Terrace,.72f,.10f,.96f,.90f,.48f);
+                    var heading=panel.Find("Family Story Heading")?.GetComponent<Text>()??CommerceUi.Text("Family Story Heading",panel,"Family Story",theme,.05f,.67f,.95f,.94f,40,true);
+                    heading.text="Family Story";heading.alignment=TextAnchor.MiddleLeft;heading.resizeTextForBestFit=false;
+                    CommerceUi.Region(heading.rectTransform,.07f,.67f,.70f,.94f);
+                    var rule=panel.Find("Family Story Divider")?.GetComponent<Image>()??CommerceUi.Art("Family Story Divider",panel,GildedArtBuilder.Sprite("Divider"),.05f,.62f,.58f,.67f);
+                    rule.preserveAspect=false;rule.raycastTarget=false;
+                    var story=panel.Find("Monster Family Story")?.GetComponent<Text>()??CommerceUi.Text("Monster Family Story",panel,"",theme,.05f,.10f,.95f,.60f,32);
+                    story.alignment=TextAnchor.UpperLeft;story.resizeTextForBestFit=false;story.verticalOverflow=VerticalWrapMode.Overflow;
+                    CommerceUi.Region(story.rectTransform,.07f,.10f,.69f,.60f);
+                    panel.gameObject.SetActive(false);
+                    data.FindProperty("_familyStoryPanel").objectReferenceValue=panel;
+                    data.FindProperty("_familyStory").objectReferenceValue=story;
+                    data.FindProperty("_familyStoryArt").objectReferenceValue=art;
+                    Array(data,"_familyStorySkins",skins);
+                    var habitat=scroll.content.Find("Monster Habitat Panel") as RectTransform;
+                    if(habitat==null)habitat=CommerceUi.Surface("Monster Habitat Panel",scroll.content,theme).rectTransform;
+                    habitat.GetComponent<Image>().raycastTarget=false;
+                    var habitatHeading=habitat.Find("Monster Habitat Heading")?.GetComponent<Text>()??CommerceUi.Text("Monster Habitat Heading",habitat,"Habitat",theme,.08f,.72f,.92f,.93f,32,true);
+                    habitatHeading.text="Habitat";habitatHeading.alignment=TextAnchor.MiddleLeft;habitatHeading.resizeTextForBestFit=false;
+                    var habitatValue=habitat.Find("Monster Habitat")?.GetComponent<Text>()??CommerceUi.Text("Monster Habitat",habitat,"",theme,.08f,.44f,.92f,.70f,30);
+                    habitatValue.alignment=TextAnchor.UpperLeft;habitatValue.resizeTextForBestFit=false;habitatValue.verticalOverflow=VerticalWrapMode.Overflow;
+                    var habitatArt=AuthorOverviewArt(habitat,"Monster Habitat Artwork","Monster Habitat Background",theme.Terrace,.04f,.04f,.96f,.41f,.72f);
+                    habitat.gameObject.SetActive(false);
+                    data.FindProperty("_monsterHabitatPanel").objectReferenceValue=habitat;
+                    data.FindProperty("_monsterHabitat").objectReferenceValue=habitatValue;
+                    data.FindProperty("_monsterHabitatArt").objectReferenceValue=habitatArt;
+                    var formLabel=(Text)data.FindProperty("_formLabel").objectReferenceValue;
+                    if(formLabel==null)throw new InvalidOperationException("The evolution heading is missing.");
+                    var evolutionRule=formLabel.transform.Find("Evolution Divider")?.GetComponent<Image>()??CommerceUi.Art("Evolution Divider",formLabel.transform,GildedArtBuilder.Sprite("Divider"),.40f,.43f,.98f,.58f);
+                    evolutionRule.preserveAspect=false;evolutionRule.raycastTarget=false;
+                    data.FindProperty("_monsterStatsGridHeight").floatValue=180f;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    string[] stats={"HP","Offence","Defence","Critical"};
+                    for(int index=0;index<stats.Length;index++)
+                    {
+                        int column=index%2,row=index/2;float left=column*.5f,bottom=.5f-row*.5f,top=bottom+.5f;
+                        CommerceUi.Region((RectTransform)grid.Find("Monster Stat Icon "+stats[index]),left+.025f,bottom+.08f,left+.095f,top-.08f);
+                        CommerceUi.Region((RectTransform)grid.Find("Stat "+stats[index]),left+.12f,bottom,left+.32f,top);
+                        CommerceUi.Region((RectTransform)grid.Find("Stat "+stats[index]+" Value"),left+.33f,bottom,left+.475f,top);
+                    }
+                    var table=grid.Find("Monster Stats Table");
+                    var horizontal=table.Find("Monster Stat Divider 1") as RectTransform;
+                    var vertical=table.Find("Monster Stat Divider 2") as RectTransform;
+                    var old=table.Find("Monster Stat Divider 3") as RectTransform;
+                    if(horizontal==null||vertical==null||old==null)throw new InvalidOperationException("The existing overview dividers are incomplete.");
+                    CommerceUi.Region(horizontal,.04f,.497f,.96f,.503f);horizontal.gameObject.SetActive(true);
+                    CommerceUi.Region(vertical,.4985f,.10f,.5015f,.90f);vertical.gameObject.SetActive(true);old.gameObject.SetActive(false);
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
+        private static Image AuthorOverviewArt(RectTransform parent,string slotName,string imageName,Sprite sprite,float left,float bottom,float right,float top,float opacity)
+        {
+            var image=parent.Find(imageName)?.GetComponent<Image>();
+            var slot=parent.Find(slotName) as RectTransform;
+            if(slot==null)slot=CommerceUi.Rect(slotName,parent,left,bottom,right,top);
+            CommerceUi.Region(slot,left,bottom,right,top);
+            if(slot.GetComponent<RectMask2D>()==null)slot.gameObject.AddComponent<RectMask2D>();
+            if(image==null)image=slot.Find(imageName)?.GetComponent<Image>();
+            if(image==null)image=CommerceUi.Art(imageName,slot,sprite,0,0,1,1);
+            if(image.transform.parent!=slot)image.transform.SetParent(slot,false);
+            CommerceUi.Region(image.rectTransform,0,0,1,1);
+            var fitter=image.GetComponent<AspectRatioFitter>()??image.gameObject.AddComponent<AspectRatioFitter>();
+            fitter.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;
+            if(sprite!=null)fitter.aspectRatio=sprite.rect.width/sprite.rect.height;
+            image.color=new Color(1,1,1,opacity);image.raycastTarget=false;slot.SetAsFirstSibling();return image;
+        }
+
         /// <summary>Capture the saved Home and shared monster views with an isolated three-monster fixture.</summary>
         public static void RenderHomeAndMonsterViews()
         {
