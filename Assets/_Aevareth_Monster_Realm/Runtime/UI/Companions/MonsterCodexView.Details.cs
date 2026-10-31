@@ -175,6 +175,8 @@ namespace Aevareth.UI
             {
                 if(!_entry.Owned)continue;
                 BattleSkill skill=i<_entry.EquippedSkills.Count?_entry.EquippedSkills[i]:null;
+                _equippedPanels[i].SetCornerRoleVisible(true);
+                _equippedPanels[i].SetLibraryLockVisible(false);
                 _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),"Slot "+(i+1),false,true);
             }
             for(int i=0;i<_skillPanels.Length;i++)
@@ -185,6 +187,8 @@ namespace Aevareth.UI
                 bool eligible=_entry.Owned&&SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats);
                 string state=isEquipped?"Equipped":learned?"Learned":
                     eligible?"Available to learn":"Locked \u00b7 "+skill.Requirements;
+                _skillPanels[i].SetCornerRoleVisible(false);
+                _skillPanels[i].SetLibraryLockVisible(true);
                 _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible,true);
             }
             _populatedSkillsEntry=_entry;

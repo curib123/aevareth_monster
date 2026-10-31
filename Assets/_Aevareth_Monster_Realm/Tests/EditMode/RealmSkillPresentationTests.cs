@@ -90,6 +90,87 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void EveryConfiguredMoveResolvesAnExistingLightweightRune()
         {foreach(var skill in BattleSkills.All)Assert.That(SkillArtworkView.Resolve(skill),Is.Not.Null,skill.Id);}
+        [Test] public void CompactBattleTextStaysInsideTheCardFrame()
+        {
+            var go=new GameObject("Compact skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());
+                panel.Show(BattleSkills.All[0],null,1,"Ready",false,true);
+                var labels=go.GetComponentsInChildren<Text>(true);
+                var title=labels.Single(t=>t.name=="Skill Title").rectTransform;
+                var state=labels.Single(t=>t.name=="Skill State").rectTransform;
+                Assert.That(title.anchorMax.y,Is.LessThan(1f));
+                Assert.That(state.anchorMin.y,Is.GreaterThan(0f));
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+        [Test] public void EquippedCardShowsElementSlotAndBothRoleSymbolsWithinItsFrame()
+        {
+            var go=new GameObject("Equipped skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());var skill=BattleSkills.All[0];
+                var corner=new GameObject("Corner role",typeof(RectTransform),typeof(CanvasRenderer),typeof(SkillRoleIcon)).GetComponent<SkillRoleIcon>();
+                corner.transform.SetParent(go.transform,false);
+                var binding=new SerializedObject(panel);binding.FindProperty("_cornerRoleIcon").objectReferenceValue=corner;binding.ApplyModifiedPropertiesWithoutUndo();
+                panel.SetCornerRoleVisible(true);panel.Show(skill,null,1,"Slot 1",false,true);
+                float height=panel.LayoutArchive(480,true);
+                var role=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role");
+                var icon=go.GetComponentsInChildren<SkillRoleIcon>(true).Single(item=>item!=corner);
+                var state=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State");
+                var title=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Title");
+                var artwork=(RectTransform)go.GetComponentInChildren<SkillArtworkView>(true).transform;
+                Assert.That(role.gameObject.activeSelf,Is.True);
+                Assert.That(role.text,Is.EqualTo(Elements.DisplayName(skill.Element)));
+                Assert.That(state.gameObject.activeSelf,Is.True);
+                Assert.That(state.text,Is.EqualTo("Slot 1"));
+                Assert.That(icon.gameObject.activeSelf,Is.True);
+                Assert.That(corner.gameObject.activeSelf,Is.True);
+                Assert.That(corner.Role,Is.EqualTo(skill.Role));
+                foreach(float width in new[]{320f,480f,720f})
+                {
+                    height=panel.LayoutArchive(width,true);
+                    Assert.That(artwork.sizeDelta.x,Is.GreaterThan(width*.25f));
+                    Assert.That(-artwork.anchoredPosition.y+artwork.sizeDelta.y*.5f,Is.EqualTo(height*.5f).Within(.01f));
+                    Assert.That(artwork.anchoredPosition.x+artwork.sizeDelta.x,Is.LessThan(title.rectTransform.anchoredPosition.x));
+                    Assert.That(title.rectTransform.anchoredPosition.x+title.rectTransform.sizeDelta.x,Is.LessThanOrEqualTo(width-59.99f));
+                    Assert.That(title.rectTransform.anchoredPosition.y,Is.LessThanOrEqualTo(-30));
+                    Assert.That(artwork.anchoredPosition.y,Is.LessThanOrEqualTo(-30));
+                    Assert.That(-state.rectTransform.anchoredPosition.y+state.rectTransform.sizeDelta.y,Is.LessThanOrEqualTo(height-24));
+                }
+                height=panel.LayoutArchive(960,true,true);
+                Assert.That(title.rectTransform.anchoredPosition.y,Is.LessThanOrEqualTo(-30));
+                Assert.That(artwork.anchoredPosition.y,Is.LessThanOrEqualTo(-30));
+                Assert.That(-state.rectTransform.anchoredPosition.y+state.rectTransform.sizeDelta.y,Is.LessThanOrEqualTo(height-24));
+                panel.Show(skill,null,0,"Slot 1",false,true);
+                Assert.That(state.gameObject.activeSelf,Is.True);
+                Assert.That(state.text,Does.Contain("Depleted"));
+                panel.SetCornerRoleVisible(false);panel.Show(skill,null,1,"Learned",false,true);
+                Assert.That(corner.gameObject.activeSelf,Is.False);
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+        [Test] public void LibraryLockShowsOnlyForLockedSkillsAndReservesTextSpace()
+        {
+            var go=new GameObject("Library skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());var skill=BattleSkills.All[0];
+                var lockIcon=new GameObject("Library lock",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                lockIcon.transform.SetParent(go.transform,false);
+                var binding=new SerializedObject(panel);binding.FindProperty("_libraryLockIcon").objectReferenceValue=lockIcon;binding.ApplyModifiedPropertiesWithoutUndo();
+                panel.SetLibraryLockVisible(true);panel.Show(skill,null,-1,"Locked",true,true);panel.LayoutArchive(960,true,true);
+                var title=go.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Title").rectTransform;
+                Assert.That(lockIcon.gameObject.activeSelf,Is.True);
+                Assert.That(title.anchoredPosition.x+title.sizeDelta.x,Is.LessThanOrEqualTo(900.01f));
+                panel.Show(skill,null,-1,"Available to learn",false,true);
+                Assert.That(lockIcon.gameObject.activeSelf,Is.False);
+                panel.Show(null,null,0,null,true,true);
+                Assert.That(lockIcon.gameObject.activeSelf,Is.False);
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
         [Test] public void CompactCardShowsDepletionEvenWhenItsNormalStateIsHidden()
         {
             var go=new GameObject("Compact skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));

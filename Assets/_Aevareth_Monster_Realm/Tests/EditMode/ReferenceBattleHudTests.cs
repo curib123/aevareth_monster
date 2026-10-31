@@ -38,7 +38,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ReadyBattleCardsDoNotRepeatTheirSlotNumbers()
+        public void ReadyBattleCardsShowElementAndReadyBesideLeftRune()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -49,7 +49,15 @@ namespace Aevareth.Tests.EditMode
                 var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
                 Assert.That(cards.Length,Is.EqualTo(4));
                 foreach(var card in cards)
-                    Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").text,Is.EqualTo("Ready"));
+                {
+                    var labels=card.GetComponentsInChildren<Text>(true);
+                    Assert.That(labels.Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.True);
+                    Assert.That(labels.Single(t=>t.name=="Skill State").text,Is.EqualTo("Ready"));
+                    Assert.That(labels.Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True);
+                    var art=card.GetComponentInChildren<SkillArtworkView>(true).transform as RectTransform;
+                    Assert.That(art.anchorMax.x,Is.LessThan(.3f));
+                    Assert.That(labels.Single(t=>t.name=="Skill Title").rectTransform.anchorMin.x,Is.GreaterThan(art.anchorMax.x));
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

@@ -53,8 +53,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(equipped.IsChildOf(scroll.content),Is.True,"Equipped slots and all skills share one usable viewport.");
             var first=scroll.content.GetComponentsInChildren<SkillCardPanel>().First(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
             var final=scroll.content.GetComponentsInChildren<SkillCardPanel>().Last(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
-            Assert.That(first.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True,"Library cards show their element and role.");
-            Assert.That(panels[0].GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.False,"Equipped slots stay compact.");
+            Assert.That(first.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True,"Library cards show their element.");
+            Assert.That(panels[0].GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True,"Equipped cards show their element.");
             Assert.That(((RectTransform)equipped).anchoredPosition.y,Is.GreaterThan(((RectTransform)first.transform).anchoredPosition.y));
             var lastRect=(RectTransform)final.transform;
             Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-lastRect.anchoredPosition.y+lastRect.rect.height),"The final skill has a fully scrollable trailing edge.");

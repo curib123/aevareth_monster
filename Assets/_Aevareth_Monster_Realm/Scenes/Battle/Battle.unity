@@ -5824,7 +5824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6370,7 +6370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8394,7 +8394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.035, g: 0.09, b: 0.13, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9105,7 +9105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9802,7 +9802,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9834,6 +9834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillCardPanel
   _icon: {fileID: 989018661}
   _roleIcon: {fileID: 1272176997}
+  _cornerRoleIcon: {fileID: 0}
   _title: {fileID: 468343785}
   _role: {fileID: 2044266665}
   _effect: {fileID: 1872387124}
@@ -9844,6 +9845,20 @@ MonoBehaviour:
   _focus: {fileID: 540462202}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 1558542666}
+  _referenceFace: {fileID: 553146376}
+  _referenceFaceBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  _neutralFace: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
+  _elementFaces:
+  - {fileID: 21300000, guid: 1f3f4ece887f2804c9e90d455c0702fe, type: 3}
+  - {fileID: 21300000, guid: 4860368120af4da40a8c07eef957b09e, type: 3}
+  - {fileID: 21300000, guid: 4bfe75a2e960a504c888f4acf1d53474, type: 3}
+  - {fileID: 21300000, guid: c112ce285b611934d979370c04494acb, type: 3}
+  - {fileID: 21300000, guid: 3b8948fbef7fd4b46b00bc600451b981, type: 3}
+  - {fileID: 21300000, guid: 79418f1faa34f034c99d8ca6e4ef4b4a, type: 3}
+  - {fileID: 21300000, guid: f2a031b2839ef18419d5bdb14971314d, type: 3}
+  - {fileID: 21300000, guid: faa0090f28b2d8b4588641d25f69cdbe, type: 3}
+  - {fileID: 21300000, guid: 3ecbb2b45e8b007438767dcf4b54695d, type: 3}
+  - {fileID: 21300000, guid: 60c0b34f93359a04ea44f98fdbf3ac9e, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -10017,7 +10032,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12659,7 +12674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13051,7 +13066,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.035, g: 0.09, b: 0.13, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13458,7 +13473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.035, g: 0.09, b: 0.13, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14443,7 +14458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -14513,6 +14528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillCardPanel
   _icon: {fileID: 1460055668}
   _roleIcon: {fileID: 1526296437}
+  _cornerRoleIcon: {fileID: 0}
   _title: {fileID: 981416436}
   _role: {fileID: 202995478}
   _effect: {fileID: 276405918}
@@ -14523,6 +14539,20 @@ MonoBehaviour:
   _focus: {fileID: 1629699102}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 62156608}
+  _referenceFace: {fileID: 1093543509}
+  _referenceFaceBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  _neutralFace: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
+  _elementFaces:
+  - {fileID: 21300000, guid: 1f3f4ece887f2804c9e90d455c0702fe, type: 3}
+  - {fileID: 21300000, guid: 4860368120af4da40a8c07eef957b09e, type: 3}
+  - {fileID: 21300000, guid: 4bfe75a2e960a504c888f4acf1d53474, type: 3}
+  - {fileID: 21300000, guid: c112ce285b611934d979370c04494acb, type: 3}
+  - {fileID: 21300000, guid: 3b8948fbef7fd4b46b00bc600451b981, type: 3}
+  - {fileID: 21300000, guid: 79418f1faa34f034c99d8ca6e4ef4b4a, type: 3}
+  - {fileID: 21300000, guid: f2a031b2839ef18419d5bdb14971314d, type: 3}
+  - {fileID: 21300000, guid: faa0090f28b2d8b4588641d25f69cdbe, type: 3}
+  - {fileID: 21300000, guid: 3ecbb2b45e8b007438767dcf4b54695d, type: 3}
+  - {fileID: 21300000, guid: 60c0b34f93359a04ea44f98fdbf3ac9e, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -14651,7 +14681,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15787,7 +15817,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -15819,6 +15849,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillCardPanel
   _icon: {fileID: 377702200}
   _roleIcon: {fileID: 1172534234}
+  _cornerRoleIcon: {fileID: 0}
   _title: {fileID: 901203980}
   _role: {fileID: 1300031191}
   _effect: {fileID: 1103695431}
@@ -15829,6 +15860,20 @@ MonoBehaviour:
   _focus: {fileID: 443730272}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 908029126}
+  _referenceFace: {fileID: 1236165123}
+  _referenceFaceBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  _neutralFace: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
+  _elementFaces:
+  - {fileID: 21300000, guid: 1f3f4ece887f2804c9e90d455c0702fe, type: 3}
+  - {fileID: 21300000, guid: 4860368120af4da40a8c07eef957b09e, type: 3}
+  - {fileID: 21300000, guid: 4bfe75a2e960a504c888f4acf1d53474, type: 3}
+  - {fileID: 21300000, guid: c112ce285b611934d979370c04494acb, type: 3}
+  - {fileID: 21300000, guid: 3b8948fbef7fd4b46b00bc600451b981, type: 3}
+  - {fileID: 21300000, guid: 79418f1faa34f034c99d8ca6e4ef4b4a, type: 3}
+  - {fileID: 21300000, guid: f2a031b2839ef18419d5bdb14971314d, type: 3}
+  - {fileID: 21300000, guid: faa0090f28b2d8b4588641d25f69cdbe, type: 3}
+  - {fileID: 21300000, guid: 3ecbb2b45e8b007438767dcf4b54695d, type: 3}
+  - {fileID: 21300000, guid: 60c0b34f93359a04ea44f98fdbf3ac9e, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -16178,7 +16223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -17902,7 +17947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -18349,7 +18394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20810,7 +20855,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -21098,7 +21143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.035, g: 0.09, b: 0.13, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -22315,7 +22360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -22913,7 +22958,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3854786910656487587, guid: 99af400b54b25f24a9ef79f748fbbce7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -22945,6 +22990,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillCardPanel
   _icon: {fileID: 1485212438}
   _roleIcon: {fileID: 1664432275}
+  _cornerRoleIcon: {fileID: 0}
   _title: {fileID: 1759758199}
   _role: {fileID: 874319757}
   _effect: {fileID: 1514813348}
@@ -22955,6 +23001,20 @@ MonoBehaviour:
   _focus: {fileID: 485378810}
   _iconArea: {fileID: 0}
   _artwork: {fileID: 366682308}
+  _referenceFace: {fileID: 1955194543}
+  _referenceFaceBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  _neutralFace: {fileID: 21300000, guid: b7951572ebfca8d429e956f833360be9, type: 3}
+  _elementFaces:
+  - {fileID: 21300000, guid: 1f3f4ece887f2804c9e90d455c0702fe, type: 3}
+  - {fileID: 21300000, guid: 4860368120af4da40a8c07eef957b09e, type: 3}
+  - {fileID: 21300000, guid: 4bfe75a2e960a504c888f4acf1d53474, type: 3}
+  - {fileID: 21300000, guid: c112ce285b611934d979370c04494acb, type: 3}
+  - {fileID: 21300000, guid: 3b8948fbef7fd4b46b00bc600451b981, type: 3}
+  - {fileID: 21300000, guid: 79418f1faa34f034c99d8ca6e4ef4b4a, type: 3}
+  - {fileID: 21300000, guid: f2a031b2839ef18419d5bdb14971314d, type: 3}
+  - {fileID: 21300000, guid: faa0090f28b2d8b4588641d25f69cdbe, type: 3}
+  - {fileID: 21300000, guid: 3ecbb2b45e8b007438767dcf4b54695d, type: 3}
+  - {fileID: 21300000, guid: 60c0b34f93359a04ea44f98fdbf3ac9e, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -23959,7 +24019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.063, g: 0.173, b: 0.188, a: 1}
+  m_Color: {r: 0.35, g: 0.4, b: 0.37, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

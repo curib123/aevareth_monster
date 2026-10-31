@@ -13,6 +13,7 @@ namespace Aevareth.Editor
 {
     internal static class MonsterCodexBuilder
     {
+        private const string SkillCardPrefabPath="Assets/_Aevareth_Monster_Realm/Prefabs/UI/Skills/AevarethElementalSkillCard.prefab";
         [MenuItem("Tools/Aevareth/Author Shared Monster Details (Validation Only)")]
         public static void AuthorTrainingActions()
         {
@@ -36,6 +37,8 @@ namespace Aevareth.Editor
         }
         internal static MonsterCodexView Build(RectTransform canvas,MonsterDefinition[] catalog)
         {
+            var skillTemplate=AssetDatabase.LoadAssetAtPath<GameObject>(SkillCardPrefabPath)?.GetComponent<SkillCardPanel>();
+            if(skillTemplate==null)throw new InvalidOperationException("The authored elemental skill card prefab is missing: "+SkillCardPrefabPath);
             Image root=CreateImage("Monster Codex Screen",canvas,null);Stretch(root.rectTransform);root.color=new Color(.006f,.012f,.035f,.99f);root.raycastTarget=true;
             root.gameObject.SetActive(false);
             var view=root.gameObject.AddComponent<MonsterCodexView>();
@@ -86,11 +89,11 @@ namespace Aevareth.Editor
             Text equippedLabel=Label("CodexEquippedLabel",detail,"EQUIPPED",26,true);equippedLabel.alignment=TextAnchor.MiddleLeft;equippedLabel.color=Gold;
             RectTransform equippedRoot=CreateRect("Codex Equipped Skills",detail);
             var equippedPanels=new SkillCardPanel[4];
-            for(int i=0;i<equippedPanels.Length;i++)equippedPanels[i]=CelestialPanelBuilder.CreateSkill(equippedRoot,"Codex Equipped Slot "+(i+1),true);
+            for(int i=0;i<equippedPanels.Length;i++)equippedPanels[i]=InstantiateSkillCard(skillTemplate,equippedRoot,"Codex Equipped Slot "+(i+1),true);
             Text skillLabel=Label("CodexSkillLibraryLabel",detail,"SKILL LIBRARY \u00b7 120",26,true);skillLabel.alignment=TextAnchor.MiddleLeft;skillLabel.color=Gold;
             ScrollRect skillScroll=CardScroll("Codex Skill Library",detail);
             var skillPanels=new SkillCardPanel[BattleSkills.All.Count];
-            for(int i=0;i<skillPanels.Length;i++)skillPanels[i]=CelestialPanelBuilder.CreateSkill(skillScroll.content,"CodexSkill_"+BattleSkills.All[i].Id);
+            for(int i=0;i<skillPanels.Length;i++)skillPanels[i]=InstantiateSkillCard(skillTemplate,skillScroll.content,"CodexSkill_"+BattleSkills.All[i].Id,false);
             Text reference=Label("CodexReferenceHint",detail,"Read-only archive \u00b7 Learn and equip from Companions",21);reference.color=new Color(.68f,.75f,.89f);
             var serialized=new SerializedObject(view);
             Set(serialized,"_frame",frame);Set(serialized,"_library",library.gameObject);Set(serialized,"_detail",detail.gameObject);Set(serialized,"_surface",surface);
@@ -107,6 +110,14 @@ namespace Aevareth.Editor
             Sprite[] sprites=catalog.SelectMany(m=>new[]{m.Front,m.Back}.Concat(m.EvolutionFront).Concat(m.EvolutionBack)).Where(sprite=>sprite!=null).Distinct().ToArray();
             Array(serialized,"_sprites",sprites);var bounds=serialized.FindProperty("_visibleRects");bounds.arraySize=sprites.Length;for(int i=0;i<sprites.Length;i++)bounds.GetArrayElementAtIndex(i).rectValue=FantasyUiStyle.VisibleRect(sprites[i]);
             serialized.ApplyModifiedPropertiesWithoutUndo();detail.gameObject.SetActive(false);return view;
+        }
+        private static SkillCardPanel InstantiateSkillCard(SkillCardPanel template,Transform parent,string name,bool compact)
+        {
+            var instance=(GameObject)PrefabUtility.InstantiatePrefab(template.gameObject,parent);
+            if(instance==null)throw new InvalidOperationException("Could not instantiate the authored elemental skill card prefab.");
+            instance.name=name;
+            ((RectTransform)instance.transform).sizeDelta=compact?new Vector2(448,150):new Vector2(920,220);
+            return instance.GetComponent<SkillCardPanel>();
         }
         private static ScrollRect CardScroll(string name,Transform parent)
         {
