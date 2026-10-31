@@ -91,19 +91,69 @@ namespace Aevareth.Tests.EditMode
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice"})
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
-                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
+                foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterElementIcons",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
                     var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
                     for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
                 }
+                var elementIcons=data.FindProperty("_monsterElementIcons");
+                for(int i=0;i<Elements.All.Count;i++)
+                {
+                    string name=Elements.DisplayName(Elements.All[i]).ToLowerInvariant();
+                    var expected=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_"+name+".png");
+                    Assert.That(expected,Is.Not.Null,name);
+                    Assert.That(elementIcons.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);
+                }
+                var close=(Button)data.FindProperty("_detailBack").objectReferenceValue;
+                Assert.That(close.GetComponentInChildren<GameCloseButtonGraphic>(true),Is.Not.Null,"The detail close uses the shared game control.");
+                var flip=(Button)data.FindProperty("_backArt").objectReferenceValue;
+                Assert.That(flip.GetComponentsInChildren<Image>(true).Any(image=>image.sprite!=null&&AssetDatabase.GetAssetPath(image.sprite).EndsWith("/nav_monster_flip.png",StringComparison.Ordinal)),Is.True,"The existing view-back control needs its authored icon.");
+                Assert.That(flip.GetComponentsInChildren<Text>(true).All(label=>!label.enabled||!label.gameObject.activeSelf),Is.True,"The view-back control is icon-only.");
                 var fill=(RectTransform)data.FindProperty("_monsterHpFill").objectReferenceValue;
                 var border=fill.parent.Find("Monster HP Border");
                 Assert.That(border,Is.Not.Null,"The health gauge frame must be authored.");
                 Assert.That(border.GetSiblingIndex(),Is.LessThan(fill.GetSiblingIndex()),"The health fill must render above its frame.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test] public void CodexCardsShowElementOnlyForDiscoveredMonsters()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            _view.Open(new WorldSession(_path),"leafkit",null);
+            _view.SetFilter("leafkit",-1,CodexDiscovery.All);
+            var known=_view.GetComponentsInChildren<MonsterCodexCard>().Single(card=>card.name=="CodexEntry_leafkit");
+            var knownPanel=known.GetComponentInChildren<MonsterCardPanel>(true);
+            var knownIcon=(Image)new SerializedObject(knownPanel).FindProperty("_elementGlyph").objectReferenceValue;
+            Assert.That(knownIcon.gameObject.activeSelf,Is.True,"Discovered monsters display their element.");
+            Assert.That(knownIcon.sprite,Is.SameAs(AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png")));
+            _view.SetFilter(string.Empty,-1,CodexDiscovery.Undiscovered);
+            var unknown=_view.GetComponentsInChildren<MonsterCodexCard>().First();
+            var unknownPanel=unknown.GetComponentInChildren<MonsterCardPanel>(true);
+            var unknownIcon=(Image)new SerializedObject(unknownPanel).FindProperty("_elementGlyph").objectReferenceValue;
+            Assert.That(unknownIcon.gameObject.activeSelf,Is.False,"Undiscovered monsters conceal their element.");
+        }
+
+        [Test] public void MonsterElementIconTracksDiscoveredSpeciesAndHidesUnknown()
+        {
+            var data=new SerializedObject(_view);var catalog=data.FindProperty("_catalog");
+            var monsters=Enumerable.Range(0,catalog.arraySize).Select(i=>(MonsterDefinition)catalog.GetArrayElementAtIndex(i).objectReferenceValue).Where(m=>m!=null).ToArray();
+            var representatives=Elements.All.Select(element=>monsters.First(monster=>monster.Element==element)).ToArray();
+            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",representatives.Select(monster=>"\""+monster.Id+"\""))+"]}");
+            var session=new WorldSession(_path);var icon=(Image)data.FindProperty("_monsterElementIcon").objectReferenceValue;
+            for(int i=0;i<representatives.Length;i++)
+            {
+                Assert.That(_view.OpenDetail(session,"leafkit",representatives[i].Id,null),Is.True);
+                Assert.That(icon.gameObject.activeSelf,Is.True,representatives[i].Id);
+                Assert.That(icon.sprite,Is.SameAs(data.FindProperty("_monsterElementIcons").GetArrayElementAtIndex(i).objectReferenceValue),representatives[i].Id);
+                _view.Close();
+            }
+            File.WriteAllText(_path,"{\"version\":10}");
+            Assert.That(_view.OpenDetail(new WorldSession(_path),"leafkit",representatives[1].Id,null),Is.True);
+            Assert.That(icon.gameObject.activeSelf,Is.False,"Unknown monsters must not disclose their element.");
+            Assert.That(icon.sprite,Is.Null);
         }
 
         [Test] public void MonsterTitleKeepsAuthoredTextSettingsWhenDetailsRefresh()

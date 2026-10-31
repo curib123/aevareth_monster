@@ -63,6 +63,8 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _monsterPresentation;
         [SerializeField] private Image _monsterHeroBackground;
         [SerializeField] private Sprite[] _monsterHeroBackgrounds=Array.Empty<Sprite>();
+        [SerializeField] private Image _monsterElementIcon;
+        [SerializeField] private Sprite[] _monsterElementIcons=Array.Empty<Sprite>();
         [SerializeField] private RectTransform _monsterHpFill;
         [SerializeField] private Text _monsterHpValue;
         [SerializeField] private RectTransform _monsterTabs;
@@ -427,15 +429,20 @@ namespace Aevareth.UI
         {
             var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
-            float width=size.x,height=size.y,inner=width-96f;
+            float width=size.x,height=size.y,inner=width-(_monsterTab==0?64f:96f);
             float heroHeight=Mathf.Min(height*.31f,620f),heroBottom=height-heroHeight;
             PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
             float identityHeight=heroHeight*.26f,identityTop=height-heroHeight*.02f;
             float titleHeight=identityHeight*.60f,metadataHeight=identityHeight*.34f,identityGap=identityHeight*.06f;
-            PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.37f,identityTop-titleHeight*.5f,width*.66f,titleHeight);
-            PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.36f,identityTop-titleHeight-identityGap-metadataHeight*.5f,width*.64f,metadataHeight);
+            PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.5f,identityTop-titleHeight*.5f,width*.58f,titleHeight);
+            PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.5f,identityTop-titleHeight-identityGap-metadataHeight*.5f,width*.58f,metadataHeight);
+            if(_monsterElementIcon!=null)
+            {
+                float iconSize=Mathf.Min(100f,identityHeight*.65f);
+                PortraitResponsiveLayout.Place(_monsterElementIcon.rectTransform,width*.15f,identityTop-identityHeight*.5f,iconSize,iconSize);
+            }
             PortraitResponsiveLayout.Place((RectTransform)_detailBack.transform,width-94f,height-92f,132f,132f);
-            if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-92f,heroBottom+82f,160f,96f);
+            if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-78f,heroBottom+82f,104f,104f);
             PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
             PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,heroBottom-140f,width*.92f,108f);
             float bodyTop=Mathf.Max(300f,heroBottom-210f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
@@ -454,7 +461,7 @@ namespace Aevareth.UI
                 DetailAuthoredText(_formLabel,rowWidth,ref top);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
-                const float formHeight=240f, labelHeight=92f;
+                float formHeight=Mathf.Clamp(bodyHeight*.24f,240f,320f);const float labelHeight=92f;
                 for(int i=0;i<_forms.Length;i++)if(_forms[i]!=null&&_forms[i].gameObject.activeSelf)
                 {
                     PlaceTop((RectTransform)_forms[i].transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,formHeight);
@@ -467,7 +474,7 @@ namespace Aevareth.UI
                 if(count>0)top+=formHeight+16f;
                 DetailAuthoredText(_stats,rowWidth,ref top);
                 if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
-                {float gridHeight=Mathf.Max(1f,_monsterStatsGridHeight);PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
+                {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.30f,380f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
                 DetailAuthoredText(_detailBody,rowWidth,ref top);
             }
             if(_entry!=null&&_entry.Discovered&&_monsterTab==1)

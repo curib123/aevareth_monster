@@ -72,6 +72,15 @@ namespace Aevareth.UI
                 _monsterHeroBackground.sprite=_entry.Discovered&&element>=0&&element<_monsterHeroBackgrounds.Length?_monsterHeroBackgrounds[element]:_unknownHeroBackground;
                 _monsterHeroBackground.enabled=_monsterHeroBackground.sprite!=null;
             }
+            if(_monsterElementIcon!=null)
+            {
+                Sprite icon=null;
+                if(_entry.Discovered)
+                    for(int i=0;i<Elements.All.Count&&i<_monsterElementIcons.Length;i++)
+                        if(Elements.All[i]==_entry.Monster.Element){icon=_monsterElementIcons[i];break;}
+                _monsterElementIcon.sprite=icon;
+                _monsterElementIcon.gameObject.SetActive(icon!=null);
+            }
             if(_monsterHpBar!=null)_monsterHpBar.gameObject.SetActive(_entry.Owned);
             if(_monsterHpValue!=null)_monsterHpValue.text=_entry.Owned?_entry.CompanionHp+" / "+_entry.CompanionStats.MaxHp:string.Empty;
             if(_monsterHpFill!=null)_monsterHpFill.anchorMax=new Vector2(_entry.Owned?Mathf.Clamp01(_entry.CompanionHp/(float)_entry.CompanionStats.MaxHp):0f,1f);
@@ -133,7 +142,11 @@ namespace Aevareth.UI
             Art(_monsterArt,_back?form.Back:form.Front,Vector2.zero,Vector2.one);
             _monsterArt.color=form.Unlocked?Color.white:Color.black;
             if(_runes!=null)_runes.SetFrame(_entry.Monster.Element,0,true,true);
-            _backArt.GetComponentInChildren<Text>().text=_back?"View front":"View back";
+            if(_backArt!=null)
+            {
+                var backLabel=_backArt.GetComponentInChildren<Text>(true);
+                if(backLabel!=null)backLabel.text=_back?"View front":"View back";
+            }
             _formLabel.text=_monsterPresentation!=null?"Evolution Stage":(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
             _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
                 (string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");

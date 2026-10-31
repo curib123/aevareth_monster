@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -17,6 +19,10 @@ namespace Aevareth.Editor
         public static void StyleApprovedMonsterView()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var elements=Elements.All.Select(element=>FantasyUiStyle.Sprite("Elements/element_"+
+                (element==MapElement.Grass?"land":element.ToString().ToLowerInvariant())+".png")).ToArray();
+            var fade=FantasyUiStyle.Sprite("Backgrounds/readability_gradient.png");
+            var flip=ImportMonsterFlipIcon();
             string[] names={"Home/Home","World Map/World Map"};
             var scenes=new Scene[names.Length];var opened=new bool[names.Length];
             var views=new MonsterCodexView[names.Length];
@@ -29,15 +35,112 @@ namespace Aevareth.Editor
                     if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
                     views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                     StyleApprovedDetail(new SerializedObject(views[i]),true);
+                    EnhanceMonsterDetail(new SerializedObject(views[i]),elements,fade,flip,true);
                 }
                 for(int i=0;i<names.Length;i++)
                 {
                     StyleApprovedDetail(new SerializedObject(views[i]),false);
+                    EnhanceMonsterDetail(new SerializedObject(views[i]),elements,fade,flip,false);
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
                 }
             }
             finally {for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
+        private static Sprite ImportMonsterFlipIcon()
+        {
+            const string path="Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_monster_flip.png";
+            if(!File.Exists(path))throw new InvalidOperationException("The authored monster flip icon is missing: "+path);
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+            if(importer==null)throw new InvalidOperationException("The monster flip texture could not be imported.");
+            if(importer.textureType!=TextureImporterType.Sprite||importer.spriteImportMode!=SpriteImportMode.Single||!importer.alphaIsTransparency)
+            {
+                importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+                importer.alphaIsTransparency=true;importer.SaveAndReimport();
+            }
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            return sprite!=null?sprite:throw new InvalidOperationException("The monster flip sprite could not be loaded.");
+        }
+
+        private static void EnhanceMonsterDetail(SerializedObject data,Sprite[] elements,Sprite fade,Sprite flip,bool validateOnly)
+        {
+            var detail=(GameObject)data.FindProperty("_detail").objectReferenceValue;
+            var hero=(RectTransform)data.FindProperty("_monsterHeroSlot").objectReferenceValue;
+            var title=(Text)data.FindProperty("_detailTitle").objectReferenceValue;
+            var metadata=(Text)data.FindProperty("_detailElement").objectReferenceValue;
+            var close=(Button)data.FindProperty("_detailBack").objectReferenceValue;
+            var flipButton=(Button)data.FindProperty("_backArt").objectReferenceValue;
+            var theme=CommerceUiTheme.Load();
+            var iconProperty=data.FindProperty("_monsterElementIcon");
+            var iconsProperty=data.FindProperty("_monsterElementIcons");
+            if(detail==null||hero==null||title==null||metadata==null||close==null||flipButton==null||
+               iconProperty==null||iconsProperty==null||elements==null||elements.Length!=Elements.All.Count||
+               elements.Any(sprite=>sprite==null)||fade==null||flip==null||theme==null||theme.Circle==null||flipButton.GetComponent<Image>()==null||
+               flipButton.GetComponentInChildren<Text>(true)==null)
+                throw new InvalidOperationException("The shared monster view is missing an enhancement binding.");
+            foreach(var item in new[]{(hero,"Monster Hero Fade Top"),(hero,"Monster Hero Fade Bottom"),
+                                      ((RectTransform)detail.transform,"Monster Element Icon"),((RectTransform)flipButton.transform,"Monster Flip Icon"),
+                                      ((RectTransform)flipButton.transform,"Monster Flip Backing")})
+            {
+                var child=item.Item1.Find(item.Item2);
+                if(child!=null&&child.GetComponent<Image>()==null)throw new InvalidOperationException("The authored monster view image is invalid: "+item.Item2);
+            }
+            if(validateOnly)return;
+
+            var shade=hero.Find("Monster Identity Shade");
+            if(shade is RectTransform shadeRect)CommerceUi.Region(shadeRect,.03f,.70f,.97f,.99f);
+            if(shade!=null)shade.gameObject.SetActive(false);
+            AuthorFade(hero,"Monster Hero Fade Top",fade,.66f,1f,true);
+            AuthorFade(hero,"Monster Hero Fade Bottom",fade,0f,.20f,false);
+            title.alignment=metadata.alignment=TextAnchor.MiddleCenter;
+            title.color=metadata.color=Color.white;
+            AuthorIdentityShadow(title);AuthorIdentityShadow(metadata);
+            var iconTransform=detail.transform.Find("Monster Element Icon");
+            var elementIcon=iconTransform!=null?iconTransform.GetComponent<Image>():
+                CommerceUi.Art("Monster Element Icon",detail.transform,elements[0],.04f,.80f,.16f,.92f);
+            elementIcon.preserveAspect=true;elementIcon.raycastTarget=false;elementIcon.gameObject.SetActive(false);
+            iconProperty.objectReferenceValue=elementIcon;iconsProperty.arraySize=elements.Length;
+            for(int i=0;i<elements.Length;i++)iconsProperty.GetArrayElementAtIndex(i).objectReferenceValue=elements[i];
+
+            GameCloseButtonGraphic.Author(close);
+            foreach(Transform child in flipButton.transform)
+                if(child.name!="Label"&&child.name!="Monster Flip Icon"&&child.name!="Monster Flip Backing")child.gameObject.SetActive(false);
+            flipButton.GetComponentInChildren<Text>(true).enabled=false;
+            var hit=flipButton.GetComponent<Image>();hit.sprite=hit.overrideSprite=null;hit.color=Color.clear;hit.raycastTarget=true;
+            var backingTransform=flipButton.transform.Find("Monster Flip Backing");
+            var backing=backingTransform!=null?backingTransform.GetComponent<Image>():
+                CommerceUi.Art("Monster Flip Backing",flipButton.transform,theme.Circle,.05f,.05f,.95f,.95f);
+            backing.sprite=theme.Circle;backing.color=CommerceUi.Ink;backing.preserveAspect=true;backing.raycastTarget=false;
+            backing.enabled=true;backing.gameObject.SetActive(true);CommerceUi.Region(backing.rectTransform,.05f,.05f,.95f,.95f);
+            backing.transform.SetAsFirstSibling();
+            var artTransform=flipButton.transform.Find("Monster Flip Icon");
+            var art=artTransform!=null?artTransform.GetComponent<Image>():
+                CommerceUi.Art("Monster Flip Icon",flipButton.transform,flip,.15f,.15f,.85f,.85f);
+            art.sprite=flip;art.color=Color.white;art.preserveAspect=true;art.raycastTarget=false;art.enabled=true;art.gameObject.SetActive(true);
+            CommerceUi.Region(art.rectTransform,.10f,.10f,.90f,.90f);art.transform.SetAsLastSibling();
+            flipButton.targetGraphic=art;flipButton.transition=Selectable.Transition.ColorTint;
+            var colors=flipButton.colors;colors.normalColor=Color.white;colors.highlightedColor=colors.selectedColor=new Color(1f,.92f,.72f);
+            colors.pressedColor=new Color(.72f,.65f,.48f);colors.disabledColor=new Color(.65f,.65f,.65f,.45f);flipButton.colors=colors;
+            title.transform.SetAsLastSibling();metadata.transform.SetAsLastSibling();elementIcon.transform.SetAsLastSibling();
+            flipButton.transform.SetAsLastSibling();close.transform.SetAsLastSibling();
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void AuthorFade(RectTransform hero,string name,Sprite sprite,float bottom,float top,bool invert)
+        {
+            var child=hero.Find(name);
+            var image=child!=null?child.GetComponent<Image>():CommerceUi.Art(name,hero,sprite,0,bottom,1,top);
+            image.sprite=sprite;image.color=Color.white;image.preserveAspect=false;image.raycastTarget=false;image.enabled=true;
+            image.gameObject.SetActive(true);CommerceUi.Region(image.rectTransform,0,bottom,1,top);
+            image.rectTransform.localRotation=Quaternion.Euler(0,0,invert?180f:0f);image.transform.SetAsLastSibling();
+        }
+
+        private static void AuthorIdentityShadow(Text text)
+        {
+            var shadow=text.GetComponent<Shadow>()??text.gameObject.AddComponent<Shadow>();
+            shadow.effectColor=new Color(.01f,.02f,.03f,.9f);shadow.effectDistance=new Vector2(1f,-2f);
         }
 
         private static void StyleApprovedDetail(SerializedObject data,bool validateOnly)

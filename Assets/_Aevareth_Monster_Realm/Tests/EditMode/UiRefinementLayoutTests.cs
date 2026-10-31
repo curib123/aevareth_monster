@@ -71,7 +71,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(first.Overlaps(scroll.viewport.rect),Is.True);
         }
         [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
-        public void MonsterIdentityFitsItsReadableHeaderWithoutOverlap(int width,int height)
+        public void MonsterIdentityFitsItsCenteredHeaderWithoutOverlap(int width,int height)
         {
             Home(width,height);var codex=Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(),"_codexView");
             codex.OpenDetail(Session(),"leafkit","leafkit",null);codex.ApplyLayout();Canvas.ForceUpdateCanvases();
@@ -87,6 +87,17 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(bounds.yMax,Is.LessThanOrEqualTo(shade.rect.yMax+2));
             }
             Assert.That(title.Overlaps(metadata),Is.False);
+            var frame=codex.Frame;
+            var titleInFrame=RelativeRect(frame,Read<Text>(codex,"_detailTitle").rectTransform);
+            var metadataInFrame=RelativeRect(frame,Read<Text>(codex,"_detailElement").rectTransform);
+            var elementInFrame=RelativeRect(frame,Read<Image>(codex,"_monsterElementIcon").rectTransform);
+            var closeInFrame=RelativeRect(frame,(RectTransform)Read<Button>(codex,"_detailBack").transform);
+            Assert.That(titleInFrame.center.x,Is.EqualTo(frame.rect.center.x).Within(2),"The monster name is centered.");
+            Assert.That(metadataInFrame.center.x,Is.EqualTo(frame.rect.center.x).Within(2),"The monster level is centered.");
+            Assert.That(titleInFrame.Overlaps(elementInFrame)||metadataInFrame.Overlaps(elementInFrame),Is.False,"The element icon must not cover the identity.");
+            Assert.That(titleInFrame.Overlaps(closeInFrame)||metadataInFrame.Overlaps(closeInFrame),Is.False,"The close control must not cover the identity.");
+            var overview=RelativeRect(frame,(RectTransform)Read<ScrollRect>(codex,"_detailScroll").transform);
+            Assert.That(overview.width,Is.GreaterThanOrEqualTo(frame.rect.width-66),"Overview uses the available portrait width.");
         }
         [TestCase(360,640)][TestCase(1080,2400)]
         public void MonsterGrowthControlsRemainInsideThePortraitFrame(int width,int height)

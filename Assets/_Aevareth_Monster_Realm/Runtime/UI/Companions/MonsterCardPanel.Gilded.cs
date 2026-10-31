@@ -39,6 +39,9 @@ namespace Aevareth.UI
             {
                 _sigil.gameObject.SetActive(false);
                 _sigilGlyph.gameObject.SetActive(false);
+                _elementGlyph.gameObject.SetActive(_gildedDiscovered && _elementGlyph.sprite != null);
+                _elementGlyph.color=Color.white;
+                Region(_elementGlyph.rectTransform,.61f,.68f,.71f,.94f);
                 Region(_name.rectTransform, .055f, .64f, .59f, .93f);
                 Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
                 Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
@@ -65,6 +68,9 @@ namespace Aevareth.UI
             if (_commerceCodexGrid)
             {
                 _sigil.gameObject.SetActive(false);_sigilGlyph.gameObject.SetActive(false);
+                _elementGlyph.gameObject.SetActive(_gildedDiscovered && _elementGlyph.sprite != null);
+                _elementGlyph.color=Color.white;
+                Region(_elementGlyph.rectTransform,.05f,.76f,.22f,.94f);
                 if(_gildedUnknownSigil!=null)_gildedUnknownSigil.gameObject.SetActive(false);
                 _elementLabel.gameObject.SetActive(false);_condition.gameObject.SetActive(false);
                 _name.alignment=TextAnchor.MiddleCenter;Region(_name.rectTransform,.05f,.075f,.95f,.235f);
