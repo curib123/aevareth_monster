@@ -191,11 +191,14 @@ namespace Aevareth.UI
             _showSkills = skills;
             _growthGroup.SetActive(!skills); _skillGroup.SetActive(skills);
             _equipment.gameObject.SetActive(skills); _filters.gameObject.SetActive(skills);
-            _growthTab.GetComponent<Image>().color = skills ? Muted : Gold;
-            _skillsTab.GetComponent<Image>().color = skills ? Gold : Muted;
-            AevarethUiSkin.ApplyTab(_growthTab, !skills);
-            AevarethUiSkin.ApplyTab(_skillsTab, skills);
             if (_commercePresentation) ApplyCommerceTraining();
+            else
+            {
+                _growthTab.GetComponent<Image>().color = skills ? Muted : Gold;
+                _skillsTab.GetComponent<Image>().color = skills ? Gold : Muted;
+                AevarethUiSkin.ApplyTab(_growthTab, !skills);
+                AevarethUiSkin.ApplyTab(_skillsTab, skills);
+            }
             ApplyLayout(); _scroll.StopMovement(); _scroll.verticalNormalizedPosition = 1f;
             ConfigureNavigation();
             if (skills) SetStatus(_commercePresentation ? "" : "Learn any unlocked move, then choose a slot to equip it. Browsing never changes training.", false);

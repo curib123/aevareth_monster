@@ -310,9 +310,14 @@ namespace Aevareth.UI
 
         private static void ApplyCardFrame(Button button, string frameId, AevarethUiTheme theme)
         {
-            if (button.TryGetComponent<Image>(out var border)) ApplySurface(border, theme, "card");
-            if (button.targetGraphic is Image face) { ApplySurface(face, theme, "card"); face.enabled = true; }
-            ClearInterior(button.transform, button.targetGraphic);
+            // Base surfaces and interiors belong to the authored row. State refreshes
+            // update only the state frame, so Inspector styling survives in Play Mode.
+            if (!Application.isPlaying)
+            {
+                if (button.TryGetComponent<Image>(out var border)) ApplySurface(border, theme, "card");
+                if (button.targetGraphic is Image face) { ApplySurface(face, theme, "card"); face.enabled = true; }
+                ClearInterior(button.transform, button.targetGraphic);
+            }
             Image frame = Decoration(button.transform, "Aevareth State Frame", theme.FindSprite(frameId));
             if (frame == null) return;
             Place(frame.rectTransform, Vector2.zero, Vector2.one);

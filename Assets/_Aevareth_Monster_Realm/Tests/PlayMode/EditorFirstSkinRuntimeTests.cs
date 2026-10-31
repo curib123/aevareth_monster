@@ -10,6 +10,37 @@ namespace Aevareth.Tests.PlayMode
     public sealed class EditorFirstSkinRuntimeTests
     {
         [UnityTest]
+        public IEnumerator CollectionStatePreservesAuthoredCardAndUpdatesItsStateFrame()
+        {
+            var root=new GameObject("Collection card",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            var interiorObject=new GameObject("Face",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            interiorObject.transform.SetParent(root.transform,false);
+            var frameObject=new GameObject("Aevareth State Frame",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            frameObject.transform.SetParent(root.transform,false);
+            var button=root.GetComponent<Button>();var image=root.GetComponent<Image>();var interior=interiorObject.GetComponent<Image>();
+            var frame=frameObject.GetComponent<Image>();var theme=AevarethUiRuntime.ResolveTheme();
+            try
+            {
+                Assert.That(theme,Is.Not.Null);
+                image.sprite=theme.FindSprite("brand_emblem");Assert.That(image.sprite,Is.Not.Null);
+                var original=image.sprite;image.color=Color.magenta;image.type=Image.Type.Simple;image.pixelsPerUnitMultiplier=3f;
+                interior.color=Color.cyan;interior.enabled=true;button.targetGraphic=image;
+                button.navigation=new Navigation{mode=Navigation.Mode.None};int clicks=0;button.onClick.AddListener(()=>clicks++);
+                AevarethUiSkin.ApplyCollectionState(button,"Grass",false,false,true,theme);
+                Assert.That(frame.sprite,Is.SameAs(theme.FindSprite("frame_common")));
+                AevarethUiSkin.ApplyCollectionState(button,"Grass",true,false,false,theme);
+                Assert.That(frame.sprite,Is.SameAs(theme.FindSprite("frame_selected")));
+                Assert.That(image.sprite,Is.SameAs(original));Assert.That(image.color,Is.EqualTo(Color.magenta));
+                Assert.That(image.type,Is.EqualTo(Image.Type.Simple));Assert.That(image.pixelsPerUnitMultiplier,Is.EqualTo(3f));
+                Assert.That(interior.enabled,Is.True);Assert.That(interior.color,Is.EqualTo(Color.cyan));
+                Assert.That(button.targetGraphic,Is.SameAs(image));Assert.That(button.navigation.mode,Is.EqualTo(Navigation.Mode.None));
+                button.onClick.Invoke();Assert.That(clicks,Is.EqualTo(1));
+                yield return null;
+            }
+            finally { Object.Destroy(root); }
+        }
+
+        [UnityTest]
         public IEnumerator StaticSkinDoesNotOverwriteRuntimeTuningAndDynamicDecorationOffsetsOnlyOnce()
         {
             var host=new GameObject("Isolated skin runtime boundary",typeof(RectTransform));

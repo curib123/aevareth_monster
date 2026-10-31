@@ -63,6 +63,31 @@ namespace Aevareth.Tests.EditMode
             finally{Object.DestroyImmediate(root);}
         }
         [Test]
+        public void SwitchingCommerceTrainingTabsPreservesAuthoredImageTints()
+        {
+            var root=new GameObject("Training tab preservation test",typeof(RectTransform));
+            try
+            {
+                var view=CompanionTrainingBuilder.Build((RectTransform)root.transform);
+                var type=typeof(CompanionTrainingView);var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                type.GetField("_commercePresentation",flags).SetValue(view,true);
+                // Layout is tested elsewhere; isolate the tab-state refresh here.
+                type.GetField("_panel",flags).SetValue(view,null);
+                var theme=CommerceUiTheme.Load();Assert.NotNull(theme);
+                type.GetField("_commerceSelectedTab",flags).SetValue(view,theme.Primary);
+                type.GetField("_commerceIdleTab",flags).SetValue(view,theme.Paper);
+                var growth=(Button)Field(view,"_growthTab");var skills=(Button)Field(view,"_skillsTab");
+                growth.image.color=Color.magenta;skills.image.color=Color.cyan;
+                var show=type.GetMethod("ShowTab",flags);show.Invoke(view,new object[]{true});
+                Assert.AreSame(theme.Paper,growth.image.sprite);Assert.AreSame(theme.Primary,skills.image.sprite);
+                Assert.AreEqual(Color.magenta,growth.image.color);Assert.AreEqual(Color.cyan,skills.image.color);
+                show.Invoke(view,new object[]{false});
+                Assert.AreSame(theme.Primary,growth.image.sprite);Assert.AreSame(theme.Paper,skills.image.sprite);
+                Assert.AreEqual(Color.magenta,growth.image.color);Assert.AreEqual(Color.cyan,skills.image.color);
+            }
+            finally{Object.DestroyImmediate(root);}
+        }
+        [Test]
         public void AuthoredInventoryTemplatesAreBoundAndAuthoringIsIdempotent()
         {
             var root=new GameObject("Commerce authoring test",typeof(RectTransform));
