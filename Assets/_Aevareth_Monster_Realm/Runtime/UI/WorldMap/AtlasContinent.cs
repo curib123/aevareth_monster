@@ -13,6 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private Color _revealedColor = Color.white;
 
         public MapDefinition Map => _map;
+        public Sprite Artwork => _artwork != null ? _artwork.sprite : null;
 
         public void SetUnlocked(bool unlocked) => SetUnlockProgress(unlocked ? 1f : 0f);
 

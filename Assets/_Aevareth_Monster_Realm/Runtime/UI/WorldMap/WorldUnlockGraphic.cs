@@ -21,6 +21,9 @@ namespace Aevareth.UI
             Vector2 center=rectTransform.rect.center;
             float rotation=_still?0:_clock*.24f;
             Color gold=new Color(1,.83f,.43f,.85f);
+            Color halo=color;
+            halo.a=(_still?.20f:(.12f+.08f*Mathf.Sin(_clock*1.4f)))*(.35f+.65f*_light);
+            Ring(mesh,center,322,5,0,halo);
             Ring(mesh,center,250,4,0,gold);
             Ring(mesh,center,267,3,rotation,gold);
             Ring(mesh,center,288,1.5f,-rotation,color);
@@ -39,7 +42,7 @@ namespace Aevareth.UI
                 float angle=i*2.399963f;
                 Vector2 point=center+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*(240+t*190);
                 Color tint=Color.Lerp(gold,color,(i%3)/2f);
-                tint.a=(1-t)*Mathf.Sin(Mathf.PI*Mathf.Clamp01(_light+.1f))*.8f;
+                tint.a=Mathf.Sin(Mathf.PI*t)*(.22f+.48f*_light);
                 float size=2.5f+(i%3);
                 Quad(mesh,point+Vector2.up*size,point+Vector2.right*size,point-Vector2.up*size,point-Vector2.right*size,tint);
             }

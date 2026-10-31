@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.TestTools;
 
@@ -184,11 +185,17 @@ namespace Aevareth.Tests.PlayMode
             PlayerPrefs.SetInt(motion,0);
             yield return PrepareLiveWorldUnlock();
             var reveal=SceneComponent<WorldUnlockReveal>();
+            var island=FindComponent<Image>("Unlock Continent Artwork");
+            var target=WorldMaps().Single(map=>map.Id=="tideglass-coast");
+            var atlasIsland=Resources.FindObjectsOfTypeAll<AtlasContinent>().Single(c=>c.gameObject.scene==SceneManager.GetActiveScene()&&c.Map==target);
+            Assert.That(island.enabled,Is.True);
+            Assert.That(island.sprite,Is.SameAs(atlasIsland.Artwork),"The reveal must use the selected continent's actual Atlas artwork.");
             var course=SceneComponent<PlatformerAdventureView>();
             Vector3 camera=course.CourseCamera.transform.position;
             Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
             yield return WaitFor(()=>reveal.Progress>.6f,"The seal must give way to the illuminated realm.");
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
+            Assert.That(island.color,Is.EqualTo(Color.white));
             Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.001f),
                 "The player must remain still throughout the reveal.");
             yield return CaptureAtlasIfRequested("unlock-illuminated");
@@ -295,6 +302,12 @@ namespace Aevareth.Tests.PlayMode
             yield return PrepareLiveWorldUnlock();
             WorldUnlockReveal reveal=SceneComponent<WorldUnlockReveal>();
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
+            var island=FindComponent<Image>("Unlock Continent Artwork");
+            Assert.That(island.color,Is.EqualTo(Color.white));
+            Assert.That(reveal.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1f),"Reduced motion must not fade the screen.");
+            Vector3 scale=island.rectTransform.localScale;
+            yield return new WaitForSecondsRealtime(.25f);
+            Assert.That(island.rectTransform.localScale,Is.EqualTo(scale),"Reduced motion must keep the artwork still.");
             Assert.That(reveal.GetComponent<AudioSource>().isPlaying,Is.False);
             yield return CaptureAtlasIfRequested("unlock-reduced-motion");
             yield return WaitFor(()=>!reveal.IsOpen,"The reveal must finish on its own without blocking the adventure.");
@@ -314,6 +327,8 @@ namespace Aevareth.Tests.PlayMode
             MoveFixtureToNode(map,guardian);
             yield return ReloadExploration();
             screen=CurrentMapScreen();
+            // The loaded course can settle on a neighbouring checkpoint before this fixture runs.
+            MoveFixtureToNode(map,guardian);
             Assert.That(session.VisitNode(map,guardian.Id,0),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
             Assert.That(session.ResolveEncounter(true,false),Is.True,session.LastError);
             Assert.That(session.PendingWorldUnlock(WorldMaps()),Is.Not.Null);

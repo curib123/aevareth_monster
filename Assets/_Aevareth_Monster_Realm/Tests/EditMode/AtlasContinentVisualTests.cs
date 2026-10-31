@@ -1,7 +1,10 @@
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
+using System.Linq;
+using System.Reflection;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +12,77 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class AtlasContinentVisualTests
     {
+        [Test]
+        public void EveryAtlasWorldProvidesItsOwnArtworkToTheReveal()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                var continents = view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
+                Assert.That(continents.Length, Is.EqualTo(10));
+                view.Open(null, new WorldSession(), continents[0].Map, continents[0].Map, null);
+                var lookup = typeof(WorldSelectionView).GetMethod("GetContinentArtwork", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(lookup, Is.Not.Null);
+                foreach (var continent in continents)
+                {
+                    Assert.That(continent.Map, Is.Not.Null);
+                    var expected = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/Worlds/Atlas/Continents/" + continent.Map.Id + ".png");
+                    Assert.That(expected, Is.Not.Null, continent.Map.Id);
+                    Assert.That(lookup.Invoke(view, new object[] { continent.Map }), Is.SameAs(expected), continent.Map.Id);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        public void SavedUnlockRevealAnimatesTheSelectedAtlasContinent(string worldId)
+        {
+            ValidationSession.RequireSafeStorage();
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            string key = AevarethUiPreferences.ReducedMotionKey;
+            bool hadPreference = PlayerPrefs.HasKey(key);
+            int previous = PlayerPrefs.GetInt(key);
+            try
+            {
+                PlayerPrefs.SetInt(key, 0);
+                var reveal = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldUnlockReveal>(true)).Single();
+                var fields = new SerializedObject(reveal);
+                var imageField = fields.FindProperty("_continent");
+                Assert.That(imageField, Is.Not.Null, "The saved reveal needs its own authored continent artwork socket.");
+                var image = imageField.objectReferenceValue as Image;
+                Assert.That(image, Is.Not.Null, "The reveal socket must be bound in the saved scene.");
+                var fadeField = fields.FindProperty("_fade");
+                Assert.That(fadeField, Is.Not.Null, "The reveal needs an authored transition fade.");
+                var fade = fadeField.objectReferenceValue as CanvasGroup;
+                Assert.That(fade, Is.Not.Null);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worldId + ".asset");
+                var art = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/Worlds/Atlas/Continents/" + worldId + ".png");
+                Assert.That(map, Is.Not.Null);
+                Assert.That(art, Is.Not.Null);
+                typeof(WorldUnlockReveal).GetMethod("Begin").Invoke(reveal,
+                    new object[] { map, null, (System.Action<bool>)(_ => { }), null, art });
+                Assert.That(image.sprite, Is.SameAs(art));
+                Assert.That(image.color, Is.EqualTo(Color.black), "The selected continent begins as a silhouette.");
+                Assert.That(fade.alpha, Is.EqualTo(0f), "The reveal eases in from the course.");
+                var frame = typeof(WorldUnlockReveal).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic);
+                frame.Invoke(reveal, new object[] { 1.4f });
+                Assert.That(image.color.r, Is.InRange(.01f, .99f), "The silhouette gradually gains color.");
+                frame.Invoke(reveal, new object[] { 2.5f });
+                Assert.That(image.color, Is.EqualTo(Color.white), "The same illustrated continent is fully revealed.");
+                Assert.That(fade.alpha, Is.EqualTo(1f));
+                frame.Invoke(reveal, new object[] { 5f });
+                Assert.That(fade.alpha, Is.EqualTo(0f), "The reveal eases out before returning control.");
+                reveal.Interrupt();
+            }
+            finally
+            {
+                if (hadPreference) PlayerPrefs.SetInt(key, previous); else PlayerPrefs.DeleteKey(key);
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
         [Test]
         public void SealedArtworkConcealsColorAndRevealRestoresIt()
         {

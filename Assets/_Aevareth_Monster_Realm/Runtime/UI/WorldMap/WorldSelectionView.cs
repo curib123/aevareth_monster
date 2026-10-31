@@ -325,6 +325,12 @@ namespace Aevareth.UI
             foreach (var continent in _continents)
                 if (continent != null && continent.Map == map) continent.SetUnlockProgress(progress);
         }
+        internal Sprite GetContinentArtwork(MapDefinition map)
+        {
+            foreach (var continent in _continents)
+                if (continent != null && continent.Map == map) return continent.Artwork;
+            return null;
+        }
         private string LockedReason(MapDefinition map)
         {
             if (_session != null) return _session.GetWorldLockedReason(map);

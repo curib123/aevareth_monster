@@ -41,7 +41,8 @@ namespace Aevareth.UI
             try
             {
                 _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock,
-                    progress => _worldSelection.SetContinentUnlockProgress(target, progress));
+                    progress => _worldSelection.SetContinentUnlockProgress(target, progress),
+                    _worldSelection.GetContinentArtwork(target));
             }
             catch
             {

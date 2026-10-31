@@ -1,14 +1,63 @@
+using System;
+using System.Linq;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
 using static Aevareth.Editor.WorldSelectionBuilder;
 
 namespace Aevareth.Editor
 {
-    internal static class WorldUnlockBuilder
+    public static class WorldUnlockBuilder
     {
+        private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const string ContinentName = "Unlock Continent Artwork";
+
+        [MenuItem("Tools/Aevareth/Story/Enhance World Unlock Reveal")]
+        public static void EnhanceExistingReveal()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var reveal = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldUnlockReveal>(true)).Single();
+                var fields = new SerializedObject(reveal);
+                var composition = fields.FindProperty("_composition").objectReferenceValue as RectTransform;
+                var scrim = reveal.GetComponent<Image>();
+                if (composition == null || scrim == null || composition.Find("Unlock Terrain Mask") == null)
+                    throw new InvalidOperationException("The existing unlock composition, terrain and scrim are required.");
+                var existing = composition.Find(ContinentName);
+                var image = existing != null ? existing.GetComponent<Image>() : CreateContinentArtwork(composition);
+                if (image == null) throw new InvalidOperationException("The existing continent socket needs an Image.");
+                var fade = reveal.GetComponent<CanvasGroup>();
+                if (fade == null) fade = reveal.gameObject.AddComponent<CanvasGroup>();
+                image.transform.SetSiblingIndex(composition.Find("Unlock Terrain Mask").GetSiblingIndex() + 1);
+                Set(fields, "_continent", image);
+                Set(fields, "_scrim", scrim);
+                Set(fields, "_fade", fade);
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The unlock reveal could not be saved.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static Image CreateContinentArtwork(RectTransform composition)
+        {
+            RectTransform rect = CreateRect(ContinentName, composition);
+            AdventureUiBuilder.Place(rect, 450, 550, 720, 520);
+            var image = rect.gameObject.AddComponent<Image>();
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            image.enabled = false;
+            return image;
+        }
+
         internal static WorldUnlockReveal Build(RectTransform parent)
         {
             RectTransform root=CreateRect("World Unlock Reveal",parent);
@@ -16,6 +65,7 @@ namespace Aevareth.Editor
             Image scrim=root.gameObject.AddComponent<Image>();
             scrim.color=new Color(.008f,.025f,.065f,.85f);
             scrim.raycastTarget=true;
+            CanvasGroup fade=root.gameObject.AddComponent<CanvasGroup>();
             var reveal=root.gameObject.AddComponent<WorldUnlockReveal>();
             RectTransform composition=CreateRect("Unlock Composition",root);
             composition.anchorMin=composition.anchorMax=composition.pivot=new Vector2(.5f,.5f);
@@ -35,6 +85,7 @@ namespace Aevareth.Editor
             Stretch(terrainRect);
             RawImage terrain=terrainRect.gameObject.AddComponent<RawImage>();
             terrain.raycastTarget=false;
+            Image continent=CreateContinentArtwork(composition);
             Text title=Label("Unlocked Realm Name",composition,"A new horizon",450,232,860,70,44,gold,true);
             Label("Unlock Invitation",composition,"Your journey continues. Return to explore at your own pace.",450,172,840,47,23,new Color(.8f,.91f,1));
             Button skip=Button("WorldUnlockSkipButton",composition,"CONTINUE  /  SKIP",450,100,500,76,true);
@@ -48,6 +99,8 @@ namespace Aevareth.Editor
             audio.spatialBlend=0;
             var fields=new SerializedObject(reveal);
             Set(fields,"_skip",skip); Set(fields,"_composition",composition); Set(fields,"_terrain",terrain);
+            Set(fields,"_continent",continent); Set(fields,"_scrim",scrim);
+            Set(fields,"_fade",fade);
             Set(fields,"_title",title); Set(fields,"_phase",phase); Set(fields,"_runes",graphic); Set(fields,"_audio",audio);
             Set(fields,"_chime",AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav"));
             fields.ApplyModifiedPropertiesWithoutUndo();
