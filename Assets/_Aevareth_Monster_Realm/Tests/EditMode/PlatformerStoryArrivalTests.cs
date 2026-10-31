@@ -185,6 +185,33 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void LaterMainStoryStopCannotChangeCheckpointBeforeTheEarlierActivity()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm";
+            var catalog = RealmAdventureCatalog.Load();
+            var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
+            var later = catalog.FindActivity(chapter.MainActivityIds[1]);
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "/Data/Adventure/Monsters" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                map.Id = chapter.MapId;
+                var arrival = new MapNodeDefinition { Id = "arrival" };
+                var skipped = new MapNodeDefinition { Id = later.NodeId, AdventureId = later.Id };
+                map.Nodes = new[] { arrival, skipped };
+                var session = new WorldSession();
+                Assert.That(session.TryInitializeAdventure(catalog, CommerceCatalog.Load(), "leafkit", monsters), Is.True, session.LastError);
+                session.SelectMap(map);
+                Assert.That(session.CanReachPlatformerLocation(map, skipped, out var reason), Is.False);
+                Assert.That(reason, Does.Contain("first"));
+                Assert.That(session.TryBeginPlatformerTravel(map, skipped.Id), Is.False);
+                Assert.That(session.GetCurrentNode(map), Is.SameAs(arrival));
+            }
+            finally { Object.DestroyImmediate(map); }
+        }
+
+        [Test]
         public void PhysicalArrivalDoesNotRequireAnObsoleteMapEdge()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

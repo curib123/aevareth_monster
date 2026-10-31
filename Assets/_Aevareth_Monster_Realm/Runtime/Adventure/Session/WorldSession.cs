@@ -520,12 +520,16 @@ namespace Aevareth.Adventure
         private bool CanTravelTo(MapDefinition map, MapNodeDefinition node, bool requireMapEdge, out string reason)
         {
             ValidateNode(map, node);
+            string orderReason = !requireMapEdge && Progress.HasStoryFlag(AdventureFlags.Initialized) && !PostgameRules.IsLegacy(Progress)
+                ? MainActivityOrderReason(GetAdventureActivity(map, node)) : string.Empty;
             if (!IsWorldUnlocked(map))
                 reason = GetWorldLockedReason(map);
             else if (IsTravelling)
                 reason = "Wait until your companion reaches the current destination.";
             else if (Encounter != null || HasPendingBattle)
                 reason = "Finish or cancel the current encounter before travelling.";
+            else if (!string.IsNullOrEmpty(orderReason))
+                reason = orderReason;
             else if (!Progress.HasCompleted(map.Id, node.Id) && !IsUnlocked(map, node))
                 reason = GetLockedReason(map, node);
             else

@@ -18,6 +18,17 @@ namespace Aevareth.Adventure
                         if(!IsAdventureComplete(id))return AdventureCatalog.FindActivity(id);
             return null;
         }
+        private string MainActivityOrderReason(AdventureActivity activity)
+        {
+            if (activity == null || IsAdventureComplete(activity.Id)) return string.Empty;
+            var first = FirstUnfinishedMainActivity(activity.MapId);
+            if (first == null || first.Id == activity.Id) return string.Empty;
+            foreach (var chapter in AdventureCatalog?.Chapters ?? Array.Empty<RealmChapter>())
+                if (chapter != null && chapter.MapId == activity.MapId &&
+                    Array.IndexOf(chapter.MainActivityIds ?? Array.Empty<string>(), activity.Id) >= 0)
+                    return "Continue " + first.Title + " first.";
+            return string.Empty;
+        }
         private bool HasCompletedWorldStory(string mapId)
         {
             // Existing victories remain valid for saves predating the expanded chapters.
@@ -63,11 +74,8 @@ namespace Aevareth.Adventure
             if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
             if(activity.Kind==AdventureKind.Epilogue)return CanBeginEpilogue(AdventureCatalog)?string.Empty:"Unite all ten guardians and finish the Lanterns story before the Home epilogue.";
             if(activity.Postgame&&!PostgameUnlocked)return "Finish the Concord Home epilogue first.";
-            var first=FirstUnfinishedMainActivity(activity.MapId);
-            if(first!=null&&first.Id!=activity.Id)
-                foreach(var chapter in AdventureCatalog?.Chapters??Array.Empty<RealmChapter>())
-                    if(chapter!=null&&chapter.MapId==activity.MapId&&Array.IndexOf(chapter.MainActivityIds??Array.Empty<string>(),activity.Id)>=0)
-                        return "Continue "+first.Title+" first.";
+            string orderReason = MainActivityOrderReason(activity);
+            if (orderReason.Length > 0) return orderReason;
             if(!PostgameRules.HasFlags(Progress,activity.RequiredFlags))return "Follow the earlier clues in this investigation first.";
             if(Progress.CurrentMapId!=activity.MapId||Progress.GetCurrentNodeId(activity.MapId)!=activity.NodeId)return "Explore this location before resolving its discovery.";
             if(_adventureMaps.TryGetValue(activity.MapId,out var map))
