@@ -1,7 +1,10 @@
+using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -59,6 +62,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_canvas.GetComponentsInChildren<Button>(true).Any(button=>button.name=="Realm Rest Button"),Is.False);
             Assert.That(_canvas.GetComponentsInChildren<MonsterRestCollection>(true),Has.Length.EqualTo(1));
             Assert.That(Find("Realm Journal Button").GetComponent<Button>().targetGraphic.raycastTarget,Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(36)]
+        [TestCase(72)]
+        public void HomeHealthPanelShowsTheActiveMonstersActualHealth(int hp)
+        {
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-home-hp-" + System.Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                File.WriteAllText(path, "{\"version\":11,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]}");
+                var session = new WorldSession(path);
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                Assert.That(monster, Is.Not.Null);
+                var hub = _canvas.GetComponent<HomeHubScreen>();
+                hub.RefreshParty(session, monster);
+                var bar = Find("Home HP Fill")?.GetComponent<Image>();
+                Assert.That(bar, Is.Not.Null, "The saved Home panel must contain its authored health bar.");
+                Assert.That(bar.gameObject.activeInHierarchy, Is.True);
+                Assert.That(bar.type, Is.EqualTo(Image.Type.Filled));
+                int maximum = session.Progress.GetMonsterStats(monster).MaxHp;
+                Assert.That(bar.fillAmount, Is.EqualTo(session.Progress.GetMonsterHp(monster) / (float)maximum).Within(.001f));
+                var label = Find("Gilded Hero Health").GetComponent<Text>();
+                Assert.That(label.text, Is.EqualTo(session.Progress.GetMonsterHp(monster) + "/" + maximum + " HP"));
+                Assert.That(Find("Companion Nameplate").GetComponent<Button>().onClick.GetPersistentEventCount(), Is.GreaterThan(0));
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
         }
 
         private Transform Find(string name) => _canvas.GetComponentsInChildren<Transform>(true).FirstOrDefault(item => item.name == name);

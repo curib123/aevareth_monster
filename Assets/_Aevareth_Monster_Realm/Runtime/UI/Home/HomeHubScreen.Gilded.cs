@@ -21,18 +21,6 @@ namespace Aevareth.UI
             _gildedLayout.SetReferencePlacement(_continueButton != null ? (RectTransform)_continueButton.transform : null,
                 new Rect(32, 1386, 877, 106));
             _gildedLayout.ApplyLayout(); ApplyHeroLayout();
-            if (_gildedLevel != null)
-            {
-                CommerceUi.Region(_gildedLevel.rectTransform, .22f, .10f, .38f, .48f);
-                _gildedLevel.fontSize = _gildedLevel.resizeTextMaxSize = 42;
-                _gildedLevel.resizeTextMinSize = 38;
-            }
-            if (_gildedHealth != null)
-            {
-                CommerceUi.Region(_gildedHealth.rectTransform, .39f, .10f, .69f, .48f);
-                _gildedHealth.fontSize = _gildedHealth.resizeTextMaxSize = 42;
-                _gildedHealth.resizeTextMinSize = 38;
-            }
             if(_collection!=null)
             {
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_collection);
