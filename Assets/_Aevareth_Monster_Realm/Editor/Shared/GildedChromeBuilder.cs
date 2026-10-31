@@ -44,7 +44,10 @@ namespace Aevareth.Editor
                 foreach (var glyph in button.GetComponentsInChildren<Image>(true).Where(i => i != image))
                 {
                     if (glyph.name.Contains("Action Icon"))
-                    { glyph.sprite = GildedArtBuilder.Sprite(button.name.Contains("Inventory") ? "BagIcon" : "SettingsIcon"); glyph.color = Color.white; }
+                    {
+                        if (button.name.Contains("Journal")) glyph.color = GildedArtBuilder.Ink;
+                        else { glyph.sprite = GildedArtBuilder.Sprite(button.name.Contains("Inventory") ? "BagIcon" : "SettingsIcon"); glyph.color = Color.white; }
+                    }
                 }
             }
             var frame = CreateImage("Gilded Header Border", header.transform, GildedArtBuilder.Sprite("HeaderBorder"));
@@ -100,8 +103,25 @@ namespace Aevareth.Editor
             fields.FindProperty("_worldMap").objectReferenceValue = world;
             if (world != null) fields.FindProperty("_ownsActions").boolValue = true;
             fields.ApplyModifiedPropertiesWithoutUndo(); navigation.SetActiveDestination(active);
+            IconOnly(navigation);
             var edge = CreateImage("Gilded Dock Border", dock, GildedArtBuilder.Sprite("DockBorder"));
             Stretch(edge.rectTransform); edge.type = Image.Type.Sliced; edge.fillCenter = false; edge.raycastTarget = false;edge.pixelsPerUnitMultiplier=3;
+        }
+
+        internal static void IconOnly(CelestialNavigation navigation)
+        {
+            var fields = new SerializedObject(navigation);
+            var labels = fields.FindProperty("_labels");
+            var icons = fields.FindProperty("_icons");
+            for (int i = 0; i < labels.arraySize; i++)
+                if (labels.GetArrayElementAtIndex(i).objectReferenceValue is Graphic label) label.enabled = false;
+            for (int i = 0; i < icons.arraySize; i++)
+            {
+                var icon = icons.GetArrayElementAtIndex(i).objectReferenceValue as Graphic;
+                if (icon == null || !(icon.transform.parent is RectTransform medallion))
+                    throw new InvalidOperationException("A gilded navigation icon or medallion is missing.");
+                SanctuaryUi.Region(medallion, .33f, .23f, .67f, .77f);
+            }
         }
     }
 }

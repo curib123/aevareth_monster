@@ -92,7 +92,9 @@ namespace Aevareth.Tests.EditMode
             foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button"})
                 Assert.That(view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name).gameObject.activeSelf,Is.False,name);
             var viewport=((ScrollRect)fields.FindProperty("_worldScroll").objectReferenceValue).GetComponent<RectTransform>();
-            var corners=new Vector3[4];header.GetWorldCorners(corners);float bottom=corners[0].y;
+            var corners=new Vector3[4];header.GetWorldCorners(corners);float bottom=corners[0].y,headerTop=corners[1].y;
+            ((RectTransform)view.transform).GetWorldCorners(corners);
+            Assert.That(corners[1].y-headerTop,Is.EqualTo((corners[1].y-corners[0].y)*24f/1672f).Within(.02f),"Keep a top margin inside the portrait frame.");
             viewport.GetWorldCorners(corners);Assert.That(corners[1].y,Is.EqualTo(bottom).Within(.01f));
             var title=((Text)fields.FindProperty("_title").objectReferenceValue).rectTransform;
             var status=((Text)fields.FindProperty("_status").objectReferenceValue).rectTransform;

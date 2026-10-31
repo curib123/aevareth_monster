@@ -79,6 +79,7 @@ namespace Aevareth.Editor
             }
             var icon = journal.GetComponentsInChildren<Image>(true).Single(image => image.name.Contains("Action Icon"));
             icon.sprite = Theme.FindSprite("nav_journal");
+            icon.color = GildedArtBuilder.Ink;
             Set(fields, "_journalButton", journal);
             fields.ApplyModifiedPropertiesWithoutUndo();
             var hostFields = new SerializedObject(host);

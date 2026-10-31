@@ -12,6 +12,9 @@ namespace Aevareth.Editor
 {
     public static partial class GildedSceneBuilder
     {
+        private const float AtlasHeaderTop = 24f;
+        private const float AtlasHeaderHeight = 152f;
+
         private static void UpgradeAtlas(Canvas canvas)
         {
             var owner=canvas.GetComponent<WorldMapScreen>();var view=Read<WorldSelectionView>(owner,"_worldSelection");
@@ -56,7 +59,8 @@ namespace Aevareth.Editor
             MakeMapDock(codex.LibraryRoot,owner,codex,2);UpgradeCodex(codex);
             var dock=MakeMapDock(controls.transform,owner,codex,1);Set(view,"_gildedDock",dock.transform);
             vf.Update();SanctuaryUi.Array(vf,"_gildedDestinations",dock.GetComponentsInChildren<Button>(true));vf.ApplyModifiedPropertiesWithoutUndo();
-            var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,0,941,152)));
+            var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,AtlasHeaderTop,941,AtlasHeaderHeight)));
+            var mapTop=new SerializedObject(view);mapTop.FindProperty("_atlasMapTop").floatValue=AtlasHeaderTop+AtlasHeaderHeight;mapTop.ApplyModifiedPropertiesWithoutUndo();
             Set(view,"_gildedLayout",layout);SimplifyAtlas(view);CelestialChromeBuilder.AuthorSceneJournal(canvas);view.ApplyLayout();
         }
 
@@ -108,6 +112,35 @@ namespace Aevareth.Editor
                 SimplifyAtlas(view);view.ApplyLayout();
                 EditorSceneManager.MarkSceneDirty(scene);
                 if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the simplified atlas.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Inset Atlas Header")]
+        public static void AuthorAtlasHeaderInset()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path=Root+"/Scenes/World Map/World Map.unity";
+            var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
+                var fields=new SerializedObject(view);
+                var header=fields.FindProperty("_gildedHeader").objectReferenceValue as RectTransform;
+                var layout=fields.FindProperty("_gildedLayout").objectReferenceValue as GildedLayout;
+                if(header==null||layout==null)throw new System.InvalidOperationException("The Atlas header and layout are required.");
+                var slots=new SerializedObject(layout).FindProperty("_targets");
+                if(!Enumerable.Range(0,slots.arraySize).Any(i=>slots.GetArrayElementAtIndex(i).objectReferenceValue==header))
+                    throw new System.InvalidOperationException("The Atlas header must be a layout target.");
+                fields.FindProperty("_atlasMapTop").floatValue=AtlasHeaderTop+AtlasHeaderHeight;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                layout.SetReferencePlacement(header,new Rect(0,AtlasHeaderTop,941,AtlasHeaderHeight));
+                EditorUtility.SetDirty(layout);
+                view.ApplyLayout();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the Atlas header inset.");
             }
             finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
