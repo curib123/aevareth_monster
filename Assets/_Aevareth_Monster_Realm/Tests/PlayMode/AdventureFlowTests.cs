@@ -1147,7 +1147,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(roleIcon.Role,Is.EqualTo(state.Skills[index].Role));
                 Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(state.Skills[index].Role.ToString()));
                 Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo(state.GetSkillUses(index)+" / "+state.Skills[index].MaxUses+" uses"));
-                Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Ready"));Assert.That(card.Icon.enabled,Is.True);
+                Assert.That(card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.False);Assert.That(card.Icon.enabled,Is.True);
             }
             int damage = state.PreviewSkillDamage(1);
             yield return Click(FindButton("BattleMoveButton1"));

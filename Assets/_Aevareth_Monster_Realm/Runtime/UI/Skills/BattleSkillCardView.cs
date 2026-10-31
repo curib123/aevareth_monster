@@ -29,10 +29,11 @@ namespace Aevareth.UI
         {
             bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
             var shared=SkillCardPanel.Attach(GetComponent<Button>());
-            if(!exists){shared.Show(null,null,0,"Unavailable",true,true);if(_rune!=null)_rune.enabled=false;return;}
+            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;return;}
             BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot),cooldown=battle.GetSkillCooldown(slot);
             string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":cooldown>0?"Cooldown · "+cooldown+" turns":"Ready";
-            shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true);
+            shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true,true);
+            shared.LayoutBattle();
             // Retain serialized legacy references for tooling, but use the same rune identity everywhere.
             if(_rune!=null){_rune.sprite=SkillArtworkView.Resolve(skill);_rune.enabled=false;}
             if(_name!=null)_name.text=skill.DisplayName;

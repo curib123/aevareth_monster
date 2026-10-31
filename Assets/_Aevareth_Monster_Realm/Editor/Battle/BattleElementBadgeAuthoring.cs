@@ -147,6 +147,61 @@ namespace Aevareth.Editor
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
+        [MenuItem("Tools/Aevareth/Project/Arrange Battle Skill Cards")]
+        public static void ArrangeBattleSkillCards()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
+                if(cards.Length!=4)throw new InvalidOperationException("The four existing battle skill cards are required.");
+                var panels=cards.Select(card=>card.GetComponent<SkillCardPanel>()).ToArray();
+                if(panels.Any(panel=>panel==null))throw new InvalidOperationException("A battle skill card is missing its panel.");
+                foreach(var panel in panels)
+                {
+                    var data=new SerializedObject(panel);
+                    foreach(string name in new[]{"_artwork","_title","_role","_effect","_uses","_state","_roleIcon"})
+                        if(data.FindProperty(name).objectReferenceValue==null)
+                            throw new InvalidOperationException("A battle skill card is missing "+name+": "+panel.name);
+                }
+                foreach(var panel in panels)
+                {
+                    var data=new SerializedObject(panel);
+                    var artwork=(SkillArtworkView)data.FindProperty("_artwork").objectReferenceValue;
+                    var title=(Text)data.FindProperty("_title").objectReferenceValue;
+                    var role=(Text)data.FindProperty("_role").objectReferenceValue;
+                    var effect=(Text)data.FindProperty("_effect").objectReferenceValue;
+                    var uses=(Text)data.FindProperty("_uses").objectReferenceValue;
+                    var state=(Text)data.FindProperty("_state").objectReferenceValue;
+                    var icon=(SkillRoleIcon)data.FindProperty("_roleIcon").objectReferenceValue;
+                    CommerceUi.Region((RectTransform)artwork.transform,.025f,.12f,.245f,.88f);
+                    CommerceUi.Region(title.rectTransform,.275f,.62f,.86f,.94f);
+                    CommerceUi.Region(uses.rectTransform,.275f,.34f,.86f,.62f);
+                    CommerceUi.Region(state.rectTransform,.275f,.08f,.86f,.34f);
+                    CommerceUi.Region(icon.rectTransform,.88f,.32f,.96f,.68f);
+                    foreach(var label in new[]{title,role,effect,uses,state})
+                    {
+                        label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;
+                        foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;
+                    }
+                    SetBattleFont(title,31);SetBattleFont(role,23);SetBattleFont(uses,26);SetBattleFont(state,22);
+                    role.gameObject.SetActive(false);state.gameObject.SetActive(false);effect.gameObject.SetActive(false);
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        private static void SetBattleFont(Text text,int size)
+        {
+            text.fontSize=text.resizeTextMaxSize=size;text.resizeTextMinSize=Mathf.Min(22,size);text.resizeTextForBestFit=true;
+        }
+
         private static void ValidateExisting(Transform parent, string name)
         {
             var existing = parent.Find(name);

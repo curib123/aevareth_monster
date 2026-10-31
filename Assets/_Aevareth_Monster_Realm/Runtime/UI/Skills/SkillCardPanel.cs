@@ -107,7 +107,7 @@ namespace Aevareth.UI
             _showLibraryLock=visible;_archiveValid=false;
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(visible&&_skillLocked&&_skill!=null);
         }
-        public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false)
+        public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false,bool authoredBattleLayout=false)
         {
             EnsureVisuals();
             if(_archiveValid){_role.gameObject.SetActive(true);SetFont(_effect,24);}
@@ -132,7 +132,7 @@ namespace Aevareth.UI
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
             if(_shell!=null)_shell.Element=skill!=null?skill.Element:MapElement.Grass;
             _state.color=depleted?_depletedStateColor:locked?_lockedStateColor:_availableStateColor;
-            _effect.gameObject.SetActive(!compact&&skill!=null);if(!compact&&TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=220;Layout(compact);
+            _effect.gameObject.SetActive(!compact&&skill!=null);if(!compact&&TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=220;if(!authoredBattleLayout)Layout(compact);
         }
         private void Layout(bool compact)
         {
@@ -145,6 +145,12 @@ namespace Aevareth.UI
             CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,compact?.10f:0,.98f,.30f);
             foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
+        }
+        /// <summary>Show the battle move's role at the right while retaining meaningful status messages.</summary>
+        public void LayoutBattle()
+        {
+            _role.gameObject.SetActive(false);
+            if(_state.text=="Ready")_state.gameObject.SetActive(false);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
         public float LayoutArchive(float width,bool compact=false,bool showRole=false)

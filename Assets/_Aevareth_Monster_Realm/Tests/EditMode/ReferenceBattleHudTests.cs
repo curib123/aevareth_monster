@@ -38,28 +38,60 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ReadyBattleCardsShowElementAndReadyBesideLeftRune()
+        public void ReadyBattleCardsShowRoleAtRightWithoutElementOrReadyText()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
                 var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
                 Assert.That(cards.Length,Is.EqualTo(4));
                 foreach(var card in cards)
                 {
+                    var title=card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Title").rectTransform;
+                    var role=card.GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
+                    Assert.That(title.anchorMax.x,Is.LessThan(role.anchorMin.x),"The saved scene owns the battle card layout.");
+                    Assert.That((role.anchorMin.y+role.anchorMax.y)*.5f,Is.EqualTo(.5f).Within(.001f));
+                }
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
+                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
+                foreach(var card in cards)
+                {
                     var labels=card.GetComponentsInChildren<Text>(true);
-                    Assert.That(labels.Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.True);
-                    Assert.That(labels.Single(t=>t.name=="Skill State").text,Is.EqualTo("Ready"));
-                    Assert.That(labels.Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True);
+                    Assert.That(labels.Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.False);
+                    Assert.That(labels.Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.False);
                     var art=card.GetComponentInChildren<SkillArtworkView>(true).transform as RectTransform;
                     Assert.That(art.anchorMax.x,Is.LessThan(.3f));
                     Assert.That(labels.Single(t=>t.name=="Skill Title").rectTransform.anchorMin.x,Is.GreaterThan(art.anchorMax.x));
+                    var role=card.GetComponentInChildren<SkillRoleIcon>(true);
+                    Assert.That(role.gameObject.activeSelf,Is.True);
+                    Assert.That(role.Role,Is.EqualTo(card.GetComponent<SkillCardPanel>().Skill.Role));
+                    Assert.That(role.rectTransform.anchorMin.x,Is.GreaterThan(labels.Single(t=>t.name=="Skill Title").rectTransform.anchorMax.x));
+                    Assert.That((role.rectTransform.anchorMin.y+role.rectTransform.anchorMax.y)*.5f,Is.EqualTo(.5f).Within(.001f));
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void BattleCardsRetainCooldownAndDepletedStates()
+        {
+            var host=new GameObject("Battle skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(host.GetComponent<Button>());
+                var skill=BattleSkills.All[0];
+                var state=host.GetComponentsInChildren<Text>(true).Single(item=>item.name=="Skill State");
+                panel.Show(skill,null,1,"Cooldown \u00b7 2 turns",false,true);panel.LayoutBattle();
+                Assert.That(state.gameObject.activeSelf,Is.True);
+                Assert.That(state.text,Does.Contain("Cooldown"));
+                panel.Show(skill,null,0,"Ready",false,true);panel.LayoutBattle();
+                Assert.That(state.gameObject.activeSelf,Is.True);
+                Assert.That(state.text,Does.Contain("Depleted").And.Contain("Rest"));
+                panel.Show(skill,null,1,"Ready",false,true);panel.LayoutBattle();
+                Assert.That(state.gameObject.activeSelf,Is.False);
+            }
+            finally {Object.DestroyImmediate(host);}
         }
 
         [TestCase(1080f, 1760f)]
