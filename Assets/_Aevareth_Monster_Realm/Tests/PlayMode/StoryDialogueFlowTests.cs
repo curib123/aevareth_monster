@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.PlayMode
@@ -30,6 +31,27 @@ namespace Aevareth.Tests.PlayMode
         }
         private static DialogueLine Line(string speaker, string text) => new DialogueLine { Speaker = speaker, Text = text };
         private static IEnumerator Ready() { yield return new WaitForSecondsRealtime(.14f); }
+
+        [UnityTest] public IEnumerator ChangingSpeakersShowsEachCharactersOwnNameAndPortrait()
+        {
+            var catalog = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+            var lira = catalog.Characters.Single(c => c.Name == "Lira").Portrait;
+            var tenderLine = catalog.Conversations.Single(c => c.Key == "activity/verdant-reach-act-ranger-network-trial-a-camp/prompt").Lines[0];
+            var tender = catalog.PortraitFor(tenderLine);
+            Assert.That(lira, Is.Not.Null); Assert.That(tender, Is.Not.Null); Assert.That(tender, Is.Not.SameAs(lira));
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var portrait = (Image)typeof(StoryDialogueView).GetField("_portrait", flags).GetValue(_view);
+            var speaker = (Text)typeof(StoryDialogueView).GetField("_speaker", flags).GetValue(_view);
+            _view.Open(new[] {
+                new DialogueLine { Speaker = "Lira", Portrait = lira, Text = "Hello." },
+                new DialogueLine { Speaker = tenderLine.Speaker, Portrait = tender, Text = "Welcome." }
+            }, null);
+            Assert.That(speaker.text, Is.EqualTo("Lira"));
+            Assert.That(portrait.sprite, Is.SameAs(lira));
+            yield return Ready(); _view.Advance(); yield return Ready(); _view.Advance();
+            Assert.That(speaker.text, Is.EqualTo("A Lantern Road Tender"));
+            Assert.That(portrait.sprite, Is.SameAs(tender));
+        }
 
         [UnityTest] public IEnumerator ClosingDialogueClearsItsSelectionWhenTheReturnTargetIsUnavailable()
         {

@@ -92,7 +92,11 @@ namespace Aevareth.Tests.PlayMode
             yield return ReachCourseLocation(node);
             if (battle)
             {
-                if (node.Trigger != NodeTrigger.Wild) yield return Click(FindButton("MapBattleButton"));
+                if (node.Trigger != NodeTrigger.Wild)
+                {
+                    yield return FinishTrainerIntroductionIfPresent();
+                    yield return Click(FindButton("MapBattleButton"));
+                }
                 yield return WaitForScene(BattlePath);
                 yield return WinCurrentBattle();
                 yield return Click(FindButton("BattleReturnButton"));

@@ -45,6 +45,8 @@ namespace Aevareth.UI
         private Coroutine _worldTravelRoutine;
         private Vector2 _worldTravelOrigin;
         private Coroutine _encounterRoutine;
+        private Coroutine _trainerDialogueRoutine;
+        private EncounterContext _introducedTrainer;
         private string _guidedDestinationId;
         private MapDefinition _guidedMap;
         private bool _battleRecoveryRequired;
@@ -87,6 +89,12 @@ namespace Aevareth.UI
             BindButtons();
             if (_session?.Encounter != null && _session.Encounter.Node.Trigger == NodeTrigger.Wild &&
                 _modalRoot != null && _modalRoot.activeSelf && !_battleRecoveryRequired && _encounterRoutine == null)
+            {
+                _pendingNode = _session.Encounter.Node;
+                ShowEncounter();
+            }
+            else if (_session?.Encounter != null && _session.Encounter.Node.Trigger == NodeTrigger.Trainer &&
+                _session.Encounter.Node.Portrait != null && _modalRoot != null && !_modalRoot.activeSelf)
             {
                 _pendingNode = _session.Encounter.Node;
                 ShowEncounter();
@@ -210,6 +218,9 @@ namespace Aevareth.UI
             FinishCourseSetup();
             SuspendPlatformerCourse();
             _storyDialogue?.Close();
+            if (_trainerDialogueRoutine != null) StopCoroutine(_trainerDialogueRoutine);
+            _trainerDialogueRoutine = null;
+            _introducedTrainer = null;
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
             _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
@@ -701,6 +712,21 @@ namespace Aevareth.UI
         {
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
+            if (encounter.Node.Trigger == NodeTrigger.Trainer && encounter.Node.Portrait != null &&
+                !string.IsNullOrWhiteSpace(encounter.Node.Dialogue) && _storyDialogue != null)
+            {
+                if (_introducedTrainer == encounter && _storyDialogue.IsOpen) return;
+                if (_introducedTrainer != encounter)
+                {
+                    _introducedTrainer = encounter;
+                    string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
+                    var lines = _storyDialogue.Resolve("node/" + encounter.Map.Id + "/" + encounter.Node.Id + "/base",
+                        encounter.Node.Speaker, encounter.Node.Portrait, encounter.Node.Dialogue);
+                    _storyDialogue.Open(lines, () => FinishTrainerDialogue(encounter), player,
+                        cancelled: () => CancelTrainerDialogue(encounter));
+                    return;
+                }
+            }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
             SetModal(boss ? "The " + encounter.Node.Title + " awaits"
                     : encounter.IsTrainer ? "A trainer awaits" : "A wild companion appears",
@@ -715,6 +741,28 @@ namespace Aevareth.UI
                 if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
                 if(_encounterRoutine==null)_encounterRoutine=StartCoroutine(EnterWildBattle(encounter));
             }
+        }
+
+        private bool FinishTrainerDialogue(EncounterContext encounter)
+        {
+            if (_session?.Encounter == encounter && isActiveAndEnabled)
+                _trainerDialogueRoutine = StartCoroutine(OpenEncounterAfterDialogue(encounter));
+            return true;
+        }
+
+        private IEnumerator OpenEncounterAfterDialogue(EncounterContext encounter)
+        {
+            yield return null;
+            _trainerDialogueRoutine = null;
+            if (isActiveAndEnabled && _session?.Encounter == encounter) ShowEncounter();
+        }
+
+        private void CancelTrainerDialogue(EncounterContext encounter)
+        {
+            if (_session?.Encounter == encounter) _session.CancelEncounter();
+            _introducedTrainer = null;
+            CloseModal();
+            RefreshPresentation();
         }
 
         private IEnumerator EnterWildBattle(EncounterContext encounter)
