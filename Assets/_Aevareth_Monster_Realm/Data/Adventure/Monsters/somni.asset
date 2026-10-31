@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: somni
   DisplayName: Somni
+  FamilyDescription: "Somnis seek out peaceful resting places. Their calm presence makes a quiet glade feel even more serene."
   Element: 9
   Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   Back: {fileID: -4571828015118065507, guid: ecf218ae7a9e5204d9aa32f1d9178d33, type: 3}

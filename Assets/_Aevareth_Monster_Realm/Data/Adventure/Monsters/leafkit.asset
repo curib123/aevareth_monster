@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: leafkit
   DisplayName: Leafkit
+  FamilyDescription: "Leafkits make their homes among the forest lanterns. Their gentle glow guides travelers through Verdant Reach."
   Element: 0
   Front: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   Back: {fileID: -4571828015118065507, guid: 20a67b42f48605e41be7898bc658ae2a, type: 3}

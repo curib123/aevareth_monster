@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosshellet
   DisplayName: Mosshellet
+  FamilyDescription: "Mosshellets favor damp, peaceful places where soft moss grows over stones and fallen branches."
   Element: 0
   Front: {fileID: -2690792559708188323, guid: 70c10fe45f044bb4da35b49f14eafc19, type: 3}
   Back: {fileID: -4571828015118065507, guid: a0634919bc0a420478e71c5defa66063, type: 3}

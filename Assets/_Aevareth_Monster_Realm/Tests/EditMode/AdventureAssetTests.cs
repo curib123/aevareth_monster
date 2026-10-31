@@ -148,10 +148,15 @@ namespace Aevareth.Tests.EditMode
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
             Assert.That(definitions.Select(monster => monster.Id), Is.EquivalentTo(production.Select(monster => monster.id)));
+            Assert.That(production.Length, Is.EqualTo(50));
+            Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(50),
+                "Each monster family should have its own story.");
             int forms = 0;
             foreach (ElementalWorldContent.ProductionMonster family in production)
             {
                 MonsterDefinition definition = definitions.Single(monster => monster.Id == family.id);
+                Assert.That(definition.FamilyDescription, Is.Not.Null.And.Not.Empty, family.id + " family story");
+                Assert.That(definition.FamilyDescription.Trim().Length, Is.InRange(40, 240), family.id + " family story length");
                 Assert.That(definition.EvolutionFront.Length, Is.EqualTo(family.finalStage), family.id);
                 Assert.That(definition.EvolutionBack.Length, Is.EqualTo(family.finalStage), family.id);
                 for (int stage = 1; stage <= family.finalStage; stage++)

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aquafin
   DisplayName: Aquafin
+  FamilyDescription: "Aquafins play in clear shallows and follow the turning tide, their bright fins glimmering beneath the water."
   Element: 1
   Front: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   Back: {fileID: -4010712506205823437, guid: dabc60054c4b49e4c802bd891f96b466, type: 3}

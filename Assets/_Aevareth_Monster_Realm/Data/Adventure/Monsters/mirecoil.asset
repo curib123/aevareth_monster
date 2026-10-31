@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mirecoil
   DisplayName: Mirecoil
+  FamilyDescription: "Mirecoils move patiently through marsh reeds, their winding trails disappearing into the mist above the water."
   Element: 8
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: -4571828015118065507, guid: 27597ee93969d6649a31b2aa23130f1b, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stinglet
   DisplayName: Stinglet
+  FamilyDescription: "Stinglets make their homes among the marsh plants, keeping to sheltered leaves while they grow."
   Element: 8
   Front: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
   Back: {fileID: -2796314236206107100, guid: 658434b0de060b34d955923f866fdfde, type: 3}

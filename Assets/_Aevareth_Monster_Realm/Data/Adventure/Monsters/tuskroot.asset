@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tuskroot
   DisplayName: Tuskroot
+  FamilyDescription: "Tuskroots nose through the loam beneath old trees, uncovering roots and resting in the shade of the forest."
   Element: 0
   Front: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   Back: {fileID: -2796314236206107100, guid: 67e95849359e15b4296858d95b0e510f, type: 3}

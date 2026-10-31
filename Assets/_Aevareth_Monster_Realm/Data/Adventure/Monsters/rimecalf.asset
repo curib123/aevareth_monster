@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimecalf
   DisplayName: Rimecalf
+  FamilyDescription: "Rimecalves roam cold meadows in gentle herds, their frosty coats sparkling beneath the pale winter sun."
   Element: 5
   Front: {fileID: -2690792559708188323, guid: e2a89a60dfcd46b419db44ef8cfbb66e, type: 3}
   Back: {fileID: -4571828015118065507, guid: d752dbd83014a5045a801c46b4bd30b8, type: 3}

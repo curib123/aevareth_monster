@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: orblet
   DisplayName: Orblet
+  FamilyDescription: "Orblets drift through peaceful places, turning slowly as though listening to thoughts carried on the breeze."
   Element: 9
   Front: {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
   Back: {fileID: -4571828015118065507, guid: e6227cf395994d043b30b6578278ab7a, type: 3}

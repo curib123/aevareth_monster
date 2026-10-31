@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: toxitoad
   DisplayName: Toxitoad
+  FamilyDescription: "Toxitoads settle beside quiet pools, watching the marsh with bright eyes from beneath broad leaves."
   Element: 8
   Front: {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
   Back: {fileID: -7518761654624676281, guid: 7731fde285e44b744aa50144d7fadbe3, type: 3}

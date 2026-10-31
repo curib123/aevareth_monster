@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dayfoal
   DisplayName: Dayfoal
+  FamilyDescription: "Dayfoals greet the morning with bright, eager steps, running across sunlit fields as the mist lifts."
   Element: 6
   Front: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
   Back: {fileID: -4571828015118065507, guid: 1ef1e4d89dfcd5940b45890abae9e209, type: 3}

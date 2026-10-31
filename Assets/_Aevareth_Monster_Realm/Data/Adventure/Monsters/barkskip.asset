@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
   DisplayName: Barkskip
+  FamilyDescription: "Barkskips collect fallen acorns and dash among the roots, making the forest floor their playground."
   Element: 0
   Front: {fileID: -2690792559708188323, guid: d0a526fc642c4344ba2311155dfb695a, type: 3}
   Back: {fileID: -4571828015118065507, guid: be9525bc2bb926d4abc4849203d0012e, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lumink
   DisplayName: Lumink
+  FamilyDescription: "Luminks are gentle, inquisitive creatures that seek out warm patches of sunlight and welcoming company."
   Element: 6
   Front: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   Back: {fileID: -4571828015118065507, guid: a0a22e27f101f29428fde62ad469f86c, type: 3}

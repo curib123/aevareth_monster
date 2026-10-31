@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeursa
   DisplayName: Rimeursa
+  FamilyDescription: "Rimeursas make cozy dens among snow-covered rocks. The young are fond of rolling through fresh drifts."
   Element: 5
   Front: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   Back: {fileID: -4010712506205823437, guid: d3d976924e904594b86c96864fee94fe, type: 3}

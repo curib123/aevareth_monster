@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glovik
   DisplayName: Glovik
+  FamilyDescription: "Gloviks hop between warm stones, chirping to one another as the evening air cools around them."
   Element: 2
   Front: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   Back: {fileID: -4571828015118065507, guid: ec48e25f37a7edf46ab81e94e4f2366c, type: 3}

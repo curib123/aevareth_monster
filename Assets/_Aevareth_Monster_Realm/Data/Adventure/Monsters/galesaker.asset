@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galesaker
   DisplayName: Galesaker
+  FamilyDescription: "Galesakers watch the sky from high perches, setting out together when the clouds begin to race across the horizon."
   Element: 3
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: 1953438415206987675, guid: 8a37e52018ce7b44cb3af9c3d8434cf7, type: 3}

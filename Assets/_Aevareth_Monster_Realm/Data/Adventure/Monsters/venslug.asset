@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venslug
   DisplayName: Venslug
+  FamilyDescription: "Venslugs glide slowly over damp stones and moss, leaving faint winding trails through the marsh."
   Element: 8
   Front: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
   Back: {fileID: -4010712506205823437, guid: b8a8dbd54f1c8e4488bde886eed04d98, type: 3}

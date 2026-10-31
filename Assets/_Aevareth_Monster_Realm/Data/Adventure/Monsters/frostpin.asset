@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostpin
   DisplayName: Frostpin
+  FamilyDescription: "Frostpins huddle together against the cold, then tumble into the snow to play when the wind grows still."
   Element: 5
   Front: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   Back: {fileID: -4797232626288390757, guid: f8366b296f8a0cb488958082f56c88f3, type: 3}

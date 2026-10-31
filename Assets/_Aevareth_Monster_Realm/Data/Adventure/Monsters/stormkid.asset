@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormkid
   DisplayName: Stormkid
+  FamilyDescription: "Stormkids love open ground and restless skies. Their lively leaps often accompany the rumble of distant thunder."
   Element: 4
   Front: {fileID: -2690792559708188323, guid: 79f927240bf50c0418023474a942636c, type: 3}
   Back: {fileID: -2796314236206107100, guid: fc9f90083931c2d409ca17b2de987b08, type: 3}

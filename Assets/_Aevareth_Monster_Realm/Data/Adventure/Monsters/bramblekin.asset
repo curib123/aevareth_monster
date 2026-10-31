@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
   DisplayName: Bramblekin
+  FamilyDescription: "Bramblekin shelter among tangled vines and young trees, stepping carefully through the quiet green undergrowth."
   Element: 0
   Front: {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   Back: {fileID: -4571828015118065507, guid: b40caa67128c52a4882bdcb8d5257686, type: 3}

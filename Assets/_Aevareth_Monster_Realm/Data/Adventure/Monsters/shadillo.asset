@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shadillo
   DisplayName: Shadillo
+  FamilyDescription: "Shadillos curl up in sheltered hollows by day and wander the dim woodland paths when the world grows quiet."
   Element: 7
   Front: {fileID: -2690792559708188323, guid: 1358eb6f6656deb4190f558f15c95455, type: 3}
   Back: {fileID: -4571828015118065507, guid: ed5bea30080ec1240af0d0f53edd9bd6, type: 3}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskmink
   DisplayName: Duskmink
+  FamilyDescription: "Duskminks emerge as the last light fades, leaving delicate tracks along the quiet edges of the forest."
   Element: 7
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -4571828015118065507, guid: bdf47cfab6c5482489deab5965c9c782, type: 3}

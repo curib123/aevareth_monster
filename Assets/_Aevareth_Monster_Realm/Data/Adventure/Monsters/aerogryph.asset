@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aerogryph
   DisplayName: Aerogryph
+  FamilyDescription: "Young Aerogryphs follow rising breezes above the cliffs, learning the paths their elders trace through the clouds."
   Element: 3
   Front: {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   Back: {fileID: -2796314236206107100, guid: d75ea53846294ff488d9c8be90d8f6f3, type: 3}

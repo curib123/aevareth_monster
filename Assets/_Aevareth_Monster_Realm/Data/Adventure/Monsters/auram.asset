@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auram
   DisplayName: Auram
+  FamilyDescription: "Aurams gather in sunny clearings, their golden fleece glowing softly as they follow one another through the grass."
   Element: 6
   Front: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
   Back: {fileID: -4571828015118065507, guid: ec3f42da690b70848b44eefe7ffe6064, type: 3}

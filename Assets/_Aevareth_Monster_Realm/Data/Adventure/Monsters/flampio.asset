@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
   DisplayName: Flampio
+  FamilyDescription: "Flampios are spirited companions whose flames glow brightest during play. At rest, they gather close like a circle of embers."
   Element: 2
   Front: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   Back: {fileID: -2796314236206107100, guid: 9f53ef9c787845b4f8643dc4fe276125, type: 3}

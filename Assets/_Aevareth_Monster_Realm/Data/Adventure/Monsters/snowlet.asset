@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: snowlet
   DisplayName: Snowlet
+  FamilyDescription: "Snowlets are playful little wanderers, peeking from snowy hollows before scampering after their friends."
   Element: 5
   Front: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   Back: {fileID: -4571828015118065507, guid: 59e3ec777ccceac45935f5240d1ff395, type: 3}

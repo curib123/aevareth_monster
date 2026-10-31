@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sparkit
   DisplayName: Sparkit
+  FamilyDescription: "Inquisitive Sparkits play wherever storms have passed. Tiny sparks dance around them when their excitement grows."
   Element: 4
   Front: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   Back: {fileID: -4571828015118065507, guid: 89f249ceb2c17d744b6b400726eb98c0, type: 3}

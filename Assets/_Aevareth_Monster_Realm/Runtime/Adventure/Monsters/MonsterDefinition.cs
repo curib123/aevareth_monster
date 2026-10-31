@@ -9,6 +9,7 @@ namespace Aevareth.Adventure
     {
         public string Id;
         public string DisplayName;
+        [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
         public Sprite Front;
         public Sprite Back;
