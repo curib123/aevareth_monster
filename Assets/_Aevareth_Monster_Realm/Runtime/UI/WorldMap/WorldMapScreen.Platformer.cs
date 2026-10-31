@@ -219,9 +219,14 @@ namespace Aevareth.UI
 
         /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
         public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
+            => TryCollectPlatformerTreasureWithAmounts(locationId, out collected, out title, out rewards, out _);
+
+        internal bool TryCollectPlatformerTreasureWithAmounts(string locationId, out bool collected, out string title,
+            out string rewards, out PlatformerRewardAmounts amounts)
         {
             collected = false;
             title = rewards = string.Empty;
+            amounts = default;
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
@@ -236,6 +241,9 @@ namespace Aevareth.UI
             collected = !wasComplete;
             if (!collected) return true;
             var after = _session.Progress;
+            amounts = new PlatformerRewardAmounts(Math.Max(0, after.Coins - coins),
+                Math.Max(0, after.GetItemCount(ItemIds.VitalDraught) - vital),
+                Math.Max(0, after.GetItemCount(ItemIds.GreaterVitalDraught) - greater));
             var lines = new List<string>();
             if (after.Coins > coins) lines.Add("+" + (after.Coins - coins) + " coins");
             if (after.GetItemCount(ItemIds.VitalDraught) > vital)

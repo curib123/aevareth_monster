@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -17,6 +18,69 @@ namespace Aevareth.Editor
         private const string Course = Root + "Prefabs/VerdantCourse.prefab";
         private const string Sheet = Root + "Art/UI/Adventure/V2/verdant-platformer-chest.png";
         private const string Folder = Root + "Animations/PlatformerTreasure";
+
+        [MenuItem("Tools/Aevareth/Story/Author Treasure Reward Slots")]
+        public static void AuthorRewardSlots()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var catalog = CommerceCatalog.Load();
+            var coin = Required<Sprite>("Art/UI/Generated/Icons/Items/item_currency.png");
+            var vital = catalog != null ? catalog.FindItem(ItemIds.VitalDraught)?.Icon : null;
+            var greater = catalog != null ? catalog.FindItem(ItemIds.GreaterVitalDraught)?.Icon : null;
+            if (vital == null || greater == null)
+                throw new InvalidOperationException("The existing inventory sprites and coin art are required.");
+            var course = PrefabUtility.LoadPrefabContents(Course);
+            try
+            {
+                var panel = course.GetComponentInChildren<PlatformerRewardPanel>(true);
+                var card = panel != null ? panel.transform.Find("Reward Card") : null;
+                if (card == null || card.Find("Reward Slots") != null)
+                    throw new InvalidOperationException("The existing unmodified reward card is required.");
+                var title = card.Find("Title") as RectTransform;
+                var chest = card.Find("Opened Chest") as RectTransform;
+                var legacy = card.Find("Rewards") as RectTransform;
+                var button = card.Find("Continue") as RectTransform;
+                if (title == null || chest == null || legacy == null || button == null)
+                    throw new InvalidOperationException("The existing reward card references are incomplete.");
+                Stretch(title, new Vector2(.08f, .85f), new Vector2(.92f, .97f));
+                Stretch(chest, new Vector2(.34f, .59f), new Vector2(.66f, .84f));
+                Stretch(legacy, new Vector2(.08f, .23f), new Vector2(.92f, .56f));
+                Stretch(button, new Vector2(.22f, .06f), new Vector2(.78f, .19f));
+                var slots = new GameObject("Reward Slots", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+                slots.layer = 5; slots.transform.SetParent(card, false);
+                Stretch((RectTransform)slots.transform, new Vector2(.06f, .22f), new Vector2(.94f, .58f));
+                var layout = slots.GetComponent<HorizontalLayoutGroup>();
+                layout.spacing = 14f; layout.childControlWidth = true; layout.childControlHeight = true;
+                layout.childForceExpandWidth = true; layout.childForceExpandHeight = true;
+                var fields = new SerializedObject(panel);
+                AuthorRewardSlot(slots.transform, fields.FindProperty("_coins"), "Coins", coin, "Coins");
+                AuthorRewardSlot(slots.transform, fields.FindProperty("_vitalDraught"), "Vital Draught", vital, "Vital Draught");
+                AuthorRewardSlot(slots.transform, fields.FindProperty("_greaterVitalDraught"), "Greater Vital Draught", greater, "Greater Vital\nDraught");
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(course, Course) == null)
+                    throw new InvalidOperationException("Could not save the existing course reward card.");
+                AssetDatabase.SaveAssets();
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void AuthorRewardSlot(Transform parent, SerializedProperty property, string name, Sprite icon, string label)
+        {
+            var slot = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            slot.layer = 5; slot.transform.SetParent(parent, false);
+            var background = slot.GetComponent<Image>();
+            background.sprite = Required<Sprite>("Art/UI/Generated/Panels/modal.png");
+            background.type = Image.Type.Sliced; background.raycastTarget = false;
+            var artwork = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            artwork.layer = 5; artwork.transform.SetParent(slot.transform, false);
+            Stretch((RectTransform)artwork.transform, new Vector2(.14f, .43f), new Vector2(.86f, .92f));
+            var image = artwork.GetComponent<Image>(); image.sprite = icon; image.preserveAspect = true; image.raycastTarget = false;
+            var amount = TextElement("Amount", slot.transform, new Vector2(.04f, .23f), new Vector2(.96f, .44f), 38, new Color(.98f, .88f, .66f));
+            var nameText = TextElement("Label", slot.transform, new Vector2(.03f, .02f), new Vector2(.97f, .24f), 27, new Color(.96f, .94f, .86f));
+            nameText.text = label;
+            property.FindPropertyRelative("Root").objectReferenceValue = slot;
+            property.FindPropertyRelative("Amount").objectReferenceValue = amount;
+        }
 
         public static void ImproveRewardContrast()
         {

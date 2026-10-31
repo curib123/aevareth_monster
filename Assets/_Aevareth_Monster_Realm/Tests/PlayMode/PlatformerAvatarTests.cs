@@ -21,6 +21,37 @@ namespace Aevareth.Tests.PlayMode
     {
 #if UNITY_EDITOR
         [UnityTest]
+        public IEnumerator RewardSlotsShowOnlyGrantedAmountsAndResetWhenReopened()
+        {
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var panel = Object.Instantiate(course.GetComponentInChildren<PlatformerRewardPanel>(true));
+            try
+            {
+                var slots = panel.transform.Find("Reward Card/Reward Slots");
+                Assert.That(slots, Is.Not.Null);
+                var coins = slots.Find("Coins");
+                var vital = slots.Find("Vital Draught");
+                var greater = slots.Find("Greater Vital Draught");
+                panel.Show("Cache", "+90 coins\nVital Draught ×1\nGreater Vital Draught ×1", new PlatformerRewardAmounts(90, 1, 1));
+                Assert.That(coins.gameObject.activeSelf && vital.gameObject.activeSelf && greater.gameObject.activeSelf, Is.True);
+                Assert.That(coins.Find("Amount").GetComponent<Text>().text, Is.EqualTo("+90"));
+                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
+                Assert.That(greater.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
+                panel.Close();
+                panel.Show("Partial", "Vital Draught ×2", new PlatformerRewardAmounts(0, 2, 0));
+                Assert.That(coins.gameObject.activeSelf, Is.False);
+                Assert.That(vital.gameObject.activeSelf, Is.True);
+                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×2"));
+                Assert.That(greater.gameObject.activeSelf, Is.False);
+                panel.Show("Empty", "Treasure collected.", default);
+                Assert.That(vital.gameObject.activeSelf, Is.False);
+                Assert.That(panel.transform.Find("Reward Card/Rewards").gameObject.activeSelf, Is.True);
+            }
+            finally { Object.Destroy(panel.gameObject); }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator AuthoredRewardPanelRestartsItsAppearanceWhenShownAgain()
         {
             var course = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -342,6 +373,10 @@ namespace Aevareth.Tests.PlayMode
                         var panelFields = new SerializedObject(panel);
                         var rewardText = (Text)panelFields.FindProperty("_rewards").objectReferenceValue;
                         Assert.That(rewardText.text, Does.Contain("90").And.Contain("Vital Draught"));
+                        var slots = panel.transform.Find("Reward Card/Reward Slots");
+                        Assert.That(slots.Find("Coins/Amount").GetComponent<Text>().text, Is.EqualTo("+90"));
+                        Assert.That(slots.Find("Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
+                        Assert.That(slots.Find("Greater Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
                         Assert.That(panel.GetComponentInChildren<CanvasGroup>(true).alpha, Is.EqualTo(1f).Within(.02f));
                         Canvas.ForceUpdateCanvases();
                         Assert.That(((RectTransform)panel.transform).rect.width, Is.GreaterThan(0f));

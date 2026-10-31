@@ -4,6 +4,7 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -36,6 +37,29 @@ namespace Aevareth.Tests.EditMode
 
         [TearDown]
         public void TearDown() { Object.DestroyImmediate(_ownerObject); Object.DestroyImmediate(_map); }
+
+        [Test]
+        public void RewardCardAuthorsInventorySpritesForEachRewardKind()
+        {
+            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var panel = course.GetComponentInChildren<PlatformerRewardPanel>(true);
+            var slots = panel.transform.Find("Reward Card/Reward Slots");
+            Assert.That(slots, Is.Not.Null, "The reward card needs authored item slots.");
+            var catalog = CommerceCatalog.Load();
+            foreach (var kind in new[] { "Coins", "Vital Draught", "Greater Vital Draught" })
+            {
+                var slot = slots.Find(kind);
+                Assert.That(slot, Is.Not.Null, kind);
+                Assert.That(slot.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, kind);
+                Assert.That(slot.Find("Amount").GetComponent<Text>(), Is.Not.Null, kind);
+            }
+            var inventoryIcon = catalog.FindItem(ItemIds.VitalDraught).Icon;
+            var coin = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_currency.png");
+            Assert.That(slots.Find("Coins/Icon").GetComponent<Image>().sprite, Is.SameAs(coin));
+            Assert.That(slots.Find("Vital Draught/Icon").GetComponent<Image>().sprite, Is.SameAs(inventoryIcon));
+            Assert.That(slots.Find("Greater Vital Draught/Icon").GetComponent<Image>().sprite,
+                Is.SameAs(catalog.FindItem(ItemIds.GreaterVitalDraught).Icon));
+        }
 
         [Test]
         public void CourseAuthorsAnAnimatedChestAndRewardPanelForTheExistingTreasure()

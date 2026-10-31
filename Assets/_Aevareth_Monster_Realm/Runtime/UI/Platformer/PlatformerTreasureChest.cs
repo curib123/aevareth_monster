@@ -29,14 +29,15 @@ namespace Aevareth.UI
 
         internal bool TryOpen()
         {
-            if (_owner == null || !_owner.TryCollectPlatformerTreasure(_locationId, out bool collected, out string title, out string rewards))
+            if (_owner == null || !_owner.TryCollectPlatformerTreasureWithAmounts(_locationId, out bool collected,
+                    out string title, out string rewards, out var amounts))
                 return false;
             if (_animator != null)
             {
                 _animator.SetBool(Open, true);
                 if (!collected) _animator.Play("Opened", 0, 0f);
             }
-            if (collected && _rewardPanel != null) _rewardPanel.Show(title, rewards);
+            if (collected && _rewardPanel != null) _rewardPanel.Show(title, rewards, amounts);
             return true;
         }
     }
