@@ -13,6 +13,9 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _focus;
         [SerializeField] private RectTransform _iconArea;
         [SerializeField] private SkillArtworkView _artwork;
+        [SerializeField] private Color _availableStateColor=new Color(.10f,.36f,.24f);
+        [SerializeField] private Color _lockedStateColor=new Color(.40f,.43f,.41f);
+        [SerializeField] private Color _depletedStateColor=new Color(.54f,.19f,.12f);
         private BattleSkill _skill;
         private int _shownUses;
         private static int _fontRevision;
@@ -83,8 +86,7 @@ namespace Aevareth.UI
             _state.gameObject.SetActive(!string.IsNullOrEmpty(_state.text));
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
             if(_shell!=null)_shell.Element=skill!=null?skill.Element:MapElement.Grass;
-            _title.color=_role.color=_effect.color=_uses.color=CommerceUi.Ink;
-            _state.color=depleted?new Color(.54f,.19f,.12f):locked?new Color(.40f,.43f,.41f):new Color(.10f,.36f,.24f);
+            _state.color=depleted?_depletedStateColor:locked?_lockedStateColor:_availableStateColor;
             _effect.gameObject.SetActive(!compact&&skill!=null);if(!compact&&TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=220;Layout(compact);
         }
         private void Layout(bool compact)
@@ -95,7 +97,7 @@ namespace Aevareth.UI
             CommerceUi.Region(_effect.rectTransform,.26f,.43f,.98f,.64f);
             CommerceUi.Region(_uses.rectTransform,compact?.275f:.26f,compact?.20f:.30f,.98f,.43f);
             CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,0,.98f,compact?.22f:.30f);
-            foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.color=label==_state?_state.color:CommerceUi.Ink;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
+            foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
