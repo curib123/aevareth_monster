@@ -51,7 +51,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 93022e6d830948b1a3aed7cac32bb126, type: 3}
     IsPrism: 1
     PrismElement: 0
   - Id: prism-water
@@ -62,7 +62,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 6cd54ed168bb435ab912be6bd82dbaf2, type: 3}
     IsPrism: 1
     PrismElement: 1
   - Id: prism-fire
@@ -73,7 +73,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 73da66296de04872b2c9930d5133cee4, type: 3}
     IsPrism: 1
     PrismElement: 2
   - Id: prism-air
@@ -84,7 +84,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 0e960bb7e50c482f8e826f1396aca69e, type: 3}
     IsPrism: 1
     PrismElement: 3
   - Id: prism-electric
@@ -95,7 +95,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 1cc46d4b0d1b4f59bedc00482a638a63, type: 3}
     IsPrism: 1
     PrismElement: 4
   - Id: prism-ice
@@ -106,7 +106,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: be5ddd921c144e289d0ce948825cbbac, type: 3}
     IsPrism: 1
     PrismElement: 5
   - Id: prism-light
@@ -117,7 +117,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: b43c04edc8634fdda2cd73066b2f7a21, type: 3}
     IsPrism: 1
     PrismElement: 6
   - Id: prism-dark
@@ -128,7 +128,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: cff31f365efe487eba60b85f366d2592, type: 3}
     IsPrism: 1
     PrismElement: 7
   - Id: prism-poison
@@ -139,7 +139,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: c46d461198594e42a4fcaa0c85aa07f1, type: 3}
     IsPrism: 1
     PrismElement: 8
   - Id: prism-psychic
@@ -150,7 +150,7 @@ MonoBehaviour:
     Effect: 1
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 4432beb531274fa0b5c3161be17644da, type: 3}
     IsPrism: 1
     PrismElement: 9
   - Id: greater-vital-draught
