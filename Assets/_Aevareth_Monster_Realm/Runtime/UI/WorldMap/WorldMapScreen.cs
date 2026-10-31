@@ -213,6 +213,7 @@ namespace Aevareth.UI
             if(_encounterRoutine!=null)StopCoroutine(_encounterRoutine);
             _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
+            RestoreUnlockTime();
             bool selectingWorld = _worldTravelRoutine != null;
             if (selectingWorld) StopCoroutine(_worldTravelRoutine);
             _worldTravelRoutine = null;
@@ -257,7 +258,7 @@ namespace Aevareth.UI
                 return;
             }
             if (_loadedCourses.TryGetValue(_currentMap.Id, out var course) && course != null) _activeCourse = course;
-            else if (_verdantCourse != null && _verdantCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id))
+            else if (_verdantCourse != null && _verdantCourse.SupportsLocation(_currentMap.Id, PlatformerLocationId(_currentMap)))
                 _activeCourse = _verdantCourse;
             else
             {
@@ -460,7 +461,7 @@ namespace Aevareth.UI
             }
             yield return LoadPlatformerCourse(destination);
             _loadedCourses.TryGetValue(destination.Id, out var loadedCourse);
-            string savedLocation = _session.GetCurrentNode(destination)?.Id;
+            string savedLocation = PlatformerLocationId(destination);
             bool ready = loadedCourse != null && loadedCourse.SupportsLocation(destination.Id, savedLocation) ||
                 _verdantCourse != null && _verdantCourse.SupportsLocation(destination.Id, savedLocation);
             if (!ready)
@@ -550,6 +551,15 @@ namespace Aevareth.UI
                         ShowEncounter();
                         break;
                     case NodeVisitResult.Portal:
+                        bool needsMilestone = !_session.Progress.HasCompleted(_currentMap.Id, node.Id) ||
+                            !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) && !_session.Progress.HasStoryFlag(node.GrantedStoryFlag) ||
+                            _session.GetActiveStoryPhase(_currentMap, node) != null;
+                        if (needsMilestone && !_session.CompleteNode(_currentMap, node))
+                        {
+                            ShowFeedback(_session.LastError);
+                            break;
+                        }
+                        RefreshPresentation();
                         ShowFeedback("Open the World Map to choose your next destination.");
                         break;
                 }

@@ -32,7 +32,20 @@ namespace Aevareth.UI
         private Vector3 _resumeCourseCamera;
 
         public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
-            _activeCourse.SupportsLocation(_currentMap.Id, _session.GetCurrentNode(_currentMap)?.Id);
+            _activeCourse.SupportsLocation(_currentMap.Id, PlatformerLocationId(_currentMap));
+
+        private string PlatformerLocationId(MapDefinition map)
+        {
+            if (map?.Nodes == null) return null;
+            string saved = _session?.Progress.GetCurrentNodeId(map.Id);
+            if (!string.IsNullOrEmpty(saved))
+            {
+                foreach (var node in map.Nodes) if (node != null && node.Id == saved) return saved;
+                return null;
+            }
+            foreach (var node in map.Nodes) if (node != null && !string.IsNullOrWhiteSpace(node.Id)) return node.Id;
+            return null;
+        }
 
         private CourseScene FindCourseScene(MapDefinition map)
         {
@@ -67,8 +80,8 @@ namespace Aevareth.UI
                 if (course != null) { course = null; break; }
                 course = candidate;
             }
-            var location = _session != null ? _session.GetCurrentNode(map) : map.Nodes != null && map.Nodes.Length > 0 ? map.Nodes[0] : null;
-            if (course != null && course.CourseCamera != null && location != null && course.SupportsLocation(map.Id, location.Id) &&
+            string location = PlatformerLocationId(map);
+            if (course != null && course.CourseCamera != null && location != null && course.SupportsLocation(map.Id, location) &&
                 gameObject.scene.IsValid() && gameObject.scene.isLoaded)
             {
                 course.gameObject.SetActive(false);
@@ -85,8 +98,8 @@ namespace Aevareth.UI
             var template = entry != null ? entry.Template : _verdantCourse;
             if (map == null || map.Nodes == null || map.Nodes.Length == 0 || template == null ||
                 template.CourseCamera == null || (entry != null && string.IsNullOrWhiteSpace(entry.ScenePath))) return false;
-            var location = _session != null ? _session.GetCurrentNode(map) : map.Nodes[0];
-            return location != null && template.SupportsLocation(map.Id, location.Id);
+            string location = PlatformerLocationId(map);
+            return location != null && template.SupportsLocation(map.Id, location);
         }
 
         public void OpenPlatformerCourse()

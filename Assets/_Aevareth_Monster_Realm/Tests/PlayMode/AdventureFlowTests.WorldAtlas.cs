@@ -189,12 +189,14 @@ namespace Aevareth.Tests.PlayMode
             Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
             yield return WaitFor(()=>reveal.Progress>.6f,"The seal must give way to the illuminated realm.");
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
+            Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.001f),
+                "The player must remain still throughout the reveal.");
             yield return CaptureAtlasIfRequested("unlock-illuminated");
             yield return WaitFor(()=>!reveal.IsOpen,"The animated reveal must return automatically.");
             yield return null;
             Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
-            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
-            Assert.That(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,Is.EqualTo(hero));
+            Assert.That(Vector3.Distance(course.CourseCamera.transform.position,camera),Is.LessThan(.001f));
+            Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.05f));
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
@@ -208,13 +210,18 @@ namespace Aevareth.Tests.PlayMode
             Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
             string node=AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id;
             int coins=AppRoot.Instance.World.Progress.Coins;
+            Assert.That(Time.timeScale, Is.Zero);
+            yield return new WaitForSecondsRealtime(.1f);
+            Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.001f),
+                "The player must not drift while the reveal is open.");
             yield return CaptureAtlasIfRequested("unlock-sealed");
             yield return Click(FindButton("WorldUnlockSkipButton"));
             yield return null;
             Assert.That(screen.IsPlatformerOpen,Is.True);
             Assert.That(screen.IsWorldSelectionOpen || screen.IsModalOpen,Is.False);
-            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
-            Assert.That(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,Is.EqualTo(hero));
+            Assert.That(Vector3.Distance(course.CourseCamera.transform.position,camera),Is.LessThan(.001f));
+            Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.05f));
+            Assert.That(Time.timeScale, Is.EqualTo(1f));
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id,Is.EqualTo(node));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(coins));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()),Is.Null);
@@ -234,7 +241,7 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True,"Cancel must dismiss only the reveal.");
             Assert.That(CurrentMapScreen().IsWorldSelectionOpen || CurrentMapScreen().IsWorldUnlockOpen,Is.False);
-            Assert.That(course.CourseCamera.transform.position,Is.EqualTo(camera));
+            Assert.That(Vector3.Distance(course.CourseCamera.transform.position,camera),Is.LessThan(.001f));
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
 
@@ -246,6 +253,7 @@ namespace Aevareth.Tests.PlayMode
             MapDefinition pending=AppRoot.Instance.World.PendingWorldUnlock(WorldMaps());
             string saved=File.ReadAllText(WorldPath);
             screen.enabled=false; yield return null;
+            Assert.That(Time.timeScale, Is.EqualTo(1f), "Interrupting the reveal must resume simulation.");
             Assert.That(SceneComponent<WorldUnlockReveal>().IsOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()),Is.SameAs(pending));

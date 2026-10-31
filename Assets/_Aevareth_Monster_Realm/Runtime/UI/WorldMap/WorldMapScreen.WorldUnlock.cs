@@ -9,6 +9,8 @@ namespace Aevareth.UI
         [SerializeField] private WorldUnlockReveal _worldUnlock;
         private MapDefinition _unlockTarget, _unlockInspected;
         private bool _unlockReturnPlatformer;
+        private bool _unlockPausedTime;
+        private float _unlockPreviousTimeScale;
         private Vector2 _unlockCamera;
         private GameObject _unlockFocus;
         private int _unlockReturnFrame = -1;
@@ -30,8 +32,33 @@ namespace Aevareth.UI
             _worldSelection.SetCinematic(true);
             _worldSelection.FocusRealm(target);
             _worldSelection.SetInteraction(false);
-            _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock,
-                progress => _worldSelection.SetContinentUnlockProgress(target, progress));
+            if (_unlockReturnPlatformer)
+            {
+                _unlockPreviousTimeScale = Time.timeScale;
+                _unlockPausedTime = true;
+                Time.timeScale = 0f;
+            }
+            try
+            {
+                _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock,
+                    progress => _worldSelection.SetContinentUnlockProgress(target, progress));
+            }
+            catch
+            {
+                RestoreUnlockTime();
+                _unlockTarget = null;
+                _worldSelection.SetCinematic(false);
+                if (_unlockReturnPlatformer) _worldSelection.Close();
+                else _worldSelection.SetInteraction(true);
+                throw;
+            }
+        }
+
+        private void RestoreUnlockTime()
+        {
+            if (!_unlockPausedTime) return;
+            Time.timeScale = _unlockPreviousTimeScale;
+            _unlockPausedTime = false;
         }
 
         private void ReturnFromWorldUnlock(bool acknowledged)
@@ -39,6 +66,7 @@ namespace Aevareth.UI
             MapDefinition target = _unlockTarget;
             if (target == null) return;
             _unlockTarget = null;
+            RestoreUnlockTime();
             // The shared UI cancel action remains performed for this whole frame. Keep the field
             // modal-gated until the next frame so one Escape cannot also close exploration.
             _unlockReturnFrame = Time.frameCount;

@@ -227,13 +227,14 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 destination.Id = map.Id;
-                destination.Nodes = new[] { map.Nodes.Single(node => node.Id == "arrival") };
+                destination.Nodes = new[] { map.Nodes.Single(node => node.Id == "arrival"), passage };
                 mapsField.SetValue(screen, new[] { destination });
                 passage.TargetWorldId = destination.Id;
                 Assert.That(screen.CanEnterPlatformerWorld(destination), Is.True);
                 typeof(WorldMapScreen).GetMethod("DispatchNode", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                     .Invoke(screen, new object[] { passage, false });
                 Assert.That(screen.IsSelectingWorld, Is.False, "A passage must never begin an automatic world transfer.");
+                Assert.That(world.Progress.HasCompleted(map.Id, passage.Id), Is.True, "Reaching the passage must save its story milestone without travelling.");
                 yield return null;
                 Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
                 Assert.That(screen.IsPlatformerOpen, Is.True);

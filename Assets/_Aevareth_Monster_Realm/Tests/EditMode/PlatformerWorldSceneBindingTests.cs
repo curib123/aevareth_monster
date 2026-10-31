@@ -31,6 +31,9 @@ namespace Aevareth.Tests.EditMode
                     {
                         Assert.That(view.GetComponentsInChildren<PlatformerStoryPoint>(true), Is.Empty);
                         Assert.That(view.SupportsLocation(entry.Item2, "guardian"), Is.False);
+                        var fields = new SerializedObject(view);
+                        Assert.That(fields.FindProperty("_worldsButton").objectReferenceValue, Is.Not.Null);
+                        Assert.That(view.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null);
                     }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -75,6 +78,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(available.Invoke(owner, new object[] { unsupported }), Is.False, "An unsupported checkpoint must remain saved, rather than teleporting to the entry.");
                 Assert.That(session.Progress.CurrentMapId, Is.EqualTo(unsupported.Id));
                 Assert.That(session.GetCurrentNode(unsupported).Id, Is.EqualTo("root-warden"));
+                string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "aevareth-unsupported-" + System.Guid.NewGuid().ToString("N") + ".json");
+                const string document = "{\"version\":13,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"future-checkpoint\"}]}";
+                try
+                {
+                    System.IO.File.WriteAllText(path, document);
+                    var unknown = new WorldSession(path);
+                    typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, unknown);
+                    var verdant = (MapDefinition)maps.GetArrayElementAtIndex(0).objectReferenceValue;
+                    Assert.That(available.Invoke(owner, new object[] { verdant }), Is.False, "A checkpoint absent from current content must not fall back to arrival.");
+                    Assert.That(unknown.Progress.GetCurrentNodeId(verdant.Id), Is.EqualTo("future-checkpoint"));
+                    Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo(document));
+                }
+                finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
             }
             finally { Object.DestroyImmediate(unsupported); EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -87,7 +103,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var passage = new MapNodeDefinition { Id = "passage", Trigger = NodeTrigger.Portal, TargetWorldId = "tideglass-coast" };
+                var passage = new MapNodeDefinition { Id = "passage", Trigger = NodeTrigger.Portal, TargetWorldId = "tideglass-coast", GrantedStoryFlag = "passage-story" };
                 source.Id = "passage-test";
                 source.Nodes = new[] { passage };
                 var session = new WorldSession();
@@ -99,7 +115,8 @@ namespace Aevareth.Tests.EditMode
                     .Invoke(owner, new object[] { passage, false });
                 Assert.That(owner.IsSelectingWorld, Is.False);
                 Assert.That(session.Progress.CurrentMapId, Is.EqualTo(source.Id));
-                Assert.That(session.Progress.HasCompleted(source.Id, passage.Id), Is.False);
+                Assert.That(session.Progress.HasCompleted(source.Id, passage.Id), Is.True, "The passage milestone is saved without a world transfer.");
+                Assert.That(session.Progress.HasStoryFlag("passage-story"), Is.True);
             }
             finally
             {
