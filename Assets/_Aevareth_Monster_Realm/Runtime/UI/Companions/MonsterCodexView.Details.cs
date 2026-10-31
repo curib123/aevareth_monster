@@ -118,6 +118,7 @@ namespace Aevareth.UI
             if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.Discovered&&overview);
             if(_stats!=null)_stats.gameObject.SetActive(_entry.Discovered&&overview&&_monsterPresentation==null);
             if(_detailBody!=null)_detailBody.gameObject.SetActive(overview);
+            if(_monsterFieldNotesPanel!=null)_monsterFieldNotesPanel.gameObject.SetActive(overview);
             if(_detailScroll!=null)_detailScroll.gameObject.SetActive(!growth);
             if(_monsterGrowth!=null)_monsterGrowth.gameObject.SetActive(growth&&_entry.Discovered);
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();

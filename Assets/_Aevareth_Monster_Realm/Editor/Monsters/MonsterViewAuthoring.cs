@@ -23,6 +23,7 @@ namespace Aevareth.Editor
                 (element==MapElement.Grass?"land":element.ToString().ToLowerInvariant())+".png")).ToArray();
             var fade=FantasyUiStyle.Sprite("Backgrounds/readability_gradient.png");
             var flip=ImportMonsterFlipIcon();
+            var plus=ImportMonsterPlusIcon();
             string[] names={"Home/Home","World Map/World Map"};
             var scenes=new Scene[names.Length];var opened=new bool[names.Length];
             var views=new MonsterCodexView[names.Length];
@@ -34,12 +35,12 @@ namespace Aevareth.Editor
                     opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
                     if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
                     views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
-                    StyleApprovedDetail(new SerializedObject(views[i]),true);
+                    StyleApprovedDetail(new SerializedObject(views[i]),plus,true);
                     EnhanceMonsterDetail(new SerializedObject(views[i]),elements,fade,flip,true);
                 }
                 for(int i=0;i<names.Length;i++)
                 {
-                    StyleApprovedDetail(new SerializedObject(views[i]),false);
+                    StyleApprovedDetail(new SerializedObject(views[i]),plus,false);
                     EnhanceMonsterDetail(new SerializedObject(views[i]),elements,fade,flip,false);
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
@@ -62,6 +63,22 @@ namespace Aevareth.Editor
             }
             var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
             return sprite!=null?sprite:throw new InvalidOperationException("The monster flip sprite could not be loaded.");
+        }
+
+        private static Sprite ImportMonsterPlusIcon()
+        {
+            const string path="Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_plus.png";
+            if(!File.Exists(path))throw new InvalidOperationException("The authored monster growth icon is missing: "+path);
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+            if(importer==null)throw new InvalidOperationException("The monster growth icon could not be imported.");
+            if(importer.textureType!=TextureImporterType.Sprite||importer.spriteImportMode!=SpriteImportMode.Single||!importer.alphaIsTransparency)
+            {
+                importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+                importer.alphaIsTransparency=true;importer.SaveAndReimport();
+            }
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            return sprite!=null?sprite:throw new InvalidOperationException("The monster growth sprite could not be loaded.");
         }
 
         private static void EnhanceMonsterDetail(SerializedObject data,Sprite[] elements,Sprite fade,Sprite flip,bool validateOnly)
@@ -143,7 +160,7 @@ namespace Aevareth.Editor
             shadow.effectColor=new Color(.01f,.02f,.03f,.9f);shadow.effectDistance=new Vector2(1f,-2f);
         }
 
-        private static void StyleApprovedDetail(SerializedObject data,bool validateOnly)
+        private static void StyleApprovedDetail(SerializedObject data,Sprite plus,bool validateOnly)
         {
             var title=(Text)data.FindProperty("_detailTitle").objectReferenceValue;
             var metadata=(Text)data.FindProperty("_detailElement").objectReferenceValue;
@@ -154,9 +171,23 @@ namespace Aevareth.Editor
             var growth=(RectTransform)data.FindProperty("_monsterGrowth").objectReferenceValue;
             var points=(Text)data.FindProperty("_monsterGrowthPoints").objectReferenceValue;
             var hp=(RectTransform)data.FindProperty("_monsterHpBar").objectReferenceValue;
+            var body=(Text)data.FindProperty("_detailBody").objectReferenceValue;
+            var notesProperty=data.FindProperty("_monsterFieldNotesPanel");
+            var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+            var libraryScroll=(ScrollRect)data.FindProperty("_monsterScroll").objectReferenceValue;
             var theme=CommerceUiTheme.Load();
-            if(title==null||metadata==null||hero==null||grid==null||height==null||compactPoints==null||growth==null||points==null||hp==null||theme==null||theme.Paper==null||theme.Border==null)
+            if(title==null||metadata==null||hero==null||grid==null||height==null||compactPoints==null||growth==null||points==null||hp==null||
+               body==null||notesProperty==null||scroll==null||scroll.content==null||scroll.verticalScrollbar==null||
+               libraryScroll==null||libraryScroll.verticalScrollbar==null||plus==null||theme==null||theme.Paper==null||theme.Border==null)
                 throw new InvalidOperationException("The authored monster view is incomplete.");
+            if(body.transform.parent!=scroll.content||grid.parent!=scroll.content)
+                throw new InvalidOperationException("The overview sections must belong to the shared detail scroll content.");
+            foreach(var item in new[]{(grid,"Monster Stats Table"),(scroll.content,"Monster Field Notes Panel")})
+            {
+                var existing=item.Item1.Find(item.Item2);
+                if(existing!=null&&existing.GetComponent<Image>()==null)
+                    throw new InvalidOperationException("An overview section panel is invalid: "+item.Item2);
+            }
 
             var tabs=data.FindProperty("_monsterTabButtons");
             var indicators=data.FindProperty("_monsterTabIndicators");
@@ -197,6 +228,8 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("A monster growth control is missing: "+growthNames[i]);
                 var face=growthButtons[i].transform.Find("Monster Allocate Face");
                 if(face!=null&&face.GetComponent<Image>()==null)throw new InvalidOperationException("A monster growth control face is invalid: "+growthNames[i]);
+                var icon=growthButtons[i].transform.Find("Monster Allocate Icon");
+                if(icon!=null&&icon.GetComponent<Image>()==null)throw new InvalidOperationException("A monster growth control icon is invalid: "+growthNames[i]);
             }
             var hpTrack=hp.Find("Monster HP Track") as RectTransform;
             if(hpTrack==null||hp.Find("Monster HP Label")==null)
@@ -249,12 +282,13 @@ namespace Aevareth.Editor
                 CommerceUi.Region(label.rectTransform,.02f,.04f,.98f,.37f);
             }
             var formLabel=(Text)data.FindProperty("_formLabel").objectReferenceValue;
-            var body=(Text)data.FindProperty("_detailBody").objectReferenceValue;
             var equippedLabel=(Text)data.FindProperty("_equippedLabel").objectReferenceValue;
-            var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
             var skillLabel=scroll!=null&&scroll.content!=null?scroll.content.Find("CodexSkillLibraryLabel")?.GetComponent<Text>():null;
             StyleReadingText(formLabel,theme,36,true);StyleReadingText(equippedLabel,theme,32,true);
             StyleReadingText(skillLabel,theme,32,true);StyleReadingText(body,theme,32,false);
+            AuthorOverviewPanels(grid,scroll.content,body,theme,notesProperty);
+            MonsterCodexBuilder.HideScrollIndicators(libraryScroll);
+            MonsterCodexBuilder.HideScrollIndicators(scroll);
             for(int i=0;i<stats.Length;i++)
             {
                 float top=1f-i*.25f,bottom=top-.25f;
@@ -289,12 +323,42 @@ namespace Aevareth.Editor
                 var frame=growthRows[i].Find("Gilded Frame");if(frame!=null)frame.gameObject.SetActive(false);
                 var button=growthButtons[i];var hit=button.GetComponent<Image>();
                 hit.color=Color.clear;hit.raycastTarget=true;
-                var faceTransform=button.transform.Find("Monster Allocate Face");
-                var buttonFace=faceTransform!=null?faceTransform.GetComponent<Image>():CommerceUi.Surface("Monster Allocate Face",button.transform,theme,.20f,.12f,.80f,.88f);
-                CommerceUi.Region(buttonFace.rectTransform,.20f,.12f,.80f,.88f);buttonFace.raycastTarget=false;
-                buttonFace.transform.SetAsFirstSibling();button.targetGraphic=buttonFace;
+                var icon=button.transform.Find("Monster Allocate Icon")?.GetComponent<Image>();
+                if(icon==null)icon=CommerceUi.Art("Monster Allocate Icon",button.transform,plus,.12f,.12f,.88f,.88f);
+                icon.sprite=plus;icon.color=Color.white;icon.preserveAspect=true;icon.raycastTarget=false;
+                icon.enabled=true;icon.gameObject.SetActive(true);CommerceUi.Region(icon.rectTransform,.12f,.12f,.88f,.88f);
+                icon.rectTransform.localRotation=Quaternion.identity;button.targetGraphic=icon;
+                foreach(string oldName in new[]{"Monster Allocate Face","Label"})
+                {
+                    var obsolete=button.transform.Find(oldName);
+                    if(obsolete!=null)UnityEngine.Object.DestroyImmediate(obsolete.gameObject);
+                }
+                button.transition=Selectable.Transition.ColorTint;
+                var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=colors.selectedColor=new Color(.8f,.72f,.48f);
+                colors.pressedColor=new Color(.65f,.57f,.37f);colors.disabledColor=new Color(.6f,.6f,.6f,.35f);button.colors=colors;
             }
             height.floatValue=300f;compactPoints.boolValue=true;data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void AuthorOverviewPanels(RectTransform grid,RectTransform content,Text body,CommerceUiTheme theme,SerializedProperty notesProperty)
+        {
+            var table=grid.Find("Monster Stats Table") as RectTransform;
+            if(table==null)table=CommerceUi.Surface("Monster Stats Table",grid,theme).rectTransform;
+            CommerceUi.Region(table,0,0,1,1);table.GetComponent<Image>().raycastTarget=false;table.SetAsFirstSibling();
+            for(int i=1;i<4;i++)
+            {
+                string name="Monster Stat Divider "+i;
+                var divider=table.Find(name)?.GetComponent<Image>();
+                if(divider==null)divider=CommerceUi.Rect(name,table).gameObject.AddComponent<Image>();
+                float y=i*.25f;CommerceUi.Region(divider.rectTransform,.05f,y-.0015f,.95f,y+.0015f);
+                divider.color=new Color(.30f,.31f,.25f,.25f);divider.raycastTarget=false;
+            }
+            var notes=content.Find("Monster Field Notes Panel") as RectTransform;
+            if(notes==null)notes=CommerceUi.Surface("Monster Field Notes Panel",content,theme).rectTransform;
+            notes.GetComponent<Image>().raycastTarget=false;
+            notes.SetAsFirstSibling();
+            notes.gameObject.SetActive(body.gameObject.activeSelf);
+            notesProperty.objectReferenceValue=notes;
         }
 
         private static void StyleReadingText(Text text,CommerceUiTheme theme,int size,bool heading)

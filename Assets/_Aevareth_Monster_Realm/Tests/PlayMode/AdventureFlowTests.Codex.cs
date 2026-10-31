@@ -139,6 +139,10 @@ namespace Aevareth.Tests.PlayMode
             string initializedSave=File.ReadAllText(WorldPath);
             yield return Click(FindButton("MonsterCodexButton"));
             var scroll=FindComponent<ScrollRect>("Codex Monster Scroll");
+            Assert.That(scroll.verticalScrollbar,Is.Not.Null,"The authored scrollbar binding is retained.");
+            Assert.That(scroll.verticalScrollbar.GetComponentsInChildren<Graphic>(true).All(graphic=>!graphic.enabled&&!graphic.raycastTarget),Is.True,"The Codex scroll indicator remains hidden and cannot intercept dragging.");
+            scroll.OnScroll(new PointerEventData(EventSystem.current){scrollDelta=Vector2.down});
+            Assert.That(scroll.content.anchoredPosition.y,Is.GreaterThan(0),"Wheel scrolling still moves the Codex list.");
             var last=CodexView().GetComponentsInChildren<MonsterCodexCard>(false).Last();
             EventSystem.current.SetSelectedGameObject(last.Button.gameObject);yield return null;yield return null;
             Canvas.ForceUpdateCanvases();
@@ -152,6 +156,10 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("CodexEntry_flampio"));
             yield return Click(FindButton("Monster Skills Tab"));
             var library=FindComponent<ScrollRect>("Codex Skill Library");
+            Assert.That(library.verticalScrollbar,Is.Not.Null,"The authored scrollbar binding is retained.");
+            Assert.That(library.verticalScrollbar.GetComponentsInChildren<Graphic>(true).All(graphic=>!graphic.enabled&&!graphic.raycastTarget),Is.True,"The Skills scroll indicator stays hidden after the tab layout runs.");
+            library.OnScroll(new PointerEventData(EventSystem.current){scrollDelta=Vector2.down});
+            Assert.That(library.content.anchoredPosition.y,Is.GreaterThan(0),"Wheel scrolling still moves the Skills list.");
             var finalSkill=library.content.GetComponentsInChildren<SkillCardPanel>().Last(panel=>panel.name.StartsWith("CodexSkill_",StringComparison.Ordinal)).GetComponent<Selectable>();
             EventSystem.current.SetSelectedGameObject(finalSkill.gameObject);yield return null;yield return null;
             Assert.That(library.verticalNormalizedPosition,Is.LessThan(.02f),"Every catalog skill remains reachable through native focus.");

@@ -84,6 +84,78 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("Home/Home")][TestCase("World Map/World Map")]
+        public void SavedMonsterOverviewGrowthAndScrollControlsAreAuthored(string path)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
+            try
+            {
+                var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data=new SerializedObject(view);
+                var grid=(RectTransform)data.FindProperty("_statsGrid").objectReferenceValue;
+                var notes=(RectTransform)data.FindProperty("_monsterFieldNotesPanel").objectReferenceValue;
+                Assert.That(grid,Is.Not.Null);
+                Assert.That(notes,Is.Not.Null);
+                var table=grid.Find("Monster Stats Table");
+                Assert.That(table,Is.Not.Null,"The stats need their own authored table.");
+                Assert.That(table.GetComponent<Image>()?.sprite,Is.Not.Null);
+                for(int i=1;i<=3;i++)
+                {
+                    var divider=table.Find("Monster Stat Divider "+i)?.GetComponent<Image>();
+                    Assert.That(divider,Is.Not.Null,"The four rows need three dividers.");
+                    Assert.That(divider.raycastTarget,Is.False);
+                }
+                var detail=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                Assert.That(notes.parent,Is.SameAs(detail.content),"Field Notes use a separate panel in the detail scroll.");
+                Assert.That(notes.GetComponent<Image>()?.sprite,Is.Not.Null);
+                var plus=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Stats/stat_plus.png");
+                Assert.That(plus,Is.Not.Null);
+                var buttons=data.FindProperty("_monsterGrowthButtons");
+                Assert.That(buttons.arraySize,Is.EqualTo(4));
+                for(int i=0;i<buttons.arraySize;i++)
+                {
+                    var button=(Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(button,Is.Not.Null);
+                    var hit=button.GetComponent<Image>();
+                    Assert.That(hit,Is.Not.Null);
+                    Assert.That(hit.color.a,Is.EqualTo(0).Within(.001f),button.name);
+                    Assert.That(hit.raycastTarget,Is.True,button.name);
+                    var icon=button.transform.Find("Monster Allocate Icon")?.GetComponent<Image>();
+                    Assert.That(icon,Is.Not.Null,button.name);
+                    Assert.That(icon.sprite,Is.SameAs(plus),button.name);
+                    Assert.That(icon.raycastTarget,Is.False,button.name);
+                    Assert.That(button.targetGraphic,Is.SameAs(icon),button.name);
+                }
+                foreach(string field in new[]{"_monsterScroll","_detailScroll"})
+                {
+                    var scroll=(ScrollRect)data.FindProperty(field).objectReferenceValue;
+                    Assert.That(scroll,Is.Not.Null,field);
+                    Assert.That(scroll.verticalScrollbar,Is.Not.Null,field);
+                    var graphics=scroll.verticalScrollbar.GetComponentsInChildren<Graphic>(true);
+                    Assert.That(graphics.Length,Is.GreaterThan(0),field);
+                    Assert.That(graphics.All(graphic=>!graphic.enabled&&!graphic.raycastTarget),Is.True,field);
+                }
+                File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+                Assert.That(view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{}),Is.True);
+                var switchTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",BindingFlags.Instance|BindingFlags.NonPublic);
+                Assert.That(switchTab,Is.Not.Null);
+                Assert.That(grid.gameObject.activeSelf,Is.True);
+                Assert.That(notes.gameObject.activeSelf,Is.True);
+                switchTab.Invoke(view,new object[]{1});
+                Assert.That(grid.gameObject.activeSelf,Is.False);
+                Assert.That(notes.gameObject.activeSelf,Is.False);
+                switchTab.Invoke(view,new object[]{2});
+                Assert.That(grid.gameObject.activeSelf,Is.False);
+                Assert.That(notes.gameObject.activeSelf,Is.False);
+                for(int i=0;i<buttons.arraySize;i++)
+                    Assert.That(((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).interactable,Is.True,"Available points keep each growth button usable.");
+                switchTab.Invoke(view,new object[]{0});
+                Assert.That(grid.gameObject.activeSelf,Is.True);
+                Assert.That(notes.gameObject.activeSelf,Is.True);
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [TestCase("Home/Home")][TestCase("World Map/World Map")]
         public void SavedMonsterViewHasAllAuthoredReferences(string path)
         {
             var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");

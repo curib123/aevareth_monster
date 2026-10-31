@@ -57,9 +57,9 @@ namespace Aevareth.UI
         private Canvas _layoutCanvas;
         private CommerceHost _commerceHost;
         private Text _skillLibraryLabel;
-        [SerializeField] private RectTransform _statsGrid;
+        [SerializeField] private RectTransform _statsGrid, _monsterFieldNotesPanel;
         [SerializeField] private Text[] _statValues=new Text[4];
-        [SerializeField] private float _monsterStatsGridHeight=140f;
+        [SerializeField] private float _monsterStatsGridHeight=140f, _monsterFieldNotesPadding=24f;
         [SerializeField] private GameObject _monsterPresentation;
         [SerializeField] private Image _monsterHeroBackground;
         [SerializeField] private Sprite[] _monsterHeroBackgrounds=Array.Empty<Sprite>();
@@ -455,7 +455,7 @@ namespace Aevareth.UI
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
             if(rowWidth<=1)rowWidth=inner-26f;
             float top=12f;
-            if(_entry==null||!_entry.Discovered)DetailAuthoredText(_detailBody,rowWidth,ref top);
+            if(_entry==null||!_entry.Discovered)DetailFieldNotes(rowWidth,ref top);
             else if(_monsterTab==0)
             {
                 DetailAuthoredText(_formLabel,rowWidth,ref top);
@@ -475,7 +475,7 @@ namespace Aevareth.UI
                 DetailAuthoredText(_stats,rowWidth,ref top);
                 if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
                 {float gridHeight=Mathf.Max(_monsterStatsGridHeight,Mathf.Min(bodyHeight*.30f,380f));PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
-                DetailAuthoredText(_detailBody,rowWidth,ref top);
+                DetailFieldNotes(rowWidth,ref top);
             }
             if(_entry!=null&&_entry.Discovered&&_monsterTab==1)
             {
@@ -500,6 +500,18 @@ namespace Aevareth.UI
             }
             SetContentSize(content,top+24);
             if(_detailScroll.verticalScrollbar!=null)_detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
+        }
+        private void DetailFieldNotes(float width,ref float top)
+        {
+            if(_detailBody==null||!_detailBody.gameObject.activeSelf)return;
+            if(_monsterFieldNotesPanel==null){DetailAuthoredText(_detailBody,width,ref top);return;}
+            float inset=Mathf.Max(0f,_monsterFieldNotesPadding);
+            float textWidth=Mathf.Max(1f,width-inset*2f);
+            PlaceTop(_detailBody.rectTransform,width*.5f,top+inset,textWidth,48);
+            float textHeight=Mathf.Max(_detailBody.fontSize*1.35f,_detailBody.preferredHeight+8);
+            PlaceTop(_monsterFieldNotesPanel,width*.5f,top,width,textHeight+inset*2f);
+            PlaceTop(_detailBody.rectTransform,width*.5f,top+inset,textWidth,textHeight);
+            top+=textHeight+inset*2f+12f;
         }
         private static void DetailAuthoredText(Text text,float width,ref float top)
         {

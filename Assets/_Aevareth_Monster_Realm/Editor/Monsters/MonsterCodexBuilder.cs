@@ -119,7 +119,21 @@ namespace Aevareth.Editor
             Image handle=CreateImage("Handle",slide,null);Stretch(handle.rectTransform);handle.color=Gold;
             Scrollbar bar=track.gameObject.AddComponent<Scrollbar>();bar.direction=Scrollbar.Direction.BottomToTop;bar.handleRect=handle.rectTransform;bar.targetGraphic=handle;
             scroll.viewport=viewport;scroll.content=content;scroll.verticalScrollbar=bar;scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
+            HideScrollIndicators(scroll);
             return scroll;
+        }
+        internal static void HideScrollIndicators(ScrollRect scroll)
+        {
+            if(scroll==null||scroll.verticalScrollbar==null)
+                throw new InvalidOperationException("The Codex scroll view is missing its authored scrollbar.");
+            var bar=scroll.verticalScrollbar;
+            foreach(var graphic in bar.GetComponentsInChildren<Graphic>(true))
+            {
+                graphic.enabled=false;
+                graphic.raycastTarget=false;
+            }
+            bar.interactable=false;
+            var navigation=bar.navigation;navigation.mode=Navigation.Mode.None;bar.navigation=navigation;
         }
         private static Image Panel(string name,Transform parent)
         {
