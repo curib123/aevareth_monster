@@ -70,6 +70,24 @@ namespace Aevareth.Tests.EditMode
             Assert.That(first.yMax,Is.LessThanOrEqualTo(scroll.viewport.rect.yMax+2),"The first archive line must not be clipped when scrolled to the top.");
             Assert.That(first.Overlaps(scroll.viewport.rect),Is.True);
         }
+        [TestCase(360,640)][TestCase(720,1280)][TestCase(1080,2400)]
+        public void MonsterIdentityFitsItsReadableHeaderWithoutOverlap(int width,int height)
+        {
+            Home(width,height);var codex=Read<MonsterCodexView>(canvas.GetComponent<HomeScreen>(),"_codexView");
+            codex.OpenDetail(Session(),"leafkit","leafkit",null);codex.ApplyLayout();Canvas.ForceUpdateCanvases();
+            var hero=Read<RectTransform>(codex,"_monsterHeroSlot");
+            var shade=(RectTransform)hero.Find("Monster Identity Shade");
+            var title=RelativeRect(shade,Read<Text>(codex,"_detailTitle").rectTransform);
+            var metadata=RelativeRect(shade,Read<Text>(codex,"_detailElement").rectTransform);
+            foreach(var bounds in new[]{title,metadata})
+            {
+                Assert.That(bounds.xMin,Is.GreaterThanOrEqualTo(shade.rect.xMin-2));
+                Assert.That(bounds.xMax,Is.LessThanOrEqualTo(shade.rect.xMax+2));
+                Assert.That(bounds.yMin,Is.GreaterThanOrEqualTo(shade.rect.yMin-2));
+                Assert.That(bounds.yMax,Is.LessThanOrEqualTo(shade.rect.yMax+2));
+            }
+            Assert.That(title.Overlaps(metadata),Is.False);
+        }
         [TestCase(360,640)][TestCase(1080,2400)]
         public void MonsterGrowthControlsRemainInsideThePortraitFrame(int width,int height)
         {

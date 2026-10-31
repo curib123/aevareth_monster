@@ -59,6 +59,7 @@ namespace Aevareth.UI
         private Text _skillLibraryLabel;
         [SerializeField] private RectTransform _statsGrid;
         [SerializeField] private Text[] _statValues=new Text[4];
+        [SerializeField] private float _monsterStatsGridHeight=140f;
         [SerializeField] private GameObject _monsterPresentation;
         [SerializeField] private Image _monsterHeroBackground;
         [SerializeField] private Sprite[] _monsterHeroBackgrounds=Array.Empty<Sprite>();
@@ -74,6 +75,7 @@ namespace Aevareth.UI
         [SerializeField] private bool _monsterTabStyleAuthored;
         [SerializeField] private RectTransform _monsterGrowth;
         [SerializeField] private Text _monsterGrowthPoints;
+        [SerializeField] private bool _monsterCompactGrowthPoints;
         [SerializeField] private Text[] _monsterGrowthValues=Array.Empty<Text>();
         [SerializeField] private Button[] _monsterGrowthButtons=Array.Empty<Button>();
         [SerializeField] private RectTransform _monsterHeroSlot,_monsterHpBar;
@@ -426,10 +428,12 @@ namespace Aevareth.UI
             var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
             float width=size.x,height=size.y,inner=width-96f;
-            float heroHeight=Mathf.Min(height*.37f,700f),heroBottom=height-heroHeight;
+            float heroHeight=Mathf.Min(height*.31f,620f),heroBottom=height-heroHeight;
             PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
-            PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.37f,height-92f,width*.66f,92f);
-            PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.36f,height-170f,width*.64f,54f);
+            float identityHeight=heroHeight*.26f,identityTop=height-heroHeight*.02f;
+            float titleHeight=identityHeight*.60f,metadataHeight=identityHeight*.34f,identityGap=identityHeight*.06f;
+            PortraitResponsiveLayout.Place(_detailTitle.rectTransform,width*.37f,identityTop-titleHeight*.5f,width*.66f,titleHeight);
+            PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.36f,identityTop-titleHeight-identityGap-metadataHeight*.5f,width*.64f,metadataHeight);
             PortraitResponsiveLayout.Place((RectTransform)_detailBack.transform,width-94f,height-92f,132f,132f);
             if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-92f,heroBottom+82f,160f,96f);
             PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
@@ -444,29 +448,31 @@ namespace Aevareth.UI
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
             if(rowWidth<=1)rowWidth=inner-26f;
             float top=12f;
-            if(_entry==null||!_entry.Discovered)DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
+            if(_entry==null||!_entry.Discovered)DetailAuthoredText(_detailBody,rowWidth,ref top);
             else if(_monsterTab==0)
             {
-                DetailText(_formLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                DetailAuthoredText(_formLabel,rowWidth,ref top);
                 int count=0;foreach(var form in _forms)if(form!=null&&form.gameObject.activeSelf)count++;
                 float gap=10f,formWidth=(rowWidth-gap*Mathf.Max(0,count-1))/Mathf.Max(1,count);int column=0;
+                const float formHeight=240f, labelHeight=92f;
                 for(int i=0;i<_forms.Length;i++)if(_forms[i]!=null&&_forms[i].gameObject.activeSelf)
                 {
-                    PlaceTop((RectTransform)_forms[i].transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,180f);
+                    PlaceTop((RectTransform)_forms[i].transform,formWidth*.5f+column++*(formWidth+gap),top,formWidth,formHeight);
                     if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null&&_monsterFormArt[i].sprite!=null)
                     {
                         var sprite=_monsterFormArt[i].sprite;Rect visible=_bounds.TryGetValue(sprite,out Rect b)?b:new Rect(0,0,1,1);
-                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,65f),new Vector2(formWidth*.72f,100f),_monsterFormArt[i].color);
+                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,labelHeight+4f),new Vector2(formWidth*.72f,formHeight-labelHeight-16f),_monsterFormArt[i].color);
                     }
                 }
-                if(count>0)top+=196f;
-                DetailText(_stats,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
-                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf){PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,140);top+=164;}
-                DetailText(_detailBody,content,rowWidth,ref top,38,TextAnchor.UpperLeft);
+                if(count>0)top+=formHeight+16f;
+                DetailAuthoredText(_stats,rowWidth,ref top);
+                if(_statsGrid!=null&&_statsGrid.gameObject.activeSelf)
+                {float gridHeight=Mathf.Max(1f,_monsterStatsGridHeight);PlaceTop(_statsGrid,rowWidth*.5f,top,rowWidth,gridHeight);top+=gridHeight+24;}
+                DetailAuthoredText(_detailBody,rowWidth,ref top);
             }
-            if(_entry!=null&&_entry.Discovered&&_monsterTab!=2)
+            if(_entry!=null&&_entry.Discovered&&_monsterTab==1)
             {
-                DetailText(_equippedLabel,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
+                DetailAuthoredText(_equippedLabel,rowWidth,ref top);
                 if(_entry.Owned&&_equippedRoot!=null)
                 {
                     int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
@@ -480,13 +486,20 @@ namespace Aevareth.UI
                     }
                     float total=Mathf.Max(0,rowTop-12);PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,total);top+=total+16;
                 }
-                DetailText(_monsterSkillNotice,content,rowWidth,ref top,32,TextAnchor.MiddleLeft);
-                DetailText(_skillLibraryLabel,content,rowWidth,ref top,36,TextAnchor.MiddleLeft);
+                DetailAuthoredText(_monsterSkillNotice,rowWidth,ref top);
+                DetailAuthoredText(_skillLibraryLabel,rowWidth,ref top);
                 foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
-                {float cardHeight=panel.LayoutArchive(rowWidth,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
+                {float cardHeight=panel.LayoutArchive(rowWidth,true,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
             }
             SetContentSize(content,top+24);
             if(_detailScroll.verticalScrollbar!=null)_detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
+        }
+        private static void DetailAuthoredText(Text text,float width,ref float top)
+        {
+            if(text==null||!text.gameObject.activeSelf)return;
+            PlaceTop(text.rectTransform,width*.5f,top,width,48);
+            float height=Mathf.Max(text.fontSize*1.35f,text.preferredHeight+8);
+            PlaceTop(text.rectTransform,width*.5f,top,width,height);top+=height+12;
         }
         private static void DetailText(Text text,RectTransform parent,float width,ref float top,int size,TextAnchor alignment)
         {

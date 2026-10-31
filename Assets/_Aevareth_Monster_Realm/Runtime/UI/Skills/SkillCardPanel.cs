@@ -16,7 +16,7 @@ namespace Aevareth.UI
         private BattleSkill _skill;
         private int _shownUses;
         private static int _fontRevision;
-        private bool _archiveValid,_archiveCompact;
+        private bool _archiveValid,_archiveCompact,_archiveShowRole;
         private float _archiveWidth,_archiveHeight;
         private int _archiveFontRevision;
         private Text[] _archiveLabels;
@@ -99,18 +99,19 @@ namespace Aevareth.UI
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
-        public float LayoutArchive(float width,bool compact=false)
+        public float LayoutArchive(float width,bool compact=false,bool showRole=false)
         {
-            EnsureVisuals();float top=18,textLeft=width*.27f,textWidth=width*.70f;
-            _role.gameObject.SetActive(!compact&&_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
+            EnsureVisuals();bool libraryRow=compact&&showRole;
+            float top=libraryRow?12:18,textLeft=width*(libraryRow?.20f:.27f),textWidth=width*(libraryRow?.77f:.70f);
+            _role.gameObject.SetActive((!compact||showRole)&&_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
             if(_skill!=null)
             {
                 _role.text=Elements.DisplayName(_skill.Element)+" \u00b7 "+_skill.Role+
-                    (_skill.CooldownTurns>0?" \u00b7 Cooldown "+_skill.CooldownTurns+" turns":string.Empty);
+                    (!compact&&_skill.CooldownTurns>0?" \u00b7 Cooldown "+_skill.CooldownTurns+" turns":string.Empty);
                 _uses.text=_shownUses<0?_skill.MaxUses+" uses":Mathf.Clamp(_shownUses,0,_skill.MaxUses)+" / "+_skill.MaxUses+" uses";
             }
             if(_archiveLabels==null)_archiveLabels=new[]{_title,_role,_effect,_uses,_state};
-            bool unchanged=_archiveValid&&_archiveWidth==width&&_archiveCompact==compact&&_archiveFontRevision==_fontRevision;
+            bool unchanged=_archiveValid&&_archiveWidth==width&&_archiveCompact==compact&&_archiveShowRole==showRole&&_archiveFontRevision==_fontRevision;
             if(unchanged)for(int i=0;i<_archiveLabels.Length;i++)
             {
                 var label=_archiveLabels[i];
@@ -118,20 +119,17 @@ namespace Aevareth.UI
                     _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
             }
             if(unchanged)return _archiveHeight;
-            ArchiveLine(_title,textLeft,textWidth,ref top,compact?38:42);
-            if(!compact)
-            {
-                ArchiveLine(_role,textLeft,textWidth,ref top,32);
-                ArchiveLine(_effect,textLeft,textWidth,ref top,40);
-            }
-            ArchiveLine(_uses,textLeft,textWidth,ref top,36);
-            ArchiveLine(_state,textLeft,textWidth,ref top,compact?32:34);
-            float iconSize=width*.22f;
+            ArchiveLine(_title,textLeft,textWidth,ref top,libraryRow?32:compact?38:42);
+            if(!compact||showRole)ArchiveLine(_role,textLeft,textWidth,ref top,libraryRow?24:32);
+            if(!compact)ArchiveLine(_effect,textLeft,textWidth,ref top,40);
+            ArchiveLine(_uses,textLeft,textWidth,ref top,libraryRow?26:36);
+            ArchiveLine(_state,textLeft,textWidth,ref top,libraryRow?24:compact?32:34);
+            float iconSize=width*(libraryRow?.145f:.22f);
             var iconRect=(RectTransform)_artwork.transform;iconRect.anchorMin=iconRect.anchorMax=new Vector2(0,1);iconRect.pivot=new Vector2(0,1);
-            iconRect.anchoredPosition=new Vector2(width*.025f,-20);iconRect.sizeDelta=new Vector2(iconSize,iconSize);
             float height=Mathf.Max(compact?168:240,Mathf.Max(top+14,iconSize+40));
+            iconRect.anchoredPosition=new Vector2(width*.025f,libraryRow?-(height-iconSize)*.5f:-20);iconRect.sizeDelta=new Vector2(iconSize,iconSize);
             if(TryGetComponent<LayoutElement>(out var row))row.minHeight=row.preferredHeight=height;
-            _archiveValid=true;_archiveWidth=width;_archiveHeight=height;_archiveCompact=compact;_archiveFontRevision=_fontRevision;
+            _archiveValid=true;_archiveWidth=width;_archiveHeight=height;_archiveCompact=compact;_archiveShowRole=showRole;_archiveFontRevision=_fontRevision;
             for(int i=0;i<_archiveLabels.Length;i++)
             {
                 var label=_archiveLabels[i];_archiveTexts[i]=label.text;_archiveFonts[i]=label.font;_archivePixels[i]=label.pixelsPerUnit;

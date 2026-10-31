@@ -46,13 +46,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(panels.Length,Is.EqualTo(4));
             Assert.That(panels.Select(p=>((BattleSkill)p.GetType().GetProperty("Skill").GetValue(p)).Id),Is.EqualTo(new[]{"water-bubble-shot","grass-vine-lash","grass-grove-focus","grass-root-aegis"}));
             Assert.That(panels[0].GetComponentsInChildren<Text>().Any(t=>t.text.Replace(" ",string.Empty).Contains("18/25")),Is.True,"Current uses come from the owned companion.");
-            Assert.That(panels.All(p=>!p.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").gameObject.activeSelf),Is.True,"The equipped grid already conveys slot order.");
+            Assert.That(panels.Select(p=>p.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill State").text),Is.EqualTo(new[]{"Slot 1","Slot 2","Slot 3","Slot 4"}));
             Assert.That(library.GetComponent<ScrollRect>(),Is.Not.Null);
             Assert.That(library.GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
             var scroll=library.GetComponent<ScrollRect>();
-            Assert.That(equipped.IsChildOf(scroll.content),Is.True,"Overview, equipped slots and all skills share one usable viewport.");
+            Assert.That(equipped.IsChildOf(scroll.content),Is.True,"Equipped slots and all skills share one usable viewport.");
             var first=scroll.content.GetComponentsInChildren<SkillCardPanel>().First(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
             var final=scroll.content.GetComponentsInChildren<SkillCardPanel>().Last(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal));
+            Assert.That(first.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.True,"Library cards show their element and role.");
+            Assert.That(panels[0].GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.False,"Equipped slots stay compact.");
             Assert.That(((RectTransform)equipped).anchoredPosition.y,Is.GreaterThan(((RectTransform)first.transform).anchoredPosition.y));
             var lastRect=(RectTransform)final.transform;
             Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-lastRect.anchoredPosition.y+lastRect.rect.height),"The final skill has a fully scrollable trailing edge.");
@@ -96,8 +98,25 @@ namespace Aevareth.Tests.EditMode
                     var array=data.FindProperty(item.Item1);Assert.That(array.arraySize,Is.EqualTo(item.Item2),item.Item1);
                     for(int i=0;i<array.arraySize;i++)Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null,item.Item1+"["+i+"]");
                 }
+                var fill=(RectTransform)data.FindProperty("_monsterHpFill").objectReferenceValue;
+                var border=fill.parent.Find("Monster HP Border");
+                Assert.That(border,Is.Not.Null,"The health gauge frame must be authored.");
+                Assert.That(border.GetSiblingIndex(),Is.LessThan(fill.GetSiblingIndex()),"The health fill must render above its frame.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test] public void MonsterTitleKeepsAuthoredTextSettingsWhenDetailsRefresh()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            var title=(Text)new SerializedObject(_view).FindProperty("_detailTitle").objectReferenceValue;
+            title.fontSize=47;title.resizeTextForBestFit=false;title.resizeTextMinSize=17;title.resizeTextMaxSize=51;
+            _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});
+            _view.SetTab(true);_view.SetTab(false);
+            Assert.That(title.fontSize,Is.EqualTo(47));
+            Assert.That(title.resizeTextForBestFit,Is.False);
+            Assert.That(title.resizeTextMinSize,Is.EqualTo(17));
+            Assert.That(title.resizeTextMaxSize,Is.EqualTo(51));
         }
 
         [Test] public void SharedMonsterTabsSwitchContentWithoutWriting()
@@ -116,6 +135,35 @@ namespace Aevareth.Tests.EditMode
             growth.onClick.Invoke();Assert.That(Find("Monster Growth").gameObject.activeInHierarchy,Is.True);
             overview.onClick.Invoke();Assert.That(Find("Codex Stats Grid").gameObject.activeInHierarchy,Is.True);
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+        }
+
+        [Test] public void MonsterTabsShowOnlyTheirOwnPrimaryContent()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"]}");
+            _view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
+            bool Visible(string name)=>Find(name).gameObject.activeInHierarchy;
+            Assert.That(Visible("CodexForm_1"),Is.True);
+            Assert.That(Visible("Codex Stats Grid"),Is.True);
+            Assert.That(Visible("CodexDetailBody"),Is.True);
+            Assert.That(Visible("Codex Equipped Skills"),Is.False,"Equipped skills belong in the Skills tab.");
+            Assert.That(Visible("CodexSkill_fire-ember-shot"),Is.False);
+            Assert.That(Visible("Monster Growth"),Is.False);
+
+            Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
+            Assert.That(Visible("CodexForm_1"),Is.False);
+            Assert.That(Visible("Codex Stats Grid"),Is.False);
+            Assert.That(Visible("CodexDetailBody"),Is.False);
+            Assert.That(Visible("Codex Equipped Skills"),Is.True);
+            Assert.That(Visible("CodexSkill_fire-ember-shot"),Is.True);
+            Assert.That(Visible("Monster Growth"),Is.False);
+
+            Find("Monster Growth Tab").GetComponent<Button>().onClick.Invoke();
+            Assert.That(Visible("CodexForm_1"),Is.False);
+            Assert.That(Visible("Codex Equipped Skills"),Is.False);
+            Assert.That(Visible("CodexSkill_fire-ember-shot"),Is.False);
+            Assert.That(Visible("Monster Growth"),Is.True);
+            foreach(string stat in new[]{"Offence","Defence","Hp","Critical"})
+                Assert.That(Visible("Monster Allocate "+stat),Is.True,stat);
         }
 
         [Test] public void GrowthTabSpendsOnlyAvailablePointsThroughWorldSession()
@@ -148,6 +196,25 @@ namespace Aevareth.Tests.EditMode
             first.GetComponent<Button>().onClick.Invoke();
             Assert.That(session.Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
+        }
+        [Test] public void SelectingLockedSkillCancelsThePreviousEquipSelection()
+        {
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var stats=session.Progress.GetMonsterStats(monster);var known=session.Progress.GetKnownSkillIds(monster);
+            var available=BattleSkills.All.First(skill=>!known.Contains(skill.Id)&&SkillLearning.Eligible(skill,monster,10,stats));
+            var locked=BattleSkills.All.First(skill=>!SkillLearning.Eligible(skill,monster,10,stats));
+            _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
+            Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
+            Find("CodexSkill_"+available.Id).GetComponent<Button>().onClick.Invoke();
+            var panels=new SerializedObject(_view).FindProperty("_equippedPanels");
+            var slot=((SkillCardPanel)panels.GetArrayElementAtIndex(0).objectReferenceValue).GetComponent<Button>();
+            Assert.That(slot.interactable,Is.True);
+            string saved=File.ReadAllText(_path);
+            Find("CodexSkill_"+locked.Id).GetComponent<Button>().onClick.Invoke();
+            Assert.That(slot.interactable,Is.False,"A locked skill must clear the previous equip selection.");
+            slot.onClick.Invoke();
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(saved),"No skill should be equipped after selecting a locked skill.");
         }
         [Test] public void UnownedMonsterTabsNeverSpendOrLearn()
         {
@@ -211,11 +278,12 @@ namespace Aevareth.Tests.EditMode
         {
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");
             _view.Open(new WorldSession(_path),"leafkit",null);Open("aquafin");
-            Transform equipped=Find("Codex Equipped Skills");
-            Assert.That(equipped,Is.Not.Null);
-            Assert.That(equipped.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(Find("CodexDetailStats").GetComponent<Text>().text,Does.Contain("REFERENCE"));
             _view.SetTab(true);
+            Transform equipped=Find("Codex Equipped Skills");
+            Assert.That(equipped,Is.Not.Null);
+            Assert.That(equipped.gameObject.activeInHierarchy,Is.False,"An unowned monster must not show equipped slots on the Skills tab.");
+            Assert.That(equipped.GetComponentsInChildren<MonoBehaviour>().Count(c=>c.GetType().Name=="SkillCardPanel"),Is.Zero);
             Assert.That(Find("Codex Skill Library").GetComponentsInChildren<SkillCardPanel>().Count(c=>c.name.StartsWith("CodexSkill_",StringComparison.Ordinal)),Is.EqualTo(BattleSkills.All.Count));
         }
         [Test] public void UnknownDetailsConcealFormsAndEverySkillPanel()
