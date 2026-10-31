@@ -5,7 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
-using static Aevareth.Editor.StartupSceneBuilder;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
@@ -24,24 +23,14 @@ namespace Aevareth.Editor
                 var ornament = well.transform.Find("Gilded Ornament");
                 if (ornament != null) Object.DestroyImmediate(ornament.gameObject);
                 foreach (var outline in well.GetComponents<Outline>()) Object.DestroyImmediate(outline);
-                well.sprite = AdventureUiBuilder.Circle;
-                well.type = Image.Type.Simple;
-                well.color = GildedArtBuilder.Gold;
+                well.enabled = false;
                 well.raycastTarget = false;
                 var interior = well.transform.Find("Portrait Circle Interior");
-                var face = interior != null ? interior.GetComponent<Image>() : CreateImage("Portrait Circle Interior", well.transform, AdventureUiBuilder.Circle);
-                face.sprite = AdventureUiBuilder.Circle;
-                face.type = Image.Type.Simple;
-                face.color = GildedArtBuilder.Ink;
-                face.raycastTarget = false;
-                Stretch(face.rectTransform);
-                face.rectTransform.offsetMin = Vector2.one * 4f;
-                face.rectTransform.offsetMax = Vector2.one * -4f;
-                face.transform.SetAsFirstSibling();
+                if (interior != null) Object.DestroyImmediate(interior.gameObject);
             }
         }
 
-        [MenuItem("Tools/Aevareth/Project/Style Atlas Portrait Circles")]
+        [MenuItem("Tools/Aevareth/Project/Style Atlas Portraits")]
         public static void AuthorAtlasPortraits()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -55,7 +44,7 @@ namespace Aevareth.Editor
                 StyleAtlasPortraits(view);
                 view.ApplyLayout();
                 EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save atlas portrait circles.");
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save atlas portraits.");
             }
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }

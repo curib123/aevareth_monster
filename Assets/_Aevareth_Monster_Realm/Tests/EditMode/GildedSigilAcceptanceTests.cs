@@ -102,7 +102,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AtlasMonsterPortraitsUseFiveCircularWells()
+        public void AtlasMonsterPortraitsHaveNoBackgroundCircles()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
             var view=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldSelectionView>(true)).Single();
@@ -113,16 +113,14 @@ namespace Aevareth.Tests.EditMode
                 var portrait=portraits.GetArrayElementAtIndex(i).objectReferenceValue as Image;
                 Assert.That(portrait,Is.Not.Null);
                 var well=portrait.transform.parent.GetComponent<Image>();
-                Assert.That(well.sprite,Is.Not.Null);
-                Assert.That(well.sprite.name,Is.EqualTo("state_node"));
+                Assert.That(well.enabled,Is.False,"The portrait must render directly on the guide panel.");
                 var face=well.transform.Find("Portrait Circle Interior");
-                Assert.That(face,Is.Not.Null);
-                Assert.That(face.GetSiblingIndex(),Is.LessThan(portrait.transform.GetSiblingIndex()));
+                Assert.That(face,Is.Null);
             }
         }
 
         [Test]
-        public void AtlasCurrentPortraitArtworkFitsTheEnlargedCircularWells()
+        public void AtlasCurrentPortraitArtworkFitsTheEnlargedSlots()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/World Map/World Map.unity");
             var owner=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WorldMapScreen>(true)).Single();
