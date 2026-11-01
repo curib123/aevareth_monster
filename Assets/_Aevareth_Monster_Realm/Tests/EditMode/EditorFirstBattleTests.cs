@@ -14,6 +14,37 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test]
+        public void SavedBattleResultHasAnAuthoredTransitionGroup()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                var result=(GameObject)data.FindProperty("_resultPanel").objectReferenceValue;
+                var group=data.FindProperty("_resultCanvasGroup");
+                Assert.That(group,Is.Not.Null,"The result presenter needs an authored transition group.");
+                Assert.That(result.GetComponent<CanvasGroup>(),Is.Not.Null);
+                Assert.That(group.objectReferenceValue,Is.SameAs(result.GetComponent<CanvasGroup>()));
+                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
+                var artwork=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
+                var frame=typeof(BattleScreen).GetMethod("ApplyResultEntranceFrame",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                Assert.That(artwork,Is.Not.Null);Assert.That(frame,Is.Not.Null);
+                frame.Invoke(screen,new object[]{0f,true});
+                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.Zero);
+                Assert.That(artwork.rectTransform.localScale.x,Is.LessThan(1));
+                frame.Invoke(screen,new object[]{1f,true});
+                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
+                Assert.That(artwork.rectTransform.localScale,Is.EqualTo(Vector3.one));
+                frame.Invoke(screen,new object[]{0f,false});
+                Assert.That(artwork.rectTransform.localScale.x,Is.GreaterThan(.9f));
+                typeof(BattleScreen).GetMethod("ResetResultEntrance",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(screen,null);
+                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
+                Assert.That(artwork.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+        [Test]
         public void ResultTitleUsesOutcomeArtworkAndRestoresOtherOutcomeText()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");

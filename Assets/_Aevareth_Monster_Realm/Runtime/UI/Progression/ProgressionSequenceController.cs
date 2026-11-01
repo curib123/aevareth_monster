@@ -24,6 +24,9 @@ namespace Aevareth.UI
         [SerializeField] private AudioSource _audio;
         [SerializeField] private AudioClip _levelSound;
         [SerializeField] private AudioClip[] _evolutionSounds = Array.Empty<AudioClip>();
+        [Header("Progression motion")]
+        [SerializeField, Min(.1f)] private float _levelCelebrationSeconds = 1f;
+        [SerializeField, Min(.1f)] private float _evolutionTransitionSeconds = 2.4f;
         private readonly List<MonsterProgressionRecord> _records = new List<MonsterProgressionRecord>();
         private bool _advanceRequested;
         private Vector2 _floatOrigin;
@@ -127,7 +130,9 @@ namespace Aevareth.UI
                     SetPhase(ProgressionPhase.LevelUp, "LEVEL UP!  Lv. " + step.BeforeLevel + " → " + step.Level);
                     Set(_skills, "+" + step.PointsEarned + " manual stat point" + (step.PointsEarned == 1 ? "" : "s"));
                     Play(_levelSound, .22f);
-                    yield return Wait(Mathf.Clamp(1.8f / Math.Max(1, record.Levels.Count), .1f, .55f), t => Celebrate(record.Element, t, false));
+                    float levelDuration = Mathf.Max(.1f, _levelCelebrationSeconds);
+                    yield return Wait(Mathf.Clamp(levelDuration / Math.Max(1, record.Levels.Count), .1f, levelDuration),
+                        t => Celebrate(record.Element, t, false));
                     ResetTransient();
                     if (step.NewSkills.Count > 0)
                     {
@@ -148,7 +153,7 @@ namespace Aevareth.UI
                     Set(_skills, Elements.DisplayName(record.Element) + " essence awakens · Stage " + evolution.BeforeStage + " → " + evolution.Stage);
                     int element = (int)record.Element;
                     Play(element >= 0 && element < _evolutionSounds.Length ? _evolutionSounds[element] : _levelSound, .32f);
-                    yield return Wait(ReducedMotion ? .75f : 1.9f, t => EvolutionFrame(record.Element, t));
+                    yield return Wait(ReducedMotion ? .6f : Mathf.Max(.1f, _evolutionTransitionSeconds), t => EvolutionFrame(record.Element, t));
                     ResetTransient();
                     DisplayedStage = evolution.Stage; StageLabel();
                     Art(_portrait, evolution.AfterPortrait);
@@ -260,17 +265,22 @@ namespace Aevareth.UI
         private void Celebrate(MapElement element, float t, bool evolution)
         {
             if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, evolution, ReducedMotion); }
-            float wave = ReducedMotion ? 0 : Mathf.Sin(t * Mathf.PI);
-            if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * (evolution ? .055f : .04f));
+            float wave = ReducedMotion ? 0 : Mathf.Sin(Mathf.SmoothStep(0f, 1f, t) * Mathf.PI);
+            if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * (evolution ? .045f : .075f));
             if (_flash != null) _flash.color = new Color(1f, .94f, .74f,
-                ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0 : wave * (evolution ? .045f : .14f));
+                ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0 : wave * (evolution ? .045f : .09f));
         }
         private void EvolutionFrame(MapElement element, float t)
         {
             Celebrate(element, t, true);
-            float blend = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.4f, .85f, t));
+            float blend = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.35f, .76f, t));
             if (_portrait != null) _portrait.color = Color.Lerp(Color.white, new Color(1,1,1,0), blend);
-            if (_afterPortrait != null) _afterPortrait.color = new Color(1,1,1,blend);
+            if (_afterPortrait != null)
+            {
+                _afterPortrait.color = new Color(1,1,1,blend);
+                float reveal = ReducedMotion ? 1f : Mathf.Lerp(.92f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.35f, .95f, t)));
+                _afterPortrait.rectTransform.localScale = Vector3.one * reveal;
+            }
         }
         private void ResetTransient()
         {

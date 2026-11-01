@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -55,6 +56,78 @@ namespace Aevareth.Tests.PlayMode
             if (_resultClip != null) Object.Destroy(_resultClip);
             if (_clickClip != null) Object.Destroy(_clickClip);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ProgressionPlaysLevelAndEvolutionThenContinuesToFinalForm()
+        {
+            var texture=new Texture2D(8,8);
+            var before=Sprite.Create(texture,new Rect(0,0,4,8),Vector2.one*.5f);
+            var after=Sprite.Create(texture,new Rect(4,0,4,8),Vector2.one*.5f);
+            var monster=ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id="animation-preview";monster.DisplayName="Preview";monster.EvolutionFront=new[]{before,after};
+            try
+            {
+                var view=_root.AddComponent<ProgressionSequenceController>();
+                var portrait=new GameObject("Before",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                var evolved=new GameObject("After",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                portrait.transform.SetParent(_root.transform,false);evolved.transform.SetParent(_root.transform,false);
+                var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                typeof(ProgressionSequenceController).GetField("_portrait",flags).SetValue(view,portrait);
+                typeof(ProgressionSequenceController).GetField("_afterPortrait",flags).SetValue(view,evolved);
+                typeof(ProgressionSequenceController).GetField("_levelCelebrationSeconds",flags).SetValue(view,.2f);
+                typeof(ProgressionSequenceController).GetField("_evolutionTransitionSeconds",flags).SetValue(view,.6f);
+                var record=MonsterProgressionRecord.Preview(monster,880,1080);
+                Time.timeScale=0;
+                view.Present(new[]{record},true);
+                bool sawLevel=false,sawEvolution=false,sawBlend=false;
+                float deadline=Time.realtimeSinceStartup+8f;
+                while(view.Phase!=ProgressionPhase.EvolutionComplete && Time.realtimeSinceStartup<deadline)
+                {
+                    sawLevel|=view.Phase==ProgressionPhase.LevelUp;
+                    sawEvolution|=view.Phase==ProgressionPhase.Evolution;
+                    sawBlend|=view.Phase==ProgressionPhase.Evolution && evolved.color.a>0f && evolved.color.a<1f;
+                    yield return null;
+                }
+                Assert.That(sawLevel&&sawEvolution&&sawBlend,Is.True,"Level-up and the form blend must both be visible.");
+                Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.EvolutionComplete));
+                Assert.That(portrait.sprite,Is.SameAs(after));
+                view.Continue();yield return null;
+                Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
+                Assert.That(view.DisplayedExperience,Is.EqualTo(record.AfterExperience));
+            }
+            finally { Object.Destroy(monster);Object.Destroy(before);Object.Destroy(after);Object.Destroy(texture); }
+        }
+
+        [UnityTest]
+        public IEnumerator ResultRevealUsesUnscaledTimeAndRestoresOnDisableOrReducedMotion()
+        {
+            _root.SetActive(false);
+            var screen=_root.AddComponent<BattleScreen>();
+            var group=new GameObject("Result",typeof(RectTransform),typeof(CanvasGroup)).GetComponent<CanvasGroup>();
+            group.transform.SetParent(_root.transform,false);
+            var title=new GameObject("Title",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+            title.transform.SetParent(group.transform,false);
+            var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            typeof(BattleScreen).GetField("_resultCanvasGroup",flags).SetValue(screen,group);
+            typeof(BattleScreen).GetField("_resultTitleArtwork",flags).SetValue(screen,title);
+            typeof(BattleScreen).GetField("_initialized",flags).SetValue(screen,true);
+            _root.SetActive(true);
+            var reveal=typeof(BattleScreen).GetMethod("RevealResult",flags);
+            Time.timeScale=0;
+            screen.StartCoroutine((IEnumerator)reveal.Invoke(screen,new object[]{true}));
+            Assert.That(group.alpha,Is.Zero);
+            yield return new WaitForSecondsRealtime(.15f);
+            Assert.That(group.alpha,Is.InRange(.01f,.99f));
+            screen.enabled=false;
+            Assert.That(group.alpha,Is.EqualTo(1f));
+            Assert.That(title.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            screen.enabled=true;
+            screen.StartCoroutine((IEnumerator)reveal.Invoke(screen,new object[]{false}));
+            AevarethUiPreferences.ReducedMotion=true;
+            yield return null;
+            Assert.That(group.alpha,Is.EqualTo(1f));
+            Assert.That(title.rectTransform.localScale,Is.EqualTo(Vector3.one));
         }
 
         [UnityTest]

@@ -21,16 +21,19 @@ namespace Aevareth.UI
         {
             mesh.Clear();
             Vector2 center=rectTransform.rect.center;
-            Color tint=MapElementGraphic.ElementColor(_element);tint.a=.58f;
-            Color gold=new Color(1f,.82f,.42f,.56f);
+            float fade=_still?1f:Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0f,.18f,_time))*
+                (1f-Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.76f,1f,_time)));
+            Color tint=MapElementGraphic.ElementColor(_element);tint.a=.58f*fade;
+            Color gold=new Color(1f,.82f,.42f,.56f*fade);
             float spin=_still?0:_time*1.8f;
-            Ring(mesh,center,196,2,spin,tint);
-            Ring(mesh,center,213,1,-spin,gold);
+            float growth=_still?1f:Mathf.Lerp(.9f,1f,Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0f,.4f,_time)));
+            Ring(mesh,center,196*growth,2,spin,tint);
+            Ring(mesh,center,213*growth,1,-spin,gold);
             for(int i=0;i<10;i++)
             {
                 float angle=i*Mathf.PI*.2f+spin;
                 Vector2 direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-                Diamond(mesh,center+direction*213,6,gold);
+                Diamond(mesh,center+direction*(213*growth),6,gold);
             }
             if(_still) return;
             int count=_evolution?30:20;
@@ -40,7 +43,7 @@ namespace Aevareth.UI
                 float angle=i*2.399963f+spin;
                 Vector2 direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
                 Vector2 point=center+direction*(130+travel*145);
-                Color particle=tint;particle.a=(1-travel)*.82f;
+                Color particle=tint;particle.a=(1-travel)*.82f*fade;
                 float size=5+i%4*1.8f;
                 Element(mesh,point,size,angle,particle);
             }
@@ -60,7 +63,7 @@ namespace Aevareth.UI
                     Diamond(mesh,point,size*.4f,tint);break;
                 case MapElement.Grass:
                     if(((int)(angle*10)&1)==0) Quad(mesh,point+new Vector2(-size,-size),point+new Vector2(size,-size),point+new Vector2(size*.65f,size),point+new Vector2(-size*.7f,size*.9f),tint);
-                    else { Quad(mesh,point-Vector2.one*size,point+new Vector2(size,-size*.3f),point+Vector2.one*size,point+new Vector2(-size,size*.3f),tint);Line(mesh,point-Vector2.one*size,point+Vector2.one*size,1,Color.white); }break;
+                    else { Quad(mesh,point-Vector2.one*size,point+new Vector2(size,-size*.3f),point+Vector2.one*size,point+new Vector2(-size,size*.3f),tint);Line(mesh,point-Vector2.one*size,point+Vector2.one*size,1,new Color(1f,1f,1f,tint.a)); }break;
                 case MapElement.Air:
                     for(int j=0;j<10;j++) Line(mesh,point+Direction(j*.5f+angle)*(size*j/8f),point+Direction((j+1)*.5f+angle)*(size*(j+1)/8f),1.2f,tint);break;
                 case MapElement.Electric:

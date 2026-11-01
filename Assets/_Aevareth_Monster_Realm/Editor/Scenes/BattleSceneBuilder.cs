@@ -289,6 +289,7 @@ namespace Aevareth.Editor
                 Set(serialized, "_captureButton", capture);
                 Set(serialized, "_retreatButton", retreat);
                 Set(serialized, "_resultPanel", resultOverlay.gameObject);
+                BattleHudArtworkAuthoring.ConfigureResultTransition(resultOverlay.gameObject, serialized);
                 Set(serialized, "_resultTitle", resultTitle);
                 BattleHudArtworkAuthoring.ConfigureResultTitle(resultTitle, serialized);
                 Set(serialized, "_resultDescription", resultDescription);

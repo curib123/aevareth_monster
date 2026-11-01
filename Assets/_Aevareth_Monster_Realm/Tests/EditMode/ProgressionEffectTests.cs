@@ -10,6 +10,19 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ProgressionEffectTests
     {
+        [Test] public void CelebrationFadesInAndOutWhileReducedMotionStaysVisible()
+        {
+            var root=new GameObject("Progression effects",typeof(RectTransform),typeof(CanvasRenderer));
+            var graphic=root.AddComponent<ProgressionCelebrationGraphic>();
+            try
+            {
+                graphic.SetFrame(MapElement.Grass,0f,false,false); Assert.That(MaxAlpha(graphic),Is.EqualTo(0));
+                graphic.SetFrame(MapElement.Grass,.5f,false,false); Assert.That(MaxAlpha(graphic),Is.GreaterThan(0));
+                graphic.SetFrame(MapElement.Grass,1f,false,false); Assert.That(MaxAlpha(graphic),Is.EqualTo(0));
+                graphic.SetFrame(MapElement.Grass,0f,false,true); Assert.That(MaxAlpha(graphic),Is.GreaterThan(0));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
         [Test] public void EveryElementHasDistinctBoundedGeometryAndReducedMotionIsStatic()
         {
             var root=new GameObject("Progression effects",typeof(RectTransform),typeof(CanvasRenderer));
@@ -42,6 +55,17 @@ namespace Aevareth.Tests.EditMode
                     null,new[]{typeof(VertexHelper)},null).Invoke(graphic,new object[]{vertices});
                 var mesh=new Mesh();
                 try { vertices.FillMesh(mesh);var result=new List<Vector3>();mesh.GetVertices(result);return result; }
+                finally { Object.DestroyImmediate(mesh); }
+            }
+        }
+        private static byte MaxAlpha(ProgressionCelebrationGraphic graphic)
+        {
+            using(var vertices=new VertexHelper())
+            {
+                typeof(ProgressionCelebrationGraphic).GetMethod("OnPopulateMesh",BindingFlags.Instance|BindingFlags.NonPublic,
+                    null,new[]{typeof(VertexHelper)},null).Invoke(graphic,new object[]{vertices});
+                var mesh=new Mesh();
+                try { vertices.FillMesh(mesh); byte max=0; foreach(var color in mesh.colors32) if(color.a>max)max=color.a; return max; }
                 finally { Object.DestroyImmediate(mesh); }
             }
         }

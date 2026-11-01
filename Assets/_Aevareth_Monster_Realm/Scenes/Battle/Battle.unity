@@ -4687,6 +4687,9 @@ MonoBehaviour:
   _captureButton: {fileID: 97023469}
   _retreatButton: {fileID: 2136956413}
   _resultPanel: {fileID: 366105884}
+  _resultCanvasGroup: {fileID: 366105888}
+  _victoryRevealSeconds: 0.55
+  _defeatRevealSeconds: 0.42
   _progressionController: {fileID: 1610626408}
   _resultTitle: {fileID: 636857321}
   _resultTitleArtwork: {fileID: 1831414479}
@@ -7163,6 +7166,7 @@ GameObject:
   - component: {fileID: 366105885}
   - component: {fileID: 366105887}
   - component: {fileID: 366105886}
+  - component: {fileID: 366105888}
   m_Layer: 5
   m_Name: Battle Result Overlay
   m_TagString: Untagged
@@ -7233,6 +7237,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 366105884}
   m_CullTransparentMesh: 1
+--- !u!225 &366105888
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366105884}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &366682306
 GameObject:
   m_ObjectHideFlags: 0
@@ -19494,6 +19510,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: abbaf6387eff3ae4989fc159768c4992, type: 3}
   - {fileID: 8300000, guid: 3256093c5fbfac84a8a04c4223093058, type: 3}
   - {fileID: 8300000, guid: 0610818954091a545b6f8c637f965df4, type: 3}
+  _levelCelebrationSeconds: 1
+  _evolutionTransitionSeconds: 2.4
 --- !u!1 &1619738689
 GameObject:
   m_ObjectHideFlags: 0

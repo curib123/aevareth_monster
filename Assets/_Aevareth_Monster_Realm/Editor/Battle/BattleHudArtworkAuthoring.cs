@@ -15,6 +15,34 @@ namespace Aevareth.Editor
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Battle/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Battle Result Transition")]
+        public static void AuthorResultTransition()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var panel = data.FindProperty("_resultPanel").objectReferenceValue as GameObject;
+                if (panel == null) throw new InvalidOperationException("The authored result panel is missing.");
+                ConfigureResultTransition(panel, data);
+                data.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        internal static void ConfigureResultTransition(GameObject panel, SerializedObject data)
+        {
+            var group = panel.GetComponent<CanvasGroup>();
+            if (group == null) group = panel.AddComponent<CanvasGroup>();
+            data.FindProperty("_resultCanvasGroup").objectReferenceValue = group;
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Battle Result Titles")]
         public static void AuthorResultTitles()
         {

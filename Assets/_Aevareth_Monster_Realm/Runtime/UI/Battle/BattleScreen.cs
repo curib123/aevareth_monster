@@ -54,6 +54,9 @@ namespace Aevareth.UI
         [SerializeField] private Button _captureButton;
         [SerializeField] private Button _retreatButton;
         [SerializeField] private GameObject _resultPanel;
+        [SerializeField] private CanvasGroup _resultCanvasGroup;
+        [SerializeField, Min(.05f)] private float _victoryRevealSeconds = .55f;
+        [SerializeField, Min(.05f)] private float _defeatRevealSeconds = .42f;
         [SerializeField] private ProgressionSequenceController _progressionController;
         [SerializeField] private Text _resultTitle;
         [SerializeField] private Image _resultTitleArtwork;
@@ -89,6 +92,7 @@ namespace Aevareth.UI
         private int _experienceBeforeBattle;
         private bool _growthPresented;
         private bool _resultFeedbackPlayed;
+        private bool _resultEntrancePlayed;
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
         private Button[] _boundButtons;
@@ -152,6 +156,7 @@ namespace Aevareth.UI
                 _evolutionAfterArt.color = Color.white;
             }
             StopAllCoroutines();
+            ResetResultEntrance();
             if (!_initialized) return;
             _busy = false;
             SetControls(false);
@@ -688,6 +693,14 @@ namespace Aevareth.UI
                 }
             }
             if (_resultPanel != null) _resultPanel.SetActive(true);
+            if (!_resultEntrancePlayed && _battle != null && !_battle.Captured &&
+                (_battle.Victory || _battle.PlayerHp <= 0))
+            {
+                _resultEntrancePlayed = true;
+                if (Application.isPlaying && isActiveAndEnabled && !AevarethUiPreferences.ReducedMotion && _resultCanvasGroup != null)
+                    StartCoroutine(RevealResult(_battle.Victory));
+                else ResetResultEntrance();
+            }
             if (_battle == null && _resultPanel != null)
                 AevarethUiSkin.SetOutcomeOrnament(_resultPanel.transform, null);
             if (_progressionController != null)
@@ -732,6 +745,34 @@ namespace Aevareth.UI
             if (_resultTitleArtwork == null) return;
             _resultTitleArtwork.sprite = artwork;
             _resultTitleArtwork.enabled = showArtwork;
+        }
+
+        private IEnumerator RevealResult(bool victory)
+        {
+            float duration = Mathf.Max(.05f, victory ? _victoryRevealSeconds : _defeatRevealSeconds);
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                if (AevarethUiPreferences.ReducedMotion) break;
+                ApplyResultEntranceFrame(elapsed / duration, victory);
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            ResetResultEntrance();
+        }
+
+        private void ApplyResultEntranceFrame(float progress, bool victory)
+        {
+            float eased = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress));
+            if (_resultCanvasGroup != null) _resultCanvasGroup.alpha = eased;
+            if (_resultTitleArtwork != null)
+                _resultTitleArtwork.rectTransform.localScale = Vector3.one * Mathf.Lerp(victory ? .88f : .96f, 1f, eased);
+        }
+
+        private void ResetResultEntrance()
+        {
+            if (_resultCanvasGroup != null) _resultCanvasGroup.alpha = 1f;
+            if (_resultTitleArtwork != null) _resultTitleArtwork.rectTransform.localScale = Vector3.one;
         }
 
         private bool NeedsFarmRecovery()

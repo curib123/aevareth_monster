@@ -17,7 +17,8 @@ namespace Aevareth.Tests.EditMode
         private Texture2D _texture;
         private Sprite _first, _second;
         private Component _controller;
-        private Image _portrait;
+        private Image _portrait, _afterPortrait, _flash;
+        private bool _reducedMotion, _reducedFlash;
         [SetUp] public void SetUp()
         {
             Type type = typeof(BattleScreen).Assembly.GetType("Aevareth.UI.ProgressionSequenceController");
@@ -26,9 +27,17 @@ namespace Aevareth.Tests.EditMode
             _controller = _root.AddComponent(type);
             _portrait = new GameObject("Portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             _portrait.transform.SetParent(_root.transform, false);
+            _afterPortrait = new GameObject("After portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            _afterPortrait.transform.SetParent(_root.transform, false);
+            _flash = new GameObject("Flash", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            _flash.transform.SetParent(_root.transform, false);
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_portrait").objectReferenceValue = _portrait;
+            serialized.FindProperty("_afterPortrait").objectReferenceValue = _afterPortrait;
+            serialized.FindProperty("_flash").objectReferenceValue = _flash;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            _reducedMotion=AevarethUiPreferences.ReducedMotion; _reducedFlash=AevarethUiPreferences.ReducedFlash;
+            AevarethUiPreferences.ReducedMotion=false; AevarethUiPreferences.ReducedFlash=false;
             _texture = new Texture2D(8, 8);
             _first = Sprite.Create(_texture, new Rect(0, 0, 4, 8), Vector2.one * .5f);
             _second = Sprite.Create(_texture, new Rect(4, 0, 4, 8), Vector2.one * .5f);
@@ -39,6 +48,7 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown()
         {
+            AevarethUiPreferences.ReducedMotion=_reducedMotion; AevarethUiPreferences.ReducedFlash=_reducedFlash;
             if (_root != null) Object.DestroyImmediate(_root);
             foreach (Object asset in new Object[]{_monster,_other,_first,_second,_texture}) if(asset!=null) Object.DestroyImmediate(asset);
         }
@@ -62,6 +72,44 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Value("Phase").ToString(),Is.EqualTo("Evolution"));
             Preview(receipt,"EvolutionComplete",1f);
             Assert.That(_portrait.sprite,Is.SameAs(_second));
+        }
+        [Test] public void LevelAndEvolutionMotionSettleAndSkipRestoresEveryTransient()
+        {
+            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            Preview(receipt,"LevelUp",0f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            Preview(receipt,"LevelUp",.5f); Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
+            Preview(receipt,"LevelUp",1f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            Preview(receipt,"Evolution",.1f);
+            Assert.That(_portrait.color.a,Is.EqualTo(1f).Within(.001f));
+            Assert.That(_afterPortrait.color.a,Is.EqualTo(0f).Within(.001f));
+            Preview(receipt,"Evolution",.55f);
+            Assert.That(_portrait.color.a,Is.InRange(.01f,.99f));
+            Assert.That(_afterPortrait.color.a,Is.InRange(.01f,.99f));
+            Assert.That(_afterPortrait.rectTransform.localScale.x,Is.InRange(.92f,1f));
+            Preview(receipt,"Evolution",1f);
+            Assert.That(_portrait.color.a,Is.EqualTo(0f).Within(.001f));
+            Assert.That(_afterPortrait.color.a,Is.EqualTo(1f).Within(.001f));
+            Assert.That(_afterPortrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            Call("SkipAnimation");
+            Assert.That(_portrait.sprite,Is.SameAs(_second));
+            Assert.That(_portrait.color,Is.EqualTo(Color.white));
+            Assert.That(_portrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            Assert.That(_afterPortrait.gameObject.activeSelf,Is.False);
+            Assert.That(_flash.color,Is.EqualTo(Color.clear));
+        }
+        [Test] public void ReducedMotionAndReducedFlashKeepTheEvolutionReadableAndStill()
+        {
+            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            AevarethUiPreferences.ReducedMotion=true;
+            Preview(receipt,"Evolution",.55f);
+            Assert.That(_portrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            Assert.That(_afterPortrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            Assert.That(_afterPortrait.color.a,Is.InRange(.01f,.99f));
+            Assert.That(_flash.color.a,Is.Zero);
+            AevarethUiPreferences.ReducedMotion=false; AevarethUiPreferences.ReducedFlash=true;
+            Preview(receipt,"LevelUp",.5f);
+            Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
+            Assert.That(_flash.color.a,Is.Zero);
         }
         [Test] public void BatchSummaryHandlesMultipleMonstersAndDeduplicatesRepeatedParticipants()
         {
