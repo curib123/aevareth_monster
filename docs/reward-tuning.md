@@ -1,4 +1,4 @@
-﻿# Reward tuning
+# Reward tuning
 
 Rewards are committed through the existing world progress transaction. A chest or other one-time node is paid once; changing its data does not pay it again to players who already completed it. Existing saves and item IDs remain in use.
 
@@ -12,4 +12,4 @@ The Verdant Foxfire Cache gives 75 coins, one Vital Draught, and one Greater Vit
 
 In `Resources/Aevareth/Adventure/GameBalance.asset`, `Repeat Wild Coins`, `Repeat Trainer Coins`, and `Repeat Boss Coins` control repeat battle payouts. They are now 10, 18, and 30 respectively (previously 8, 15, and 25). At the current 30-coin prism price, three repeat wild victories buy one prism. First victory coin amounts remain on each map node; battle and quest experience scaling is also in GameBalance. Adventure activity rewards are authored on their corresponding world story assets and use the existing activity transaction. Shop prices and item definitions are in CommerceCatalog.
 
-This is a starting economy tuning based on existing shop prices, not a measured full-campaign or device playtest. The authored platformer currently covers Verdant Reach; unfinished worlds remain unavailable. Guardian prism grants, the legacy lantern story bundle, and Codex milestone amounts still use existing fixed rules; changing those requires implementation work. The reward panel supports at most two distinct item types per chest unless its authored UI is extended.
+This is a starting economy tuning based on existing shop prices, not a measured full-campaign or device playtest. The authored platformer currently covers Verdant Reach; unfinished worlds remain unavailable. The same GameBalance asset exposes `Guardian Prism Reward`, `Lantern Tonic Reward`, `Lantern Vial Reward`, `Codex Reward Coins`, and `Codex Reward Prisms`. The Codex arrays correspond to the existing 10, 25, and 50 companion milestones; keep exactly three entries in each array. Those thresholds and their saved claim identities stay fixed. Invalid GameBalance settings prevent the balance asset from loading. Prism rewards are distributed across the existing element order. Amounts must be nonnegative; guardian, lantern, and Codex prism counts are capped at 1,000. The reward panel supports at most two distinct item types per chest unless its authored UI is extended.

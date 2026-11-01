@@ -81,6 +81,28 @@ namespace Aevareth.Tests.EditMode
             }
             finally{Object.DestroyImmediate(enemy);}
         }
+        [Test] public void CodexMilestonePayoutsUseTheBalanceAssetAndRemainClaimedAfterReload()
+        {
+            var balance=GameBalance.Current;
+            var coins=typeof(GameBalance).GetField("CodexRewardCoins");
+            var prisms=typeof(GameBalance).GetField("CodexRewardPrisms");
+            Assert.That(coins,Is.Not.Null);Assert.That(prisms,Is.Not.Null);
+            var oldCoins=coins.GetValue(balance);var oldPrisms=prisms.GetValue(balance);
+            var extras=Enumerable.Range(1,9).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="tuned-owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();
+            try
+            {
+                coins.SetValue(balance,new[]{60,250,500});prisms.SetValue(balance,new[]{2,10,20});
+                File.WriteAllText(_path,"{\"version\":13,\"coins\":10,\"capturedMonsterIds\":["+string.Join(",",extras.Select(m=>"\""+m.Id+"\""))+"]}");
+                _world=new WorldSession(_path);var monsters=new[]{_monster}.Concat(extras).ToArray();
+                Assert.That(Call("TryClaimCodexRewards",_commerce,"leafkit",monsters,"tuned-claim"),Is.EqualTo(true));
+                Assert.That(_world.Progress.Coins,Is.EqualTo(70));Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(1));
+                Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Water)),Is.EqualTo(1));
+                _world=new WorldSession(_path);Assert.That(Call("TryClaimCodexRewards",_commerce,"leafkit",monsters,"tuned-again"),Is.EqualTo(true));
+                Assert.That(_world.Progress.Coins,Is.EqualTo(70));Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(1));
+                Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Water)),Is.EqualTo(1));
+            }
+            finally{coins.SetValue(balance,oldCoins);prisms.SetValue(balance,oldPrisms);foreach(var monster in extras)Object.DestroyImmediate(monster);}
+        }
         [Test] public void CodexOwnershipRewardIsOncePerMilestoneAcrossNewConfirmationIds()
         {
             var extras=Enumerable.Range(1,9).Select(i=>{var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id="owned-"+i;m.DisplayName=m.Id;return m;}).ToArray();

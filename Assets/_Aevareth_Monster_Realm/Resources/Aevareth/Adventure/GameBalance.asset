@@ -49,6 +49,11 @@ MonoBehaviour:
   RepeatWildCoins: 10
   RepeatTrainerCoins: 18
   RepeatBossCoins: 30
+  GuardianPrismReward: 1
+  LanternTonicReward: 1
+  LanternVialReward: 1
+  CodexRewardCoins: 64000000fa000000f4010000
+  CodexRewardPrisms: 050000000a00000014000000
   EvolutionTwo: 10
   EvolutionThree: 20
   EvolutionFour: 40

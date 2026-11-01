@@ -44,6 +44,34 @@ namespace Aevareth.Tests.EditMode
             var reopened=new WorldSession(_path);Assert.That(reopened.Progress.HasCompleted(_map.Id,"guardian"),Is.True);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
             Assert.That(reopened.CompleteNode(_map,_map.Nodes[0]),Is.True,reopened.LastError);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
         }
+        [Test] public void GuardianAndLanternBundleCountsCanBeTunedWithoutChangingClaims()
+        {
+            var balance = GameBalance.Current;
+            var guardian = typeof(GameBalance).GetField("GuardianPrismReward");
+            var tonic = typeof(GameBalance).GetField("LanternTonicReward");
+            var vial = typeof(GameBalance).GetField("LanternVialReward");
+            Assert.That(guardian, Is.Not.Null);
+            Assert.That(tonic, Is.Not.Null);
+            Assert.That(vial, Is.Not.Null);
+            object oldGuardian = guardian.GetValue(balance), oldTonic = tonic.GetValue(balance), oldVial = vial.GetValue(balance);
+            try
+            {
+                guardian.SetValue(balance, 2); tonic.SetValue(balance, 3); vial.SetValue(balance, 2);
+                Load("[]");
+                Assert.That(_world.CompleteNode(_map, _map.Nodes[0]), Is.True, _world.LastError);
+                Assert.That(_world.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(2));
+                _map.Nodes[0].Id = "lantern"; _map.Nodes[0].Trigger = NodeTrigger.None;
+                _map.Nodes[0].GrantedStoryFlag = "lanterns-beacon-restored";
+                Assert.That(_world.CompleteNode(_map, _map.Nodes[0]), Is.True, _world.LastError);
+                Assert.That(_world.Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(3));
+                Assert.That(_world.Progress.GetItemCount(ItemIds.WeakeningVial), Is.EqualTo(2));
+                Assert.That(_world.CompleteNode(_map, _map.Nodes[0]), Is.True);
+                var reopened = new WorldSession(_path);
+                Assert.That(reopened.Progress.GetItemCount(ItemIds.EmpowerTonic), Is.EqualTo(3));
+                Assert.That(reopened.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(2));
+            }
+            finally { guardian.SetValue(balance, oldGuardian); tonic.SetValue(balance, oldTonic); vial.SetValue(balance, oldVial); }
+        }
         [Test] public void CustomTreasurePersistsAndCannotBeReclaimedAfterReload()
         {
             Load("[]");

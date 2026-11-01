@@ -51,12 +51,12 @@ namespace Aevareth.Adventure
                 foreach(var reward in node.ChestItems)GrantRewardItem(reward.ItemId,reward.Count);
                 _commerceClaims.Add(source);
             }
-            else if(node.Trigger==NodeTrigger.Boss) GrantCommerceReward("guardian:"+NodeKey(map.Id,node.Id),ItemIds.Prism(map.Element));
+            else if(node.Trigger==NodeTrigger.Boss) GrantCommerceReward("guardian:"+NodeKey(map.Id,node.Id),ItemIds.Prism(map.Element),GameBalance.Current.GuardianPrismReward);
         }
-        private void GrantCommerceReward(string source,params string[] items)
+        private void GrantCommerceReward(string source,string item,int count)
         {
             if(_commerceClaims.Contains(source)) return;
-            foreach(string item in items)GrantRewardItem(item,1);
+            GrantRewardItem(item,count);
             _commerceClaims.Add(source);
         }
         /// <summary>Positive rewards never strand committed gameplay when a stack is full.</summary>
@@ -85,8 +85,8 @@ namespace Aevareth.Adventure
             if(flag!="lanterns-beacon-restored" || HasStoryFlag(flag)) return;
             const string source="quest:lanterns-beacon-restored";
             if(_commerceClaims.Contains(source)) return;
-            GrantRewardItem(ItemIds.EmpowerTonic,1);
-            GrantRewardItem(ItemIds.WeakeningVial,1);
+            GrantRewardItem(ItemIds.EmpowerTonic,GameBalance.Current.LanternTonicReward);
+            GrantRewardItem(ItemIds.WeakeningVial,GameBalance.Current.LanternVialReward);
             _commerceClaims.Add(source);
         }
     }

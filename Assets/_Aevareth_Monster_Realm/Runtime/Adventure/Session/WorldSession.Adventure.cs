@@ -186,7 +186,8 @@ namespace Aevareth.Adventure
         {
             if(!CanManageCommerce()||commerce==null||!commerce.IsValid)return false;
             const string operation="adventure-codex-rewards";if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
-            int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();int[] thresholds={10,25,50},coins={100,250,500},prisms={5,10,20};
+            int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();int[] thresholds={10,25,50};
+            var coins=GameBalance.Current.CodexRewardCoins;var prisms=GameBalance.Current.CodexRewardPrisms;
             for(int i=0;i<thresholds.Length;i++)if(count>=thresholds[i]&&!updated.HasCommerceClaim("codex-owned-"+thresholds[i]))
             {
                 updated.AddCoins(coins[i]);
