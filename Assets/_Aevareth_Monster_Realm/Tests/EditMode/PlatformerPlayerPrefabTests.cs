@@ -9,6 +9,31 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerPlayerPrefabTests
     {
         [Test]
+        public void PlayerAndSavedCourseUseAuthoredWorldMovementAudio()
+        {
+            var catalog = JsonUtility.FromJson<NonSkillSfxCatalog>(
+                Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource).text);
+            foreach (string path in new[] {
+                "Assets/_Aevareth_Monster_Realm/Prefabs/PlatformerPlayer.prefab",
+                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var audio = prefab.GetComponentInChildren<PlatformerMotionAudio>(true);
+                Assert.That(audio, Is.Not.Null, path);
+                var fields = new SerializedObject(audio);
+                Assert.That(fields.FindProperty("_effects").objectReferenceValue,
+                    Is.EqualTo(audio.GetComponent<PlatformerFootstepEffects>()), path);
+                foreach (string name in new[] { "_walkCue", "_runCue", "_slideCue", "_landCue" })
+                {
+                    string id = fields.FindProperty(name).stringValue;
+                    var cue = catalog.cues.Single(c => c.id == id);
+                    Assert.That(cue.ui, Is.False, id + " must follow the world-sound volume.");
+                    Assert.That(Resources.Load<AudioClip>(cue.resource), Is.Not.Null, id);
+                }
+            }
+        }
+
+        [Test]
         public void PlayerHasAuthoredAnimationControllersForBothSelectableCharacters()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(

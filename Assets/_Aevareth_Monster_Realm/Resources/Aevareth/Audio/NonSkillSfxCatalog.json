@@ -81,6 +81,38 @@
       "cooldown": 0.55
     },
     {
+      "id": "sfx_platformer_walk",
+      "resource": "Aevareth/Audio/Sfx/sfx_world_step_soft",
+      "ui": false,
+      "priority": 0,
+      "gain": 0.36,
+      "cooldown": 0.27
+    },
+    {
+      "id": "sfx_platformer_run",
+      "resource": "Aevareth/Audio/Sfx/sfx_world_step_soft",
+      "ui": false,
+      "priority": 0,
+      "gain": 0.44,
+      "cooldown": 0.18
+    },
+    {
+      "id": "sfx_platformer_slide",
+      "resource": "Aevareth/Audio/Sfx/sfx_platformer_slide",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.42,
+      "cooldown": 0.28
+    },
+    {
+      "id": "sfx_platformer_land",
+      "resource": "Aevareth/Audio/Sfx/sfx_platformer_land",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.48,
+      "cooldown": 0.18
+    },
+    {
       "id": "sfx_world_step_soft",
       "resource": "Aevareth/Audio/Sfx/sfx_world_step_soft",
       "ui": false,

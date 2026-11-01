@@ -153,13 +153,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CatalogHasThirtyThreeUniqueExistingMonoPcmClips()
+        public void CatalogHasUniqueExistingMonoPcmCues()
         {
             var json = Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource);
             Assert.That(json, Is.Not.Null);
             var catalog = JsonUtility.FromJson<NonSkillSfxCatalog>(json.text);
-            Assert.That(catalog.cues.Length, Is.EqualTo(33));
-            Assert.That(catalog.cues.Select(cue=>cue.id).Distinct().Count(), Is.EqualTo(33));
+            Assert.That(catalog.cues.Length, Is.EqualTo(37));
+            Assert.That(catalog.cues.Select(cue=>cue.id).Distinct().Count(), Is.EqualTo(catalog.cues.Length));
             foreach (var cue in catalog.cues)
             {
                 AudioClip clip = Resources.Load<AudioClip>(cue.resource);
