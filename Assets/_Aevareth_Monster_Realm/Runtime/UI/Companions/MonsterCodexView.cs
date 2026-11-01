@@ -71,6 +71,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _monsterHpFill;
         [SerializeField] private Text _monsterHpValue;
         [SerializeField] private RectTransform _monsterTabs;
+        [SerializeField] private float _monsterTabHeight=124f, _monsterTabWidthFraction=.96f;
         [SerializeField] private Button[] _monsterTabButtons=Array.Empty<Button>();
         [SerializeField] private GameObject[] _monsterTabIndicators=Array.Empty<GameObject>();
         [SerializeField] private Image[] _monsterTabIcons=Array.Empty<Image>();
@@ -472,8 +473,9 @@ namespace Aevareth.UI
             if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-78f,heroBottom+82f,104f,104f);
             LayoutPartyDetail(width*.19f,heroBottom+82f,width*.30f,76f);
             PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
-            PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,heroBottom-140f,width*.92f,108f);
-            float bodyTop=Mathf.Max(300f,heroBottom-210f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
+            float tabTop=heroBottom-84f,tabHeight=Mathf.Max(1f,_monsterTabHeight);
+            PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,tabTop-tabHeight*.5f,width*Mathf.Clamp01(_monsterTabWidthFraction),tabHeight);
+            float bodyTop=Mathf.Max(300f,tabTop-tabHeight-16f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
             PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             _detailArtGround=new Vector2(width*.5f,heroBottom+32f);

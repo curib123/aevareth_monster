@@ -169108,6 +169108,8 @@ MonoBehaviour:
   _monsterHpFill: {fileID: 65778163}
   _monsterHpValue: {fileID: 1470175057}
   _monsterTabs: {fileID: 1785356455}
+  _monsterTabHeight: 124
+  _monsterTabWidthFraction: 0.96
   _monsterTabButtons:
   - {fileID: 20393209}
   - {fileID: 118971450}

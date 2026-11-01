@@ -115,6 +115,8 @@ namespace Aevareth.Tests.EditMode
                 var data = new SerializedObject(view);
                 var bar = (RectTransform)data.FindProperty("_monsterTabs").objectReferenceValue;
                 var buttons = data.FindProperty("_monsterTabButtons");
+                Assert.That(bar.rect.height, Is.EqualTo(124f).Within(.1f), "The three tabs have a larger touch height.");
+                Assert.That(bar.rect.width, Is.EqualTo(view.Frame.rect.width * .96f).Within(.2f));
                 var rectangles = Enumerable.Range(0, buttons.arraySize).Select(i =>
                     RelativeRect(bar, (RectTransform)((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).transform)).ToArray();
                 foreach (var rect in rectangles)
@@ -128,6 +130,15 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(rectangles[0].xMax, Is.LessThanOrEqualTo(rectangles[1].xMin + 2));
                 Assert.That(rectangles[1].xMax, Is.LessThanOrEqualTo(rectangles[2].xMin + 2));
+                Assert.That(rectangles[0].width, Is.EqualTo(rectangles[1].width).Within(1));
+                Assert.That(rectangles[1].width, Is.EqualTo(rectangles[2].width).Within(1));
+                var frame = view.Frame;
+                var tabBounds = RelativeRect(frame, bar);
+                var hpBounds = RelativeRect(frame, (RectTransform)data.FindProperty("_monsterHpBar").objectReferenceValue);
+                var scroll = (ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                var contentBounds = RelativeRect(frame, (RectTransform)scroll.transform);
+                Assert.That(tabBounds.Overlaps(hpBounds), Is.False, "Tabs do not cover the HP bar.");
+                Assert.That(tabBounds.Overlaps(contentBounds), Is.False, "Tabs do not cover the scroll viewport.");
                 view.Close();
             }
             finally

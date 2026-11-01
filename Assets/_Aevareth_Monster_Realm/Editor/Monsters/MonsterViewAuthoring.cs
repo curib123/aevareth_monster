@@ -15,6 +15,38 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Enlarge Monster View Tabs")]
+        public static void EnlargeMonsterViewTabs()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string[] paths={Root+"Home/Home.unity",Root+"World Map/World Map.unity"};
+            var scenes=new Scene[paths.Length];var opened=new bool[paths.Length];var views=new MonsterCodexView[paths.Length];
+            try
+            {
+                for(int i=0;i<paths.Length;i++)
+                {
+                    scenes[i]=SceneManager.GetSceneByPath(paths[i]);opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(paths[i],OpenSceneMode.Additive);
+                    views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(views[i]);var tabs=data.FindProperty("_monsterTabButtons");
+                    if(data.FindProperty("_monsterTabs").objectReferenceValue==null||tabs.arraySize!=3||
+                       Enumerable.Range(0,3).Any(index=>tabs.GetArrayElementAtIndex(index).objectReferenceValue==null))
+                        throw new InvalidOperationException("The shared monster tabs are incomplete in "+paths[i]);
+                }
+                for(int i=0;i<views.Length;i++)
+                {
+                    Undo.RecordObject(views[i],"Enlarge Monster View Tabs");
+                    var data=new SerializedObject(views[i]);
+                    data.FindProperty("_monsterTabHeight").floatValue=124f;
+                    data.FindProperty("_monsterTabWidthFraction").floatValue=.96f;
+                    data.ApplyModifiedProperties();
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+paths[i]);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Dedicated Monster Tabs")]
         public static void AuthorDedicatedMonsterTabs()
         {
