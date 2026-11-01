@@ -583,7 +583,7 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.GetDisplayBounds(_layoutCanvas, out Vector2 display, out Rect safe);
             if(((RectTransform)transform).rect.size!=_lastSize||safe!=_lastSafe||display!=_lastDisplay)ApplyLayout();
             if(IsDetailOpen&&_monsterArt!=null&&_monsterArt.enabled)
-                _monsterArt.rectTransform.localScale=Vector3.one*(1+(AevarethUiPreferences.ReducedMotion?0:Mathf.Sin(Time.unscaledTime*1.6f)*.009f));
+                _monsterArt.rectTransform.localScale=Vector3.one*MonsterIdleMotion.SampleScale(Time.unscaledTime,1.6f/(2f*Mathf.PI),.009f,0f,AevarethUiPreferences.ReducedMotion).y;
             bool popup=(_element as CodexDropdown)?.IsOpen==true||(_discovery as CodexDropdown)?.IsOpen==true;
             if(popup||_popupWasOpen){_popupWasOpen=popup;return;}
             if(EventSystem.current==null)return;

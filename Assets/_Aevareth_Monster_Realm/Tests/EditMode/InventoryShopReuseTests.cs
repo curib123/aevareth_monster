@@ -95,6 +95,36 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SharedArtworkAnimatesMonsterProductsButNotItemsAfterRebinding()
+        {
+            var monster=ScriptableObject.CreateInstance<MonsterDefinition>();
+            var texture=new Texture2D(2,2);
+            var sprite=Sprite.Create(texture,new Rect(0,0,2,2),Vector2.one*.5f);
+            var item=_catalog.Items[0];var originalIcon=item.Icon;
+            try
+            {
+                monster.Id="leafkit";monster.DisplayName="Leafkit";monster.Front=sprite;
+                item.Icon=sprite;
+                _view.Open(_session,monster.Id,new[]{monster},Array.Empty<MapDefinition>(),_catalog,_theme,null);
+                _view.ShowShop(true);
+                var itemArt=_view.ListScroll.content.Find("CommerceItem_"+item.Id+"/Product Artwork").GetComponent<MonsterIdleMotion>();
+                var detailArt=Field<RectTransform>("_detail").Find("Commerce Detail/Detail Artwork").GetComponent<MonsterIdleMotion>();
+                Assert.That(itemArt,Is.Not.Null);Assert.That(detailArt,Is.Not.Null);
+                Assert.That(MotionEnabled(itemArt),Is.False);
+                _view.SelectItem(item);Assert.That(MotionEnabled(detailArt),Is.False);
+                _view.ShowMonsters(true);
+                var monsterArt=_view.ListScroll.content.Find("ShopMonster_"+monster.Id+"/Product Artwork").GetComponent<MonsterIdleMotion>();
+                Assert.That(monsterArt,Is.Not.Null);Assert.That(MotionEnabled(monsterArt),Is.True);
+                _view.SelectMonster(monster);Assert.That(MotionEnabled(detailArt),Is.True);
+                _view.SelectItem(item);Assert.That(MotionEnabled(detailArt),Is.False,"The reused detail must stop animating item artwork.");
+                _view.ShowMonsters(false);
+                Assert.That(_view.ListScroll.content.Find("CommerceItem_"+item.Id+"/Product Artwork").GetComponent<MonsterIdleMotion>(),Is.SameAs(itemArt));
+                Assert.That(MotionEnabled(itemArt),Is.False);
+            }
+            finally {item.Icon=originalIcon;Object.DestroyImmediate(monster);Object.DestroyImmediate(sprite);Object.DestroyImmediate(texture);}
+        }
+
+        [Test]
         public void ReopeningTheHealingPickerReusesItsRowsWithoutUsingAnItem()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
@@ -139,5 +169,7 @@ namespace Aevareth.Tests.EditMode
 
         private T Field<T>(string name) => (T)typeof(InventoryShopView)
             .GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_view);
+        private static bool MotionEnabled(MonsterIdleMotion motion) => (bool)typeof(MonsterIdleMotion)
+            .GetField("_motionEnabled",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(motion);
     }
 }

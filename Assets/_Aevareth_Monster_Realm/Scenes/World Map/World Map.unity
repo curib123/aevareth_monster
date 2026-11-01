@@ -978,6 +978,7 @@ GameObject:
   - component: {fileID: 5492731}
   - component: {fileID: 5492733}
   - component: {fileID: 5492732}
+  - component: {fileID: 5492734}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -1042,6 +1043,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5492730}
   m_CullTransparentMesh: 1
+--- !u!114 &5492734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5492730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.3335788
 --- !u!1 &5969447
 GameObject:
   m_ObjectHideFlags: 0
@@ -15642,6 +15659,7 @@ GameObject:
   - component: {fileID: 68273174}
   - component: {fileID: 68273176}
   - component: {fileID: 68273175}
+  - component: {fileID: 68273177}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -15706,6 +15724,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 68273173}
   m_CullTransparentMesh: 1
+--- !u!114 &68273177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68273173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.4958208
 --- !u!1 &68434529
 GameObject:
   m_ObjectHideFlags: 0
@@ -16469,6 +16503,7 @@ GameObject:
   - component: {fileID: 73571416}
   - component: {fileID: 73571418}
   - component: {fileID: 73571417}
+  - component: {fileID: 73571419}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -16533,6 +16568,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73571415}
   m_CullTransparentMesh: 1
+--- !u!114 &73571419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73571415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.113815
 --- !u!1 &73816969
 GameObject:
   m_ObjectHideFlags: 0
@@ -18042,6 +18093,7 @@ GameObject:
   - component: {fileID: 86458608}
   - component: {fileID: 86458610}
   - component: {fileID: 86458609}
+  - component: {fileID: 86458611}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -18106,6 +18158,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 86458607}
   m_CullTransparentMesh: 1
+--- !u!114 &86458611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86458607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.6529005
 --- !u!1 &86539418
 GameObject:
   m_ObjectHideFlags: 0
@@ -25415,6 +25483,7 @@ GameObject:
   - component: {fileID: 130098123}
   - component: {fileID: 130098125}
   - component: {fileID: 130098124}
+  - component: {fileID: 130098126}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -25479,6 +25548,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130098122}
   m_CullTransparentMesh: 1
+--- !u!114 &130098126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130098122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.1836276
 --- !u!1 &131235675
 GameObject:
   m_ObjectHideFlags: 0
@@ -27720,6 +27805,7 @@ GameObject:
   - component: {fileID: 150296330}
   - component: {fileID: 150296332}
   - component: {fileID: 150296331}
+  - component: {fileID: 150296333}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -27784,6 +27870,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 150296329}
   m_CullTransparentMesh: 1
+--- !u!114 &150296333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150296329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.3613569
 --- !u!1 &150385122
 GameObject:
   m_ObjectHideFlags: 0
@@ -31363,6 +31465,7 @@ GameObject:
   - component: {fileID: 165110875}
   - component: {fileID: 165110874}
   - component: {fileID: 165110873}
+  - component: {fileID: 165110876}
   m_Layer: 5
   m_Name: WorldMonsterPortrait4
   m_TagString: Untagged
@@ -31427,6 +31530,22 @@ RectTransform:
   m_AnchoredPosition: {x: 92.035286, y: 18.407059}
   m_SizeDelta: {x: 269.93393, y: 264.49612}
   m_Pivot: {x: 0.5052377, y: 0.028782895}
+--- !u!114 &165110876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165110872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.1293018
 --- !u!1 &165175192
 GameObject:
   m_ObjectHideFlags: 0
@@ -33993,6 +34112,7 @@ GameObject:
   - component: {fileID: 184220787}
   - component: {fileID: 184220789}
   - component: {fileID: 184220788}
+  - component: {fileID: 184220790}
   m_Layer: 5
   m_Name: Portrait
   m_TagString: Untagged
@@ -34057,6 +34177,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 184220786}
   m_CullTransparentMesh: 1
+--- !u!114 &184220790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184220786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.6374135
 --- !u!1 &184647538
 GameObject:
   m_ObjectHideFlags: 0
@@ -37062,6 +37198,7 @@ GameObject:
   - component: {fileID: 208415532}
   - component: {fileID: 208415534}
   - component: {fileID: 208415533}
+  - component: {fileID: 208415535}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -37126,6 +37263,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 208415531}
   m_CullTransparentMesh: 1
+--- !u!114 &208415535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208415531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 0.5934119
 --- !u!1 &208462529
 GameObject:
   m_ObjectHideFlags: 0
@@ -39225,6 +39378,7 @@ GameObject:
   - component: {fileID: 218080144}
   - component: {fileID: 218080146}
   - component: {fileID: 218080145}
+  - component: {fileID: 218080147}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -39289,6 +39443,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218080143}
   m_CullTransparentMesh: 1
+--- !u!114 &218080147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218080143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.934119
 --- !u!1 &218219017
 GameObject:
   m_ObjectHideFlags: 0
@@ -50609,6 +50779,7 @@ GameObject:
   - component: {fileID: 276501657}
   - component: {fileID: 276501659}
   - component: {fileID: 276501658}
+  - component: {fileID: 276501660}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -50673,6 +50844,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 276501656}
   m_CullTransparentMesh: 1
+--- !u!114 &276501660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276501656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.4260077
 --- !u!1 &277776532
 GameObject:
   m_ObjectHideFlags: 0
@@ -53227,6 +53414,7 @@ GameObject:
   - component: {fileID: 299208603}
   - component: {fileID: 299208605}
   - component: {fileID: 299208604}
+  - component: {fileID: 299208606}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -53291,6 +53479,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 299208602}
   m_CullTransparentMesh: 1
+--- !u!114 &299208606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299208602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.4260077
 --- !u!1 &300100355
 GameObject:
   m_ObjectHideFlags: 0
@@ -65329,6 +65533,7 @@ GameObject:
   - component: {fileID: 344347453}
   - component: {fileID: 344347455}
   - component: {fileID: 344347454}
+  - component: {fileID: 344347456}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -65393,6 +65598,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 344347452}
   m_CullTransparentMesh: 1
+--- !u!114 &344347456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344347452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.3561945
 --- !u!1 &344561626
 GameObject:
   m_ObjectHideFlags: 0
@@ -66832,6 +67053,7 @@ GameObject:
   - component: {fileID: 356682433}
   - component: {fileID: 356682435}
   - component: {fileID: 356682434}
+  - component: {fileID: 356682436}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -66896,6 +67118,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356682432}
   m_CullTransparentMesh: 1
+--- !u!114 &356682436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356682432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.3859386
 --- !u!1 &357778303
 GameObject:
   m_ObjectHideFlags: 0
@@ -80980,6 +81218,7 @@ GameObject:
   - component: {fileID: 417955401}
   - component: {fileID: 417955403}
   - component: {fileID: 417955402}
+  - component: {fileID: 417955404}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -81044,6 +81283,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 417955400}
   m_CullTransparentMesh: 1
+--- !u!114 &417955404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417955400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.305801
 --- !u!1 &418145282
 GameObject:
   m_ObjectHideFlags: 0
@@ -86013,6 +86268,7 @@ GameObject:
   - component: {fileID: 451002497}
   - component: {fileID: 451002499}
   - component: {fileID: 451002498}
+  - component: {fileID: 451002500}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -86077,6 +86333,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 451002496}
   m_CullTransparentMesh: 1
+--- !u!114 &451002500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451002496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.0471976
 --- !u!1 &451408960
 GameObject:
   m_ObjectHideFlags: 0
@@ -86527,6 +86799,7 @@ GameObject:
   - component: {fileID: 453201927}
   - component: {fileID: 453201929}
   - component: {fileID: 453201928}
+  - component: {fileID: 453201930}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -86591,6 +86864,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 453201926}
   m_CullTransparentMesh: 1
+--- !u!114 &453201930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453201926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.2185345
 --- !u!1 &454293558
 GameObject:
   m_ObjectHideFlags: 0
@@ -107902,7 +108191,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2689308327469358594, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
   m_PrefabInstance: {fileID: 951129229}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1600293824}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -108038,6 +108327,7 @@ GameObject:
   - component: {fileID: 572231691}
   - component: {fileID: 572231693}
   - component: {fileID: 572231692}
+  - component: {fileID: 572231694}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -108102,6 +108392,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 572231690}
   m_CullTransparentMesh: 1
+--- !u!114 &572231694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572231690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.8797932
 --- !u!1 &573782682
 GameObject:
   m_ObjectHideFlags: 0
@@ -115653,6 +115959,7 @@ GameObject:
   - component: {fileID: 608637559}
   - component: {fileID: 608637561}
   - component: {fileID: 608637560}
+  - component: {fileID: 608637562}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -115717,6 +116024,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 608637558}
   m_CullTransparentMesh: 1
+--- !u!114 &608637562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608637558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.1170107
 --- !u!1 &609598025
 GameObject:
   m_ObjectHideFlags: 0
@@ -122146,6 +122469,7 @@ GameObject:
   - component: {fileID: 662363123}
   - component: {fileID: 662363122}
   - component: {fileID: 662363121}
+  - component: {fileID: 662363124}
   m_Layer: 5
   m_Name: WorldMonsterPortrait0
   m_TagString: Untagged
@@ -122210,6 +122534,22 @@ RectTransform:
   m_AnchoredPosition: {x: 92.035286, y: 18.407059}
   m_SizeDelta: {x: 280.2623, y: 278.6789}
   m_Pivot: {x: 0.5056497, y: 0.04788961}
+--- !u!114 &662363124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662363120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.9444442
 --- !u!1 &662644319
 GameObject:
   m_ObjectHideFlags: 0
@@ -127924,6 +128264,7 @@ GameObject:
   - component: {fileID: 699908392}
   - component: {fileID: 699908394}
   - component: {fileID: 699908393}
+  - component: {fileID: 699908395}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -127988,6 +128329,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699908391}
   m_CullTransparentMesh: 1
+--- !u!114 &699908395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699908391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.2708945
 --- !u!1 &700199479
 GameObject:
   m_ObjectHideFlags: 0
@@ -134036,6 +134393,7 @@ GameObject:
   - component: {fileID: 728777262}
   - component: {fileID: 728777264}
   - component: {fileID: 728777263}
+  - component: {fileID: 728777265}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -134100,6 +134458,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 728777261}
   m_CullTransparentMesh: 1
+--- !u!114 &728777265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728777261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.1816616
 --- !u!1 &728788299
 GameObject:
   m_ObjectHideFlags: 0
@@ -141375,6 +141749,7 @@ GameObject:
   - component: {fileID: 777882556}
   - component: {fileID: 777882558}
   - component: {fileID: 777882557}
+  - component: {fileID: 777882559}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -141439,6 +141814,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777882555}
   m_CullTransparentMesh: 1
+--- !u!114 &777882559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777882555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.6651914
 --- !u!1 &778250379
 GameObject:
   m_ObjectHideFlags: 0
@@ -143322,6 +143713,7 @@ GameObject:
   - component: {fileID: 794642242}
   - component: {fileID: 794642241}
   - component: {fileID: 794642240}
+  - component: {fileID: 794642243}
   m_Layer: 5
   m_Name: WorldMonsterPortrait1
   m_TagString: Untagged
@@ -143386,6 +143778,22 @@ RectTransform:
   m_AnchoredPosition: {x: 92.035286, y: 18.407059}
   m_SizeDelta: {x: 244.14136, y: 242.64093}
   m_Pivot: {x: 0.50790167, y: 0.029151943}
+--- !u!114 &794642243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794642239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.5707964
 --- !u!1 &796036137
 GameObject:
   m_ObjectHideFlags: 0
@@ -157141,6 +157549,7 @@ GameObject:
   - component: {fileID: 881216003}
   - component: {fileID: 881216005}
   - component: {fileID: 881216004}
+  - component: {fileID: 881216006}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -157205,6 +157614,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881216002}
   m_CullTransparentMesh: 1
+--- !u!114 &881216006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881216002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.4137167
 --- !u!1 &881642707
 GameObject:
   m_ObjectHideFlags: 0
@@ -164425,6 +164850,7 @@ GameObject:
   - component: {fileID: 917525126}
   - component: {fileID: 917525128}
   - component: {fileID: 917525127}
+  - component: {fileID: 917525129}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -164489,6 +164915,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 917525125}
   m_CullTransparentMesh: 1
+--- !u!114 &917525129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917525125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.3264502
 --- !u!1 &918176362
 GameObject:
   m_ObjectHideFlags: 0
@@ -167036,6 +167478,7 @@ GameObject:
   - component: {fileID: 940044315}
   - component: {fileID: 940044317}
   - component: {fileID: 940044316}
+  - component: {fileID: 940044318}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -167100,6 +167543,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940044314}
   m_CullTransparentMesh: 1
+--- !u!114 &940044318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940044314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.969026
 --- !u!1 &940114657
 GameObject:
   m_ObjectHideFlags: 0
@@ -168312,7 +168771,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3099033293927530460, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1600293825}
   m_SourcePrefab: {fileID: 100100000, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
 --- !u!224 &951129230 stripped
 RectTransform:
@@ -168739,6 +169201,7 @@ GameObject:
   - component: {fileID: 954143849}
   - component: {fileID: 954143851}
   - component: {fileID: 954143850}
+  - component: {fileID: 954143852}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -168803,6 +169266,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 954143848}
   m_CullTransparentMesh: 1
+--- !u!114 &954143852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 954143848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.1693705
 --- !u!1 &954325251
 GameObject:
   m_ObjectHideFlags: 0
@@ -168814,6 +169293,7 @@ GameObject:
   - component: {fileID: 954325252}
   - component: {fileID: 954325254}
   - component: {fileID: 954325253}
+  - component: {fileID: 954325255}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -168878,6 +169358,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 954325251}
   m_CullTransparentMesh: 1
+--- !u!114 &954325255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 954325251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.1939526
 --- !u!1 &955720240
 GameObject:
   m_ObjectHideFlags: 0
@@ -180403,6 +180899,7 @@ GameObject:
   - component: {fileID: 1016294145}
   - component: {fileID: 1016294147}
   - component: {fileID: 1016294146}
+  - component: {fileID: 1016294148}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -180467,6 +180964,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016294144}
   m_CullTransparentMesh: 1
+--- !u!114 &1016294148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016294144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 0.55850536
 --- !u!1 &1016495523
 GameObject:
   m_ObjectHideFlags: 0
@@ -185092,6 +185605,7 @@ GameObject:
   - component: {fileID: 1045119968}
   - component: {fileID: 1045119970}
   - component: {fileID: 1045119969}
+  - component: {fileID: 1045119971}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -185156,6 +185670,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1045119967}
   m_CullTransparentMesh: 1
+--- !u!114 &1045119971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045119967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.537856
 --- !u!1 &1045199565
 GameObject:
   m_ObjectHideFlags: 0
@@ -187454,6 +187984,7 @@ GameObject:
   - component: {fileID: 1064452013}
   - component: {fileID: 1064452015}
   - component: {fileID: 1064452014}
+  - component: {fileID: 1064452016}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -187518,6 +188049,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1064452012}
   m_CullTransparentMesh: 1
+--- !u!114 &1064452016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064452012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.1415927
 --- !u!1 &1068718440
 GameObject:
   m_ObjectHideFlags: 0
@@ -194560,6 +195107,7 @@ GameObject:
   - component: {fileID: 1116732330}
   - component: {fileID: 1116732332}
   - component: {fileID: 1116732331}
+  - component: {fileID: 1116732333}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -194624,6 +195172,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116732329}
   m_CullTransparentMesh: 1
+--- !u!114 &1116732333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116732329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.276057
 --- !u!1 &1117943580
 GameObject:
   m_ObjectHideFlags: 0
@@ -200188,6 +200752,7 @@ GameObject:
   - component: {fileID: 1152378514}
   - component: {fileID: 1152378513}
   - component: {fileID: 1152378512}
+  - component: {fileID: 1152378515}
   m_Layer: 5
   m_Name: Map Modal Portrait
   m_TagString: Untagged
@@ -200252,6 +200817,22 @@ RectTransform:
   m_AnchoredPosition: {x: 540, y: 1152}
   m_SizeDelta: {x: 1000, y: 1320}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1152378515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152378511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.101524
 --- !u!1 &1152661617
 GameObject:
   m_ObjectHideFlags: 0
@@ -202156,6 +202737,7 @@ GameObject:
   - component: {fileID: 1170589824}
   - component: {fileID: 1170589826}
   - component: {fileID: 1170589825}
+  - component: {fileID: 1170589827}
   m_Layer: 5
   m_Name: Evolution Art
   m_TagString: Untagged
@@ -202220,6 +202802,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1170589823}
   m_CullTransparentMesh: 1
+--- !u!114 &1170589827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1170589823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.455752
 --- !u!1 &1170904675
 GameObject:
   m_ObjectHideFlags: 0
@@ -213092,6 +213690,7 @@ GameObject:
   - component: {fileID: 1215828715}
   - component: {fileID: 1215828717}
   - component: {fileID: 1215828716}
+  - component: {fileID: 1215828718}
   m_Layer: 5
   m_Name: Evolution Art
   m_TagString: Untagged
@@ -213156,6 +213755,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1215828714}
   m_CullTransparentMesh: 1
+--- !u!114 &1215828718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215828714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.106686
 --- !u!1 &1218087295
 GameObject:
   m_ObjectHideFlags: 0
@@ -224839,6 +225454,7 @@ GameObject:
   - component: {fileID: 1294105716}
   - component: {fileID: 1294105718}
   - component: {fileID: 1294105717}
+  - component: {fileID: 1294105719}
   m_Layer: 5
   m_Name: Evolution Art
   m_TagString: Untagged
@@ -224903,6 +225519,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1294105715}
   m_CullTransparentMesh: 1
+--- !u!114 &1294105719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294105715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 6.0562925
 --- !u!1 &1294224755
 GameObject:
   m_ObjectHideFlags: 0
@@ -226096,6 +226728,7 @@ GameObject:
   - component: {fileID: 1303755744}
   - component: {fileID: 1303755746}
   - component: {fileID: 1303755745}
+  - component: {fileID: 1303755747}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -226160,6 +226793,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1303755743}
   m_CullTransparentMesh: 1
+--- !u!114 &1303755747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303755743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 0.40142572
 --- !u!1 &1303951619
 GameObject:
   m_ObjectHideFlags: 0
@@ -235387,6 +236036,7 @@ GameObject:
   - component: {fileID: 1360095991}
   - component: {fileID: 1360095993}
   - component: {fileID: 1360095992}
+  - component: {fileID: 1360095994}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -235451,6 +236101,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360095990}
   m_CullTransparentMesh: 1
+--- !u!114 &1360095994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360095990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.101524
 --- !u!1 &1360456671
 GameObject:
   m_ObjectHideFlags: 0
@@ -251769,6 +252435,7 @@ GameObject:
   - component: {fileID: 1439554919}
   - component: {fileID: 1439554918}
   - component: {fileID: 1439554917}
+  - component: {fileID: 1439554920}
   m_Layer: 5
   m_Name: WorldMonsterPortrait2
   m_TagString: Untagged
@@ -251833,6 +252500,22 @@ RectTransform:
   m_AnchoredPosition: {x: 92.035286, y: 18.407059}
   m_SizeDelta: {x: 263.90582, y: 260.90933}
   m_Pivot: {x: 0.5121654, y: 0.035274815}
+--- !u!114 &1439554920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1439554916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.29351
 --- !u!1 &1440308487
 GameObject:
   m_ObjectHideFlags: 0
@@ -259239,6 +259922,7 @@ GameObject:
   - component: {fileID: 1463880065}
   - component: {fileID: 1463880067}
   - component: {fileID: 1463880066}
+  - component: {fileID: 1463880068}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -259303,6 +259987,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1463880064}
   m_CullTransparentMesh: 1
+--- !u!114 &1463880068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463880064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.9218283
 --- !u!1 &1464450248
 GameObject:
   m_ObjectHideFlags: 0
@@ -259461,6 +260161,7 @@ GameObject:
   - component: {fileID: 1465978358}
   - component: {fileID: 1465978360}
   - component: {fileID: 1465978359}
+  - component: {fileID: 1465978361}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -259525,6 +260226,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1465978357}
   m_CullTransparentMesh: 1
+--- !u!114 &1465978361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465978357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.2236967
 --- !u!1 &1467057670
 GameObject:
   m_ObjectHideFlags: 0
@@ -261366,6 +262083,7 @@ GameObject:
   - component: {fileID: 1483679761}
   - component: {fileID: 1483679763}
   - component: {fileID: 1483679762}
+  - component: {fileID: 1483679764}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -261430,6 +262148,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1483679760}
   m_CullTransparentMesh: 1
+--- !u!114 &1483679764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483679760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.066617
 --- !u!1 &1484995896
 GameObject:
   m_ObjectHideFlags: 0
@@ -264346,6 +265080,7 @@ GameObject:
   - component: {fileID: 1505673603}
   - component: {fileID: 1505673605}
   - component: {fileID: 1505673604}
+  - component: {fileID: 1505673606}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -264410,6 +265145,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1505673602}
   m_CullTransparentMesh: 1
+--- !u!114 &1505673606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1505673602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.0297443
 --- !u!1 &1505951049
 GameObject:
   m_ObjectHideFlags: 0
@@ -264650,6 +265401,7 @@ GameObject:
   - component: {fileID: 1506636601}
   - component: {fileID: 1506636603}
   - component: {fileID: 1506636602}
+  - component: {fileID: 1506636604}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -264714,6 +265466,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1506636600}
   m_CullTransparentMesh: 1
+--- !u!114 &1506636604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1506636600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.0892327
 --- !u!1 &1507519437
 GameObject:
   m_ObjectHideFlags: 0
@@ -266034,6 +266802,7 @@ GameObject:
   - component: {fileID: 1516595848}
   - component: {fileID: 1516595850}
   - component: {fileID: 1516595849}
+  - component: {fileID: 1516595851}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -266098,6 +266867,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1516595847}
   m_CullTransparentMesh: 1
+--- !u!114 &1516595851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516595847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.3930674
 --- !u!1 &1516745286
 GameObject:
   m_ObjectHideFlags: 0
@@ -282344,6 +283129,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1600202382}
   m_CullTransparentMesh: 1
+--- !u!1 &1600293824 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3099033293927530460, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 951129229}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1600293825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600293824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 0.4537856
 --- !u!1 &1601183010
 GameObject:
   m_ObjectHideFlags: 0
@@ -290630,6 +291436,7 @@ GameObject:
   - component: {fileID: 1636798346}
   - component: {fileID: 1636798348}
   - component: {fileID: 1636798347}
+  - component: {fileID: 1636798349}
   m_Layer: 5
   m_Name: Evolution Art
   m_TagString: Untagged
@@ -290694,6 +291501,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1636798345}
   m_CullTransparentMesh: 1
+--- !u!114 &1636798349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636798345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.8119464
 --- !u!1 &1636830803
 GameObject:
   m_ObjectHideFlags: 0
@@ -293905,6 +294728,7 @@ GameObject:
   - component: {fileID: 1653147124}
   - component: {fileID: 1653147126}
   - component: {fileID: 1653147125}
+  - component: {fileID: 1653147127}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -293969,6 +294793,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1653147123}
   m_CullTransparentMesh: 1
+--- !u!114 &1653147127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653147123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.4331365
 --- !u!1 &1653598254
 GameObject:
   m_ObjectHideFlags: 0
@@ -298684,6 +299524,7 @@ GameObject:
   - component: {fileID: 1675092138}
   - component: {fileID: 1675092140}
   - component: {fileID: 1675092139}
+  - component: {fileID: 1675092141}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -298748,6 +299589,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1675092137}
   m_CullTransparentMesh: 1
+--- !u!114 &1675092141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675092137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.8171086
 --- !u!1 &1676172676
 GameObject:
   m_ObjectHideFlags: 0
@@ -317986,6 +318843,7 @@ GameObject:
   - component: {fileID: 1764045233}
   - component: {fileID: 1764045235}
   - component: {fileID: 1764045234}
+  - component: {fileID: 1764045236}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -318050,6 +318908,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1764045232}
   m_CullTransparentMesh: 1
+--- !u!114 &1764045236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764045232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.996804
 --- !u!1 &1764303289
 GameObject:
   m_ObjectHideFlags: 0
@@ -323977,6 +324851,7 @@ GameObject:
   - component: {fileID: 1801759915}
   - component: {fileID: 1801759917}
   - component: {fileID: 1801759916}
+  - component: {fileID: 1801759918}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -324041,6 +324916,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801759914}
   m_CullTransparentMesh: 1
+--- !u!114 &1801759918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801759914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 2.042035
 --- !u!1 &1801787763
 GameObject:
   m_ObjectHideFlags: 0
@@ -327900,6 +328791,7 @@ GameObject:
   - component: {fileID: 1825132852}
   - component: {fileID: 1825132854}
   - component: {fileID: 1825132853}
+  - component: {fileID: 1825132855}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -327964,6 +328856,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825132851}
   m_CullTransparentMesh: 1
+--- !u!114 &1825132855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825132851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.0717795
 --- !u!1 &1825638691
 GameObject:
   m_ObjectHideFlags: 0
@@ -327975,6 +328883,7 @@ GameObject:
   - component: {fileID: 1825638692}
   - component: {fileID: 1825638694}
   - component: {fileID: 1825638693}
+  - component: {fileID: 1825638695}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -328039,6 +328948,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825638691}
   m_CullTransparentMesh: 1
+--- !u!114 &1825638695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825638691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.5953782
 --- !u!1 &1825662058
 GameObject:
   m_ObjectHideFlags: 0
@@ -329943,6 +330868,7 @@ GameObject:
   - component: {fileID: 1828208188}
   - component: {fileID: 1828208190}
   - component: {fileID: 1828208189}
+  - component: {fileID: 1828208191}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -330007,6 +330933,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828208187}
   m_CullTransparentMesh: 1
+--- !u!114 &1828208191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828208187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.7873645
 --- !u!1 &1828351285
 GameObject:
   m_ObjectHideFlags: 0
@@ -330131,6 +331073,7 @@ GameObject:
   - component: {fileID: 1829912693}
   - component: {fileID: 1829912695}
   - component: {fileID: 1829912694}
+  - component: {fileID: 1829912696}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -330195,6 +331138,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829912692}
   m_CullTransparentMesh: 1
+--- !u!114 &1829912696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829912692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 6.0388393
 --- !u!1 &1831354534
 GameObject:
   m_ObjectHideFlags: 0
@@ -335137,6 +336096,7 @@ GameObject:
   - component: {fileID: 1852023474}
   - component: {fileID: 1852023473}
   - component: {fileID: 1852023472}
+  - component: {fileID: 1852023475}
   m_Layer: 5
   m_Name: WorldMonsterPortrait3
   m_TagString: Untagged
@@ -335201,6 +336161,22 @@ RectTransform:
   m_AnchoredPosition: {x: 92.035286, y: 18.407059}
   m_SizeDelta: {x: 264.20172, y: 264.84665}
   m_Pivot: {x: 0.509764, y: 0.046266235}
+--- !u!114 &1852023475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852023471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.1764991
 --- !u!1 &1855284935
 GameObject:
   m_ObjectHideFlags: 0
@@ -336699,6 +337675,7 @@ GameObject:
   - component: {fileID: 1867257868}
   - component: {fileID: 1867257870}
   - component: {fileID: 1867257869}
+  - component: {fileID: 1867257871}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -336763,6 +337740,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1867257867}
   m_CullTransparentMesh: 1
+--- !u!114 &1867257871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867257867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 3.473205
 --- !u!1 &1868013335
 GameObject:
   m_ObjectHideFlags: 0
@@ -357012,6 +358005,7 @@ GameObject:
   - component: {fileID: 1973111604}
   - component: {fileID: 1973111606}
   - component: {fileID: 1973111605}
+  - component: {fileID: 1973111607}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -357076,6 +358070,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1973111603}
   m_CullTransparentMesh: 1
+--- !u!114 &1973111607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973111603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 1.3962634
 --- !u!1 &1973144489
 GameObject:
   m_ObjectHideFlags: 0
@@ -359080,6 +360090,7 @@ GameObject:
   - component: {fileID: 1988631145}
   - component: {fileID: 1988631147}
   - component: {fileID: 1988631146}
+  - component: {fileID: 1988631148}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -359144,6 +360155,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1988631144}
   m_CullTransparentMesh: 1
+--- !u!114 &1988631148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988631144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.323254
 --- !u!1 &1989038946
 GameObject:
   m_ObjectHideFlags: 0
@@ -366911,6 +367938,7 @@ GameObject:
   - component: {fileID: 2045072579}
   - component: {fileID: 2045072581}
   - component: {fileID: 2045072580}
+  - component: {fileID: 2045072582}
   m_Layer: 5
   m_Name: Evolution Art
   m_TagString: Untagged
@@ -366975,6 +368003,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2045072578}
   m_CullTransparentMesh: 1
+--- !u!114 &2045072582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045072578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.886922
 --- !u!1 &2046172944
 GameObject:
   m_ObjectHideFlags: 0
@@ -382765,6 +383809,7 @@ GameObject:
   - component: {fileID: 2137389587}
   - component: {fileID: 2137389589}
   - component: {fileID: 2137389588}
+  - component: {fileID: 2137389590}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -382829,6 +383874,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2137389586}
   m_CullTransparentMesh: 1
+--- !u!114 &2137389590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137389586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 5.096361
 --- !u!1 &2138100609
 GameObject:
   m_ObjectHideFlags: 0
@@ -383493,6 +384554,7 @@ GameObject:
   - component: {fileID: 2140997158}
   - component: {fileID: 2140997160}
   - component: {fileID: 2140997159}
+  - component: {fileID: 2140997161}
   m_Layer: 5
   m_Name: Monster Portrait
   m_TagString: Untagged
@@ -383557,6 +384619,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140997157}
   m_CullTransparentMesh: 1
+--- !u!114 &2140997161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140997157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e4312c6d889504da1dbd63c91c1bfc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterIdleMotion
+  _amplitude: 0.012
+  _cyclesPerSecond: 0.25
+  _samplesPerSecond: 30
+  _phase: 4.0142574
 --- !u!1 &2141384675
 GameObject:
   m_ObjectHideFlags: 0

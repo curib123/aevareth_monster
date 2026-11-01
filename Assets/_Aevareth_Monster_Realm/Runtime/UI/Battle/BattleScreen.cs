@@ -189,8 +189,8 @@ namespace Aevareth.UI
 
         private static Vector3 BreathScale(float phase)
         {
-            float breath = Mathf.Sin(phase) * 0.008f;
-            return new Vector3(1f - breath * 0.35f, 1f + breath, 1f);
+            float breath = MonsterIdleMotion.SampleScale(phase, 1f / (2f * Mathf.PI), .008f, 0f, false).y - 1f;
+            return new Vector3(1f - breath * .35f, 1f + breath, 1f);
         }
 
         private void LateUpdate()

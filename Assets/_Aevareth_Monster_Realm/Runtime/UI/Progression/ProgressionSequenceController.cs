@@ -58,7 +58,7 @@ namespace Aevareth.UI
         private void Update()
         {
             if (_portrait != null && Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.LevelUp && Phase != ProgressionPhase.Evolution)
-                _portrait.rectTransform.localScale = Vector3.one * (1f + (ReducedMotion ? 0 : Mathf.Sin(Time.unscaledTime * 1.6f) * .008f));
+                _portrait.rectTransform.localScale = Vector3.one * MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.6f / (2f * Mathf.PI), .008f, 0f, ReducedMotion).y;
             if (!IsPlaying || EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) SkipAnimation();

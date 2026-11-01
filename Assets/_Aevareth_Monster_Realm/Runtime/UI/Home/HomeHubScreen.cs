@@ -120,7 +120,7 @@ namespace Aevareth.UI
             { _nextRefresh = Time.unscaledTime + .5f; RefreshParty(_world, _active); }
             if (_hero != null && !_isSanctuary)
             {
-                float breath = AevarethUiPreferences.ReducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.5f) * (_heroSleeping ? .012f : .004f);
+                float breath = MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.5f/(2f*Mathf.PI), _heroSleeping ? .012f : .004f, 0f, AevarethUiPreferences.ReducedMotion).y - 1f;
                 _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, (_heroSleeping ? .94f : 1f) + breath, 1f);
                 _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, _heroSleeping ? -7f : 0);
             }

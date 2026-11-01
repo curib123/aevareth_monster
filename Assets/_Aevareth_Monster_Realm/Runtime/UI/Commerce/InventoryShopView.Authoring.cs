@@ -12,7 +12,7 @@ namespace Aevareth.UI
             if(_productTemplate!=null)return;
             var templates=CommerceUi.Rect("Authored Commerce Templates",transform);templates.gameObject.SetActive(false);
             _productTemplate=CommerceUi.Button("Product Template",templates,"",theme,0,0,1,1,null,false);
-            CommerceUi.Art("Product Artwork",_productTemplate.transform,null,.20f,.43f,.80f,.95f);
+            CommerceUi.Art("Product Artwork",_productTemplate.transform,null,.20f,.43f,.80f,.95f).gameObject.AddComponent<MonsterIdleMotion>();
             PrismIconGraphic.Author(_productTemplate.transform,.20f,.43f,.80f,.95f).gameObject.SetActive(false);
             CommerceUi.Text("Product Name",_productTemplate.transform,"",theme,.055f,.23f,.945f,.43f,40,true);
             CommerceUi.Text("Product State",_productTemplate.transform,"",theme,.055f,.025f,.945f,.23f,34,true);
@@ -20,7 +20,7 @@ namespace Aevareth.UI
             _detailTemplate=(RectTransform)CommerceUi.Surface("Commerce Detail",_detail,theme).transform;
             var parent=_detailTemplate;
             CommerceUi.CloseButton("Close Selection",parent,theme,.83f,.74f,.98f,.98f,null);
-            CommerceUi.Art("Detail Artwork",parent,null,.025f,.76f,.27f,.98f);
+            CommerceUi.Art("Detail Artwork",parent,null,.025f,.76f,.27f,.98f).gameObject.AddComponent<MonsterIdleMotion>();
             PrismIconGraphic.Author(parent,.025f,.76f,.27f,.98f).gameObject.SetActive(false);
             CommerceUi.Text("Detail Name",parent,"",theme,.30f,.78f,.82f,.96f,42,true).alignment=TextAnchor.MiddleLeft;
             CommerceUi.Scroll("Item Effect Scroll",parent,.04f,.38f,.96f,.72f,out var content);

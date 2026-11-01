@@ -96,6 +96,29 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("Home/Home")][TestCase("World Map/World Map")]
+        public void SavedMonsterCardsAndFormArtHaveReusableIdleEffects(string path)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");
+            try
+            {
+                var roots=scene.GetRootGameObjects();
+                var cards=roots.SelectMany(root=>root.GetComponentsInChildren<MonsterCardPanel>(true))
+                    .Where(card=>card.Portrait!=null&&card.GetComponentInParent<MonsterRestCard>(true)==null).ToArray();
+                Assert.That(cards,Is.Not.Empty);
+                foreach(var card in cards)
+                    Assert.That(card.Portrait.GetComponent<MonsterIdleMotion>(),Is.Not.Null,card.name);
+                var view=roots.SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var forms=new SerializedObject(view).FindProperty("_monsterFormArt");
+                for(int i=0;i<forms.arraySize;i++)
+                {
+                    var art=forms.GetArrayElementAtIndex(i).objectReferenceValue as Image;
+                    if(art!=null)Assert.That(art.GetComponent<MonsterIdleMotion>(),Is.Not.Null,"Form "+i);
+                }
+            }
+            finally {EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [TestCase("Home/Home")][TestCase("World Map/World Map")]
         public void SavedMonsterOverviewGrowthAndScrollControlsAreAuthored(string path)
         {
             var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/"+path+".unity");

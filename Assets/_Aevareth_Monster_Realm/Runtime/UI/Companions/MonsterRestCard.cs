@@ -79,7 +79,7 @@ namespace Aevareth.UI
             if (Time.unscaledTime >= _nextRefresh) { _nextRefresh = Time.unscaledTime + .25f; Refresh(); }
             bool reduced = AevarethUiPreferences.ReducedMotion;
             float time = Time.unscaledTime;
-            float breath = reduced ? 0 : Mathf.Sin(time * (_sleeping ? 1.8f : 1.4f)) * (_sleeping ? .025f : .008f);
+            float breath = MonsterIdleMotion.SampleScale(time,(_sleeping ? 1.8f : 1.4f)/(2f*Mathf.PI),_sleeping ? .025f : .008f,0f,reduced).y-1f;
             _portrait.rectTransform.localRotation = _baseRotation * Quaternion.Euler(0, 0, _sleeping ? -9f : 0f);
             _portrait.rectTransform.localScale = Vector3.Scale(_baseScale,
                 new Vector3(1f - breath * .35f, (_sleeping ? .90f : 1f) + breath, 1f));

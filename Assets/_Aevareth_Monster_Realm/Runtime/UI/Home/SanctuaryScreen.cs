@@ -85,7 +85,7 @@ namespace Aevareth.UI
             for (int i = 0; i < _residents.Length; i++)
                 if (_residents[i] != null && _residents[i].enabled)
                 {
-                    float breath = AevarethUiPreferences.ReducedMotion ? 0 : Mathf.Sin(Time.unscaledTime * 1.8f + i) * .012f;
+                    float breath = MonsterIdleMotion.SampleScale(Time.unscaledTime,1.8f/(2f*Mathf.PI),.012f,i,AevarethUiPreferences.ReducedMotion).y - 1f;
                     _residents[i].rectTransform.localScale = new Vector3(1f - breath * .25f, 1f + breath, 1f);
                 }
             GameObject currentFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
