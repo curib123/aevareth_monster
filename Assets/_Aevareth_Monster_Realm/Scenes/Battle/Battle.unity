@@ -4866,6 +4866,7 @@ MonoBehaviour:
   _captureResultMonsterName: {fileID: 272859078}
   _captureResultPrismName: {fileID: 1687187081}
   _captureAutoReturnSeconds: 4
+  _captureMonsterFit: 0.72
   _monsters:
   - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
   - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
@@ -15982,7 +15983,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: CAPTURE SUCCESS
+  m_Text:
 --- !u!222 &986615899
 CanvasRenderer:
   m_ObjectHideFlags: 0

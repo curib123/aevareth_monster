@@ -143,6 +143,27 @@ namespace Aevareth.Editor
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Clear Wild Capture Heading")]
+        public static void ClearCaptureHeading()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var card = data.FindProperty("_captureResultCard").objectReferenceValue as GameObject;
+                var title = card != null ? card.transform.Find("Capture Result Title")?.GetComponent<Text>() : null;
+                if (title == null) throw new InvalidOperationException("The authored capture heading is missing.");
+                title.text = string.Empty;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         private static void ConfigureCaptureResult(BattleScreen screen)
         {
             var data = new SerializedObject(screen);
@@ -162,7 +183,7 @@ namespace Aevareth.Editor
             AdventureUiBuilder.Place(card.rectTransform, 540f, 960f, 930f, 1450f);
             card.rectTransform.localScale = Vector3.one * (1016f / 1080f);
             card.raycastTarget = true;
-            var title = CommerceUi.Text("Capture Result Title", card.transform, "CAPTURE SUCCESS", theme, .05f, .88f, .95f, .985f, 68, true);
+            var title = CommerceUi.Text("Capture Result Title", card.transform, string.Empty, theme, .05f, .88f, .95f, .985f, 68, true);
             title.color = new Color(.56f, .36f, .12f);
             var background = CommerceUi.Art("Capture Result Background", card.transform, theme.Background(0), .035f, .46f, .965f, .87f);
             background.preserveAspect = false;
