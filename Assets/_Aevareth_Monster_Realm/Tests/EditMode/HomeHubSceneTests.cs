@@ -64,6 +64,30 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Find("Realm Journal Button").GetComponent<Button>().targetGraphic.raycastTarget,Is.True);
         }
 
+        [Test]
+        public void AuthoredSleepControlTogglesTheActiveCompanionAndKeepsDetailsSeparate()
+        {
+            var hub = _canvas.GetComponent<HomeHubScreen>();
+            var control = Find("Home Sleep Toggle")?.GetComponent<Button>();
+            Assert.That(control, Is.Not.Null);
+            var data = new SerializedObject(hub);
+            Assert.That(data.FindProperty("_sleepButton").objectReferenceValue, Is.SameAs(control));
+            Assert.That(control.targetGraphic, Is.Not.Null);
+            Assert.That(control.targetGraphic.raycastTarget, Is.True);
+            Assert.That(control.transform.IsChildOf(Find("Companion Nameplate")), Is.False);
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var session = new WorldSession(Path.Combine(Path.GetTempPath(), "home-sleep-" + System.Guid.NewGuid().ToString("N") + ".json"));
+            hub.RefreshParty(session, monster);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(control.GetComponentInChildren<Text>().text, Is.EqualTo("Zz"));
+            control.onClick.Invoke();
+            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Wake"), Is.True);
+            control.onClick.Invoke();
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Sleep"), Is.True);
+        }
+
         [TestCase(0)]
         [TestCase(36)]
         [TestCase(72)]
@@ -112,11 +136,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(safe, Is.Not.Null);
                 Rect header = Bounds("Hub Header"), quest = Bounds("Realm Journal Button"), action = Bounds("ExploreButton"), dock = Bounds("Hub Navigation");
                 Rect collection = Bounds("Monster Collection Panel"), nameplate = Bounds("Companion Nameplate");
+                Rect sleep = Bounds("Home Sleep Toggle");
                 var journal=Find("Realm Journal Button").GetComponent<Button>();
                 Assert.That(_canvas.GetComponent<RealmAdventureHost>(),Is.Not.Null);
                 Assert.That(journal.targetGraphic.raycastTarget,Is.True);
                 Rect available = new Rect(Vector2.zero, safe.rect.size);
-                foreach (Rect control in new[] { header, quest, action, dock })
+                foreach (Rect control in new[] { header, quest, action, dock, sleep })
                 {
                     Assert.That(control.xMin, Is.GreaterThanOrEqualTo(-1f));
                     Assert.That(control.yMin, Is.GreaterThanOrEqualTo(-1f));
@@ -125,6 +150,7 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(header.Overlaps(quest) || quest.Overlaps(action) || action.Overlaps(dock), Is.False);
                 Assert.That(nameplate.Overlaps(collection), Is.False, "The HP plaque must remain clear of the collection heading on compact hosts.");
+                Assert.That(sleep.Overlaps(nameplate) || sleep.Overlaps(collection), Is.False, "The sleep control must not cover companion controls.");
                 Rect Bounds(string name)
                 {
                     var found=Find(name) as RectTransform;Assert.That(found,Is.Not.Null,"Missing visible native control: "+name);

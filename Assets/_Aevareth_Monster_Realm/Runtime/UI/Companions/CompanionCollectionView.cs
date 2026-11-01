@@ -292,7 +292,8 @@ namespace Aevareth.UI
             int experience = _session.Progress.GetMonsterExperience(monster.Id);
             MonsterStats stats = _session.Progress.GetMonsterStats(monster);
             Image portrait = row.Button.transform.Find("Portrait").GetComponent<Image>();
-            portrait.sprite = monster.GetFrontForLevel(level); portrait.enabled = portrait.sprite != null;
+            portrait.sprite = _session.IsMonsterSleeping(monster) ? monster.GetBackForLevel(level) : monster.GetFrontForLevel(level);
+            portrait.enabled = portrait.sprite != null;
             row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
             Text element = row.Button.transform.Find("Element").GetComponent<Text>();
             element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + monster.GetEvolutionStage(level);
@@ -313,7 +314,7 @@ namespace Aevareth.UI
                 if (row.Border != null) row.Border.color = selected ? Gold : MutedGold;
                 if (row.Indicator != null)
                 {
-                    row.Indicator.text = _session.Progress.GetMonsterHp(row.Monster) < _session.Progress.GetMonsterStats(row.Monster).MaxHp ? "Sleeping" : "Ready";
+                    row.Indicator.text = _session.IsMonsterInBattle(row.Monster.Id) ? "In battle" : _session.IsMonsterSleeping(row.Monster) ? "Sleeping" : "Ready";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
                 AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,

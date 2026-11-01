@@ -250,7 +250,7 @@ namespace Aevareth.UI
             for (int i = 0; i < _paddockLabels.Length; i++)
             {
                 string id = progress.GetFarmMonster(i); MonsterDefinition monster = Find(id);
-                PlaceResident(i,monster != null ? monster.GetFrontForLevel(progress.GetMonsterLevel(id)) : null);
+                PlaceResident(i,monster != null ? (Root.World.IsMonsterSleeping(monster) ? monster.GetBackForLevel(progress.GetMonsterLevel(id)) : monster.GetFrontForLevel(progress.GetMonsterLevel(id))) : null);
                 _paddockLabels[i].text = names[i] + "\n" + (monster == null ? string.IsNullOrEmpty(id) ? "Place a companion" : id + " · resident" :
                     monster.DisplayName + "  " + progress.GetMonsterHp(monster) + "/" + progress.GetMonsterStats(monster).MaxHp + " HP · " +
                     FarmRecoverySummary.UsesLabel(progress, monster));
@@ -329,7 +329,7 @@ namespace Aevareth.UI
             if (Root == null || _residentPreview == null) return;
             var progress = Root.World.Progress;
             string id = progress.GetFarmMonster(_selectedSlot); var resident = Find(id);
-            Sprite sprite = resident != null ? resident.GetFrontForLevel(progress.GetMonsterLevel(id)) : null;
+            Sprite sprite = resident != null ? (Root.World.IsMonsterSleeping(resident) ? resident.GetBackForLevel(progress.GetMonsterLevel(id)) : resident.GetFrontForLevel(progress.GetMonsterLevel(id))) : null;
             Rect bounds=new Rect(0,0,1,1);
             for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]==sprite){bounds=_visibleRects[i];break;}
             MonsterSilhouetteLayout.Fit(_residentPreview,sprite,bounds,new Vector2(_assignmentPanel.rect.width*.5f,_assignmentPanel.rect.height*.46f),new Vector2(430,300));

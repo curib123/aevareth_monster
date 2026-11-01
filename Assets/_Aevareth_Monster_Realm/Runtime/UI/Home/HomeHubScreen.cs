@@ -20,6 +20,7 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _chrome = Array.Empty<Button>();
         [SerializeField] private Image _hero, _hpFill, _shadow;
         [SerializeField] private Text _coins, _heroMeta, _objective;
+        [SerializeField] private Text _heroSleepZzz;
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         [SerializeField] private RectTransform _collection;
@@ -33,6 +34,7 @@ namespace Aevareth.UI
         private bool _isSanctuary, _allowed = true, _needsRecovery;
         private int _inputRestoredFrame = -1;
         private Sprite _lastSprite;
+        private Vector2 _heroZzzPosition;
         public bool IsSanctuary => _isSanctuary;
         public RectTransform SettingsSlot => _settingsSlot;
         /// <summary>Current visible header action for the inline collection's upper focus edge.</summary>
@@ -52,6 +54,7 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
+            if (_heroSleepZzz != null) _heroZzzPosition = _heroSleepZzz.rectTransform.anchoredPosition;
             Bind();
             SetTab(false, false);
             ApplyLayout();
@@ -64,19 +67,25 @@ namespace Aevareth.UI
             if (EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject((_needsRecovery && _farmRoot != null ? _sanctuaryButton : _continueButton)?.gameObject);
         }
-        private void OnDisable() => Unbind();
+        private void OnDisable()
+        {
+            Unbind();
+            if (_heroSleepZzz != null) _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition;
+        }
         private void Bind()
         {
             Unbind();
             if (_homeButton != null) _homeButton.onClick.AddListener(ShowHome);
             if (_sanctuaryButton != null) _sanctuaryButton.onClick.AddListener(ShowSanctuary);
             if (_adventureButton != null) _adventureButton.onClick.AddListener(Explore);
+            BindSleepControl();
         }
         private void Unbind()
         {
             if (_homeButton != null) _homeButton.onClick.RemoveListener(ShowHome);
             if (_sanctuaryButton != null) _sanctuaryButton.onClick.RemoveListener(ShowSanctuary);
             if (_adventureButton != null) _adventureButton.onClick.RemoveListener(Explore);
+            UnbindSleepControl();
         }
         private void Explore() => _home?.OpenWorldAtlas();
         public void ShowHome() { Bind(); SetTab(false, true); }
@@ -106,6 +115,7 @@ namespace Aevareth.UI
             if (!_allowed && allowed) _inputRestoredFrame = Time.frameCount;
             _allowed = allowed;
             foreach (Button control in _chrome) if (control != null) control.interactable = allowed;
+            RefreshSleepControl();
         }
         private void LateUpdate()
         {
@@ -124,6 +134,15 @@ namespace Aevareth.UI
                 _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, (_heroSleeping ? .94f : 1f) + breath, 1f);
                 _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, _heroSleeping ? -7f : 0);
             }
+            if (_heroSleepZzz != null && _heroSleeping && !_isSanctuary)
+            {
+                bool reduced = AevarethUiPreferences.ReducedMotion;
+                float phase = reduced ? .3f : Mathf.Repeat(Time.unscaledTime * .23f, 1f);
+                _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition + new Vector2(phase * 10f, phase * 25f);
+                Color color = _heroSleepZzz.color;
+                color.a = reduced ? .8f : .7f + .25f * Mathf.Sin(phase * Mathf.PI);
+                _heroSleepZzz.color = color;
+            }
             if (_isSanctuary && allowed && _inputRestoredFrame != Time.frameCount && EventSystem.current?.currentInputModule is InputSystemUIInputModule input &&
                 input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) ShowHome();
         }
@@ -132,6 +151,14 @@ namespace Aevareth.UI
         {
             if (world == null) return;
             _world = world; _active = active;
+            _heroSleeping = active != null && world.IsMonsterSleeping(active);
+            if (_heroSleepZzz != null) _heroSleepZzz.enabled = _heroSleeping;
+            if (_hero != null && active != null)
+            {
+                int level = world.Progress.GetMonsterLevel(active.Id);
+                _hero.sprite = _heroSleeping ? active.GetBackForLevel(level) : active.GetFrontForLevel(level);
+                _hero.enabled = _hero.sprite != null;
+            }
             if (_coins != null) _coins.text = world != null ? world.Progress.Coins.ToString() : "0";
             if (_objective != null) _objective.text = world.GetQuestObjective();
             if (_heroMeta != null)
@@ -149,7 +176,6 @@ namespace Aevareth.UI
                         if (world.Progress.GetSkillUses(active.Id, move) > 0) hasUsableMove = true;
                     }
                     _needsRecovery = hp <= 0 || (hasMoves && !hasUsableMove);
-                    _heroSleeping = hp < maximum && !world.IsMonsterInBattle(active.Id);
                     string element = active.Element == MapElement.Grass ? "Land" : active.Element.ToString();
                     _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum + "  /  " + (_heroSleeping ? "Sleeping" : world.IsMonsterInBattle(active.Id) ? "In battle" : "Ready");
                     if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;
@@ -157,6 +183,7 @@ namespace Aevareth.UI
             }
             RefreshGildedMetadata(world, active);
             ApplyHeroLayout();
+            RefreshSleepControl();
         }
 
         public void ApplyLayout()
@@ -203,6 +230,11 @@ namespace Aevareth.UI
             Rect visible = new Rect(0, 0, 1, 1);
             for (int i = 0; i < Mathf.Min(_sprites.Length, _visibleRects.Length); i++)
                 if (_sprites[i] == sprite) { visible = _visibleRects[i]; break; }
+            if (_heroSleepZzz != null)
+            {
+                Vector2 anchor = new Vector2(Mathf.Clamp01(visible.xMax), Mathf.Clamp01(visible.yMax));
+                _heroSleepZzz.rectTransform.anchorMin = _heroSleepZzz.rectTransform.anchorMax = anchor;
+            }
             if (_gildedLayout != null) { FitGildedHero(visible); return; }
             // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
             float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;

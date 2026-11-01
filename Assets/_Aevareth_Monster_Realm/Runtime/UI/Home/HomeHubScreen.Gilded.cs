@@ -49,8 +49,8 @@ namespace Aevareth.UI
             int current = world.Progress.GetMonsterHp(monster), maximum = world.Progress.GetMonsterStats(monster).MaxHp;
             if (_gildedLevel != null) _gildedLevel.text = "Lv. " + world.Progress.GetMonsterLevel(monster.Id);
             if (_gildedHealth != null) _gildedHealth.text = current + "/" + maximum + " HP";
-            if (_gildedCondition != null) _gildedCondition.text = world.IsMonsterInBattle(monster.Id) ? "In battle" : current < maximum ? "Sleeping" : "Ready";
-            if(_gildedConditionBackground!=null)_gildedConditionBackground.color=current<maximum?new Color(.64f,.75f,.77f):new Color(.67f,.78f,.52f);
+            if (_gildedCondition != null) _gildedCondition.text = world.IsMonsterInBattle(monster.Id) ? "In battle" : _heroSleeping ? "Sleeping" : "Ready";
+            if(_gildedConditionBackground!=null)_gildedConditionBackground.color=_heroSleeping?new Color(.64f,.75f,.77f):new Color(.67f,.78f,.52f);
             string objective=world.GetQuestObjective();int divider=objective.IndexOf(" — ",System.StringComparison.Ordinal);
             if(divider<0)divider=objective.IndexOf(" · ",System.StringComparison.Ordinal);
             if(_gildedQuestTitle!=null)_gildedQuestTitle.text=divider>=0?objective.Substring(0,divider):objective;

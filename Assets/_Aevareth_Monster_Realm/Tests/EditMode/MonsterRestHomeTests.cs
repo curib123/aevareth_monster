@@ -1,6 +1,9 @@
 using System.Linq;
+using System.Collections.Generic;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,6 +34,55 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_canvas.GetComponentsInChildren<Button>(true).Any(button => button.name == "SanctuaryButton" && button.gameObject.activeInHierarchy), Is.False);
             Assert.That(_canvas.GetComponent<SanctuaryScreen>(), Is.Null, "Retired farm actions must not be reachable from Home.");
             Assert.That(_canvas.GetComponentsInChildren<CompanionCollectionView>(true).Length, Is.EqualTo(1), "Selection and training remain available.");
+        }
+
+        [Test] public void SleepEffectIsAuthoredOnTheMainMonsterPortraitWithoutBlockingTaps()
+        {
+            var hub = _canvas.GetComponent<HomeHubScreen>();
+            var fields = new SerializedObject(hub);
+            var hero = (Image)fields.FindProperty("_hero").objectReferenceValue;
+            var zzz = (Text)fields.FindProperty("_heroSleepZzz").objectReferenceValue;
+            Assert.That(zzz, Is.Not.Null);
+            Assert.That(zzz.transform.IsChildOf(hero.transform), Is.True);
+            Assert.That(zzz.raycastTarget, Is.False);
+            Assert.That(zzz.text, Is.EqualTo("Zzz"));
+        }
+
+        [Test] public void HomeAndRestCardHaveFramingBoundsForEveryBackFacingForm()
+        {
+            var hub = _canvas.GetComponent<HomeHubScreen>();
+            var catalog = new SerializedObject(_canvas.GetComponent<HomeScreen>()).FindProperty("_monsterCatalog");
+            var expected = new HashSet<Sprite>();
+            for (int i = 0; i < catalog.arraySize; i++)
+            {
+                var monster = (MonsterDefinition)catalog.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (monster.Back != null) expected.Add(monster.Back);
+                foreach (var back in monster.EvolutionBack) if (back != null) expected.Add(back);
+            }
+            Assert.That(expected.Count, Is.GreaterThan(0));
+            var card = _canvas.GetComponentsInChildren<MonsterRestCard>(true).First();
+            var panel = (MonsterCardPanel)new SerializedObject(card).FindProperty("_panel").objectReferenceValue;
+            var owners = new List<UnityEngine.Object> { hub, panel };
+            owners.AddRange(_canvas.GetComponentsInChildren<SanctuaryScreen>(true));
+            foreach (var owner in owners)
+            {
+                var fields = new SerializedObject(owner);
+                var sprites = fields.FindProperty("_sprites");
+                var bounds = fields.FindProperty("_visibleRects");
+                Assert.That(bounds.arraySize, Is.EqualTo(sprites.arraySize));
+                var authored = new Dictionary<Sprite, Rect>();
+                for (int i = 0; i < sprites.arraySize; i++)
+                {
+                    var sprite = sprites.GetArrayElementAtIndex(i).objectReferenceValue as Sprite;
+                    if (sprite != null) authored[sprite] = bounds.GetArrayElementAtIndex(i).rectValue;
+                }
+                foreach (var sprite in expected)
+                {
+                    Assert.That(authored.ContainsKey(sprite), Is.True, owner.name + ": " + sprite.name);
+                    Assert.That(authored[sprite].width, Is.GreaterThan(0));
+                    Assert.That(authored[sprite].height, Is.GreaterThan(0));
+                }
+            }
         }
     }
 }

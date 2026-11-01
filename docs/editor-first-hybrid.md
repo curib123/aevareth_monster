@@ -33,6 +33,22 @@ Training refreshes update HP, hints, selected tabs and progression without
 restyling authored typography or surfaces. Runtime skin installation does not
 rebuild or restyle scenes.
 
+Home's saved companion portrait has an authored sleep effect and Sleep/Wake
+control. Sleeping companions display the existing back-facing sprite for their
+current form; awake companions display the front. Authored visible bounds keep
+both the portrait and its animated Zzz aligned to the artwork rather than the
+transparent PNG padding. Rest cards and collection rows follow the same state.
+The explicit `Author Home Sleep Control`, `Author Home Sleep Effect`, and
+`Author Home Sleeping Sprite Bounds` Editor tools add these bindings to the
+existing Home scene without rebuilding it.
+
+Sleep presentation starts automatically when HP is below half. A manual choice
+is session-local: a companion manually put to sleep stays asleep until woken,
+and one manually woken below half stays awake until it recovers to at least half;
+a later drop below half triggers sleep again. Battle members do not show as
+sleeping. Passive HP and skill-use recovery continue under their existing rules
+whether the companion is awake or sleeping, and no save format changes.
+
 Commerce reuses its saved detail sheet and pools authored product and target
 rows between refreshes. Battle message refreshes and header avatar/layout
 refreshes preserve Inspector typography and colors. Explicit Editor builders

@@ -10,10 +10,36 @@ namespace Aevareth.Adventure
         private readonly Func<DateTime> _utcNow = () => DateTime.UtcNow;
         private string _recoveryStarter;
         private MonsterDefinition[] _recoveryCatalog;
+        private readonly Dictionary<string, bool> _sleepOverrides = new Dictionary<string, bool>(StringComparer.Ordinal);
         public int RecoveryRevision { get; private set; }
 
         private long RecoveryNow => _utcNow().ToUniversalTime().Ticks;
         public bool IsMonsterInBattle(string id) => TryBattleMemberHp(id, out _);
+
+        /// <summary>Sleep is a session presentation state; automatic HP recovery is independent of it.</summary>
+        public bool IsMonsterSleeping(MonsterDefinition monster)
+        {
+            if (monster == null || string.IsNullOrEmpty(monster.Id) || IsMonsterInBattle(monster.Id)) return false;
+            bool belowHalf = BelowHalfHealth(monster);
+            if (_sleepOverrides.TryGetValue(monster.Id, out bool sleeping))
+            {
+                if (sleeping || belowHalf) return sleeping;
+                _sleepOverrides.Remove(monster.Id);
+            }
+            return belowHalf;
+        }
+
+        public bool TrySetMonsterSleeping(MonsterDefinition monster, bool sleeping)
+        {
+            if (monster == null || string.IsNullOrEmpty(monster.Id) || IsMonsterInBattle(monster.Id)) return false;
+            if (sleeping || BelowHalfHealth(monster)) _sleepOverrides[monster.Id] = sleeping;
+            else _sleepOverrides.Remove(monster.Id);
+            RecoveryRevision++;
+            return true;
+        }
+
+        private bool BelowHalfHealth(MonsterDefinition monster) =>
+            (long)Progress.GetMonsterHp(monster) * 2 < Progress.GetMonsterStats(monster).MaxHp;
 
         private bool TryBattleMemberHp(string id,out int hp)
         {
@@ -49,15 +75,22 @@ namespace Aevareth.Adventure
             long now = RecoveryNow;
             var updated = Progress.Copy();
             bool changed = false;
-            foreach (var monster in GetOwnedMonsters(_recoveryStarter, _recoveryCatalog))
+            var owned = GetOwnedMonsters(_recoveryStarter, _recoveryCatalog);
+            foreach (var monster in owned)
             {
                 bool inBattle = TryBattleMemberHp(monster.Id,out int battleHp);
                 changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)battleHp : null);
             }
-            if (!changed) return true;
-            if (!TrySave(updated, true)) return false;
-            Progress = updated;
-            RecoveryRevision++;
+            if (changed)
+            {
+                if (!TrySave(updated, true)) return false;
+                Progress = updated;
+                RecoveryRevision++;
+            }
+            // A manually woken injured companion can sleep automatically after a later injury.
+            foreach (var monster in owned)
+                if (_sleepOverrides.TryGetValue(monster.Id, out bool sleeping) && !sleeping && !BelowHalfHealth(monster))
+                    _sleepOverrides.Remove(monster.Id);
             return true;
         }
 

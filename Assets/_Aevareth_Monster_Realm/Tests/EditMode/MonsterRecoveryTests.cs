@@ -65,6 +65,45 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Tick(session, monster), Is.True); Assert.That(Tick(session, monster), Is.True);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(11));
         }
+        [TestCase(0, true)] [TestCase(499, true)] [TestCase(500, false)] [TestCase(1000, false)]
+        public void SleepDefaultsToInjuredCompanionsBelowHalfHealth(int hp, bool expected)
+        {
+            Legacy(hp); var monster = Monster(); var session = Session();
+            Assert.That(session.IsMonsterSleeping(monster), Is.EqualTo(expected));
+        }
+        [Test] public void ManualWakeIsRespectedUntilRecoveryAndANewInjury()
+        {
+            Legacy(400); var monster = Monster(); var session = Session(); Tick(session, monster);
+            string before = File.ReadAllText(_path);
+            Assert.That(session.TrySetMonsterSleeping(monster, false), Is.True);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            _now = _now.AddMinutes(1); Assert.That(Tick(session, monster), Is.True);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(501));
+            var setHp = typeof(WorldProgress).GetMethod("SetMonsterHp", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(setHp, Is.Not.Null);
+            setHp.Invoke(session.Progress, new object[] { monster.Id, 499 });
+            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+        }
+        [Test] public void ManualSleepAndWakeDoNotAlterPassiveRecovery()
+        {
+            Legacy(600); var monster = Monster(); var session = Session(); Tick(session, monster);
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.True);
+            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Assert.That(session.TrySetMonsterSleeping(monster, false), Is.True);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            _now = _now.AddMinutes(1); Assert.That(Tick(session, monster), Is.True);
+            Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(701));
+        }
+        [Test] public void ANewSessionReappliesAutomaticSleepWithoutChangingTheSave()
+        {
+            Legacy(400); var monster = Monster(); var session = Session();
+            string before = File.ReadAllText(_path);
+            Assert.That(session.TrySetMonsterSleeping(monster, false), Is.True);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            Assert.That(Session().IsMonsterSleeping(monster), Is.True);
+        }
         [Test] public void FractionalHealingSurvivesFrequentUpdatesAndApplicationRestarts()
         {
             Legacy(0); var monster = Monster(); monster.MaxHp = 10; var session = Session(); Tick(session, monster);
@@ -127,6 +166,15 @@ namespace Aevareth.Tests.EditMode
             Tick(session, monster, reserve); Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(200));
             _now = _now.AddMinutes(1); Tick(session, monster, reserve);
             Assert.That(session.Progress.GetMonsterHp(monster), Is.EqualTo(301));
+        }
+        [Test] public void BattleParticipantsCannotBePutToSleepOrShownSleeping()
+        {
+            Legacy(200); var monster = Monster(); var session = Session(); Tick(session, monster);
+            Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Battle(session, monster);
+            Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(session.TrySetMonsterSleeping(monster, true), Is.False);
+            Assert.That(session.TrySetMonsterSleeping(monster, false), Is.False);
         }
         [Test] public void RestartDuringBattleDoesNotAwardBattleTimeAndPreservesTheLastInjury()
         {

@@ -33,6 +33,47 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator HomeSleepControlTogglesTheCurrentMonstersArtAndSleepEffect()
+        {
+            yield return LoadScene(HomePath);
+            var world = AppRoot.Instance.World;
+            var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "flampio");
+            var portrait = CurrentVisibleUi<Image>("Starter Portrait");
+            var effect = FindObject("Home Sleep Zzz").GetComponent<Text>();
+            var button = CurrentVisibleUi<Button>("Home Sleep Toggle");
+            var label = button.transform.Find("Sleep Action").GetComponent<Text>();
+            int level = world.Progress.GetMonsterLevel(monster.Id);
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            Assert.That(portrait.sprite, Is.SameAs(monster.GetFrontForLevel(level)));
+            Assert.That(effect.enabled, Is.False);
+            yield return Click(button);
+            Assert.That(world.IsMonsterSleeping(monster), Is.True);
+            Assert.That(portrait.sprite, Is.SameAs(monster.GetBackForLevel(level)));
+            Assert.That(effect.enabled, Is.True);
+            Assert.That(label.text, Is.EqualTo("Wake"));
+            Vector2 before = effect.rectTransform.anchoredPosition;
+            yield return new WaitForSecondsRealtime(.15f);
+            Assert.That(effect.rectTransform.anchoredPosition, Is.Not.EqualTo(before), "The sleep effect animates over the central portrait.");
+            Assert.That(effect.color.a, Is.GreaterThanOrEqualTo(.7f), "The sleep effect stays visible throughout its animation.");
+            var hub = SceneComponent<HomeHubScreen>();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var sprites = (Sprite[])typeof(HomeHubScreen).GetField("_sprites", flags).GetValue(hub);
+            var bounds = (Rect[])typeof(HomeHubScreen).GetField("_visibleRects", flags).GetValue(hub);
+            int spriteIndex = System.Array.IndexOf(sprites, portrait.sprite);
+            Assert.That(spriteIndex, Is.GreaterThanOrEqualTo(0), "The current back sprite has authored visible bounds.");
+            Vector3 local = portrait.rectTransform.InverseTransformPoint(effect.rectTransform.position);
+            Rect imageRect = portrait.rectTransform.rect;
+            float x = (local.x - imageRect.xMin) / imageRect.width, y = (local.y - imageRect.yMin) / imageRect.height;
+            Assert.That(x, Is.EqualTo(bounds[spriteIndex].xMax).Within(.08f));
+            Assert.That(y, Is.EqualTo(bounds[spriteIndex].yMax).Within(.08f), "The effect follows the visible silhouette, not transparent padding.");
+            yield return Click(button);
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            Assert.That(portrait.sprite, Is.SameAs(monster.GetFrontForLevel(level)));
+            Assert.That(effect.enabled, Is.False);
+            Assert.That(label.text, Is.EqualTo("Sleep"));
+        }
+
+        [UnityTest]
         public IEnumerator HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress()
         {
             File.WriteAllText(WorldPath, "{\"version\":10,\"coins\":137,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" +
@@ -41,7 +82,8 @@ namespace Aevareth.Tests.PlayMode
             var hub = Object.FindAnyObjectByType<HomeHubScreen>();
             Assert.That(hub.IsSanctuary, Is.False);
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "bramblekin");
-            Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetFrontForLevel(40)));
+            Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetBackForLevel(40)));
+            Assert.That(FindObject("Home Sleep Zzz").GetComponent<Text>().enabled, Is.True);
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Level").text,Is.EqualTo("Lv. 40"));
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Health").text,Does.StartWith("5/"));
             Assert.That(CurrentVisibleUi<Text>("Celestial Coin Balance").text,Is.EqualTo("137"),"The current visible wallet reflects the saved coins.");

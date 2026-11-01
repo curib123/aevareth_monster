@@ -45,9 +45,7 @@ namespace Aevareth.UI
             int level = _session.Progress.GetMonsterLevel(_monster.Id);
             int hp = _session.Progress.GetMonsterHp(_monster), maximum = _session.Progress.GetMonsterStats(_monster).MaxHp;
             bool inBattle = _session.IsMonsterInBattle(_monster.Id);
-            _sleeping = !inBattle && hp < maximum;
-            _portrait.sprite = _monster.GetFrontForLevel(level);
-            _portrait.enabled = _portrait.sprite != null;
+            _sleeping = _session.IsMonsterSleeping(_monster);
             if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
             string condition = inBattle ? "In battle" : _sleeping ? "Sleeping" : "Ready";
@@ -55,8 +53,9 @@ namespace Aevareth.UI
             if (_panel == null || !_panel.IsGilded)
                 _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
             double seconds = Math.Ceiling(_session.RecoverySecondsRemaining(_monster));
-            string eta = inBattle ? "Recovery paused" : _sleeping ?
-                (hp == 0 ? "Fainted · " : string.Empty) + (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Waking up…") : "Fully recovered";
+            string eta = inBattle ? "Recovery paused" : hp < maximum ?
+                (hp == 0 ? "Fainted · " : string.Empty) + (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Recovering…") :
+                _sleeping ? "Resting" : "Fully recovered";
             if (_eta != null && _panel == null) _eta.text = eta;
             if (_panel != null)
             {
@@ -66,8 +65,15 @@ namespace Aevareth.UI
                     _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition);
                     _shownPanelLevel = level; _shownPanelCondition = condition;
                 }
+                _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.enabled = _portrait.sprite != null;
                 _panel.SetHealth(hp, maximum, eta);
                 _baseScale = _portrait.rectTransform.localScale;
+            }
+            else
+            {
+                _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.enabled = _portrait.sprite != null;
             }
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
             _zzz.enabled = _sleeping;

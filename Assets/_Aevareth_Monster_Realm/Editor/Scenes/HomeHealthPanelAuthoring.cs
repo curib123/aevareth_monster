@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -14,6 +16,113 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Home/home-hp-plaque.png";
+
+        [MenuItem("Tools/Aevareth/Project/Author Home Sleeping Sprite Bounds")]
+        public static void AuthorSleepBounds()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var hub = roots.SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                var home = hub.GetComponent<HomeScreen>();
+                var catalog = new SerializedObject(home).FindProperty("_monsterCatalog");
+                if (catalog == null || !catalog.isArray || catalog.arraySize == 0)
+                    throw new InvalidOperationException("The Home monster catalog is unavailable.");
+                var sprites = new List<Sprite>();
+                var unique = new HashSet<Sprite>();
+                for (int i = 0; i < catalog.arraySize; i++)
+                {
+                    var monster = catalog.GetArrayElementAtIndex(i).objectReferenceValue as MonsterDefinition;
+                    if (monster == null) throw new InvalidOperationException("The Home monster catalog contains a missing definition.");
+                    if (monster.Back != null && unique.Add(monster.Back)) sprites.Add(monster.Back);
+                    foreach (var back in monster.EvolutionBack ?? Array.Empty<Sprite>())
+                        if (back != null && unique.Add(back)) sprites.Add(back);
+                }
+                var owners = new List<UnityEngine.Object> { hub };
+                owners.AddRange(roots.SelectMany(root => root.GetComponentsInChildren<SanctuaryScreen>(true)));
+                foreach (var rest in roots.SelectMany(root => root.GetComponentsInChildren<MonsterRestCard>(true)))
+                {
+                    var panel = new SerializedObject(rest).FindProperty("_panel").objectReferenceValue as MonsterCardPanel;
+                    if (panel != null && !owners.Contains(panel)) owners.Add(panel);
+                }
+                var measured = new Dictionary<Sprite, Rect>();
+                bool changed = false;
+                foreach (var owner in owners)
+                {
+                    var fields = new SerializedObject(owner);
+                    var authored = fields.FindProperty("_sprites");
+                    var bounds = fields.FindProperty("_visibleRects");
+                    if (authored == null || bounds == null || authored.arraySize != bounds.arraySize)
+                        throw new InvalidOperationException("The existing sprite bounds are incomplete: " + owner.name);
+                    var known = new HashSet<Sprite>();
+                    for (int i = 0; i < authored.arraySize; i++) known.Add(authored.GetArrayElementAtIndex(i).objectReferenceValue as Sprite);
+                    foreach (var sprite in sprites)
+                    {
+                        if (!known.Add(sprite)) continue;
+                        if (!measured.TryGetValue(sprite, out var rect)) measured.Add(sprite, rect = FantasyUiStyle.VisibleRect(sprite));
+                        int index = authored.arraySize;
+                        authored.InsertArrayElementAtIndex(index); bounds.InsertArrayElementAtIndex(index);
+                        authored.GetArrayElementAtIndex(index).objectReferenceValue = sprite;
+                        bounds.GetArrayElementAtIndex(index).rectValue = rect;
+                        changed = true;
+                    }
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                }
+                if (!changed) return;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Home sleeping sprite bounds.");
+                Debug.Log("Authored Home sleeping bounds for " + sprites.Count + " back-facing sprites.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Home Sleep Effect")]
+        public static void AuthorSleepEffect()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var hub = roots.SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                var fields = new SerializedObject(hub);
+                var hero = fields.FindProperty("_hero").objectReferenceValue as Image;
+                var binding = fields.FindProperty("_heroSleepZzz");
+                var template = roots.SelectMany(root => root.GetComponentsInChildren<MonsterRestCard>(true)).FirstOrDefault();
+                var source = template != null ? new SerializedObject(template).FindProperty("_zzz").objectReferenceValue as Text : null;
+                if (hero == null || source == null) throw new InvalidOperationException("Home's existing monster portrait and sleep style are required.");
+                var existing = hero.transform.Find("Home Sleep Zzz");
+                if (existing != null)
+                {
+                    if (existing.GetComponent<Text>() != binding.objectReferenceValue)
+                        throw new InvalidOperationException("The existing Home sleep effect has a different binding.");
+                    return;
+                }
+                if (binding.objectReferenceValue != null) throw new InvalidOperationException("The Home sleep effect is already bound elsewhere.");
+                var child = new GameObject("Home Sleep Zzz", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+                Undo.RegisterCreatedObjectUndo(child, "Author Home sleep effect");
+                child.layer = hero.gameObject.layer;
+                child.transform.SetParent(hero.transform, false);
+                var text = child.GetComponent<Text>();
+                EditorUtility.CopySerialized(source, text);
+                text.text = "Zzz"; text.raycastTarget = false; text.enabled = false;
+                text.fontSize = text.resizeTextMaxSize = 65; text.resizeTextMinSize = 44;
+                var rect = text.rectTransform;
+                rect.anchorMin = rect.anchorMax = new Vector2(.78f, .88f);
+                rect.pivot = new Vector2(.5f, .5f); rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(150, 90);
+                binding.objectReferenceValue = text;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Home sleep effect.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Home Health Panel")]
         public static void Author()
