@@ -156,8 +156,13 @@ namespace Aevareth.Editor
                 var data = new SerializedObject(screen);
                 var card = data.FindProperty("_captureResultCard").objectReferenceValue as GameObject;
                 var title = card != null ? card.transform.Find("Capture Result Title")?.GetComponent<Text>() : null;
-                if (title == null) throw new InvalidOperationException("The authored capture heading is missing.");
+                var background = data.FindProperty("_captureResultBackground").objectReferenceValue as Image;
+                if (title == null || background == null || background.transform.parent != card.transform)
+                    throw new InvalidOperationException("The authored capture heading or background is missing.");
                 title.text = string.Empty;
+                var top = background.rectTransform.anchorMax;
+                top.y = .955f;
+                background.rectTransform.anchorMax = top;
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
             }
@@ -185,7 +190,7 @@ namespace Aevareth.Editor
             card.raycastTarget = true;
             var title = CommerceUi.Text("Capture Result Title", card.transform, string.Empty, theme, .05f, .88f, .95f, .985f, 68, true);
             title.color = new Color(.56f, .36f, .12f);
-            var background = CommerceUi.Art("Capture Result Background", card.transform, theme.Background(0), .035f, .46f, .965f, .87f);
+            var background = CommerceUi.Art("Capture Result Background", card.transform, theme.Background(0), .035f, .46f, .965f, .955f);
             background.preserveAspect = false;
             var monster = CommerceUi.Art("Capture Result Monster Art", background.transform, null, 0f, 0f, 1f, 1f);
             var name = CommerceUi.Text("Capture Result Monster Name", card.transform, string.Empty, theme, .05f, .405f, .95f, .46f, 62, true);
