@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,13 +13,15 @@ namespace Aevareth.UI
         [SerializeField] private StoryDialogueCatalog _catalog;
         [SerializeField] private Canvas _canvas;
         [SerializeField] private RectTransform _safeArea, _panel;
-        [SerializeField] private CanvasGroup _fade;
+        [SerializeField] private CanvasGroup _fade, _backdropFade, _captureFade;
         [SerializeField] private Image _portrait;
+        [SerializeField] private RawImage _backdrop;
         [SerializeField] private Text _speaker, _indicator, _error;
         [SerializeField] private TextMeshProUGUI _body;
         [SerializeField, Min(1)] private float _charactersPerSecond = 42;
         [SerializeField, Min(0)] private float _transitionSeconds = .16f;
         [SerializeField, Min(0)] private float _inputInterval = .12f;
+        [SerializeField, Range(2, 12)] private int _backdropDownsample = 6;
         private DialogueLine[] _lines;
         private Func<bool> _completed;
         private Action _cancelled;
@@ -30,6 +33,10 @@ namespace Aevareth.UI
         private Vector2 _lastSize, _lastDisplay;
         private Rect _lastSafe;
         private Vector2 _panelPosition;
+        private Coroutine _backdropCapture;
+        private RenderTexture _backdropTexture;
+        private bool _captureFadeSuspended;
+        private float _captureFadeAlpha;
         public bool IsOpen => _lines != null && isActiveAndEnabled;
         public bool CoversInput => IsOpen || Application.isPlaying && _closedFrame == Time.frameCount;
         public bool IsTyping => IsOpen && _body.maxVisibleCharacters < _pageEnd;
@@ -45,12 +52,14 @@ namespace Aevareth.UI
         {
             if (lines == null || lines.Length == 0) throw new ArgumentException("A conversation requires at least one line.", nameof(lines));
             if (_lines == null && EventSystem.current != null) _returnFocus = EventSystem.current.currentSelectedGameObject;
+            CancelBackdropCapture();
             _version++; _closedFrame = -1; _lines = lines; _completed = completed; _cancelled = cancelled; _player = player; _starter = starter;
             _line = 0; _finishing = false; _pointer = int.MinValue;
             _lastFrame = Time.frameCount; _lastInput = Time.unscaledTime;
             _error.text = string.Empty; enabled = true; gameObject.SetActive(true); transform.SetAsLastSibling();
             if (_canvas.isRootCanvas) _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             ApplyLayout(); ShowLine();
+            StartBackdropCapture(_version);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
         }
 
@@ -103,7 +112,7 @@ namespace Aevareth.UI
         public void Close()
         {
             if (_lines != null) _closedFrame = Time.frameCount;
-            _version++; _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
+            _version++; CancelBackdropCapture(); _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
             gameObject.SetActive(false);
             if (EventSystem.current != null && _returnFocus != null && _returnFocus.activeInHierarchy)
                 EventSystem.current.SetSelectedGameObject(_returnFocus);
@@ -151,6 +160,7 @@ namespace Aevareth.UI
                 _fade.alpha = Mathf.SmoothStep(0, 1, t);
                 _panel.anchoredPosition = _panelPosition + new Vector2(0, (1 - t) * -12);
             }
+            if (_backdropFade != null && _backdropFade.gameObject.activeSelf) _backdropFade.alpha = _fade.alpha;
             _indicator.enabled = !IsTyping;
             _indicator.color = new Color(.26f, .34f, .30f, AevarethUiPreferences.ReducedMotion ? 1 : .72f + .18f * Mathf.Sin(Time.unscaledTime * 2.3f));
         }
@@ -195,11 +205,119 @@ namespace Aevareth.UI
             }
         }
 
-        private void OnApplicationPause(bool paused) { _paused = paused; _pointer = int.MinValue; }
-        private void OnApplicationFocus(bool focused) { _focused = focused; _pointer = int.MinValue; }
+        private void StartBackdropCapture(int version)
+        {
+            CancelBackdropCapture();
+            if (!Application.isPlaying || Application.isEditor && Application.isBatchMode || _canvas == null || _backdropFade == null || _backdrop == null || _captureFade == null ||
+                Screen.width < 1 || Screen.height < 1) return;
+            // shortcut: The surrounding world is intentionally frozen until close; use a renderer-feature blur only if it must remain live.
+            _captureFadeAlpha = _captureFade.alpha;
+            _captureFadeSuspended = true;
+            _captureFade.alpha = 0;
+            _backdropCapture = StartCoroutine(CaptureBackdrop(version));
+        }
+
+        private IEnumerator CaptureBackdrop(int version)
+        {
+            RenderTexture source = null, blurred = null;
+            yield return new WaitForEndOfFrame();
+            if (!IsOpen || version != _version)
+            {
+                RestoreCaptureFade();
+                if (version == _version) _backdropCapture = null;
+                yield break;
+            }
+            try
+            {
+                int width = Screen.width, height = Screen.height;
+                if (width > 0 && height > 0)
+                {
+                    source = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                    ScreenCapture.CaptureScreenshotIntoRenderTexture(source);
+                    blurred = new RenderTexture(Mathf.Max(1, width / _backdropDownsample), Mathf.Max(1, height / _backdropDownsample), 0,
+                        RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                    { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "Dialogue Backdrop Blur" };
+                    if (blurred.Create())
+                    {
+                        Graphics.Blit(source, blurred);
+                        if (IsOpen && version == _version)
+                        {
+                            _backdropTexture = blurred; blurred = null;
+                            _backdrop.texture = _backdropTexture;
+                            _backdropFade.alpha = _fade != null ? _fade.alpha : 1f;
+                            _backdropFade.gameObject.SetActive(true);
+                        }
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Dialogue backdrop blur was unavailable: " + exception.Message, this);
+            }
+            finally
+            {
+                if (source != null) RenderTexture.ReleaseTemporary(source);
+                ReleaseBackdropTexture(blurred);
+                RestoreCaptureFade();
+                if (version == _version) _backdropCapture = null;
+            }
+        }
+
+        private void CancelBackdropCapture()
+        {
+            if (_backdropCapture != null) StopCoroutine(_backdropCapture);
+            _backdropCapture = null;
+            RestoreCaptureFade();
+            ClearBackdrop();
+        }
+
+        private void RestoreCaptureFade()
+        {
+            if (!_captureFadeSuspended) return;
+            if (_captureFade != null) _captureFade.alpha = _captureFadeAlpha;
+            _captureFadeSuspended = false;
+        }
+
+        private void ClearBackdrop()
+        {
+            if (_backdropFade != null)
+            {
+                _backdropFade.alpha = 1f;
+                _backdropFade.gameObject.SetActive(false);
+            }
+            if (_backdrop != null) _backdrop.texture = null;
+            ReleaseBackdropTexture(_backdropTexture);
+            _backdropTexture = null;
+        }
+
+        private static void ReleaseBackdropTexture(RenderTexture texture)
+        {
+            if (texture == null) return;
+            texture.Release();
+            UnityEngine.Object.Destroy(texture);
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            _paused = paused; _pointer = int.MinValue;
+            if (paused) CancelBackdropCapture(); else ResumeBackdropCapture();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            _focused = focused; _pointer = int.MinValue;
+            if (!focused) CancelBackdropCapture(); else ResumeBackdropCapture();
+        }
+
+        private void ResumeBackdropCapture()
+        {
+            if (IsOpen && !_paused && _focused && (_backdropFade == null || !_backdropFade.gameObject.activeSelf))
+                StartBackdropCapture(_version);
+        }
         protected override void OnDisable()
         {
             base.OnDisable(); _pointer = int.MinValue;
+            CancelBackdropCapture();
             if (_lines == null) return;
             // Interruption releases presentation without acknowledging story or save callbacks.
             _version++; _lines = null; _completed = null; _cancelled = null;
@@ -207,6 +325,12 @@ namespace Aevareth.UI
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
                 EventSystem.current.SetSelectedGameObject(_returnFocus != null && _returnFocus.activeInHierarchy ? _returnFocus : null);
             _returnFocus = null;
+        }
+
+        protected override void OnDestroy()
+        {
+            CancelBackdropCapture();
+            base.OnDestroy();
         }
     }
 }

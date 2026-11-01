@@ -237,6 +237,7 @@ namespace Aevareth.Editor
             var veil = root.GetComponent<Image>(); veil.color = new Color(.02f, .06f, .06f, .10f); veil.raycastTarget = true;
             var view = root.AddComponent<StoryDialogueView>(); view.transition = Selectable.Transition.None; view.targetGraphic = veil;
             view.navigation = new Navigation { mode = Navigation.Mode.None };
+            StoryDialogueBackdropAuthoring.AuthorInto(root, view);
             var safe = CreateRect("Dialogue Safe Area", root.transform); Stretch(safe);
             var fade = safe.gameObject.AddComponent<CanvasGroup>();
             var portrait = CreateImage("Character Expression", safe, null); portrait.preserveAspect = true; portrait.raycastTarget = false;

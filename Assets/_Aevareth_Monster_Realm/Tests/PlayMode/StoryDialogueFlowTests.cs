@@ -48,7 +48,7 @@ namespace Aevareth.Tests.PlayMode
             }, null);
             Assert.That(speaker.text, Is.EqualTo("Lira"));
             Assert.That(portrait.sprite, Is.SameAs(lira));
-            yield return Ready(); _view.Advance(); yield return Ready(); _view.Advance();
+            yield return null; yield return Ready(); _view.Advance(); yield return Ready(); _view.Advance();
             Assert.That(speaker.text, Is.EqualTo("A Lantern Road Tender"));
             Assert.That(portrait.sprite, Is.SameAs(tender));
         }
@@ -81,6 +81,19 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(next));
             }
             finally { Object.Destroy(next); }
+            yield return null;
+        }
+
+        [UnityTest] public IEnumerator ClosingDialogueReleasesItsBackdropCapture()
+        {
+            var canvas = _view.GetComponent<Canvas>();
+            var backdrop = _view.transform.Find("Dialogue Backdrop Blur");
+            var capture = backdrop.GetComponent<RawImage>();
+            _view.Open(new[] { Line("Lira", "The road stays soft behind this conversation.") }, null);
+            _view.Close();
+            Assert.That(canvas.enabled, Is.True);
+            Assert.That(backdrop.gameObject.activeSelf, Is.False);
+            Assert.That(capture.texture, Is.Null);
             yield return null;
         }
 
@@ -178,9 +191,10 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator PausedAndUnfocusedViewsDoNotAcceptInputAndReducedMotionRevealsImmediately()
         {
             _view.Open(new[] { Line("Lira", "The road will wait while you are away.") }, null);
-            _view.SendMessage("OnApplicationPause", true); yield return Ready(); _view.Advance(); Assert.That(_view.IsTyping, Is.True);
+            var captureFade = _view.GetComponent<CanvasGroup>();
+            _view.SendMessage("OnApplicationPause", true); Assert.That(captureFade.alpha, Is.EqualTo(1)); yield return Ready(); _view.Advance(); Assert.That(_view.IsTyping, Is.True);
             _view.SendMessage("OnApplicationPause", false); _view.SendMessage("OnApplicationFocus", false);
-            yield return Ready(); _view.Advance(); Assert.That(_view.IsTyping, Is.True);
+            Assert.That(captureFade.alpha, Is.EqualTo(1)); yield return Ready(); _view.Advance(); Assert.That(_view.IsTyping, Is.True);
             _view.SendMessage("OnApplicationFocus", true); AevarethUiPreferences.ReducedMotion = true; yield return null;
             Assert.That(_view.IsTyping, Is.False);
         }

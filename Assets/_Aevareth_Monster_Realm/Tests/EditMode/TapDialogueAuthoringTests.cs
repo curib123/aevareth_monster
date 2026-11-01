@@ -15,10 +15,25 @@ namespace Aevareth.Tests.EditMode
         {
             var prefab = Resources.Load<GameObject>("Aevareth/UI/StoryDialogue");
             Assert.That(prefab, Is.Not.Null, "Story conversations need an Inspector-authored dialogue prefab.");
-            Assert.That(prefab.GetComponent<StoryDialogueView>(), Is.Not.Null);
+            var view = prefab.GetComponent<StoryDialogueView>();
+            Assert.That(view, Is.Not.Null);
             Assert.That(prefab.GetComponent<Canvas>(), Is.Not.Null);
             Assert.That(prefab.transform.localScale, Is.EqualTo(Vector3.one), "The reusable overlay must remain visible when nested in an existing canvas.");
             Assert.That(prefab.GetComponentsInChildren<Button>(true), Is.Empty, "Dialogue has one whole-screen gesture target, without obsolete buttons.");
+            var backdrop = prefab.transform.Find("Dialogue Backdrop Blur");
+            Assert.That(backdrop, Is.Not.Null, "Dialogue needs an authored soft-focus backdrop behind its panel and portrait.");
+            Assert.That(backdrop.GetSiblingIndex(), Is.Zero);
+            Assert.That(backdrop.gameObject.activeSelf, Is.False);
+            var capture = backdrop.GetComponent<RawImage>();
+            Assert.That(capture, Is.Not.Null); Assert.That(capture.raycastTarget, Is.False);
+            Assert.That(backdrop.Find("Dialogue Backdrop Shade")?.GetComponent<Image>(), Is.Not.Null);
+            var fields = new SerializedObject(view);
+            Assert.That(fields.FindProperty("_backdropFade").objectReferenceValue, Is.SameAs(backdrop.GetComponent<CanvasGroup>()));
+            Assert.That(fields.FindProperty("_backdrop").objectReferenceValue, Is.SameAs(capture));
+            var captureFade = prefab.GetComponent<CanvasGroup>();
+            Assert.That(captureFade, Is.Not.Null, "Dialogue keeps its input-blocking veil active while the backdrop is captured.");
+            Assert.That(captureFade.blocksRaycasts, Is.True);
+            Assert.That(fields.FindProperty("_captureFade").objectReferenceValue, Is.SameAs(captureFade));
         }
 
         [Test] public void MigrationRetainsEveryAuthoredPromptPhaseAndResponseVerbatim()
