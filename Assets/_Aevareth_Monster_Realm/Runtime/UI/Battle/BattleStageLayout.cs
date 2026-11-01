@@ -271,8 +271,8 @@ namespace Aevareth.UI
             {
                 PortraitResponsiveLayout.Stretch(result);
                 float fit = Mathf.Min((width - 64f) / 1080f, (height - 64f) / 1920f);
-                PlaceResult(result, "ResultDescription", size, fit, 540f, 1545f, 810f, 116f);
-                PlaceResult(result, "BattleReturnButton", size, fit, 540f, 222f, 800f, 132f);
+                PlaceResult(result, "Battle Progression Backdrop", size, fit, 540f, 960f, 950f, 1650f);
+                PlaceResult(result, "Battle Result Card", size, fit, 540f, 960f, 950f, 1650f);
                 PlaceResult(result, "Post Battle Progression", size, fit, 540f, 960f, 1080f, 1920f);
             }
         }

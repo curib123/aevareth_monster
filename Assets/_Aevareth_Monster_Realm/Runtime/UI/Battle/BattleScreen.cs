@@ -87,6 +87,7 @@ namespace Aevareth.UI
         private int _coinsBeforeBattle;
         private int _experienceBeforeBattle;
         private bool _growthPresented;
+        private Coroutine _resultSequence;
         private bool _resultFeedbackPlayed;
         private bool _resultEntrancePlayed;
         private Vector2 _enemyOrigin;
@@ -152,6 +153,8 @@ namespace Aevareth.UI
                 _evolutionAfterArt.color = Color.white;
             }
             StopAllCoroutines();
+            _resultSequence = null;
+            if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             ResetResultEntrance();
             if (!_initialized) return;
             _busy = false;
@@ -690,23 +693,46 @@ namespace Aevareth.UI
                     StartCoroutine(RevealResult(_battle.Victory));
                 else ResetResultEntrance();
             }
-            if (_progressionController != null)
-            {
-                _progressionController.CompletionFocus = _returnButton;
-                if (_resolved && _battle != null && _battle.Victory && _world.LastBattleProgression.Count > 0)
-                {
-                    _progressionController.Present(_world.LastBattleProgression, !_growthPresented && Application.isPlaying);
-                    _growthPresented = true;
-                }
-                else _progressionController.Hide();
-            }
-            if (_returnButton != null) _returnButton.interactable = !_loading;
             if (_returnButton != null)
             {
-                Text label = _returnButton.GetComponentInChildren<Text>();
-                if (label != null) label.text = NeedsFarmRecovery() ? "RETURN HOME" : "RETURN TO MAP";
+                _returnButton.interactable = !_loading;
+                Text label = _returnButton.GetComponentInChildren<Text>(true);
+                if (label != null) label.text = _battle != null && !_battle.Victory && NeedsFarmRecovery() ? "BACK TO HOME" : "CONTINUE";
             }
-            if (EventSystem.current != null && _returnButton != null)
+            if (_resultSequence != null) { StopCoroutine(_resultSequence); _resultSequence = null; }
+            if (_progressionController != null && _resolved && _battle != null && _battle.Victory &&
+                _world.LastBattleProgression.Count > 0)
+            {
+                _progressionController.CompletionFocus = _returnButton;
+                _progressionController.Present(_world.LastBattleProgression, !_growthPresented && Application.isPlaying);
+                _growthPresented = true;
+                if (_progressionController.IsPlaying && Application.isPlaying && isActiveAndEnabled)
+                {
+                    if (_resultCard != null) _resultCard.SetActive(false);
+                    if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(true);
+                    _resultSequence = StartCoroutine(ShowResultAfterProgression());
+                    return;
+                }
+                _progressionController.gameObject.SetActive(false);
+            }
+            else if (_progressionController != null) _progressionController.Hide();
+            PresentResultModal();
+        }
+
+        private IEnumerator ShowResultAfterProgression()
+        {
+            while (_progressionController != null && _progressionController.IsPlaying) yield return null;
+            _resultSequence = null;
+            if (_progressionController != null) _progressionController.gameObject.SetActive(false);
+            PresentResultModal();
+        }
+
+        private void PresentResultModal()
+        {
+            if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
+            Canvas.ForceUpdateCanvases();
+            RefreshResultModal();
+            if (EventSystem.current != null && _returnButton != null && _returnButton.isActiveAndEnabled)
                 EventSystem.current.SetSelectedGameObject(_returnButton.gameObject);
         }
 
@@ -764,17 +790,19 @@ namespace Aevareth.UI
                 _saveFailed = !_resolved;
                 if (_saveFailed)
                 {
-                    SetText(_resultDescription, "The battle result could not be saved yet. Please try Return to Map again.");
+                    SetResultNotice("The battle result could not be saved yet. Please try again.");
                     return;
                 }
+                // The player already chose to leave; keep retry errors on the result card.
+                _growthPresented = true;
                 ShowResult();
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
-            string destination = NeedsFarmRecovery()
+            string destination = _battle != null && !_battle.Victory && NeedsFarmRecovery()
                 ? "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity" : _mapScenePath;
             if (string.IsNullOrWhiteSpace(destination) || !Application.CanStreamedLevelBeLoaded(destination))
             {
-                SetText(_resultDescription, "The world map is unavailable. Please try again.");
+                SetResultNotice("The world map is unavailable. Please try again.");
                 Debug.LogError("Adventure world map scene is not enabled: " + _mapScenePath, this);
                 return;
             }
@@ -797,7 +825,7 @@ namespace Aevareth.UI
                 if (_battle != null) _world.ConsumeExplorationReturnIntent();
                 _loading = false;
                 if (_returnButton != null) _returnButton.interactable = true;
-                SetText(_resultDescription, "The world map could not open. Please try again.");
+                SetResultNotice("The world map could not open. Please try again.");
                 Debug.LogException(exception, this);
             }
         }
@@ -907,6 +935,7 @@ namespace Aevareth.UI
         {
             UnbindButtons();
             _boundButtons = new[] { _fightButton, _skillButton, _captureButton, _retreatButton, _returnButton };
+            BindResultStats(true);
             if (_boundButtons[0] != null) _boundButtons[0].onClick.AddListener(Fight);
             if (_boundButtons[1] != null) _boundButtons[1].onClick.AddListener(Skill);
             if (_boundButtons[2] != null) _boundButtons[2].onClick.AddListener(Capture);
@@ -917,6 +946,7 @@ namespace Aevareth.UI
         private void UnbindButtons()
         {
             if (_boundButtons == null) return;
+            BindResultStats(false);
             if (_boundButtons[0] != null) _boundButtons[0].onClick.RemoveListener(Fight);
             if (_boundButtons[1] != null) _boundButtons[1].onClick.RemoveListener(Skill);
             if (_boundButtons[2] != null) _boundButtons[2].onClick.RemoveListener(Capture);
@@ -965,6 +995,7 @@ namespace Aevareth.UI
         public void PreviewBattleGrowth(MonsterDefinition player, int previousExperience, int newExperience, int awarded)
         {
             if (Application.isPlaying || player == null) return;
+            if (_resultCard != null) _resultCard.SetActive(false);
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
             SetControls(false);

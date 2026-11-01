@@ -167,6 +167,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.EnemyHp,Is.EqualTo(state.EnemyMaxHp));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             for(int i=0;i<allPrisms.Length;i++)Assert.That(world.Progress.GetItemCount(allPrisms[i].Id),Is.EqualTo(stock[i]-(allPrisms[i].Id==prism.Id?1:0)),"Only the selected Prism is consumed.");
             var result=FindObject("Battle Result Content");Assert.That(result.activeInHierarchy,Is.True);
+            yield return FinishResultProgression();
             Assert.That(result.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(target.DisplayName+" joined your collection")),Is.True);
             Assert.That(world.HasPendingBattle,Is.False);
             var reloaded=new WorldSession(WorldPath);Assert.That(reloaded.HasPendingBattle,Is.False);

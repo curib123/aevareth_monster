@@ -14,7 +14,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test]
-        public void SavedResultContentKeepsProgressionAndReturnWithoutModalArtwork()
+        public void SavedBattleResultHasAuthoredOutcomeArtAndFourBoundStatControls()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -23,15 +23,55 @@ namespace Aevareth.Tests.EditMode
                 var data=new SerializedObject(screen);
                 var result=(GameObject)data.FindProperty("_resultPanel").objectReferenceValue;
                 Assert.That(result,Is.Not.Null);
-                Assert.That(result.GetComponent<Image>(),Is.Null,"The result content must not have a modal backdrop.");
-                Assert.That(result.transform.Find("Battle Result Card"),Is.Null);
-                Assert.That(result.transform.Find("ResultTitle"),Is.Null);
-                Assert.That(data.FindProperty("_progressionController").objectReferenceValue,Is.Not.Null);
+                Assert.That(result.GetComponent<Image>(),Is.Not.Null,"The modal must block input behind it.");
+                var card=result.transform.Find("Battle Result Card");
+                Assert.That(card,Is.Not.Null,"Proposal 1 needs its authored parchment card.");
+                Assert.That(card.gameObject.activeSelf,Is.False,"The card opens only for a result, not a progression preview.");
+                foreach(string field in new[]{"_resultTitleArtwork","_victoryTitleSprite","_defeatTitleSprite","_resultMonsterArt","_resultMonsterName","_resultPoints"})
+                {
+                    var property=data.FindProperty(field);
+                    Assert.That(property,Is.Not.Null,field); Assert.That(property.objectReferenceValue,Is.Not.Null,field);
+                }
+                var values=data.FindProperty("_resultStatValues");var buttons=data.FindProperty("_resultStatButtons");
+                Assert.That(values,Is.Not.Null);Assert.That(buttons,Is.Not.Null);
+                Assert.That(values.arraySize,Is.EqualTo(4));Assert.That(buttons.arraySize,Is.EqualTo(4));
+                for(int i=0;i<4;i++) { Assert.That(values.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null);Assert.That(buttons.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null); }
                 Assert.That(data.FindProperty("_returnButton").objectReferenceValue,Is.Not.Null);
-                Assert.That(data.FindProperty("_resultDescription").objectReferenceValue,Is.Not.Null);
+                Assert.That(data.FindProperty("_progressionController").objectReferenceValue,Is.Not.Null);
+                var backdrop=(GameObject)data.FindProperty("_resultProgressionBackdrop").objectReferenceValue;
+                Assert.That(backdrop,Is.Not.Null);
+                Assert.That(((RectTransform)backdrop.transform).sizeDelta,Is.EqualTo(((RectTransform)card).sizeDelta));
+                Assert.That(((RectTransform)backdrop.transform).anchoredPosition,Is.EqualTo(((RectTransform)card).anchoredPosition));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
+        [Test]
+        public void ResultPreviewSwitchesOriginalOutcomeArtWithoutChangingAuthoredStyling()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                var art=(Image)data.FindProperty("_resultMonsterArt").objectReferenceValue;
+                var title=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
+                var name=(Text)data.FindProperty("_resultMonsterName").objectReferenceValue;
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
+                var artTint=new Color(.7f,.8f,.9f,.9f);var nameTint=new Color(.2f,.3f,.4f,1f);
+                art.color=artTint;name.color=nameTint;
+                screen.PreviewResultModal(monster,2,true);
+                Assert.That(art.sprite,Is.SameAs(monster.GetFrontForLevel(2)));
+                Assert.That(title.sprite,Is.SameAs(data.FindProperty("_victoryTitleSprite").objectReferenceValue));
+                Assert.That(((Text)data.FindProperty("_resultPoints").objectReferenceValue).text,Is.EqualTo("1"));
+                screen.PreviewResultModal(monster,2,false);
+                Assert.That(art.sprite,Is.SameAs(monster.GetBackForLevel(2)));
+                Assert.That(title.sprite,Is.SameAs(data.FindProperty("_defeatTitleSprite").objectReferenceValue));
+                Assert.That(art.color,Is.EqualTo(artTint));Assert.That(name.color,Is.EqualTo(nameTint));
+                Assert.That(((Button)data.FindProperty("_returnButton").objectReferenceValue).GetComponentInChildren<Text>(true).text,Is.EqualTo("BACK TO HOME"));
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
         [Test]
         public void BattleDrawerReusesAuthoredControlsAndRowsAcrossRepeatedOpenWithoutSaving()
         {

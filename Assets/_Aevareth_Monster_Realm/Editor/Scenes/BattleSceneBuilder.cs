@@ -305,6 +305,7 @@ namespace Aevareth.Editor
                 EnsureFolder("Assets/_Aevareth_Monster_Realm/Scenes/Battle");
                 FantasyUiStyle.ApplyToScene(scene);
                 BattleHudStyle.Apply(canvas.transform);
+                BattleHudArtworkAuthoring.ConfigureResultModal(screen);
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
             finally

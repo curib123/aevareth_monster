@@ -99,6 +99,7 @@ namespace Aevareth.Tests.PlayMode
                 }
                 yield return WaitForScene(BattlePath);
                 yield return WinCurrentBattle();
+                yield return FinishResultProgression();
                 yield return Click(FindButton("BattleReturnButton"));
                 yield return WaitForScene(MapPath);
                 yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen || CurrentMapScreen().IsWorldUnlockOpen,
@@ -233,6 +234,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("MapBattleButton"));
             yield return WaitForScene(BattlePath);
             yield return WinCurrentBattle();
+            yield return FinishResultProgression();
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
             var screen = CurrentMapScreen();
