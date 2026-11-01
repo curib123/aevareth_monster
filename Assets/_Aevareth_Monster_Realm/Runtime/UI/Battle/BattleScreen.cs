@@ -40,6 +40,14 @@ namespace Aevareth.UI
         [SerializeField] private Text _message;
         [SerializeField] private Text _feedback;
         [SerializeField] private RectTransform _captureOrb;
+        [Header("Capture presentation")]
+        [SerializeField, Min(32f)] private float _capturePrismSize = 230f;
+        [SerializeField, Min(.1f)] private float _captureThrowSeconds = .55f;
+        [SerializeField, Min(.1f)] private float _captureImpactSeconds = .28f;
+        [SerializeField, Min(.1f)] private float _captureAbsorbSeconds = .70f;
+        [SerializeField, Min(.1f)] private float _captureSettleSeconds = .25f;
+        [SerializeField, Range(3f, 5f)] private float _captureSuspenseSeconds = 3.2f;
+        [SerializeField, Min(.1f)] private float _captureRevealSeconds = .55f;
         [SerializeField] private Image _hitFlash;
         [SerializeField] private Button _fightButton;
         [SerializeField] private Button _skillButton;
@@ -68,7 +76,9 @@ namespace Aevareth.UI
         private bool _busy;
         private bool _resolved;
         public EncounterContext MusicEncounter => _encounter;
-        public bool MusicResultCommitted => _resolved;
+        public bool MusicResultCommitted => _resolved && !_capturePresentationPending;
+        public bool CapturePresentationPending => _capturePresentationPending;
+        private bool _capturePresentationPending;
         private bool _resolutionAttempted;
         private bool _saveFailed;
         private bool _loading;
@@ -79,6 +89,10 @@ namespace Aevareth.UI
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
         private Button[] _boundButtons;
+        private Transform _captureRune;
+        private bool _captureRuneWasActive;
+        private BattleRingGraphic[] _captureRings;
+        private Color[] _captureRingColors;
 
         public BattleState State => _battle;
         public bool ReducedMotion => _cinematicPlayer != null && _cinematicPlayer.ReducedMotion;
@@ -309,15 +323,23 @@ namespace Aevareth.UI
 
         private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null)
         {
+            bool captureAttempt = action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture);
+            if (captureAttempt)
+            {
+                _capturePresentationPending = true;
+                if (_skillPanel != null) _skillPanel.SetCapturePending(true);
+            }
             if (!_battle.IsOver) _world?.TryUpdateRecovery();
             // Resolve before yielding so disabling or unloading the view cannot skip saved battle results.
             if (_battle.IsOver) ResolveResult();
             Refresh(false);
             SetControls(false);
-            SetText(_message, _battle.LastMessage);
-            if (action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture))
+            SetText(_message, captureAttempt ? "The prism is seeking a bond..." : _battle.LastMessage);
+            if (captureAttempt)
             {
-                yield return AnimateCapture();
+                yield return AnimateCapture(item);
+                _capturePresentationPending = false;
+                if (_skillPanel != null) _skillPanel.SetCapturePending(false);
             }
             else if (action == BattleAction.Skill)
             {
@@ -445,35 +467,179 @@ namespace Aevareth.UI
             ResetArt();
         }
 
-        private IEnumerator AnimateCapture()
+        private IEnumerator AnimateCapture(ItemDefinition item)
         {
-            if (_captureOrb != null) _captureOrb.gameObject.SetActive(true);
-            Vector2 from = _stageLayout != null ? _stageLayout.VisualCenter(_playerArt) : _playerOrigin;
-            if (_stageLayout != null && _captureOrb != null)
-                from = _stageLayout.ProjectToParent(from, _captureOrb.parent as RectTransform);
-            float elapsed = 0f;
-            const float duration = 0.8f;
-            while (elapsed < duration)
+            // The model has already committed the attempt. This is presentation only: neither
+            // the outcome nor item consumption may depend on an animation completing.
+            var prism = item != null && item.IsPrism ? item :
+                CommerceCatalog.Load()?.PrismFor(_encounter != null && _encounter.Enemy != null
+                    ? _encounter.Enemy.Element : MapElement.Grass);
+            Color element = MapElementGraphic.ElementColor(prism != null ? prism.PrismElement : MapElement.Grass);
+            Vector2 from = VisualCenter(_playerArt, _playerOrigin);
+            Vector2 target = VisualCenter(_enemyArt, _enemyOrigin);
+            Vector2 rebound = target + Vector2.up * 95f;
+            Vector2 resting = new Vector2(target.x, _enemyOrigin.y + 70f);
+            RectTransform arena = _enemyArt != null ? _enemyArt.transform.parent as RectTransform : null;
+            Vector3 initialScale = _enemyArt != null ? _enemyArt.rectTransform.localScale : Vector3.one;
+            Color initialColor = _enemyArt != null ? _enemyArt.color : Color.white;
+            bool still = ReducedMotion;
+            bool softFlash = AevarethUiPreferences.ReducedFlash;
+            float throwTime = Mathf.Max(.1f, _captureThrowSeconds);
+            float impactTime = Mathf.Max(.1f, _captureImpactSeconds);
+            float absorbTime = Mathf.Max(.1f, _captureAbsorbSeconds);
+            float settleTime = Mathf.Max(.1f, _captureSettleSeconds);
+            float suspenseTime = Mathf.Clamp(_captureSuspenseSeconds, 3f, 5f);
+            float revealTime = Mathf.Max(.1f, _captureRevealSeconds);
+            float absorbStart = throwTime + impactTime;
+            float settleStart = absorbStart + absorbTime;
+            float suspenseStart = settleStart + settleTime;
+            float revealStart = suspenseStart + suspenseTime;
+            float total = revealStart + revealTime;
+
+            if (_itemPulse != null)
             {
-                elapsed += Time.unscaledDeltaTime;
-                float t = Mathf.Clamp01(elapsed / duration);
-                if (_enemyArt != null)
-                {
-                    _enemyArt.color = Color.Lerp(Color.white, new Color(0.3f, 0.9f, 1f, _battle.Captured ? 0.2f : 1f), t);
-                    if (_battle.Captured && !ReducedMotion) _enemyArt.rectTransform.localScale = Vector3.one * (1f - t * 0.8f);
-                }
-                if (_captureOrb != null)
-                {
-                    Vector2 to = _stageLayout != null ? _stageLayout.VisualCenter(_enemyArt) : _enemyOrigin;
-                    if (_stageLayout != null) to = _stageLayout.ProjectToParent(to, _captureOrb.parent as RectTransform);
-                    _captureOrb.anchoredPosition = ReducedMotion ? to : Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
-                    _captureOrb.localScale = ReducedMotion ? Vector3.one : Vector3.one * (0.35f + Mathf.Sin(t * Mathf.PI) * 0.9f);
-                    _captureOrb.localRotation = ReducedMotion ? Quaternion.identity : Quaternion.Euler(0f, 0f, t * 240f);
-                }
-                if (_stageLayout != null) _stageLayout.SyncGrounding();
-                yield return null;
+                _itemPulse.sprite = prism?.Icon;
+                _itemPulse.rectTransform.sizeDelta = Vector2.one * Mathf.Max(32f, _capturePrismSize);
+                _itemPulse.color = Color.white;
+                _itemPulse.gameObject.SetActive(_itemPulse.sprite != null);
             }
-            if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
+            PrepareCaptureRings(_itemPulse != null && _itemPulse.sprite != null);
+            float elapsed = 0f;
+            try
+            {
+                while (elapsed < total)
+                {
+                    Vector2 point;
+                    float size = .9f, rotation = 0f, glow = 0f, enemyAmount = 0f, itemAlpha = 1f;
+                    if (elapsed < throwTime)
+                    {
+                        float t = Mathf.Clamp01(elapsed / throwTime);
+                        point = still ? target : Vector2.Lerp(from, target, t) + Vector2.up * (Mathf.Sin(t * Mathf.PI) * 125f);
+                        rotation = still ? 0f : -240f * t;
+                        size = Mathf.Lerp(.7f, 1f, t);
+                    }
+                    else if (elapsed < absorbStart)
+                    {
+                        float t = Mathf.Clamp01((elapsed - throwTime) / impactTime);
+                        point = still ? target : Vector2.Lerp(target, rebound, Mathf.Sin(t * Mathf.PI * .5f));
+                        rotation = still ? 0f : Mathf.Lerp(-240f, -360f, t);
+                        glow = Mathf.Sin(t * Mathf.PI);
+                        if (_enemyArt != null && !still)
+                            _enemyArt.rectTransform.anchoredPosition = _enemyOrigin + Vector2.right * (Mathf.Sin(t * Mathf.PI) * 18f);
+                    }
+                    else if (elapsed < settleStart)
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, (elapsed - absorbStart) / absorbTime);
+                        point = still ? target : rebound;
+                        enemyAmount = t;
+                        size = 1f + .13f * Mathf.Sin(t * Mathf.PI);
+                        glow = .55f + .45f * Mathf.Sin(t * Mathf.PI);
+                    }
+                    else if (elapsed < suspenseStart)
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, (elapsed - settleStart) / settleTime);
+                        point = still ? target : Vector2.Lerp(rebound, resting, t);
+                        enemyAmount = 1f;
+                        glow = .45f;
+                    }
+                    else if (elapsed < revealStart)
+                    {
+                        float t = (elapsed - suspenseStart) / suspenseTime;
+                        float beat = Mathf.Repeat(t * 3f, 1f);
+                        float envelope = beat < .58f ? Mathf.Sin(beat / .58f * Mathf.PI) : 0f;
+                        float shake = still ? 0f : Mathf.Sin(beat * Mathf.PI * 6f) * envelope;
+                        point = (still ? target : resting) + Vector2.right * (shake * 14f);
+                        rotation = shake * 17f;
+                        enemyAmount = 1f;
+                        glow = softFlash ? .32f : .3f + envelope * .3f;
+                    }
+                    else
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, (elapsed - revealStart) / revealTime);
+                        point = still ? target : resting;
+                        enemyAmount = _battle.Captured ? 1f : 1f - t;
+                        size = _battle.Captured ? 1f + .25f * Mathf.Sin(t * Mathf.PI) : 1f + .18f * t;
+                        itemAlpha = 1f - t;
+                        glow = softFlash ? .25f * (1f - t) : Mathf.Sin(t * Mathf.PI) * .8f;
+                    }
+                    if (_enemyArt != null)
+                    {
+                        if (enemyAmount > 0f)
+                        {
+                            _enemyArt.rectTransform.localScale = still ? initialScale : initialScale * Mathf.Lerp(1f, .08f, enemyAmount);
+                            _enemyArt.rectTransform.anchoredPosition = _enemyOrigin + (still ? Vector2.zero : (point - target) * enemyAmount);
+                            var light = Color.Lerp(initialColor, element, enemyAmount * .65f);
+                            light.a = initialColor.a * (1f - enemyAmount);
+                            _enemyArt.color = light;
+                        }
+                        else if (elapsed >= revealStart) { _enemyArt.rectTransform.anchoredPosition = _enemyOrigin; _enemyArt.rectTransform.localScale = initialScale; _enemyArt.color = initialColor; }
+                    }
+                    if (_itemPulse != null && _itemPulse.sprite != null)
+                    {
+                        var rect = _itemPulse.rectTransform;
+                        if (arena != null) rect.position = arena.TransformPoint(arena.rect.min + point);
+                        else rect.anchoredPosition = point;
+                        rect.localScale = Vector3.one * size;
+                        rect.localRotation = Quaternion.Euler(0f, 0f, rotation);
+                        _itemPulse.color = new Color(1f, 1f, 1f, itemAlpha);
+                    }
+                    if (_captureOrb != null)
+                    {
+                        _captureOrb.gameObject.SetActive(glow > .01f);
+                        _captureOrb.anchoredPosition = _stageLayout != null
+                            ? _stageLayout.ProjectToParent(point, _captureOrb.parent as RectTransform) : point;
+                        _captureOrb.localScale = Vector3.one * (.72f + glow * .2f);
+                        if (_captureRings != null)
+                            for (int i = 0; i < _captureRings.Length; i++)
+                            {
+                                Color color = Color.Lerp(_captureRingColors[i], element, .65f);
+                                color.a = _captureRingColors[i].a * glow;
+                                _captureRings[i].color = color;
+                            }
+                    }
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                if (!_battle.Captured) AevarethUiRuntime.PlayCue("ui_capture_failure");
+            }
+            finally { ResetCapturePresentation(); }
+        }
+
+        private void PrepareCaptureRings(bool hasPrismSprite)
+        {
+            if (_captureOrb == null) return;
+            _captureRings = _captureOrb.GetComponentsInChildren<BattleRingGraphic>(true);
+            _captureRingColors = new Color[_captureRings.Length];
+            for (int i = 0; i < _captureRings.Length; i++) _captureRingColors[i] = _captureRings[i].color;
+            _captureRune = _captureOrb.Find("Capture Rune");
+            if (_captureRune != null)
+            {
+                _captureRuneWasActive = _captureRune.gameObject.activeSelf;
+                if (hasPrismSprite) _captureRune.gameObject.SetActive(false);
+            }
+        }
+
+        private void ResetCapturePresentation()
+        {
+            if (_itemPulse != null)
+            {
+                _itemPulse.gameObject.SetActive(false);
+                _itemPulse.rectTransform.localScale = Vector3.one;
+                _itemPulse.rectTransform.localRotation = Quaternion.identity;
+                _itemPulse.color = Color.white;
+            }
+            if (_captureRune != null) _captureRune.gameObject.SetActive(_captureRuneWasActive);
+            _captureRune = null;
+            if (_captureRings != null && _captureRingColors != null)
+                for (int i = 0; i < _captureRings.Length; i++)
+                    if (_captureRings[i] != null) _captureRings[i].color = _captureRingColors[i];
+            _captureRings = null; _captureRingColors = null;
+            if (_captureOrb != null)
+            {
+                _captureOrb.gameObject.SetActive(false);
+                _captureOrb.localScale = Vector3.one;
+                _captureOrb.localRotation = Quaternion.identity;
+            }
         }
 
         private void ResolveResult()
@@ -679,6 +845,9 @@ namespace Aevareth.UI
 
         private void ResetArt()
         {
+            _capturePresentationPending = false;
+            ResetCapturePresentation();
+            if (_skillPanel != null) _skillPanel.SetCapturePending(false);
             if (_enemyArt != null)
             {
                 _enemyArt.rectTransform.anchoredPosition = _enemyOrigin;

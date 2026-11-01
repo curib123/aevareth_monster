@@ -25,7 +25,9 @@ namespace Aevareth.UI
         [SerializeField] private Button _motionButton;
         [SerializeField] private bool _inline;
         private bool _interaction=true;
+        private bool _capturePending;
         public bool Inline => _inline;
+        public void SetCapturePending(bool pending) { if (_capturePending == pending) return; _capturePending = pending; if (!pending) Refresh(); }
         public void SetInteraction(bool available) { _interaction=available; Refresh(); }
         public void FocusMoves() => FocusFirst();
 
@@ -101,6 +103,13 @@ namespace Aevareth.UI
         public void Refresh()
         {
             if (_battle == null) return;
+            if (_capturePending)
+            {
+                // Preserve the pre-attempt cards until the capture result is revealed.
+                if (_moveButtons != null) foreach (var button in _moveButtons)
+                    if (button != null) button.interactable = false;
+                return;
+            }
             SetText(_title, "EQUIPPED SKILLS");
             SetText(_energy, "MOVE USES / FREE REST REFILL");
             bool affordable = false;

@@ -59,7 +59,7 @@ namespace Aevareth.UI
         private void Update()
         {
             bool active = _owner != null && _owner.isActiveAndEnabled && _owner.State != null
-                && !_owner.State.IsOver && !_owner.ReducedMotion;
+                && (!_owner.State.IsOver || _owner.CapturePresentationPending) && !_owner.ReducedMotion;
             if (!active)
             {
                 if (_animating || _previewing) ResetMotion();
