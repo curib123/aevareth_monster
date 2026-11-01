@@ -192,6 +192,75 @@ namespace Aevareth.Editor
             data.FindProperty("_resultProgressionGroup").objectReferenceValue = group;
             data.ApplyModifiedPropertiesWithoutUndo();
             ConfigureResultCelebration(screen);
+            ConfigureResultElementalHeader(screen);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Battle Result Elemental Header")]
+        public static void AuthorResultElementalHeader()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                ConfigureResultElementalHeader(screen);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void ConfigureResultElementalHeader(BattleScreen screen)
+        {
+            var data = new SerializedObject(screen);
+            var card = (data.FindProperty("_resultCard").objectReferenceValue as GameObject)?.transform;
+            var viewport = data.FindProperty("_resultArtViewport").objectReferenceValue as RectTransform;
+            var title = data.FindProperty("_resultTitleArtwork").objectReferenceValue as Image;
+            var fallback = data.FindProperty("_resultFallbackTitle").objectReferenceValue as Text;
+            var theme = data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
+            var shadeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png");
+            var oldBackground = viewport != null ? viewport.Find("Result Portrait Background") : null;
+            if (card == null || viewport == null || title == null || fallback == null || theme == null ||
+                theme.Elements == null || theme.Elements.Length < 10 || theme.Elements.Take(10).Any(sprite => sprite == null) ||
+                shadeSprite == null || oldBackground == null)
+                throw new InvalidOperationException("The authored result card, element backgrounds or readability artwork are incomplete.");
+            if (card.Find("Result Element Background") != null)
+                throw new InvalidOperationException("The result elemental header already exists; edit its authored controls in the Inspector.");
+            var background = CommerceUi.Art("Result Element Background", card, theme.Background(0), .015f, .64f, .985f, .985f);
+            background.preserveAspect = false;
+            background.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
+            var shade = CommerceUi.Art("Result Header Readability", background.transform, shadeSprite, 0f, 0f, 1f, 1f);
+            shade.preserveAspect = false; shade.color = new Color(1f, 1f, 1f, .7f);
+            shade.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+            oldBackground.gameObject.SetActive(false);
+            CommerceUi.Region(title.rectTransform, .18f, .895f, .82f, .97f);
+            CommerceUi.Region(fallback.rectTransform, .18f, .895f, .82f, .97f);
+            fallback.color = new Color(.96f, .89f, .68f);
+            data.FindProperty("_resultElementBackground").objectReferenceValue = background;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Tune Battle Result Header Text")]
+        public static void TuneResultHeaderText()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var fallback = data.FindProperty("_resultFallbackTitle").objectReferenceValue as Text;
+                if (fallback == null || data.FindProperty("_resultElementBackground").objectReferenceValue == null)
+                    throw new InvalidOperationException("The authored result header or fallback title is missing.");
+                fallback.color = new Color(.96f, .89f, .68f);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
         [MenuItem("Tools/Aevareth/Project/Tune Battle Result Experience Artwork")]

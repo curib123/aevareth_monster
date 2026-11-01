@@ -46,6 +46,42 @@ namespace Aevareth.Tests.EditMode
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
         [Test]
+        public void ResultHeaderUsesEachMonstersElementBehindSmallerOutcomeArt()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            MonsterDefinition monster=null;
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                var property=data.FindProperty("_resultElementBackground");
+                Assert.That(property,Is.Not.Null,"The saved card needs an authored elemental header.");
+                var background=property.objectReferenceValue as Image;
+                Assert.That(background,Is.Not.Null);
+                var title=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
+                var viewport=(RectTransform)data.FindProperty("_resultArtViewport").objectReferenceValue;
+                Assert.That(background.transform.parent,Is.SameAs(title.transform.parent));
+                Assert.That(background.transform.GetSiblingIndex(),Is.LessThan(title.transform.GetSiblingIndex()));
+                Assert.That(background.transform.GetSiblingIndex(),Is.LessThan(viewport.GetSiblingIndex()));
+                Assert.That(title.rectTransform.anchorMax.x-title.rectTransform.anchorMin.x,Is.LessThan(.8f),"The title should be smaller than the previous design.");
+                var fallback=(Text)data.FindProperty("_resultFallbackTitle").objectReferenceValue;
+                Assert.That(fallback.color.r,Is.GreaterThan(.8f),"Retreat text must stay readable over the shaded header.");
+                var theme=(CommerceUiTheme)data.FindProperty("_resultArtTheme").objectReferenceValue;
+                var original=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
+                monster=UnityEngine.Object.Instantiate(original);
+                for(int i=0;i<10;i++)
+                {
+                    monster.Element=(MapElement)i;
+                    screen.PreviewResultModal(monster,2,true);
+                    Assert.That(background.sprite,Is.SameAs(theme.Background(i)),"Victory element "+monster.Element);
+                    screen.PreviewResultModal(monster,2,false);
+                    Assert.That(background.sprite,Is.SameAs(theme.Background(i)),"Defeat element "+monster.Element);
+                }
+            }
+            finally{if(monster!=null)UnityEngine.Object.DestroyImmediate(monster);EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
         public void ResultPreviewSwitchesOriginalOutcomeArtWithoutChangingAuthoredStyling()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");

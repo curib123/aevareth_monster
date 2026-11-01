@@ -18,9 +18,11 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const int Width = 540, Height = 960;
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void NativeResultPreviewRendersExperienceAndOutcome(bool victory)
+        [TestCase(true, "flampio")]
+        [TestCase(false, "flampio")]
+        [TestCase(true, "aquafin")]
+        [TestCase(false, "aquafin")]
+        public void NativeResultPreviewRendersExperienceAndOutcome(bool victory, string monsterId)
         {
             ValidationSession.RequireSafeStorage();
             for (int i = 0; i < SceneManager.sceneCount; i++)
@@ -30,7 +32,7 @@ namespace Aevareth.Tests.EditMode
             bool retain = !string.IsNullOrEmpty(directory);
             if (!retain) directory = Path.GetTempPath();
             Directory.CreateDirectory(directory);
-            string path = Path.Combine(directory, retain ? (victory ? "victory-xp.png" : "defeat-xp.png") : "result-preview-" + Guid.NewGuid().ToString("N") + ".png");
+            string path = Path.Combine(directory, retain ? (monsterId + (victory ? "-victory.png" : "-defeat.png")) : "result-preview-" + Guid.NewGuid().ToString("N") + ".png");
             Texture2D readback = null;
             try
             {
@@ -38,7 +40,7 @@ namespace Aevareth.Tests.EditMode
                 var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var canvas = screen.GetComponent<Canvas>();
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + monsterId + ".asset");
                 screen.PreviewBattle(map, map.EncounterPool[0], monster, true);
                 screen.PreviewResultModal(monster, 2, victory);
                 int halfway = (MonsterGrowth.ExperienceForLevel(2) + MonsterGrowth.ExperienceForLevel(3)) / 2;

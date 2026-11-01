@@ -11,7 +11,7 @@ namespace Aevareth.UI
     {
         [Header("Battle result modal")]
         [SerializeField] private GameObject _resultCard, _resultProgressionBackdrop;
-        [SerializeField] private Image _resultTitleArtwork;
+        [SerializeField] private Image _resultTitleArtwork, _resultElementBackground;
         [SerializeField] private Sprite _victoryTitleSprite, _defeatTitleSprite;
         [SerializeField] private Text _resultFallbackTitle;
         [SerializeField] private RectTransform _resultArtViewport;
@@ -76,6 +76,7 @@ namespace Aevareth.UI
                 _resultFallbackTitle.gameObject.SetActive(!victory && !defeat);
                 _resultFallbackTitle.text = _battle == null ? "THE ROAD AWAITS" : "A SAFE RETREAT";
             }
+            SetResultElementBackground(_playerMonster);
             if (_playerMonster != null && _world != null)
             {
                 int level = _world.Progress.GetMonsterLevel(_playerMonster.Id);
@@ -101,6 +102,17 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
                 _battle == null ? _resultDescription != null ? _resultDescription.text : string.Empty : string.Empty);
+        }
+
+        private void SetResultElementBackground(MonsterDefinition monster)
+        {
+            if (_resultElementBackground == null) return;
+            Sprite background = _resultArtTheme != null
+                ? (monster != null ? _resultArtTheme.Background((int)monster.Element) : _resultArtTheme.Terrace)
+                : null;
+            if (background == null && _resultArtTheme != null) background = _resultArtTheme.Terrace;
+            _resultElementBackground.sprite = background;
+            _resultElementBackground.enabled = background != null;
         }
 
         private void SetResultNotice(string message)
@@ -233,6 +245,7 @@ namespace Aevareth.UI
             if (_progressionController != null) _progressionController.Hide();
             if (_resultTitleArtwork != null) { _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : _defeatTitleSprite; _resultTitleArtwork.enabled = true; }
             if (_resultFallbackTitle != null) _resultFallbackTitle.gameObject.SetActive(false);
+            SetResultElementBackground(monster);
             SetText(_resultMonsterName, monster.DisplayName);
             SetResultExperience(MonsterGrowth.ExperienceForLevel(level), level);
             if (_resultMonsterArt != null) { _resultMonsterArt.sprite = victory ? monster.GetFrontForLevel(level) : monster.GetBackForLevel(level); _resultMonsterArt.enabled = true; }

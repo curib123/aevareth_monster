@@ -1043,6 +1043,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
             Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_defeat"));
+            Assert.That(FindImage("Result Element Background").sprite.name, Is.EqualTo("03-fire"));
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetBackForLevel(2)));
             Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("2"));
@@ -1469,6 +1470,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Result Experience Fill").rectTransform.anchorMax.x, Is.GreaterThan(0f).And.LessThan(1f));
             Assert.That(FindObject("Battle Result Content").GetComponent<Image>(), Is.Not.Null);
             Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
+            Assert.That(FindImage("Result Element Background").sprite.name, Is.EqualTo("03-fire"));
             var progress = AppRoot.Instance.World.Progress;
             int level = progress.GetMonsterLevel("flampio");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetFrontForLevel(level)));
