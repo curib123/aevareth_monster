@@ -41,6 +41,28 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReturnPositionUsesTheMotorsAuthoredRigidbody()
+        {
+            var motorObject = new GameObject("Motor", typeof(Rigidbody2D), typeof(PlatformerMotor));
+            var bodyObject = new GameObject("Authored Body", typeof(Rigidbody2D));
+            var controlsObject = new GameObject("Controls", typeof(PlatformerTouchControls));
+            try
+            {
+                var motor = motorObject.GetComponent<PlatformerMotor>();
+                var controls = controlsObject.GetComponent<PlatformerTouchControls>();
+                var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(PlatformerMotor).GetField("_body", flags).SetValue(motor, bodyObject.GetComponent<Rigidbody2D>());
+                typeof(PlatformerTouchControls).GetField("_motor", flags).SetValue(controls, motor);
+                Assert.That(typeof(PlatformerTouchControls).GetProperty("PlayerBody", flags).GetValue(controls),
+                    Is.SameAs(bodyObject.GetComponent<Rigidbody2D>()));
+            }
+            finally
+            {
+                Object.DestroyImmediate(controlsObject); Object.DestroyImmediate(motorObject); Object.DestroyImmediate(bodyObject);
+            }
+        }
+
+        [Test]
         public void SavedWorldSceneHasNoRetiredTopDownAdventure()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");

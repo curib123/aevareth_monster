@@ -19,6 +19,7 @@ namespace Aevareth.UI
 
         public bool Grounded => _body != null && _body.linearVelocity.y <= 0.05f && IsGrounded();
         public float MoveSpeed => _moveSpeed;
+        internal Rigidbody2D Body => _body != null ? _body : GetComponent<Rigidbody2D>();
 
         private void Awake()
         {

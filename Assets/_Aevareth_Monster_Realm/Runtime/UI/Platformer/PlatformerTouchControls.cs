@@ -15,7 +15,7 @@ namespace Aevareth.UI
         private bool _visibleInteractable, _visibleRaycasts;
         private bool Blocked => _owner != null && (_owner.IsModalOpen || _owner.IsLoading || _owner.IsTravelling);
         public void BindOwner(WorldMapScreen owner) => _owner = owner;
-        internal Rigidbody2D PlayerBody => _motor != null ? _motor.GetComponent<Rigidbody2D>() : null;
+        internal Rigidbody2D PlayerBody => _motor != null ? _motor.Body : null;
 
         public void CancelHeldInput()
         {
