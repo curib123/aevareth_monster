@@ -11,6 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _button;
         [SerializeField] private Image _art;
         [SerializeField] private Text _number, _name, _state;
+        [SerializeField] private Text _partyState;
         [SerializeField] private MonsterCardPanel _panel;
         private UnityAction _clicked;
         private bool _owned;
@@ -37,11 +38,18 @@ namespace Aevareth.UI
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
         public void SetSelected(bool selected){if(_panel!=null)_panel.SetSelected(selected||(_panel.IsGilded&&_owned));}
+        public void SetPartyState(bool visible, bool equipped)
+        {
+            if(_partyState==null)return;
+            _partyState.gameObject.SetActive(visible);
+            if(visible)_partyState.text=equipped?"EQUIPPED":"RESERVE";
+        }
         public void FitPortrait(){if(_panel!=null)_panel.FitPortrait();}
         public void Unbind(int poolSlot)
         {
             if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);
             _clicked=null;gameObject.name="CodexPoolSlot_"+poolSlot;
+            if(_partyState!=null)_partyState.gameObject.SetActive(false);
             if(_panel!=null)_panel.Show(null,1,false,false);
             else
             {

@@ -21,19 +21,56 @@ namespace Aevareth.Adventure
             if(Encounter!=null && ReferenceEquals(Encounter,_activeBattleEncounter) && _activeBattle!=null) return _activeBattle;
             if(HasPendingBattle)throw new InvalidOperationException("Resume the saved battle before creating another encounter.");
             if (!TryUpdateRecovery(starterId, catalog)) throw new InvalidOperationException(LastError);
-            var monster = GetActiveMonster(starterId, catalog);
+            var monster = Encounter?.CompanionDefinition ?? GetBattleReadyMonster(starterId, catalog);
             if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))throw new InvalidOperationException(LastError);
-            WorldProgress assigned = Progress.Copy();assigned.MaterializeSkills(monster);
-            assigned.SetRecovery(monster.Id, RecoveryNow, assigned.RecoveryFraction(monster.Id), true);
+            var equipped = GetEquippedMonsters(starterId, catalog);
+            bool leadEquipped = false;
+            foreach (var member in equipped) if (member.Id == monster.Id) leadEquipped = true;
+            if (!leadEquipped || Progress.GetMonsterHp(monster) <= 0) throw new InvalidOperationException("Choose a healthy equipped companion.");
+            WorldProgress assigned = Progress.Copy();
+            foreach (var member in equipped)
+            {
+                assigned.MaterializeSkills(member);
+                assigned.SetRecovery(member.Id, RecoveryNow, assigned.RecoveryFraction(member.Id), true);
+            }
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
                 GameBalance.Current.EnemyStats(Encounter.Enemy,Encounter.Level,Encounter.Node.Strategy,Encounter.Node.DifficultyTier),Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
+            var party = new List<BattlePartyMember>();
+            AddBattlePartyMember(party, monster, assigned);
+            foreach (var member in equipped) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
+            pending.ConfigurePlayerParty(party);
+            if (Encounter.IsTrainer)
+            {
+                if (!Encounter.Node.TryGetTrainerTeam(out var trainerTeam, out string error)) throw new InvalidOperationException(error);
+                if (trainerTeam[0].Monster.Id != Encounter.Enemy.Id || trainerTeam[0].Level != Encounter.Level)
+                    throw new InvalidOperationException("The trainer team changed before battle.");
+                var enemies = new List<BattleEnemyMember>();
+                for (int i = 0; i < trainerTeam.Length; i++)
+                {
+                    var member = trainerTeam[i];
+                    int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
+                    enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
+                        GameBalance.Current.EnemyStats(member.Monster, member.Level, Encounter.Node.Strategy, Encounter.Node.DifficultyTier),
+                        skillSeed, Encounter.Node.Strategy, pending.DifficultyTier));
+                }
+                pending.ConfigureTrainerTeam(enemies);
+            }
             assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
             if(!assigned.PendingItemBattle.IsValid)throw new InvalidOperationException("This encounter cannot be checkpointed safely.");
             if(!TrySave(assigned,battleCheckpoint:true))throw new InvalidOperationException(LastError);
             Progress=assigned;_committedItemBattle=null;_activeBattleEncounter=Encounter;_activeBattle=pending;return pending;
         }
+
+        private static void AddBattlePartyMember(List<BattlePartyMember> party, MonsterDefinition monster, WorldProgress progress)
+        {
+            party.Add(new BattlePartyMember(monster, progress.GetMonsterLevel(monster.Id), progress.GetMonsterHp(monster),
+                progress.GetMonsterStats(monster), progress.GetEquippedSkills(monster), progress.GetBattleSkillUses(monster)));
+        }
+
+        private static int TrainerMemberSeed(int battleSeed,string monsterId,int slot) =>
+            SkillLearning.Seed(battleSeed,monsterId+"/trainer/"+slot);
         public bool ResolveBattle(BattleState battle)
         {
             if(battle!=null&&ReferenceEquals(battle,_committedItemBattle)){LastError=string.Empty;return true;}

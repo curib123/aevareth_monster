@@ -1,0 +1,168 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Editor;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>Diagnostic seeded domain simulations, not a substitute for a player or device playtest.</summary>
+    public sealed class VerdantTrainerBalanceSimulationTests
+    {
+        private const string MapPath = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset";
+        private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+        private const int SeedCount = 24;
+        private const int TurnLimit = 180;
+        private static readonly string[] PartyIds = { "leafkit", "barkskip", "bramblekin", "tuskroot" };
+        private static readonly (string Id, int TeamSize)[] Encounters = {
+            ("sparring", 1), ("sentinel", 2), ("rival", 3), ("root-warden", 4) };
+
+        private readonly struct Outcome
+        {
+            public readonly bool Victory, Stalled;
+            public readonly int Turns;
+            public Outcome(bool victory, bool stalled, int turns) { Victory = victory; Stalled = stalled; Turns = turns; }
+        }
+
+        [Test]
+        public void AuthoredTrainerTeamsRunDeterministicSingleAndFourCompanionStrategies()
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
+            Assert.That(map, Is.Not.Null);
+            var players = PartyIds.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Monsters + id + ".asset")).ToArray();
+            Assert.That(players.All(monster => monster != null), Is.True, "The diagnostic uses existing starter and Verdant species only.");
+            var audit = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit");
+            var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null, "Use the project's existing legal tactical-move policy.");
+            TestContext.WriteLine("Seeded domain simulation: 24 seeds per row, full HP/uses, balanced free-point allocation, no items; " +
+                "lead at trainer lead level, reserves two levels lower. Four-member roster availability is assumed, not a playthrough claim.");
+            TestContext.WriteLine("trainer,team,party,policy,wins,losses,stalls,win_rate,avg_winning_turns,min_winning_turns,max_winning_turns");
+            foreach (var example in Encounters)
+            {
+                var node = map.Nodes.Single(n => n != null && n.Id == example.Id);
+                Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
+                Assert.That(opponents.Length, Is.EqualTo(example.TeamSize), example.Id);
+                foreach (int count in new[] { 1, 4 })
+                foreach (bool tactical in new[] { false, true })
+                {
+                    var outcomes = new List<Outcome>();
+                    for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(node, opponents, players, count, seed, tactical, choose));
+                    var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
+                    int stalls = outcomes.Count(outcome => outcome.Stalled);
+                    double mean = wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns);
+                    TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                        "{0},{1},{2},{3},{4},{5},{6},{7:F1}%,{8:F1},{9},{10}",
+                        example.Id, opponents.Length, count, tactical ? "existing-tactical" : "basic-attack",
+                        wins.Length, SeedCount - wins.Length - stalls, stalls, 100d * wins.Length / SeedCount, mean,
+                        wins.Length == 0 ? 0 : wins.Min(outcome => outcome.Turns), wins.Length == 0 ? 0 : wins.Max(outcome => outcome.Turns)));
+                    Assert.That(stalls, Is.Zero, example.Id + " must resolve within the diagnostic turn limit.");
+                }
+            }
+        }
+
+        [Test]
+        public void CompareLowerTrainerReserveLevelsWithoutChangingAuthoredAssets()
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
+            Assert.That(map, Is.Not.Null);
+            var players = PartyIds.Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Monsters + id + ".asset")).ToArray();
+            Assert.That(players.All(monster => monster != null), Is.True);
+            var audit = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit");
+            var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            TestContext.WriteLine("Controlled comparison: authored lead and all other encounter/party settings unchanged; " +
+                "only temporary in-memory trainer reserve levels vary. Existing tactical policy, 24 seeds, full HP/uses, no items.");
+            TestContext.WriteLine("trainer,profile,lead_level,reserve_levels,party,wins,losses,stalls,win_rate,avg_winning_turns,min_winning_turns,max_winning_turns");
+            foreach (var example in new[] { (Id: "rival", Levels: new[] { 6, 4, 2 }), (Id: "root-warden", Levels: new[] { 14, 10, 6 }) })
+            {
+                var node = map.Nodes.Single(n => n != null && n.Id == example.Id);
+                Assert.That(node.TryGetTrainerTeam(out var authored, out string error), Is.True, error);
+                var originalLevels = authored.Select(member => member.Level).ToArray();
+                var originalMonsters = authored.Select(member => member.Monster).ToArray();
+                var variants = new List<(string Label, int? ReserveLevel)> { ("authored", null) };
+                foreach (int level in example.Levels)
+                    if (!originalLevels.Skip(1).All(original => original == level)) variants.Add(("reserves-" + level, level));
+                foreach (var variant in variants)
+                {
+                    var candidate = authored.Select((member, index) => new TrainerTeamMember {
+                        Monster = member.Monster, Level = index == 0 ? member.Level : variant.ReserveLevel ?? member.Level }).ToArray();
+                    Assert.That(candidate[0].Monster, Is.SameAs(authored[0].Monster));
+                    Assert.That(candidate[0].Level, Is.EqualTo(authored[0].Level));
+                    foreach (int count in new[] { 1, 4 })
+                    {
+                        var outcomes = new List<Outcome>();
+                        for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(node, candidate, players, count, seed, true, choose));
+                        var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
+                        int stalls = outcomes.Count(outcome => outcome.Stalled);
+                        TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                            "{0},{1},{2},{3},{4},{5},{6},{7},{8:F1}%,{9:F1},{10},{11}", example.Id, variant.Label,
+                            candidate[0].Level, string.Join("/", candidate.Skip(1).Select(member => member.Level)), count,
+                            wins.Length, SeedCount - wins.Length - stalls, stalls, 100d * wins.Length / SeedCount,
+                            wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns),
+                            wins.Length == 0 ? 0 : wins.Min(outcome => outcome.Turns), wins.Length == 0 ? 0 : wins.Max(outcome => outcome.Turns)));
+                    }
+                    Assert.That(node.TryGetTrainerTeam(out var current, out error), Is.True, error);
+                    Assert.That(current.Select(member => member.Level).ToArray(), Is.EqualTo(originalLevels),
+                        "The authored trainer levels must remain unchanged by the diagnostic.");
+                    Assert.That(current.Select(member => member.Monster).ToArray(), Is.EqualTo(originalMonsters),
+                        "The authored trainer roster must remain unchanged by the diagnostic.");
+                }
+            }
+        }
+
+        private static Outcome Simulate(MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
+            int count, int seed, bool tactical, MethodInfo choose)
+        {
+            var party = new List<BattlePartyMember>();
+            for (int i = 0; i < count; i++)
+            {
+                var monster = monsters[i]; int level = Math.Max(1, node.Level - (i == 0 ? 0 : 2));
+                int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 1));
+                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,
+                    Critical = critical, Hp = points - offence - defence - critical });
+                var skills = SkillLearning.Generate(monster, level, stats, SkillLearning.Seed(seed, monster.Id)).Take(4).ToArray();
+                Assert.That(skills.Length, Is.EqualTo(4), monster.Id + " needs four actual eligible moves.");
+                party.Add(new BattlePartyMember(monster, level, stats.MaxHp, stats, skills));
+            }
+            var lead = party[0]; var first = opponents[0];
+            var enemyStats = GameBalance.Current.EnemyStats(first.Monster, first.Level, node.Strategy, node.DifficultyTier);
+            var battle = new BattleState(lead.Definition, first.Monster, true, seed, lead.Level, first.Level,
+                lead.CurrentHp, lead.Stats, lead.Skills, null, SkillLearning.Seed(seed, first.Monster.Id), enemyStats,
+                node.Strategy, node.DifficultyTier, node.CaptureResistance, node.Legendary);
+            battle.ConfigurePlayerParty(party);
+            var enemies = new List<BattleEnemyMember>();
+            for (int i = 0; i < opponents.Length; i++)
+            {
+                var member = opponents[i];
+                int skillSeed = i == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + i);
+                enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
+                    GameBalance.Current.EnemyStats(member.Monster, member.Level, node.Strategy, node.DifficultyTier),
+                    skillSeed, node.Strategy, battle.DifficultyTier));
+            }
+            battle.ConfigureTrainerTeam(enemies);
+            while (!battle.IsOver && battle.TurnNumber < TurnLimit)
+            {
+                if (battle.NeedsPlayerReplacement)
+                {
+                    int replacement = -1;
+                    for (int i = 0; i < battle.PlayerPartyCount; i++) if (battle.CanSwitchPlayer(i)) { replacement = i; break; }
+                    Assert.That(replacement, Is.GreaterThanOrEqualTo(0));
+                    int before = battle.TurnNumber;
+                    Assert.That(battle.TrySwitchPlayer(replacement), Is.True);
+                    Assert.That(battle.TurnNumber, Is.EqualTo(before), "A forced replacement costs no extra turn.");
+                    continue;
+                }
+                int prior = battle.TurnNumber;
+                int choice = tactical ? (int)choose.Invoke(null, new object[] { battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive }) : -1;
+                if (choice < 0) battle.Attack(false);
+                else Assert.That(battle.TryUseSkill(choice), Is.True, "The existing tactical policy must choose a legal skill.");
+                Assert.That(battle.TurnNumber, Is.EqualTo(prior + 1), "Each combat decision must advance exactly one turn.");
+            }
+            return new Outcome(battle.Victory, !battle.IsOver, battle.TurnNumber);
+        }
+    }
+}

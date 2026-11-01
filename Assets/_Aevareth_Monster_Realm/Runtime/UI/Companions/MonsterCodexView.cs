@@ -10,7 +10,7 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Read-only field journal. It never calls a WorldSession mutation or save API.</summary>
+    /// <summary>Shared field journal and companion detail, including equipped-party management.</summary>
     public sealed partial class MonsterCodexView : MonoBehaviour, ICancelHandler
     {
         [SerializeField] private MonsterDefinition[] _catalog=Array.Empty<MonsterDefinition>();
@@ -105,6 +105,8 @@ namespace Aevareth.UI
         {
             BindSkillFilters();
             Listen(_close,Close);Listen(_clear,ClearFilters);
+            Listen(_allMonstersTab,()=>SelectLibraryTab(false));Listen(_ownedMonstersTab,()=>SelectLibraryTab(true));
+            Listen(_partyToggle,TogglePartyMember);
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
             Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.Discovered)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
@@ -137,6 +139,7 @@ namespace Aevareth.UI
         {
             ResetSkillFilters(false);
             _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
+            _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
             _train=train;_directDetail=false;
             _closed=closed;IsOpen=true;_entry=null;_popupWasOpen=false;_lastFocus=null;_returnCard=null;
@@ -215,12 +218,21 @@ namespace Aevareth.UI
         private void RefreshResults()
         {
             if(_index==null)return;
-            _results=_index.Query(_search.text,_element.value-1,(CodexDiscovery)_discovery.value);
+            var queried=_index.Query(_search.text,_element.value-1,(CodexDiscovery)_discovery.value);
+            if(_ownedLibrary)
+            {
+                var owned=new List<MonsterCodexEntry>();
+                foreach(var entry in queried)if(entry.Owned)owned.Add(entry);
+                _results=owned;
+            }
+            else _results=queried;
+            var party=EquippedIds();
             for(int i=0;i<_cards.Length;i++)
             {
                 bool visible=i<_results.Count;_cards[i].gameObject.SetActive(visible);
                 if(!visible){_cards[i].Unbind(i);continue;}
                 MonsterCodexEntry entry=_results[i];_cards[i].Bind(entry,OpenEntry);
+                _cards[i].SetPartyState(_ownedLibrary&&entry.Owned,party.Contains(entry.Id));
                 _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id);
             }
             _empty.gameObject.SetActive(_results.Count==0);
@@ -228,6 +240,7 @@ namespace Aevareth.UI
             if(_previous!=null)_previous.gameObject.SetActive(false);
             if(_next!=null)_next.gameObject.SetActive(false);
             _resultLabel.text=_results.Count+" field entr"+(_results.Count==1?"y":"ies")+" \u00b7 select a creature to inspect";
+            UpdateLibraryTabs();
             if(_filterToggle!=null&&_filterToggle.targetGraphic!=null)
                 _filterToggle.targetGraphic.color=_element.value>0||_discovery.value>0?new Color(.83f,.68f,.39f):new Color(.32f,.43f,.59f,.9f);
             if(_frame!=null)LayoutLibrary(_frame.rect.size);
@@ -238,6 +251,7 @@ namespace Aevareth.UI
         {
             bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
             if(changed)ResetSkillFilters(false);
+            if(_partyNotice!=null)_partyNotice.text=string.Empty;
             _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;_pendingMonsterSkill=null;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
             foreach(var card in _cards)
@@ -257,6 +271,7 @@ namespace Aevareth.UI
             if(_directDetail){Close();return;}
             bool changed=IsDetailOpen;
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
+            RefreshResults();
             ConfigureNavigation();
             if(_monsterScroll!=null){Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();_monsterScroll.content.anchoredPosition=_libraryOffset;}
             var target=_returnCard!=null&&_returnCard.gameObject.activeInHierarchy?_returnCard:_cards.Length>0?_cards[0].Button:_close;
@@ -303,6 +318,7 @@ namespace Aevareth.UI
             RectTransform root=(RectTransform)_library.transform;PortraitResponsiveLayout.Stretch(root);
             float width=size.x,height=size.y,inner=width-96f;
             if (_gilded) { LayoutGildedLibrary(size); return; }
+            LayoutPartyLibraryTabs(width,height-420f,inner,78f);
             // The fixed app header and dock belong to the library, outside both clipped lists.
             CodexPlace(root,"CodexTitle",width*.5f-85f,height-215f,inner-170f,90f);
             CodexPlace(root,"CodexCloseButton",width-116f,height-225f,136f,132f);
@@ -320,7 +336,7 @@ namespace Aevareth.UI
                 CodexPlace(filterRoot,"CodexElementFilter",filterWidth*.5f,48f,filterWidth,96f);
                 CodexPlace(filterRoot,"CodexDiscoveryFilter",inner-filterWidth*.5f,48f,filterWidth,96f);
             }
-            float bottom=200f,top=height-430f-(_filtersOpen?120f:0f);
+            float bottom=200f,top=height-475f-(_filtersOpen?120f:0f);
             CodexPlace(root,"Codex Monster Scroll",width*.5f,(bottom+top)*.5f,inner,Mathf.Max(1f,top-bottom));
             CodexPlace(root,"CodexEmptyState",width*.5f,(bottom+top)*.5f,inner-40f,220f);
             if(_monsterScroll==null||_monsterScroll.content==null)return;
@@ -338,6 +354,7 @@ namespace Aevareth.UI
             if(_monsterPresentation!=null){LayoutMonsterPresentation(size);return;}
             RectTransform root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             float width=size.x,height=size.y,inner=width-96f;
+            LayoutPartyDetail(width*.64f,height-88f,width*.28f,72f);
             CodexPlace(root,"CodexDetailTitle",width*.5f-58f,height-88f,inner-116f,100f);
             CodexPlace(root,"CodexDetailBack",width-96f,height-88f,132f,132f);
             CodexPlace(root,"CodexDetailElement",width*.5f,height-176f,inner,48f);
@@ -453,6 +470,7 @@ namespace Aevareth.UI
             }
             PortraitResponsiveLayout.Place((RectTransform)_detailBack.transform,width-94f,height-92f,132f,132f);
             if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-78f,heroBottom+82f,104f,104f);
+            LayoutPartyDetail(width*.19f,heroBottom+82f,width*.30f,76f);
             PortraitResponsiveLayout.Place(_monsterHpBar,width*.5f,heroBottom-45f,width*.84f,72f);
             PortraitResponsiveLayout.Place(_monsterTabs,width*.5f,heroBottom-140f,width*.92f,108f);
             float bodyTop=Mathf.Max(300f,heroBottom-210f),bodyHeight=Mathf.Max(1f,bodyTop-24f);
@@ -630,7 +648,13 @@ namespace Aevareth.UI
             if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else Close();
         }
         public void OnCancel(BaseEventData eventData){Cancel();eventData.Use();}
-        private void FocusFirst(){if(_results.Count>0&&_cards.Length>0)Select(_cards[0].Button);else Select(_clear);}
+        private void FocusFirst()
+        {
+            if(_results.Count>0&&_cards.Length>0)Select(_cards[0].Button);
+            else if(_ownedLibrary&&_allMonstersTab!=null)Select(_allMonstersTab);
+            else if(_ownedMonstersTab!=null)Select(_ownedMonstersTab);
+            else Select(_clear);
+        }
         private static void Select(Selectable control)
         {if(control!=null&&control.isActiveAndEnabled&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(control.gameObject);}
     }

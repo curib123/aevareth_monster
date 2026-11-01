@@ -109,7 +109,7 @@ namespace Aevareth.UI
                 var entries=new MonsterCodexIndex(_monsters,_maps,_session.Progress,_starter).Entries;
                 foreach(var entry in entries)
                 {
-                    var species=entry.Monster;string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps);
+                    var species=entry.Monster;string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps,_monsters);
                     var button=Product("ShopMonster_"+species.Id,index++,width,height,gap,()=>SelectMonster(species));
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,true);art.sprite=species.GetFrontForLevel(1);art.enabled=art.sprite!=null;art.color=entry.Discovered?Color.white:Color.black;
                     button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.SetActive(false);
@@ -202,7 +202,7 @@ namespace Aevareth.UI
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);prism.gameObject.SetActive(_item!=null&&_item.IsPrism);if(_item!=null)prism.Element=_item.PrismElement;
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id);artwork.color=seen?Color.white:Color.black;
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
-            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. 1\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps) is string error&&error.Length>0?error:"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. 1\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
             CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);FitEffectText();_effectScroll.verticalNormalizedPosition=1;
@@ -220,7 +220,7 @@ namespace Aevareth.UI
                 long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPrice;total.text="Total: "+price+" coins";
                 buy.GetComponentInChildren<Text>().text=_confirmation?"Confirm purchase":"Buy";
                 CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
-                string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps):string.Empty;
+                string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
                 buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason);
                 if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:"Not enough coins.";else if(_status.text=="Not enough coins.")_status.text=string.Empty;
             }
@@ -271,7 +271,7 @@ namespace Aevareth.UI
             if(!_shop||(_item==null&&_monster==null))return;
             if(!_confirmation){_confirmation=true;ShowDetail();return;}
             if(_lastActionFrame==Time.frameCount)return;_lastActionFrame=Time.frameCount;
-            bool success=_item!=null?_session.TryPurchaseItem(_catalog,_item.Id,_quantity,_transaction):_session.TryPurchaseMonster(_catalog,_monster,_starter,_maps,_transaction);
+            bool success=_item!=null?_session.TryPurchaseItem(_catalog,_item.Id,_quantity,_transaction):_session.TryPurchaseMonster(_catalog,_monster,_starter,_maps,_transaction,_monsters);
             _status.text=success?"Purchase saved.":_session.LastError;
             if(success){AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite();}else{AevarethUiRuntime.PlayCue("sfx_shop_buy_reject");ShowDetail();}
         }

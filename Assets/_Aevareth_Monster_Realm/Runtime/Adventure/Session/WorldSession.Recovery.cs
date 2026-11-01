@@ -13,8 +13,26 @@ namespace Aevareth.Adventure
         public int RecoveryRevision { get; private set; }
 
         private long RecoveryNow => _utcNow().ToUniversalTime().Ticks;
-        public bool IsMonsterInBattle(string id) => (Encounter != null && ReferenceEquals(Encounter, _activeBattleEncounter) &&
-            _activeBattle != null && Encounter.CompanionId == id) || (Progress.PendingItemBattle != null && Progress.PendingItemBattle.companionId == id);
+        public bool IsMonsterInBattle(string id) => TryBattleMemberHp(id, out _);
+
+        private bool TryBattleMemberHp(string id,out int hp)
+        {
+            hp=0;if(string.IsNullOrEmpty(id))return false;
+            if(Encounter!=null&&ReferenceEquals(Encounter,_activeBattleEncounter)&&_activeBattle!=null)
+            {
+                for(int i=0;i<_activeBattle.PlayerPartyCount;i++)
+                {var member=_activeBattle.GetPartyMember(i);if(member.Id==id){hp=member.Hp;return true;}}
+            }
+            var saved=Progress.PendingItemBattle;
+            if(saved==null||saved.state==null)return false;
+            if(saved.state.version==3&&saved.state.playerParty!=null)
+            {
+                foreach(var member in saved.state.playerParty)
+                    if(member!=null&&member.monsterId==id&&member.fighter!=null){hp=member.fighter.hp;return true;}
+            }
+            else if(saved.companionId==id&&saved.state.player!=null){hp=saved.state.player.hp;return true;}
+            return false;
+        }
 
         /// <summary>Registers scene definitions, then settles elapsed UTC time in one atomic transaction.</summary>
         public bool TryUpdateRecovery(string starterId, MonsterDefinition[] catalog)
@@ -33,8 +51,8 @@ namespace Aevareth.Adventure
             bool changed = false;
             foreach (var monster in GetOwnedMonsters(_recoveryStarter, _recoveryCatalog))
             {
-                bool inBattle = IsMonsterInBattle(monster.Id);
-                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)(Encounter!=null&&ReferenceEquals(Encounter,_activeBattleEncounter)&&_activeBattle!=null ? _activeBattle.PlayerHp : Progress.PendingItemBattle.state.player.hp) : null);
+                bool inBattle = TryBattleMemberHp(monster.Id,out int battleHp);
+                changed |= updated.AdvanceRecovery(monster, now, inBattle, inBattle ? (int?)battleHp : null);
             }
             if (!changed) return true;
             if (!TrySave(updated, true)) return false;

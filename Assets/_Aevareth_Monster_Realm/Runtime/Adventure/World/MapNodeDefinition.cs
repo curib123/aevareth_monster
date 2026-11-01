@@ -17,6 +17,13 @@ namespace Aevareth.Adventure
     }
 
     [Serializable]
+    public sealed class TrainerTeamMember
+    {
+        public MonsterDefinition Monster;
+        [Range(1, MonsterGrowth.MaxLevel)] public int Level = 1;
+    }
+
+    [Serializable]
     public sealed class MapNodeDefinition
     {
         public string Id;
@@ -64,6 +71,8 @@ namespace Aevareth.Adventure
         public Sprite Portrait;
         [TextArea] public string Dialogue;
         public MonsterDefinition TrainerMonster;
+        [Tooltip("Optional ordered team for a trainer or guardian. Empty uses the existing trainer monster and level.")]
+        public TrainerTeamMember[] TrainerTeam = Array.Empty<TrainerTeamMember>();
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
         public int Level = 5;
         public string AdventureId;
@@ -72,5 +81,48 @@ namespace Aevareth.Adventure
         public int DifficultyTier;
         public float CaptureResistance = 1f;
         public bool Legendary;
+
+        /// <summary>Returns a validated encounter-local copy, retaining legacy single-monster content.</summary>
+        public bool TryGetTrainerTeam(out TrainerTeamMember[] team, out string error)
+        {
+            team = Array.Empty<TrainerTeamMember>();
+            error = string.Empty;
+            if (TrainerTeam == null || TrainerTeam.Length == 0)
+            {
+                if (!ValidTrainerMonster(TrainerMonster))
+                {
+                    error = "The trainer needs a valid configured monster.";
+                    return false;
+                }
+                team = new[] { new TrainerTeamMember { Monster = TrainerMonster, Level = MonsterGrowth.ClampLevel(Level) } };
+                return true;
+            }
+            if (TrainerTeam.Length > 4)
+            {
+                error = "A trainer team can contain at most four monsters.";
+                return false;
+            }
+            var resolved = new TrainerTeamMember[TrainerTeam.Length];
+            for (int i = 0; i < TrainerTeam.Length; i++)
+            {
+                var member = TrainerTeam[i];
+                if (member == null || !ValidTrainerMonster(member.Monster) || member.Level < 1 || member.Level > MonsterGrowth.MaxLevel)
+                {
+                    error = "Every trainer team member needs a valid monster and a level from 1 to " + MonsterGrowth.MaxLevel + ".";
+                    return false;
+                }
+                resolved[i] = new TrainerTeamMember { Monster = member.Monster, Level = member.Level };
+            }
+            team = resolved;
+            return true;
+        }
+
+        private static bool ValidTrainerMonster(MonsterDefinition monster)
+        {
+            if (monster == null || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0) return false;
+            foreach (char character in monster.Id)
+                if (char.IsControl(character)) return false;
+            return true;
+        }
     }
 }

@@ -123,7 +123,9 @@ namespace Aevareth.UI
             string target=item.Effect==ItemEffect.Capture||item.Effect==ItemEffect.Weaken?"enemy":"active companion";
             _selectedEffect.text=item.IsPrism?Mathf.RoundToInt((float)(_previewSession!=null?_previewBattle.PrismChance(item.PrismElement):_owner.PrismCaptureChance(item))*100f)+"% capture chance \u00b7 Works on every legal wild":item.Description;
             string error=_previewSession!=null?(Count(item)<=0?"No items remaining.":_previewBattle.ItemUseError(item)):_owner.ItemUseError(item);
-            _use.GetComponentInChildren<Text>(true).text=item.IsPrism?"Use this Prism":"Use on "+target;
+            bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
+                (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower);
+            _use.GetComponentInChildren<Text>(true).text=item.IsPrism?"Use this Prism":chooseTarget?"Choose companion":"Use on "+target;
             _use.interactable=string.IsNullOrEmpty(error);_use.gameObject.SetActive(_use.interactable);
             _rejection.text=error??string.Empty;_rejection.gameObject.SetActive(!string.IsNullOrEmpty(error));
             Navigate();CommerceUi.Focus(_use.interactable?_use:_close);
@@ -133,6 +135,9 @@ namespace Aevareth.UI
             if(_previewSession!=null||!IsOpen||_selected==null||_usedFrame==Time.frameCount)return;
             var item=_selected;if(!string.IsNullOrEmpty(_owner.ItemUseError(item))){Select(item);return;}
             _usedFrame=Time.frameCount;Close();
+            if (_owner.State != null && _owner.State.PlayerPartyCount > 1 &&
+                (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower))
+            { _owner.ChooseItemTarget(item); return; }
             // Failure stays retryable and the owner exposes the authoritative save/availability message.
             if(!_owner.TryUseItem(item)){OpenPage(item.IsPrism);Select(item);}
         }

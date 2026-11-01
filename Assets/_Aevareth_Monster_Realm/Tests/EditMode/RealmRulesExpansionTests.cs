@@ -92,10 +92,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_world.TryUseBattleSkill(battle,0),Is.False);Assert.That(battle.GetSkillUses(0),Is.EqualTo(uses));Assert.That(battle.TurnNumber,Is.Zero);Assert.That(battle.PlayerHp,Is.EqualTo(hp));Assert.That(battle.EnemyHp,Is.EqualTo(enemy));
             Directory.Delete(_path);File.WriteAllText(_path,original);
         }
-        [Test] public void NewSaveSchemaProtectsFutureFourteen()
+        [Test] public void NewSaveSchemaProtectsFutureFifteen()
         {
-            Assert.That(_world.Save(),Is.True);Assert.That(File.ReadAllText(_path),Does.Contain("\"version\": 13"));
-            string future="{\"version\":14}";File.WriteAllText(_path,future);var reloaded=new WorldSession(_path);Assert.That(reloaded.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(future));
+            Assert.That(_world.Save(),Is.True);Assert.That(File.ReadAllText(_path),Does.Contain("\"version\": 14"));
+            string future="{\"version\":15}";File.WriteAllText(_path,future);var reloaded=new WorldSession(_path);Assert.That(reloaded.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(future));
         }
         [Test] public void EveryPrismTargetsEveryWildElementAndWeakeningNeverHurtsChance()
         {

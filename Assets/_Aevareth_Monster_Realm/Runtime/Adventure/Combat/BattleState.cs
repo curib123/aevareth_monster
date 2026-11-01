@@ -9,13 +9,15 @@ namespace Aevareth.Adventure
         private const int MaximumEnergy = 60;
         private Fighter _player;
         private Fighter _enemy;
+        private MonsterDefinition _playerDefinition;
+        private MonsterDefinition _enemyDefinition;
         private readonly bool _isTrainer;
         private readonly bool _inventoryCaptureOnly;
         private readonly CombatRuleSnapshot _rules;
         private BattleRandom _random;
         private Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
-        private readonly IReadOnlyList<BattleSkill> _enemySkills;
+        private IReadOnlyList<BattleSkill> _enemySkills;
         private Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
         private Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
 
@@ -23,14 +25,14 @@ namespace Aevareth.Adventure
         public int EnemyHp => _enemy.Hp;
         public int PlayerMaxHp => _player.Stats.MaxHp;
         public int EnemyMaxHp => _enemy.Stats.MaxHp;
-        public int PlayerLevel { get; }
-        public int EnemyLevel { get; }
-        public int EnemySkillSeed { get; }
-        public EnemyStrategy Strategy { get; }
-        public int DifficultyTier { get; }
+        public int PlayerLevel { get; private set; }
+        public int EnemyLevel { get; private set; }
+        public int EnemySkillSeed { get; private set; }
+        public EnemyStrategy Strategy { get; private set; }
+        public int DifficultyTier { get; private set; }
         public int EnemyRarity { get; private set; }
-        public float CaptureResistance { get; }
-        public bool Legendary { get; }
+        public float CaptureResistance { get; private set; }
+        public bool Legendary { get; private set; }
         public double PrismChance(MapElement prism)=>_isTrainer||IsOver?0:PrismRules.Evaluate(prism,EnemyElement,EnemyHp,EnemyMaxHp,EnemyRarity,CaptureResistance,Legendary,_rules);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => _player.Stats.Offence;
@@ -39,7 +41,7 @@ namespace Aevareth.Adventure
         public int EnemyDefence => Defence(_enemy);
         public float PlayerCriticalChance => CriticalChance(_player);
         public float EnemyCriticalChance => CriticalChance(_enemy);
-        public IReadOnlyList<BattleSkill> Skills { get; }
+        public IReadOnlyList<BattleSkill> Skills { get; private set; }
         public MapElement PlayerElement => _player.Element;
         public MapElement EnemyElement => _enemy.Element;
         public int PlayerEnergy => _player.Energy;
@@ -95,6 +97,8 @@ namespace Aevareth.Adventure
             _isTrainer = isTrainer;_inventoryCaptureOnly=inventoryCaptureOnly;
             _rules=(combatRules??CombatRuleSnapshot.From(GameBalance.Current)).Copy();if(!_rules.IsValid)throw new ArgumentException("Battle rules are invalid.",nameof(combatRules));
             _random = new BattleRandom(seed);
+            _playerDefinition = player;
+            _enemyDefinition = enemy;
             PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
             _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules);
@@ -136,15 +140,17 @@ namespace Aevareth.Adventure
         public void Attack(bool special)
         {
             if (special) { TryUseSkill(1); return; }
-            if (IsOver) return;
+            if (IsOver || NeedsPlayerReplacement) return;
+            int actor = ActivePlayerIndex;
             BeginTurn();
             _player.Energy = Math.Min(MaximumEnergy, _player.Energy + 15);
             LastMessage = _player.Name + " attacked!";
             ResolveMove(_player, _enemy, null, true);
             CompleteTurn();
+            RecordPartyOutcome(actor, true, 0);
         }
 
-        public bool CanUseSkill(int index) => !IsOver && index >= 0 && index < Skills.Count &&
+        public bool CanUseSkill(int index) => !IsOver && !NeedsPlayerReplacement && index >= 0 && index < Skills.Count &&
             GetSkillUses(index) > 0 && GetSkillCooldown(index) == 0;
 
         public int GetSkillUses(int index) => index>=0 && index<Skills.Count ? _playerUses[Skills[index].Id] : 0;
@@ -161,7 +167,7 @@ namespace Aevareth.Adventure
 
         public bool TryUseSkill(int index)
         {
-            if (IsOver || index < 0 || index >= Skills.Count) return false;
+            if (IsOver || NeedsPlayerReplacement || index < 0 || index >= Skills.Count) return false;
             BattleSkill skill = Skills[index];
             if (GetSkillCooldown(index) > 0)
             {
@@ -173,6 +179,10 @@ namespace Aevareth.Adventure
                 LastMessage=skill.DisplayName+" has no uses left. Choose another learned move.";
                 return false;
             }
+            int actor = ActivePlayerIndex;
+            int oldShield = _player.Shield;
+            int oldStatus = skill.Status == StatusKind.None ? 0 :
+                (skill.Kind == SkillKind.Debuff ? _enemy : _player).StatusTurns[(int)skill.Status];
             BeginTurn();
             LastPlayerSkill = skill;
             _playerUses[skill.Id]--;
@@ -180,7 +190,13 @@ namespace Aevareth.Adventure
             _playerCooldowns[skill.Id] = skill.CooldownTurns + 1;
             LastMessage = _player.Name + " used " + skill.DisplayName + ".";
             ResolveMove(_player, _enemy, skill, true);
+            int support = skill.Kind == SkillKind.Shield && _player.Shield > oldShield ? 1 :
+                skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None && oldStatus == 0 && _player.StatusTurns[(int)skill.Status] > 0 ? 2 :
+                skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None && oldStatus == 0 && _enemy.StatusTurns[(int)skill.Status] > 0 ? 4 : 0;
+            if(skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Poison && _enemy.StatusTurns[(int)StatusKind.Poison] > 0)
+                _enemyPoisonOwnerIndex = actor;
             CompleteTurn();
+            RecordPartyOutcome(actor, true, support);
             return true;
         }
 
@@ -190,14 +206,18 @@ namespace Aevareth.Adventure
         public bool TryCapture()
         {
             if(_inventoryCaptureOnly){LastMessage="Choose an elemental Prism from your inventory.";return false;}
-            if (IsOver) return false;
+            if (IsOver || NeedsPlayerReplacement) return false;
             if (_isTrainer)
             {
                 LastMessage = "A trainer's companion cannot be captured.";
                 return false;
             }
             double chance = CaptureChance;
-            return ResolveCapture(chance);
+            int actor = ActivePlayerIndex;
+            bool captured = ResolveCapture(chance);
+            RecordPartyOutcome(actor, false, 0);
+            RecordSuccessfulCapture(actor);
+            return captured;
         }
 
         private bool ResolveCapture(double chance)
@@ -218,7 +238,7 @@ namespace Aevareth.Adventure
 
         public void Retreat()
         {
-            if (IsOver) return;
+            if (IsOver || NeedsPlayerReplacement) return;
             ClearLastTurn();
             LastMessage = "You retreated safely.";
             SnapshotPlayerPhase();
@@ -234,6 +254,7 @@ namespace Aevareth.Adventure
         private void ClearLastTurn()
         {
             LastPlayerSkill = LastEnemySkill = null;
+            LastEnemyReplaced = false; LastDefeatedEnemy = string.Empty; _lastEnemyPoisonOwnerIndex = -1;
             LastEnemyActed = LastPlayerCritical = LastEnemyCritical = false;
             LastPlayerDamage = LastEnemyDamage = LastPlayerShieldAbsorbed = LastEnemyShieldAbsorbed = 0;
             LastPlayerHealing = LastEnemyHealing = LastPlayerPoisonDamage = LastEnemyPoisonDamage = 0;
@@ -241,7 +262,7 @@ namespace Aevareth.Adventure
 
         private void CompleteTurn()
         {
-            if (_enemy.Hp > 0) LastPlayerPoisonDamage = ApplyPoison(_enemy);
+            if (_enemy.Hp > 0) { _lastEnemyPoisonOwnerIndex = _enemyPoisonOwnerIndex; LastPlayerPoisonDamage = ApplyPoison(_enemy); }
             SnapshotPlayerPhase();
             if (CheckKnockout()) return;
             LastEnemyActed = true;
@@ -391,12 +412,19 @@ namespace Aevareth.Adventure
         {
             if (EnemyHp <= 0)
             {
+                if (AdvanceEnemyTeam()) return true;
                 Victory = true;
                 LastMessage += " Victory! " + _enemy.Name + " was defeated.";
                 FinishBattle();
                 return true;
             }
             if (PlayerHp > 0) return false;
+            if (HasAvailableReplacement())
+            {
+                NeedsPlayerReplacement = true;
+                LastMessage += " Your companion fainted. Choose another companion.";
+                return true;
+            }
             LastMessage += " Your companion needs to rest. Return to Lanternroot Farm for recovery.";
             FinishBattle();
             return true;

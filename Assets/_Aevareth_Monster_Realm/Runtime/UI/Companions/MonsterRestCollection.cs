@@ -31,7 +31,7 @@ namespace Aevareth.UI
         {
             bool sessionChanged = !ReferenceEquals(_session, session);
             _session = session; _starterId = starter; _catalog = catalog;
-            var owned = session.GetOwnedMonsters(starter, catalog);
+            var owned = session.GetEquippedMonsters(starter, catalog);
             bool same = !sessionChanged && owned.Count == _cards.Count;
             for (int i = 0; same && i < owned.Count; i++) same = owned[i] == _cards[i].Monster;
             if (!same)

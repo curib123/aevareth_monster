@@ -1,0 +1,127 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>A deterministic authored trainer opponent and its battle configuration.</summary>
+    public sealed class BattleEnemyMember
+    {
+        public MonsterDefinition Definition { get; }
+        public int Level { get; }
+        public MonsterStats Stats { get; }
+        public int SkillSeed { get; }
+        public EnemyStrategy Strategy { get; }
+        public int DifficultyTier { get; }
+        public IReadOnlyList<BattleSkill> Skills { get; }
+        public BattleEnemyMember(MonsterDefinition definition, int level, MonsterStats stats, int skillSeed,
+            EnemyStrategy strategy = EnemyStrategy.Balanced, int difficultyTier = 0, IReadOnlyList<BattleSkill> skills = null)
+        { Definition = definition; Level = level; Stats = stats; SkillSeed = skillSeed; Strategy = strategy; DifficultyTier = difficultyTier; Skills = skills; }
+    }
+
+    public readonly struct BattleEnemyMemberView
+    {
+        public MonsterDefinition Definition { get; }
+        public int Level { get; }
+        public int Hp { get; }
+        public int MaxHp { get; }
+        public bool IsActive { get; }
+        public bool IsDefeated => Hp <= 0;
+        internal BattleEnemyMemberView(MonsterDefinition definition, int level, int hp, int maxHp, bool active)
+        { Definition = definition; Level = level; Hp = hp; MaxHp = maxHp; IsActive = active; }
+    }
+
+    public sealed partial class BattleState
+    {
+        private sealed class EnemyFighter
+        {
+            internal MonsterDefinition Definition;
+            internal int Level, SkillSeed, DifficultyTier, Rarity;
+            internal EnemyStrategy Strategy;
+            internal float CaptureResistance;
+            internal bool Legendary;
+            internal Fighter Fighter;
+            internal IReadOnlyList<BattleSkill> Skills;
+            internal Dictionary<string, int> Uses, Cooldowns;
+            internal EnemyFighter Copy() => new EnemyFighter { Definition=Definition,Level=Level,SkillSeed=SkillSeed,
+                DifficultyTier=DifficultyTier,Rarity=Rarity,Strategy=Strategy,CaptureResistance=CaptureResistance,Legendary=Legendary,
+                Fighter=CopyFighter(Fighter),Skills=Skills,Uses=new Dictionary<string,int>(Uses,StringComparer.Ordinal),
+                Cooldowns=new Dictionary<string,int>(Cooldowns,StringComparer.Ordinal) };
+        }
+
+        private List<EnemyFighter> _enemyTeam;
+        private int _lastEnemyPoisonOwnerIndex = -1;
+        public int ActiveEnemyIndex { get; private set; }
+        public int EnemyTeamCount => _enemyTeam != null ? _enemyTeam.Count : 1;
+        public MonsterDefinition EnemyMonster => _enemyDefinition;
+        public bool LastEnemyReplaced { get; private set; }
+        public string LastDefeatedEnemy { get; private set; } = string.Empty;
+
+        public BattleEnemyMemberView GetEnemyTeamMember(int index)
+        {
+            if(index<0||index>=EnemyTeamCount)throw new ArgumentOutOfRangeException(nameof(index));
+            if(_enemyTeam==null)return new BattleEnemyMemberView(_enemyDefinition,EnemyLevel,EnemyHp,EnemyMaxHp,true);
+            var slot=_enemyTeam[index];return new BattleEnemyMemberView(slot.Definition,slot.Level,slot.Fighter.Hp,slot.Fighter.Stats.MaxHp,index==ActiveEnemyIndex);
+        }
+
+        /// <summary>Configures a fixed trainer team before any turns; the first opponent is the existing enemy.</summary>
+        public void ConfigureTrainerTeam(IReadOnlyList<BattleEnemyMember> members)
+        {
+            if(!_isTrainer||_enemyTeam!=null||_playerParty==null||IsOver||TurnNumber!=0)
+                throw new InvalidOperationException("Configure the player party before the trainer battle begins.");
+            if(members==null||members.Count<1||members.Count>4)throw new ArgumentException("A trainer needs one to four opponents.",nameof(members));
+            var slots=new List<EnemyFighter>(members.Count);
+            for(int i=0;i<members.Count;i++)
+            {
+                var member=members[i];
+                if(member==null||member.Definition==null||string.IsNullOrEmpty(member.Definition.Id)||member.Level<1||member.Level>100||
+                    !ValidPartyStats(member.Stats)||member.SkillSeed<0||member.DifficultyTier<0||member.DifficultyTier>5||!Enum.IsDefined(typeof(EnemyStrategy),member.Strategy))
+                    throw new ArgumentException("The trainer team contains an invalid opponent.",nameof(members));
+                ValidateMonster(member.Definition,nameof(members));
+                if(i==0)
+                {
+                    if(member.Definition.Id!=_enemyDefinition.Id||member.Level!=EnemyLevel||member.SkillSeed!=EnemySkillSeed||
+                        member.Strategy!=Strategy||member.DifficultyTier!=DifficultyTier||member.Stats.MaxHp!=_enemy.Stats.MaxHp||
+                        member.Stats.Offence!=_enemy.Stats.Offence||member.Stats.Defence!=_enemy.Stats.Defence||member.Stats.CriticalChance!=_enemy.Stats.CriticalChance)
+                        throw new ArgumentException("The first trainer opponent must match the current encounter.",nameof(members));
+                    slots.Add(new EnemyFighter{Definition=_enemyDefinition,Level=EnemyLevel,SkillSeed=EnemySkillSeed,Strategy=Strategy,
+                        DifficultyTier=DifficultyTier,Rarity=EnemyRarity,CaptureResistance=CaptureResistance,Legendary=Legendary,Fighter=_enemy,
+                        Skills=_enemySkills,Uses=_enemyUses,Cooldowns=_enemyCooldowns});
+                    continue;
+                }
+                var fighter=new Fighter(member.Definition,member.Stats,_rules);
+                var source=member.Skills??EnemyLoadouts.For(member.Definition,member.Level,member.Stats,member.SkillSeed,member.Strategy);
+                var skills=new List<BattleSkill>();var ids=new HashSet<string>(StringComparer.Ordinal);
+                foreach(var skill in source)
+                {
+                    if(skill==null||BattleSkills.Find(skill.Id)!=skill||skill.Element!=member.Definition.Element||!ids.Add(skill.Id))
+                        throw new ArgumentException("The trainer team has invalid moves.",nameof(members));
+                    skills.Add(skill);
+                }
+                var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
+                foreach(var skill in skills){uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
+                slots.Add(new EnemyFighter{Definition=member.Definition,Level=member.Level,SkillSeed=member.SkillSeed,Strategy=member.Strategy,
+                    DifficultyTier=member.DifficultyTier,Rarity=Math.Max(0,Math.Min(2,member.Definition.Rarity)),CaptureResistance=1f,
+                    Fighter=fighter,Skills=skills.AsReadOnly(),Uses=uses,Cooldowns=cooldowns});
+            }
+            _enemyTeam=slots;ActiveEnemyIndex=0;
+        }
+
+        private bool AdvanceEnemyTeam()
+        {
+            if(_enemyTeam==null||ActiveEnemyIndex+1>=_enemyTeam.Count)return false;
+            LastDefeatedEnemy=_enemy.Name;LastEnemyReplaced=true;
+            ActivateEnemyFighter(ActiveEnemyIndex+1);
+            _enemyPoisonOwnerIndex=-1;
+            LastMessage+=" "+LastDefeatedEnemy+" was defeated. The trainer sent out "+_enemy.Name+".";
+            PlanEnemyIntent();
+            return true;
+        }
+
+        private void ActivateEnemyFighter(int index)
+        {
+            var slot=_enemyTeam[index];ActiveEnemyIndex=index;_enemyDefinition=slot.Definition;EnemyLevel=slot.Level;EnemySkillSeed=slot.SkillSeed;
+            Strategy=slot.Strategy;DifficultyTier=slot.DifficultyTier;EnemyRarity=slot.Rarity;CaptureResistance=slot.CaptureResistance;Legendary=slot.Legendary;
+            _enemy=slot.Fighter;_enemySkills=slot.Skills;_enemyUses=slot.Uses;_enemyCooldowns=slot.Cooldowns;
+        }
+    }
+}

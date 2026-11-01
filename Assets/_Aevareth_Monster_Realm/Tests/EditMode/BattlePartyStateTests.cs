@@ -1,0 +1,278 @@
+using System;
+using System.Reflection;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class BattlePartyStateTests
+    {
+        private MonsterDefinition _lead, _reserve, _enemy;
+
+        [SetUp] public void SetUp()
+        {
+            _lead = Monster("lead", 50, 8);
+            _reserve = Monster("reserve", 70, 8);
+            _enemy = Monster("enemy", 500, 8);
+        }
+
+        [TearDown] public void TearDown()
+        { Object.DestroyImmediate(_lead); Object.DestroyImmediate(_reserve); Object.DestroyImmediate(_enemy); }
+
+        private static MonsterDefinition Monster(string id, int hp, int attack)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id = monster.DisplayName = id;
+            monster.MaxHp = hp; monster.Attack = attack; monster.Defence = 1;
+            return monster;
+        }
+
+        private BattleState Party(int leadHp = 50, int reserveHp = 70, int seed = 72)
+        {
+            var battle = new BattleState(_lead, _enemy, false, seed, 1, 1, leadHp);
+            battle.ConfigurePlayerParty(new[] {
+                new BattlePartyMember(_lead, 1, leadHp, MonsterStats.For(_lead, 1), BattleSkills.ForElement(_lead.Element)),
+                new BattlePartyMember(_reserve, 1, reserveHp, MonsterStats.For(_reserve, 1), BattleSkills.ForElement(_reserve.Element)) });
+            return battle;
+        }
+
+        [Test] public void SwitchingCostsOneTurnAndPreservesEachFightersHealthAndSkillUses()
+        {
+            var battle = Party();
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            int hp = battle.PlayerHp, uses = battle.GetSkillUses(0), turn = battle.TurnNumber;
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn + 1));
+            Assert.That(battle.LastEnemyActed, Is.True);
+            Assert.That(battle.GetPartyMember(0).Hp, Is.EqualTo(hp));
+            Assert.That(battle.TrySwitchPlayer(0), Is.True);
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses));
+            Assert.That(battle.ActivePlayerIndex, Is.Zero);
+        }
+
+        [Test] public void FaintedLeadRequiresReplacementWithoutGivingEnemyAnotherTurn()
+        {
+            var battle = Party(1);
+            battle.Attack(false);
+            Assert.That(battle.IsOver, Is.False);
+            Assert.That(battle.NeedsPlayerReplacement, Is.True);
+            int turn = battle.TurnNumber, reserveHp = battle.GetPartyMember(1).Hp;
+            int enemyHp = battle.EnemyHp;
+            battle.Attack(false); battle.Retreat();
+            Assert.That(battle.TryUseSkill(0), Is.False);
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn));
+            Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
+            Assert.That(battle.IsOver, Is.False);
+            Assert.That(battle.CanSwitchPlayer(0), Is.False);
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.NeedsPlayerReplacement, Is.False);
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn));
+            Assert.That(battle.PlayerHp, Is.EqualTo(reserveHp));
+        }
+
+        [Test] public void FaintedReserveCannotBeSwitchedInAndAllFaintedEndsBattle()
+        {
+            var battle = Party(1, 0);
+            Assert.That(battle.CanSwitchPlayer(1), Is.False);
+            battle.Attack(false);
+            Assert.That(battle.IsOver, Is.True);
+            Assert.That(battle.Victory, Is.False);
+        }
+
+        [Test] public void BenchedFighterRetainsShieldAndCooldownWithoutBeingRefreshed()
+        {
+            var battle = Party();
+            Assert.That(battle.TryUseSkill(3), Is.True);
+            int shield = battle.PlayerShield, cooldown = battle.GetSkillCooldown(3), uses = battle.GetSkillUses(3);
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.GetPartyMember(0).Shield, Is.EqualTo(shield));
+            Assert.That(battle.GetPartySkillCooldown(0, 3), Is.EqualTo(cooldown));
+            Assert.That(battle.GetPartySkillUses(0, 3), Is.EqualTo(uses));
+        }
+
+        [Test] public void PartyCheckpointRestoresPendingReplacementAndRandomSequence()
+        {
+            var battle = Party(1);
+            battle.Attack(false);
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            Assert.That(snapshot.version, Is.EqualTo(3));
+            Assert.That(snapshot.IsValid, Is.True);
+            var restore = typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic);
+            var resumed = (BattleState)restore.Invoke(null, new object[] { snapshot, _enemy, new[] { _lead, _reserve } });
+            Assert.That(resumed.NeedsPlayerReplacement, Is.True);
+            Assert.That(resumed.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            resumed.Attack(false); battle.Attack(false);
+            Assert.That(resumed.PlayerHp, Is.EqualTo(battle.PlayerHp));
+            Assert.That(resumed.EnemyHp, Is.EqualTo(battle.EnemyHp));
+        }
+
+        [Test] public void TransactionPreviewDoesNotChangeTheLiveParty()
+        {
+            var battle = Party();
+            var copy = typeof(BattleState).GetMethod("CopyForTransaction", BindingFlags.Instance | BindingFlags.NonPublic);
+            var preview = (BattleState)copy.Invoke(battle, null);
+            Assert.That(preview.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.ActivePlayerIndex, Is.Zero);
+            Assert.That(battle.TurnNumber, Is.Zero);
+            Assert.That(battle.GetPartyMember(1).Hp, Is.EqualTo(70));
+        }
+
+        [Test] public void BenchHealingDoesNotSwitchAndEnemyStillActs()
+        {
+            var catalog = CommerceCatalog.CreateDefaults();
+            try
+            {
+                var battle = Party(50, 30);
+                var item = catalog.FindItem(ItemIds.VitalDraught);
+                Assert.That(battle.ItemUseError(item, 1), Is.Empty);
+                var use = typeof(BattleState).GetMethod("TryUseItem", BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, new[] { typeof(ItemDefinition), typeof(int) }, null);
+                Assert.That((bool)use.Invoke(battle, new object[] { item, 1 }), Is.True);
+                Assert.That(battle.ActivePlayerIndex, Is.Zero);
+                Assert.That(battle.GetPartyMember(1).Hp, Is.GreaterThan(30));
+                Assert.That(battle.LastMessage, Does.Contain("reserve"));
+                Assert.That(battle.GetPartyContribution(0).HealingPerformed, Is.GreaterThan(0));
+                Assert.That(battle.GetPartyContribution(1).HealingPerformed, Is.Zero);
+                Assert.That(battle.LastEnemyActed, Is.True);
+                Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
+        [Test] public void ReserveEmpowerIdentifiesItsTargetAndCreditsTheActingCompanion()
+        {
+            var catalog = CommerceCatalog.CreateDefaults();
+            try
+            {
+                var battle = Party();
+                var item = catalog.FindItem(ItemIds.EmpowerTonic);
+                Assert.That(battle.ItemUseError(item, 1), Is.Empty);
+                var use = typeof(BattleState).GetMethod("TryUseItem", BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, new[] { typeof(ItemDefinition), typeof(int) }, null);
+                Assert.That((bool)use.Invoke(battle, new object[] { item, 1 }), Is.True);
+                Assert.That(battle.LastMessage, Does.Contain("reserve gained Empower"));
+                Assert.That(battle.GetPartyMember(1).Status, Does.Contain("EMPOWER"));
+                Assert.That(battle.ActivePlayerIndex, Is.Zero);
+                Assert.That(battle.GetPartyContribution(0).SupportActions, Is.EqualTo(1));
+                Assert.That(battle.GetPartyContribution(1).SupportActions, Is.Zero);
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
+        [Test] public void ContributionCountsRealOutcomesAndSurvivesCheckpoint()
+        {
+            var battle = Party();
+            int enemyBefore = battle.EnemyHp;
+            battle.Attack(false);
+            var lead = battle.GetPartyContribution(0);
+            Assert.That(lead.DamageDealt, Is.EqualTo(enemyBefore - battle.EnemyHp));
+            Assert.That(lead.MeaningfulActions, Is.EqualTo(1));
+            Assert.That(battle.TrySwitchPlayer(1), Is.True);
+            Assert.That(battle.GetPartyContribution(1).MeaningfulActions, Is.Zero, "Switching alone is not participation.");
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            var restore = typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic);
+            var resumed = (BattleState)restore.Invoke(null, new object[] { snapshot, _enemy, new[] { _lead, _reserve } });
+            Assert.That(resumed.GetPartyContribution(0).DamageDealt, Is.EqualTo(lead.DamageDealt));
+            Assert.That(resumed.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(lead.MeaningfulActions));
+        }
+
+        [TestCase(false)] [TestCase(true)]
+        public void FirstTurnFullHealthCaptureCreditsOnlyTheCapturingCompanion(bool prism)
+        {
+            var catalog = CommerceCatalog.CreateDefaults();
+            try
+            {
+                var item = catalog.FindItem(ItemIds.Prism(MapElement.Grass));
+                var use = typeof(BattleState).GetMethod("TryUseItem", BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, new[] { typeof(ItemDefinition) }, null);
+                bool observed = false;
+                for (int seed = 0; seed < 100 && !observed; seed++)
+                {
+                    var battle = Party(seed: seed);
+                    Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
+                    if (prism) Assert.That((bool)use.Invoke(battle, new object[] { item }), Is.True);
+                    else battle.TryCapture();
+                    if (!battle.Captured)
+                    {
+                        Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.Zero,
+                            "An unsuccessful capture alone must not grant participation.");
+                        continue;
+                    }
+                    observed = true;
+                    Assert.That(battle.TurnNumber, Is.EqualTo(1));
+                    Assert.That(battle.GetPartyContribution(0).MeaningfulActions, Is.EqualTo(1));
+                    Assert.That(battle.GetPartyContribution(1).MeaningfulActions, Is.Zero);
+                }
+                Assert.That(observed, Is.True, "The deterministic seeds must include a successful first-turn capture.");
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
+        [Test] public void TrainerSendsNextCompanionAndOnlyFinalKnockoutWinsAcrossRestore()
+        {
+            var leadStats = MonsterStats.For(_lead, 1);
+            var enemyStats = new MonsterStats(1, 50, 50, 0f);
+            var battle = new BattleState(_lead, _enemy, true, 72, 1, 1, 50, leadStats,
+                enemySkillSeed: 12, enemyStats: enemyStats);
+            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_lead, 1, 50, leadStats, BattleSkills.ForElement(_lead.Element)) });
+            battle.ConfigureTrainerTeam(new[] {
+                new BattleEnemyMember(_enemy, 1, enemyStats, 12),
+                new BattleEnemyMember(_reserve, 1, enemyStats, 13) });
+            battle.Attack(false);
+            Assert.That(battle.IsOver, Is.False);
+            Assert.That(battle.LastEnemyReplaced, Is.True);
+            Assert.That(battle.ActiveEnemyIndex, Is.EqualTo(1));
+            Assert.That(battle.EnemyMonster, Is.SameAs(_reserve));
+            Assert.That(battle.GetEnemyTeamMember(0).IsDefeated, Is.True);
+            Assert.That(battle.EnemyHpAfterPlayerAction, Is.Zero);
+            Assert.That(battle.LastEnemyActed, Is.False);
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            Assert.That(snapshot.IsValid, Is.True);
+            var restore = typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic);
+            var resumed = (BattleState)restore.Invoke(null, new object[] { snapshot, _enemy, new[] { _lead, _reserve, _enemy } });
+            Assert.That(resumed.ActiveEnemyIndex, Is.EqualTo(1));
+            Assert.That(resumed.EnemyMonster, Is.SameAs(_reserve));
+            resumed.Attack(false); battle.Attack(false);
+            Assert.That(resumed.IsOver && resumed.Victory, Is.True);
+            Assert.That(battle.IsOver && battle.Victory, Is.True);
+            Assert.That(resumed.TurnNumber, Is.EqualTo(battle.TurnNumber));
+        }
+
+        [Test] public void InconsistentOrDuplicatePartyCheckpointCannotBeRestored()
+        {
+            var battle = Party();
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            Assert.That(snapshot.IsValid, Is.True);
+            var altered = snapshot.Copy();
+            altered.playerParty[0].fighter.hp--;
+            Assert.That(altered.IsValid, Is.False);
+            altered = snapshot.Copy();
+            altered.playerParty[1].monsterId = altered.playerParty[0].monsterId;
+            Assert.That(altered.IsValid, Is.False);
+            Assert.That(snapshot.IsValid, Is.True, "Copying or validating a checkpoint must not mutate it.");
+        }
+
+        [Test] public void WildPartyCheckpointSurvivesUnityJsonRoundTripWithoutAnEnemyTeam()
+        {
+            var battle = Party();
+            battle.Attack(false);
+            var capture = typeof(BattleState).GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
+            var loaded = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(snapshot));
+            Assert.That(loaded.IsValid, Is.True, "A wild encounter has no trainer team after JSON restoration.");
+            var restore = typeof(BattleState).GetMethod("RestorePartySnapshot", BindingFlags.Static | BindingFlags.NonPublic);
+            var resumed = (BattleState)restore.Invoke(null, new object[] { loaded, _enemy, new[] { _lead, _reserve, _enemy } });
+            Assert.That(resumed.EnemyMonster, Is.SameAs(_enemy));
+            Assert.That(resumed.EnemyTeamCount, Is.EqualTo(1));
+            Assert.That(resumed.PlayerHp, Is.EqualTo(battle.PlayerHp));
+            Assert.That(resumed.EnemyHp, Is.EqualTo(battle.EnemyHp));
+        }
+    }
+}

@@ -174,13 +174,16 @@ namespace Aevareth.Adventure
             var challenge=catalog.FindChallenge(challengeId);if(challenge==null||!PostgameRules.HasFlags(Progress,challenge.RequiredFlags))return CommerceFail("Complete this challenge's investigations and earlier floors first.");
             MapDefinition map=null;if(maps!=null)foreach(var candidate in maps)if(candidate!=null&&candidate.Id==challenge.MapId){map=candidate;break;}
             var node=AdventureNode(map,challenge.NodeId);if(map==null||node==null||!IsWorldUnlocked(map)||!IsUnlocked(map,node))return CommerceFail("This challenge's world or location is unavailable.");
-            var active=GetActiveMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("Rest an owned companion before entering this challenge.");
+            var active=GetBattleReadyMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("Rest an equipped companion before entering this challenge.");
             MonsterDefinition enemy=node.TrainerMonster;
+            int? enemyLevel=null;
             if(node.Trigger==NodeTrigger.Wild)enemy=node.WildPool!=null&&node.WildPool.Length>0?node.WildPool[0]:map.EncounterPool!=null&&map.EncounterPool.Length>0?map.EncounterPool[0]:null;
+            else if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)
+            {if(!node.TryGetTrainerTeam(out var trainerTeam,out string trainerError))return CommerceFail(trainerError);enemy=trainerTeam[0].Monster;enemyLevel=trainerTeam[0].Level;}
             if(enemy==null||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
             var updated=Progress.Copy();updated.CurrentMapId=map.Id;updated.SetCurrentNode(map.Id,node.Id);
             if(!CommitCommerce(updated))return false;
-            _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
+            _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy,enemyLevel);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
         }
         public bool TryClaimCodexRewards(CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters,string transactionId)
         {

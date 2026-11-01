@@ -10,6 +10,7 @@ namespace Aevareth.Adventure
         private readonly List<string> _completedNodes;
         private readonly List<string> _storyFlags;
         private readonly List<string> _capturedMonsterIds;
+        private readonly List<string> _equippedMonsterIds;
         private readonly List<string> _seenMonsterIds;
         private readonly Dictionary<string, string> _currentNodes;
         private readonly Dictionary<string, int> _monsterExperience;
@@ -20,6 +21,7 @@ namespace Aevareth.Adventure
         public IReadOnlyCollection<string> CompletedNodes { get; }
         public IReadOnlyCollection<string> StoryFlags { get; }
         public IReadOnlyCollection<string> CapturedMonsterIds { get; }
+        public IReadOnlyList<string> EquippedMonsterIds { get; }
         public IReadOnlyCollection<string> SeenMonsterIds { get; }
         public IReadOnlyCollection<string> DepletedWildNodes { get; }
         public string ActiveMonsterId { get; internal set; }
@@ -45,7 +47,8 @@ namespace Aevareth.Adventure
             IEnumerable<MonsterRecoveryRecord> monsterRecovery = null,
             IEnumerable<KeyValuePair<string,int>> inventory = null,
             IEnumerable<KeyValuePair<string,string>> commerceTransactions = null,
-            IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null)
+            IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null,
+            IEnumerable<string> equippedMonsterIds = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
@@ -59,6 +62,8 @@ namespace Aevareth.Adventure
             _completedNodes = new List<string>(completedNodes);
             _storyFlags = new List<string>(storyFlags);
             _capturedMonsterIds = new List<string>(capturedMonsterIds);
+            _equippedMonsterIds = new List<string>(equippedMonsterIds ?? Array.Empty<string>());
+            EquippedMonsterIds = _equippedMonsterIds.AsReadOnly();
             _seenMonsterIds = new List<string>();
             if (seenMonsterIds != null)
                 foreach (string id in seenMonsterIds)
@@ -152,7 +157,13 @@ namespace Aevareth.Adventure
             return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
-                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle);
+                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds);
+        }
+
+        internal void SetEquippedMonsters(IEnumerable<string> ids)
+        {
+            _equippedMonsterIds.Clear();
+            _equippedMonsterIds.AddRange(ids);
         }
 
         internal void AddMonsterExperience(string monsterId, int experience)

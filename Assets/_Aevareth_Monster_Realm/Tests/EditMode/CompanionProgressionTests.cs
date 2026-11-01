@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
 
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(13));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(14));
             var loaded = new WorldSession(_savePath);
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":14,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
+        [TestCase("{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
         [TestCase("{\"version\":4,\"activeMonsterId\":\"leaf\\nkit\"}")]
         public void CorruptFutureAndInvalidVersionFourSelectionCannotBeOverwritten(string document)
         {
@@ -195,9 +195,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetMonsterExperience(captured.Id), Is.Zero);
         }
 
-        [TestCase(NodeTrigger.Wild,82,157,8)]
-        [TestCase(NodeTrigger.Trainer,123,227,15)]
-        [TestCase(NodeTrigger.Boss,205,366,25)]
+        [TestCase(NodeTrigger.Wild,82,157,10)]
+        [TestCase(NodeTrigger.Trainer,123,227,18)]
+        [TestCase(NodeTrigger.Boss,205,366,30)]
         public void EveryVictoryAwardsDifficultyAdjustedExperienceAndRepeatIncomeWithoutRepeatingFirstReward(NodeTrigger trigger,int firstExperience,int totalExperience,int repeatCoins)
         {
             MonsterDefinition starter = Monster("leafkit");

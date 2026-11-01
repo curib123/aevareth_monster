@@ -247,12 +247,23 @@ namespace Aevareth.UI
             float scale = hudWidth / 1080f;
             var drawer=root.Find("Battle Items Drawer");
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
-            foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
+            foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleSwitchButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
             LayoutIdentityControls(root, size, scale, itemLift);
             bool hasItems=root.Find("BattleItemsButton")!=null;
-            PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
-            PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);
-            PlaceButton(root,"BattleRetreatButton",center+(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
+            bool hasSwitch=root.Find("BattleSwitchButton")!=null;
+            if (hasItems && hasSwitch)
+            {
+                PlaceButton(root,"BattleCaptureButton",center-378f*scale,140f*scale+itemLift,234f*scale,132f*scale);
+                PlaceButton(root,"BattleItemsButton",center-126f*scale,140f*scale+itemLift,234f*scale,132f*scale);
+                PlaceButton(root,"BattleSwitchButton",center+126f*scale,140f*scale+itemLift,234f*scale,132f*scale);
+                PlaceButton(root,"BattleRetreatButton",center+378f*scale,140f*scale+itemLift,234f*scale,132f*scale);
+            }
+            else
+            {
+                PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
+                PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);
+                PlaceButton(root,"BattleRetreatButton",center+(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
+            }
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {

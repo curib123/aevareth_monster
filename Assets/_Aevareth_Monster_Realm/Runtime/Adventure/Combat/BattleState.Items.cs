@@ -18,14 +18,12 @@ namespace Aevareth.Adventure
         public int hp,energy,shield,shieldTurns;
         public int[] statuses;
         internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone()};
-        internal bool IsValid
+        internal bool IsValid => Valid(false);
+        internal bool Valid(bool allowFainted)
         {
-            get
-            {
-                if(hp<=0||energy<0||energy>60||shield<0||shieldTurns<0||shieldTurns>5||statuses==null||statuses.Length!=Enum.GetValues(typeof(StatusKind)).Length) return false;
-                foreach(int turns in statuses) if(turns<0||turns>5) return false;
-                return true;
-            }
+            if(hp<0||(!allowFainted&&hp==0)||energy<0||energy>60||shield<0||shieldTurns<0||shieldTurns>5||statuses==null||statuses.Length!=Enum.GetValues(typeof(StatusKind)).Length) return false;
+            foreach(int turns in statuses) if(turns<0||turns>5) return false;
+            return true;
         }
     }
     [Serializable]
@@ -45,6 +43,44 @@ namespace Aevareth.Adventure
         internal static BattleStatsSnapshot From(MonsterStats stats)=>new BattleStatsSnapshot{hp=stats.MaxHp,offence=stats.Offence,defence=stats.Defence,critical=stats.CriticalChance};
     }
     [Serializable]
+    public sealed class BattlePartyFighterSnapshot
+    {
+        public string monsterId;
+        public int level;
+        public BattleStatsSnapshot stats;
+        public BattleFighterSnapshot fighter;
+        public BattleMoveSnapshot[] moves;
+        public int damageDealt,damageToShield,damageReceived,shieldAbsorbed,healingPerformed,supportActions,meaningfulActions,supportMask;
+        internal bool IsValid => !string.IsNullOrEmpty(monsterId) && monsterId.Length <= 128 && level >= 1 && level <= 100 &&
+            stats != null && stats.IsValid && fighter != null && fighter.Valid(true) && fighter.hp <= stats.hp &&
+            moves != null && moves.Length > 0 && moves.Length <= 4 && BattleSnapshot.ValidMoves(moves, 0) &&
+            damageDealt>=0&&damageToShield>=0&&damageReceived>=0&&shieldAbsorbed>=0&&healingPerformed>=0&&supportActions>=0&&supportActions<=3&&
+            meaningfulActions>=0&&supportMask>=0&&supportMask<=7&&
+            supportActions==((supportMask&1)!=0?1:0)+((supportMask&2)!=0?1:0)+((supportMask&4)!=0?1:0);
+        internal BattlePartyFighterSnapshot Copy() => new BattlePartyFighterSnapshot { monsterId = monsterId, level = level,
+            stats = stats?.Copy(), fighter = fighter?.Copy(), moves = BattleSnapshot.CopyMoves(moves),damageDealt=damageDealt,damageToShield=damageToShield,
+            damageReceived=damageReceived,shieldAbsorbed=shieldAbsorbed,healingPerformed=healingPerformed,
+            supportActions=supportActions,meaningfulActions=meaningfulActions,supportMask=supportMask };
+    }
+    [Serializable]
+    public sealed class BattleEnemyFighterSnapshot
+    {
+        public string monsterId;
+        public int level,skillSeed,strategy,difficultyTier,rarity;
+        public float captureResistance;
+        public bool legendary;
+        public BattleStatsSnapshot stats;
+        public BattleFighterSnapshot fighter;
+        public BattleMoveSnapshot[] moves;
+        internal bool IsValid => !string.IsNullOrEmpty(monsterId)&&monsterId.Length<=128&&level>=1&&level<=100&&skillSeed>=0&&
+            strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&
+            !float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&
+            stats!=null&&stats.IsValid&&fighter!=null&&fighter.Valid(true)&&fighter.hp<=stats.hp&&BattleSnapshot.ValidMoves(moves,0);
+        internal BattleEnemyFighterSnapshot Copy()=>new BattleEnemyFighterSnapshot{monsterId=monsterId,level=level,skillSeed=skillSeed,
+            strategy=strategy,difficultyTier=difficultyTier,rarity=rarity,captureResistance=captureResistance,legendary=legendary,
+            stats=stats?.Copy(),fighter=fighter?.Copy(),moves=BattleSnapshot.CopyMoves(moves)};
+    }
+    [Serializable]
     public sealed class BattleSnapshot
     {
         public int version=2,seed,randomPosition,turn,playerLevel,enemyLevel,enemySkillSeed;
@@ -57,10 +93,62 @@ namespace Aevareth.Adventure
         public string message;
         public BattleFighterSnapshot player,enemy;
         public BattleMoveSnapshot[] playerMoves,enemyMoves;
-        public bool IsValid => (version==1||version==2)&&
+        public BattlePartyFighterSnapshot[] playerParty;
+        public int activePlayerIndex;
+        public int enemyPoisonOwnerIndex=-1;
+        public bool needsPlayerReplacement;
+        public BattleEnemyFighterSnapshot[] enemyTeam;
+        public int activeEnemyIndex;
+        public bool IsValid => (version==1||version==2||version==3)&&
             (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
-            player!=null&&player.IsValid&&enemy!=null&&enemy.IsValid&&ValidMoves(playerMoves,4)&&ValidMoves(enemyMoves,0);
-        private static bool ValidMoves(BattleMoveSnapshot[] moves,int required)
+            player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
+            ValidMoves(playerMoves,version==3?0:4)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
+            (version!=3||(ValidParty()&&ValidEnemyTeam()));
+        private bool ValidEnemyTeam()
+        {
+            if(enemyTeam==null||enemyTeam.Length==0)return activeEnemyIndex==0;
+            if(!trainer||enemyTeam.Length<1||enemyTeam.Length>4||activeEnemyIndex<0||activeEnemyIndex>=enemyTeam.Length)return false;
+            for(int i=0;i<enemyTeam.Length;i++)
+            {
+                var member=enemyTeam[i];if(member==null||!member.IsValid)return false;
+                if(i<activeEnemyIndex&&member.fighter.hp!=0)return false;
+                if(i>=activeEnemyIndex&&member.fighter.hp<=0)return false;
+            }
+            var active=enemyTeam[activeEnemyIndex];
+            return SameFighter(active.fighter,enemy)&&SameStats(active.stats,enemyStats)&&SameMoves(active.moves,enemyMoves)&&
+                active.level==enemyLevel&&active.skillSeed==enemySkillSeed&&active.strategy==strategy&&active.difficultyTier==difficultyTier&&
+                active.rarity==rarity&&active.captureResistance==captureResistance&&active.legendary==legendary;
+        }
+        private bool ValidParty()
+        {
+            if(playerParty==null||playerParty.Length<1||playerParty.Length>4||activePlayerIndex<0||activePlayerIndex>=playerParty.Length||
+                enemyPoisonOwnerIndex < -1 || enemyPoisonOwnerIndex>=playerParty.Length)return false;
+            var ids=new HashSet<string>(StringComparer.Ordinal);bool replacement=false;
+            for(int i=0;i<playerParty.Length;i++)
+            {
+                var member=playerParty[i];if(member==null||!member.IsValid||!ids.Add(member.monsterId))return false;
+                if(i!=activePlayerIndex&&member.fighter.hp>0)replacement=true;
+            }
+            var active=playerParty[activePlayerIndex];
+            return SameFighter(active.fighter,player) && SameStats(active.stats,playerStats) && SameMoves(active.moves,playerMoves) && active.level==playerLevel &&
+                (needsPlayerReplacement ? player.hp==0&&replacement : player.hp>0);
+        }
+        private static bool SameStats(BattleStatsSnapshot a,BattleStatsSnapshot b) => a!=null&&b!=null&&a.hp==b.hp&&
+            a.offence==b.offence&&a.defence==b.defence&&a.critical==b.critical;
+        private static bool SameFighter(BattleFighterSnapshot a,BattleFighterSnapshot b)
+        {
+            if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||
+                a.statuses==null||b.statuses==null||a.statuses.Length!=b.statuses.Length)return false;
+            for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i])return false;
+            return true;
+        }
+        private static bool SameMoves(BattleMoveSnapshot[] a,BattleMoveSnapshot[] b)
+        {
+            if(a==null||b==null||a.Length!=b.Length)return false;
+            for(int i=0;i<a.Length;i++)if(a[i]==null||b[i]==null||a[i].id!=b[i].id||a[i].uses!=b[i].uses||a[i].cooldown!=b[i].cooldown)return false;
+            return true;
+        }
+        internal static bool ValidMoves(BattleMoveSnapshot[] moves,int required)
         {
             if(moves==null||moves.Length>120||(required>0&&moves.Length!=required)) return false;
             var ids=new HashSet<string>(StringComparer.Ordinal);
@@ -70,9 +158,11 @@ namespace Aevareth.Adventure
         public BattleSnapshot Copy()
         {
             var copy=(BattleSnapshot)MemberwiseClone();copy.player=player?.Copy();copy.enemy=enemy?.Copy();copy.playerStats=playerStats?.Copy();copy.enemyStats=enemyStats?.Copy();copy.rules=rules?.Copy();
-            copy.playerMoves=CopyMoves(playerMoves);copy.enemyMoves=CopyMoves(enemyMoves);return copy;
+            copy.playerMoves=CopyMoves(playerMoves);copy.enemyMoves=CopyMoves(enemyMoves);
+            if(playerParty!=null){copy.playerParty=new BattlePartyFighterSnapshot[playerParty.Length];for(int i=0;i<playerParty.Length;i++)copy.playerParty[i]=playerParty[i]?.Copy();}
+            if(enemyTeam!=null){copy.enemyTeam=new BattleEnemyFighterSnapshot[enemyTeam.Length];for(int i=0;i<enemyTeam.Length;i++)copy.enemyTeam[i]=enemyTeam[i]?.Copy();}return copy;
         }
-        private static BattleMoveSnapshot[] CopyMoves(BattleMoveSnapshot[] source)
+        internal static BattleMoveSnapshot[] CopyMoves(BattleMoveSnapshot[] source)
         { if(source==null)return null;var copy=new BattleMoveSnapshot[source.Length];for(int i=0;i<source.Length;i++)copy[i]=source[i]?.Copy();return copy; }
     }
 
@@ -104,39 +194,70 @@ namespace Aevareth.Adventure
             {var random=new BattleRandom(seed);for(int i=0;i<position;i++)random.NextDouble();return random;}
         }
 
-        public string ItemUseError(ItemDefinition item)
+        public string ItemUseError(ItemDefinition item) => ItemUseError(item,ActivePlayerIndex);
+        public string ItemUseError(ItemDefinition item,int targetPartyIndex)
         {
             if(item==null||!item.IsValid) return "This item is unavailable.";
             if(IsOver) return "This battle has ended.";
+            if(NeedsPlayerReplacement) return "Choose another companion first.";
+            Fighter target=null;
+            if(item.Effect==ItemEffect.Heal||item.Effect==ItemEffect.Empower)
+            {
+                if(targetPartyIndex<0||targetPartyIndex>=PlayerPartyCount)return "Choose an equipped companion.";
+                target=_playerParty!=null?_playerParty[targetPartyIndex].Fighter:_player;
+                if(target.Hp<=0)return "This item cannot revive a fainted monster.";
+            }
             switch(item.Effect)
             {
-                case ItemEffect.Heal:return PlayerHp<=0?"This potion cannot revive a fainted monster.":PlayerHp>=PlayerMaxHp?"Your companion already has full HP.":string.Empty;
+                case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
                 case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":string.Empty;
-                case ItemEffect.Empower:return GetStatusTurns(false,StatusKind.Empower)>0?"Empower is already active.":string.Empty;
+                case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
                 case ItemEffect.Weaken:return GetStatusTurns(true,StatusKind.Weaken)>0?"Weaken is already active.":string.Empty;
                 default:return "This item is unavailable.";
             }
         }
-        internal bool TryUseItem(ItemDefinition item)
+        internal bool TryUseItem(ItemDefinition item) => TryUseItem(item,ActivePlayerIndex);
+        internal bool TryUseItem(ItemDefinition item,int targetPartyIndex)
         {
-            if(ItemUseError(item).Length>0)return false;
+            if(ItemUseError(item,targetPartyIndex).Length>0)return false;
+            int actor=ActivePlayerIndex;
             if(item.Effect==ItemEffect.Capture)
-            { ResolveCapture(PrismChance(item.PrismElement));return true; }
+            { ResolveCapture(PrismChance(item.PrismElement));RecordPartyOutcome(actor,false,0);RecordSuccessfulCapture(actor);return true; }
             BeginTurn();LastMessage=_player.Name+" used "+item.DisplayName+".";
+            Fighter target=(item.Effect==ItemEffect.Heal||item.Effect==ItemEffect.Empower)?
+                (_playerParty!=null?_playerParty[targetPartyIndex].Fighter:_player):null;
             if(item.Effect==ItemEffect.Heal)
             {
-                int amount=(int)Math.Min(PlayerMaxHp-PlayerHp,Math.Max(1L,((long)PlayerMaxHp*item.Percent+99)/100));
-                _player.Hp+=amount;LastPlayerHealing=amount;LastMessage+=" Restored "+amount+" HP.";
+                int amount=(int)Math.Min(target.Stats.MaxHp-target.Hp,Math.Max(1L,((long)target.Stats.MaxHp*item.Percent+99)/100));
+                target.Hp+=amount;LastPlayerHealing=amount;LastMessage+=" Restored "+amount+" HP to "+target.Name+".";
             }
-            else if(item.Effect==ItemEffect.Empower)_player.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
+            else if(item.Effect==ItemEffect.Empower)
+            {
+                target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
+                LastMessage+=" "+target.Name+" gained Empower.";
+            }
             else if(item.Effect==ItemEffect.Weaken)_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;
-            CompleteTurn();return true;
+            int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:0;
+            CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
         internal BattleState CopyForTransaction()
         {
             var copy=(BattleState)MemberwiseClone();copy._player=CopyFighter(_player);copy._enemy=CopyFighter(_enemy);copy._random=_random.Copy();
             copy._playerCooldowns=new Dictionary<string,int>(_playerCooldowns,StringComparer.Ordinal);copy._enemyCooldowns=new Dictionary<string,int>(_enemyCooldowns,StringComparer.Ordinal);
-            copy._playerUses=new Dictionary<string,int>(_playerUses,StringComparer.Ordinal);copy._enemyUses=new Dictionary<string,int>(_enemyUses,StringComparer.Ordinal);return copy;
+            copy._playerUses=new Dictionary<string,int>(_playerUses,StringComparer.Ordinal);copy._enemyUses=new Dictionary<string,int>(_enemyUses,StringComparer.Ordinal);
+            if(_playerParty!=null)
+            {
+                copy._playerParty=new List<PartyFighter>(_playerParty.Count);
+                foreach(var slot in _playerParty)copy._playerParty.Add(slot.Copy());
+                copy.ActivatePartyFighter(ActivePlayerIndex);
+            }
+            if(_enemyTeam!=null)
+            {
+                copy._enemyTeam=new List<EnemyFighter>(_enemyTeam.Count);
+                foreach(var slot in _enemyTeam)copy._enemyTeam.Add(slot.Copy());
+                copy.ActivateEnemyFighter(ActiveEnemyIndex);
+            }
+            return copy;
         }
         private static Fighter CopyFighter(Fighter source)
         {return new Fighter(source){Hp=source.Hp,Energy=source.Energy,Shield=source.Shield,ShieldTurns=source.ShieldTurns};}
@@ -144,6 +265,12 @@ namespace Aevareth.Adventure
         {
             _player=source._player;_enemy=source._enemy;_random=source._random;
             _playerCooldowns=source._playerCooldowns;_enemyCooldowns=source._enemyCooldowns;_playerUses=source._playerUses;_enemyUses=source._enemyUses;
+            _playerParty=source._playerParty;_playerDefinition=source._playerDefinition;PlayerLevel=source.PlayerLevel;Skills=source.Skills;
+            ActivePlayerIndex=source.ActivePlayerIndex;NeedsPlayerReplacement=source.NeedsPlayerReplacement;_enemyPoisonOwnerIndex=source._enemyPoisonOwnerIndex;
+            _enemyTeam=source._enemyTeam;_enemyDefinition=source._enemyDefinition;ActiveEnemyIndex=source.ActiveEnemyIndex;
+            EnemyLevel=source.EnemyLevel;EnemySkillSeed=source.EnemySkillSeed;Strategy=source.Strategy;DifficultyTier=source.DifficultyTier;
+            EnemyRarity=source.EnemyRarity;CaptureResistance=source.CaptureResistance;Legendary=source.Legendary;_enemySkills=source._enemySkills;
+            LastEnemyReplaced=source.LastEnemyReplaced;LastDefeatedEnemy=source.LastDefeatedEnemy;_lastEnemyPoisonOwnerIndex=source._lastEnemyPoisonOwnerIndex;
             IsOver=source.IsOver;Victory=source.Victory;Captured=source.Captured;LastMessage=source.LastMessage;TurnNumber=source.TurnNumber;
             EnemyIntent=source.EnemyIntent;EnemyIntentSkill=source.EnemyIntentSkill;LastPlayerSkill=source.LastPlayerSkill;LastEnemySkill=source.LastEnemySkill;
             LastEnemyActed=source.LastEnemyActed;LastPlayerCritical=source.LastPlayerCritical;LastEnemyCritical=source.LastEnemyCritical;
@@ -153,11 +280,34 @@ namespace Aevareth.Adventure
         }
         internal BattleSnapshot CaptureSnapshot()
         {
-            return new BattleSnapshot{seed=_random.Seed,randomPosition=_random.Position,turn=TurnNumber,playerLevel=PlayerLevel,enemyLevel=EnemyLevel,enemySkillSeed=EnemySkillSeed,
+            var snapshot=new BattleSnapshot{seed=_random.Seed,randomPosition=_random.Position,turn=TurnNumber,playerLevel=PlayerLevel,enemyLevel=EnemyLevel,enemySkillSeed=EnemySkillSeed,
                 trainer=_isTrainer,message=LastMessage,player=SnapshotFighter(_player),enemy=SnapshotFighter(_enemy),
                 strategy=(int)Strategy,difficultyTier=DifficultyTier,rarity=EnemyRarity,captureResistance=CaptureResistance,legendary=Legendary,
                 playerStats=BattleStatsSnapshot.From(_player.Stats),enemyStats=BattleStatsSnapshot.From(_enemy.Stats),rules=_rules.Copy(),
                 playerMoves=SnapshotMoves(Skills,_playerUses,_playerCooldowns),enemyMoves=SnapshotMoves(_enemySkills,_enemyUses,_enemyCooldowns)};
+            if(_playerParty!=null)
+            {
+                snapshot.version=3;snapshot.activePlayerIndex=ActivePlayerIndex;snapshot.needsPlayerReplacement=NeedsPlayerReplacement;snapshot.enemyPoisonOwnerIndex=_enemyPoisonOwnerIndex;
+                snapshot.playerParty=new BattlePartyFighterSnapshot[_playerParty.Count];
+                for(int i=0;i<_playerParty.Count;i++)
+                {
+                    var slot=_playerParty[i];snapshot.playerParty[i]=new BattlePartyFighterSnapshot{monsterId=slot.Definition.Id,level=slot.Level,
+                        stats=BattleStatsSnapshot.From(slot.Fighter.Stats),fighter=SnapshotFighter(slot.Fighter),moves=SnapshotMoves(slot.Skills,slot.Uses,slot.Cooldowns),
+                        damageDealt=slot.DamageDealt,damageToShield=slot.DamageToShield,damageReceived=slot.DamageReceived,shieldAbsorbed=slot.ShieldAbsorbed,healingPerformed=slot.HealingPerformed,
+                        supportActions=slot.SupportActions,meaningfulActions=slot.MeaningfulActions,supportMask=slot.SupportMask};
+                }
+            }
+            if(_enemyTeam!=null)
+            {
+                snapshot.activeEnemyIndex=ActiveEnemyIndex;snapshot.enemyTeam=new BattleEnemyFighterSnapshot[_enemyTeam.Count];
+                for(int i=0;i<_enemyTeam.Count;i++)
+                {
+                    var slot=_enemyTeam[i];snapshot.enemyTeam[i]=new BattleEnemyFighterSnapshot{monsterId=slot.Definition.Id,level=slot.Level,skillSeed=slot.SkillSeed,
+                        strategy=(int)slot.Strategy,difficultyTier=slot.DifficultyTier,rarity=slot.Rarity,captureResistance=slot.CaptureResistance,legendary=slot.Legendary,
+                        stats=BattleStatsSnapshot.From(slot.Fighter.Stats),fighter=SnapshotFighter(slot.Fighter),moves=SnapshotMoves(slot.Skills,slot.Uses,slot.Cooldowns)};
+                }
+            }
+            return snapshot;
         }
         private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone()};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses,Dictionary<string,int> cooldowns)
@@ -165,6 +315,7 @@ namespace Aevareth.Adventure
         internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats)
         {
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
+            if(state.version==3)throw new ArgumentException("A party checkpoint requires all saved party companions.");
             var skills=new List<BattleSkill>();foreach(var move in state.playerMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved battle move is unavailable.");skills.Add(skill);}
             var enemyEquipment=new List<BattleSkill>();foreach(var move in state.enemyMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved enemy move is unavailable.");enemyEquipment.Add(skill);}
             MonsterStats frozen=state.version>=2?state.playerStats.Stats:stats;
@@ -176,6 +327,73 @@ namespace Aevareth.Adventure
             RestoreMoves(state.playerMoves,battle.Skills,battle._playerUses,battle._playerCooldowns);RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses,battle._enemyCooldowns);
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
+        }
+        internal static BattleState RestorePartySnapshot(BattleSnapshot state,MonsterDefinition enemy,IReadOnlyList<MonsterDefinition> definitions)
+        {
+            if(state==null||state.version!=3||!state.IsValid||definitions==null)
+                throw new ArgumentException("This party checkpoint is invalid.");
+            var byId=new Dictionary<string,MonsterDefinition>(StringComparer.Ordinal);
+            foreach(var definition in definitions)
+                if(definition!=null&&!string.IsNullOrEmpty(definition.Id)&&!byId.ContainsKey(definition.Id))byId.Add(definition.Id,definition);
+            var active=state.playerParty[state.activePlayerIndex];
+            if(!byId.TryGetValue(active.monsterId,out var activeDefinition))throw new ArgumentException("A saved party companion is unavailable.");
+            MonsterDefinition activeEnemy=enemy;
+            if(state.enemyTeam!=null&&state.enemyTeam.Length>0)
+            {
+                if(enemy==null||state.enemyTeam[0].monsterId!=enemy.Id)throw new ArgumentException("The saved trainer no longer matches the encounter.");
+                var id=state.enemyTeam[state.activeEnemyIndex].monsterId;
+                if(id==enemy.Id)activeEnemy=enemy;
+                else if(!byId.TryGetValue(id,out activeEnemy))throw new ArgumentException("A saved trainer companion is unavailable.");
+            }
+            var activeSkills=SavedSkills(active.moves);
+            var enemySkills=SavedSkills(state.enemyMoves);
+            var battle=new BattleState(activeDefinition,activeEnemy,state.trainer,state.seed,active.level,state.enemyLevel,
+                Math.Max(1,active.fighter.hp),active.stats.Stats,activeSkills,null,state.enemySkillSeed,state.enemyStats.Stats,
+                (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.legendary,state.rules,true,enemySkills,true);
+            battle.EnemyRarity=state.rarity;RestoreFighter(state.enemy,battle._enemy);
+            RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses,battle._enemyCooldowns);
+            battle._playerParty=new List<PartyFighter>(state.playerParty.Length);
+            foreach(var saved in state.playerParty)
+            {
+                if(!byId.TryGetValue(saved.monsterId,out var definition))throw new ArgumentException("A saved party companion is unavailable.");
+                ValidateMonster(definition,nameof(definitions));
+                var fighter=new Fighter(definition,saved.stats.Stats,battle._rules);RestoreFighter(saved.fighter,fighter);
+                var skills=SavedSkills(saved.moves);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
+                foreach(var skill in skills){uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
+                RestoreMoves(saved.moves,skills,uses,cooldowns);
+                battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Fighter=fighter,Skills=skills,Uses=uses,Cooldowns=cooldowns,
+                    DamageDealt=saved.damageDealt,DamageToShield=saved.damageToShield,DamageReceived=saved.damageReceived,ShieldAbsorbed=saved.shieldAbsorbed,HealingPerformed=saved.healingPerformed,
+                    SupportActions=saved.supportActions,MeaningfulActions=saved.meaningfulActions,SupportMask=saved.supportMask});
+            }
+            battle.ActivatePartyFighter(state.activePlayerIndex);battle.NeedsPlayerReplacement=state.needsPlayerReplacement;
+            battle._enemyPoisonOwnerIndex=state.enemyPoisonOwnerIndex;
+            if(state.enemyTeam!=null&&state.enemyTeam.Length>0)
+            {
+                battle._enemyTeam=new List<EnemyFighter>(state.enemyTeam.Length);
+                foreach(var saved in state.enemyTeam)
+                {
+                    MonsterDefinition definition;
+                    if(saved.monsterId==enemy.Id)definition=enemy;
+                    else if(!byId.TryGetValue(saved.monsterId,out definition))throw new ArgumentException("A saved trainer companion is unavailable.");
+                    ValidateMonster(definition,nameof(definitions));
+                    var fighter=new Fighter(definition,saved.stats.Stats,battle._rules);RestoreFighter(saved.fighter,fighter);
+                    var skills=SavedSkills(saved.moves);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
+                    foreach(var skill in skills){if(skill.Element!=definition.Element)throw new ArgumentException("A saved trainer move is unavailable.");uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
+                    RestoreMoves(saved.moves,skills,uses,cooldowns);
+                    battle._enemyTeam.Add(new EnemyFighter{Definition=definition,Level=saved.level,SkillSeed=saved.skillSeed,Strategy=(EnemyStrategy)saved.strategy,
+                        DifficultyTier=saved.difficultyTier,Rarity=saved.rarity,CaptureResistance=saved.captureResistance,Legendary=saved.legendary,
+                        Fighter=fighter,Skills=skills,Uses=uses,Cooldowns=cooldowns});
+                }
+                battle.ActivateEnemyFighter(state.activeEnemyIndex);
+            }
+            battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
+            battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
+        }
+        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved)
+        {
+            var skills=new List<BattleSkill>();
+            foreach(var move in saved){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved battle move is unavailable.");skills.Add(skill);}
+            return skills.AsReadOnly();
         }
         private static void RestoreFighter(BattleFighterSnapshot snapshot,Fighter fighter)
         {

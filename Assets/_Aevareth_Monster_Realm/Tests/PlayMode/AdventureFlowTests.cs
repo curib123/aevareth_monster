@@ -1768,7 +1768,17 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.VisitNode(map, node.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
             var encounter = session.Encounter;
             yield return LoadScene(BattlePath);
-            Assert.That(CurrentBattleScreen().State, Is.Not.Null);
+            var screen=CurrentBattleScreen();
+            const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var result=typeof(BattleScreen).GetField("_resultDescription",flags)?.GetValue(screen) as Text;
+            var message=typeof(BattleScreen).GetField("_message",flags)?.GetValue(screen) as Text;
+            Assert.That(screen.State, Is.Not.Null,
+                "Battle initialization failed. Session error: "+session.LastError+
+                "; result: "+(result!=null?result.text:"<unbound>")+
+                "; message: "+(message!=null?message.text:"<unbound>")+
+                "; encounter: "+(encounter?.Node?.Id??"<none>")+
+                "; enemy: "+(encounter?.Enemy?.Id??"<none>")+
+                "; companion: "+(encounter?.CompanionId??"<none>"));
             Assert.That(session.Encounter, Is.SameAs(encounter));
         }
 

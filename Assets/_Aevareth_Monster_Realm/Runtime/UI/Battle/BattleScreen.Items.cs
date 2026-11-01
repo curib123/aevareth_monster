@@ -9,24 +9,42 @@ namespace Aevareth.UI
     {
         [SerializeField] private Button _itemButton;
         private bool _itemMenuOpen;
+        private int _itemTargetIndex;
         [SerializeField] private Image _itemPulse;
         [SerializeField,Min(.01f)] private float _itemEffectSeconds=.55f;
         [SerializeField,Min(1f)] private float _itemEffectSize=170f;
         [SerializeField,Min(0f)] private float _itemEffectScale=.15f;
         public bool CanOpenItems => CanAct() && _world != null && _encounter != null;
         public float PrismCaptureChance(ItemDefinition item) => _world!=null?(float)_world.PrismCaptureChance(_battle,item):0f;
-        public string ItemUseError(ItemDefinition item) => _world == null ? "This battle is unavailable." : _world.BattleItemUseError(_battle,item);
+        public string ItemUseError(ItemDefinition item)
+        {
+            if (_world == null || _battle == null) return "This battle is unavailable.";
+            if (item != null && (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower))
+            {
+                string error = "No eligible companion can use this item.";
+                for (int i = 0; i < _battle.PlayerPartyCount; i++)
+                {
+                    string candidate = _world.BattleItemUseError(_battle, item, i);
+                    if (string.IsNullOrEmpty(candidate)) return string.Empty;
+                    error = candidate;
+                }
+                return error;
+            }
+            return _world.BattleItemUseError(_battle,item);
+        }
         public void SetItemMenuOpen(bool open)
         {
             _itemMenuOpen=open;
             SetControls(isActiveAndEnabled&&!_busy&&!_loading&&_battle!=null&&!_battle.IsOver);
         }
-        public bool TryUseItem(ItemDefinition item)
+        public bool TryUseItem(ItemDefinition item) => TryUseItem(item, _battle != null ? _battle.ActivePlayerIndex : 0);
+        public bool TryUseItem(ItemDefinition item, int targetIndex)
         {
-            if(!CanOpenItems||!string.IsNullOrEmpty(ItemUseError(item)))return false;
+            if(!CanOpenItems || !string.IsNullOrEmpty(_world.BattleItemUseError(_battle,item,targetIndex)))return false;
             _busy=true;
-            if(!_world.TryUseBattleItem(_battle,item,Guid.NewGuid().ToString("N")))
+            if(!_world.TryUseBattleItem(_battle,item,targetIndex,Guid.NewGuid().ToString("N"),_battle.TurnNumber))
             {RejectItemOrAction();return false;}
+            _itemTargetIndex = targetIndex;
             if(_message!=null)_message.gameObject.SetActive(true);
             StartCoroutine(PresentResolvedAction(BattleAction.Item,-1,item));return true;
         }
@@ -38,6 +56,9 @@ namespace Aevareth.UI
         private IEnumerator AnimateItem(ItemDefinition item)
         {
             if(item==null)yield break;
+            // A reserve is not shown in the arena; avoid implying that the active monster received its item.
+            if ((item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower) &&
+                _battle != null && _itemTargetIndex != _battle.ActivePlayerIndex) yield break;
             Image target=item.Effect==ItemEffect.Weaken?_enemyArt:_playerArt;
             if(target==null)yield break;
             if(_itemPulse==null){Debug.LogError("Battle item presentation needs its authored effect image.",this);yield break;}

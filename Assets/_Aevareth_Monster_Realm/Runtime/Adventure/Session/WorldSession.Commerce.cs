@@ -26,10 +26,12 @@ namespace Aevareth.Adventure
             return CommitCommerce(updated);
         }
 
-        public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps)
+        public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,MonsterDefinition[] monsters=null)
         {
             if(catalog==null || !catalog.IsValid || monster==null || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
             if(monster.Id==starterId || WasCaptured(monster.Id)) return "Already owned.";
+            string capacity=CollectionCapacityError(monster,starterId,monsters??CollectionCatalogFromMaps(maps,monster));
+            if(capacity.Length>0) return capacity;
             if(!Progress.HasSeenMonster(monster.Id)) return "Discover this companion first.";
             bool habitat=false;
             if(maps!=null) foreach(var map in maps)
@@ -44,14 +46,14 @@ namespace Aevareth.Adventure
             return string.Empty;
         }
 
-        public bool TryPurchaseMonster(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,string transactionId)
+        public bool TryPurchaseMonster(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,string transactionId,MonsterDefinition[] monsters=null)
         {
             if(monster==null) return CommerceFail("Choose a companion.");
             string operation="buy-monster:"+monster.Id;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;
             if(done) return true;
             if(!CanManageCommerce()) return false;
-            string error=MonsterPurchaseError(catalog,monster,starterId,maps);
+            string error=MonsterPurchaseError(catalog,monster,starterId,maps,monsters);
             if(error.Length>0) return CommerceFail(error);
             var updated=Progress.Copy();
             if(!updated.SpendCoins(catalog.MonsterPrice)) return CommerceFail("Not enough coins for this companion.");

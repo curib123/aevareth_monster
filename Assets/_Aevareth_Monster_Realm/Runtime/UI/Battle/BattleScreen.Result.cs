@@ -30,6 +30,7 @@ namespace Aevareth.UI
         [SerializeField] private Text _resultMonsterName, _resultPoints;
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
+        private MonsterDefinition _resultDisplayedMonster;
 
         [Header("Wild capture result")]
         [SerializeField] private GameObject _captureResultCard;
@@ -60,9 +61,10 @@ namespace Aevareth.UI
 
         private void AllocateResultStat(MonsterStat stat)
         {
-            if (!_resolved || _saveFailed || _loading || _world == null || _playerMonster == null ||
+            var monster = _resultDisplayedMonster != null ? _resultDisplayedMonster : _playerMonster;
+            if (!_resolved || _saveFailed || _loading || _world == null || monster == null ||
                 _battle == null || !_battle.IsOver || AppRoot.Instance == null) return;
-            if (!_world.TryAllocateStat(_playerMonster.Id, stat, AppRoot.Instance.Profile.StarterId, _monsters))
+            if (!_world.TryAllocateStat(monster.Id, stat, AppRoot.Instance.Profile.StarterId, _monsters))
             {
                 SetResultNotice(_world.LastError);
                 return;
@@ -77,6 +79,8 @@ namespace Aevareth.UI
             _resultCard.SetActive(true);
             bool victory = _battle != null && _battle.Victory;
             bool defeat = _battle != null && !_battle.Victory && _battle.PlayerHp <= 0;
+            if (!victory || _resultDisplayedMonster == null) _resultDisplayedMonster = _playerMonster;
+            var resultMonster = _resultDisplayedMonster;
             if (_resultTitleArtwork != null)
             {
                 _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : defeat ? _defeatTitleSprite : null;
@@ -87,15 +91,15 @@ namespace Aevareth.UI
                 _resultFallbackTitle.gameObject.SetActive(!victory && !defeat);
                 _resultFallbackTitle.text = _battle == null ? "THE ROAD AWAITS" : "A SAFE RETREAT";
             }
-            SetResultElementBackground(_playerMonster);
-            if (_playerMonster != null && _world != null)
+            SetResultElementBackground(resultMonster);
+            if (resultMonster != null && _world != null)
             {
-                int level = _world.Progress.GetMonsterLevel(_playerMonster.Id);
-                SetText(_resultMonsterName, _playerMonster.DisplayName);
-                SetResultExperience(_world.Progress.GetMonsterExperience(_playerMonster.Id), level);
+                int level = _world.Progress.GetMonsterLevel(resultMonster.Id);
+                SetText(_resultMonsterName, resultMonster.DisplayName);
+                SetResultExperience(_world.Progress.GetMonsterExperience(resultMonster.Id), level);
                 if (_resultMonsterArt != null)
                 {
-                    _resultMonsterArt.sprite = defeat ? _playerMonster.GetBackForLevel(level) : _playerMonster.GetFrontForLevel(level);
+                    _resultMonsterArt.sprite = defeat ? resultMonster.GetBackForLevel(level) : resultMonster.GetFrontForLevel(level);
                     _resultMonsterArt.enabled = _resultMonsterArt.sprite != null;
                     FitResultMonsterArt();
                 }
@@ -197,9 +201,10 @@ namespace Aevareth.UI
 
         private void RefreshResultStats()
         {
-            if (_world == null || _playerMonster == null) return;
-            MonsterStats stats = _world.Progress.GetMonsterStats(_playerMonster);
-            int points = _world.Progress.GetFreeStatPoints(_playerMonster);
+            var monster = _resultDisplayedMonster != null ? _resultDisplayedMonster : _playerMonster;
+            if (_world == null || monster == null) return;
+            MonsterStats stats = _world.Progress.GetMonsterStats(monster);
+            int points = _world.Progress.GetFreeStatPoints(monster);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(),
                 (stats.CriticalChance * 100f).ToString("0.#") + "%" };
             SetText(_resultPoints, points.ToString());
@@ -245,6 +250,21 @@ namespace Aevareth.UI
         private void UpdateResultProgression(float levelElapsed)
         {
             if (_progressionController == null) return;
+            int index = _progressionController.CurrentIndex;
+            if (_world != null && index >= 0 && index < _world.LastBattleProgression.Count)
+            {
+                string id = _world.LastBattleProgression[index].MonsterId;
+                if (_resultDisplayedMonster == null || _resultDisplayedMonster.Id != id)
+                    foreach (var monster in _monsters)
+                        if (monster != null && monster.Id == id)
+                        {
+                            _resultDisplayedMonster = monster;
+                            SetText(_resultMonsterName, monster.DisplayName);
+                            SetResultElementBackground(monster);
+                            RefreshResultStats();
+                            break;
+                        }
+            }
             SetResultExperience(_progressionController.DisplayedExperience, _progressionController.DisplayedLevel);
             var phase = _progressionController.Phase;
             SetText(_resultProgressionCue, phase == ProgressionPhase.LevelUp ? "LEVEL UP!" :

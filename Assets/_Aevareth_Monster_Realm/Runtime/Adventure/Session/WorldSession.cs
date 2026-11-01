@@ -23,6 +23,7 @@ namespace Aevareth.Adventure
             public int coins;
             public PositionData[] currentNodes;
             public string activeMonsterId;
+            public string[] equippedMonsterIds;
             public ExperienceData[] monsterExperience;
             public HealthData[] monsterHealth;
             public string[] farmSlots;
@@ -133,7 +134,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 13 ||
+                if (data == null || data.version < 1 || data.version > 14 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -148,7 +149,8 @@ namespace Aevareth.Adventure
                     (data.version >= 9 && !ValidSkillUses(data.skillUses)) ||
                     (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
-                    (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))))
+                    (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
+                    (data.version >= 14 && !ValidEquippedParty(data.equippedMonsterIds)))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -181,7 +183,8 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? ReadInventory(data.inventory) : null,
                     data.version >= 12 ? ReadCommerceTransactions(data.commerceTransactions) : null,
                     data.version >= 12 ? data.commerceClaims : null,
-                    data.version >= 12 ? ReadPendingItemBattle(data) : null);
+                    data.version >= 12 ? ReadPendingItemBattle(data) : null,
+                    data.version >= 14 ? data.equippedMonsterIds : null);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
@@ -209,6 +212,20 @@ namespace Aevareth.Adventure
         public MonsterDefinition GetActiveMonster(string starterId, MonsterDefinition[] catalog)
         {
             IReadOnlyList<MonsterDefinition> owned = GetOwnedMonsters(starterId, catalog);
+            if (Progress.EquippedMonsterIds.Count > 0)
+            {
+                MonsterDefinition first = null;
+                foreach (string id in Progress.EquippedMonsterIds)
+                    foreach (MonsterDefinition monster in owned)
+                        if (monster.Id == id)
+                        {
+                            if (first == null) first = monster;
+                            if (monster.Id == Progress.ActiveMonsterId) return monster;
+                            break;
+                        }
+                // Unavailable saved party members are preserved; never substitute an unequipped monster.
+                return first;
+            }
             foreach (MonsterDefinition monster in owned)
                 if (monster.Id == Progress.ActiveMonsterId)
                     return monster;
@@ -226,6 +243,8 @@ namespace Aevareth.Adventure
                 return false;
             }
 
+            if (!CanEditParty(starterId, catalog)) return false;
+
             bool isOwned = false;
             foreach (MonsterDefinition monster in GetOwnedMonsters(starterId, catalog))
                 if (monster.Id == monsterId)
@@ -240,6 +259,15 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = Progress.Copy();
+            var party = GetEquippedMonsters(starterId, catalog);
+            var ids = new List<string>();
+            foreach (var member in party) ids.Add(member.Id);
+            if (!ids.Contains(monsterId))
+            {
+                if (ids.Count >= PartyCapacity) { LastError = "Your battle party is full."; return false; }
+                ids.Add(monsterId);
+            }
+            updated.SetEquippedMonsters(ids);
             updated.ActiveMonsterId = monsterId;
             if (!TrySave(updated))
                 return false;
@@ -255,6 +283,7 @@ namespace Aevareth.Adventure
                 LastError = "There is no pending encounter to join.";
                 return false;
             }
+            _battleCollectionCatalog = catalog;
             if (!string.IsNullOrEmpty(Encounter.CompanionId))
             {
                 if (Encounter.CompanionId == monsterId)
@@ -681,9 +710,9 @@ namespace Aevareth.Adventure
                     return NodeVisitResult.Dialogue;
                 case NodeTrigger.Trainer:
                 case NodeTrigger.Boss:
-                    if (node.TrainerMonster == null)
-                        throw new InvalidOperationException("The trainer needs a configured monster.");
-                    Encounter = new EncounterContext(map, node, node.TrainerMonster);
+                    if (!node.TryGetTrainerTeam(out var trainerTeam, out string trainerError))
+                        throw new InvalidOperationException(trainerError);
+                    Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level);
                     return NodeVisitResult.Battle;
                 case NodeTrigger.Wild:
                     Encounter = new EncounterContext(map, node, GetWildPreview(map, node, seed));
@@ -741,6 +770,11 @@ namespace Aevareth.Adventure
                 LastError = "Only a victorious wild capture can join the collection.";
                 return false;
             }
+            if (captured)
+            {
+                string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);
+                if (capacity.Length > 0) { LastError = capacity; return false; }
+            }
 
             WorldProgress updated = prepared ?? Progress.Copy();
             updated.CurrentMapId = Encounter.Map.Id;
@@ -761,9 +795,18 @@ namespace Aevareth.Adventure
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
                 if (!string.IsNullOrEmpty(Encounter.CompanionId))
-                    updated.AddMonsterExperience(Encounter.CompanionId,
-                        MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
-                            Encounter.Node.Trigger == NodeTrigger.Boss,Progress.GetMonsterLevel(Encounter.CompanionId)));
+                {
+                    int leadLevel = battle != null ? battle.GetPartyMember(0).Level : Progress.GetMonsterLevel(Encounter.CompanionId);
+                    int reward = MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
+                        Encounter.Node.Trigger == NodeTrigger.Boss, leadLevel);
+                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionId, reward);
+                    else
+                    {
+                        int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);
+                        for (int i = 0; i < shares.Length; i++)
+                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Id, shares[i]);
+                    }
+                }
             }
             if (captured)
             {
@@ -780,27 +823,25 @@ namespace Aevareth.Adventure
                 if(battle!=null&&battle.EnemySkills.Count==4)
                     for(int slot=0;slot<4;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
             }
-            updated.MaterializeSkills(Encounter.CompanionDefinition);
+            if (battle != null)
+                for (int i = 0; i < battle.PlayerPartyCount; i++)
+                    updated.MaterializeSkills(battle.GetPartyMember(i).Definition);
+            else updated.MaterializeSkills(Encounter.CompanionDefinition);
             if (battle != null && Encounter.CompanionDefinition != null)
-            {
-                MonsterDefinition participant = Encounter.CompanionDefinition;
-                for(int slot=0;slot<battle.Skills.Count;slot++)
-                {
-                    BattleSkill skill=battle.Skills[slot];
-                    updated.SetSkillSpent(participant.Id,skill,Math.Max(skill.MaxUses-updated.GetSkillUses(participant.Id,skill),skill.MaxUses-battle.GetSkillUses(slot)));
-                }
-                int maximum = updated.GetMonsterStats(participant).MaxHp;
-                bool evolved = participant.GetEvolutionStage(updated.GetMonsterLevel(participant.Id)) !=
-                    participant.GetEvolutionStage(Progress.GetMonsterLevel(participant.Id));
-                if (evolved) updated.PreserveEvolvedHealth(participant, battle.PlayerHp, battle.PlayerMaxHp, RecoveryNow);
-                else updated.SetMonsterHp(participant.Id, (int)Math.Min(maximum,
-                    (long)battle.PlayerHp + Math.Max(0, maximum - battle.PlayerMaxHp)));
-                ResumeRecovery(updated, participant);
-            }
+                PersistBattleParty(updated,battle,true);
             // Derive presentation before committing, then publish only when the existing atomic save succeeds.
-            // Capture initialization and reserve companions are not battle EXP participants.
+            // Only companions whose experience actually changed receive a progression presentation.
             var progression = new List<MonsterProgressionRecord>();
-            if (victory && Encounter.CompanionDefinition != null)
+            if (victory && battle != null)
+            {
+                for (int i = 0; i < battle.PlayerPartyCount; i++)
+                {
+                    var member = battle.GetPartyMember(i);
+                    if (member.Definition != null && updated.GetMonsterExperience(member.Id) > Progress.GetMonsterExperience(member.Id))
+                        progression.Add(MonsterProgressionRecord.Create(member.Definition, Progress, updated));
+                }
+            }
+            else if (victory && Encounter.CompanionDefinition != null)
                 progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
             if(!ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
             if (!TrySave(updated, battleCheckpoint: battle != null))
@@ -917,7 +958,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 13,
+                    version = 14,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -927,6 +968,7 @@ namespace Aevareth.Adventure
                     coins = progress.Coins,
                     currentNodes = ToPositions(progress),
                     activeMonsterId = progress.ActiveMonsterId,
+                    equippedMonsterIds = ToArray(progress.EquippedMonsterIds),
                     monsterExperience = ToExperience(progress.MonsterExperience),
                     monsterHealth = ToHealth(progress),
                     farmSlots = progress.CopyFarmSlots(),

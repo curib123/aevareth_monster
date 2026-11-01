@@ -125,6 +125,7 @@ namespace Aevareth.UI
             {
                 Refresh();
                 if (_battle == null || _battle.IsOver) ShowResult();
+                else if (_battle.NeedsPlayerReplacement) OpenPartySwitch();
                 else FocusActions();
             }
         }
@@ -137,6 +138,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _partyView?.Hide();
+            _partyMenuOpen = false;
             GetComponent<BattleItemView>()?.Close();
             _itemMenuOpen = false;
             if (_itemPulse != null) _itemPulse.gameObject.SetActive(false);
@@ -214,7 +217,17 @@ namespace Aevareth.UI
             _world = root.World;
             _coinsBeforeBattle = _world.Progress.Coins;
             _encounter = _world.Encounter;
-            MonsterDefinition player = _world.GetActiveMonster(root.Profile.StarterId, _monsters);
+            MonsterDefinition player = null;
+            if (_encounter != null && !string.IsNullOrEmpty(_encounter.CompanionId))
+            {
+                foreach (var monster in _world.GetOwnedMonsters(root.Profile.StarterId, _monsters))
+                    if (monster.Id == _encounter.CompanionId) { player = monster; break; }
+            }
+            else
+            {
+                _world.TryUpdateRecovery(root.Profile.StarterId, _monsters);
+                player = _world.GetBattleReadyMonster(root.Profile.StarterId, _monsters);
+            }
             if (_encounter == null || _encounter.Enemy == null || player == null)
             {
                 SetText(_resultDescription, "Choose a companion and an encounter on the world map to begin a battle.");
@@ -243,22 +256,26 @@ namespace Aevareth.UI
                 ShowResult();
                 return;
             }
+            player = _battle.PlayerMonster ?? player;
+            _playerMonster = player;
+            var enemy = _battle.EnemyMonster ?? _encounter.Enemy;
+            _presentedEnemy = enemy;
             // Discovery starts when the valid encounter is actually presented, not when
             // a map preview is opened. A failed write is retried with the battle result.
             _world.RecordEncounterSeen();
             PreparePresentation(_encounter.Map);
-            SetArt(_enemyArt, _encounter.Enemy.GetFrontForLevel(_battle.EnemyLevel));
+            SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
-            SetMonsterElementIcon(_enemyElementIcon, _encounter.Enemy);
+            SetMonsterElementIcon(_enemyElementIcon, enemy);
             SetMonsterElementIcon(_playerElementIcon, player);
-            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, _encounter.Enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
+            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             // Configure fits each visible silhouette and moves its pivot to the feet.
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
             bool isBoss = _encounter.Node.Trigger == NodeTrigger.Boss;
             SetText(_encounterType, isBoss ? "GUARDIAN CHALLENGE" : _encounter.IsTrainer ? "TRAINER CHALLENGE" : "WILD ENCOUNTER");
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
-            SetText(_enemyName, $"{_encounter.Enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
+            SetText(_enemyName, $"{enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
             SetText(_playerName, $"{player.DisplayName.ToUpperInvariant()}  LV. {_battle.PlayerLevel}");
             SetText(_message, battleGuidance);
             if (_resultPanel != null) _resultPanel.SetActive(false);
@@ -271,7 +288,7 @@ namespace Aevareth.UI
             }
             if (_skillEffect != null) _skillEffect.ResetEffect();
             Refresh();
-            FocusActions();
+            if (_battle.NeedsPlayerReplacement) OpenPartySwitch(); else FocusActions();
         }
 
         public void Fight() => BeginAction(BattleAction.Attack);
@@ -292,7 +309,7 @@ namespace Aevareth.UI
         public void Retreat() => BeginAction(BattleAction.Retreat);
 
         private bool CanAct() => isActiveAndEnabled && _initialized && _battle != null &&
-            !_battle.IsOver && !_busy && !_loading && !_itemMenuOpen;
+            !_battle.IsOver && !_battle.NeedsPlayerReplacement && !_busy && !_loading && !_itemMenuOpen && !_partyMenuOpen;
 
         public void ChooseSkill(int index)
         {
@@ -362,7 +379,7 @@ namespace Aevareth.UI
             {
                 yield return AnimateItem(item);
             }
-            else if (action != BattleAction.Retreat)
+            else if (action != BattleAction.Retreat && action != BattleAction.Switch)
             {
                 yield return AnimateStrike(_playerArt, _playerOrigin, new Vector2(65f, 65f),
                     _enemyArt, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
@@ -385,6 +402,7 @@ namespace Aevareth.UI
             Refresh();
             SetText(_message, _battle.LastMessage);
             if (_battle.IsOver) ShowResult();
+            else if (_battle.NeedsPlayerReplacement) OpenPartySwitch();
             else FocusActions(action);
         }
 
@@ -867,6 +885,7 @@ namespace Aevareth.UI
         private void Refresh(bool updateHealth)
         {
             if (_battle == null) return;
+            if (updateHealth) RefreshFighterPresentation();
             if (updateHealth) SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
             if (updateHealth)
             {
@@ -904,9 +923,16 @@ namespace Aevareth.UI
 
         private void SetControls(bool enabled)
         {
-            enabled &= !_itemMenuOpen;
-            if (_itemButton != null) _itemButton.interactable = enabled;
+            enabled &= !_itemMenuOpen && !_partyMenuOpen && (_battle == null || !_battle.NeedsPlayerReplacement);
             bool panelOpen = _skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline;
+            if (_switchButton != null)
+            {
+                bool available = false;
+                if (_battle != null) for (int i = 0; i < _battle.PlayerPartyCount; i++)
+                    if (_battle.CanSwitchPlayer(i)) { available = true; break; }
+                _switchButton.interactable = enabled && available && !panelOpen;
+            }
+            if (_itemButton != null) _itemButton.interactable = enabled;
             if (_fightButton != null) _fightButton.interactable = enabled && !panelOpen;
             if (_skillButton != null) _skillButton.interactable = enabled;
             if (_captureButton != null) _captureButton.interactable = enabled && !panelOpen && _encounter != null && !_encounter.IsTrainer;
@@ -966,6 +992,7 @@ namespace Aevareth.UI
         private void BindButtons()
         {
             UnbindButtons();
+            BindPartyControls(true);
             _boundButtons = new[] { _fightButton, _skillButton, _captureButton, _retreatButton, _returnButton };
             BindResultStats(true);
             if (_boundButtons[0] != null) _boundButtons[0].onClick.AddListener(Fight);
@@ -977,6 +1004,7 @@ namespace Aevareth.UI
 
         private void UnbindButtons()
         {
+            BindPartyControls(false);
             if (_boundButtons == null) return;
             BindResultStats(false);
             if (_boundButtons[0] != null) _boundButtons[0].onClick.RemoveListener(Fight);
@@ -1135,6 +1163,6 @@ namespace Aevareth.UI
             if (target != null) target.anchorMax = new Vector2(max > 0 ? Mathf.Clamp01((float)hp / max) : 0f, 1f);
         }
 
-        private enum BattleAction { Attack, Skill, Capture, Retreat, Item }
+        private enum BattleAction { Attack, Skill, Capture, Retreat, Item, Switch }
     }
 }

@@ -64,6 +64,7 @@ namespace Aevareth.UI
         private void RefreshDetail()
         {
             if(_entry==null)return;
+            RefreshPartyDetail();
             bool overview=_monsterTab==0,skills=_monsterTab==1,growth=_monsterTab==2;
             if(_monsterPresentation!=null)_monsterPresentation.SetActive(true);
             if(_monsterHeroBackground!=null)

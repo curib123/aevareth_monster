@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/arrival
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -80,6 +83,8 @@ MonoBehaviour:
     - adv-concord-epilogue
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/keeper
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -119,6 +124,7 @@ MonoBehaviour:
     Dialogue: Welcome to Verdant Reach. The old shrine is stirring. Follow the wild
       paths and meet the sentinel; a new bond may be the key.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -143,6 +149,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/wild-meadow
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -154,6 +162,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
@@ -178,6 +187,8 @@ MonoBehaviour:
     - crossroads
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/traveler
     QuestId: 
     RequiredStoryFlag: 
@@ -190,6 +201,7 @@ MonoBehaviour:
     Dialogue: Every creature has a story. Weaken a wild companion before offering
       a capture orb. Trainers' partners already have a home.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -213,6 +225,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -224,6 +238,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -248,6 +263,8 @@ MonoBehaviour:
     - heart-tree
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/wild-ruins
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -259,6 +276,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
@@ -285,6 +303,8 @@ MonoBehaviour:
     - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/sentinel
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-welcomed
@@ -297,6 +317,11 @@ MonoBehaviour:
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 10
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 8
     WildPool: []
     Level: 10
     AdventureId: 
@@ -321,6 +346,8 @@ MonoBehaviour:
     - adv-grove-boundary-resolution
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/shrine
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-sentinel
@@ -332,6 +359,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -361,6 +389,8 @@ MonoBehaviour:
     - adv-concord-tower-11-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/guardian
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-shrine
@@ -373,6 +403,7 @@ MonoBehaviour:
     Dialogue: Beyond the shrine, an ancient guardian awaits. Prove the strength of
       your bond.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 12
     AdventureId: 
@@ -426,6 +457,8 @@ MonoBehaviour:
     - adv-lost-cartographer-evidence
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/path-brook
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -437,6 +470,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -460,6 +494,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/path-bridge
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -471,6 +507,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -493,6 +530,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/wild-canopy
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -504,6 +543,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
@@ -532,6 +572,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/lorekeeper
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -545,6 +587,7 @@ MonoBehaviour:
       Verdant Reach. The sentinel still honors that promise. Carry it with you on
       the path ahead.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -567,6 +610,8 @@ MonoBehaviour:
     - trail-sentinel-path-rise-1
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/path-rise
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -578,6 +623,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -600,6 +646,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/villager
     QuestId: 
     RequiredStoryFlag: 
@@ -612,6 +660,7 @@ MonoBehaviour:
     Dialogue: A good day to you and your companion! The view is lovely today. Take
       your time and enjoy the trail.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -635,6 +684,8 @@ MonoBehaviour:
     - adv-camp-rival
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/rival
     QuestId: 
     RequiredStoryFlag: 
@@ -647,6 +698,13 @@ MonoBehaviour:
     Dialogue: I train here for the view and the challenge. Shall our companions practice
       together?
     TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 8
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 4
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 4
     WildPool: []
     Level: 8
     AdventureId: 
@@ -669,6 +727,8 @@ MonoBehaviour:
     - treasure-hollow
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/crossroads
     QuestId: 
     RequiredStoryFlag: 
@@ -680,6 +740,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -717,6 +778,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -739,6 +801,8 @@ MonoBehaviour:
     - adv-camp-root-warden
     AllowReplay: 0
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/heart-tree
     QuestId: 
     RequiredStoryFlag: 
@@ -750,6 +814,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -773,6 +838,8 @@ MonoBehaviour:
     - adv-camp-root-warden
     AllowReplay: 0
     RewardCoins: 100
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/root-warden
     QuestId: lanterns-beneath-the-tide
     RequiredStoryFlag: lanterns-hidden-root-open
@@ -785,6 +852,15 @@ MonoBehaviour:
     Dialogue: The heart opens only to those who will carry its light beyond the forest.
       Show me that your bond can endure.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+      Level: 18
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 6
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 6
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 6
     WildPool: []
     Level: 18
     AdventureId: 
@@ -806,6 +882,8 @@ MonoBehaviour:
     - root-warden
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/hidden-root
     QuestId: lanterns-beneath-the-tide
     RequiredStoryFlag: lanterns-hidden-root-open
@@ -818,6 +896,7 @@ MonoBehaviour:
     Dialogue: A living root-spark rises from the ancient roots. Mira can use its
       light to rekindle the sea beacon.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -839,6 +918,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 10
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/world-passage
     QuestId: 
     RequiredStoryFlag: 
@@ -850,6 +931,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Follow the lantern road to Tideglass Coast.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -872,6 +954,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-keeper-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -883,6 +967,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-main-1
@@ -908,6 +993,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-keeper-path-brook-2
     QuestId: 
     RequiredStoryFlag: 
@@ -919,6 +1006,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-main-2
@@ -940,6 +1028,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-meadow-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -951,6 +1041,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-wild-meadow
@@ -974,6 +1065,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-meadow-path-bridge-1
     QuestId: 
     RequiredStoryFlag: 
@@ -985,6 +1078,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-main-3
@@ -1006,6 +1100,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-meadow-path-bridge-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1017,6 +1113,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1038,6 +1135,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-2
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1049,6 +1148,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-wild-ruins
@@ -1070,6 +1170,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1081,6 +1183,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1102,6 +1205,8 @@ MonoBehaviour:
     - trail-wild-ruins-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1113,6 +1218,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1134,6 +1240,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1145,6 +1253,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1166,6 +1275,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1177,6 +1288,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-main-5
@@ -1198,6 +1310,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-ruins-path-rise-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1209,6 +1323,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1230,6 +1345,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-sentinel-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1241,6 +1358,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-sentinel
@@ -1262,6 +1380,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-sentinel-shrine-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1273,6 +1393,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1294,6 +1415,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-sentinel-shrine-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1305,6 +1428,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1326,6 +1450,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-shrine-guardian-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1337,6 +1463,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-guardian
@@ -1358,6 +1485,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-path-bridge-wild-canopy-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1369,6 +1498,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-wild-canopy
@@ -1391,6 +1521,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1402,6 +1534,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-main-4
@@ -1423,6 +1556,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1434,6 +1569,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1455,6 +1591,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1466,6 +1604,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1487,6 +1626,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1498,6 +1639,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1519,6 +1661,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1530,6 +1674,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-sparring
@@ -1551,6 +1696,8 @@ MonoBehaviour:
     - rival
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-camp-rival
     QuestId: 
     RequiredStoryFlag: 
@@ -1562,6 +1709,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-rival
@@ -1583,6 +1731,8 @@ MonoBehaviour:
     - root-warden
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-camp-root-warden
     QuestId: 
     RequiredStoryFlag: 
@@ -1594,6 +1744,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-camp-root-warden
@@ -1614,6 +1765,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -1625,6 +1778,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-route-a
@@ -1646,6 +1800,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -1657,6 +1813,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-route-b
@@ -1679,6 +1836,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -1690,6 +1849,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-witness
@@ -1712,6 +1872,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-record
     QuestId: 
     RequiredStoryFlag: 
@@ -1723,6 +1885,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-record
@@ -1745,6 +1908,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -1756,6 +1921,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-approach
@@ -1779,6 +1945,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -1790,6 +1958,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-mechanism
@@ -1813,6 +1982,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -1824,6 +1995,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-dispute
@@ -1847,6 +2019,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-action
     QuestId: 
     RequiredStoryFlag: 
@@ -1858,6 +2032,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-action
@@ -1881,6 +2056,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -1892,6 +2069,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-balance
@@ -1915,6 +2093,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -1926,6 +2106,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-conclusion
@@ -1949,6 +2130,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -1960,6 +2143,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-trial-a-camp
@@ -1982,6 +2166,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-dispute
     AllowReplay: 0
     RewardCoins: 45
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -1995,6 +2181,7 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 3
     AdventureId: 
@@ -2017,6 +2204,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2028,6 +2217,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-ranger-network-trial-b-camp
@@ -2050,6 +2240,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-conclusion
     AllowReplay: 0
     RewardCoins: 45
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2063,6 +2255,7 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 4
     AdventureId: 
@@ -2085,6 +2278,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2096,6 +2291,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-witness
@@ -2118,6 +2314,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2129,6 +2327,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-record
@@ -2151,6 +2350,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2162,6 +2363,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-approach
@@ -2185,6 +2387,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2196,6 +2400,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-mechanism
@@ -2219,6 +2424,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2230,6 +2437,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-dispute
@@ -2253,6 +2461,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2264,6 +2474,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-action
@@ -2287,6 +2498,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2298,6 +2511,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-balance
@@ -2321,6 +2535,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2332,6 +2548,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-conclusion
@@ -2355,6 +2572,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2366,6 +2585,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-trial-a-camp
@@ -2388,6 +2608,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-dispute
     AllowReplay: 0
     RewardCoins: 55
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2401,6 +2623,7 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 5
     AdventureId: 
@@ -2423,6 +2646,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2434,6 +2659,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-willow-refuge-trial-b-camp
@@ -2456,6 +2682,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-willow-refuge-conclusion
     AllowReplay: 0
     RewardCoins: 55
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2469,6 +2697,7 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 7
     AdventureId: 
@@ -2491,6 +2720,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2502,6 +2733,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-witness
@@ -2524,6 +2756,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2535,6 +2769,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-record
@@ -2557,6 +2792,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2568,6 +2805,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-approach
@@ -2591,6 +2829,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2602,6 +2842,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-mechanism
@@ -2625,6 +2866,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2636,6 +2879,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-dispute
@@ -2659,6 +2903,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2670,6 +2916,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-action
@@ -2693,6 +2940,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2704,6 +2953,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-balance
@@ -2727,6 +2977,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2738,6 +2990,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-conclusion
@@ -2761,6 +3014,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2772,6 +3027,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-trial-a-camp
@@ -2794,6 +3050,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-dispute
     AllowReplay: 0
     RewardCoins: 65
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2807,6 +3065,7 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 8
     AdventureId: 
@@ -2829,6 +3088,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2840,6 +3101,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-act-hollow-witness-trial-b-camp
@@ -2862,6 +3124,8 @@ MonoBehaviour:
     - adv-verdant-reach-act-hollow-witness-conclusion
     AllowReplay: 0
     RewardCoins: 65
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2875,6 +3139,7 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 9
     AdventureId: 
@@ -2897,6 +3162,8 @@ MonoBehaviour:
     - adv-lost-cartographer-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-lost-cartographer-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -2908,6 +3175,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-lost-cartographer-evidence
@@ -2929,6 +3197,8 @@ MonoBehaviour:
     - adv-lost-cartographer-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-lost-cartographer-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2940,6 +3210,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-lost-cartographer-mechanism
@@ -2962,6 +3233,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-lost-cartographer-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -2973,6 +3246,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-lost-cartographer-resolution
@@ -2995,6 +3269,8 @@ MonoBehaviour:
     - adv-grove-boundary-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-grove-boundary-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3006,6 +3282,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-grove-boundary-evidence
@@ -3027,6 +3304,8 @@ MonoBehaviour:
     - adv-grove-boundary-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-grove-boundary-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3038,6 +3317,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-grove-boundary-mechanism
@@ -3060,6 +3340,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-grove-boundary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3071,6 +3353,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-grove-boundary-resolution
@@ -3092,6 +3375,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -3103,6 +3388,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-legendary-trace
@@ -3124,6 +3410,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -3135,6 +3423,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-legendary-invitation
@@ -3157,6 +3446,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3168,6 +3459,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-legendary-resolution
@@ -3191,6 +3483,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3202,6 +3496,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-champion-camp
@@ -3223,6 +3518,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -3237,6 +3534,7 @@ MonoBehaviour:
       scarce skill use. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 85
     AdventureId: 
@@ -3259,6 +3557,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3270,6 +3570,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-elite-camp
@@ -3291,6 +3592,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -3305,6 +3608,7 @@ MonoBehaviour:
       uses to finish after the disruption. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 85
     AdventureId: 
@@ -3328,6 +3632,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3339,6 +3645,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-legendary-camp
@@ -3360,6 +3667,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -3374,6 +3683,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     Level: 85
@@ -3399,6 +3709,8 @@ MonoBehaviour:
     - adv-concord-tower-01
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-concord-tower-01-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3410,6 +3722,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-01-camp
@@ -3431,6 +3744,8 @@ MonoBehaviour:
     - adv-concord-tower-01-camp
     AllowReplay: 1
     RewardCoins: 100
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-concord-tower-01
     QuestId: 
     RequiredStoryFlag: 
@@ -3444,6 +3759,7 @@ MonoBehaviour:
       Observe its first move before spending a scarce skill use. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -3466,6 +3782,8 @@ MonoBehaviour:
     - adv-concord-tower-11
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-concord-tower-11-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3477,6 +3795,7 @@ MonoBehaviour:
     Portrait: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-11-camp
@@ -3498,6 +3817,8 @@ MonoBehaviour:
     - adv-concord-tower-11-camp
     AllowReplay: 1
     RewardCoins: 200
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-concord-tower-11
     QuestId: 
     RequiredStoryFlag: 
@@ -3511,6 +3832,7 @@ MonoBehaviour:
       Observe its first move before spending a scarce skill use. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 89
     AdventureId: 
@@ -3533,6 +3855,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: verdant-reach/adv-concord-epilogue
     QuestId: 
     RequiredStoryFlag: 
@@ -3544,6 +3868,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-epilogue
