@@ -56,6 +56,37 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void EverySkillUsesBoundedQuietEdgeAtmosphereAndCanSeekAndReset()
+        {
+            foreach(var skill in BattleSkills.All)
+                WithLayer(SkillVfxRecipes.For(skill),(layer,systems)=>
+                {
+                    var buffer=new ParticleSystem.Particle[88];
+                    var from=new Vector2(310,1040);var to=new Vector2(800,1330);
+                    layer.Begin(17,false);
+                    layer.Sample(from,to,.20f,false,false);
+                    int count=systems[3].GetParticles(buffer);
+                    Assert.That(count,Is.EqualTo(skill.Role==SkillRole.Ultimate?12:8),skill.Id);
+                    Assert.That(buffer.Take(count).Any(p=>p.position.y < -130f),Is.True,skill.Id+" should extend below the arena.");
+                    Assert.That(buffer.Take(count).Any(p=>p.startColor.a>0),Is.True,skill.Id+" atmosphere must be visible.");
+                    Assert.That(buffer.Take(count).Max(p=>p.startColor.a),Is.LessThanOrEqualTo(40),skill.Id+" atmosphere must not obscure the HUD.");
+                    Vector3 position=buffer[0].position;
+                    layer.Sample(from,to,.7f,false,false);
+                    layer.Sample(from,to,.2f,false,false);systems[3].GetParticles(buffer);
+                    Assert.That(buffer[0].position,Is.EqualTo(position),skill.Id+" must seek deterministically.");
+                    layer.Sample(from,to,.2f,true,false);
+                    Assert.That(systems[3].particleCount,Is.Zero,skill.Id+" reduced motion omits atmospheric movement.");
+                    layer.Sample(from,to,.2f,false,false,true);count=systems[3].GetParticles(buffer);
+                    Assert.That(buffer.Take(count).Max(p=>p.startColor.a),Is.LessThanOrEqualTo(20),skill.Id+" reduced flash must stay quiet.");
+                    layer.Sample(from,to,.6f,false,false);
+                    Assert.That(systems[3].particleCount,Is.LessThanOrEqualTo(36),skill.Id);
+                    Assert.That(layer.LiveParticles,Is.LessThanOrEqualTo(192),skill.Id);
+                    layer.Sample(from,to,1f,false,false);
+                    Assert.That(layer.LiveParticles,Is.Zero,skill.Id+" pooled cast must settle completely.");
+                });
+        }
+
+        [Test]
         public void MigratingLegacyRecipePreservesExistingTuningAndIsIdempotent()
         {
             var authored=SkillVfxRecipes.For(BattleSkills.All.First());

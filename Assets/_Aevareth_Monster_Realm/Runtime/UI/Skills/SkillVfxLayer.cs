@@ -127,15 +127,17 @@ namespace Aevareth.UI
             }
             return point;
         }
-        private void Particle(int index,Vector2 position,float size,float age,float alpha,float rotation,int salt=0)
+        private void Particle(int index,Vector2 position,float size,float age,float alpha,float rotation,int salt=0,bool atmosphere=false)
         {
             // Bound complete billboards in portrait space, rather than a per-renderer shader matrix.
             // Fading at the edge avoids visible particles accumulating along the clamped boundary.
             float margin=Mathf.Max(4,size*.75f);
-            float edge=Mathf.Min(Mathf.Min(position.x-30,1050-position.x),Mathf.Min(position.y-830,1600-position.y));
+            float left=atmosphere?20:30,right=atmosphere?1060:1050;
+            float bottom=atmosphere?120:830,top=atmosphere?1800:1600;
+            float edge=Mathf.Min(Mathf.Min(position.x-left,right-position.x),Mathf.Min(position.y-bottom,top-position.y));
             alpha*=Mathf.Clamp01(edge/margin);
-            position.x=Mathf.Clamp(position.x,30+margin,1050-margin);
-            position.y=Mathf.Clamp(position.y,830+margin,1600-margin);
+            position.x=Mathf.Clamp(position.x,left+margin,right-margin);
+            position.y=Mathf.Clamp(position.y,bottom+margin,top-margin);
             Color color=Color.Lerp(_recipe.Primary,_recipe.Secondary,Random(index,salt));
             if(_recipe.Behavior==SkillBehavior.Cleanse)color=Color.Lerp(color,Color.white,.45f);
             color.a=Mathf.Min(_quiet?.36f:1,Mathf.Clamp01(alpha)*Intensity);
@@ -307,9 +309,14 @@ namespace Aevareth.UI
         }
         private void Aftermath(Vector2 from,Vector2 to,float time,bool reduced)
         {
-            if(time<.56f){Commit(3,0);return;}
+            var system=_layers[3];
+            if(system==null)return;
+            // Reserve a few of the existing mist particles for environmental accents.
+            // They stay near the portrait edges so that battle text remains legible.
+            int budget=Mathf.Min(system.main.maxParticles,_particles.Length);
+            int atmosphere=reduced?0:Mathf.Min(_recipe.Role==SkillRole.Ultimate?12:8,budget);
             float age=Mathf.InverseLerp(.56f,1,time);
-            int count=reduced?5:_recipe.Role==SkillRole.Ultimate?32:20;
+            int count=time<.56f?0:Mathf.Min(reduced?5:_recipe.Role==SkillRole.Ultimate?32:20,budget-atmosphere);
             for(int i=0;i<count;i++)
             {
                 float random=Random(i,4),angle=i*2.399963f;
@@ -327,7 +334,38 @@ namespace Aevareth.UI
                 }
                 Particle(i,point,(12+random*26)*_recipe.Size,age,Envelope(_recipe.AfterglowEnvelope,age,Mathf.Pow(1-age,1.6f)*.55f),angle*Mathf.Rad2Deg+(reduced?0:age*90*_recipe.Spin),4);
             }
-            Commit(3,count);
+            if(atmosphere>0)Atmosphere(count,atmosphere,time);
+            Commit(3,count+atmosphere);
+        }
+        private void Atmosphere(int offset,int count,float time)
+        {
+            float fadeIn=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.20f,time));
+            float fadeOut=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,.98f,time));
+            // A broad, soft response to contact; flash reduction removes the extra pulse.
+            float impact=_quiet?0:Mathf.Max(0,1-Mathf.Abs(time-.57f)/.12f);
+            float alpha=(_quiet?.055f:.09f+impact*.045f)*fadeIn*fadeOut;
+            for(int i=0;i<count;i++)
+            {
+                float seed=Random(i,21),height=Random(i,22),side=i%2==0?1:-1;
+                float x=side>0?Mathf.Lerp(80,225,seed):Mathf.Lerp(1000,855,seed);
+                float y=Mathf.Lerp(240,1680,(i+.15f+height*.7f)/count);
+                float travel=(time-.25f)*(30+Random(i,23)*55);
+                switch(_recipe.Element)
+                {
+                    case MapElement.Grass: x+=Mathf.Sin(time*4+seed*6)*22; y-=travel*.35f; break;
+                    case MapElement.Water: x+=Mathf.Sin(time*3+height*7)*18; y-=travel*.7f; break;
+                    case MapElement.Fire: x+=Mathf.Sin(time*5+height*8)*12; y+=travel; break;
+                    case MapElement.Air: x+=side*travel*.75f; y+=Mathf.Sin(time*5+seed*6)*20; break;
+                    case MapElement.Electric: x+=Mathf.Sin(time*13+seed*8)*5; y+=travel*.24f; break;
+                    case MapElement.Ice: x+=Mathf.Sin(time*2+height*6)*10; y-=travel*.8f; break;
+                    case MapElement.Light: y+=travel*.7f; break;
+                    case MapElement.Dark: x-=side*travel*.4f; y-=travel*.28f; break;
+                    case MapElement.Poison: x+=Mathf.Sin(time*3+height*6)*20; y+=travel*.65f; break;
+                    case MapElement.Psychic: x+=Mathf.Sin(time*4+height*6)*24; y+=Mathf.Cos(time*3+seed*6)*16; break;
+                }
+                float size=(38+Random(i,24)*44)*Mathf.Clamp(_recipe.Spread,.6f,1.25f);
+                Particle(offset+i,new Vector2(x,y),size,time,alpha,seed*360+time*_recipe.Spin*25,21,true);
+            }
         }
         private void Ribbons(Vector2 from,Vector2 to,float time,bool reduced)
         {
