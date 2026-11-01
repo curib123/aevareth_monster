@@ -96,7 +96,7 @@ namespace Aevareth.Editor
                     errors = report.summary.totalErrors, warnings = report.summary.totalWarnings, apk = output,
                     messages = report.steps.SelectMany(step => step.messages)
                         .Where(message => message.type == LogType.Warning || message.type == LogType.Error || message.type == LogType.Exception)
-                        .Select(message => message.type + ": " + message.content.Replace(password, "[REDACTED]")).Distinct().ToArray()
+                        .Select(message => message.type + ": " + (message.content ?? string.Empty).Replace(password, "[REDACTED]")).Distinct().ToArray()
                 };
                 File.WriteAllText(receipt, JsonUtility.ToJson(result, true));
                 if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
@@ -139,28 +139,29 @@ namespace Aevareth.Editor
 
             public void Restore()
             {
-                PlayerSettings.bundleVersion = _version;
-                PlayerSettings.Android.bundleVersionCode = _versionCode;
-                PlayerSettings.Android.minSdkVersion = _minSdk;
-                PlayerSettings.Android.targetSdkVersion = _targetSdk;
-                PlayerSettings.Android.targetArchitectures = _architectures;
-                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, _backend);
-                PlayerSettings.defaultInterfaceOrientation = _orientation;
-                PlayerSettings.allowedAutorotateToPortrait = _portrait;
-                PlayerSettings.allowedAutorotateToPortraitUpsideDown = _portraitUpsideDown;
-                PlayerSettings.allowedAutorotateToLandscapeLeft = _landscapeLeft;
-                PlayerSettings.allowedAutorotateToLandscapeRight = _landscapeRight;
-                PlayerSettings.Android.splitApplicationBinary = _split;
-                PlayerSettings.Android.keystoreName = _keystore;
-                PlayerSettings.Android.keyaliasName = _alias;
-                PlayerSettings.Android.keystorePass = _keystorePassword;
-                PlayerSettings.Android.keyaliasPass = _aliasPassword;
-                PlayerSettings.Android.useCustomKeystore = _customKeystore;
-                EditorUserBuildSettings.buildAppBundle = _bundle;
-                EditorUserBuildSettings.exportAsGoogleAndroidProject = _export;
-                EditorUserBuildSettings.development = _development;
-                EditorUserBuildSettings.allowDebugging = _debugging;
-                EditorUserBuildSettings.connectProfiler = _profiler;
+                if (PlayerSettings.bundleVersion != _version) PlayerSettings.bundleVersion = _version;
+                if (PlayerSettings.Android.bundleVersionCode != _versionCode) PlayerSettings.Android.bundleVersionCode = _versionCode;
+                if (PlayerSettings.Android.minSdkVersion != _minSdk) PlayerSettings.Android.minSdkVersion = _minSdk;
+                if (PlayerSettings.Android.targetSdkVersion != _targetSdk) PlayerSettings.Android.targetSdkVersion = _targetSdk;
+                if (PlayerSettings.Android.targetArchitectures != _architectures) PlayerSettings.Android.targetArchitectures = _architectures;
+                if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android) != _backend)
+                    PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, _backend);
+                if (PlayerSettings.defaultInterfaceOrientation != _orientation) PlayerSettings.defaultInterfaceOrientation = _orientation;
+                if (PlayerSettings.allowedAutorotateToPortrait != _portrait) PlayerSettings.allowedAutorotateToPortrait = _portrait;
+                if (PlayerSettings.allowedAutorotateToPortraitUpsideDown != _portraitUpsideDown) PlayerSettings.allowedAutorotateToPortraitUpsideDown = _portraitUpsideDown;
+                if (PlayerSettings.allowedAutorotateToLandscapeLeft != _landscapeLeft) PlayerSettings.allowedAutorotateToLandscapeLeft = _landscapeLeft;
+                if (PlayerSettings.allowedAutorotateToLandscapeRight != _landscapeRight) PlayerSettings.allowedAutorotateToLandscapeRight = _landscapeRight;
+                if (PlayerSettings.Android.splitApplicationBinary != _split) PlayerSettings.Android.splitApplicationBinary = _split;
+                if (PlayerSettings.Android.keystoreName != _keystore) PlayerSettings.Android.keystoreName = _keystore;
+                if (PlayerSettings.Android.keyaliasName != _alias) PlayerSettings.Android.keyaliasName = _alias;
+                if (PlayerSettings.Android.keystorePass != _keystorePassword) PlayerSettings.Android.keystorePass = _keystorePassword;
+                if (PlayerSettings.Android.keyaliasPass != _aliasPassword) PlayerSettings.Android.keyaliasPass = _aliasPassword;
+                if (PlayerSettings.Android.useCustomKeystore != _customKeystore) PlayerSettings.Android.useCustomKeystore = _customKeystore;
+                if (EditorUserBuildSettings.buildAppBundle != _bundle) EditorUserBuildSettings.buildAppBundle = _bundle;
+                if (EditorUserBuildSettings.exportAsGoogleAndroidProject != _export) EditorUserBuildSettings.exportAsGoogleAndroidProject = _export;
+                if (EditorUserBuildSettings.development != _development) EditorUserBuildSettings.development = _development;
+                if (EditorUserBuildSettings.allowDebugging != _debugging) EditorUserBuildSettings.allowDebugging = _debugging;
+                if (EditorUserBuildSettings.connectProfiler != _profiler) EditorUserBuildSettings.connectProfiler = _profiler;
             }
         }
 
