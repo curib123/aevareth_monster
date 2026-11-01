@@ -61,6 +61,31 @@ namespace Aevareth.Adventure
         private NodeFacing _travelFacing;
         private bool _explorationReturnRequested;
         private bool _platformerReturnRequested;
+        private string _battleReturnWorld, _battleReturnLocation;
+        private Vector2 _battleReturnPosition;
+
+        internal void RememberBattleReturnPosition(string worldId, string locationId, Vector2 position)
+        {
+            _battleReturnWorld = worldId;
+            _battleReturnLocation = locationId;
+            _battleReturnPosition = position;
+        }
+
+        internal bool TryConsumeBattleReturnPosition(string worldId, string locationId, out Vector2 position)
+        {
+            position = _battleReturnPosition;
+            bool matches = !string.IsNullOrEmpty(worldId) && !string.IsNullOrEmpty(locationId) &&
+                string.Equals(worldId, _battleReturnWorld, StringComparison.Ordinal) &&
+                string.Equals(locationId, _battleReturnLocation, StringComparison.Ordinal);
+            ClearBattleReturnPosition();
+            return matches;
+        }
+
+        internal void ClearBattleReturnPosition()
+        {
+            _battleReturnWorld = null;
+            _battleReturnLocation = null;
+        }
 
         public WorldProgress Progress { get; private set; } = new WorldProgress();
         public EncounterContext Encounter { get; private set; }

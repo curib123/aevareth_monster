@@ -29,6 +29,27 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_directory);
         }
 
+        [Test]
+        public void BattleReturnPositionIsScopedAndConsumedOnceWithoutChangingSave()
+        {
+            var session = new WorldSession(_path);
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var remember = typeof(WorldSession).GetMethod("RememberBattleReturnPosition", flags);
+            var consume = typeof(WorldSession).GetMethod("TryConsumeBattleReturnPosition", flags);
+            Assert.That(remember, Is.Not.Null); Assert.That(consume, Is.Not.Null);
+            remember.Invoke(session, new object[] { "world", "location", new Vector2(3f, 4f) });
+            object[] wrong = { "world", "other", Vector2.zero };
+            Assert.That(consume.Invoke(session, wrong), Is.False);
+            object[] stale = { "world", "location", Vector2.zero };
+            Assert.That(consume.Invoke(session, stale), Is.False, "A mismatched course must discard the previous position.");
+            remember.Invoke(session, new object[] { "world", "location", new Vector2(3f, 4f) });
+            object[] match = { "world", "location", Vector2.zero };
+            Assert.That(consume.Invoke(session, match), Is.True);
+            Assert.That((Vector2)match[2], Is.EqualTo(new Vector2(3f, 4f)));
+            Assert.That(consume.Invoke(session, match), Is.False, "The return position is one-shot.");
+            Assert.That(File.Exists(_path), Is.False);
+        }
+
         [TestCase(1)] [TestCase(2)] [TestCase(3)] [TestCase(4)] [TestCase(5)]
         public void OlderSavesLoadFacingForwardWithoutRewritingAndUpgradeToTen(int version)
         {

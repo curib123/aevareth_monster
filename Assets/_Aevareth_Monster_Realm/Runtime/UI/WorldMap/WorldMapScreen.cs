@@ -649,6 +649,10 @@ namespace Aevareth.UI
                 return;
             }
             bool returnToPlatformer = path == _battleScenePath && _platformerView != null;
+            _session?.ClearBattleReturnPosition();
+            if (returnToPlatformer && _session != null && TryGetPlatformerLocation(out string worldId, out string locationId) &&
+                _platformerView.TryGetPlayerPosition(out Vector2 position))
+                _session.RememberBattleReturnPosition(worldId, locationId, position);
             _isLoading = true;
             SetTravelControls(false);
             try
@@ -659,6 +663,7 @@ namespace Aevareth.UI
             }
             catch (Exception exception)
             {
+                _session?.ClearBattleReturnPosition();
                 _isLoading = false;
                 SetTravelControls(true);
                 ShowModalError("The journey could not continue: " + exception.Message);

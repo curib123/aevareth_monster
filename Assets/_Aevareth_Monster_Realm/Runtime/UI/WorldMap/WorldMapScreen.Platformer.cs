@@ -117,7 +117,13 @@ namespace Aevareth.UI
             if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
             if (!PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
             ActivatePlatformerCourse(canvas, camera);
-            if (_activeCourse.TryRestoreSavedLocation()) return;
+            if (_activeCourse.TryRestoreSavedLocation())
+            {
+                if (returningFromBattle && TryGetPlatformerLocation(out string worldId, out string locationId) &&
+                    _session.TryConsumeBattleReturnPosition(worldId, locationId, out Vector2 position))
+                    _activeCourse.RestoreBattlePosition(position);
+                return;
+            }
             ClosePlatformerCourse();
             OpenWorldSelection();
             ShowFeedback("The walking route could not restore your location.");

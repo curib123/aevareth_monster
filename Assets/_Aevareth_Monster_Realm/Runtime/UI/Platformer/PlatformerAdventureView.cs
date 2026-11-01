@@ -141,6 +141,26 @@ namespace Aevareth.UI
             _feedbackRoutine = null;
         }
 
+        internal bool TryGetPlayerPosition(out Vector2 position)
+        {
+            var body = _controls != null ? _controls.PlayerBody : null;
+            position = body != null ? body.position : default;
+            return body != null;
+        }
+
+        internal void RestoreBattlePosition(Vector2 position)
+        {
+            var body = _controls != null ? _controls.PlayerBody : null;
+            if (body == null) return;
+            _controls.CancelHeldInput();
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
+            body.position = position;
+            if (_camera != null) _camera.SnapToTarget();
+            foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
+        }
+
         public bool TryRestoreSavedLocation()
         {
             if (_owner == null || _storyPoints == null ||

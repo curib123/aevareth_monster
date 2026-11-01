@@ -253,6 +253,32 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ReturningFromBattleRestoresTheExactLiveCoursePosition()
+        {
+            yield return OpenMap();
+            MapDefinition map = CurrentMapScreen().CurrentMap;
+            MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
+            CompleteRequirements(map, wild, new HashSet<string>());
+            MoveFixtureToNode(map, wild);
+            yield return ReloadExploration();
+            yield return ReachCourseLocation(wild);
+            var body = SceneComponent<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            body.position += new Vector2(.35f, 0f);
+            body.linearVelocity = Vector2.zero;
+            float expectedX = body.position.x;
+            if (AppRoot.Instance.World.Encounter?.Node.Trigger != NodeTrigger.Wild)
+                yield return Click(FindButton("MapBattleButton"));
+            yield return WaitForScene(BattlePath);
+            yield return Click(FindButton("BattleRetreatButton"));
+            yield return WaitForBattleAction();
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must reopen after battle.");
+            var returned = SceneComponent<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            Assert.That(returned.position.x, Is.EqualTo(expectedX).Within(.05f), "Return to the live battle-entry position, not the authored checkpoint.");
+        }
+
+        [UnityTest]
         public IEnumerator ActualBattleDiscoversItsSpeciesAfterRetreatAndSelectorReload()
         {
             yield return OpenMap();
