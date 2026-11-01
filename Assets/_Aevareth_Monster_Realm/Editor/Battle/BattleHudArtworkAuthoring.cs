@@ -123,6 +123,70 @@ namespace Aevareth.Editor
             { valueData.GetArrayElementAtIndex(i).objectReferenceValue = values[i]; buttonData.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i]; }
             data.ApplyModifiedPropertiesWithoutUndo();
             ConfigureResultExperience(screen);
+            ConfigureCaptureResult(screen);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Wild Capture Result")]
+        public static void AuthorCaptureResult()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                ConfigureCaptureResult(screen);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void ConfigureCaptureResult(BattleScreen screen)
+        {
+            var data = new SerializedObject(screen);
+            var root = data.FindProperty("_resultPanel").objectReferenceValue as GameObject;
+            var theme = data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
+            string bars = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/";
+            var trackSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_track.png");
+            var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_fill.png");
+            if (root == null || theme == null || theme.Paper == null || theme.Border == null ||
+                theme.Elements == null || theme.Elements.Length < 10 || theme.Elements.Take(10).Any(sprite => sprite == null) ||
+                trackSprite == null || fillSprite == null)
+                throw new InvalidOperationException("The result panel or existing capture artwork is incomplete.");
+            if (root.transform.Find("Battle Capture Result Card") != null)
+                throw new InvalidOperationException("The capture result card already exists; edit the authored card in the Inspector.");
+
+            var card = CommerceUi.Surface("Battle Capture Result Card", root.transform, theme);
+            AdventureUiBuilder.Place(card.rectTransform, 540f, 960f, 930f, 1450f);
+            card.rectTransform.localScale = Vector3.one * (1016f / 1080f);
+            card.raycastTarget = true;
+            var title = CommerceUi.Text("Capture Result Title", card.transform, "CAPTURE SUCCESS", theme, .05f, .88f, .95f, .985f, 68, true);
+            title.color = new Color(.56f, .36f, .12f);
+            var background = CommerceUi.Art("Capture Result Background", card.transform, theme.Background(0), .035f, .46f, .965f, .87f);
+            background.preserveAspect = false;
+            var monster = CommerceUi.Art("Capture Result Monster Art", background.transform, null, 0f, 0f, 1f, 1f);
+            var name = CommerceUi.Text("Capture Result Monster Name", card.transform, string.Empty, theme, .05f, .405f, .95f, .46f, 62, true);
+            CommerceUi.Text("Capture Result Message", card.transform, "Joined your collection.", theme, .05f, .355f, .95f, .41f, 42);
+            var prism = CommerceUi.Art("Capture Result Prism", card.transform, null, .20f, .195f, .36f, .345f);
+            var prismName = CommerceUi.Text("Capture Result Prism Name", card.transform, string.Empty, theme, .37f, .205f, .88f, .34f, 40, true);
+            prismName.alignment = TextAnchor.MiddleLeft;
+            CommerceUi.Text("Capture Return Message", card.transform, "Returning to exploration...", theme, .06f, .10f, .94f, .16f, 37);
+            var track = CommerceUi.Art("Capture Return Track", card.transform, trackSprite, .17f, .055f, .83f, .085f);
+            track.preserveAspect = false;
+            var fill = CommerceUi.Art("Capture Return Fill", track.transform, fillSprite, 0f, 0f, 1f, 1f);
+            fill.preserveAspect = false; fill.color = new Color(.27f, .74f, .72f);
+            card.gameObject.SetActive(false);
+            data.FindProperty("_captureResultCard").objectReferenceValue = card.gameObject;
+            data.FindProperty("_captureResultBackground").objectReferenceValue = background;
+            data.FindProperty("_captureResultArtViewport").objectReferenceValue = background.rectTransform;
+            data.FindProperty("_captureResultMonster").objectReferenceValue = monster;
+            data.FindProperty("_captureResultPrism").objectReferenceValue = prism;
+            data.FindProperty("_captureResultMonsterName").objectReferenceValue = name;
+            data.FindProperty("_captureResultPrismName").objectReferenceValue = prismName;
+            data.FindProperty("_captureReturnFill").objectReferenceValue = fill.rectTransform;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         [MenuItem("Tools/Aevareth/Project/Author Battle Result Experience")]

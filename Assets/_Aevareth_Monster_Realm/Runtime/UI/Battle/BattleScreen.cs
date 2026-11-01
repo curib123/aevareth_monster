@@ -154,6 +154,8 @@ namespace Aevareth.UI
             }
             StopAllCoroutines();
             _resultSequence = null;
+            _captureReturnSequence = null;
+            if (_captureResultCard != null) _captureResultCard.SetActive(false);
             ResetResultMotion();
             if (_resultProgressionGroup != null) { _resultProgressionGroup.alpha = 1f; _resultProgressionGroup.interactable = true; _resultProgressionGroup.blocksRaycasts = true; }
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
@@ -332,6 +334,7 @@ namespace Aevareth.UI
             bool captureAttempt = action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture);
             if (captureAttempt)
             {
+                if (_battle.Captured) _captureUsedPrism = item;
                 _capturePresentationPending = true;
                 if (_skillPanel != null) _skillPanel.SetCapturePending(true);
             }
@@ -697,11 +700,14 @@ namespace Aevareth.UI
             }
             if (_returnButton != null)
             {
+                bool automaticCapture = _battle != null && _battle.Captured && _resolved && !_saveFailed && _captureResultCard != null;
+                _returnButton.gameObject.SetActive(!automaticCapture);
                 _returnButton.interactable = !_loading;
                 Text label = _returnButton.GetComponentInChildren<Text>(true);
                 if (label != null) label.text = _battle != null && !_battle.Victory && NeedsFarmRecovery() ? "BACK TO HOME" : "CONTINUE";
             }
             if (_resultSequence != null) { StopCoroutine(_resultSequence); _resultSequence = null; }
+            StopCaptureResult();
             ResetResultMotion();
             PresentResultModal();
             if (_progressionController != null && _resolved && _battle != null && _battle.Victory &&
@@ -722,6 +728,7 @@ namespace Aevareth.UI
                 _progressionController.gameObject.SetActive(false);
             }
             else if (_progressionController != null) _progressionController.Hide();
+            PresentCaptureResult();
         }
 
         private IEnumerator ShowResultProgression()
@@ -744,6 +751,7 @@ namespace Aevareth.UI
             ResetResultMotion();
             if (_progressionController != null) _progressionController.gameObject.SetActive(false);
             PresentResultModal();
+            PresentCaptureResult();
         }
 
         private void PresentResultModal()

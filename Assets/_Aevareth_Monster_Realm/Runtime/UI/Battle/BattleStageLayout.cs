@@ -273,6 +273,9 @@ namespace Aevareth.UI
                 float fit = Mathf.Min((width - 64f) / 1080f, (height - 64f) / 1920f);
                 PlaceResult(result, "Battle Progression Backdrop", size, fit, 540f, 960f, 950f, 1650f);
                 PlaceResult(result, "Battle Result Card", size, fit, 540f, 960f, 950f, 1650f);
+                var capture = result.Find("Battle Capture Result Card") as RectTransform;
+                if (capture != null)
+                    PlaceResult(result, "Battle Capture Result Card", size, fit, 540f, 960f, capture.sizeDelta.x, capture.sizeDelta.y);
                 PlaceResult(result, "Post Battle Progression", size, fit, 540f, 960f, 1080f, 1920f);
             }
         }

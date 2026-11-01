@@ -64,6 +64,25 @@ namespace Aevareth.Tests.PlayMode
             screen.gameObject.SetActive(true);
             yield return null;
             Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.True);
+            var progression=SceneComponent<ProgressionSequenceController>();
+            if(progression.IsPlaying)
+            {
+                Assert.That(FindObject("Battle Capture Result Card").activeInHierarchy,Is.False);
+                Assert.That(FindButton("BattleReturnButton",false).gameObject.activeInHierarchy,Is.False);
+                yield return WaitFor(()=>!progression.IsPlaying,"Companion progression must finish before capture confirmation.");
+            }
+            yield return WaitFor(()=>FindObject("Battle Capture Result Card").activeInHierarchy,"Reopening must finish in the capture confirmation.");
+            Assert.That(FindImage("Capture Result Prism").sprite,Is.SameAs(prism.Icon),"The selected Prism survives an interrupted presentation.");
+            var mapPath=typeof(BattleScreen).GetField("_mapScenePath",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            mapPath.SetValue(screen,"Assets/missing-capture-return.unity");
+            LogAssert.Expect(LogType.Error,new System.Text.RegularExpressions.Regex("Adventure world map scene is not enabled"));
+            yield return WaitFor(()=>FindObject("Battle Result Card").activeInHierarchy,"A failed automatic return must offer the existing retry action.");
+            Assert.That(FindText("ResultDescription").text,Does.Contain("unavailable"));
+            Assert.That(FindButton("BattleReturnButton").interactable,Is.True);
+            Assert.That(new WorldSession(WorldPath).Progress.CapturedMonsterIds,Does.Contain(enemyId));
+            mapPath.SetValue(screen,MapPath);
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
         }
 
         [UnityTest]
@@ -105,7 +124,7 @@ namespace Aevareth.Tests.PlayMode
             // Controlled legal battle fixture, not an exploration-pointer journey. The shared
             // setup supplies a legitimate completed profile; only authority APIs prepare the
             // encounter/checkpoint. The attempt itself uses actual native pointer controls.
-            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"],\"inventory\":[{\"itemId\":\"prism-land\",\"count\":3}]}");
+            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"],\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]}");
             yield return LoadScene(MapPath);
             var root=AppRoot.Instance;var world=root.World;var map=CurrentMapScreen().CurrentMap;
             var node=map.Nodes.Single(n=>n.Id=="wild-meadow");
@@ -121,10 +140,10 @@ namespace Aevareth.Tests.PlayMode
             var monsters=Resources.FindObjectsOfTypeAll<MonsterDefinition>();
             var prepared=world.CreateBattle(root.Profile.StarterId,monsters,seed);
             Assert.That(prepared.EnemyHp,Is.EqualTo(prepared.EnemyMaxHp));Assert.That(prepared.TurnNumber,Is.Zero);
-            Assert.That(prepared.PrismChance(MapElement.Grass),Is.GreaterThan(firstCaptureRoll),"The controlled first capture roll must be below the real full-health common-Land chance.");
+            Assert.That(prepared.PrismChance(MapElement.Water),Is.GreaterThan(firstCaptureRoll),"The controlled first capture roll must be below the real full-health unmatched-Prism chance.");
             Assert.That(world.HasPendingBattle,Is.True);Assert.That(new WorldSession(WorldPath).HasPendingBattle,Is.True,"CreateBattle must have saved its legal authoritative checkpoint.");
             TestContext.WriteLine("CONTROLLED_PRISM_SUCCESS seed="+seed+" firstRoll="+firstCaptureRoll.ToString("R")+" fullHpChance="+prepared.PrismChance(MapElement.Grass).ToString("R")+" target="+target.Id);
-            var commerce=CommerceCatalog.Load();var prism=commerce.PrismFor(MapElement.Grass);
+            var commerce=CommerceCatalog.Load();var prism=commerce.PrismFor(MapElement.Water);
             var allPrisms=commerce.Items.Where(i=>i.IsPrism).ToArray();var stock=allPrisms.Select(i=>world.Progress.GetItemCount(i.Id)).ToArray();
             int quantity=world.Progress.GetItemCount(prism.Id);Assert.That(quantity,Is.GreaterThan(0));
             yield return LoadScene(BattlePath);
@@ -132,6 +151,24 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleCaptureButton"));
             yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
             Assert.That(SceneComponent<BattleItemView>().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("% capture chance")),Is.True);
+            string originalSave=File.ReadAllText(WorldPath);
+            _restoreBlockedWorldPath=() =>
+            {
+                if(Directory.Exists(WorldPath))Directory.Delete(WorldPath);
+                File.WriteAllText(WorldPath,originalSave);
+            };
+            File.Delete(WorldPath);Directory.CreateDirectory(WorldPath);
+            try
+            {
+                yield return Click(ActiveCommerceButton("Use Battle Item"));
+                Assert.That(state.IsOver,Is.False,"A failed capture save must not commit the battle.");
+                Assert.That(state.Captured,Is.False);
+                Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity));
+                Assert.That(FindObject("Battle Capture Result Card").activeInHierarchy,Is.False);
+                yield return new WaitForSecondsRealtime(.2f);
+                Assert.That(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,Is.EqualTo(BattlePath));
+            }
+            finally { RestoreBlockedWorldPath(); }
             yield return Click(ActiveCommerceButton("Use Battle Item"));
             var projectile=FindImage("Battle Item Effect");
             Assert.That(projectile.gameObject.activeInHierarchy,Is.True,"The selected prism must be visible during the throw.");
@@ -167,14 +204,29 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.EnemyHp,Is.EqualTo(state.EnemyMaxHp));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             for(int i=0;i<allPrisms.Length;i++)Assert.That(world.Progress.GetItemCount(allPrisms[i].Id),Is.EqualTo(stock[i]-(allPrisms[i].Id==prism.Id?1:0)),"Only the selected Prism is consumed.");
             var result=FindObject("Battle Result Content");Assert.That(result.activeInHierarchy,Is.True);
-            yield return FinishResultProgression();
-            Assert.That(result.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(target.DisplayName+" joined your collection")),Is.True);
+            var progression=SceneComponent<ProgressionSequenceController>();
+            if(progression.IsPlaying)
+            {
+                Assert.That(FindObject("Battle Capture Result Card").activeInHierarchy,Is.False,"Capture confirmation follows the companion's progression.");
+                progression.SkipAnimation();
+            }
+            yield return WaitFor(()=>FindObject("Battle Capture Result Card").activeInHierarchy,"A captured monster should open its own confirmation.");
+            var capture=FindObject("Battle Capture Result Card");
+            Assert.That(FindImage("Capture Result Monster Art").sprite,Is.SameAs(target.GetFrontForLevel(state.EnemyLevel)));
+            Assert.That(FindImage("Capture Result Prism").sprite,Is.SameAs(prism.Icon),"Show the used Prism even when its element differs from the monster.");
+            Assert.That(FindText("Capture Result Prism Name").text,Does.Contain(prism.DisplayName.ToUpperInvariant()));
+            Assert.That(capture.GetComponentsInChildren<Button>(true),Is.Empty,"The selected design returns automatically without a button.");
             Assert.That(world.HasPendingBattle,Is.False);
             var reloaded=new WorldSession(WorldPath);Assert.That(reloaded.HasPendingBattle,Is.False);
             Assert.That(reloaded.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             Assert.That(reloaded.Progress.CapturedMonsterIds.Count(id=>id==target.Id),Is.EqualTo(1));Assert.That(reloaded.Progress.HasCompleted(map.Id,node.Id),Is.True);
-            yield return UiAuditRecorder.Capture("realm-controlled-prism-success-saved");
-            yield return Click(FindButton("BattleReturnButton"));yield return WaitForScene(MapPath);
+            float started=Time.realtimeSinceStartup;
+            float initial=FindImage("Capture Return Fill").rectTransform.anchorMax.x;
+            yield return new WaitForSecondsRealtime(.5f);
+            Assert.That(FindImage("Capture Return Fill").rectTransform.anchorMax.x,Is.GreaterThan(initial));
+            Assert.That(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,Is.EqualTo(BattlePath),"The player has time to see the captured monster.");
+            yield return WaitForScene(MapPath);
+            Assert.That(Time.realtimeSinceStartup-started,Is.GreaterThan(1f),"Automatic return should not be immediate.");
             if(CurrentMapScreen().IsWorldUnlockOpen){yield return Click(FindButton("WorldUnlockSkipButton"));yield return null;}
             yield return ReturnHomeFromJourney();yield return WaitForScene(HomePath);
             Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(c=>c.Monster!=null&&c.Monster.Id==target.Id),Is.EqualTo(1));

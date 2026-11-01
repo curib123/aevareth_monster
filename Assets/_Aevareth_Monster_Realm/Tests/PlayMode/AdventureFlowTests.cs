@@ -528,15 +528,17 @@ namespace Aevareth.Tests.PlayMode
                     yield return Click(FindButton("BattleRetreatButton"));yield return WaitForBattleAction();
                 }
             }
-            yield return Click(FindButton("BattleReturnButton"));
             if(captured)
             {
+                var progression=SceneComponent<ProgressionSequenceController>();
+                if(progression.IsPlaying)progression.SkipAnimation();
                 yield return WaitForScene(MapPath);yield return DestroyAppRoots();yield return LoadScene(HomePath);
                 Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(card=>card.Monster!=null&&card.Monster.Id==enemyId),Is.EqualTo(1),"A real accepted capture survives reload without duplicate species cards.");
                 Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             }
             else
             {
+                yield return Click(FindButton("BattleReturnButton"));
                 yield return WaitForScene(state.PlayerHp<=0?HomePath:MapPath);
                 Assert.That(AppRoot.Instance.World.Encounter,Is.Null);Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             }

@@ -46,6 +46,37 @@ namespace Aevareth.Tests.EditMode
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
         [Test]
+        public void CaptureResultIsAuthoredAndUsesTheMonsterAndSelectedPrism()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                foreach(string field in new[]{"_captureResultCard","_captureResultBackground","_captureResultMonster","_captureResultPrism","_captureResultArtViewport","_captureReturnFill","_captureResultMonsterName","_captureResultPrismName"})
+                { var property=data.FindProperty(field);Assert.That(property,Is.Not.Null,field);Assert.That(property.objectReferenceValue,Is.Not.Null,field); }
+                var card=(GameObject)data.FindProperty("_captureResultCard").objectReferenceValue;
+                Assert.That(card.activeSelf,Is.False);
+                Assert.That(card.GetComponentsInChildren<Button>(true),Is.Empty);
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/leafkit.asset");
+                var prism=CommerceCatalog.Load().PrismFor(MapElement.Water);
+                var background=(Image)data.FindProperty("_captureResultBackground").objectReferenceValue;
+                var art=(Image)data.FindProperty("_captureResultMonster").objectReferenceValue;
+                var icon=(Image)data.FindProperty("_captureResultPrism").objectReferenceValue;
+                var tint=new Color(.7f,.8f,.9f,.9f);art.color=tint;
+                screen.PreviewCaptureResult(monster,2,prism);
+                Assert.That(card.activeSelf,Is.True);
+                Assert.That(background.sprite,Is.SameAs(((CommerceUiTheme)data.FindProperty("_resultArtTheme").objectReferenceValue).Background((int)monster.Element)));
+                Assert.That(art.sprite,Is.SameAs(monster.GetFrontForLevel(2)));
+                Assert.That(icon.sprite,Is.SameAs(prism.Icon));
+                Assert.That(((Text)data.FindProperty("_captureResultPrismName").objectReferenceValue).text,Is.EqualTo("WATER PRISM USED"));
+                Assert.That(((RectTransform)data.FindProperty("_captureReturnFill").objectReferenceValue).anchorMax.x,Is.EqualTo(.7f).Within(.001f));
+                Assert.That(art.color,Is.EqualTo(tint),"Binding must preserve authored styling.");
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
         public void ResultHeaderUsesEachMonstersElementBehindSmallerOutcomeArt()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");

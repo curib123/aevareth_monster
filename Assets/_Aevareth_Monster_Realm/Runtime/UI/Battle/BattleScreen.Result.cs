@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
@@ -29,6 +30,16 @@ namespace Aevareth.UI
         [SerializeField] private Text _resultMonsterName, _resultPoints;
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
+
+        [Header("Wild capture result")]
+        [SerializeField] private GameObject _captureResultCard;
+        [SerializeField] private Image _captureResultBackground, _captureResultMonster, _captureResultPrism;
+        [SerializeField] private RectTransform _captureResultArtViewport, _captureReturnFill;
+        [SerializeField] private Text _captureResultMonsterName, _captureResultPrismName;
+        [SerializeField, Min(1f)] private float _captureAutoReturnSeconds = 4f;
+        [SerializeField, Range(.1f, 1f)] private float _captureMonsterFit = .72f;
+        private ItemDefinition _captureUsedPrism;
+        private Coroutine _captureReturnSequence;
 
         private void BindResultStats(bool bind)
         {
@@ -102,6 +113,68 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
                 _battle == null ? _resultDescription != null ? _resultDescription.text : string.Empty : string.Empty);
+        }
+
+        private void StopCaptureResult()
+        {
+            if (_captureReturnSequence != null) StopCoroutine(_captureReturnSequence);
+            _captureReturnSequence = null;
+            if (_captureResultCard != null) _captureResultCard.SetActive(false);
+        }
+
+        private void PresentCaptureResult()
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled || _loading || _saveFailed || !_resolved ||
+                _battle == null || !_battle.Captured || _encounter == null || _encounter.Enemy == null || _captureResultCard == null) return;
+            StopCaptureResult();
+            if (_resultCard != null) _resultCard.SetActive(false);
+            _captureResultCard.SetActive(true);
+            BindCaptureResult(_encounter.Enemy, _battle.EnemyLevel, _captureUsedPrism);
+            Canvas.ForceUpdateCanvases();
+            FitMonsterArt(_captureResultMonster, _captureResultArtViewport, _captureMonsterFit);
+            _captureReturnSequence = StartCoroutine(ReturnAfterCapture());
+        }
+
+        private void BindCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism)
+        {
+            Sprite background = _resultArtTheme != null ? _resultArtTheme.Background((int)monster.Element) : null;
+            if (background == null && _resultArtTheme != null) background = _resultArtTheme.Terrace;
+            if (_captureResultBackground != null)
+            { _captureResultBackground.sprite = background; _captureResultBackground.enabled = background != null; }
+            if (_captureResultMonster != null)
+            { _captureResultMonster.sprite = monster.GetFrontForLevel(level); _captureResultMonster.enabled = _captureResultMonster.sprite != null; }
+            if (_captureResultPrism != null)
+            { _captureResultPrism.sprite = prism?.Icon; _captureResultPrism.enabled = _captureResultPrism.sprite != null; }
+            SetText(_captureResultMonsterName, monster.DisplayName.ToUpperInvariant());
+            SetText(_captureResultPrismName, prism != null ? prism.DisplayName.ToUpperInvariant() + " USED" : "PRISM USED");
+            SetCaptureReturnProgress(0f);
+        }
+
+        private void SetCaptureReturnProgress(float value)
+        {
+            if (_captureReturnFill != null) _captureReturnFill.anchorMax = new Vector2(Mathf.Clamp01(value), 1f);
+        }
+
+        private IEnumerator ReturnAfterCapture()
+        {
+            float elapsed = 0f, duration = Mathf.Max(1f, _captureAutoReturnSeconds);
+            while (elapsed < duration)
+            {
+                SetCaptureReturnProgress(elapsed / duration);
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            SetCaptureReturnProgress(1f);
+            _captureReturnSequence = null;
+            if (!_resolved || _saveFailed || _loading) yield break;
+            ReturnToMap();
+            if (!_loading && isActiveAndEnabled)
+            {
+                // Keep the existing retry action visible if navigation cannot start.
+                if (_captureResultCard != null) _captureResultCard.SetActive(false);
+                if (_resultCard != null) _resultCard.SetActive(true);
+                if (_returnButton != null) { _returnButton.gameObject.SetActive(true); _returnButton.interactable = true; }
+            }
         }
 
         private void SetResultElementBackground(MonsterDefinition monster)
@@ -212,17 +285,19 @@ namespace Aevareth.UI
 
         private void FitResultMonsterArt() { FitResultMonsterArt(_resultMonsterArt); FitResultMonsterArt(_resultEvolutionArt); }
 
-        private void FitResultMonsterArt(Image art)
+        private void FitResultMonsterArt(Image art) => FitMonsterArt(art, _resultArtViewport, _resultMonsterFit);
+
+        private void FitMonsterArt(Image art, RectTransform viewport, float fit)
         {
-            if (art == null || art.sprite == null || _resultArtViewport == null) return;
+            if (art == null || art.sprite == null || viewport == null) return;
             Sprite sprite = art.sprite;
             Rect visible = _resultArtTheme != null ? _resultArtTheme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
             if (visible.width <= 0f || visible.height <= 0f) visible = new Rect(0, 0, 1, 1);
-            Vector2 area = _resultArtViewport.rect.size;
+            Vector2 area = viewport.rect.size;
             if (area.x <= 0f || area.y <= 0f) return;
             Vector2 pixels = sprite.rect.size;
-            float scale = Mathf.Min(area.x * _resultMonsterFit / (pixels.x * visible.width),
-                area.y * _resultMonsterFit / (pixels.y * visible.height));
+            float scale = Mathf.Min(area.x * fit / (pixels.x * visible.width),
+                area.y * fit / (pixels.y * visible.height));
             RectTransform rect = art.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             rect.pivot = new Vector2(visible.center.x, visible.yMin);
@@ -232,15 +307,31 @@ namespace Aevareth.UI
 
         private void OnRectTransformDimensionsChange()
         {
-            if (_resultPanel != null && _resultPanel.activeInHierarchy) FitResultMonsterArt();
+            if (_resultPanel != null && _resultPanel.activeInHierarchy)
+            { FitResultMonsterArt(); FitMonsterArt(_captureResultMonster, _captureResultArtViewport, _captureMonsterFit); }
         }
 
 #if UNITY_EDITOR
+        public void PreviewCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism)
+        {
+            if (Application.isPlaying || monster == null || _resultPanel == null || _captureResultCard == null) return;
+            _resultPanel.SetActive(true);
+            if (_resultCard != null) _resultCard.SetActive(false);
+            if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
+            if (_progressionController != null) _progressionController.Hide();
+            _captureResultCard.SetActive(true);
+            BindCaptureResult(monster, level, prism);
+            SetCaptureReturnProgress(.7f);
+            Canvas.ForceUpdateCanvases();
+            FitMonsterArt(_captureResultMonster, _captureResultArtViewport, _captureMonsterFit);
+        }
+
         public void PreviewResultModal(MonsterDefinition monster, int level, bool victory)
         {
             if (Application.isPlaying || monster == null || _resultPanel == null) return;
             _resultPanel.SetActive(true);
             if (_resultCard != null) _resultCard.SetActive(true);
+            if (_captureResultCard != null) _captureResultCard.SetActive(false);
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             if (_progressionController != null) _progressionController.Hide();
             if (_resultTitleArtwork != null) { _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : _defeatTitleSprite; _resultTitleArtwork.enabled = true; }

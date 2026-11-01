@@ -18,6 +18,54 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const int Width = 540, Height = 960;
 
+        [TestCase(540, 960)]
+        [TestCase(810, 1080)]
+        public void NativeCapturePreviewRendersTheSavedCard(int width, int height)
+        {
+            ValidationSession.RequireSafeStorage();
+            for (int i = 0; i < SceneManager.sceneCount; i++) Assert.That(SceneManager.GetSceneAt(i).isDirty, Is.False);
+            SceneSetup[] previousScenes = EditorSceneManager.GetSceneManagerSetup();
+            string directory = Environment.GetEnvironmentVariable("AEVARETH_CAPTURE_RESULT_PREVIEW_DIR");
+            bool retain = !string.IsNullOrEmpty(directory);
+            if (!retain) directory = Path.GetTempPath();
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, retain ? "capture-" + width + "x" + height + ".png" : "capture-preview-" + Guid.NewGuid().ToString("N") + ".png");
+            Texture2D readback = null;
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(Root + "Scenes/Battle/Battle.unity", OpenSceneMode.Single);
+                var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var canvas = screen.GetComponent<Canvas>();
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
+                var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset");
+                screen.PreviewBattle(map, monster, player, true);
+                screen.PreviewCaptureResult(monster, 2, CommerceCatalog.Load().PrismFor(MapElement.Grass));
+                var render = Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor").GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic);
+                Action layout = () =>
+                {
+                    screen.GetComponent<BattleStageLayout>().RefreshItemDrawerLayout();
+                    screen.PreviewCaptureResult(monster, 2, CommerceCatalog.Load().PrismFor(MapElement.Grass));
+                    Canvas.ForceUpdateCanvases();
+                    var card = screen.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == "Battle Capture Result Card");
+                    var corners = new Vector3[4];card.GetWorldCorners(corners);
+                    Vector3 center = canvas.worldCamera.WorldToViewportPoint((corners[0] + corners[2]) * .5f);
+                    Assert.That(center.x, Is.EqualTo(.5f).Within(.02f), "The capture card must remain centered at every aspect ratio.");
+                };
+                render.Invoke(null, new object[] { canvas, canvas.worldCamera, width, height, path, layout });
+                readback = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                Assert.That(readback.LoadImage(File.ReadAllBytes(path)), Is.True);
+                Assert.That(readback.width, Is.EqualTo(width));Assert.That(readback.height, Is.EqualTo(height));
+            }
+            finally
+            {
+                if (readback != null) UnityEngine.Object.DestroyImmediate(readback);
+                if (!retain && File.Exists(path)) File.Delete(path);
+                if (previousScenes.Any(setup => setup.isLoaded && !string.IsNullOrEmpty(setup.path))) EditorSceneManager.RestoreSceneManagerSetup(previousScenes);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
         [TestCase(true, "flampio")]
         [TestCase(false, "flampio")]
         [TestCase(true, "aquafin")]
