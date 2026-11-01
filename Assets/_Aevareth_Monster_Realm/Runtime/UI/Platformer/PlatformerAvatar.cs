@@ -14,9 +14,12 @@ namespace Aevareth.UI
         [SerializeField] private SpriteRenderer _renderer;
         [SerializeField] private RuntimeAnimatorController _wandererController;
         [SerializeField] private RuntimeAnimatorController _wayfarerController;
+        [SerializeField, Range(0f, 30f)] private float _slideLeanDegrees = 12f;
 
         private readonly ContactPoint2D[] _contacts = new ContactPoint2D[8];
         private float _nextImpactTime;
+        private Quaternion _restingRotation;
+        private bool _slideLeanActive;
         private static readonly int Speed = Animator.StringToHash("Speed");
         private static readonly int VerticalSpeed = Animator.StringToHash("VerticalSpeed");
         private static readonly int Grounded = Animator.StringToHash("Grounded");
@@ -44,6 +47,8 @@ namespace Aevareth.UI
                 _view.SetFacing(NodeFacing.Right);
             }
             _nextImpactTime = 0f;
+            _slideLeanActive = false;
+            if (_animator != null) _restingRotation = _animator.transform.localRotation;
         }
 
         private void Update()
@@ -65,6 +70,27 @@ namespace Aevareth.UI
             if (Mathf.Abs(speed) > 0.05f)
                 _view.SetFacing(speed < 0f ? NodeFacing.Left : NodeFacing.Right);
             _view.SetWalking(Mathf.Abs(speed) > 0.05f);
+        }
+
+        private void LateUpdate()
+        {
+            if (_animator == null) return;
+            if (HasAnimation && _motor != null && _motor.IsSliding)
+            {
+                float direction = _body != null && Mathf.Abs(_body.linearVelocity.x) > .05f
+                    ? Mathf.Sign(_body.linearVelocity.x)
+                    : _renderer != null && _renderer.flipX ? -1f : 1f;
+                _animator.transform.localRotation = _restingRotation * Quaternion.Euler(0f, 0f, -direction * _slideLeanDegrees);
+                _slideLeanActive = true;
+            }
+            else RestoreSlidePose();
+        }
+
+        private void RestoreSlidePose()
+        {
+            if (!_slideLeanActive || _animator == null) return;
+            _animator.transform.localRotation = _restingRotation;
+            _slideLeanActive = false;
         }
 
         public void PlayInteraction()
@@ -93,6 +119,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            RestoreSlidePose();
             if (_view != null) _view.SetWalking(false);
         }
     }

@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Reflection;
 using System.Collections.Generic;
-using System.Linq;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -145,16 +144,18 @@ namespace Aevareth.Tests.PlayMode
             modal.SetActive(false);
             Set(owner, "_modalRoot", modal);
             course.GetComponent<PlatformerAdventureView>().Bind(owner);
-            var right = course.GetComponentsInChildren<PlatformerTouchButton>().Single(b => b.name == "Right");
+            var surface = course.transform.Find("Platformer HUD/Safe Controls/Gesture Surface");
+            Assert.That(surface, Is.Not.Null);
             var events = new GameObject("EventSystem").AddComponent<EventSystem>();
             try
             {
                 yield return null;
                 Canvas.ForceUpdateCanvases();
-                Vector2 position = RectTransformUtility.WorldToScreenPoint(null, ((RectTransform)right.transform).TransformPoint(((RectTransform)right.transform).rect.center));
+                var surfaceRect = (RectTransform)surface;
+                Vector2 position = RectTransformUtility.WorldToScreenPoint(null, surfaceRect.TransformPoint(new Vector2(0f, surfaceRect.rect.yMin + surfaceRect.rect.height * .2f)));
                 var hits = new List<RaycastResult>();
                 events.RaycastAll(new PointerEventData(events) { position = position }, hits);
-                Assert.That(hits[0].gameObject, Is.EqualTo(right.gameObject));
+                Assert.That(hits[0].gameObject, Is.EqualTo(surface.gameObject));
 
                 modal.SetActive(true);
                 yield return null;
@@ -167,7 +168,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 hits.Clear();
                 events.RaycastAll(new PointerEventData(events) { position = position }, hits);
-                Assert.That(hits[0].gameObject, Is.EqualTo(right.gameObject));
+                Assert.That(hits[0].gameObject, Is.EqualTo(surface.gameObject));
             }
             finally
             {

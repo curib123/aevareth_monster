@@ -14,6 +14,51 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
 
+        [MenuItem("Tools/Aevareth/Author Verdant Gesture Surface")]
+        public static void AuthorGestureSurface()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring touch controls.");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Preserve unsaved scenes before authoring touch controls.");
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
+                var camera = course.GetComponentInChildren<PlatformerCamera>(true);
+                if (controls == null || camera == null || camera.GetComponent<Camera>() == null)
+                    throw new InvalidOperationException("The existing course controls or camera are missing.");
+                if (controls.transform.Find("Gesture Surface") != null)
+                    throw new InvalidOperationException("The gesture surface already exists; edit it in the Inspector.");
+                foreach (string name in new[] { "Left", "Right", "Jump" })
+                {
+                    var button = controls.transform.Find(name);
+                    if (button == null || button.GetComponent<PlatformerTouchButton>() == null)
+                        throw new InvalidOperationException("The existing " + name + " control is missing.");
+                }
+                var surface = new GameObject("Gesture Surface", typeof(RectTransform), typeof(Image));
+                surface.layer = 5;
+                surface.transform.SetParent(controls.transform, false);
+                surface.transform.SetAsFirstSibling();
+                var rect = (RectTransform)surface.transform;
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                var image = surface.GetComponent<Image>();
+                image.color = Color.clear;
+                image.raycastTarget = true;
+                foreach (string name in new[] { "Left", "Right", "Jump" })
+                    controls.transform.Find(name).gameObject.SetActive(false);
+                var fields = new SerializedObject(controls);
+                fields.FindProperty("_camera").objectReferenceValue = camera.GetComponent<Camera>();
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("The gesture surface could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
         [MenuItem("Tools/Aevareth/Add Verdant Midground Parallax")]
         public static void AddMidgroundParallax()
         {

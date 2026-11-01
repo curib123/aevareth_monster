@@ -113,7 +113,7 @@ namespace Aevareth.Tests.PlayMode
                 Set(owner, "_session", session); Set(owner, "_currentMap", map);
                 Set(owner, "_verdantCourse", course.GetComponent<PlatformerAdventureView>());
                 ownerObject.SetActive(true);
-                var returnMethod = typeof(WorldMapScreen).GetMethod("OpenPlatformerCourse",
+                var returnMethod = typeof(WorldMapScreen).GetMethod("OpenExploration",
                     BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(bool) }, null);
                 returnMethod.Invoke(owner, new object[] { true });
                 Assert.That(course.activeSelf, Is.True);

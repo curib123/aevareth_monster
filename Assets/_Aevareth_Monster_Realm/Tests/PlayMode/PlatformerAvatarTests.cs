@@ -114,6 +114,69 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator BothCharactersLeanDuringSlidesAndRestoreTheirAuthoredPose()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/PlatformerPlayer.prefab");
+            var previousApp = AppRoot.Instance;
+            var appObject = new GameObject("In-memory slide profile");
+            appObject.SetActive(false);
+            var app = appObject.AddComponent<AppRoot>();
+            var setInstance = typeof(AppRoot).GetProperty(nameof(AppRoot.Instance)).GetSetMethod(true);
+            setInstance.Invoke(null, new object[] { app });
+            try
+            {
+                var slide = typeof(PlatformerMotor).GetMethod("RequestSlide", new[] { typeof(float) });
+                Assert.That(slide, Is.Not.Null, "The motor must expose the slide gesture.");
+                foreach (string characterId in new[] { "wanderer", "wayfarer" })
+                {
+                    Set(app, "_profile", new JourneyProfile(characterId));
+                    var floor = new GameObject("Slide floor");
+                    floor.transform.position = new Vector2(0f, -.5f);
+                    floor.AddComponent<BoxCollider2D>().size = new Vector2(30f, 1f);
+                    var player = Object.Instantiate(prefab, new Vector3(0f, .02f, 0f), Quaternion.identity);
+                    try
+                    {
+                        var avatar = player.GetComponent<PlatformerAvatar>();
+                        var motor = player.GetComponent<PlatformerMotor>();
+                        var visual = player.GetComponentInChildren<Animator>(true).transform;
+                        Quaternion authoredRotation = visual.localRotation;
+                        for (int i = 0; i < 10 && !motor.Grounded; i++) yield return new WaitForFixedUpdate();
+                        Assert.That(motor.Grounded, Is.True, characterId + " must stand on the floor.");
+
+                        slide.Invoke(motor, new object[] { 1f });
+                        yield return new WaitForSeconds(.08f);
+                        Assert.That(Quaternion.Angle(authoredRotation, visual.localRotation), Is.GreaterThan(1f),
+                            characterId + " should visibly lean while sliding.");
+                        motor.SetInputEnabled(false);
+                        yield return null;
+                        Assert.That(Quaternion.Angle(authoredRotation, visual.localRotation), Is.LessThan(.1f),
+                            "Blocking input must restore the authored visual pose.");
+
+                        motor.SetInputEnabled(true);
+                        slide.Invoke(motor, new object[] { -1f });
+                        yield return new WaitForSeconds(.08f);
+                        Assert.That(Quaternion.Angle(authoredRotation, visual.localRotation), Is.GreaterThan(1f));
+                        avatar.enabled = false;
+                        Assert.That(Quaternion.Angle(authoredRotation, visual.localRotation), Is.LessThan(.1f),
+                            "Disabling the avatar must restore the authored visual pose immediately.");
+                    }
+                    finally
+                    {
+                        Object.Destroy(player);
+                        Object.Destroy(floor);
+                    }
+                    yield return null;
+                }
+            }
+            finally
+            {
+                setInstance.Invoke(null, new object[] { previousApp });
+                Object.Destroy(appObject);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator BothSelectedCharactersAnimateMovementCollisionsAndInteraction()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -160,6 +223,13 @@ namespace Aevareth.Tests.PlayMode
                         float walkDeadline = Time.realtimeSinceStartup + .6f;
                         while (Time.realtimeSinceStartup < walkDeadline) { steps.Add(renderer.sprite); yield return null; }
                         Assert.That(steps.Count, Is.GreaterThanOrEqualTo(3), characterId + " should alternate walking poses");
+                        var setRunning = typeof(PlatformerMotor).GetMethod("SetRunning", new[] { typeof(bool) });
+                        Assert.That(setRunning, Is.Not.Null, "The motor must expose running input.");
+                        setRunning.Invoke(motor, new object[] { true });
+                        yield return new WaitForSeconds(.12f);
+                        Assert.That(animator.GetFloat("WalkRate"), Is.GreaterThan(1.1f),
+                            characterId + " should animate a faster stride while running.");
+                        setRunning.Invoke(motor, new object[] { false });
                         motor.SetMove(.5f);
                         yield return new WaitForSeconds(.12f);
                         Assert.That(animator.GetFloat("WalkRate"), Is.EqualTo(.5f).Within(.1f));
@@ -371,7 +441,7 @@ namespace Aevareth.Tests.PlayMode
                         right.OnPointerUp(pointer);
                         Assert.That(panel.IsOpen, Is.True, character + " should open the chest on contact");
                         Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
-                        Assert.That(session.Progress.Coins, Is.EqualTo(90));
+                        Assert.That(session.Progress.Coins, Is.EqualTo(75));
                         Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
                         Assert.That(owner.IsModalOpen, Is.True);
                         yield return new WaitForSeconds(.8f);
@@ -380,9 +450,9 @@ namespace Aevareth.Tests.PlayMode
                             "state=" + chestState.shortNameHash + " open=" + animator.GetBool("Open") + " visible=" + chest.GetComponentInChildren<SpriteRenderer>().isVisible);
                         var panelFields = new SerializedObject(panel);
                         var rewardText = (Text)panelFields.FindProperty("_rewards").objectReferenceValue;
-                        Assert.That(rewardText.text, Does.Contain("90").And.Contain("Vital Draught"));
+                        Assert.That(rewardText.text, Does.Contain("75").And.Contain("Vital Draught"));
                         var slots = panel.transform.Find("Reward Card/Reward Slots");
-                        Assert.That(slots.Find("Coins/Amount").GetComponent<Text>().text, Is.EqualTo("+90"));
+                        Assert.That(slots.Find("Coins/Amount").GetComponent<Text>().text, Is.EqualTo("+75"));
                         Assert.That(slots.Find("Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
                         Assert.That(slots.Find("Greater Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
                         Assert.That(panel.GetComponentInChildren<CanvasGroup>(true).alpha, Is.EqualTo(1f).Within(.02f));
@@ -429,7 +499,7 @@ namespace Aevareth.Tests.PlayMode
                         course.SetActive(false); course.SetActive(true);
                         yield return null;
                         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);
-                        Assert.That(session.Progress.Coins, Is.EqualTo(90));
+                        Assert.That(session.Progress.Coins, Is.EqualTo(75));
                         Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
                     }
                     finally { Object.Destroy(course); Object.Destroy(ownerObject); }

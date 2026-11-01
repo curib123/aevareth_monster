@@ -1,15 +1,32 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 namespace Aevareth.UI
 {
-    /// <summary>Combines authored touch buttons with keyboard controls.</summary>
-    public sealed class PlatformerTouchControls : MonoBehaviour
+    /// <summary>Combines the authored gesture surface with keyboard controls.</summary>
+    public sealed class PlatformerTouchControls : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
     {
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private PlatformerMotor _motor;
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
         [SerializeField] private CanvasGroup _presentation;
+        [SerializeField] private Camera _camera;
+        [SerializeField, Min(.05f)] private float _holdSeconds = .4f;
+        [SerializeField, Min(.01f)] private float _tapStepSeconds = .16f;
+        [SerializeField, Range(.01f, .5f)] private float _swipeScreenFraction = .08f;
+        [SerializeField, Range(0f, .3f)] private float _jumpClearanceScreenFraction = .03f;
+        [SerializeField, Min(.05f)] private float _repeatTapSeconds = .35f;
+        private sealed class Gesture
+        {
+            public Vector2 Start;
+            public float Started, Direction;
+            public bool Jump, Swiped;
+        }
+        private readonly Dictionary<int, Gesture> _gestures = new Dictionary<int, Gesture>();
+        private float _stepUntil, _stepDirection, _lastTapTime = -10f, _lastTapDirection;
+        private bool _stepRunning;
         private bool _focused = true, _blocked, _waitForKeyboardRelease;
         private float _visibleAlpha;
         private bool _visibleInteractable, _visibleRaycasts;
@@ -20,6 +37,7 @@ namespace Aevareth.UI
         public void CancelHeldInput()
         {
             ClearButtons();
+            ClearGestures();
             _waitForKeyboardRelease = true;
             if (_motor != null) _motor.ClearInput();
         }
@@ -42,6 +60,7 @@ namespace Aevareth.UI
         {
             if (_jump != null) _jump.Pressed -= Jump;
             ClearButtons();
+            ClearGestures();
             if (_motor != null) _motor.SetInputEnabled(false);
             _blocked = false;
             ApplyModalState();
@@ -52,7 +71,8 @@ namespace Aevareth.UI
             _focused = focused;
             if (focused) return;
             ClearButtons();
-            if (_motor != null) _motor.SetMove(0f);
+            ClearGestures();
+            if (_motor != null) _motor.ClearInput();
         }
 
         private void Update()
@@ -62,7 +82,7 @@ namespace Aevareth.UI
             if (blocked != _blocked)
             {
                 _blocked = blocked;
-                if (blocked) ClearButtons();
+                if (blocked) { ClearButtons(); ClearGestures(); }
                 _motor.SetInputEnabled(!blocked);
                 ApplyModalState();
             }
@@ -72,7 +92,17 @@ namespace Aevareth.UI
                 keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed || keyboard.upArrowKey.isPressed);
             if (_waitForKeyboardRelease && !keyboardHeld) _waitForKeyboardRelease = false;
             bool keyboardEnabled = !_waitForKeyboardRelease && keyboard != null;
-            _motor.SetMove(ReadMove(keyboard, keyboardEnabled));
+            float touchMove = 0f;
+            bool running = _stepRunning && Time.unscaledTime < _stepUntil;
+            foreach (var gesture in _gestures.Values)
+            {
+                if (gesture.Swiped || gesture.Jump) continue;
+                touchMove += gesture.Direction;
+                if (Time.unscaledTime - gesture.Started >= _holdSeconds) running = true;
+            }
+            if (touchMove == 0f && Time.unscaledTime < _stepUntil) touchMove = _stepDirection;
+            _motor.SetMove(Mathf.Clamp(ReadMove(keyboard, keyboardEnabled) + touchMove, -1f, 1f));
+            _motor.SetRunning(running);
             if (_focused && keyboardEnabled && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
                 _motor.RequestJump();
         }
@@ -94,6 +124,62 @@ namespace Aevareth.UI
             _motor.RequestJump();
         }
         private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
+
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            if (!_focused || Blocked || _motor == null || _gestures.ContainsKey(eventData.pointerId)) return;
+            var body = _motor.Body;
+            Vector3 player = body.transform.position;
+            var collider = body.GetComponent<Collider2D>();
+            if (collider != null && collider.isActiveAndEnabled) player.y = collider.bounds.max.y;
+            player = _camera != null ? _camera.WorldToScreenPoint(player) :
+                new Vector3(Screen.width * .5f, Screen.height * .5f, 0f);
+            bool jump = eventData.position.y > player.y + Screen.height * _jumpClearanceScreenFraction;
+            _gestures.Add(eventData.pointerId, new Gesture
+            {
+                Start = eventData.position,
+                Started = Time.unscaledTime,
+                Jump = jump,
+                Direction = eventData.position.x < Screen.width * .5f ? -1f : 1f
+            });
+            _stepUntil = 0f;
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (!_focused || Blocked || _motor == null || !_gestures.TryGetValue(eventData.pointerId, out var gesture) || gesture.Swiped) return;
+            Vector2 delta = eventData.position - gesture.Start;
+            if (Mathf.Abs(delta.x) < Screen.width * _swipeScreenFraction || Mathf.Abs(delta.x) <= Mathf.Abs(delta.y)) return;
+            gesture.Swiped = true;
+            _motor.RequestSlide(delta.x);
+        }
+
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (!_gestures.TryGetValue(eventData.pointerId, out var gesture)) return;
+            _gestures.Remove(eventData.pointerId);
+            if (!_focused || Blocked || _motor == null || gesture.Swiped) return;
+            float now = Time.unscaledTime;
+            if (gesture.Jump)
+            {
+                _motor.RequestJump();
+                return;
+            }
+            if (now - gesture.Started >= _holdSeconds) return;
+            _stepDirection = gesture.Direction;
+            _stepUntil = now + _tapStepSeconds;
+            _stepRunning = gesture.Direction == _lastTapDirection && now - _lastTapTime <= _repeatTapSeconds;
+            _lastTapDirection = gesture.Direction;
+            _lastTapTime = now;
+        }
+
+        private void ClearGestures()
+        {
+            _gestures.Clear();
+            _stepUntil = 0f;
+            _stepRunning = false;
+            _lastTapTime = -10f;
+        }
 
         private void ApplyModalState()
         {

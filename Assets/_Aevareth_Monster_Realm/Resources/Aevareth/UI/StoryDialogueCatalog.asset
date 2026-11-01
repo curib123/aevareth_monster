@@ -22479,9 +22479,10 @@ MonoBehaviour:
     - Speaker: Lira
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
-      Text: Use the left and right controls to walk, and Jump to cross gaps. Conversations,
-        encounters and chests open when you reach them. Your progress saves after
-        each completed interaction.
+      Text: Tap the left or right side to walk. Hold or tap quickly to run, swipe
+        sideways to slide, and tap above your character's head to jump. Conversations,
+        encounters and chests open when you reach them. Progress saves after each
+        interaction.
   - Key: tutorial/2
     Lines:
     - Speaker: Lira

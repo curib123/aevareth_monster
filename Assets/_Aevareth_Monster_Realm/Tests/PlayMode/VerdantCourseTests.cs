@@ -221,7 +221,8 @@ namespace Aevareth.Tests.PlayMode
                 canvas.planeDistance = 1f;
                 scaler.enabled = false;
                 canvas.scaleFactor = .5f;
-                var shots = new[] { (Height: 960, X: -2.5f, Name: "960"),
+                var shots = new[] { (Height: 960, X: -22.4f, Name: "western-exploration"),
+                    (Height: 960, X: -2.5f, Name: "960"),
                     (Height: 1200, X: -2.5f, Name: "1200"), (Height: 960, X: 7f, Name: "keeper"),
                     (Height: 960, X: 11f, Name: "ranger-evidence"), (Height: 960, X: 36f, Name: "ranger-route"),
                     (Height: 960, X: 79.6f, Name: "first-road-witness"), (Height: 960, X: 102.4f, Name: "willow"),
@@ -303,41 +304,163 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator TouchControlsMoveThePlayerAcrossEveryAuthoredGap()
+        public IEnumerator PlayerWalksAcrossEveryFormerGapWithoutJumpingOrFalling()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
             Assert.That(prefab, Is.Not.Null);
             var course = Object.Instantiate(prefab);
-            var events = new GameObject("Test EventSystem").AddComponent<EventSystem>();
             try
             {
-                var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-                var platforms = course.GetComponentsInChildren<BoxCollider2D>().Where(c => !c.isTrigger).OrderBy(c => c.bounds.center.x).ToArray();
-                var buttons = course.GetComponentsInChildren<PlatformerTouchButton>();
-                var right = buttons.Single(b => b.name == "Right");
-                var jump = buttons.Single(b => b.name == "Jump");
-                var pointer = new PointerEventData(events) { pointerId = 1 };
-                var jumpPointer = new PointerEventData(events) { pointerId = 2 };
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = motor.GetComponent<Rigidbody2D>();
+                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
+                motor.SetInputEnabled(true);
+                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
+                var platforms = Enumerable.Range(1, 31)
+                    .Select(i => course.transform.Find("Platform " + i).GetComponent<BoxCollider2D>()).ToArray();
                 Physics2D.SyncTransforms();
                 for (int gap = 0; gap < platforms.Length - 1; gap++)
                 {
-                    body.position = new Vector2(platforms[gap].bounds.max.x - 1.1f, platforms[gap].bounds.max.y + .02f);
+                    float midpoint = (platforms[gap].bounds.max.x + platforms[gap + 1].bounds.min.x) * .5f;
+                    float ground = platforms[gap].bounds.max.y;
+                    motor.SetMove(0f);
+                    body.position = new Vector2(midpoint - 1.5f, ground + .02f);
                     body.linearVelocity = Vector2.zero;
                     Physics2D.SyncTransforms();
-                    for (int i = 0; i < 6; i++) yield return new WaitForFixedUpdate();
-                    right.OnPointerDown(pointer);
-                    jump.OnPointerDown(jumpPointer);
-                    yield return null;
-                    for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
-                    right.OnPointerUp(pointer);
-                    jump.OnPointerUp(jumpPointer);
-                    yield return null;
-                    for (int i = 0; i < 15; i++) yield return new WaitForFixedUpdate();
-                    Assert.That(body.position.x, Is.GreaterThan(platforms[gap + 1].bounds.min.x), "Gap " + gap);
-                    Assert.That(body.position.y, Is.EqualTo(platforms[gap + 1].bounds.max.y).Within(.1f), "Gap " + gap);
+                    for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                    motor.SetMove(1f);
+                    for (int i = 0; i < 35; i++)
+                    {
+                        yield return new WaitForFixedUpdate();
+                        Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "Gap " + gap);
+                    }
+                    Assert.That(body.position.x, Is.GreaterThan(midpoint + 1f), "Gap " + gap);
                 }
             }
-            finally { Object.Destroy(course); Object.Destroy(events.gameObject); }
+            finally { Object.Destroy(course); }
+        }
+
+        [UnityTest]
+        public IEnumerator PlayerWalksUnderWesternPlatformsWithoutJumpingOrFalling()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = motor.GetComponent<Rigidbody2D>();
+                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
+                motor.SetInputEnabled(true);
+                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
+                Physics2D.SyncTransforms();
+                float ground = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>().bounds.max.y;
+                body.position = new Vector2(-25f, ground + .02f);
+                body.linearVelocity = Vector2.zero;
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                motor.SetMove(1f);
+                for (int i = 0; i < 70; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "The western path must stay level.");
+                }
+                Assert.That(body.position.x, Is.GreaterThan(-20f), "The raised platforms must not block ground-level walking.");
+            }
+            finally { Object.Destroy(course); }
+        }
+
+        [UnityTest]
+        public IEnumerator PlayerWalksWestUnderWesternPlatformsWithoutJumpingOrFalling()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = motor.GetComponent<Rigidbody2D>();
+                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
+                motor.SetInputEnabled(true);
+                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
+                Physics2D.SyncTransforms();
+                float ground = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>().bounds.max.y;
+                body.position = new Vector2(-20f, ground + .02f);
+                body.linearVelocity = Vector2.zero;
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+                motor.SetMove(-1f);
+                for (int i = 0; i < 70; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    Assert.That(body.position.y, Is.EqualTo(ground).Within(.1f), "The western path must stay level.");
+                }
+                Assert.That(body.position.x, Is.LessThan(-25f), "The raised platforms must not block walking west.");
+            }
+            finally { Object.Destroy(course); }
+        }
+
+        [UnityTest]
+        public IEnumerator WesternPlatformDoesNotAllowAnExtraJumpFromUnderneath()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = motor.GetComponent<Rigidbody2D>();
+                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
+                motor.SetInputEnabled(true);
+                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
+                Physics2D.SyncTransforms();
+                float ground = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>().bounds.max.y;
+                body.position = new Vector2(-22.4f, ground + .25f);
+                body.linearVelocity = Vector2.down;
+                Physics2D.SyncTransforms();
+                motor.RequestJump();
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.y, Is.LessThanOrEqualTo(.05f), "An overlapping ledge must not grant an airborne jump.");
+            }
+            finally { Object.Destroy(course); }
+        }
+
+        [UnityTest]
+        public IEnumerator PlayerCanJumpOntoTheWesternUpperPlatform()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
+            var course = Object.Instantiate(prefab);
+            try
+            {
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = motor.GetComponent<Rigidbody2D>();
+                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
+                motor.SetInputEnabled(true);
+                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
+                Physics2D.SyncTransforms();
+                float ground = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>().bounds.max.y;
+                var platform = course.transform.Find("Optional Elevated Walks/Upper Rise").GetComponent<BoxCollider2D>();
+                float surface = platform.bounds.max.y;
+                body.position = new Vector2(-22.4f, ground + .02f);
+                body.linearVelocity = Vector2.zero;
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
+                motor.RequestJump();
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.y, Is.GreaterThan(0f), "Jumping from the main path must still work.");
+                bool landed = false;
+                for (int i = 0; i < 100; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    if (Mathf.Abs(body.position.y - surface) < .08f && Mathf.Abs(body.linearVelocity.y) < .1f)
+                    {
+                        landed = true;
+                        break;
+                    }
+                }
+                Assert.That(landed, Is.True, "The upper platform must be reachable and support a landing.");
+            }
+            finally { Object.Destroy(course); }
         }
     }
 }

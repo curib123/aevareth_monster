@@ -23,6 +23,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(safe.GetComponent<AevarethSafeArea>(), Is.Not.Null);
             Assert.That(overlay.GetComponent<AevarethSafeArea>(), Is.Not.Null);
             Assert.That(safe.GetComponent<CanvasGroup>(), Is.Not.Null);
+            var surface = safe.Find("Gesture Surface");
+            Assert.That(surface, Is.Not.Null);
+            Assert.That(surface.GetSiblingIndex(), Is.EqualTo(0));
+            Assert.That(surface.GetComponent<Image>().raycastTarget, Is.True);
+            Assert.That(surface.GetComponent<Image>().color.a, Is.Zero);
 
             var view = new SerializedObject(prefab.GetComponent<PlatformerAdventureView>());
             var pause = view.FindProperty("_pauseButton").objectReferenceValue as Button;
@@ -69,6 +74,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var control = safe.Find(name);
                 Assert.That(control, Is.Not.Null, name);
+                Assert.That(control.gameObject.activeSelf, Is.False, name + " is replaced by the invisible gesture surface.");
                 Assert.That(control.GetComponent<PlatformerTouchButton>(), Is.Not.Null, name);
                 Assert.That(control.GetComponentsInChildren<Text>(true), Is.Empty, name);
                 Assert.That(control.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, name);
@@ -143,6 +149,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue, Is.Not.Null);
             var fields = new SerializedObject(controls);
             Assert.That(fields.FindProperty("_motor").objectReferenceValue, Is.EqualTo(motor));
+            Assert.That(fields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow.GetComponent<Camera>()));
             Assert.That(fields.FindProperty("_presentation").objectReferenceValue, Is.EqualTo(controls.GetComponent<CanvasGroup>()));
             Assert.That(controls.GetComponent<CanvasGroup>(), Is.Not.Null);
             foreach (string field in new[] { "_left", "_right", "_jump" })

@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
                 Set(parallax, "_camera", camera);
                 Invoke(parallax, "OnEnable");
                 foreach (var position in new[] { new Vector2(0f, 0f), new Vector2(40f, 3f), new Vector2(120f, 0f),
-                             new Vector2(220f, 3f), new Vector2(278f, 0f), new Vector2(-3f, 3f) })
+                             new Vector2(220f, 3f), new Vector2(278f, 0f), new Vector2(-3f, 3f), new Vector2(-27f, 0f) })
                 {
                     float x = position.x;
                     camera.position = new Vector3(x, position.y, camera.position.z);
