@@ -12486,7 +12486,7 @@ MonoBehaviour:
 
     Press Continue to follow the story. Talk opens an optional
     conversation; Open claims a chest. Open the quest panel for Journal clues, Side
-    quests and guided Visits. Wild encounters enter battle automatically. Progress
+    quests and guided Visits. Acknowledge a wild encounter to start battle. Progress
     saves after completed interactions.
 
 
@@ -12506,7 +12506,7 @@ MonoBehaviour:
 
     IN BATTLE
 
-    Use four equipped skills,
+    Use up to four equipped skills,
     with finite uses. Accepted items and Prism attempts take one turn. Every Prism
     can capture a legal wild monster; its shown chance accounts for health, element
     and rarity. Cancelling the item picker spends nothing.

@@ -43,20 +43,11 @@ namespace Aevareth.Editor
                     Set(node,"_gildedFace",node.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Gilded Realm Medallion"));
                     var locked=Read<GameObject>(node,"_gildedLock");if(locked!=null)AdventureUiBuilder.Place((RectTransform)locked.transform,0,0,70,70);
                 }
-                UpgradeMapDialogs(canvas);EditorSceneManager.SaveScene(scene);
+                EditorSceneManager.SaveScene(scene);
                 scene=EditorSceneManager.OpenScene(Root+"/Scenes/Battle/Battle.unity");canvas=SceneCanvas();UpgradeBattle(canvas);EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();RenderGameplayStates();
             }
             finally{RestoreScenes(previous);}
-        }
-        private static void UpgradeMapDialogs(Canvas canvas)
-        {
-            var owner=canvas.GetComponent<WorldMapScreen>();var modal=Read<GameObject>(owner,"_modalRoot");if(modal==null)return;
-            foreach(var image in modal.GetComponentsInChildren<Image>(true).Where(i=>i!=null&&(i.name=="Map Modal Panel"||i.name=="Map Modal Card")).ToArray())GildedArtBuilder.StyleSurface(image);
-            foreach(var text in modal.GetComponentsInChildren<Text>(true))GildedArtBuilder.Format(text,text.fontSize,text.name.Contains("Title"));
-            foreach(var b in modal.GetComponentsInChildren<Button>(true))GildedArtBuilder.Primary(b,b.GetComponentInChildren<Text>(true)?.text??"Continue");
-            // WorldMapLayout still owns placement; this group retains the shared Gilded skin.
-            Layout(modal.transform,(RectTransform)modal.transform,false);
         }
         private static void UpgradeBattle(Canvas canvas)
         {

@@ -312,6 +312,69 @@ namespace Aevareth.Editor
             PrefabUtility.RecordPrefabInstancePropertyModifications(course);
         }
 
+        [MenuItem("Tools/Aevareth/Project/Remove Legacy Encounter Overlay")]
+        public static void RemoveLegacyEncounterOverlay()
+        {
+            RequireIdleCleanScenes();
+            const string settingsPath = "Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab";
+            var settings = PrefabUtility.LoadPrefabContents(settingsPath);
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            try
+            {
+                var help = settings.GetComponentsInChildren<Text>(true).Single(t => t.name == "Actual Journey Help");
+                string oldWild = "Wild encounters enter battle automatically.";
+                string newWild = "Acknowledge a wild encounter to start battle.";
+                string oldSkills = "Use four equipped skills, with finite uses.";
+                string newSkills = "Use up to four equipped skills, with finite uses.";
+                if (!(help.text.Contains(oldWild) || help.text.Contains(newWild)) ||
+                    !(help.text.Contains(oldSkills) || help.text.Contains(newSkills)))
+                    throw new InvalidOperationException("The authored help text differs from the expected version.");
+                if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+                var roots = scene.GetRootGameObjects();
+                var owner = roots.SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var shared = new SerializedObject(owner).FindProperty("_storyDialogue").objectReferenceValue as StoryDialogueView;
+                var overlays = roots.SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Where(t => t.name == "Encounter Overlay").ToArray();
+                if (shared == null || overlays.Length != 1 || shared.transform.IsChildOf(overlays[0]) ||
+                    overlays[0].Find("Map Modal Portrait") == null || overlays[0].Find("DialogueBackButton") == null ||
+                    !overlays[0].GetComponentsInChildren<Button>(true).Any(b => b.name == "MapBattleButton"))
+                    throw new InvalidOperationException("The existing encounter overlay or shared dialogue does not match the expected scene.");
+                var overlay = overlays[0];
+                foreach (var component in roots.SelectMany(r => r.GetComponentsInChildren<Component>(true)))
+                {
+                    if (component == null || component.transform.IsChildOf(overlay)) continue;
+                    var property = new SerializedObject(component).GetIterator();
+                    while (property.Next(true))
+                    {
+                        if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
+                        var target = property.objectReferenceValue;
+                        var targetTransform = target is GameObject targetObject ? targetObject.transform : (target as Component)?.transform;
+                        if (component is Transform && component.transform == overlay.parent && targetTransform == overlay &&
+                            property.propertyPath.StartsWith("m_Children.Array.data[", StringComparison.Ordinal)) continue;
+                        if (targetTransform != null && targetTransform.IsChildOf(overlay))
+                            throw new InvalidOperationException(component.name + " still references the legacy encounter overlay via " + property.propertyPath);
+                    }
+                }
+                Undo.DestroyObjectImmediate(overlay.gameObject);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The World Map scene could not be saved.");
+                string updated = help.text.Replace(oldWild, newWild).Replace(oldSkills, newSkills);
+                if (updated != help.text)
+                {
+                    help.text = updated;
+                    if (PrefabUtility.SaveAsPrefabAsset(settings, settingsPath) == null)
+                        throw new InvalidOperationException("The existing settings prefab could not be saved.");
+                }
+                Debug.Log("Removed the legacy encounter overlay and refreshed existing help text.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(settings);
+                if (opened && scene.IsValid() && scene.isLoaded && SceneManager.sceneCount > 1)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         [MenuItem("Tools/Aevareth/Place Inactive Verdant Course")]
         public static void PlaceCourse()
         {

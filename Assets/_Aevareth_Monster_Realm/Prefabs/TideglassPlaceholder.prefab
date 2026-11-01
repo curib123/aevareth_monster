@@ -139,10 +139,6 @@ MonoBehaviour:
   _codexButton: {fileID: 0}
   _pauseRoot: {fileID: 0}
   _objectivePanel: {fileID: 0}
-  _feedbackRoot: {fileID: 0}
-  _feedbackLabel: {fileID: 0}
-  _rewardPanel: {fileID: 0}
-  _feedbackSeconds: 5
 --- !u!1 &2874847697841252902
 GameObject:
   m_ObjectHideFlags: 0

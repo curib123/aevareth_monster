@@ -137,12 +137,13 @@ namespace Aevareth.Tests.PlayMode
             var ownerObject = new GameObject("Adventure owner");
             ownerObject.SetActive(false);
             var owner = ownerObject.AddComponent<WorldMapScreen>();
-            var modal = new GameObject("Dialogue", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(Image), typeof(Button));
+            var modal = Object.Instantiate(Resources.Load<GameObject>("Aevareth/UI/StoryDialogue"));
+            var dialogue = modal.GetComponent<StoryDialogueView>();
             var modalCanvas = modal.GetComponent<Canvas>();
             modalCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             modalCanvas.sortingOrder = 10;
             modal.SetActive(false);
-            Set(owner, "_modalRoot", modal);
+            Set(owner, "_storyDialogue", dialogue);
             course.GetComponent<PlatformerAdventureView>().Bind(owner);
             var surface = course.transform.Find("Platformer HUD/Safe Controls/Gesture Surface");
             Assert.That(surface, Is.Not.Null);
@@ -157,14 +158,14 @@ namespace Aevareth.Tests.PlayMode
                 events.RaycastAll(new PointerEventData(events) { position = position }, hits);
                 Assert.That(hits[0].gameObject, Is.EqualTo(surface.gameObject));
 
-                modal.SetActive(true);
+                dialogue.Open(new[] { new DialogueLine { Speaker = "Traveler", Text = "Hello." } }, null);
                 yield return null;
                 Canvas.ForceUpdateCanvases();
                 hits.Clear();
                 events.RaycastAll(new PointerEventData(events) { position = position }, hits);
-                Assert.That(hits[0].gameObject, Is.EqualTo(modal), "The dialogue must receive touches while it is open.");
+                Assert.That(hits[0].gameObject.GetComponentInParent<StoryDialogueView>(), Is.EqualTo(dialogue), "The dialogue must receive touches while it is open.");
 
-                modal.SetActive(false);
+                dialogue.Close();
                 yield return null;
                 hits.Clear();
                 events.RaycastAll(new PointerEventData(events) { position = position }, hits);
@@ -183,9 +184,9 @@ namespace Aevareth.Tests.PlayMode
             var ownerObject = new GameObject("Adventure owner");
             ownerObject.SetActive(false);
             var owner = ownerObject.AddComponent<WorldMapScreen>();
-            var modal = new GameObject("Dialogue");
-            modal.SetActive(false);
-            Set(owner, "_modalRoot", modal);
+            var modal = Object.Instantiate(Resources.Load<GameObject>("Aevareth/UI/StoryDialogue"));
+            var dialogue = modal.GetComponent<StoryDialogueView>();
+            Set(owner, "_storyDialogue", dialogue);
             var player = new GameObject("Player");
             player.AddComponent<BoxCollider2D>();
             var body = player.AddComponent<Rigidbody2D>();
@@ -208,11 +209,11 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
-                modal.SetActive(true);
+                dialogue.Open(new[] { new DialogueLine { Speaker = "Traveler", Text = "Hello." } }, null);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
-                modal.SetActive(false);
+                dialogue.Close();
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));

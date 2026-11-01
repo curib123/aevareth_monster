@@ -77,6 +77,22 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SavedWorldSceneUsesTheSharedDialogueWithoutTheLegacyEncounterOverlay()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var owner = roots.SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var dialogue = new SerializedObject(owner).FindProperty("_storyDialogue").objectReferenceValue as StoryDialogueView;
+                Assert.That(dialogue, Is.Not.Null, "The saved map must bind its existing conversation panel.");
+                Assert.That(roots.SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                    .Where(item => item.name == "Encounter Overlay"), Is.Empty);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void AtlasAvailabilityRequiresAnAuthoredSavedCheckpoint()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");

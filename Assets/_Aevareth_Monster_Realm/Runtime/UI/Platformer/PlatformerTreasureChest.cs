@@ -6,7 +6,6 @@ namespace Aevareth.UI
     public sealed class PlatformerTreasureChest : MonoBehaviour
     {
         [SerializeField] private Animator _animator;
-        [SerializeField] private PlatformerRewardPanel _rewardPanel;
         private WorldMapScreen _owner;
         private string _worldId, _locationId;
         private static readonly int Open = Animator.StringToHash("Open");
@@ -29,15 +28,15 @@ namespace Aevareth.UI
 
         internal bool TryOpen()
         {
-            if (_owner == null || !_owner.TryCollectPlatformerTreasureWithAmounts(_locationId, out bool collected,
-                    out string title, out string rewards, out var amounts))
+            if (_owner == null || !_owner.TryCollectPlatformerTreasure(_locationId, out bool collected,
+                    out string title, out string rewards))
                 return false;
             if (_animator != null)
             {
                 _animator.SetBool(Open, true);
                 if (!collected) _animator.Play("Opened", 0, 0f);
             }
-            if (collected && _rewardPanel != null) _rewardPanel.Show(title, rewards, amounts);
+            if (collected) _owner.ShowPlatformerTreasureDialogue(title, rewards);
             return true;
         }
     }

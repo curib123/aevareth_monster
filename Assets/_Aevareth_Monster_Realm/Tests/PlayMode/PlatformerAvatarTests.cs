@@ -21,99 +21,6 @@ namespace Aevareth.Tests.PlayMode
     {
 #if UNITY_EDITOR
         [UnityTest]
-        public IEnumerator RewardSlotsShowOnlyGrantedAmountsAndResetWhenReopened()
-        {
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var panel = Object.Instantiate(course.GetComponentInChildren<PlatformerRewardPanel>(true));
-            try
-            {
-                var slots = panel.transform.Find("Reward Card/Reward Slots");
-                Assert.That(slots, Is.Not.Null);
-                var coins = slots.Find("Coins");
-                var vital = slots.Find("Vital Draught");
-                var greater = slots.Find("Greater Vital Draught");
-                panel.Show("Cache", "+90 coins\nVital Draught ×1\nGreater Vital Draught ×1", new PlatformerRewardAmounts(90, 1, 1));
-                Assert.That(coins.gameObject.activeSelf && vital.gameObject.activeSelf && greater.gameObject.activeSelf, Is.True);
-                Assert.That(coins.Find("Amount").GetComponent<Text>().text, Is.EqualTo("+90"));
-                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
-                Assert.That(greater.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
-                panel.Close();
-                panel.Show("Partial", "Vital Draught ×2", new PlatformerRewardAmounts(0, 2, 0));
-                Assert.That(coins.gameObject.activeSelf, Is.False);
-                Assert.That(vital.gameObject.activeSelf, Is.True);
-                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("×2"));
-                Assert.That(greater.gameObject.activeSelf, Is.False);
-                panel.Show("Custom", "", new PlatformerRewardAmounts(5,
-                    new PlatformerRewardItem(ItemIds.EmpowerTonic, 2),
-                    new PlatformerRewardItem(ItemIds.Prism(MapElement.Grass), 3)));
-                var catalog = CommerceCatalog.Load();
-                Assert.That(vital.Find("Icon").GetComponent<Image>().sprite, Is.SameAs(catalog.FindItem(ItemIds.EmpowerTonic).Icon));
-                Assert.That(greater.Find("Icon").GetComponent<Image>().sprite, Is.SameAs(catalog.FindItem(ItemIds.Prism(MapElement.Grass)).Icon));
-                Assert.That(vital.Find("Amount").GetComponent<Text>().text, Is.EqualTo("\u00d72"));
-                Assert.That(greater.Find("Amount").GetComponent<Text>().text, Is.EqualTo("\u00d73"));
-                panel.Show("Empty", "Treasure collected.", default);
-                Assert.That(vital.gameObject.activeSelf, Is.False);
-                Assert.That(panel.transform.Find("Reward Card/Rewards").gameObject.activeSelf, Is.False);
-            }
-            finally { Object.Destroy(panel.gameObject); }
-            yield return null;
-        }
-
-        [UnityTest]
-        public IEnumerator AuthoredRewardPanelRestartsItsAppearanceWhenShownAgain()
-        {
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var panel = Object.Instantiate(course.GetComponentInChildren<PlatformerRewardPanel>(true));
-            var fields = new SerializedObject(panel);
-            var animator = (Animator)fields.FindProperty("_cardAnimator").objectReferenceValue;
-            var opacity = animator.GetComponent<CanvasGroup>();
-            var card = (RectTransform)animator.transform;
-            var missingStates = new List<string>();
-            Application.LogCallback capture = (message, trace, type) =>
-            {
-                if (message.Contains("Animator.GotoState") || message.Contains("State could not be found"))
-                    missingStates.Add(message);
-            };
-            Application.logMessageReceived += capture;
-            try
-            {
-                panel.Show("First reward", "90 coins");
-                yield return null;
-                animator.Update(.8f);
-                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RewardAppear"), Is.True);
-                Assert.That(opacity.alpha, Is.EqualTo(1f).Within(.02f));
-                Assert.That(card.localScale.x, Is.EqualTo(1f).Within(.02f));
-
-                // Rebinding an already-open panel must restart its authored appearance,
-                // rather than relying on default-state playback during activation.
-                panel.Show("Second reward", "Vital Draught");
-                animator.Update(0f);
-                Assert.That(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.LessThan(.05f));
-                Assert.That(opacity.alpha, Is.EqualTo(0f).Within(.001f));
-                Assert.That(card.localScale.x, Is.EqualTo(.75f).Within(.001f));
-                Assert.That(((Text)fields.FindProperty("_title").objectReferenceValue).text, Is.EqualTo("Second reward"));
-                Assert.That(((Text)fields.FindProperty("_rewards").objectReferenceValue).text, Is.EqualTo("Vital Draught"));
-                animator.Update(.8f);
-                Assert.That(opacity.alpha, Is.EqualTo(1f).Within(.02f));
-                Assert.That(card.localScale.x, Is.EqualTo(1f).Within(.02f));
-
-                panel.Close();
-                Assert.That(panel.IsOpen, Is.False);
-                panel.Show("Third reward", "Greater Vital Draught");
-                animator.Update(0f);
-                Assert.That(opacity.alpha, Is.EqualTo(0f).Within(.001f));
-                Assert.That(missingStates, Is.Empty, "Every Show must play a state from the saved controller.");
-            }
-            finally
-            {
-                Application.logMessageReceived -= capture;
-                Object.Destroy(panel.gameObject);
-            }
-            yield return null;
-        }
-
-        [UnityTest]
         public IEnumerator BothCharactersLeanDuringSlidesAndRestoreTheirAuthoredPose()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -431,71 +338,21 @@ namespace Aevareth.Tests.PlayMode
                         var animator = chest.GetComponentInChildren<Animator>();
                         var camera = course.GetComponentInChildren<PlatformerCamera>(true).GetComponent<Camera>();
                         CaptureCourse(camera, avatar.transform, character, "chest-closed");
-                        var panel = course.GetComponentInChildren<PlatformerRewardPanel>(true);
                         var controls = course.GetComponentInChildren<PlatformerTouchControls>(true);
                         var right = (PlatformerTouchButton)typeof(PlatformerTouchControls).GetField("_right", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controls);
                         var pointer = new PointerEventData(events) { pointerId = 41 };
                         right.OnPointerDown(pointer);
                         float until = Time.realtimeSinceStartup + 3f;
-                        while (!panel.IsOpen && Time.realtimeSinceStartup < until) yield return null;
+                        while (!session.Progress.HasCompleted(map.Id, "treasure-hollow") && Time.realtimeSinceStartup < until) yield return null;
                         right.OnPointerUp(pointer);
-                        Assert.That(panel.IsOpen, Is.True, character + " should open the chest on contact");
+                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True, character + " should open the chest on contact");
                         Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
                         Assert.That(session.Progress.Coins, Is.EqualTo(75));
                         Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
-                        Assert.That(owner.IsModalOpen, Is.True);
                         yield return new WaitForSeconds(.8f);
                         var chestState = animator.GetCurrentAnimatorStateInfo(0);
                         Assert.That(chestState.IsName("Opened"), Is.True,
                             "state=" + chestState.shortNameHash + " open=" + animator.GetBool("Open") + " visible=" + chest.GetComponentInChildren<SpriteRenderer>().isVisible);
-                        var panelFields = new SerializedObject(panel);
-                        var rewardText = (Text)panelFields.FindProperty("_rewards").objectReferenceValue;
-                        Assert.That(rewardText.text, Does.Contain("75").And.Contain("Vital Draught"));
-                        var slots = panel.transform.Find("Reward Card/Reward Slots");
-                        Assert.That(slots.Find("Coins/Amount").GetComponent<Text>().text, Is.EqualTo("+75"));
-                        Assert.That(slots.Find("Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
-                        Assert.That(slots.Find("Greater Vital Draught/Amount").GetComponent<Text>().text, Is.EqualTo("×1"));
-                        Assert.That(panel.GetComponentInChildren<CanvasGroup>(true).alpha, Is.EqualTo(1f).Within(.02f));
-                        Canvas.ForceUpdateCanvases();
-                        Assert.That(((RectTransform)panel.transform).rect.width, Is.GreaterThan(0f));
-                        Assert.That(((RectTransform)panel.transform).rect.height, Is.GreaterThan(0f));
-                        Assert.That(controls.GetComponent<CanvasGroup>().alpha, Is.Zero);
-                        var continueButton = (Button)panelFields.FindProperty("_continue").objectReferenceValue;
-                        var buttonRect = (RectTransform)continueButton.transform;
-                        var buttonPosition = RectTransformUtility.WorldToScreenPoint(null, buttonRect.TransformPoint(buttonRect.rect.center));
-                        var hits = new List<RaycastResult>();
-                        var click = new PointerEventData(events) { position = buttonPosition, button = PointerEventData.InputButton.Left };
-                        events.RaycastAll(click, hits);
-                        Assert.That(hits.Count, Is.GreaterThan(0));
-                        Assert.That(hits[0].gameObject, Is.EqualTo(continueButton.gameObject), "The reward button must receive touches while controls are hidden.");
-                        string directory = System.Environment.GetEnvironmentVariable("AEVARETH_PLATFORMER_CAPTURE_DIR");
-                        if (!string.IsNullOrWhiteSpace(directory))
-                        {
-                            var canvas = panel.GetComponentInParent<Canvas>();
-                            var mode = canvas.renderMode; var canvasCamera = canvas.worldCamera; float distance = canvas.planeDistance;
-                            var canvasRect = (RectTransform)canvas.transform;
-                            var position = canvasRect.position; var rotation = canvasRect.rotation; var scale = canvasRect.localScale; var size = canvasRect.sizeDelta;
-                            try
-                            {
-                                canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = camera;
-                                canvasRect.sizeDelta = new Vector2(1080f, 1920f);
-                                canvasRect.localScale = Vector3.one * (camera.orthographicSize * 2f / 1920f);
-                                canvasRect.rotation = camera.transform.rotation;
-                                yield return null;
-                                camera.aspect = 9f / 16f; camera.GetComponent<PlatformerCamera>().SnapToTarget();
-                                canvasRect.position = camera.transform.position + camera.transform.forward * 2f;
-                                RenderCamera(camera, directory, character + "-reward-panel");
-                            }
-                            finally
-                            {
-                                canvas.renderMode = mode; canvas.worldCamera = canvasCamera; canvas.planeDistance = distance;
-                                canvasRect.position = position; canvasRect.rotation = rotation; canvasRect.localScale = scale; canvasRect.sizeDelta = size;
-                            }
-                        }
-                        ExecuteEvents.Execute(hits[0].gameObject, click, ExecuteEvents.pointerClickHandler);
-                        yield return null;
-                        Assert.That(panel.IsOpen, Is.False);
-                        Assert.That(owner.IsModalOpen, Is.False);
                         course.SetActive(false); course.SetActive(true);
                         yield return null;
                         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);

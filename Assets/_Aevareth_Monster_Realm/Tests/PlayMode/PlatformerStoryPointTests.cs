@@ -144,11 +144,6 @@ namespace Aevareth.Tests.PlayMode
             var viewObject = new GameObject("Platformer view");
             viewObject.SetActive(false);
             var view = viewObject.AddComponent<PlatformerAdventureView>();
-            var notice = new GameObject("Notice", typeof(RectTransform), typeof(Text));
-            notice.transform.SetParent(viewObject.transform, false);
-            notice.SetActive(false);
-            Set(view, "_feedbackRoot", notice);
-            Set(view, "_feedbackLabel", notice.GetComponent<Text>());
             Set(view, "_owner", owner);
             viewObject.SetActive(true);
             var checkpoint = new GameObject("Checkpoint").transform;
@@ -199,8 +194,6 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
                 Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("entry"));
                 Assert.That(session.Progress.Coins, Is.EqualTo(coins));
-                Assert.That(notice.activeSelf, Is.True);
-                Assert.That(notice.GetComponent<Text>().text, Is.Not.Empty);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.That(right.IsPressed, Is.False, "A touch held through the gate must not keep moving the player.");

@@ -225,14 +225,9 @@ namespace Aevareth.UI
 
         /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
         public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
-            => TryCollectPlatformerTreasureWithAmounts(locationId, out collected, out title, out rewards, out _);
-
-        internal bool TryCollectPlatformerTreasureWithAmounts(string locationId, out bool collected, out string title,
-            out string rewards, out PlatformerRewardAmounts amounts)
         {
             collected = false;
             title = rewards = string.Empty;
-            amounts = default;
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
@@ -250,7 +245,6 @@ namespace Aevareth.UI
             if (!collected) return true;
             var after = _session.Progress;
             var catalog = CommerceCatalog.Load();
-            var earned = new List<PlatformerRewardItem>();
             var lines = new List<string>();
             int coinDelta = Math.Max(0, after.Coins - coins);
             if (coinDelta > 0) lines.Add("+" + coinDelta + " coins");
@@ -260,13 +254,15 @@ namespace Aevareth.UI
                 if (grant == null) continue;
                 int count = Math.Max(0, after.GetItemCount(grant.ItemId) - previous[i]);
                 if (count <= 0) continue;
-                earned.Add(new PlatformerRewardItem(grant.ItemId, count));
                 lines.Add((catalog?.FindItem(grant.ItemId)?.DisplayName ?? grant.ItemId) + " \u00d7" + count);
             }
-            amounts = new PlatformerRewardAmounts(coinDelta, earned.Count > 0 ? earned[0] : default,
-                earned.Count > 1 ? earned[1] : default);
             rewards = lines.Count > 0 ? string.Join("\n", lines) : "Treasure collected.";
             return true;
+        }
+
+        internal void ShowPlatformerTreasureDialogue(string title, string rewards)
+        {
+            QueuePlatformerNotice(title, rewards);
         }
 
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>

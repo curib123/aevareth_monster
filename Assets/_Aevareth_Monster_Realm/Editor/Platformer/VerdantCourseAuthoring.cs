@@ -183,7 +183,6 @@ namespace Aevareth.Editor
                 CreateControls(course.transform, motor, buttonArt);
                 ConfigureRespawnControls(course);
                 CreateStoryPoints(course, body, ground);
-                CreateFeedback(course);
                 CreateNavigation(course);
                 CreateMidgroundParallax(course);
                 course.SetActive(true);
@@ -249,28 +248,6 @@ namespace Aevareth.Editor
                 view.ApplyModifiedPropertiesWithoutUndo();
                 if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
                     throw new InvalidOperationException("The course checkpoints could not be saved.");
-            }
-            finally { PrefabUtility.UnloadPrefabContents(course); }
-        }
-
-        [MenuItem("Tools/Aevareth/Add Verdant Feedback Notice")]
-        public static void AddFeedback()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Exit Play Mode before authoring feedback.");
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-                if (SceneManager.GetSceneAt(i).isDirty)
-                    throw new InvalidOperationException("Preserve unsaved scenes before authoring feedback.");
-            var course = PrefabUtility.LoadPrefabContents(Output);
-            try
-            {
-                var view = course.GetComponent<PlatformerAdventureView>();
-                if (view == null || new SerializedObject(view).FindProperty("_feedbackRoot").objectReferenceValue != null ||
-                    course.transform.Find("Platformer HUD/Safe Controls/Feedback Notice") != null)
-                    throw new InvalidOperationException("The course is missing its view or already has feedback; edit it in the Inspector.");
-                CreateFeedback(course);
-                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
-                    throw new InvalidOperationException("The course feedback could not be saved.");
             }
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
@@ -1042,8 +1019,6 @@ namespace Aevareth.Editor
             fields.FindProperty("_worldsButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerWorldsButton", "Worlds", 0f);
             fields.FindProperty("_journalButton").objectReferenceValue = NavigationButton(parent, artwork, "PlatformerJournalButton", "Journal", 310f);
             fields.ApplyModifiedPropertiesWithoutUndo();
-            var notice = parent.Find("Feedback Notice") as RectTransform;
-            if (notice != null) notice.anchoredPosition = new Vector2(0f, -180f);
         }
 
         private static Button NavigationButton(Transform parent, Sprite artwork, string name, string label, float x)
@@ -1173,8 +1148,6 @@ namespace Aevareth.Editor
             fields.FindProperty("_objectivePanel").objectReferenceValue = objectivePanel;
             fields.ApplyModifiedPropertiesWithoutUndo();
 
-            var feedback = safe.Find("Feedback Notice") as RectTransform;
-            if (feedback != null) feedback.anchoredPosition = new Vector2(0f, -260f);
         }
 
         [MenuItem("Tools/Aevareth/Refine Wayfarer Course HUD")]
@@ -1316,43 +1289,6 @@ namespace Aevareth.Editor
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-        }
-
-        private static void CreateFeedback(GameObject course)
-        {
-            var parent = course.transform.Find("Platformer HUD/Safe Controls");
-            var view = course.GetComponent<PlatformerAdventureView>();
-            if (parent == null || view == null) throw new InvalidOperationException("The course HUD or view is missing.");
-            var notice = new GameObject("Feedback Notice", typeof(RectTransform), typeof(Image));
-            notice.layer = 5;
-            notice.transform.SetParent(parent, false);
-            var rect = (RectTransform)notice.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1f);
-            rect.anchoredPosition = new Vector2(0f, -70f);
-            rect.sizeDelta = new Vector2(920f, 180f);
-            var image = notice.GetComponent<Image>();
-            image.sprite = Required<Sprite>("Art/UI/Generated/Panels/toast.png");
-            image.type = Image.Type.Sliced;
-            image.raycastTarget = false;
-            var labelObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
-            labelObject.layer = 5;
-            labelObject.transform.SetParent(notice.transform, false);
-            var labelRect = (RectTransform)labelObject.transform;
-            labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one;
-            labelRect.offsetMin = new Vector2(55f, 25f); labelRect.offsetMax = new Vector2(-55f, -25f);
-            var label = labelObject.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.fontSize = 34;
-            label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = 24; label.resizeTextMaxSize = 34;
-            label.alignment = TextAnchor.MiddleCenter;
-            label.color = new Color(.98f, .88f, .68f);
-            label.raycastTarget = false;
-            notice.SetActive(false);
-            var fields = new SerializedObject(view);
-            fields.FindProperty("_feedbackRoot").objectReferenceValue = notice;
-            fields.FindProperty("_feedbackLabel").objectReferenceValue = label;
-            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void CreateStoryPoints(GameObject course, Rigidbody2D body, float ground)

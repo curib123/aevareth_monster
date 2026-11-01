@@ -7,6 +7,16 @@ course presenter binds to the current World Map owner after loading. Course
 scenes own their presentation; they do not create their fixed screen trees at
 runtime.
 
+The World Map's authored `StoryDialogueView` presents platformer conversations,
+encounter introductions, chest rewards and course notices. A wild encounter
+shows the encountered monster's front sprite at its current level; acknowledging
+the dialogue starts the existing battle transition. Trainer and guardian prompts
+also use the shared panel, following any authored trainer conversation. Cancelling
+an encounter leaves its activity unresolved, and unavailable battles can be
+retried from the dialogue. A companion that cannot battle can return Home to
+recover. Chest rewards remain committed by the existing session before their
+dialogue is shown, so dismissing or revisiting the notice cannot grant them again.
+
 Verdant Reach's scene contains the existing course prefab instance, its
 scene-authored story presentation and atmosphere. Tideglass Coast has an
 independent placeholder scene that supports only its arrival checkpoint and

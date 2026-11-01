@@ -219,7 +219,8 @@ namespace Aevareth.Tests.PlayMode
             MoveFixtureToNode(grass, guardian);
             yield return ReloadExploration();
             yield return ReachCourseLocation(guardian);
-            if(AppRoot.Instance.World.Encounter?.Node.Trigger!=NodeTrigger.Wild)yield return Click(FindButton("MapBattleButton"));
+            yield return FinishTrainerIntroductionIfPresent();
+            yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(veteranLevel));
             Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(guardian.Level));
@@ -269,8 +270,7 @@ namespace Aevareth.Tests.PlayMode
             body.position += new Vector2(.35f, 0f);
             body.linearVelocity = Vector2.zero;
             float expectedX = body.position.x;
-            if (AppRoot.Instance.World.Encounter?.Node.Trigger != NodeTrigger.Wild)
-                yield return Click(FindButton("MapBattleButton"));
+            yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
@@ -305,7 +305,7 @@ namespace Aevareth.Tests.PlayMode
             seen.Add(encountered);
             Assert.That(seen.Count, Is.InRange(1, 5), "Field sightings and encounters discover the local pool without capturing it.");
             Assert.That(new WorldSession(WorldPath).Progress.SeenMonsterIds, Is.EquivalentTo(seen));
-            if(AppRoot.Instance.World.Encounter?.Node.Trigger!=NodeTrigger.Wild)yield return Click(FindButton("MapBattleButton"));
+            yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
             Assert.That(new WorldSession(WorldPath).Progress.HasSeenMonster(encountered), Is.True);
             Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
@@ -393,12 +393,12 @@ namespace Aevareth.Tests.PlayMode
             yield return ReachCourseLocation(brook);
             Assert.That(root.World.Progress.HasCompleted(map.Id, brook.Id), Is.True);
             yield return ReachCourseLocation(wild);
-            Assert.That(CurrentMapScreen().IsModalOpen, Is.False, "A valid wild encounter transitions directly from the course.");
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.True, "The wild encounter uses the shared dialogue before battle.");
             Assert.That(root.World.Encounter.Map, Is.SameAs(map));
             Assert.That(map.EncounterPool, Does.Contain(root.World.Encounter.Enemy));
             Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);
             EncounterContext encounter = root.World.Encounter;
-            if(AppRoot.Instance.World.Encounter?.Node.Trigger!=NodeTrigger.Wild)yield return Click(FindButton("MapBattleButton"));
+            yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
             Assert.That(CurrentBattleScreen().State, Is.Not.Null);
             Assert.That(root.World.Encounter, Is.SameAs(encounter),
@@ -888,7 +888,8 @@ namespace Aevareth.Tests.PlayMode
             yield return ReloadExploration();
             yield return ReachCourseLocation(boss);
             Assert.That(AppRoot.Instance.World.Encounter.IsTrainer, Is.True);
-            if(AppRoot.Instance.World.Encounter?.Node.Trigger!=NodeTrigger.Wild)yield return Click(FindButton("MapBattleButton"));
+            yield return FinishTrainerIntroductionIfPresent();
+            yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
             BattleState state = CurrentBattleScreen().State;
             Assert.That(state, Is.Not.Null);

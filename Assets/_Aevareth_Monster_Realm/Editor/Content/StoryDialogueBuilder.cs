@@ -45,21 +45,6 @@ namespace Aevareth.Editor
                         if (world != null)
                         {
                             Set(world, "_storyDialogue", view);
-                            var owner = new SerializedObject(world);
-                            var later = owner.FindProperty("_modalLaterButton").objectReferenceValue as Button;
-                            if (later != null) Object.DestroyImmediate(later.gameObject);
-                            owner.Update(); owner.FindProperty("_modalLaterButton").objectReferenceValue = null; owner.ApplyModifiedPropertiesWithoutUndo();
-                            var modal = (GameObject)new SerializedObject(world).FindProperty("_modalRoot").objectReferenceValue;
-                            if (modal != null)
-                            {
-                                // The shared overlay still owns encounter deferral; dialogue uses its separate prefab.
-                                if (modal.transform.Find("DialogueBackButton") == null)
-                                {
-                                    var back = GameBackButtonBuilder.Build((RectTransform)modal.transform, "DialogueBackButton", new Vector2(80, 1830));
-                                    UnityEditor.Events.UnityEventTools.AddPersistentListener(back.onClick, world.MaybeLater);
-                                }
-                                modal.name = "Encounter Overlay";
-                            }
                         }
                     }
                     EditorSceneManager.SaveScene(opened);

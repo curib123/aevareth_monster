@@ -39,30 +39,7 @@ namespace Aevareth.Tests.EditMode
         public void TearDown() { Object.DestroyImmediate(_ownerObject); Object.DestroyImmediate(_map); }
 
         [Test]
-        public void RewardCardAuthorsInventorySpritesForEachRewardKind()
-        {
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var panel = course.GetComponentInChildren<PlatformerRewardPanel>(true);
-            var slots = panel.transform.Find("Reward Card/Reward Slots");
-            Assert.That(slots, Is.Not.Null, "The reward card needs authored item slots.");
-            var catalog = CommerceCatalog.Load();
-            foreach (var kind in new[] { "Coins", "Vital Draught", "Greater Vital Draught" })
-            {
-                var slot = slots.Find(kind);
-                Assert.That(slot, Is.Not.Null, kind);
-                Assert.That(slot.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, kind);
-                Assert.That(slot.Find("Amount").GetComponent<Text>(), Is.Not.Null, kind);
-            }
-            var inventoryIcon = catalog.FindItem(ItemIds.VitalDraught).Icon;
-            var coin = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Items/item_currency.png");
-            Assert.That(slots.Find("Coins/Icon").GetComponent<Image>().sprite, Is.SameAs(coin));
-            Assert.That(slots.Find("Vital Draught/Icon").GetComponent<Image>().sprite, Is.SameAs(inventoryIcon));
-            Assert.That(slots.Find("Greater Vital Draught/Icon").GetComponent<Image>().sprite,
-                Is.SameAs(catalog.FindItem(ItemIds.GreaterVitalDraught).Icon));
-        }
-
-        [Test]
-        public void CourseAuthorsAnAnimatedChestAndRewardPanelForTheExistingTreasure()
+        public void CourseRetainsAnimatedChestWithoutLegacyRewardOrFeedbackOverlays()
         {
             var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
             var chest = course.transform.Find("Foxfire Chest");
@@ -73,21 +50,9 @@ namespace Aevareth.Tests.EditMode
             var fields = new SerializedObject(point);
             Assert.That(fields.FindProperty("_chest").objectReferenceValue, Is.EqualTo(chest.GetComponent<PlatformerTreasureChest>()));
             Assert.That(fields.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
-            var animator = chest.GetComponentInChildren<Animator>();
-            Assert.That(animator.runtimeAnimatorController, Is.Not.Null);
-            Assert.That(animator.runtimeAnimatorController.animationClips.Length, Is.EqualTo(3));
-            var view = new SerializedObject(course.GetComponent<PlatformerAdventureView>());
-            var panel = (PlatformerRewardPanel)view.FindProperty("_rewardPanel").objectReferenceValue;
-            Assert.That(panel, Is.Not.Null);
-            Assert.That(panel.gameObject.activeSelf, Is.False);
-            Assert.That(panel.transform.IsChildOf(course.transform.Find("Platformer HUD/Safe Controls")), Is.False,
-                "The movement controls hide themselves while the reward is open.");
-            Assert.That(panel.GetComponent<AevarethSafeArea>(), Is.Not.Null);
-            var panelFields = new SerializedObject(panel);
-            foreach (string name in new[] { "_title", "_rewards", "_continue", "_cardAnimator" })
-                Assert.That(panelFields.FindProperty(name).objectReferenceValue, Is.Not.Null, name);
-            var rewardLabel = (UnityEngine.UI.Text)panelFields.FindProperty("_rewards").objectReferenceValue;
-            Assert.That(rewardLabel.color.grayscale, Is.GreaterThan(.8f), "Rewards must be readable on the dark card.");
+            Assert.That(chest.GetComponentInChildren<Animator>().runtimeAnimatorController.animationClips.Length, Is.EqualTo(3));
+            Assert.That(course.transform.Find("Platformer HUD/Treasure Rewards"), Is.Null);
+            Assert.That(course.transform.Find("Platformer HUD/Safe Controls/Feedback Notice"), Is.Null);
         }
 
         [Test]

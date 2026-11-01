@@ -81,8 +81,6 @@ namespace Aevareth.Editor
             }
             foreach (var selection in Components<WorldSelectionView>(roots))
                 changed |= AttachArray(selection, "_portraits");
-            foreach (var map in Components<WorldMapScreen>(roots))
-                changed |= Attach(Reference<Image>(map, "_modalPortrait"));
             foreach (var codex in Components<MonsterCodexView>(roots))
                 changed |= AttachArray(codex, "_monsterFormArt");
             foreach (var collection in Components<CompanionCollectionView>(roots))

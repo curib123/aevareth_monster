@@ -12,6 +12,55 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest] public IEnumerator PlatformerNotificationsUseDialogueAndWaitForTheCurrentConversation()
+        {
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            var dialogue = SceneComponent<StoryDialogueView>();
+            var feedback = typeof(WorldMapScreen).GetMethod("ShowFeedback", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var notice = typeof(WorldMapScreen).GetMethod("QueuePlatformerNotice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(feedback, Is.Not.Null);
+            Assert.That(notice, Is.Not.Null);
+            dialogue.Open(new[] { new DialogueLine { Speaker = "Traveler", Text = "An existing conversation." } },
+                () => { feedback.Invoke(screen, new object[] { "The route is ready." }); return true; });
+            notice.Invoke(screen, new object[] { "Treasure", "+10 coins" });
+            Assert.That(dialogue.CurrentText, Is.EqualTo("An existing conversation."));
+            yield return FinishStorySection();
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText == "+10 coins",
+                "A committed reward must wait until the current conversation ends.");
+            yield return FinishStorySection();
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText == "The route is ready.",
+                "Course notices must remain in order after the reward.");
+            Assert.That(screen.IsModalOpen, Is.True);
+            yield return FinishStorySection();
+            Assert.That(dialogue.IsOpen, Is.False);
+        }
+
+        [UnityTest] public IEnumerator PendingNoticeWaitsUntilTrainerEncounterIsPresented()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var map = screen.CurrentMap;
+            var trainer = map.Nodes.Single(n => n.Id == "sentinel");
+            CompleteRequirements(map, trainer, new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map, trainer);
+            yield return ReloadExploration();
+            screen = CurrentMapScreen();
+            yield return ReachCourseLocation(trainer);
+            var dialogue = SceneComponent<StoryDialogueView>();
+            var queue = typeof(WorldMapScreen).GetMethod("QueuePlatformerNotice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            queue.Invoke(screen, new object[] { "Journey", "A waiting notice." });
+            yield return FinishStorySection();
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains("LEVEL"),
+                "The trainer encounter must appear before any pending course notice.");
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
+            dialogue.OnCancel(new UnityEngine.EventSystems.BaseEventData(UnityEngine.EventSystems.EventSystem.current));
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText == "A waiting notice.",
+                "Cancelling the encounter must show the pending course notice.");
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            yield return FinishStorySection();
+        }
+
         [UnityTest] public IEnumerator VerdantTrainerPresentsTheMatchingPortraitBeforeTheBattlePrompt()
         {
             yield return OpenMap(legacyRoute: true);
@@ -32,8 +81,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(portrait.sprite, Is.Not.Null);
             Assert.That(dialogue.CurrentText, Is.EqualTo(trainer.Dialogue));
             yield return FinishStorySection();
-            yield return WaitFor(() => FindButton("MapBattleButton", false).gameObject.activeInHierarchy,
-                "Acknowledging the trainer's dialogue must open the existing battle prompt.");
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains(world.Encounter.Enemy.DisplayName),
+                "Acknowledging the trainer's dialogue must open the shared battle prompt.");
+            Assert.That(portrait.sprite, Is.SameAs(world.Encounter.Enemy.GetFrontForLevel(world.Encounter.Level)));
             Assert.That(world.Encounter.Node.Id, Is.EqualTo(trainer.Id));
             Assert.That(world.Progress.HasCompleted(map.Id, trainer.Id), Is.False);
         }
@@ -75,7 +125,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Encounter, Is.SameAs(encounter));
             Assert.That(dialogue.IsOpen, Is.True, "An interrupted trainer conversation must be available again.");
             yield return FinishStorySection();
-            yield return WaitFor(() => FindButton("MapBattleButton", false).gameObject.activeInHierarchy,
+            yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains(encounter.Enemy.DisplayName),
                 "The resumed conversation must still lead to the battle prompt.");
         }
 
@@ -98,7 +148,7 @@ namespace Aevareth.Tests.PlayMode
         {
             var dialogue = SceneComponent<StoryDialogueView>();
             var node = AppRoot.Instance.World.Encounter?.Node;
-            if (node != null && node.Trigger == NodeTrigger.Trainer && node.Portrait != null)
+            if (node != null && node.Trigger == NodeTrigger.Trainer && node.Portrait != null && !string.IsNullOrWhiteSpace(node.Dialogue))
             {
                 Assert.That(dialogue.IsOpen, Is.True, node.Id + " must show its trainer before battle.");
                 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -106,11 +156,10 @@ namespace Aevareth.Tests.PlayMode
                 var speaker = (UnityEngine.UI.Text)typeof(StoryDialogueView).GetField("_speaker", flags).GetValue(dialogue);
                 Assert.That(speaker.text, Is.EqualTo(node.Speaker), node.Id);
                 Assert.That(portrait.sprite, Is.SameAs(node.Portrait), node.Id);
+                yield return FinishStorySection();
+                yield return WaitFor(() => dialogue.IsOpen && dialogue.CurrentText.Contains(AppRoot.Instance.World.Encounter.Enemy.DisplayName),
+                    "The shared battle prompt must follow the trainer's conversation.");
             }
-            if (!dialogue.IsOpen) yield break;
-            yield return FinishStorySection();
-            yield return WaitFor(() => FindButton("MapBattleButton", false).gameObject.activeInHierarchy,
-                "The existing battle prompt must follow the trainer's conversation.");
         }
     }
 }

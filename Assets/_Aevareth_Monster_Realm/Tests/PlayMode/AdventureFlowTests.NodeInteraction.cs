@@ -29,7 +29,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.HasCompleted(map.Id, chest.Id), Is.True);
             int earned = world.Progress.Coins;
             Assert.That(earned, Is.EqualTo(coins + chest.RewardCoins));
-            SceneComponent<PlatformerRewardPanel>().Close();
+            var dialogue = SceneComponent<StoryDialogueView>();
+            for (int i = 0; i < 10 && !dialogue.IsOpen; i++) yield return null;
+            Assert.That(dialogue.IsOpen, Is.True);
+            Assert.That(dialogue.CurrentText, Does.Contain(chest.RewardCoins.ToString()));
+            dialogue.Close();
             yield return null;
             Assert.That(CurrentMapScreen().TryCollectPlatformerTreasure(chest.Id, out bool collected, out _, out _), Is.True);
             Assert.That(collected, Is.False);

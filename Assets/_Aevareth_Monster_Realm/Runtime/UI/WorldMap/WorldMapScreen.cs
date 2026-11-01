@@ -4,10 +4,8 @@ using System.Collections.Generic;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
@@ -18,17 +16,9 @@ namespace Aevareth.UI
         [SerializeField] private WorldSelectionView _worldSelection;
         [SerializeField] private CompanionCollectionView _collectionView;
         [SerializeField] private MonsterDefinition[] _monsterCatalog = Array.Empty<MonsterDefinition>();
-        [SerializeField] private Image _modalBackdrop;
         [SerializeField] private Sprite _wandererSprite;
         [SerializeField] private Sprite _wayfarerSprite;
-        [SerializeField] private GameObject _modalRoot;
         [SerializeField] private StoryDialogueView _storyDialogue;
-        [SerializeField] private Text _modalTitle;
-        [SerializeField] private Text _modalBody;
-        [SerializeField] private Image _modalPortrait;
-        [SerializeField] private Button _modalContinueButton;
-        [SerializeField] private Button _modalBattleButton;
-        [SerializeField] private Button _modalLaterButton;
         [SerializeField] private string _battleScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         [SerializeField] private string _homeScenePath =
@@ -40,7 +30,6 @@ namespace Aevareth.UI
         private MapNodeDefinition _pendingNode;
         private int _mapIndex;
         private bool _isLoading;
-        private GameObject _returnFocus;
         private readonly Dictionary<string, int> _encounterSeeds = new Dictionary<string, int>();
         private Coroutine _worldTravelRoutine;
         private Vector2 _worldTravelOrigin;
@@ -51,13 +40,14 @@ namespace Aevareth.UI
         private MapDefinition _guidedMap;
         private bool _battleRecoveryRequired;
         private int _lastNodeCommandFrame = -1;
-        private Button _listeningContinue, _listeningBattle, _listeningLater;
         private bool _courseSetupPending;
+        private readonly Queue<DialogueLine> _platformerNotices = new Queue<DialogueLine>();
+        private Coroutine _platformerNoticeRoutine;
 
         public MapDefinition CurrentMap => _currentMap;
         public string PlatformerObjective => _session?.GetQuestObjective();
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (_platformerView != null && (_platformerView.IsRewardOpen || _platformerView.IsPauseOpen)) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame || (_modalRoot != null && _modalRoot.activeSelf) ||
+        public bool IsModalOpen => (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
@@ -86,15 +76,7 @@ namespace Aevareth.UI
             _isLoading = false;
             ResumePlatformerCourse();
             SetTravelControls(true);
-            BindButtons();
-            if (_session?.Encounter != null && _session.Encounter.Node.Trigger == NodeTrigger.Wild &&
-                _modalRoot != null && _modalRoot.activeSelf && !_battleRecoveryRequired && _encounterRoutine == null)
-            {
-                _pendingNode = _session.Encounter.Node;
-                ShowEncounter();
-            }
-            else if (_session?.Encounter != null && _session.Encounter.Node.Trigger == NodeTrigger.Trainer &&
-                _session.Encounter.Node.Portrait != null && _modalRoot != null && !_modalRoot.activeSelf)
+            if (_session?.Encounter != null && (_storyDialogue == null || !_storyDialogue.IsOpen) && _encounterRoutine == null)
             {
                 _pendingNode = _session.Encounter.Node;
                 ShowEncounter();
@@ -134,7 +116,6 @@ namespace Aevareth.UI
 
         private void InitializeWorldMap()
         {
-            BindButtons();
             AppRoot root = AppRoot.Instance != null ? AppRoot.Instance : new GameObject("AppRoot").AddComponent<AppRoot>();
             if(!string.IsNullOrEmpty(root.ProfileLoadError)){ShowFeedback(root.ProfileLoadError);return;}
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Introduction)
@@ -218,6 +199,9 @@ namespace Aevareth.UI
             FinishCourseSetup();
             SuspendPlatformerCourse();
             _storyDialogue?.Close();
+            if (_platformerNoticeRoutine != null) StopCoroutine(_platformerNoticeRoutine);
+            _platformerNoticeRoutine = null;
+            _platformerNotices.Clear();
             if (_trainerDialogueRoutine != null) StopCoroutine(_trainerDialogueRoutine);
             _trainerDialogueRoutine = null;
             _introducedTrainer = null;
@@ -238,9 +222,6 @@ namespace Aevareth.UI
             if (_collectionView != null) _collectionView.Close();
             if (_gildedCodex != null) _gildedCodex.Close();
             if (_session != null && _session.IsTravelling) _session.CancelTravel();
-            Bind(ref _listeningContinue, null, ContinueDialogue);
-            Bind(ref _listeningBattle, null, BeginBattle);
-            Bind(ref _listeningLater, null, MaybeLater);
         }
 
         private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); }
@@ -398,7 +379,6 @@ namespace Aevareth.UI
         {
             if (Application.isPlaying || _worldSelection == null || IsTravelling) return;
             _storyDialogue?.Close();
-            if (_modalRoot != null) _modalRoot.SetActive(false);
             _pendingNode = null;
             _session = null;
             _currentMap = _maps != null && _maps.Length > 0 ? _maps[0] : inspected;
@@ -538,7 +518,7 @@ namespace Aevareth.UI
                     var host=GetComponent<RealmAdventureHost>();
                     if(host!=null&&host.OpenActivity(activity))return;
                     const string error = "This activity could not open. Please try again.";
-                    ShowFeedback(error); ShowAdventureError(error); return;
+                    ShowFeedback(error); return;
                 }
                 NodeVisitResult result = _session.VisitNode(_currentMap, node.Id, GetEncounterSeed(node.Id));
                 switch (result)
@@ -549,8 +529,9 @@ namespace Aevareth.UI
                         break;
                     case NodeVisitResult.Empty:
                         RefreshPresentation();
-                        ShowFeedback(!string.IsNullOrEmpty(_session.LastError)
-                            ? _session.LastError : node.Title + " explored. Your progress is saved.");
+                        if (node.Trigger != NodeTrigger.Treasure || !string.IsNullOrEmpty(_session.LastError))
+                            ShowFeedback(!string.IsNullOrEmpty(_session.LastError)
+                                ? _session.LastError : node.Title + " explored. Your progress is saved.");
                         break;
                     case NodeVisitResult.Dialogue:
                         AevarethUiRuntime.PlayCue("sfx_world_npc_dialogue_open");
@@ -581,12 +562,6 @@ namespace Aevareth.UI
             }
         }
 
-        public void ContinueDialogue()
-        {
-            if(_battleRecoveryRequired){GoHome();return;}
-            if (_storyDialogue != null && _storyDialogue.IsOpen) _storyDialogue.Advance();
-        }
-
         private bool CompleteStoryDialogue()
         {
             if (_isLoading || IsTravelling || _session == null || _pendingNode == null || _pendingNode.Trigger != NodeTrigger.Npc) return false;
@@ -612,12 +587,6 @@ namespace Aevareth.UI
             if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
                 _battleRecoveryRequired=true;
-                if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
-                if(_modalContinueButton!=null)
-                {
-                    _modalContinueButton.gameObject.SetActive(true);_modalContinueButton.interactable=true;
-                    _modalContinueButton.GetComponentInChildren<Text>().text="Return Home";CommerceUi.Focus(_modalContinueButton);
-                }
                 ShowModalError(_session.LastError + " Choose another companion, or return home to recover for free.");
                 return;
             }
@@ -723,6 +692,23 @@ namespace Aevareth.UI
         {
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
+            if (encounter.Node.Trigger == NodeTrigger.Wild && !encounter.IsTrainer)
+            {
+                if (_storyDialogue == null)
+                {
+                    ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved.");
+                    return;
+                }
+                if (_storyDialogue.IsOpen) return;
+                _battleRecoveryRequired = false;
+                _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
+                    Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+                    Text = "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
+                        ". Prepare for battle or try to capture this companion." } },
+                    () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+                _session.RecordEncounterSeen();
+                return;
+            }
             if (encounter.Node.Trigger == NodeTrigger.Trainer && encounter.Node.Portrait != null &&
                 !string.IsNullOrWhiteSpace(encounter.Node.Dialogue) && _storyDialogue != null)
             {
@@ -739,27 +725,62 @@ namespace Aevareth.UI
                 }
             }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
-            SetModal(boss ? "The " + encounter.Node.Title + " awaits"
-                    : encounter.IsTrainer ? "A trainer awaits" : "A wild companion appears",
-                encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
-                (boss ? "Defeat the guardian to complete this region." : encounter.IsTrainer
-                    ? "Win this challenge to explore further." : "Battle or try to capture this companion.") + FirstBattleGuidance(),
-                encounter.Enemy.Front, true);
-            // The illustrated map encounter has now shown this species, even if the player leaves.
+            if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
+            if (_storyDialogue.IsOpen) return;
+            _battleRecoveryRequired = false;
+            _storyDialogue.Open(new[] { new DialogueLine {
+                Speaker = boss ? encounter.Node.Title : "A trainer awaits",
+                Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+                Text = encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
+                    (boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() } },
+                () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
             _session.RecordEncounterSeen();
-            if(encounter.Node.Trigger==NodeTrigger.Wild&&!encounter.IsTrainer&&Application.isPlaying)
+        }
+
+        private bool FinishEncounterDialogue(EncounterContext encounter)
+        {
+            if (!isActiveAndEnabled || _session?.Encounter != encounter) return true;
+            var root = AppRoot.Instance;
+            var active = ActiveCompanion();
+            if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
-                if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
-                // Keep the encounter recovery UI available if the companion or scene cannot be used.
-                // For a valid wild battle, hide it before the iris begins closing over the course.
-                var root = AppRoot.Instance;
-                var active = ActiveCompanion();
-                bool canStart = root != null && active != null &&
-                    _session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog) &&
-                    Application.CanStreamedLevelBeLoaded(_battleScenePath);
-                if (canStart && _modalRoot != null) _modalRoot.SetActive(false);
-                if(_encounterRoutine==null)_encounterRoutine=StartCoroutine(EnterWildBattle(encounter));
+                _battleRecoveryRequired = true;
+                _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused",
+                    Text = "Your companion cannot battle. Tap to return home and recover for free." } },
+                    () => FinishEncounterRecovery(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+                return false;
             }
+            if (string.IsNullOrWhiteSpace(_battleScenePath) || !Application.CanStreamedLevelBeLoaded(_battleScenePath))
+            {
+                _storyDialogue.ShowError("The battle is unavailable. Tap to retry.");
+                return false;
+            }
+            if (_isLoading || IsTravelling || IsFirstJourneyBlocking)
+            {
+                _storyDialogue.ShowError("The battle could not start yet. Tap to retry.");
+                return false;
+            }
+            BeginBattle();
+            return _isLoading;
+        }
+
+        private bool FinishEncounterRecovery(EncounterContext encounter)
+        {
+            if (!isActiveAndEnabled || _session?.Encounter != encounter) return true;
+            if (string.IsNullOrWhiteSpace(_homeScenePath) || !Application.CanStreamedLevelBeLoaded(_homeScenePath))
+            {
+                _storyDialogue.ShowError("Home is unavailable. Tap to retry.");
+                return false;
+            }
+            if (_encounterRoutine == null) _encounterRoutine = StartCoroutine(ReturnHomeAfterEncounterDialogue(encounter));
+            return true;
+        }
+
+        private void CancelEncounterDialogue(EncounterContext encounter)
+        {
+            if (_session?.Encounter == encounter) _session.CancelEncounter();
+            CloseModal();
+            RefreshPresentation();
         }
 
         private bool FinishTrainerDialogue(EncounterContext encounter)
@@ -784,29 +805,11 @@ namespace Aevareth.UI
             RefreshPresentation();
         }
 
-        private IEnumerator EnterWildBattle(EncounterContext encounter)
+        private IEnumerator ReturnHomeAfterEncounterDialogue(EncounterContext encounter)
         {
             yield return null;
-            _encounterRoutine=null;
-            if(isActiveAndEnabled&&_session?.Encounter==encounter&&!_isLoading)
-            {
-                BeginBattle();
-                if (!_isLoading && !_battleRecoveryRequired && _modalRoot != null)
-                {
-                    if (!_modalRoot.activeSelf)
-                    {
-                        _modalRoot.SetActive(true);
-                        ShowModalError("The battle could not start. Please try again.");
-                    }
-                    if (_modalBattleButton != null)
-                    {
-                        _modalBattleButton.gameObject.SetActive(true);
-                        _modalBattleButton.interactable = true;
-                        CommerceUi.Focus(_modalBattleButton);
-                    }
-                    if (_modalLaterButton != null) _modalLaterButton.gameObject.SetActive(true);
-                }
-            }
+            _encounterRoutine = null;
+            if (isActiveAndEnabled && _session?.Encounter == encounter && !_isLoading) GoHome();
         }
 
         private string FirstBattleGuidance()
@@ -815,40 +818,7 @@ namespace Aevareth.UI
                 if(map?.Nodes!=null)foreach(var node in map.Nodes)
                     if(node!=null&&(node.Trigger==NodeTrigger.Wild||node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)&&
                         _session.Progress.HasCompleted(map.Id,node.Id))return string.Empty;
-            return "\nChoose one of 4 skills. Prisms use one item and your turn.";
-        }
-
-        private void SetModal(string title, string body, Sprite portrait, bool battle)
-        {
-            if (!IsModalOpen && EventSystem.current != null)
-                _returnFocus = EventSystem.current.currentSelectedGameObject;
-            if (_modalBackdrop != null && _currentMap != null) _modalBackdrop.sprite = _currentMap.ExplorationArt;
-            if (_modalTitle != null) _modalTitle.text = string.IsNullOrWhiteSpace(title) ? _pendingNode?.Title ?? "Your adventure" : title;
-            if (_modalBody != null)
-            {
-                _modalBody.text = body;
-                RectTransform rect = _modalBody.rectTransform;
-                rect.anchoredPosition = new Vector2(490f, 410f);
-                rect.sizeDelta = new Vector2(860f, 230f);
-                _modalBody.alignment = TextAnchor.UpperLeft;
-            }
-            if (_modalPortrait != null)
-            {
-                _modalPortrait.sprite = portrait;
-                _modalPortrait.gameObject.SetActive(portrait != null);
-                _modalPortrait.rectTransform.anchoredPosition = battle
-                    ? new Vector2(640f, 1090f) : new Vector2(540f, 1120f);
-                _modalPortrait.rectTransform.sizeDelta = battle
-                    ? new Vector2(640f, 690f) : new Vector2(1080f, 1320f);
-            }
-            _battleRecoveryRequired=false;
-            if (_modalContinueButton != null){_modalContinueButton.gameObject.SetActive(!battle);_modalContinueButton.GetComponentInChildren<Text>().text="Continue";}
-            if (_modalBattleButton != null) _modalBattleButton.gameObject.SetActive(battle);
-            if(_modalBattleButton!=null)_modalBattleButton.GetComponentInChildren<Text>().text="Continue";
-            if(_modalLaterButton!=null)_modalLaterButton.gameObject.SetActive(false);
-            if (_modalRoot != null) _modalRoot.SetActive(true);
-            Button focus = battle ? _modalBattleButton : _modalContinueButton;
-            if (EventSystem.current != null && focus != null) EventSystem.current.SetSelectedGameObject(focus.gameObject);
+            return "\nChoose an equipped skill. Prisms use one item and your turn.";
         }
 
         private void CloseModal()
@@ -856,30 +826,39 @@ namespace Aevareth.UI
             bool wasOpen = IsModalOpen;
             _battleRecoveryRequired=false;
             _pendingNode = null;
-            if (_modalRoot != null) _modalRoot.SetActive(false);
-            if (wasOpen && Application.isPlaying && EventSystem.current != null)
-            {
-                GameObject target = _returnFocus != null && _returnFocus.activeInHierarchy ? _returnFocus : null;
-                if (target != null) EventSystem.current.SetSelectedGameObject(target);
-                else RestoreMapFocus();
-            }
-            _returnFocus = null;
+            if (wasOpen && Application.isPlaying && EventSystem.current != null) RestoreMapFocus();
         }
 
         private void ShowFeedback(string text)
         {
-            if (_platformerView != null) _platformerView.ShowFeedback(text);
             if (IsWorldSelectionOpen) _worldSelection.ShowFeedback(text);
-            if (IsPlatformerOpen && _storyDialogue != null && _session != null &&
-                !string.IsNullOrWhiteSpace(_session.LastError) && text == _session.LastError)
-                ShowAdventureError(text);
+            if (!IsPlatformerOpen || _storyDialogue == null || string.IsNullOrWhiteSpace(text)) return;
+            if (_storyDialogue.IsOpen && _session != null && text == _session.LastError)
+            {
+                _storyDialogue.ShowError(text);
+                return;
+            }
+            QueuePlatformerNotice("Journey", text);
         }
 
-        private void ShowAdventureError(string text)
+        internal void QueuePlatformerNotice(string speaker, string text)
         {
-            if (!IsPlatformerOpen || _storyDialogue == null) return;
-            if (_storyDialogue.IsOpen) _storyDialogue.ShowError(text);
-            else _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused", Text = text } }, null);
+            if (!IsPlatformerOpen || _storyDialogue == null || string.IsNullOrWhiteSpace(text)) return;
+            _platformerNotices.Enqueue(new DialogueLine { Speaker = speaker, Text = text });
+            if (_platformerNoticeRoutine == null && isActiveAndEnabled)
+                _platformerNoticeRoutine = StartCoroutine(PresentPlatformerNotices());
+        }
+
+        private IEnumerator PresentPlatformerNotices()
+        {
+            while (_platformerNotices.Count > 0)
+            {
+                while (!IsPlatformerOpen || _storyDialogue == null || IsModalOpen || _trainerDialogueRoutine != null || _isLoading || IsTravelling)
+                    yield return null;
+                _storyDialogue.Open(new[] { _platformerNotices.Dequeue() }, null);
+                yield return null;
+            }
+            _platformerNoticeRoutine = null;
         }
 
         public void PreviewDialogue(MapNodeDefinition node)
@@ -892,23 +871,8 @@ namespace Aevareth.UI
 
         private void ShowModalError(string text)
         {
+            if (_storyDialogue != null && _storyDialogue.IsOpen) { _storyDialogue.ShowError(text); return; }
             ShowFeedback(text);
-            if (IsModalOpen && _modalBody != null) _modalBody.text += "\n\n" + text;
-        }
-
-        private void BindButtons()
-        {
-            Bind(ref _listeningContinue, _modalContinueButton, ContinueDialogue);
-            Bind(ref _listeningBattle, _modalBattleButton, BeginBattle);
-            Bind(ref _listeningLater, _modalLaterButton, MaybeLater);
-        }
-
-        private static void Bind(ref Button listening, Button target, UnityAction action)
-        {
-            if (listening == target) return;
-            if (listening != null) listening.onClick.RemoveListener(action);
-            listening = target;
-            if (listening != null) listening.onClick.AddListener(action);
         }
     }
 }

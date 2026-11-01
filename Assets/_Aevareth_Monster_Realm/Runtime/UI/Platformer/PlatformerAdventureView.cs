@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Serialization;
@@ -21,16 +20,10 @@ namespace Aevareth.UI
         [SerializeField] private Button _pauseButton, _pauseBackdropButton, _codexButton;
         [SerializeField] private GameObject _pauseRoot;
         [SerializeField] private PlatformerObjectivePanel _objectivePanel;
-        [SerializeField] private GameObject _feedbackRoot;
-        [SerializeField] private Text _feedbackLabel;
-        [SerializeField] private PlatformerRewardPanel _rewardPanel;
-        [SerializeField] private float _feedbackSeconds = 5f;
-        private Coroutine _feedbackRoutine;
         private bool _paused;
         private float _previousTimeScale;
 
         public Camera CourseCamera => _camera != null ? _camera.GetComponent<Camera>() : null;
-        public bool IsRewardOpen => _rewardPanel != null && _rewardPanel.IsOpen;
         public bool IsPauseOpen => _paused;
 
         private void OnEnable()
@@ -67,10 +60,6 @@ namespace Aevareth.UI
             if (_pauseBackdropButton != null) _pauseBackdropButton.onClick.RemoveListener(ClosePause);
             if (_codexButton != null) _codexButton.onClick.RemoveListener(OpenCodex);
             if (_owner != null) _owner.UnregisterPlatformerView(this);
-            if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
-            _feedbackRoutine = null;
-            if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
-            if (_rewardPanel != null) _rewardPanel.Close();
         }
 
         private void Update()
@@ -122,23 +111,6 @@ namespace Aevareth.UI
             foreach (var point in _storyPoints)
                 if (point != null && point.Matches(worldId, locationId)) return true;
             return false;
-        }
-
-        public void ShowFeedback(string message)
-        {
-            if (_feedbackRoot == null || _feedbackLabel == null) return;
-            if (_feedbackRoutine != null) StopCoroutine(_feedbackRoutine);
-            _feedbackLabel.text = message;
-            _feedbackRoot.SetActive(!string.IsNullOrWhiteSpace(message));
-            _feedbackRoutine = _feedbackRoot.activeSelf && isActiveAndEnabled
-                ? StartCoroutine(HideFeedback()) : null;
-        }
-
-        private IEnumerator HideFeedback()
-        {
-            yield return new WaitForSecondsRealtime(Mathf.Max(0f, _feedbackSeconds));
-            if (_feedbackRoot != null) _feedbackRoot.SetActive(false);
-            _feedbackRoutine = null;
         }
 
         internal bool TryGetPlayerPosition(out Vector2 position)

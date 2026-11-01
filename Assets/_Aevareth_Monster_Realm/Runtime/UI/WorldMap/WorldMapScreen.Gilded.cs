@@ -9,7 +9,7 @@ namespace Aevareth.UI
         [SerializeField] private GildedSettingsView _gildedSettings;
         private int _gildedReturnFrame = -1;
         [SerializeField] private CommerceHost _commerceHost;
-        public bool CanOpenCommerce => (_storyDialogue == null || !_storyDialogue.CoversInput) && !(TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) && !_isLoading && !IsTravelling && !IsFirstJourneyBlocking && !IsWorldUnlockOpen && (_modalRoot == null || !_modalRoot.activeSelf) && (_collectionView == null || !_collectionView.IsOpen || (_gildedCodex != null && _gildedCodex.IsOpen));
+        public bool CanOpenCommerce => (_storyDialogue == null || !_storyDialogue.CoversInput) && !(TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) && !_isLoading && !IsTravelling && !IsFirstJourneyBlocking && !IsWorldUnlockOpen && (_collectionView == null || !_collectionView.IsOpen || (_gildedCodex != null && _gildedCodex.IsOpen));
         public void CommerceNavigationReady() { _gildedReturnFrame = -1; }
         public void CommerceOpened() { SetTravelControls(false); }
         public void CommerceClosed() { _gildedReturnFrame = Time.frameCount; SetTravelControls(true); RestoreMapFocus(); }
