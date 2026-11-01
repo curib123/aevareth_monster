@@ -1,6 +1,7 @@
 using Aevareth.UI;
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,7 +27,9 @@ namespace Aevareth.Core
                 root.gameObject.name = _appRootPrefab.gameObject.name;
             }
             AppRoot app=AppRoot.Instance;
-            string destination=string.IsNullOrEmpty(app.ProfileLoadError)?JourneyStartup.SceneFor(app.SavedProfile):_onboardingScenePath;
+            bool freshJourney = string.IsNullOrEmpty(app.ProfileLoadError) && !File.Exists(JourneySavePaths.ProfilePath);
+            string destination = !string.IsNullOrEmpty(app.ProfileLoadError) || freshJourney
+                ? _onboardingScenePath : JourneyStartup.SceneFor(app.SavedProfile);
             if(string.IsNullOrEmpty(app.ProfileLoadError))JourneyStartup.PrepareResume(app);
             int sceneIndex = string.IsNullOrWhiteSpace(destination)
                 ? -1

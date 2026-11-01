@@ -49,8 +49,21 @@ namespace Aevareth.Tests.PlayMode
             _worldScope?.Dispose();_profileScope?.Dispose();
             _ownsFixture=false;
         }
-        [UnityTest] public IEnumerator FreshLaunchBeginsAtCharacterWithoutAnExtraTitleStep()
-        {yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.CharacterScene));Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Not.Null);}
+        [UnityTest] public IEnumerator FreshLaunchShowsTitleAndContinueOpensCharacterSelection()
+        {
+            yield return LaunchRaw();
+            Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));
+            Assert.That(File.Exists(ProfilePath),Is.False,"Opening the title must not create a profile.");
+            yield return Click(FindButton("BeginJourneyButton"));
+            yield return WaitScene(JourneyStartup.CharacterScene);
+            Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Not.Null);
+        }
+        [UnityTest] public IEnumerator SavedEmptyProfileStillResumesCharacterSelection()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile());
+            yield return LaunchRaw();
+            Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.CharacterScene));
+        }
         [UnityTest] public IEnumerator SavedCharacterRestartBypassesCharacterAndKeepsThePermanentChoice()
         {
             var profile=new JourneyProfile().WithCharacter("wayfarer").WithCharacterDetails("Aelia",21).ConfirmCharacter();new JourneyProfileStore(ProfilePath).Save(profile);
@@ -67,7 +80,16 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.Profile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
         }
         private static IEnumerator DestroyRoots(){foreach(var root in Resources.FindObjectsOfTypeAll<AppRoot>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(root.gameObject);foreach(var loading in Resources.FindObjectsOfTypeAll<GildedLoadingScreen>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(loading.gameObject);yield return null;}
-        private static IEnumerator Launch(){yield return SceneManager.LoadSceneAsync(Bootstrap);// Native cold resource loads measured 205.793s and 83.953s; wait on scene activation, not a fixed sleep.
+        private IEnumerator Launch()
+        {
+            yield return LaunchRaw();
+            if (SceneManager.GetActiveScene().path == JourneyStartup.TitleScene && string.IsNullOrEmpty(AppRoot.Instance.ProfileLoadError))
+            {
+                yield return Click(FindButton("BeginJourneyButton"));
+                yield return WaitScene(JourneyStartup.CharacterScene);
+            }
+        }
+        private static IEnumerator LaunchRaw(){yield return SceneManager.LoadSceneAsync(Bootstrap);// Native cold resource loads measured 205.793s and 83.953s; wait on scene activation, not a fixed sleep.
             yield return WaitFor(()=>SceneManager.GetActiveScene().path!=Bootstrap,"Bootstrap must route to the first unfinished stage.",300);yield return WaitFor(()=>!GildedLoadingScreen.IsVisible,"Loading presentation must settle.");yield return null;}
         private static IEnumerator WaitFor(Func<bool> condition,string message,float timeout=30){float end=Time.realtimeSinceStartup+timeout;while(!condition()&&Time.realtimeSinceStartup<end)yield return null;Assert.That(condition(),Is.True,message+" Scene="+SceneManager.GetActiveScene().path+"; saved stage="+(AppRoot.Instance!=null?AppRoot.Instance.SavedProfile.OnboardingStage.ToString():"no AppRoot")+"; profile error="+(AppRoot.Instance!=null?AppRoot.Instance.ProfileLoadError:"no AppRoot")+"; world error="+(AppRoot.Instance!=null?AppRoot.Instance.World.LastError:"no AppRoot")+"; recovery="+Resources.FindObjectsOfTypeAll<Button>().Any(button=>button.gameObject.scene==SceneManager.GetActiveScene()&&button.name=="Retry Journey Save"&&button.gameObject.activeInHierarchy)+"; loading="+GildedLoadingScreen.IsVisible+"; displayed progress="+(Object.FindAnyObjectByType<GildedLoadingScreen>()?.DisplayedProgress.ToString()??"no loader"));}
         private IEnumerator Click(Selectable button){Canvas.ForceUpdateCanvases();var rect=(RectTransform)button.transform;var canvas=button.GetComponentInParent<Canvas>();var point=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,rect.TransformPoint(rect.rect.center));InputSystem.QueueStateEvent(_mouse,new MouseState{position=point});yield return null;InputSystem.QueueStateEvent(_mouse,new MouseState{position=point}.WithButton(MouseButton.Left));yield return null;InputSystem.QueueStateEvent(_mouse,new MouseState{position=point});yield return null;}
