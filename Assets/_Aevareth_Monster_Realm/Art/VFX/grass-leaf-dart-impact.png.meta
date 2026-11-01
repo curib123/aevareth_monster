@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: bd8be4dc3061e1d4a8c23cd3f88d32b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6569944187589788538
+    second: grass-leaf-dart-impact_0
+  - first:
+      213: -5077873893517020468
+    second: grass-leaf-dart-impact_1
+  - first:
+      213: -2676833585954208263
+    second: grass-leaf-dart-impact_2
+  - first:
+      213: 213014264846502277
+    second: grass-leaf-dart-impact_3
+  - first:
+      213: 6883091298629383764
+    second: grass-leaf-dart-impact_4
+  - first:
+      213: -1998331162289965226
+    second: grass-leaf-dart-impact_5
+  - first:
+      213: 3067396880114172334
+    second: grass-leaf-dart-impact_6
+  - first:
+      213: -8586563143339318047
+    second: grass-leaf-dart-impact_7
+  - first:
+      213: 8729262566920659983
+    second: grass-leaf-dart-impact_8
+  - first:
+      213: 1860630720226950803
+    second: grass-leaf-dart-impact_9
+  - first:
+      213: 1368540657934657142
+    second: grass-leaf-dart-impact_10
+  - first:
+      213: -2627444317499516338
+    second: grass-leaf-dart-impact_11
+  - first:
+      213: -72834402646785575
+    second: grass-leaf-dart-impact_12
+  - first:
+      213: 3544846022404531022
+    second: grass-leaf-dart-impact_13
+  - first:
+      213: -5644569746009213534
+    second: grass-leaf-dart-impact_14
+  - first:
+      213: -1346669040391487506
+    second: grass-leaf-dart-impact_15
+  - first:
+      213: 1635990901490569870
+    second: grass-leaf-dart-impact_16
+  - first:
+      213: 7923844843360317274
+    second: grass-leaf-dart-impact_17
+  - first:
+      213: -4219098467363408056
+    second: grass-leaf-dart-impact_18
+  - first:
+      213: -1742772789931249273
+    second: grass-leaf-dart-impact_19
+  - first:
+      213: 1410853544656445417
+    second: grass-leaf-dart-impact_20
+  - first:
+      213: -5837590983232065970
+    second: grass-leaf-dart-impact_21
+  - first:
+      213: 5121658740034016046
+    second: grass-leaf-dart-impact_22
+  - first:
+      213: 6679488466326758582
+    second: grass-leaf-dart-impact_23
+  - first:
+      213: 557004839228102721
+    second: grass-leaf-dart-impact_24
+  - first:
+      213: 4065535432969931509
+    second: grass-leaf-dart-impact_25
+  - first:
+      213: -271191531277281907
+    second: grass-leaf-dart-impact_26
+  - first:
+      213: -3011684837257603711
+    second: grass-leaf-dart-impact_27
+  - first:
+      213: 8192118876227840849
+    second: grass-leaf-dart-impact_28
+  - first:
+      213: -6582835460634003321
+    second: grass-leaf-dart-impact_29
+  - first:
+      213: 1564532507362501262
+    second: grass-leaf-dart-impact_30
+  - first:
+      213: -5409611283416631159
+    second: grass-leaf-dart-impact_31
+  - first:
+      213: -2057264942288160234
+    second: grass-leaf-dart-impact_32
+  - first:
+      213: 1723566868189278480
+    second: grass-leaf-dart-impact_33
+  - first:
+      213: -8859379268127873359
+    second: grass-leaf-dart-impact_34
+  - first:
+      213: 339378426787004940
+    second: grass-leaf-dart-impact_35
+  - first:
+      213: -7941351031751432948
+    second: grass-leaf-dart-impact_36
+  - first:
+      213: -2667686203275138469
+    second: grass-leaf-dart-impact_37
+  - first:
+      213: -6915969143226469328
+    second: grass-leaf-dart-impact_38
+  - first:
+      213: 6670812421839939483
+    second: grass-leaf-dart-impact_39
+  - first:
+      213: -6855096309389787575
+    second: grass-leaf-dart-impact_40
+  - first:
+      213: 4823765400691880803
+    second: grass-leaf-dart-impact_41
+  - first:
+      213: -3702983820256560880
+    second: grass-leaf-dart-impact_42
+  - first:
+      213: -228552049971469697
+    second: grass-leaf-dart-impact_43
+  - first:
+      213: 8042002070564031462
+    second: grass-leaf-dart-impact_44
+  - first:
+      213: 2407743097823538430
+    second: grass-leaf-dart-impact_45
+  - first:
+      213: 4122992179779097269
+    second: grass-leaf-dart-impact_46
+  - first:
+      213: 3078147058865579759
+    second: grass-leaf-dart-impact_47
+  - first:
+      213: 1474406920938120647
+    second: grass-leaf-dart-impact_48
+  - first:
+      213: -5328829833237077467
+    second: grass-leaf-dart-impact_49
+  - first:
+      213: -3985644571329322124
+    second: grass-leaf-dart-impact_50
+  - first:
+      213: -1655887018075615746
+    second: grass-leaf-dart-impact_51
+  - first:
+      213: -7857570726334102032
+    second: grass-leaf-dart-impact_52
+  - first:
+      213: 1276456330087346374
+    second: grass-leaf-dart-impact_53
+  - first:
+      213: 2121456577094578244
+    second: grass-leaf-dart-impact_54
+  - first:
+      213: -6236438366554666850
+    second: grass-leaf-dart-impact_55
+  - first:
+      213: 7121933556609730243
+    second: grass-leaf-dart-impact_56
+  - first:
+      213: -7978491904550016494
+    second: grass-leaf-dart-impact_57
+  - first:
+      213: -974906457165737475
+    second: grass-leaf-dart-impact_58
+  - first:
+      213: -2821702748277336957
+    second: grass-leaf-dart-impact_59
+  - first:
+      213: -7836407055547796669
+    second: grass-leaf-dart-impact_60
+  - first:
+      213: 1224198920217233853
+    second: grass-leaf-dart-impact_61
+  - first:
+      213: 5911324243240815123
+    second: grass-leaf-dart-impact_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775f327238058f842aed635827c6ce64
+      internalID: 508735536
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a774bfcc5354f746a7f667c133216f9
+      internalID: -459043827
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4283a9f368dc20a4d906273a23a8c8e6
+      internalID: -123532551
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd94d977be60b90488a2103ce4adc867
+      internalID: -141897868
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b21c26d0ca39e34f896b5642d68c104
+      internalID: -1200662375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grass-leaf-dart-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1478555dfed7be4396ca02ff30f39f8
+      internalID: 1264615427
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c854d5e1a7fc32744b96cf10389500f8
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      grass-leaf-dart-impact-00: 508735536
+      grass-leaf-dart-impact-01: -459043827
+      grass-leaf-dart-impact-02: -123532551
+      grass-leaf-dart-impact-03: -141897868
+      grass-leaf-dart-impact-04: -1200662375
+      grass-leaf-dart-impact-05: 1264615427
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

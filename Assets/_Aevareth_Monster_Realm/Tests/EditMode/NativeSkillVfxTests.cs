@@ -31,8 +31,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(renderer.shadowCastingMode,Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.Off));
             }
             Assert.That(prefab.GetComponentsInChildren<TrailRenderer>(true).Length,Is.InRange(1,2));
-            Assert.That(prefab.GetComponentsInChildren<Animator>(true).Single().runtimeAnimatorController,Is.Not.Null);
-            Assert.That(prefab.GetComponent("SkillVfxLayer"),Is.Not.Null);
+            var native=prefab.GetComponent<SkillVfxLayer>();
+            Assert.That(native,Is.Not.Null);
+            var animator=new SerializedObject(native).FindProperty("_animator").objectReferenceValue as Animator;
+            Assert.That(animator,Is.Not.Null,id+" retains its original native accent animator.");
+            Assert.That(animator.runtimeAnimatorController,Is.Not.Null);
         }
 
         [Test]

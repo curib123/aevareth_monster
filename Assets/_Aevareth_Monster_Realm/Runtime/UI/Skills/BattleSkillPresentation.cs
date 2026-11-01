@@ -22,10 +22,23 @@ namespace Aevareth.UI
         [SerializeField] private AudioClip _recoveryCue;
         [SerializeField] private SkillVfxLayer _nativeVfx;
         [SerializeField] private SkillCinematicCutIn _cinematicCutIn;
+        [SerializeField] private Image _impactFrameImage;
+        [SerializeField] private Animator _impactFrameAnimator;
+        [SerializeField] private Sprite[] _impactFrames = Array.Empty<Sprite>();
+        [SerializeField] private Vector2 _impactFrameSize = new Vector2(420f, 420f);
+        [SerializeField] private Color _impactFrameTint = Color.white;
+        private bool _impactAnimatorReady;
+        private static readonly int ImpactState = Animator.StringToHash("Impact");
         private bool _cinematicCritical;
         public SkillCinematicCutIn CinematicCutIn => _cinematicCutIn;
         public SkillCinematicProfile CinematicProfile => _cinematicCutIn != null ? _cinematicCutIn.Profile : null;
         public void ConfigureCinematic(SkillCinematicCutIn cutIn) => _cinematicCutIn = cutIn;
+        public void ConfigureImpactFrames(Image image, Animator animator, Sprite[] frames)
+        {
+            _impactFrameImage = image; _impactFrameAnimator = animator; _impactFrames = frames ?? Array.Empty<Sprite>();
+            _impactAnimatorReady = false;
+            if (_impactFrameImage != null) { _impactFrameImage.raycastTarget = false; _impactFrameImage.color = Color.clear; }
+        }
         public void BeginCinematicCaster(Image caster, bool enemy) { if (_cinematicCutIn != null) _cinematicCutIn.BeginCast(caster, enemy); }
         public SkillVfxLayer NativeVfx => _nativeVfx;
         public void ConfigureNative(SkillVfxLayer layer) => _nativeVfx=layer;
@@ -121,6 +134,7 @@ namespace Aevareth.UI
             float time = CanonicalTime(normalizedTime);
             if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
             if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);
+            SampleImpactFrames(from,to,time,reducedMotion,AevarethUiPreferences.ReducedFlash);
             if (_anticipation != null) _anticipation.Sample(_element, time, AevarethUiPreferences.ReducedFlash ? Mathf.Min(.025f, _screenIntensity) : _screenIntensity, reducedMotion);
             if (_graphic != null)
             {
@@ -144,9 +158,32 @@ namespace Aevareth.UI
 
         public AudioClip Cue(int index) => index >= 0 && index < _cues.Length ? _cues[index] : null;
 
+        private void SampleImpactFrames(Vector2 from, Vector2 to, float time, bool reducedMotion, bool reducedFlash)
+        {
+            if (_impactFrameImage == null || _impactFrames == null || _impactFrames.Length == 0) return;
+            if (time < .53f || time >= .91f) { _impactFrameImage.color = Color.clear; return; }
+            float progress = Mathf.InverseLerp(.53f, .91f, time);
+            float frame = reducedMotion ? 2f / 6f : Mathf.Min(progress, .999f);
+            if (Application.isPlaying && _impactFrameAnimator != null && _impactFrameAnimator.runtimeAnimatorController != null)
+            {
+                if (!_impactAnimatorReady) { _impactFrameAnimator.Rebind(); _impactFrameAnimator.speed = 0; _impactAnimatorReady = true; }
+                _impactFrameAnimator.Play(ImpactState, 0, frame); _impactFrameAnimator.Update(0);
+            }
+            else _impactFrameImage.sprite = _impactFrames[Mathf.Clamp(Mathf.FloorToInt(frame * _impactFrames.Length), 0, _impactFrames.Length - 1)];
+            var root = (RectTransform)transform; var rect = _impactFrameImage.rectTransform;
+            rect.anchoredPosition = root.rect.min + Vector2.Scale(to / new Vector2(1080f, 1920f), root.rect.size);
+            Vector2 size = new Vector2(Mathf.Max(1f, _impactFrameSize.x), Mathf.Max(1f, _impactFrameSize.y));
+            rect.sizeDelta = Vector2.Scale(size, root.rect.size / new Vector2(1080f, 1920f));
+            rect.localScale = new Vector3(from.x > to.x ? -1f : 1f, 1f, 1f);
+            float opacity = Mathf.Clamp01((1f - progress) * 3f) * (reducedFlash ? .22f : .86f);
+            Color tint = _impactFrameTint; tint.a *= opacity; _impactFrameImage.color = tint;
+        }
+
         public void ResetEffect()
         {
             _cinematicCritical = false;
+            _impactAnimatorReady = false;
+            if (_impactFrameImage != null) { _impactFrameImage.color = Color.clear; _impactFrameImage.rectTransform.localScale = Vector3.one; }
             if (_cinematicCutIn != null) _cinematicCutIn.ResetEffect();
             if(_nativeVfx!=null)_nativeVfx.ResetEffect();
             if (_graphic != null) _graphic.ResetEffect();
