@@ -657,8 +657,14 @@ namespace Aevareth.UI
             SetTravelControls(false);
             try
             {
-                if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
-                    throw new InvalidOperationException("Unity did not start loading the scene.");
+                bool wildBattle = path == _battleScenePath && _session?.Encounter != null &&
+                    !_session.Encounter.IsTrainer && _session.Encounter.Node != null &&
+                    _session.Encounter.Node.Trigger == NodeTrigger.Wild && _session.Encounter.Enemy != null;
+                var operation = wildBattle
+                    ? GildedLoadingScreen.LoadBattleIrisAsync(path, _session.Encounter.Enemy.Element, LoadSceneMode.Single)
+                    : GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single);
+                if (operation == null) throw new InvalidOperationException("Unity did not start loading the scene.");
+                if (wildBattle) GildedLoadingScreen.SetBattleGuidance(FirstBattleGuidance().Trim());
                 if (returnToPlatformer) _session.RequestPlatformerReturn();
             }
             catch (Exception exception)
@@ -744,6 +750,14 @@ namespace Aevareth.UI
             if(encounter.Node.Trigger==NodeTrigger.Wild&&!encounter.IsTrainer&&Application.isPlaying)
             {
                 if(_modalBattleButton!=null)_modalBattleButton.gameObject.SetActive(false);
+                // Keep the encounter recovery UI available if the companion or scene cannot be used.
+                // For a valid wild battle, hide it before the iris begins closing over the course.
+                var root = AppRoot.Instance;
+                var active = ActiveCompanion();
+                bool canStart = root != null && active != null &&
+                    _session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog) &&
+                    Application.CanStreamedLevelBeLoaded(_battleScenePath);
+                if (canStart && _modalRoot != null) _modalRoot.SetActive(false);
                 if(_encounterRoutine==null)_encounterRoutine=StartCoroutine(EnterWildBattle(encounter));
             }
         }
@@ -772,9 +786,27 @@ namespace Aevareth.UI
 
         private IEnumerator EnterWildBattle(EncounterContext encounter)
         {
-            yield return new WaitForSecondsRealtime(2.5f);
+            yield return null;
             _encounterRoutine=null;
-            if(isActiveAndEnabled&&_session?.Encounter==encounter&&!_isLoading)BeginBattle();
+            if(isActiveAndEnabled&&_session?.Encounter==encounter&&!_isLoading)
+            {
+                BeginBattle();
+                if (!_isLoading && !_battleRecoveryRequired && _modalRoot != null)
+                {
+                    if (!_modalRoot.activeSelf)
+                    {
+                        _modalRoot.SetActive(true);
+                        ShowModalError("The battle could not start. Please try again.");
+                    }
+                    if (_modalBattleButton != null)
+                    {
+                        _modalBattleButton.gameObject.SetActive(true);
+                        _modalBattleButton.interactable = true;
+                        CommerceUi.Focus(_modalBattleButton);
+                    }
+                    if (_modalLaterButton != null) _modalLaterButton.gameObject.SetActive(true);
+                }
+            }
         }
 
         private string FirstBattleGuidance()
@@ -783,7 +815,7 @@ namespace Aevareth.UI
                 if(map?.Nodes!=null)foreach(var node in map.Nodes)
                     if(node!=null&&(node.Trigger==NodeTrigger.Wild||node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)&&
                         _session.Progress.HasCompleted(map.Id,node.Id))return string.Empty;
-            return "\nChoose one of four skills in battle. For wild companions, Prisms use one item and your turn.";
+            return "\nChoose one of 4 skills. Prisms use one item and your turn.";
         }
 
         private void SetModal(string title, string body, Sprite portrait, bool battle)

@@ -157,6 +157,10 @@ namespace Aevareth.UI
             body.angularVelocity = 0f;
             body.transform.position = new Vector3(position.x, position.y, body.transform.position.z);
             body.position = position;
+            Physics2D.SyncTransforms();
+            if (_owner != null && _storyPoints != null && _owner.TryGetPlatformerLocation(out string worldId, out string locationId))
+                foreach (var point in _storyPoints)
+                    if (point != null && point.Matches(worldId, locationId)) point.SuppressReturnUntilExit(body);
             if (_camera != null) _camera.SnapToTarget();
             foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
         }

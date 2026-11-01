@@ -368,9 +368,11 @@ namespace Aevareth.Tests.PlayMode
             MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
 
             Assert.That(root.World.GetCurrentNode(map), Is.SameAs(entry));
-            Assert.That(root.World.IsUnlocked(map, guide), Is.False);
+            bool entryAlreadyReached = root.World.Progress.HasCompleted(map.Id, entry.Id);
+            Assert.That(root.World.IsUnlocked(map, guide), Is.EqualTo(entryAlreadyReached),
+                "The entry trigger can complete while the course finishes opening.");
             Assert.That(root.World.IsUnlocked(map, wild), Is.False);
-            yield return ReachCourseLocation(entry);
+            if (!entryAlreadyReached) yield return ReachCourseLocation(entry);
             yield return WaitFor(() => root.World.Progress.HasCompleted(map.Id, entry.Id),
                 "Visiting the initial rest node should immediately save its completion.");
             Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(map.Id, entry.Id), Is.True);
@@ -391,7 +393,7 @@ namespace Aevareth.Tests.PlayMode
             yield return ReachCourseLocation(brook);
             Assert.That(root.World.Progress.HasCompleted(map.Id, brook.Id), Is.True);
             yield return ReachCourseLocation(wild);
-            Assert.That(CurrentMapScreen().IsModalOpen, Is.True);
+            Assert.That(CurrentMapScreen().IsModalOpen, Is.False, "A valid wild encounter transitions directly from the course.");
             Assert.That(root.World.Encounter.Map, Is.SameAs(map));
             Assert.That(map.EncounterPool, Does.Contain(root.World.Encounter.Enemy));
             Assert.That(root.World.Progress.HasCompleted(map.Id, wild.Id), Is.False);

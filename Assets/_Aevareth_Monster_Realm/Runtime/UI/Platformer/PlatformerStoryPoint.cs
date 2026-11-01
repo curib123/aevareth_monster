@@ -40,6 +40,17 @@ namespace Aevareth.UI
             return true;
         }
 
+        // Returning to the saved position can place the player inside this trigger.
+        // The existing exit handler rearms it after the player actually leaves.
+        internal void SuppressReturnUntilExit(Rigidbody2D body)
+        {
+            if (body == null || body != _player || !TryGetComponent<Collider2D>(out var trigger)) return;
+            foreach (var collider in body.GetComponentsInChildren<Collider2D>())
+                if (collider != null && collider.enabled && collider.gameObject.activeInHierarchy &&
+                    collider.attachedRigidbody == body && trigger.bounds.Intersects(collider.bounds))
+                { _handled = true; return; }
+        }
+
         private void OnTriggerEnter2D(Collider2D other) => TryEnter(other);
         private void OnTriggerStay2D(Collider2D other) => TryEnter(other);
         private void OnTriggerExit2D(Collider2D other)

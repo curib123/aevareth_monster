@@ -96,6 +96,7 @@ namespace Aevareth.Editor
             Set(view,"_progressFill",fill);Set(view,"_progressLabel",label);Set(view,"_progressMarker",shine.rectTransform);
             Layout(canvas,safe,(illustration.rectTransform,new Rect(0,0,941,1450)),(label.rectTransform,new Rect(80,1454,781,70)),(track.rectTransform,new Rect(80,1547,781,16)));
             Canvas.ForceUpdateCanvases();root.GetComponent<GildedLayout>().ApplyLayout();Canvas.ForceUpdateCanvases();
+            BattleTransitionAuthoring.Configure(root);
             PrefabUtility.SaveAsPrefabAsset(root,Root+"Resources/Aevareth/UI/GildedLoading.prefab");return root;
         }
         private static GameObject BuildExperienceResource()

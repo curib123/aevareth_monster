@@ -175,7 +175,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator LeavingAWildBattleReturnsToTheVerdantCourseCheckpoint()
+        public IEnumerator LeavingAWildBattleRestoresTheExactCoursePositionWithoutRetriggering()
         {
             yield return OpenMap(legacyRoute: true);
             var map = CurrentMapScreen().CurrentMap;
@@ -197,17 +197,28 @@ namespace Aevareth.Tests.PlayMode
                 "The physical wild encounter must open. Player=" + body.position + "; trigger=" + point.GetComponent<Collider2D>().bounds +
                 "; current=" + AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id + "; can process=" + screen.CanProcessPlatformerStory +
                 "; modal=" + screen.IsModalOpen + "; error=" + AppRoot.Instance.World.LastError);
+            var enemyElement=AppRoot.Instance.World.Encounter.Enemy.Element;
             yield return WaitForScene(BattlePath);
             yield return Click(FindButton("BattleRetreatButton"));
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));
+            var overlay=UnityEngine.Object.FindAnyObjectByType<GildedLoadingScreen>();
+            Assert.That(overlay,Is.Not.Null);
+            var returnIris=overlay.GetComponentInChildren<BattleIrisGraphic>(true);
+            Assert.That(returnIris.gameObject.activeInHierarchy,Is.True,
+                "Returning from a wild battle must close the same iris before restoring the course.");
+            Assert.That((Color)typeof(BattleIrisGraphic).GetField("_elementColor",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(returnIris),
+                Is.EqualTo(MapElementGraphic.ElementColor(enemyElement)),"The returning iris keeps the encountered monster's element.");
             yield return WaitForScene(MapPath);
+            yield return new WaitForSecondsRealtime(.8f);
+            Assert.That(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, Is.EqualTo(MapPath),
+                "Returning inside an encounter trigger must not immediately reopen battle.");
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
             var returned = SceneComponent<PlatformerAdventureView>();
             Assert.That(returned.gameObject.activeInHierarchy, Is.True, "Battle return should resume the selected walking route.");
             Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(wild.Id));
-            var checkpoint = returned.transform.Find("Emerald Falls Checkpoint");
             Assert.That(returned.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position.x,
-                Is.EqualTo(checkpoint.position.x).Within(.1f));
+                Is.EqualTo(target.x).Within(.1f), "The iris must reopen at the player's actual saved position.");
         }
 
         [UnityTest, Timeout(240000)]
@@ -404,17 +415,53 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator WildEncounterAutomaticallyStartsBattleAfterItsPresentation()
+        public IEnumerator WildEncounterClosesAnIrisAndAutomaticallyStartsBattle()
         {
             yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
             var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
             MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;
-            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);float start=Time.realtimeSinceStartup;yield return ReachCourseLocation(wild);
-            Assert.That(screen.IsModalOpen,Is.True);
-            Assert.That(screen.GetComponentsInChildren<Button>().Any(button=>button.name=="MapBattleButton"||button.name=="MapMaybeLaterButton"),Is.False);
+            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);
+            string guidance=(string)typeof(WorldMapScreen).GetMethod("FirstBattleGuidance",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(screen,null);
+            yield return ReachCourseLocation(wild);
             yield return WaitFor(()=>screen==null||screen.IsLoading,"Wild encounters start automatically.");
-            Assert.That(Time.realtimeSinceStartup-start,Is.GreaterThanOrEqualTo(2f));
+            var overlay=UnityEngine.Object.FindAnyObjectByType<GildedLoadingScreen>();
+            Assert.That(overlay,Is.Not.Null,"Wild encounters use the existing loading owner.");
+            var iris=overlay.GetComponentInChildren<BattleIrisGraphic>(true);
+            Assert.That(iris,Is.Not.Null);Assert.That(iris.gameObject.activeInHierarchy,Is.True);
+            Assert.That((Color)typeof(BattleIrisGraphic).GetField("_elementColor",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(iris),
+                Is.EqualTo(MapElementGraphic.ElementColor(AppRoot.Instance.World.Encounter.Enemy.Element)));
+            Assert.That(screen.IsModalOpen,Is.False,"The iris closes over the course without the old encounter delay.");
             yield return WaitForScene(BattlePath);Assert.That(CurrentBattleScreen().State,Is.Not.Null);
+            if (!string.IsNullOrEmpty(guidance))
+            {
+                Assert.That(FindText("BattleMessage").text,Is.EqualTo(guidance.Trim()),"The first battle guidance must remain visible in battle.");
+                Assert.That(FindText("BattleMessage").isActiveAndEnabled,Is.True);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator WildEncounterWithAnUnavailableBattleSceneOffersRetry()
+        {
+            yield return OpenMap();var screen=CurrentMapScreen();var map=screen.CurrentMap;
+            var wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);CompleteRequirements(map,wild,new System.Collections.Generic.HashSet<string>());
+            MoveFixtureToNode(map,wild);yield return ReloadExploration();screen=CurrentMapScreen();map=screen.CurrentMap;
+            wild=map.Nodes.First(node=>node.Trigger==NodeTrigger.Wild);
+            var path=typeof(WorldMapScreen).GetField("_battleScenePath",BindingFlags.Instance|BindingFlags.NonPublic);
+            string original=(string)path.GetValue(screen);
+            path.SetValue(screen,"Assets/missing-wild-battle.unity");
+            try
+            {
+                yield return ReachCourseLocation(wild);
+                yield return WaitFor(()=>FindButton("MapBattleButton",false).isActiveAndEnabled,"An unavailable battle must offer a retry.");
+                Assert.That(screen.IsLoading,Is.False);
+                Assert.That(AppRoot.Instance.World.Encounter,Is.Not.Null);
+                Assert.That(screen.IsModalOpen,Is.True);
+                path.SetValue(screen,original);
+                yield return Click(FindButton("MapBattleButton"));
+                yield return WaitForScene(BattlePath);
+                Assert.That(CurrentBattleScreen().State,Is.Not.Null);
+            }
+            finally { if (screen != null) path.SetValue(screen,original); }
         }
 
         [UnityTest]

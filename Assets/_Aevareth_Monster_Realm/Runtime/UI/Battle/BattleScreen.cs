@@ -206,6 +206,7 @@ namespace Aevareth.UI
         {
             if (_initialized) return;
             _initialized = true;
+            string battleGuidance = GildedLoadingScreen.ConsumeBattleGuidance();
             SetGrowthVisible(false);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -259,7 +260,7 @@ namespace Aevareth.UI
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
             SetText(_enemyName, $"{_encounter.Enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
             SetText(_playerName, $"{player.DisplayName.ToUpperInvariant()}  LV. {_battle.PlayerLevel}");
-            SetText(_message, string.Empty);
+            SetText(_message, battleGuidance);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
             if (_feedback != null) _feedback.gameObject.SetActive(false);
@@ -839,8 +840,12 @@ namespace Aevareth.UI
             try
             {
                 if (_battle != null && destination == _mapScenePath) _world.RequestExplorationReturn();
-                if (GildedLoadingScreen.LoadSceneAsync(destination, LoadSceneMode.Single) == null)
-                    throw new InvalidOperationException("Unity did not start loading the world map.");
+                bool wildBattle = destination == _mapScenePath && _battle != null && _encounter != null && !_encounter.IsTrainer &&
+                    _encounter.Node != null && _encounter.Node.Trigger == NodeTrigger.Wild && _encounter.Enemy != null;
+                var operation = wildBattle
+                    ? GildedLoadingScreen.LoadBattleIrisAsync(destination, _encounter.Enemy.Element, LoadSceneMode.Single)
+                    : GildedLoadingScreen.LoadSceneAsync(destination, LoadSceneMode.Single);
+                if (operation == null) throw new InvalidOperationException("Unity did not start loading the world map.");
                 if (_battle == null || destination != _mapScenePath)
                 {
                     _world.ConsumePlatformerReturnIntent();
