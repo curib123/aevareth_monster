@@ -33,13 +33,13 @@ namespace Aevareth.UI
         }
         private void ChooseMonsterSkill(int index)
         {
-            if(_monsterTab!=1||_entry==null||!_entry.Discovered||index<0||index>=BattleSkills.All.Count)return;
+            if(_monsterTab!=1||_entry==null||!_entry.Discovered||index<0||index>=SkillLearning.Progression(_entry.Monster).Count)return;
             if(!string.IsNullOrEmpty(_pendingMonsterSkill)){_pendingMonsterSkill=null;RefreshDetail();}
-            var skill=BattleSkills.All[index];
+            var skill=SkillLearning.Progression(_entry.Monster)[index];
             SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Description+ElementMatchupText.ForSkill(skill));
             if(!_entry.Owned||_monsterSession==null)return;
             if(!SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats))
-            {SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Requirements+"\n"+skill.Description+ElementMatchupText.ForSkill(skill));return;}
+            {SetMonsterSkillNotice(skill.DisplayName+" · Unlocks at level "+SkillLearning.UnlockLevel(_entry.Monster,skill)+"\n"+skill.Description+ElementMatchupText.ForSkill(skill));return;}
             foreach(var equipped in _entry.EquippedSkills)if(equipped!=null&&equipped.Id==skill.Id)
                 return;
             if(!_monsterSession.TryLearnSkill(_entry.Id,skill.Id,_monsterStarter,_catalog))
@@ -144,7 +144,7 @@ namespace Aevareth.UI
                 _monsterElementMatchups.text=_entry.Discovered?ElementMatchupText.ForElement(_entry.Monster.Element):string.Empty;
             }
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();
-            if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+BattleSkills.All.Count;}
+            if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+SkillLearning.Progression(_entry.Monster).Count;}
             if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.Discovered&&skills);
             foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered&&skills);
             if(_skillFilterRoot!=null)_skillFilterRoot.gameObject.SetActive(_entry.Discovered&&skills);
@@ -188,7 +188,8 @@ namespace Aevareth.UI
             int free=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster):0;
             for(int i=0;i<_monsterGrowthValues.Length&&i<values.Length;i++)if(_monsterGrowthValues[i]!=null)_monsterGrowthValues[i].text=values[i];
             for(int i=0;i<_monsterGrowthButtons.Length;i++)if(_monsterGrowthButtons[i]!=null)_monsterGrowthButtons[i].interactable=_entry.Owned&&free>0&&(i!=(int)MonsterStat.Critical||stats.CriticalChance<.5f);
-            if(_equippedLabel!=null)_equippedLabel.text=_entry.Owned?"Equipped skills \u00b7 "+_entry.EquippedSkills.Count+" / "+_equippedPanels.Length:"Not bonded \u00b7 No equipped skills";
+            int equippedCount=0;foreach(var skill in _entry.EquippedSkills)if(skill!=null)equippedCount++;
+            if(_equippedLabel!=null)_equippedLabel.text=_entry.Owned?"Equipped skills \u00b7 "+equippedCount+" / "+_equippedPanels.Length:"Not bonded \u00b7 No equipped skills";
             // Entries are immutable read-only snapshots, including learned skills,
             // equipped slots and finite uses. Form/back previews change none of them.
             if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
@@ -215,14 +216,15 @@ namespace Aevareth.UI
                 _equippedPanels[i].SetLibraryLockVisible(false);
                 _equippedPanels[i].Show(skill,Rune(skill),_entry.GetSkillUses(skill),string.Empty,false,true);
             }
+            var progression=SkillLearning.Progression(_entry.Monster);
             for(int i=0;i<_skillPanels.Length;i++)
             {
                 if(_skillPanels[i]==null)continue;
-                if(i>=BattleSkills.All.Count){_skillPanels[i].gameObject.SetActive(false);continue;}
-                BattleSkill skill=BattleSkills.All[i];bool learned=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
+                if(i>=progression.Count){_skillPanels[i].Show(null,null,0,string.Empty,false,true);_skillPanels[i].gameObject.SetActive(false);continue;}
+                BattleSkill skill=progression[i];bool learned=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
                 bool eligible=_entry.Owned&&SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats);
                 string state=isEquipped?"Equipped":learned?"Learned":
-                    eligible?"Available to learn":"Locked \u00b7 "+skill.Requirements;
+                    eligible?"Available to learn":"Unlocks at level "+SkillLearning.UnlockLevel(_entry.Monster,skill);
                 _skillPanels[i].SetCornerRoleVisible(false);
                 _skillPanels[i].SetLibraryLockVisible(true);
                 _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible,true);

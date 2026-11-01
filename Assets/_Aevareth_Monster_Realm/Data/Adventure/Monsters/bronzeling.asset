@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Bronzeling
   FamilyDescription: "Bronzelings gather where warm winds meet rocky heights. Their bright feathers gleam like old bronze in the morning sun."
   Element: 3
+  SkillProgression:
+  - air-sky-talon
+  - air-gale-dart
+  - air-tailwind
+  - air-cloudguard
+  - air-clear-skies
+  - fire-scorch
+  - fire-flame-ward
+  - air-wind-veil
+  - fire-kindle
+  - air-shearing-gust
+  - fire-ember-shot
+  - air-heavens-divide
+  - fire-phoenix-fang
+  - air-siphon-talon
+  - air-vacuum-bind
+  - fire-blazing-claw
+  - fire-ash-renewal
+  - air-vacuum-needle
+  - fire-caldera-rupture
+  - fire-molten-armor
+  - air-tempest-spiral
   Front: {fileID: -2690792559708188323, guid: 81096c32aeec2c04ba5f708b563a605a, type: 3}
   Back: {fileID: -4571828015118065507, guid: 9b3c568c99530104593318a16c8e723c, type: 3}
   EvolutionFront:

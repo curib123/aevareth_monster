@@ -7,6 +7,20 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class StarterBattleBalanceTests
     {
+        [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
+        public void EachStarterCanUseItsOnlyOpeningSkill(string id)
+        {
+            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + id + ".asset");
+            var enemy = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "leafkit.asset");
+            var skills = SkillLearning.Generate(player, 1, MonsterStats.For(player, 1), 1);
+            Assert.That(skills.Count, Is.EqualTo(1));
+            var battle = new BattleState(player, enemy, false, 3, 1, 1, equippedSkills: skills);
+            Assert.That(battle.CanUseSkill(0), Is.True);
+            Assert.That(battle.PreviewSkillDamage(0), Is.GreaterThan(0));
+            Assert.That(battle.TryUseSkill(0), Is.True);
+        }
+
         [Test] public void SeededOpeningLoadoutsCanDefeatTheRetainedOpeningRenewalOpponent()
         {
             const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";

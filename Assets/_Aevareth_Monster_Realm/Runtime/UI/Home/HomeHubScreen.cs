@@ -144,6 +144,7 @@ namespace Aevareth.UI
                     bool hasMoves = false, hasUsableMove = false;
                     foreach (BattleSkill move in world.Progress.GetEquippedSkills(active))
                     {
+                        if (move == null) continue;
                         hasMoves = true;
                         if (world.Progress.GetSkillUses(active.Id, move) > 0) hasUsableMove = true;
                     }

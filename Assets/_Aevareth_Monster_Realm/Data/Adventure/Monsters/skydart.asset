@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Skydart
   FamilyDescription: "Quick and curious, Skydarts weave through mountain winds. Their playful flights are often the first sign of a changing breeze."
   Element: 3
+  SkillProgression:
+  - air-siphon-talon
+  - water-aqua-slash
+  - air-tailwind
+  - air-cloudguard
+  - water-aqua-wall
+  - water-pressure-needle
+  - air-vacuum-bind
+  - air-sky-talon
+  - water-undertow
+  - water-tidal-wave
+  - air-gale-dart
+  - water-purifying-tide
+  - air-heavens-divide
+  - air-vacuum-needle
+  - water-eroding-rain
+  - air-shearing-gust
+  - water-deepwater-guard
+  - air-wind-veil
+  - air-clear-skies
+  - water-tide-focus
+  - air-tempest-spiral
   Front: {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
   Back: {fileID: -8741071136333515919, guid: 0626811643caa624aabc8a3ad51fdb72, type: 3}
   EvolutionFront:

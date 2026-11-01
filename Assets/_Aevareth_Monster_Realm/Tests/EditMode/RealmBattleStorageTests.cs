@@ -13,6 +13,7 @@ namespace Aevareth.Tests.EditMode
             string path=Path.Combine(directory,"world.json");
             var hero=ScriptableObject.CreateInstance<MonsterDefinition>();hero.Id="hero";hero.MaxHp=50000;hero.Attack=2;hero.Defence=20;
             var enemy=ScriptableObject.CreateInstance<MonsterDefinition>();enemy.Id="enemy";enemy.MaxHp=50000;enemy.Attack=2;enemy.Defence=20;
+            hero.SkillProgression=new[]{BattleSkills.ForElement(hero.Element)[0].Id};enemy.SkillProgression=new[]{BattleSkills.ForElement(enemy.Element)[0].Id};
             var map=ScriptableObject.CreateInstance<MapDefinition>();map.Id="storage";map.EncounterPool=new[]{enemy};map.Nodes=new[]{new MapNodeDefinition{Id="start",Trigger=NodeTrigger.Wild,Level=1,WildPool=new[]{enemy}}};
             try
             {

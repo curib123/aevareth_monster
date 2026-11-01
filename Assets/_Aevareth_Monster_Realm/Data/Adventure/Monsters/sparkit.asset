@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Sparkit
   FamilyDescription: "Inquisitive Sparkits play wherever storms have passed. Tiny sparks dance around them when their excitement grows."
   Element: 4
+  SkillProgression:
+  - electric-spark-bolt
+  - fire-ember-shot
+  - fire-furnace-focus
+  - electric-voltage-drain
+  - fire-scorch
+  - fire-molten-armor
+  - electric-battery-bite
+  - electric-ion-corrosion
+  - electric-overcharge
+  - fire-blazing-claw
+  - fire-phoenix-fang
+  - electric-grounding-ward
+  - fire-kindle
+  - electric-circuit-guard
+  - electric-static-barrier
+  - fire-ash-renewal
+  - fire-inferno-wave
+  - electric-arc-needle
+  - electric-thunder-claw
+  - electric-thunderbreak
+  - electric-storm-lance
   Front: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   Back: {fileID: -4571828015118065507, guid: 89f249ceb2c17d744b6b400726eb98c0, type: 3}
   EvolutionFront:

@@ -133,10 +133,11 @@ namespace Aevareth.Tests.EditMode
             return battle;
         }
         private static BattlePartyMember Member(MonsterDefinition monster,int hp)=>
-            new BattlePartyMember(monster,1,hp,MonsterStats.For(monster,1),BattleSkills.ForElement(monster.Element));
+            new BattlePartyMember(monster,1,hp,MonsterStats.For(monster,1),SkillLearning.Generate(monster,1,MonsterStats.For(monster,1),0));
         private MonsterDefinition Monster(string id,int hp)
         {
             var monster=ScriptableObject.CreateInstance<MonsterDefinition>();monster.Id=monster.DisplayName=id;
+            monster.SkillProgression=new[]{BattleSkills.ForElement(MapElement.Grass)[0].Id};
             monster.MaxHp=hp;monster.Attack=8;monster.Defence=1;monster.Front=_portrait;_created.Add(monster);return monster;
         }
         private Object Field(int index,string name)=>_slots.GetArrayElementAtIndex(index).FindPropertyRelative(name).objectReferenceValue;

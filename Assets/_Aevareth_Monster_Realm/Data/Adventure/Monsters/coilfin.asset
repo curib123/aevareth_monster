@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Coilfin
   FamilyDescription: "Coilfins gather in lively shoals where water catches the light, weaving around one another in quick spirals."
   Element: 4
+  SkillProgression:
+  - electric-battery-bite
+  - electric-spark-bolt
+  - electric-grounding-ward
+  - water-bubble-shot
+  - water-pressure-needle
+  - electric-thunder-claw
+  - water-tide-focus
+  - water-leeching-current
+  - water-undertow
+  - electric-circuit-guard
+  - electric-overcharge
+  - water-aqua-wall
+  - water-purifying-tide
+  - water-eroding-rain
+  - electric-static-barrier
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - electric-arc-needle
+  - electric-storm-lance
+  - electric-voltage-drain
+  - water-tidal-wave
   Front: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
   Back: {fileID: -4571828015118065507, guid: 801dddd4ada722440b926e1e5af13b05, type: 3}
   EvolutionFront:

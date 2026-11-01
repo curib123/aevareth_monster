@@ -29,6 +29,11 @@ namespace Aevareth.Tests.EditMode
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = "leafkit"; _monster.DisplayName = "Leafkit";
             _monster.MaxHp = 60; _monster.Attack = 12;
+            _monster.SkillProgression = BattleSkills.NativeLearnset(MapElement.Grass).Take(4)
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Take(1))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Grass).Skip(4))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Skip(1).Take(8))
+                .Select(skill => skill.Id).ToArray();
             _canvas = new GameObject("Training Test Canvas", typeof(RectTransform), typeof(Canvas));
             _canvas.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1080, 1920);
@@ -74,10 +79,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CrossElementLearningRequiresAnExplicitSlotAndPersistsWithoutSelectingAnotherCompanion()
+        public void UnlockedCrossElementMoveRequiresAnExplicitSlotAndPersistsWithoutSelectingAnotherCompanion()
         {
-            WorldSession session = SessionAtLevel(1);
-            BattleSkill water = BattleSkills.All.First(skill => skill.Element == MapElement.Water && skill.UnlockLevel == 1);
+            WorldSession session = SessionAtLevel(20);
+            BattleSkill water = BattleSkills.Find(_monster.SkillProgression[4]);
             string[] original = session.Progress.GetEquippedSkills(_monster).Select(skill => skill.Id).ToArray();
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, null, null);
             Button("CompanionTrainingSkillsTab").onClick.Invoke();
@@ -120,35 +125,30 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void FailedLearningAndEquipmentRemainRetryableWithoutOptimisticUiState()
+        public void FailedEquipmentRemainsRetryableWithoutOptimisticUiState()
         {
-            WorldSession session = SessionAtLevel(1);
-            BattleSkill water = BattleSkills.All.First(skill => skill.Element == MapElement.Water && skill.UnlockLevel == 1);
+            WorldSession session = SessionAtLevel(20);
+            BattleSkill water = BattleSkills.Find(_monster.SkillProgression[4]);
             string originalSlot = session.Progress.GetEquippedSkills(_monster)[1].Id;
             int changes = 0;
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, () => changes++, null);
             Button("CompanionTrainingSkillsTab").onClick.Invoke();
-            File.Delete(_path); Directory.CreateDirectory(_path);
+            string original = File.ReadAllText(_path);
             Button("TrainSkill_" + water.Id).onClick.Invoke();
             Assert.That(changes, Is.Zero);
-            Assert.That(session.Progress.GetKnownSkillIds(_monster), Does.Not.Contain(water.Id));
-            Assert.That(Button("TrainingSlot1").interactable, Is.False);
-            Assert.That(Text("TrainingStatus").text, Is.EqualTo(session.LastError));
-
-            Directory.Delete(_path);
-            Button("TrainSkill_" + water.Id).onClick.Invoke();
-            Assert.That(changes, Is.EqualTo(1));
+            Assert.That(session.Progress.GetKnownSkillIds(_monster), Does.Contain(water.Id));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original), "Selecting an automatic unlock is read-only.");
             Assert.That(Button("TrainingSlot1").interactable, Is.True);
             File.Delete(_path); Directory.CreateDirectory(_path);
             Button("TrainingSlot1").onClick.Invoke();
-            Assert.That(changes, Is.EqualTo(1));
+            Assert.That(changes, Is.Zero);
             Assert.That(session.Progress.GetEquippedSkills(_monster)[1].Id, Is.EqualTo(originalSlot));
             Assert.That(Text("TrainingStatus").text, Is.EqualTo(session.LastError));
             Assert.That(Button("TrainingSlot1").interactable, Is.True);
 
             Directory.Delete(_path);
             Button("TrainingSlot1").onClick.Invoke();
-            Assert.That(changes, Is.EqualTo(2));
+            Assert.That(changes, Is.EqualTo(1));
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(_monster)[1].Id, Is.EqualTo(water.Id));
         }
 
@@ -176,13 +176,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CatalogFiltersKeepEveryElementAccessibleAndLockedSkillsCannotWrite()
+        public void CatalogFiltersShowAuthoredMovesAndLockedSkillsCannotWrite()
         {
             WorldSession session = SessionAtLevel(1);
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, null, null);
             Button("CompanionTrainingSkillsTab").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
-            BattleSkill locked = BattleSkills.All.First(skill => skill.UnlockLevel == 40);
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(21));
+            BattleSkill locked = BattleSkills.Find(_monster.SkillProgression[4]);
             Assert.That(Button("TrainSkill_" + locked.Id).interactable, Is.True, "Locked move descriptions must remain reachable by controller.");
             string original = File.ReadAllText(_path);
             Button("TrainSkill_" + locked.Id).onClick.Invoke();
@@ -191,7 +191,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(12));
             Assert.That(Text("TrainingElementFilterLabel").text, Does.Contain("LAND"));
             for (int i = 0; i < 10; i++) Button("TrainingElementFilter").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(120));
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(21));
         }
 
         [Test]

@@ -93,7 +93,7 @@ namespace Aevareth.UI
                     (query.Length==0||skill.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0);
                 panel.gameObject.SetActive(visible);if(visible)count++;
             }
-            if(_skillLibraryLabel!=null)_skillLibraryLabel.text="Skill library · "+count+" / "+BattleSkills.All.Count;
+            if(_skillLibraryLabel!=null)_skillLibraryLabel.text="Skill library · "+count+" / "+SkillLearning.Progression(_entry.Monster).Count;
             if(_skillFilterClear!=null)_skillFilterClear.interactable=_skillFilterSearch!=null&&_skillFilterSearch.text.Length>0;
             if(_skillFilterEmpty!=null)_skillFilterEmpty.gameObject.SetActive(count==0);
             if(!relayout)return;

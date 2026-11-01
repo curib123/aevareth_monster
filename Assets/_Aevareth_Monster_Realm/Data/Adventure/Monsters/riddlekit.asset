@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Riddlekit
   FamilyDescription: "Riddlekits are curious and clever, watching travelers closely before darting away to find another hiding place."
   Element: 9
+  SkillProgression:
+  - psychic-essence-palm
+  - dark-night-feast
+  - dark-night-mantle
+  - dark-night-slash
+  - dark-dread-mark
+  - dark-dark-sphere
+  - dark-veiled-guard
+  - psychic-thought-needle
+  - psychic-fractured-armor
+  - dark-void-cleansing
+  - psychic-psycho-shield
+  - dark-oblivion-rupture
+  - psychic-reality-break
+  - psychic-clairvoyance
+  - psychic-mindguard
+  - psychic-astral-palm
+  - psychic-mind-bolt
+  - psychic-mind-fracture
+  - dark-umbral-focus
+  - psychic-lucid-ward
+  - psychic-astral-singularity
   Front: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
   Back: {fileID: -4571828015118065507, guid: f1ff43eefcd8cc74db7742d680361616, type: 3}
   EvolutionFront:

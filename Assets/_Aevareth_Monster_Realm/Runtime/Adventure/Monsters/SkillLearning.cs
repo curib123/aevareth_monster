@@ -6,17 +6,36 @@ namespace Aevareth.Adventure
     /// <summary>One eligibility boundary for learning, equipment, encounter AI and progression.</summary>
     public static class SkillLearning
     {
-        public const int MaximumAutomaticSkills = 8;
-        public static bool Eligible(BattleSkill skill, MonsterDefinition monster, int level, MonsterStats stats, bool nativeOnly = false)
+        public const int MaximumAutomaticSkills = 21;
+
+        public static IReadOnlyList<BattleSkill> Progression(MonsterDefinition monster)
         {
-            if (skill == null || monster == null || BattleSkills.Find(skill.Id) != skill ||
-                level < skill.UnlockLevel || stats.Offence < skill.MinimumOffence || stats.Defence < skill.MinimumDefence ||
-                nativeOnly && skill.Element != monster.Element) return false;
-            int forms = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
-            return monster.GetEvolutionStage(level) >= Math.Min(forms, skill.MinimumEvolutionStage);
+            var skills = new List<BattleSkill>();
+            if (monster?.SkillProgression == null) return skills.AsReadOnly();
+            for (int i = 0; i < Math.Min(monster.SkillProgression.Length, MaximumAutomaticSkills); i++)
+            {
+                BattleSkill skill = BattleSkills.Find(monster.SkillProgression[i]);
+                if (skill != null) skills.Add(skill);
+            }
+            return skills.AsReadOnly();
         }
 
-        // Stable across processes/platforms; never use string.GetHashCode for persistent randomization.
+        // Zero means this skill does not belong to the monster's authored progression.
+        public static int UnlockLevel(MonsterDefinition monster, BattleSkill skill)
+        {
+            if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
+            int index = Array.IndexOf(monster.SkillProgression, skill.Id);
+            return index < 0 || index >= MaximumAutomaticSkills ? 0 : index == 0 ? 1 : index * 5;
+        }
+
+        public static bool Eligible(BattleSkill skill, MonsterDefinition monster, int level, MonsterStats stats, bool nativeOnly = false)
+        {
+            int unlockLevel = UnlockLevel(monster, skill);
+            return unlockLevel > 0 && unlockLevel <= MonsterGrowth.ClampLevel(level) &&
+                (!nativeOnly || skill.Element == monster.Element);
+        }
+
+        // Retained for save and encounter identity compatibility; it does not select skills.
         public static int Seed(int seed, string identity)
         {
             unchecked
@@ -32,31 +51,10 @@ namespace Aevareth.Adventure
         public static IReadOnlyList<BattleSkill> Generate(MonsterDefinition monster, int level, MonsterStats stats, int seed)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
-            var selected = new List<BattleSkill>();
-            MonsterStats initial = MonsterStats.For(monster, 1);
-            foreach (SkillRole role in new[] { SkillRole.Ranged, SkillRole.Direct, SkillRole.Buff, SkillRole.Shield })
-                Choose(monster, 1, initial, Seed(seed, role.ToString()), selected, role, 1);
-            foreach (int milestone in new[] { 10, 20, 40, 80 })
-            {
-                if (level < milestone) break;
-                MonsterStats milestoneStats = MonsterStats.For(monster, milestone);
-                Choose(monster, milestone, milestoneStats, Seed(seed, "level-" + milestone), selected,
-                    milestone >= 40 ? SkillRole.Ultimate : SkillRole.Debuff, milestone);
-            }
-            selected.RemoveAll(skill => !Eligible(skill, monster, level, stats, true));
-            return selected.AsReadOnly();
-        }
-
-        private static void Choose(MonsterDefinition monster, int level, MonsterStats stats, int seed,
-            List<BattleSkill> selected, SkillRole role, int unlockLevel)
-        {
-            if (selected.Count >= MaximumAutomaticSkills) return;
-            var pool = new List<BattleSkill>();
-            foreach (BattleSkill skill in BattleSkills.NativeLearnset(monster.Element))
-                if (skill.Role == role && skill.UnlockLevel == unlockLevel && Eligible(skill, monster, level, stats, true) &&
-                    !selected.Contains(skill)) pool.Add(skill);
-            if (pool.Count == 0) return;
-            selected.Add(pool[seed % pool.Count]);
+            var skills = new List<BattleSkill>();
+            foreach (BattleSkill skill in Progression(monster))
+                if (Eligible(skill, monster, level, stats)) skills.Add(skill);
+            return skills.AsReadOnly();
         }
     }
 }

@@ -32,7 +32,7 @@ namespace Aevareth.Adventure
         internal IReadOnlyDictionary<string,int> GetBattleSkillUses(MonsterDefinition monster)
         {
             var result=new Dictionary<string,int>(StringComparer.Ordinal);
-            foreach(var skill in GetEquippedSkills(monster)) result.Add(skill.Id,GetSkillUses(monster.Id,skill));
+            foreach(var skill in GetEquippedSkills(monster)) if(skill!=null) result.Add(skill.Id,GetSkillUses(monster.Id,skill));
             return result;
         }
     }

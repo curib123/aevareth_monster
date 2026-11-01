@@ -46,7 +46,7 @@ namespace Aevareth.Adventure
             BattleSkill skill = BattleSkills.Find(skillId);
             if (skill == null) return TrainingError("Choose a skill from the training library.");
             if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monsterId), Progress.GetMonsterStats(monster)))
-                return TrainingError(skill.DisplayName + " requires " + skill.Requirements + ".");
+                return TrainingError("This skill is not unlocked in this companion's progression.");
             foreach (string known in Progress.GetKnownSkillIds(monster))
                 if (known == skill.Id) { LastError = string.Empty; return true; }
             WorldProgress updated = Progress.Copy(); updated.MaterializeSkills(monster); updated.LearnSkill(monsterId, skill.Id);
@@ -109,7 +109,11 @@ namespace Aevareth.Adventure
                 if (record == null || !ValidMonsterId(record.monsterId) || !monsters.Add(record.monsterId) ||
                     record.skillIds == null || (equipped && record.skillIds.Length != 4)) return false;
                 var skills = new HashSet<string>(StringComparer.Ordinal);
-                foreach (string id in record.skillIds) if (!ValidMonsterId(id) || !skills.Add(id)) return false;
+                foreach (string id in record.skillIds)
+                {
+                    if (equipped && string.IsNullOrEmpty(id)) continue;
+                    if (!ValidMonsterId(id) || !skills.Add(id)) return false;
+                }
             }
             return true;
         }

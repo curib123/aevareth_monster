@@ -102,7 +102,7 @@ namespace Aevareth.Adventure
         public bool IsValid => (version==1||version==2||version==3)&&
             (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
-            ValidMoves(playerMoves,version==3?0:4)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
+            ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
             (version!=3||(ValidParty()&&ValidEnemyTeam()));
         private bool ValidEnemyTeam()
         {
@@ -316,9 +316,10 @@ namespace Aevareth.Adventure
         {
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
             if(state.version==3)throw new ArgumentException("A party checkpoint requires all saved party companions.");
-            var skills=new List<BattleSkill>();foreach(var move in state.playerMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved battle move is unavailable.");skills.Add(skill);}
-            var enemyEquipment=new List<BattleSkill>();foreach(var move in state.enemyMoves){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved enemy move is unavailable.");enemyEquipment.Add(skill);}
             MonsterStats frozen=state.version>=2?state.playerStats.Stats:stats;
+            var skills=SavedSkills(state.playerMoves,player,state.playerLevel,frozen);
+            var enemyStats=state.version>=2?state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default);
+            var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats);
             var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,frozen.MaxHp),frozen,skills,null,state.enemySkillSeed,
                 state.version>=2?(MonsterStats?)state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default),
                 state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.legendary,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true);
@@ -345,8 +346,8 @@ namespace Aevareth.Adventure
                 if(id==enemy.Id)activeEnemy=enemy;
                 else if(!byId.TryGetValue(id,out activeEnemy))throw new ArgumentException("A saved trainer companion is unavailable.");
             }
-            var activeSkills=SavedSkills(active.moves);
-            var enemySkills=SavedSkills(state.enemyMoves);
+            var activeSkills=SavedSkills(active.moves,activeDefinition,active.level,active.stats.Stats);
+            var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats);
             var battle=new BattleState(activeDefinition,activeEnemy,state.trainer,state.seed,active.level,state.enemyLevel,
                 Math.Max(1,active.fighter.hp),active.stats.Stats,activeSkills,null,state.enemySkillSeed,state.enemyStats.Stats,
                 (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.legendary,state.rules,true,enemySkills,true);
@@ -358,7 +359,7 @@ namespace Aevareth.Adventure
                 if(!byId.TryGetValue(saved.monsterId,out var definition))throw new ArgumentException("A saved party companion is unavailable.");
                 ValidateMonster(definition,nameof(definitions));
                 var fighter=new Fighter(definition,saved.stats.Stats,battle._rules);RestoreFighter(saved.fighter,fighter);
-                var skills=SavedSkills(saved.moves);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
+                var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills){uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
                 RestoreMoves(saved.moves,skills,uses,cooldowns);
                 battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Fighter=fighter,Skills=skills,Uses=uses,Cooldowns=cooldowns,
@@ -377,8 +378,8 @@ namespace Aevareth.Adventure
                     else if(!byId.TryGetValue(saved.monsterId,out definition))throw new ArgumentException("A saved trainer companion is unavailable.");
                     ValidateMonster(definition,nameof(definitions));
                     var fighter=new Fighter(definition,saved.stats.Stats,battle._rules);RestoreFighter(saved.fighter,fighter);
-                    var skills=SavedSkills(saved.moves);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
-                    foreach(var skill in skills){if(skill.Element!=definition.Element)throw new ArgumentException("A saved trainer move is unavailable.");uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
+                    var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
+                    foreach(var skill in skills){uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
                     RestoreMoves(saved.moves,skills,uses,cooldowns);
                     battle._enemyTeam.Add(new EnemyFighter{Definition=definition,Level=saved.level,SkillSeed=saved.skillSeed,Strategy=(EnemyStrategy)saved.strategy,
                         DifficultyTier=saved.difficultyTier,Rarity=saved.rarity,CaptureResistance=saved.captureResistance,Legendary=saved.legendary,
@@ -389,11 +390,35 @@ namespace Aevareth.Adventure
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
             battle.SnapshotPlayerPhase();battle.PlanEnemyIntent();return battle;
         }
-        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved)
+        private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
         {
             var skills=new List<BattleSkill>();
-            foreach(var move in saved){var skill=BattleSkills.Find(move.id);if(skill==null)throw new ArgumentException("A saved battle move is unavailable.");skills.Add(skill);}
+            foreach(var move in saved){var skill=BattleSkills.Find(move.id);if(SkillLearning.Eligible(skill,monster,level,stats)&&skills.Count<4)skills.Add(skill);}
+            if(skills.Count==0)
+                foreach(var skill in SkillLearning.Generate(monster,level,stats,0)){skills.Add(skill);break;}
             return skills.AsReadOnly();
+        }
+        internal void ReconcileRestoredSkillUses(WorldProgress progress,BattleSnapshot snapshot)
+        {
+            if(_playerParty==null)
+            {
+                ReconcileRestoredSkillUses(progress,_playerDefinition,Skills,_playerUses,snapshot.playerMoves);
+                return;
+            }
+            for(int i=0;i<_playerParty.Count;i++)
+            {
+                var member=_playerParty[i];
+                ReconcileRestoredSkillUses(progress,member.Definition,member.Skills,member.Uses,snapshot.playerParty[i].moves);
+            }
+        }
+        private static void ReconcileRestoredSkillUses(WorldProgress progress,MonsterDefinition monster,IReadOnlyList<BattleSkill> skills,
+            Dictionary<string,int> uses,BattleMoveSnapshot[] saved)
+        {
+            foreach(var skill in skills)
+            {
+                bool existed=false;foreach(var move in saved)if(move.id==skill.Id){existed=true;break;}
+                if(!existed)uses[skill.Id]=progress.GetSkillUses(monster.Id,skill);
+            }
         }
         private static void RestoreFighter(BattleFighterSnapshot snapshot,Fighter fighter)
         {
@@ -402,11 +427,11 @@ namespace Aevareth.Adventure
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses,Dictionary<string,int> cooldowns)
         {
-            if(saved.Length!=skills.Count)throw new ArgumentException("Saved battle moves have changed.");
             foreach(var move in saved)
             {
                 BattleSkill found=null;foreach(var skill in skills)if(skill.Id==move.id){found=skill;break;}
-                if(found==null||move.uses>found.MaxUses)throw new ArgumentException("Saved battle moves are unavailable.");
+                if(found==null)continue;
+                if(move.uses>found.MaxUses)throw new ArgumentException("Saved battle moves are unavailable.");
                 uses[move.id]=move.uses;cooldowns[move.id]=move.cooldown;
             }
         }

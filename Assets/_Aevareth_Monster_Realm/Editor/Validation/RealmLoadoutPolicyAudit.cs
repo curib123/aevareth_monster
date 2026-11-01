@@ -7,23 +7,22 @@ using UnityEditor;
 using UnityEngine;
 namespace Aevareth.Editor
 {
-    /// <summary>Bounded explicit-library comparison; no granting skills, XP, saves or balance changes.</summary>
+    /// <summary>Bounded tactical loadout audit without changing skills, XP, saves or balance.</summary>
     public static class RealmLoadoutPolicyAudit
     {
         [Serializable] public sealed class Row {public string World,Library,LevelBand;public bool AssumesExplicitTraining;public RealmBalanceAudit.Trial Combat;}
         [Serializable] public sealed class Group {public string World,Library,LevelBand,Build;public int Battles,Wins,Stalls,IllegalActions;public float MeanTurns,MeanRemainingHp;}
         [Serializable] private sealed class Report
         {
-            public string Note="Fixed tactical four-slot heuristic, not exhaustive optimal play or seed selection. Native-generated uses only actual seeded automatic known moves. Native-trained and counter-trained assume the player explicitly used existing free training on the selected eligible moves; these are not initially learned library claims. No inventory items, battle healing purchases, skill refill or extra EXP. All observations use the same normal BattleState and bot.";
+            public string Note="Fixed tactical heuristic using only each monster's authored unlocked skills, not exhaustive optimal play. No inventory items, battle healing purchases, skill refill or extra EXP. All observations use the same normal BattleState and bot.";
             public int[] Seeds;public Group[] Groups;public Row[] Rows;
         }
         private static bool Damaging(BattleSkill skill)=>skill.Kind==SkillKind.Ranged||skill.Kind==SkillKind.Direct||skill.Kind==SkillKind.Debuff&&skill.PowerPercent>0;
         public static IReadOnlyList<BattleSkill> SelectEquipment(MonsterDefinition player,MonsterDefinition enemy,int level,string build,int seed,string library)
         {
-            var stats=RealmBalanceAudit.StatsForAudit(player,level,build);List<BattleSkill> known;
-            if(library=="native-generated")known=SkillLearning.Generate(player,level,stats,SkillLearning.Seed(seed,player.Id)).ToList();
-            else if(library=="native-trained"||library=="counter-trained")known=BattleSkills.All.Where(s=>SkillLearning.Eligible(s,player,level,stats,library=="native-trained")).ToList();
-            else throw new ArgumentException("Unknown explicitly labelled audit library.",nameof(library));
+            var stats=RealmBalanceAudit.StatsForAudit(player,level,build);
+            if(library!="authored-progression")throw new ArgumentException("Unknown audit library.",nameof(library));
+            List<BattleSkill> known=SkillLearning.Generate(player,level,stats,seed).ToList();
             var result=new List<BattleSkill>();Action<BattleSkill> add=s=>{if(s!=null&&result.Count<4&&!result.Contains(s))result.Add(s);};
             Func<BattleSkill,double> hit=s=>s.PowerPercent*Elements.EffectivenessPercent(s.Element,enemy.Element);
             var strongest=known.Where(Damaging).OrderByDescending(hit).ThenByDescending(s=>s.Element==player.Element).ThenBy(s=>s.Id,StringComparer.Ordinal).FirstOrDefault();add(strongest);
@@ -37,7 +36,8 @@ namespace Aevareth.Editor
             add(known.Where(s=>s.Kind==SkillKind.Debuff&&!result.Contains(s)).OrderByDescending(s=>s.Status==StatusKind.Weaken?3:s.Status==StatusKind.Poison?2:1).ThenByDescending(hit).ThenBy(s=>s.Id,StringComparer.Ordinal).FirstOrDefault()
                 ??known.FirstOrDefault(s=>s.Kind==SkillKind.Buff&&!result.Contains(s)));
             foreach(var skill in known)if(skill.UnlockLevel<40)add(skill);
-            if(result.Count!=4||result.Count(s=>s.UnlockLevel>=40)>1||result.Any(s=>!known.Contains(s)||!SkillLearning.Eligible(s,player,level,stats)))throw new InvalidOperationException("Audit selected illegal or unlearned equipment.");
+            foreach(var skill in known)add(skill);
+            if(result.Count!=Math.Min(4,known.Count)||result.Any(s=>!known.Contains(s)||!SkillLearning.Eligible(s,player,level,stats)))throw new InvalidOperationException("Audit selected illegal or unlearned equipment.");
             return result.AsReadOnly();
         }
         public static void Run()
@@ -57,12 +57,12 @@ namespace Aevareth.Editor
                     foreach(string band in new[]{"equal-boss-level","solo-main-path","party3-earned-rest"})
                     {
                         int level=band=="equal-boss-level"?boss.Level:campaign.Campaigns.Single(c=>c.Policy==(band=="solo-main-path"?"expanded-solo":"expanded-party3-free-earned-rest")).Worlds.Single(w=>w.World==world).ActiveBeforeGuardian;
-                        foreach(string build in new[]{"none","balanced","offence","defence"})foreach(int seed in seeds)foreach(string library in new[]{"native-generated","native-trained","counter-trained"})
+                        foreach(string build in new[]{"none","balanced","offence","defence"})foreach(int seed in seeds)foreach(string library in new[]{"authored-progression"})
                         {
                             var skills=SelectEquipment(player,boss.TrainerMonster,level,build,seed,library);
                             var result=RealmBalanceAudit.SimulateWithEquipment(player,boss.TrainerMonster,level,boss.Level,build,boss.Strategy,boss.DifficultyTier,seed,120,true,skills);
                             result.Scenario="tactical-library:"+world+":"+library;
-                            rows.Add(new Row{World=world,Library=library,LevelBand=band,AssumesExplicitTraining=library!="native-generated",Combat=result});
+                            rows.Add(new Row{World=world,Library=library,LevelBand=band,AssumesExplicitTraining=false,Combat=result});
                         }
                     }
                 }
@@ -71,7 +71,7 @@ namespace Aevareth.Editor
             var groups=rows.GroupBy(r=>r.World+"|"+r.Library+"|"+r.LevelBand+"|"+r.Combat.Build).Select(g=>new Group{World=g.First().World,Library=g.First().Library,LevelBand=g.First().LevelBand,Build=g.First().Combat.Build,
                 Battles=g.Count(),Wins=g.Count(r=>r.Combat.Victory),Stalls=g.Count(r=>r.Combat.Stalled),IllegalActions=g.Sum(r=>r.Combat.IllegalActions),MeanTurns=(float)g.Average(r=>r.Combat.Turns),MeanRemainingHp=(float)g.Average(r=>r.Combat.PlayerHp/(double)r.Combat.PlayerMaxHp)}).ToArray();
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"realm-loadout-policy-audit.json"),JsonUtility.ToJson(new Report{Seeds=seeds,Groups=groups,Rows=rows.ToArray()},true));
-            Debug.Log("Explicit-library tactical comparison recorded1080actual seeded battles; no gameplay or saved knowledge was changed.");
+            Debug.Log("Authored-progression tactical audit completed; no gameplay or saved knowledge was changed.");
         }
     }
 }

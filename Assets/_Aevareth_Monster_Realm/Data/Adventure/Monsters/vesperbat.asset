@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Vesperbat
   FamilyDescription: "Vesperbats leave their sheltered roosts at dusk, their small wings tracing familiar routes beneath the evening sky."
   Element: 7
+  SkillProgression:
+  - dark-dark-sphere
+  - air-sky-talon
+  - dark-umbral-focus
+  - air-vacuum-bind
+  - dark-dread-mark
+  - dark-night-feast
+  - dark-void-cleansing
+  - air-siphon-talon
+  - dark-hollow-armor
+  - dark-night-slash
+  - dark-night-mantle
+  - air-shearing-gust
+  - air-heavens-divide
+  - dark-oblivion-rupture
+  - air-tailwind
+  - air-cloudguard
+  - dark-shadow-needle
+  - dark-veiled-guard
+  - air-wind-veil
+  - air-gale-dart
+  - dark-eclipse-collapse
   Front: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   Back: {fileID: -4571828015118065507, guid: ec18b4f9015547548ab2381c5c064d79, type: 3}
   EvolutionFront:

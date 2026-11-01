@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Rimecalf
   FamilyDescription: "Rimecalves roam cold meadows in gentle herds, their frosty coats sparkling beneath the pale winter sun."
   Element: 5
+  SkillProgression:
+  - ice-rime-leech
+  - ice-glacier-fang
+  - ice-thawing-ward
+  - ice-crystal-focus
+  - light-beacon-focus
+  - ice-rime-guard
+  - ice-brittle-armor
+  - light-revealing-ray
+  - light-purifying-halo
+  - light-dazzle
+  - light-sunward-guard
+  - light-dawn-strike
+  - ice-cold-snap
+  - ice-permafrost-lance
+  - light-dawn-renewal
+  - ice-ice-shield
+  - ice-glacial-rupture
+  - light-prismatic-needle
+  - ice-frost-shard
+  - light-solar-chorus
+  - ice-frost-destruction
   Front: {fileID: -2690792559708188323, guid: e2a89a60dfcd46b419db44ef8cfbb66e, type: 3}
   Back: {fileID: -4571828015118065507, guid: d752dbd83014a5045a801c46b4bd30b8, type: 3}
   EvolutionFront:

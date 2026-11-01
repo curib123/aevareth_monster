@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Noctyra
   FamilyDescription: "Noctyras keep watch from shadowed branches. Their soft calls pass through the trees when evening settles."
   Element: 7
+  SkillProgression:
+  - dark-dark-sphere
+  - dark-night-slash
+  - dark-veiled-guard
+  - air-cloudguard
+  - dark-void-cleansing
+  - air-siphon-talon
+  - air-shearing-gust
+  - air-gale-dart
+  - dark-umbral-focus
+  - dark-night-feast
+  - dark-eclipse-collapse
+  - air-sky-talon
+  - air-vacuum-bind
+  - dark-dread-mark
+  - air-clear-skies
+  - air-heavens-divide
+  - dark-night-mantle
+  - dark-hollow-armor
+  - air-vacuum-needle
+  - dark-shadow-needle
+  - dark-oblivion-rupture
   Front: {fileID: -2690792559708188323, guid: 31a9f9ecbd7a4814fb4606254906ade2, type: 3}
   Back: {fileID: -4571828015118065507, guid: 0ab5a4e843342a64996744ba93cb49c9, type: 3}
   EvolutionFront:

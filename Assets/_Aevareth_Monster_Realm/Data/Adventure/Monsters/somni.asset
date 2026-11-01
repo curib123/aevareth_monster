@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Somni
   FamilyDescription: "Somnis seek out peaceful resting places. Their calm presence makes a quiet glade feel even more serene."
   Element: 9
+  SkillProgression:
+  - psychic-astral-palm
+  - psychic-essence-palm
+  - grass-cleansing-grove
+  - psychic-mindguard
+  - grass-grove-focus
+  - psychic-mind-bolt
+  - psychic-thought-needle
+  - psychic-fractured-armor
+  - grass-root-aegis
+  - grass-worldroot-rupture
+  - psychic-mind-fracture
+  - psychic-astral-singularity
+  - psychic-psycho-shield
+  - grass-bramble-feast
+  - grass-vine-lash
+  - grass-thornbind
+  - psychic-lucid-ward
+  - psychic-clairvoyance
+  - grass-eroding-roots
+  - grass-seed-lance
+  - psychic-reality-break
   Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   Back: {fileID: -4571828015118065507, guid: ecf218ae7a9e5204d9aa32f1d9178d33, type: 3}
   EvolutionFront:

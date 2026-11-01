@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
@@ -202,10 +203,12 @@ namespace Aevareth.Tests.EditMode
         {
             var player = Monster(MapElement.Grass, "player");
             var enemy = Monster(enemySkill != null ? enemySkill.Element : MapElement.Water, "enemy");
+            player.SkillProgression = playerSkill == null ? BattleSkills.ForElement(MapElement.Grass).Select(skill => skill.Id).ToArray() : new[] { playerSkill.Id };
+            enemy.SkillProgression = new[] { (enemySkill ?? BattleSkills.ForElement(enemy.Element)[0]).Id };
             return new BattleState(player, enemy, false, 0, 100, 100, currentHp,
                 new MonsterStats(1000, 10, 10, 0), playerSkill == null ? BattleSkills.ForElement(MapElement.Grass) : new[] { playerSkill },
                 enemyStats: new MonsterStats(10000, enemyOffence, 0, 0),
-                enemyEquipment: enemySkill == null ? new BattleSkill[0] : new[] { enemySkill });
+                enemyEquipment: new[] { enemySkill ?? BattleSkills.ForElement(enemy.Element)[0] });
         }
 
         private MonsterDefinition Monster(MapElement element, string id)

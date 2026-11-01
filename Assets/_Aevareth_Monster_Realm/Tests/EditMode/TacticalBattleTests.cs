@@ -27,6 +27,7 @@ namespace Aevareth.Tests.EditMode
             MonsterDefinition enemy = Monster(MapElement.Fire, 1000, 1);
             enemy.Defence = 10;
             BattleSkill move = BattleSkills.ForElement(MapElement.Water)[0];
+            player.SkillProgression = new[] { move.Id };
             var battle = new BattleState(player, enemy, false, 0, 1, 1, null,
                 new MonsterStats(1000, 32, 0, 0f), new[] { move });
             // 32 * 125% = 40, then 5 defence, then water vs fire is 75%.
@@ -44,9 +45,10 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, 8);
             player.Passive = PassiveKind.Renewal;
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[2].Id };
             var battle = new BattleState(player, Monster(MapElement.Grass, 1000, 1), false, 0, 1, 1, 200);
             int enemyHp = battle.EnemyHp;
-            Assert.That(battle.TryUseSkill(2), Is.True);
+            Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.LastPlayerDamage, Is.Zero);
             Assert.That(battle.LastPlayerHealing, Is.Zero);
             Assert.That(battle.EnemyHp, Is.EqualTo(enemyHp));
@@ -58,9 +60,10 @@ namespace Aevareth.Tests.EditMode
         public void ShieldAbsorbsAnIncomingHitAndExpiresAfterItsFiniteDuration()
         {
             MonsterDefinition player = Monster(MapElement.Grass, 2000, 8);
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[3].Id };
             var battle = new BattleState(player, Monster(MapElement.Grass, 20000, 10), false, 0);
-            BattleSkill shield = battle.Skills[3];
-            Assert.That(battle.TryUseSkill(3), Is.True);
+            BattleSkill shield = battle.Skills[0];
+            Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
             Assert.That(battle.PlayerHp, Is.EqualTo(battle.PlayerMaxHp));
             Assert.That(battle.PlayerShield, Is.GreaterThan(0));
@@ -74,7 +77,7 @@ namespace Aevareth.Tests.EditMode
         {
             BattleSkill move = BattleSkills.All.First(skill => skill.Element == MapElement.Grass &&
                 skill.Kind == SkillKind.Ranged && skill.CooldownTurns > 0);
-            var battle = new BattleState(Monster(MapElement.Grass, 20000, 8), Monster(MapElement.Grass, 20000, 1),
+            var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 20000, 8, move), Monster(MapElement.Grass, 20000, 1),
                 false, 0, 40, 1, null, new MonsterStats(20000, 8, 0, 0f), new[] { move });
             Assert.That(battle.TryUseSkill(0), Is.True);
             int energy = battle.PlayerEnergy;
@@ -106,7 +109,7 @@ namespace Aevareth.Tests.EditMode
         public void PoisonCanKnockOutBeforeTheEnemyRetaliatesAndClearsAtBattleEnd()
         {
             BattleSkill poison = BattleSkills.All.First(skill => skill.Status == StatusKind.Poison);
-            var battle = new BattleState(Monster(MapElement.Grass, 1000, 8), Monster(MapElement.Poison, 7, 500),
+            var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 1000, 8, poison), Monster(MapElement.Poison, 7, 500),
                 false, 0, 10, 1, null, new MonsterStats(1000, 8, 0, 0f), new[] { poison });
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.Victory, Is.True);
@@ -171,8 +174,9 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ShieldBreakConsumesItsCapacityBeforeHealthAndClearsItsTimer()
         {
-            var battle = new BattleState(Monster(MapElement.Grass, 1000, 8), Monster(MapElement.Grass, 10000, 200), false, 0);
-            battle.TryUseSkill(3);
+            var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 1000, 8, BattleSkills.ForElement(MapElement.Grass)[3]),
+                MonsterWithSkill(MapElement.Grass, 10000, 200, BattleSkills.ForElement(MapElement.Grass)[1]), false, 0);
+            battle.TryUseSkill(0);
             Assert.That(battle.LastEnemyShieldAbsorbed, Is.EqualTo(300));
             Assert.That(battle.LastEnemyDamage, Is.GreaterThan(0));
             Assert.That(battle.PlayerHp, Is.EqualTo(1000 - battle.LastEnemyDamage));
@@ -186,6 +190,7 @@ namespace Aevareth.Tests.EditMode
             MonsterDefinition player = Monster(MapElement.Grass, 5000, 20);
             MonsterDefinition enemy = Monster(MapElement.Grass, 5000, 20);
             BattleSkill weaken = BattleSkills.NativeLearnset(MapElement.Grass)[4];
+            player.SkillProgression = new[] { weaken.Id };
             var debuffed = new BattleState(player, enemy, false, 0, 10, 1, null,
                 new MonsterStats(5000, 20, 0, 0f), new[] { weaken });
             var control = new BattleState(player, enemy, false, 0);
@@ -202,6 +207,7 @@ namespace Aevareth.Tests.EditMode
             MonsterDefinition player = Monster(MapElement.Poison, 5000, 8);
             player.Passive = PassiveKind.Renewal;
             BattleSkill poison = BattleSkills.NativeLearnset(MapElement.Poison)[4];
+            player.SkillProgression = new[] { poison.Id };
             var battle = new BattleState(player, Monster(MapElement.Poison, 5000, 1), false, 0, 10, 1, 500,
                 new MonsterStats(5000, 8, 0, 0f), new[] { poison });
             battle.TryUseSkill(0);
@@ -225,9 +231,10 @@ namespace Aevareth.Tests.EditMode
             var damaging = new BattleState(player, Monster(MapElement.Grass, 10000, 1), false, 0);
             damaging.TryUseSkill(0);
             Assert.That(damaging.GetSkillUses(0), Is.EqualTo(damaging.Skills[0].MaxUses-1));
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[2].Id };
             var buff = new BattleState(player, Monster(MapElement.Grass, 10000, 1), false, 0);
-            buff.TryUseSkill(2);
-            Assert.That(buff.GetSkillUses(2), Is.EqualTo(buff.Skills[2].MaxUses-1));
+            buff.TryUseSkill(0);
+            Assert.That(buff.GetSkillUses(0), Is.EqualTo(buff.Skills[0].MaxUses-1));
         }
 
         [Test]
@@ -248,11 +255,13 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(MapElement.Water, 1000, 100);
             player.Passive = PassiveKind.Precision;
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[2].Id };
             var focused = new BattleState(player, Monster(MapElement.Water, 10000, 1), false, 0);
             Assert.That(focused.PlayerCriticalChance, Is.EqualTo(0.1f).Within(0.001f));
-            focused.TryUseSkill(2);
+            focused.TryUseSkill(0);
             Assert.That(focused.PlayerCriticalChance, Is.EqualTo(0.25f).Within(0.001f));
             player.Passive = PassiveKind.LastStand;
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[0].Id };
             var full = new BattleState(player, Monster(MapElement.Water, 10000, 1), false, 0);
             var injured = new BattleState(player, Monster(MapElement.Water, 10000, 1), false, 0, 1, 1, 300);
             Assert.That(injured.PreviewSkillDamage(0), Is.EqualTo(full.PreviewSkillDamage(0) * 120 / 100));
@@ -261,8 +270,8 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void RetreatClearsAllTemporaryStatusesAndShields()
         {
-            var battle = new BattleState(Monster(MapElement.Grass, 1000, 8), Monster(MapElement.Grass, 10000, 1), false, 0);
-            battle.TryUseSkill(3);
+            var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 1000, 8, BattleSkills.ForElement(MapElement.Grass)[3]), Monster(MapElement.Grass, 10000, 1), false, 0);
+            battle.TryUseSkill(0);
             Assert.That(battle.PlayerShield, Is.GreaterThan(0));
             battle.Retreat();
             Assert.That(battle.PlayerShield, Is.Zero);
@@ -277,11 +286,13 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000000, 100);
             player.Passive = passive;
-            var battle = new BattleState(player, Monster(MapElement.Grass, 1000, 1), false, 0, 1, 1, 1000);
+            player.SkillProgression = new[] { BattleSkills.ForElement(player.Element)[0].Id, BattleSkills.ForElement(player.Element)[2].Id };
+            var defender = MonsterWithSkill(MapElement.Grass, 1000, 1, BattleSkills.ForElement(MapElement.Grass)[3]);
+            var battle = new BattleState(player, defender, false, 0, 5, 1, 1000, new MonsterStats(1000000, 100, 0, 0));
             for (int turn = 0; turn < 12 && battle.EnemyIntentSkill?.Kind != SkillKind.Shield; turn++)
                 battle.Attack(false);
             Assert.That(battle.EnemyIntentSkill?.Kind, Is.EqualTo(SkillKind.Shield));
-            battle.TryUseSkill(2);
+            battle.TryUseSkill(1);
             Assert.That(battle.EnemyShield, Is.GreaterThan(0));
             int energy = battle.PlayerEnergy;
             battle.TryUseSkill(0);
@@ -297,7 +308,7 @@ namespace Aevareth.Tests.EditMode
             MonsterDefinition enemy = Monster(MapElement.Poison, int.MaxValue, 1);
             enemy.Passive = PassiveKind.Stonehide;
             BattleSkill poison = BattleSkills.NativeLearnset(MapElement.Poison)[4];
-            var battle = new BattleState(Monster(MapElement.Poison, 1000, 8), enemy, false, 0,
+            var battle = new BattleState(MonsterWithSkill(MapElement.Poison, 1000, 8, poison), enemy, false, 0,
                 10, 1, null, new MonsterStats(1000, 8, 0, 0f), new[] { poison });
             battle.TryUseSkill(0);
             Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo((int)(((long)int.MaxValue / 20L * 90L + 50L) / 100L)));
@@ -309,7 +320,7 @@ namespace Aevareth.Tests.EditMode
         {
             var player = Monster(MapElement.Grass, 100000, 1);
             var enemy = Monster(MapElement.Grass, int.MaxValue, 10);
-            var battle = new BattleState(player, enemy, false, 0, 1, 1,
+            var battle = new BattleState(player, enemy, false, 0, 1, 15,
                 enemyStats: new MonsterStats(int.MaxValue, 10, 0, 0), strategy: EnemyStrategy.Guardian,
                 enemyEquipment: BattleSkills.ForElement(MapElement.Grass));
             BattleSnapshot saved = Snapshot(battle);
@@ -326,8 +337,8 @@ namespace Aevareth.Tests.EditMode
         {
             var player = Monster(MapElement.Grass, int.MaxValue, 1);
             var enemy = Monster(MapElement.Grass, 1000, 1);
-            var battle = new BattleState(player, enemy, false, 0, 1, 1,
-                enemyEquipment: BattleSkills.ForElement(MapElement.Grass));
+            var battle = new BattleState(player, enemy, false, 0, 1, 15,
+                enemyStats: MonsterStats.For(enemy, 1), enemyEquipment: BattleSkills.ForElement(MapElement.Grass));
             BattleSnapshot saved = Snapshot(battle);
             saved.player.shield = int.MaxValue / 3;
             saved.player.shieldTurns = 1;
@@ -352,11 +363,19 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element;
+            monster.SkillProgression = BattleSkills.ForElement(element).Select(skill => skill.Id).ToArray();
             monster.MaxHp = hp;
             monster.Attack = attack;
             monster.Defence = monster.CritPercent = 0;
             monster.Passive = PassiveKind.None;
             _monsters.Add(monster);
+            return monster;
+        }
+
+        private MonsterDefinition MonsterWithSkill(MapElement element, int hp, int attack, BattleSkill skill)
+        {
+            var monster = Monster(element, hp, attack);
+            monster.SkillProgression = new[] { skill.Id };
             return monster;
         }
     }

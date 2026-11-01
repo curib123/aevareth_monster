@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Galesaker
   FamilyDescription: "Galesakers watch the sky from high perches, setting out together when the clouds begin to race across the horizon."
   Element: 3
+  SkillProgression:
+  - air-gale-dart
+  - electric-thunder-claw
+  - electric-circuit-guard
+  - air-cloudguard
+  - air-wind-veil
+  - air-tailwind
+  - air-shearing-gust
+  - air-vacuum-bind
+  - air-clear-skies
+  - air-vacuum-needle
+  - electric-ion-corrosion
+  - air-heavens-divide
+  - electric-static-barrier
+  - air-siphon-talon
+  - electric-overcharge
+  - electric-grounding-ward
+  - electric-voltage-drain
+  - air-sky-talon
+  - electric-arc-needle
+  - electric-storm-lance
+  - air-tempest-spiral
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: 1953438415206987675, guid: 8a37e52018ce7b44cb3af9c3d8434cf7, type: 3}
   EvolutionFront:

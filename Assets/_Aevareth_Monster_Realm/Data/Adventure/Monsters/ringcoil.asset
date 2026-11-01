@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Ringcoil
   FamilyDescription: "Ringcoils curl around smooth stones in the shallows, watching the water pass in gentle circles."
   Element: 1
+  SkillProgression:
+  - water-bubble-shot
+  - water-aqua-slash
+  - water-aqua-wall
+  - water-deepwater-guard
+  - electric-static-barrier
+  - electric-overcharge
+  - electric-thunder-claw
+  - electric-grounding-ward
+  - water-tide-focus
+  - water-purifying-tide
+  - electric-spark-bolt
+  - electric-ion-corrosion
+  - water-pressure-needle
+  - electric-battery-bite
+  - water-eroding-rain
+  - water-leeching-current
+  - water-tidal-wave
+  - electric-arc-needle
+  - water-abyssal-rupture
+  - water-undertow
+  - electric-thunderbreak
   Front: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
   Back: {fileID: -4571828015118065507, guid: e67bbc38cc2edd74e901da11d3f13ea3, type: 3}
   EvolutionFront:

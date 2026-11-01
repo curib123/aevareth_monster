@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Venslug
   FamilyDescription: "Venslugs glide slowly over damp stones and moss, leaving faint winding trails through the marsh."
   Element: 8
+  SkillProgression:
+  - poison-parasitic-fang
+  - poison-toxic-fang
+  - poison-venom-focus
+  - poison-venom-dart
+  - water-eroding-rain
+  - poison-caustic-needle
+  - poison-antidote-ward
+  - water-undertow
+  - poison-corrosive-bloom
+  - water-deepwater-guard
+  - water-aqua-slash
+  - water-bubble-shot
+  - poison-fungal-guard
+  - water-pressure-needle
+  - water-leeching-current
+  - poison-virulent-bloom
+  - poison-plague-rupture
+  - water-abyssal-rupture
+  - poison-spore-shield
+  - water-aqua-wall
+  - poison-miasma-burst
   Front: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
   Back: {fileID: -4010712506205823437, guid: b8a8dbd54f1c8e4488bde886eed04d98, type: 3}
   EvolutionFront:

@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Prismwyr
   FamilyDescription: "Prismwyrs curl up in places filled with light, watching colors shimmer across their scales as the day passes."
   Element: 6
+  SkillProgression:
+  - light-radiant-ray
+  - psychic-essence-palm
+  - psychic-lucid-ward
+  - light-halo-shield
+  - psychic-fractured-armor
+  - light-beacon-focus
+  - psychic-mind-fracture
+  - light-prismatic-needle
+  - psychic-clairvoyance
+  - psychic-astral-palm
+  - light-dawn-strike
+  - psychic-thought-needle
+  - light-solar-chorus
+  - light-revealing-ray
+  - psychic-mind-bolt
+  - light-dazzle
+  - light-dawn-renewal
+  - light-purifying-halo
+  - light-daybreak-judgment
+  - light-sunward-guard
+  - psychic-reality-break
   Front: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   Back: {fileID: -4571828015118065507, guid: 9b76bfb28784e6a46bff437d7fb93ee6, type: 3}
   EvolutionFront:

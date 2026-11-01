@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Stormkid
   FamilyDescription: "Stormkids love open ground and restless skies. Their lively leaps often accompany the rumble of distant thunder."
   Element: 4
+  SkillProgression:
+  - electric-spark-bolt
+  - electric-thunder-claw
+  - air-clear-skies
+  - electric-static-barrier
+  - electric-voltage-drain
+  - electric-arc-needle
+  - electric-grounding-ward
+  - air-tailwind
+  - electric-ion-corrosion
+  - air-vacuum-bind
+  - air-siphon-talon
+  - electric-battery-bite
+  - electric-overcharge
+  - electric-circuit-guard
+  - air-gale-dart
+  - air-vacuum-needle
+  - electric-thunderbreak
+  - air-shearing-gust
+  - air-heavens-divide
+  - air-cloudguard
+  - electric-storm-lance
   Front: {fileID: -2690792559708188323, guid: 79f927240bf50c0418023474a942636c, type: 3}
   Back: {fileID: -2796314236206107100, guid: fc9f90083931c2d409ca17b2de987b08, type: 3}
   EvolutionFront:

@@ -18,6 +18,7 @@ namespace Aevareth.Tests.EditMode
             _folder=Path.Combine(Path.GetTempPath(),"AevarethRewardCapacity",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(_folder);_path=Path.Combine(_folder,"world.json");
             _hero=ScriptableObject.CreateInstance<MonsterDefinition>();_hero.Id="hero";_hero.DisplayName="Hero";_hero.MaxHp=72;_hero.Attack=12;
             _enemy=ScriptableObject.CreateInstance<MonsterDefinition>();_enemy.Id="enemy";_enemy.DisplayName="Enemy";_enemy.MaxHp=1;_enemy.Attack=1;_enemy.Defence=0;
+            _hero.SkillProgression=new[]{BattleSkills.ForElement(_hero.Element)[0].Id};_enemy.SkillProgression=new[]{BattleSkills.ForElement(_enemy.Element)[0].Id};
             _map=ScriptableObject.CreateInstance<MapDefinition>();_map.Id="capacity-realm";_map.DisplayName="Capacity Realm";_map.Element=MapElement.Grass;_map.EncounterPool=new[]{_enemy};
             _map.Nodes=new[]{new MapNodeDefinition{Id="guardian",Trigger=NodeTrigger.Boss,Level=1,TrainerMonster=_enemy,RewardCoins=250}};
         }

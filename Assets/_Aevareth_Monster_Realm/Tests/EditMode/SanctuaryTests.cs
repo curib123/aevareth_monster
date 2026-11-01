@@ -38,7 +38,8 @@ namespace Aevareth.Tests.EditMode
         private MonsterDefinition Monster(string id)
         {
             var m = ScriptableObject.CreateInstance<MonsterDefinition>(); _assets.Add(m);
-            m.Id = m.DisplayName = id; m.MaxHp = 60; m.Attack = 10; return m;
+            m.Id = m.DisplayName = id; m.MaxHp = 60; m.Attack = 10;
+            m.SkillProgression = new[] { BattleSkills.ForElement(m.Element)[0].Id }; return m;
         }
         private void Save(int hp = 8)
         {

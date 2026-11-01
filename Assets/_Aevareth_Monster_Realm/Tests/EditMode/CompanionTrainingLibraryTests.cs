@@ -27,10 +27,15 @@ namespace Aevareth.Tests.EditMode
             _directory = Path.Combine(Path.GetTempPath(), "aevareth-training-library-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "world.json");
             File.WriteAllText(_path, "{\"version\":8,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(10) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
+                MonsterGrowth.ExperienceForLevel(20) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
             _session = new WorldSession(_path);
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = _monster.DisplayName = "leafkit"; _monster.MaxHp = 60; _monster.Attack = 12;
+            _monster.SkillProgression = BattleSkills.NativeLearnset(MapElement.Grass).Take(4)
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Take(1))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Grass).Skip(4))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Skip(1).Take(8))
+                .Select(skill => skill.Id).ToArray();
             _canvas = new GameObject("Training Library Test Canvas", typeof(RectTransform), typeof(Canvas));
             _canvas.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1080, 1920);
@@ -67,11 +72,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Text("TrainingSearchEmpty").text, Does.Contain("No skills"));
             Button("TrainingClearSearch").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(5), "Clearing name search retains the Land and Learned filters.");
+            Assert.That(VisibleSkills().Length, Is.EqualTo(4), "Clearing name search retains the Land and Learned filters.");
             search.text = "a skill that does not exist";
             Button("TrainingResetFilters").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(120));
+            Assert.That(VisibleSkills().Length, Is.EqualTo(21));
             Assert.That(Button("TrainSkill_" + BattleSkills.All[0].Id), Is.SameAs(retainedRow));
             Assert.That(Button("TrainingClearSearch").interactable, Is.False);
             Assert.That(Text("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.False);
@@ -82,7 +87,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SelectedLearnedMoveHighlightsItsCardAndSaveFailureRetainsTheChoiceForRetry()
         {
-            BattleSkill move = BattleSkills.All.First(s => s.Element == _monster.Element && s.UnlockLevel == 10);
+            BattleSkill move = BattleSkills.Find(_monster.SkillProgression[4]);
             Assert.That(_view.GetComponentsInChildren<Button>(true).Where(b => b.name.StartsWith("TrainingSlot")).All(b => !b.interactable), Is.True);
             string original = File.ReadAllText(_path);
             Button card = Button("TrainSkill_" + move.Id);

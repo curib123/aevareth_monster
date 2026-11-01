@@ -139,6 +139,7 @@ namespace Aevareth.Adventure
             {
                 MonsterStats compatible=saved.state.version==1?MonsterStats.LegacyFor(companion,saved.state.playerLevel,Progress.GetAllocation(companion.Id)):Progress.GetMonsterStats(companion);
                 BattleState restored=saved.state.version==3 ? BattleState.RestorePartySnapshot(saved.state,enemy,monsters) : BattleState.RestoreSnapshot(saved.state,companion,enemy,compatible);
+                restored.ReconcileRestoredSkillUses(Progress,saved.state);
                 _activeBattleEncounter=Encounter;_activeBattle=restored;_committedItemBattle=null;LastError=string.Empty;return true;
             }
             catch(ArgumentException error){Encounter=previous;return CommerceFail("The saved battle could not resume: "+error.Message);}

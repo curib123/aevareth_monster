@@ -30,6 +30,9 @@ namespace Aevareth.Tests.EditMode
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = id; monster.Element = element; monster.MaxHp = 100;
+            var native = BattleSkills.ForElement(element);
+            var secondary = BattleSkills.ForElement(element == MapElement.Water ? MapElement.Fire : MapElement.Water)[0];
+            monster.SkillProgression = new[] { native[0].Id, native[1].Id, native[2].Id, native[3].Id, secondary.Id };
             return monster;
         }
         private object Summary(WorldSession session)
@@ -59,16 +62,16 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void FullHpStillNeedsRecoveryWhenAMoveIsDepleted()
         {
-            File.WriteAllText(_path, "{\"version\":9,\"skillUses\":[" + Use("flampio", BattleSkills.ForElement(MapElement.Fire)[1], 15) + "]}");
+            File.WriteAllText(_path, "{\"version\":9,\"skillUses\":[" + Use("flampio", BattleSkills.ForElement(MapElement.Fire)[0], 25) + "]}");
             object summary = Summary(new WorldSession(_path));
             Assert.That(Value(summary, "MissingHp"), Is.Zero);
-            Assert.That(Value(summary, "MissingUses"), Is.EqualTo(15));
+            Assert.That(Value(summary, "MissingUses"), Is.EqualTo(25));
             Assert.That(Value(summary, "NeedingRecovery"), Is.EqualTo(1));
         }
         [Test] public void IncludesUnequippedLearnedMovesButSkipsUnknownFutureRecords()
         {
             string cross = BattleSkills.ForElement(MapElement.Water)[0].Id;
-            File.WriteAllText(_path, "{\"version\":9,\"learnedSkills\":[{\"monsterId\":\"flampio\",\"skillIds\":[\"" + cross + "\",\"future-move\"]}],\"skillUses\":[" +
+            File.WriteAllText(_path, "{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(20) + "}],\"learnedSkills\":[{\"monsterId\":\"flampio\",\"skillIds\":[\"" + cross + "\",\"future-move\"]}],\"skillUses\":[" +
                 Use("flampio", BattleSkills.ForElement(MapElement.Water)[0], 7) + ",{\"monsterId\":\"flampio\",\"skillId\":\"future-move\",\"spent\":42}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
             Assert.That(Value(Summary(session), "MissingUses"), Is.EqualTo(7));

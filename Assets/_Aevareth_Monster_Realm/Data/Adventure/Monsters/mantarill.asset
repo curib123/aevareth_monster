@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Mantarill
   FamilyDescription: "Mantarills glide through calm coastal waters, gathering near the surface when sunlight reaches the waves."
   Element: 1
+  SkillProgression:
+  - water-leeching-current
+  - light-radiant-ray
+  - water-aqua-wall
+  - light-dazzle
+  - light-dawn-renewal
+  - light-halo-shield
+  - light-sunward-guard
+  - water-aqua-slash
+  - light-beacon-focus
+  - water-abyssal-rupture
+  - water-bubble-shot
+  - light-solar-chorus
+  - water-tide-focus
+  - water-eroding-rain
+  - water-undertow
+  - light-prismatic-needle
+  - water-deepwater-guard
+  - light-revealing-ray
+  - water-pressure-needle
+  - water-purifying-tide
+  - water-tidal-wave
   Front: {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
   Back: {fileID: -4571828015118065507, guid: 906a1f99464dc664f9e4b784b2705c78, type: 3}
   EvolutionFront:

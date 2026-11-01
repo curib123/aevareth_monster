@@ -134,6 +134,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 player.Id=player.DisplayName="player"; enemy.Id=enemy.DisplayName="enemy";
+                player.SkillProgression=enemy.SkillProgression=new[]{BattleSkills.ForElement(MapElement.Grass)[0].Id};
                 player.MaxHp=enemy.MaxHp=1000; player.Attack=100; enemy.Attack=1; player.Defence=enemy.Defence=0;
                 player.CritPercent=enemy.CritPercent=0;
                 int normal=new BattleState(player,enemy,false,0).PreviewSkillDamage(0);

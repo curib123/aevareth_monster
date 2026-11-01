@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Auram
   FamilyDescription: "Aurams gather in sunny clearings, their golden fleece glowing softly as they follow one another through the grass."
   Element: 6
+  SkillProgression:
+  - light-dawn-strike
+  - light-prismatic-needle
+  - light-halo-shield
+  - electric-grounding-ward
+  - electric-battery-bite
+  - light-revealing-ray
+  - light-radiant-ray
+  - light-dazzle
+  - electric-arc-needle
+  - electric-circuit-guard
+  - light-dawn-renewal
+  - electric-static-barrier
+  - electric-thunder-claw
+  - light-beacon-focus
+  - electric-overcharge
+  - light-sunward-guard
+  - light-purifying-halo
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - light-daybreak-judgment
+  - light-solar-chorus
   Front: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
   Back: {fileID: -4571828015118065507, guid: ec3f42da690b70848b44eefe7ffe6064, type: 3}
   EvolutionFront:

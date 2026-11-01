@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -16,7 +17,8 @@ namespace Aevareth.Tests.EditMode
         [SetUp] public void SetUp()
         {
             _path = Path.Combine(Path.GetTempPath(), "aevareth-receipt-" + Guid.NewGuid().ToString("N") + ".json");
-            _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            _monster = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset"));
             _monster.Id = "receipt-companion"; _monster.DisplayName = "Receipt Companion";
             _monster.EvolutionFront = new Sprite[5];
         }
@@ -62,6 +64,18 @@ namespace Aevareth.Tests.EditMode
             object record = Create(MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(40));
             Assert.That(List(record, "NewSkills").Count, Is.GreaterThanOrEqualTo(2));
             foreach (BattleSkill skill in List(record, "NewSkills")) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
+        }
+        [Test] public void AJumpToTheLevelCapNotifiesEachSkillAtItsOwnMilestone()
+        {
+            var record = MonsterProgressionRecord.Create(_monster, Progress(0), Progress(MonsterGrowth.MaxExperience));
+            Assert.That(record.FinalLevel, Is.EqualTo(100));
+            Assert.That(record.NewSkills.Count, Is.EqualTo(20));
+            foreach (var step in record.Levels)
+            {
+                Assert.That(step.NewSkills.Count, Is.EqualTo(step.Level % 5 == 0 ? 1 : 0), "level " + step.Level);
+                if (step.NewSkills.Count > 0)
+                    Assert.That(step.NewSkills[0].Id, Is.EqualTo(_monster.SkillProgression[step.Level / 5]));
+            }
         }
         [Test] public void ReceiptsAreReadOnlyAndNeverAllocateOrSavePoints()
         {

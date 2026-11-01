@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Lunabun
   FamilyDescription: "Lunabuns rest in quiet places beneath the night sky. They stir gently when moonlight reaches their hiding spots."
   Element: 9
+  SkillProgression:
+  - psychic-mind-bolt
+  - dark-night-feast
+  - psychic-lucid-ward
+  - psychic-mind-fracture
+  - psychic-clairvoyance
+  - psychic-essence-palm
+  - psychic-astral-palm
+  - dark-veiled-guard
+  - dark-night-slash
+  - dark-dark-sphere
+  - psychic-fractured-armor
+  - dark-night-mantle
+  - dark-umbral-focus
+  - psychic-psycho-shield
+  - psychic-mindguard
+  - dark-void-cleansing
+  - psychic-astral-singularity
+  - psychic-thought-needle
+  - dark-shadow-needle
+  - dark-eclipse-collapse
+  - psychic-reality-break
   Front: {fileID: -2690792559708188323, guid: a8ba57e9ac41cde42b6b2b2d527aff4f, type: 3}
   Back: {fileID: -4571828015118065507, guid: 6e045cbe6cebe2c4491e32c98d4465f3, type: 3}
   EvolutionFront:

@@ -243,15 +243,20 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        private BattleState Battle(IReadOnlyList<BattleSkill> equipped, MapElement enemy = MapElement.Grass) =>
-            new BattleState(Monster(MapElement.Grass), Monster(enemy), false, 0, 40, 1, null,
+        private BattleState Battle(IReadOnlyList<BattleSkill> equipped, MapElement enemy = MapElement.Grass)
+        {
+            var player = Monster(MapElement.Grass);
+            player.SkillProgression = equipped.Select(skill => skill.Id).ToArray();
+            return new BattleState(player, Monster(enemy), false, 0, 40, 1, null,
                 new MonsterStats(20000, 8, 0, 0f), equipped);
+        }
 
         private MonsterDefinition Monster(MapElement element)
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element;
+            monster.SkillProgression = BattleSkills.NativeLearnset(element).Select(skill => skill.Id).ToArray();
             monster.MaxHp = 200000;
             monster.Attack = 1;
             monster.Defence = monster.CritPercent = 0;

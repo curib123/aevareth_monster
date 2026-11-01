@@ -44,7 +44,8 @@ namespace Aevareth.Tests.EditMode
                 var gate=typeof(BattleScreen).GetMethod("SetItemMenuOpen");Assert.That(gate,Is.Not.Null,"The item drawer needs the battle owner's action gate.");
                 gate.Invoke(screen,new object[]{true});Assert.That((bool)canAct.Invoke(screen,null),Is.False);
                 var moves=screen.GetComponentsInChildren<Button>(true).Where(b=>b.name.StartsWith("BattleMoveButton")).ToArray();Assert.That(moves.Length,Is.EqualTo(4));Assert.That(moves.All(b=>!b.interactable),Is.True);
-                gate.Invoke(screen,new object[]{false});Assert.That((bool)canAct.Invoke(screen,null),Is.True);Assert.That(moves.All(b=>b.interactable),Is.True);
+                gate.Invoke(screen,new object[]{false});Assert.That((bool)canAct.Invoke(screen,null),Is.True);
+                Assert.That(moves.Count(b=>b.interactable),Is.EqualTo(1),"Only the level-one unlocked move can be used.");
             }
             finally
             {

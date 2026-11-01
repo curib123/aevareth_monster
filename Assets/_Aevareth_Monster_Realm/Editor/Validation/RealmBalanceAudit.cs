@@ -190,7 +190,7 @@ namespace Aevareth.Editor
             var utility=learned.Where(s=>s.Kind==SkillKind.Debuff).OrderByDescending(s=>s.UnlockLevel).FirstOrDefault()??learned.FirstOrDefault(s=>s.Kind==SkillKind.Buff);
             if(utility!=null&&!result.Contains(utility))result.Add(utility);
             foreach(var skill in learned)if(result.Count<4&&!result.Contains(skill))result.Add(skill);
-            if(result.Count!=4)throw new InvalidOperationException("Native audit equipment must contain four actually eligible moves.");return result.AsReadOnly();
+            if(result.Count==0)throw new InvalidOperationException("Audit equipment must contain an unlocked move.");return result.AsReadOnly();
         }
         private static bool Damaging(BattleSkill skill)=>skill.Kind==SkillKind.Ranged||skill.Kind==SkillKind.Direct||skill.Kind==SkillKind.Debuff&&skill.PowerPercent>0;
         private static int ChooseMove(BattleState battle,PassiveKind playerPassive,PassiveKind enemyPassive)

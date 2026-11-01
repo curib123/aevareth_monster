@@ -137,6 +137,7 @@ namespace Aevareth.Tests
             MonsterDefinition enemy = ScriptableObject.CreateInstance<MonsterDefinition>();
             player.Id = "ui-test-player"; player.DisplayName = "Player"; player.MaxHp = 1000; player.Attack = 1000;
             enemy.Id = "ui-test-enemy"; enemy.DisplayName = "Enemy"; enemy.MaxHp = 1; enemy.Attack = 1;
+            player.SkillProgression = enemy.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id };
             player.Defence = enemy.Defence = 0; player.CritPercent = enemy.CritPercent = 0;
             var battle = new BattleState(player, enemy, false, 0);
             battle.Attack(false);

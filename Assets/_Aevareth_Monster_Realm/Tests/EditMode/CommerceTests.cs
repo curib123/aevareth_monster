@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
             if(Directory.Exists(_folder))Directory.Delete(_folder,true);
         }
         private static MonsterDefinition Monster(string id,int hp,int attack)
-        {var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=attack;m.Defence=1;m.CritPercent=5;return m;}
+        {var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=attack;m.Defence=1;m.CritPercent=5;m.SkillProgression=new[]{BattleSkills.ForElement(m.Element)[0].Id};return m;}
         private void Load(int hp=36,int coins=1000,int version=11,string extra="")
         {
             File.WriteAllText(_path,"{\"version\":"+version+",\"coins\":"+coins+",\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"seenMonsterIds\":[\"hero\",\"enemy\"],\"monsterHealth\":[{\"monsterId\":\"hero\",\"hp\":"+hp+"}]"+extra+"}");

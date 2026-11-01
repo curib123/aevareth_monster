@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object=UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
@@ -25,7 +26,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Path.GetFullPath(_folder).StartsWith(Path.GetFullPath(Path.Combine(Path.GetTempPath(),"AevarethProgressionTuning"))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),Is.True);
             if(Directory.Exists(_folder))Directory.Delete(_folder,true);
         }
-        private static MonsterDefinition Monster(string id,int hp,int offence){var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=offence;m.Defence=6;m.CritPercent=0;return m;}
+        private static MonsterDefinition Monster(string id,int hp,int offence){var m=Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset"));m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=offence;m.Defence=6;m.CritPercent=0;return m;}
         private WorldSession Load(string extra="")
         {File.WriteAllText(_path,"{\"version\":13,\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"inventory\":[{\"itemId\":\"prism-land\",\"count\":1}]"+extra+"}");return new WorldSession(_path);}
         private BattleState Battle(WorldSession world){world.SelectMap(_map);Assert.That(world.VisitNode(_map,"wild",1),Is.EqualTo(NodeVisitResult.Battle));return world.CreateBattle("hero",Monsters,1);}
@@ -60,15 +61,15 @@ namespace Aevareth.Tests.EditMode
         {
             var b=new BattleState(_hero,_reserve,true,7,100,100,enemySkillSeed:71);Assert.That(b.EnemySkills.Count,Is.EqualTo(4));
         }
-        [Test] public void LegacyCheckpointKeepsItsEightMovesAndOriginalRenewalUntilBattleEnds()
+        [Test] public void LegacyCheckpointLimitsMovesToFourAndKeepsOriginalRenewalUntilBattleEnds()
         {
             _hero.Passive=PassiveKind.Renewal;var stats=MonsterStats.For(_hero,100);
             var b=new BattleState(_hero,_reserve,true,7,100,100,enemySkillSeed:71);
             var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);var state=(BattleSnapshot)capture.Invoke(b,null);
             state.rules.version=1;state.player.hp=100;
-            state.enemyMoves=SkillLearning.Generate(_reserve,100,MonsterStats.For(_reserve,100),71).Select(s=>new BattleMoveSnapshot{id=s.Id,uses=s.MaxUses,cooldown=0}).ToArray();Assert.That(state.enemyMoves.Length,Is.EqualTo(8));
+            state.enemyMoves=SkillLearning.Generate(_reserve,100,MonsterStats.For(_reserve,100),71).Take(8).Select(s=>new BattleMoveSnapshot{id=s.Id,uses=s.MaxUses,cooldown=0}).ToArray();Assert.That(state.enemyMoves.Length,Is.EqualTo(8));
             var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);var restored=(BattleState)restore.Invoke(null,new object[]{state,_hero,_reserve,stats});
-            Assert.That(restored.EnemySkills.Count,Is.EqualTo(8));restored.Attack(false);Assert.That(restored.LastPlayerHealing,Is.EqualTo(30));
+            Assert.That(restored.EnemySkills.Count,Is.EqualTo(4));Assert.That(state.enemyMoves.Length,Is.EqualTo(8));restored.Attack(false);Assert.That(restored.LastPlayerHealing,Is.EqualTo(30));
         }
         [Test] public void PendingEncounterRetainsSavedEnemyLevelAfterAuthoredNodeRetune()
         {

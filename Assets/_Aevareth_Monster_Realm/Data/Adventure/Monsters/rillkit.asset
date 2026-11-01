@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Rillkit
   FamilyDescription: "Rillkits love lively streams, chasing little ripples and resting beside the water when their play is done."
   Element: 1
+  SkillProgression:
+  - water-aqua-slash
+  - water-bubble-shot
+  - water-tide-focus
+  - grass-grove-focus
+  - water-leeching-current
+  - grass-cleansing-grove
+  - grass-eroding-roots
+  - grass-seed-lance
+  - water-undertow
+  - water-abyssal-rupture
+  - water-pressure-needle
+  - water-tidal-wave
+  - water-deepwater-guard
+  - grass-bramble-feast
+  - water-purifying-tide
+  - water-aqua-wall
+  - water-eroding-rain
+  - grass-earthguard
+  - grass-vine-lash
+  - grass-thornbind
+  - grass-worldroot-rupture
   Front: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   Back: {fileID: -4571828015118065507, guid: e0261147d0419ca4f9d5be88cdb8a879, type: 3}
   EvolutionFront:

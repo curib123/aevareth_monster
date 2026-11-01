@@ -16,6 +16,7 @@ namespace Aevareth.Tests.EditMode
             _folder=Path.Combine(Path.GetTempPath(),"aevareth-root-adventure-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(_folder);_path=Path.Combine(_folder,"world.json");
             File.WriteAllText(_path,"{\"version\":13,\"currentMapId\":\"verdant-reach\",\"coins\":10,\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"study\"}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":1}]}");
             _world=new WorldSession(_path);_commerce=CommerceCatalog.CreateDefaults();_monster=ScriptableObject.CreateInstance<MonsterDefinition>();_monster.Id="leafkit";_monster.DisplayName="Leafkit";_monster.MaxHp=100;_monster.Attack=12;
+            _monster.SkillProgression=new[]{BattleSkills.ForElement(_monster.Element)[0].Id};
             _map=ScriptableObject.CreateInstance<MapDefinition>();_map.Id="verdant-reach";_map.Nodes=new[]{new MapNodeDefinition{Id="study",Title="The lens",Trigger=NodeTrigger.Npc,AdventureId="lens"}};
             _activity=new AdventureActivity{Id="lens",MapId=_map.Id,NodeId="study",Title="The lantern lens",Kind=AdventureKind.Puzzle,Prompt="Amber passes through clear glass; which lens carries the light?",RewardCoins=20,RewardExperience=40,Rewards=new[]{new ItemGrant{ItemId=ItemIds.Prism(MapElement.Grass),Count=2}},Choices=new[]{new AdventureChoice{Id="shade",Caption="Opaque plate",Correct=false,Response="An opaque plate blocks the beam. Look for a clear lens."},new AdventureChoice{Id="glass",Caption="Clear lens",Response="The beam reaches the far lantern.",GrantedFlags=new[]{"lens-aligned"}}}};
             _catalog=ScriptableObject.CreateInstance<RealmAdventureCatalog>();_catalog.Activities=new[]{_activity};_catalog.Chapters=new[]{new RealmChapter{MapId=_map.Id,MainActivityIds=new[]{_activity.Id}}};
@@ -71,6 +72,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void CheckpointedTowerVictoryAdvancesOneFloorAndNeverAwardsTwice()
         {
             ReadyForFinale(true);var enemy=ScriptableObject.CreateInstance<MonsterDefinition>();enemy.Id="tower-opponent";enemy.DisplayName="Tower opponent";enemy.MaxHp=1;enemy.Attack=1;
+            enemy.SkillProgression=new[]{BattleSkills.ForElement(enemy.Element)[0].Id};
             try
             {
                 var node=new MapNodeDefinition{Id="tower-one",Title="Tower first floor",Trigger=NodeTrigger.Trainer,TrainerMonster=enemy,Level=1,RewardCoins=15,AdventureRequiredFlags=new[]{AdventureFlags.EpilogueDone}};_map.Nodes=new[]{_map.Nodes[0],node};

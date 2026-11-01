@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Shadillo
   FamilyDescription: "Shadillos curl up in sheltered hollows by day and wander the dim woodland paths when the world grows quiet."
   Element: 7
+  SkillProgression:
+  - dark-dark-sphere
+  - grass-seed-lance
+  - grass-cleansing-grove
+  - grass-eroding-roots
+  - grass-root-aegis
+  - grass-grove-focus
+  - dark-hollow-armor
+  - dark-void-cleansing
+  - dark-dread-mark
+  - dark-shadow-needle
+  - grass-vine-lash
+  - dark-night-feast
+  - dark-night-mantle
+  - grass-verdant-surge
+  - grass-thornbind
+  - dark-oblivion-rupture
+  - grass-bramble-feast
+  - dark-veiled-guard
+  - dark-umbral-focus
+  - dark-night-slash
+  - dark-eclipse-collapse
   Front: {fileID: -2690792559708188323, guid: 1358eb6f6656deb4190f558f15c95455, type: 3}
   Back: {fileID: -4571828015118065507, guid: ed5bea30080ec1240af0d0f53edd9bd6, type: 3}
   EvolutionFront:

@@ -145,6 +145,7 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element; monster.MaxHp = 1000; monster.Attack = 32;
+            monster.SkillProgression = new[] { BattleSkills.ForElement(element)[0].Id };
             monster.Defence = monster.CritPercent = 0; monster.Passive = PassiveKind.None;
             return monster;
         }

@@ -64,18 +64,29 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void NewBattleStartsWithFourNativeMovesAndFullEnergyForBothCombatants()
+        public void LevelFifteenBattleStartsWithFourUnlockedMovesAndFullEnergyForBothCombatants()
         {
             foreach (MapElement element in Elements.All)
             {
                 BattleState battle = Battle(element, MapElement.Water);
-                Assert.That(battle.Skills, Is.SameAs(BattleSkills.ForElement(element)));
+                Assert.That(battle.Skills.Select(skill => skill.Id), Is.EqualTo(BattleSkills.ForElement(element).Select(skill => skill.Id)));
                 Assert.That(battle.PlayerEnergy, Is.EqualTo(60));
                 Assert.That(battle.EnemyEnergy, Is.EqualTo(60));
                 Assert.That(battle.PlayerMaxEnergy, Is.EqualTo(60));
                 for (int i = 0; i < battle.Skills.Count; i++) Assert.That(battle.CanUseSkill(i), Is.True);
                 Assert.That(battle.EnemyIntent, Is.Not.Empty);
             }
+        }
+
+        [Test]
+        public void LevelOneBattleStartsWithOnlyTheFirstAuthoredMove()
+        {
+            var player = Monster(MapElement.Grass, 1000, 8);
+            var enemy = Monster(MapElement.Water, 1000, 1);
+            var battle = new BattleState(player, enemy, false, 0);
+            Assert.That(battle.Skills.Select(skill => skill.Id), Is.EqualTo(new[] { player.SkillProgression[0] }));
+            Assert.That(battle.CanUseSkill(0), Is.True);
+            Assert.That(battle.CanUseSkill(1), Is.False);
         }
 
         [TestCase(0)]
@@ -258,7 +269,9 @@ namespace Aevareth.Tests.EditMode
 
         private BattleState Battle(MapElement player, MapElement enemy, int attack = 8, int enemyHp = 1000,
             int enemyAttack = 1, bool isTrainer = false, int seed = 0) =>
-            new BattleState(Monster(player, 1000, attack), Monster(enemy, enemyHp, enemyAttack), isTrainer, seed);
+            new BattleState(Monster(player, 1000, attack), Monster(enemy, enemyHp, enemyAttack), isTrainer, seed,
+                15, 1, playerStats: new MonsterStats(1000, attack, 0, 0),
+                enemyStats: new MonsterStats(enemyHp, enemyAttack, 0, 0));
 
         private MonsterDefinition Monster(MapElement element, int hp, int attack)
         {
@@ -266,6 +279,9 @@ namespace Aevareth.Tests.EditMode
             _assets.Add(monster);
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element;
+            var native = BattleSkills.NativeLearnset(element);
+            monster.SkillProgression = new[] { native[0].Id, native[1].Id, native[2].Id, native[3].Id,
+                native[4].Id, native[6].Id, native[7].Id, native[8].Id, native[5].Id };
             monster.MaxHp = hp;
             monster.Attack = attack;
             monster.Defence = monster.CritPercent = 0;

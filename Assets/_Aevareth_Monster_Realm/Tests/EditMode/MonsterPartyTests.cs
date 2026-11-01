@@ -28,6 +28,7 @@ namespace Aevareth.Tests.EditMode
                 var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
                 monster.Id = "m" + i; monster.DisplayName = monster.Id;
                 monster.Element = (MapElement)(i == 50 ? 0 : i / 5);
+                monster.SkillProgression = BattleSkills.NativeLearnset(monster.Element).Select(skill => skill.Id).ToArray();
                 monster.MaxHp = 80; monster.Attack = 12; monster.Defence = 6;
                 _catalog[i] = monster;
             }

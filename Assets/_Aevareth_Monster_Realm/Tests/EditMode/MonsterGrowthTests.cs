@@ -156,7 +156,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(enemy.Attack, Is.EqualTo(10));
             Assert.That(untrained.PlayerHp, Is.EqualTo(60));
             Assert.That(untrained.EnemyHp, Is.EqualTo(80));
-            Assert.That(untrained.PreviewSkillDamage(1), Is.EqualTo(24));
+            Assert.That(untrained.PreviewSkillDamage(0), Is.EqualTo(15));
         }
 
         [Test]
@@ -181,6 +181,7 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(1000, 12);
             MonsterDefinition enemy = Monster(1000, 7);
+            enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[1].Id };
             var battle = new BattleState(player, enemy, false, 0);
             player.MaxHp = enemy.MaxHp = 1;
             player.Attack = enemy.Attack = 100;
@@ -189,7 +190,7 @@ namespace Aevareth.Tests.EditMode
 
             Assert.That(battle.EnemyHp, Is.EqualTo(988));
             Assert.That(battle.PlayerHp, Is.EqualTo(986));
-            Assert.That(battle.PreviewSkillDamage(1), Is.EqualTo(24));
+            Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(15));
             Assert.That(battle.PlayerMaxHp, Is.EqualTo(1000));
             Assert.That(battle.EnemyMaxHp, Is.EqualTo(1000));
         }
@@ -200,6 +201,8 @@ namespace Aevareth.Tests.EditMode
             _assets.Add(monster);
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element;
+            monster.SkillProgression = new[] { BattleSkills.ForElement(element)[0].Id, BattleSkills.ForElement(element)[1].Id,
+                BattleSkills.ForElement(element)[2].Id, BattleSkills.ForElement(element)[3].Id };
             monster.MaxHp = hp;
             monster.Attack = attack;
             monster.Defence = 0;

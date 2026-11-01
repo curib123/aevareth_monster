@@ -144,7 +144,7 @@ namespace Aevareth.Adventure
                         Skills = Skills, Uses = _playerUses, Cooldowns = _playerCooldowns });
                     continue;
                 }
-                var skills = ValidateEquipment(member.Skills ?? BattleSkills.ForElement(member.Definition.Element),
+                var skills = ValidateEquipment(member.Skills ?? DefaultEquipment(member.Definition, member.Level, member.Stats),
                     member.Level, member.Definition, member.Stats);
                 var fighter = new Fighter(member.Definition, member.Stats, _rules) { Hp = member.CurrentHp };
                 var uses = new Dictionary<string, int>(StringComparer.Ordinal);

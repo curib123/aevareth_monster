@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Rimeursa
   FamilyDescription: "Rimeursas make cozy dens among snow-covered rocks. The young are fond of rolling through fresh drifts."
   Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - water-leeching-current
+  - water-aqua-wall
+  - ice-brittle-armor
+  - water-aqua-slash
+  - ice-ice-shield
+  - water-bubble-shot
+  - ice-rime-guard
+  - water-deepwater-guard
+  - ice-frost-shard
+  - ice-rime-leech
+  - water-abyssal-rupture
+  - ice-glacial-rupture
+  - ice-permafrost-lance
+  - ice-thawing-ward
+  - ice-crystal-focus
+  - water-tide-focus
+  - water-eroding-rain
+  - ice-cold-snap
+  - water-pressure-needle
+  - ice-frost-destruction
   Front: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   Back: {fileID: -4010712506205823437, guid: d3d976924e904594b86c96864fee94fe, type: 3}
   EvolutionFront:

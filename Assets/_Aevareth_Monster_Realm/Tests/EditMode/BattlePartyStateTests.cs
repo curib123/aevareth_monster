@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -26,15 +27,16 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = id;
             monster.MaxHp = hp; monster.Attack = attack; monster.Defence = 1;
+            monster.SkillProgression = BattleSkills.ForElement(monster.Element).Select(skill => skill.Id).ToArray();
             return monster;
         }
 
         private BattleState Party(int leadHp = 50, int reserveHp = 70, int seed = 72)
         {
-            var battle = new BattleState(_lead, _enemy, false, seed, 1, 1, leadHp);
+            var battle = new BattleState(_lead, _enemy, false, seed, 15, 1, leadHp, MonsterStats.For(_lead, 1));
             battle.ConfigurePlayerParty(new[] {
-                new BattlePartyMember(_lead, 1, leadHp, MonsterStats.For(_lead, 1), BattleSkills.ForElement(_lead.Element)),
-                new BattlePartyMember(_reserve, 1, reserveHp, MonsterStats.For(_reserve, 1), BattleSkills.ForElement(_reserve.Element)) });
+                new BattlePartyMember(_lead, 15, leadHp, MonsterStats.For(_lead, 1), BattleSkills.ForElement(_lead.Element)),
+                new BattlePartyMember(_reserve, 15, reserveHp, MonsterStats.For(_reserve, 1), BattleSkills.ForElement(_reserve.Element)) });
             return battle;
         }
 
@@ -219,7 +221,7 @@ namespace Aevareth.Tests.EditMode
             var enemyStats = new MonsterStats(1, 50, 50, 0f);
             var battle = new BattleState(_lead, _enemy, true, 72, 1, 1, 50, leadStats,
                 enemySkillSeed: 12, enemyStats: enemyStats);
-            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_lead, 1, 50, leadStats, BattleSkills.ForElement(_lead.Element)) });
+            battle.ConfigurePlayerParty(new[] { new BattlePartyMember(_lead, 1, 50, leadStats, new[] { BattleSkills.ForElement(_lead.Element)[0] }) });
             battle.ConfigureTrainerTeam(new[] {
                 new BattleEnemyMember(_enemy, 1, enemyStats, 12),
                 new BattleEnemyMember(_reserve, 1, enemyStats, 13) });

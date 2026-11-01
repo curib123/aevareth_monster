@@ -20,14 +20,15 @@ namespace Aevareth.Tests.EditMode
         private static MonsterDefinition Monster(string id,int hp,int attack)
         {
             var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=m.DisplayName=id;
-            m.MaxHp=hp;m.Attack=attack;m.Defence=3;return m;
+            m.MaxHp=hp;m.Attack=attack;m.Defence=3;
+            m.SkillProgression=BattleSkills.ForElement(m.Element).Select(skill=>skill.Id).ToArray();return m;
         }
         private BattleState Party(int seed=72)
         {
-            var battle=new BattleState(_lead,_enemy,false,seed,1,1);
+            var battle=new BattleState(_lead,_enemy,false,seed,15,1,playerStats:MonsterStats.For(_lead,1));
             battle.ConfigurePlayerParty(new[] {
-                new BattlePartyMember(_lead,1,120,MonsterStats.For(_lead,1),BattleSkills.ForElement(_lead.Element)),
-                new BattlePartyMember(_reserve,1,120,MonsterStats.For(_reserve,1),BattleSkills.ForElement(_reserve.Element)) });
+                new BattlePartyMember(_lead,15,120,MonsterStats.For(_lead,1),BattleSkills.ForElement(_lead.Element)),
+                new BattlePartyMember(_reserve,15,120,MonsterStats.For(_reserve,1),BattleSkills.ForElement(_reserve.Element)) });
             return battle;
         }
         private static BattleState Resume(BattleState battle, MonsterDefinition enemy, MonsterDefinition[] definitions)

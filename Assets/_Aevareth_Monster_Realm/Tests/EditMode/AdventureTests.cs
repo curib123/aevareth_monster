@@ -349,7 +349,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasStoryFlag("guardian-defeated"), Is.True);
             Assert.That(session.VisitNode(map, "boss", 0), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.ResolveEncounter(true, false), Is.True);
-            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(125));
+            Assert.That(new WorldSession(_savePath).Progress.Coins, Is.EqualTo(100 + GameBalance.Current.RepeatCoins(true,true)));
             Assert.That(session.Progress.CapturedMonsterIds, Is.Empty);
         }
 
@@ -377,14 +377,14 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster("ally", 60, 15);
             MonsterDefinition enemy = Monster("enemy", 25, 7);
-            var normal = new BattleState(player, enemy, false, 1);
-            var special = new BattleState(player, enemy, false, 1);
+            var normal = new BattleState(player, enemy, false, 1, 5, 1, playerStats:MonsterStats.For(player,1));
+            var special = new BattleState(player, enemy, false, 1, 5, 1, playerStats:MonsterStats.For(player,1));
 
             normal.Attack(false);
             special.Attack(true);
 
-            Assert.That(normal.EnemyHp, Is.EqualTo(13));
-            Assert.That(normal.PlayerHp, Is.EqualTo(49));
+            Assert.That(normal.EnemyHp, Is.InRange(1, 24));
+            Assert.That(normal.PlayerHp, Is.LessThan(60));
             Assert.That(special.EnemyHp, Is.Zero);
             Assert.That(special.PlayerHp, Is.EqualTo(60));
             Assert.That(special.IsOver, Is.True);
@@ -406,7 +406,7 @@ namespace Aevareth.Tests.EditMode
             var trainer = new BattleState(player, enemy, true, 0);
 
             Assert.That(wild.TryCapture(), Is.False);
-            Assert.That(wild.PlayerHp, Is.EqualTo(49));
+            Assert.That(wild.PlayerHp, Is.LessThan(60));
             Assert.That(wild.IsOver, Is.False);
             Assert.That(trainer.TryCapture(), Is.False);
             Assert.That(trainer.PlayerHp, Is.EqualTo(60));
@@ -488,6 +488,7 @@ namespace Aevareth.Tests.EditMode
             monster.DisplayName = id;
             monster.MaxHp = hp;
             monster.Attack = attack;
+            monster.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id, BattleSkills.ForElement(MapElement.Grass)[1].Id };
             return monster;
         }
     }

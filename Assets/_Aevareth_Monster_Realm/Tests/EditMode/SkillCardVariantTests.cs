@@ -16,6 +16,8 @@ namespace Aevareth.Tests.EditMode
             {
                 player.Id = "player"; enemy.Id = "enemy"; enemy.MaxHp = 10000; enemy.Attack = 1;
                 var skill = BattleSkills.Find("grass-cleansing-grove");
+                player.SkillProgression = new[] { skill.Id };
+                enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[0].Id };
                 var battle = new BattleState(player, enemy, false, 1, 1, 1, null,
                     new MonsterStats(100, 12, 20, 0), new[] { skill });
                 battle.TryUseSkill(0);

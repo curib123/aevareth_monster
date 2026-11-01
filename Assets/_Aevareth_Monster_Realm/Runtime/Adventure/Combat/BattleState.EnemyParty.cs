@@ -93,10 +93,11 @@ namespace Aevareth.Adventure
                 var skills=new List<BattleSkill>();var ids=new HashSet<string>(StringComparer.Ordinal);
                 foreach(var skill in source)
                 {
-                    if(skill==null||BattleSkills.Find(skill.Id)!=skill||skill.Element!=member.Definition.Element||!ids.Add(skill.Id))
+                    if(!SkillLearning.Eligible(skill,member.Definition,member.Level,member.Stats)||!ids.Add(skill.Id))
                         throw new ArgumentException("The trainer team has invalid moves.",nameof(members));
                     skills.Add(skill);
                 }
+                if(skills.Count==0||skills.Count>4)throw new ArgumentException("Each trainer opponent needs one to four equipped moves.",nameof(members));
                 var uses=new Dictionary<string,int>(StringComparer.Ordinal);var cooldowns=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills){uses.Add(skill.Id,skill.MaxUses);cooldowns.Add(skill.Id,0);}
                 slots.Add(new EnemyFighter{Definition=member.Definition,Level=member.Level,SkillSeed=member.SkillSeed,Strategy=member.Strategy,

@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Frosthind
   FamilyDescription: "Frosthinds move quietly across snowy ground, leaving graceful tracks that wind between sheltered groves."
   Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - grass-seed-lance
+  - ice-rime-guard
+  - ice-crystal-focus
+  - grass-bramble-feast
+  - ice-rime-leech
+  - ice-brittle-armor
+  - grass-eroding-roots
+  - ice-frost-shard
+  - grass-leaf-dart
+  - grass-cleansing-grove
+  - ice-glacial-rupture
+  - ice-thawing-ward
+  - ice-cold-snap
+  - grass-root-aegis
+  - grass-vine-lash
+  - ice-permafrost-lance
+  - grass-grove-focus
+  - grass-worldroot-rupture
+  - ice-ice-shield
+  - ice-frost-destruction
   Front: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
   Back: {fileID: -4571828015118065507, guid: e4d28dbe80a68a34db9fc36dd5ad32be, type: 3}
   EvolutionFront:

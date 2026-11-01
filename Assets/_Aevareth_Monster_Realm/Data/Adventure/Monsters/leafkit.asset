@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Leafkit
   FamilyDescription: "Leafkits make their homes among the forest lanterns. Their gentle glow guides travelers through Verdant Reach."
   Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - light-dawn-renewal
+  - light-sunward-guard
+  - light-radiant-ray
+  - light-dazzle
+  - grass-earthguard
+  - grass-eroding-roots
+  - grass-seed-lance
+  - light-beacon-focus
+  - grass-vine-lash
+  - grass-grove-focus
+  - light-dawn-strike
+  - grass-bramble-feast
+  - grass-root-aegis
+  - light-daybreak-judgment
+  - grass-cleansing-grove
+  - light-revealing-ray
+  - grass-worldroot-rupture
+  - grass-thornbind
+  - light-purifying-halo
+  - grass-verdant-surge
   Front: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   Back: {fileID: -4571828015118065507, guid: 20a67b42f48605e41be7898bc658ae2a, type: 3}
   EvolutionFront:

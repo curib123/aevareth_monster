@@ -11,6 +11,8 @@ namespace Aevareth.Adventure
         public string DisplayName;
         [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
+        [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
+        public string[] SkillProgression = System.Array.Empty<string>();
         public Sprite Front;
         public Sprite Back;
         public Sprite[] EvolutionFront = System.Array.Empty<Sprite>();

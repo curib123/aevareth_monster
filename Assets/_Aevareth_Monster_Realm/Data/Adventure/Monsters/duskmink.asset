@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Duskmink
   FamilyDescription: "Duskminks emerge as the last light fades, leaving delicate tracks along the quiet edges of the forest."
   Element: 7
+  SkillProgression:
+  - dark-night-slash
+  - dark-night-feast
+  - dark-veiled-guard
+  - dark-dark-sphere
+  - dark-shadow-needle
+  - grass-grove-focus
+  - grass-earthguard
+  - dark-night-mantle
+  - grass-seed-lance
+  - grass-thornbind
+  - dark-umbral-focus
+  - grass-worldroot-rupture
+  - dark-dread-mark
+  - dark-void-cleansing
+  - grass-leaf-dart
+  - dark-hollow-armor
+  - dark-eclipse-collapse
+  - grass-root-aegis
+  - grass-vine-lash
+  - grass-cleansing-grove
+  - dark-oblivion-rupture
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -4571828015118065507, guid: bdf47cfab6c5482489deab5965c9c782, type: 3}
   EvolutionFront:

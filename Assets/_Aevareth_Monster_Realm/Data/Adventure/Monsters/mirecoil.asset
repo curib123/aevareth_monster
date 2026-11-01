@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Mirecoil
   FamilyDescription: "Mirecoils move patiently through marsh reeds, their winding trails disappearing into the mist above the water."
   Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - water-aqua-slash
+  - water-purifying-tide
+  - poison-virulent-bloom
+  - water-leeching-current
+  - poison-spore-shield
+  - water-pressure-needle
+  - water-aqua-wall
+  - water-undertow
+  - poison-corrosive-bloom
+  - water-tide-focus
+  - water-bubble-shot
+  - poison-fungal-guard
+  - poison-parasitic-fang
+  - poison-miasma-burst
+  - poison-venom-focus
+  - poison-antidote-ward
+  - poison-caustic-needle
+  - poison-venom-dart
+  - water-tidal-wave
+  - poison-plague-rupture
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: -4571828015118065507, guid: 27597ee93969d6649a31b2aa23130f1b, type: 3}
   EvolutionFront:

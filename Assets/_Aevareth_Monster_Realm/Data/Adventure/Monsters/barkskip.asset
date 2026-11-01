@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Barkskip
   FamilyDescription: "Barkskips collect fallen acorns and dash among the roots, making the forest floor their playground."
   Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - air-vacuum-needle
+  - grass-root-aegis
+  - grass-cleansing-grove
+  - grass-grove-focus
+  - grass-seed-lance
+  - air-sky-talon
+  - grass-bramble-feast
+  - air-vacuum-bind
+  - air-tempest-spiral
+  - grass-verdant-surge
+  - grass-vine-lash
+  - air-wind-veil
+  - grass-thornbind
+  - air-cloudguard
+  - air-siphon-talon
+  - grass-earthguard
+  - air-tailwind
+  - air-shearing-gust
+  - grass-eroding-roots
+  - grass-worldroot-rupture
   Front: {fileID: -2690792559708188323, guid: d0a526fc642c4344ba2311155dfb695a, type: 3}
   Back: {fileID: -4571828015118065507, guid: be9525bc2bb926d4abc4849203d0012e, type: 3}
   EvolutionFront:

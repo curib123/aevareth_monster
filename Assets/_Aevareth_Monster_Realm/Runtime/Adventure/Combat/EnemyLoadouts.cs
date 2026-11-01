@@ -16,8 +16,7 @@ namespace Aevareth.Adventure
             if(strategy==EnemyStrategy.Aggressive)add(known.FirstOrDefault(s=>s.Kind==SkillKind.Ranged&&s.UnlockLevel<40&&!slots.Contains(s)));
             if(strategy!=EnemyStrategy.Aggressive)add(known.Where(s=>s.Kind==SkillKind.Shield).OrderByDescending(s=>strategy==EnemyStrategy.Adaptive&&s.Behavior==SkillBehavior.Cleanse).FirstOrDefault());
             add(strategy==EnemyStrategy.Guardian?known.FirstOrDefault(s=>s.Kind==SkillKind.Buff):known.Where(s=>s.Kind==SkillKind.Debuff).OrderByDescending(s=>s.UnlockLevel).FirstOrDefault());
-            foreach(var skill in known)if(skill.UnlockLevel<40)add(skill);
-            if(slots.Count!=4)throw new InvalidOperationException("An encounter needs four eligible native equipped moves.");
+            foreach(var skill in known)add(skill);
             return slots.AsReadOnly();
         }
     }

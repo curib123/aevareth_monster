@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Toxitoad
   FamilyDescription: "Toxitoads settle beside quiet pools, watching the marsh with bright eyes from beneath broad leaves."
   Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - water-pressure-needle
+  - poison-spore-shield
+  - water-eroding-rain
+  - water-purifying-tide
+  - poison-virulent-bloom
+  - water-leeching-current
+  - water-undertow
+  - water-aqua-wall
+  - poison-venom-focus
+  - poison-corrosive-bloom
+  - poison-antidote-ward
+  - water-aqua-slash
+  - poison-parasitic-fang
+  - water-abyssal-rupture
+  - poison-caustic-needle
+  - poison-fungal-guard
+  - poison-venom-dart
+  - poison-miasma-burst
+  - water-bubble-shot
+  - poison-plague-rupture
   Front: {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
   Back: {fileID: -7518761654624676281, guid: 7731fde285e44b744aa50144d7fadbe3, type: 3}
   EvolutionFront:

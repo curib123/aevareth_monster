@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Glovik
   FamilyDescription: "Gloviks hop between warm stones, chirping to one another as the evening air cools around them."
   Element: 2
+  SkillProgression:
+  - fire-blazing-claw
+  - fire-ember-shot
+  - poison-fungal-guard
+  - poison-antidote-ward
+  - fire-flame-ward
+  - fire-furnace-focus
+  - poison-venom-dart
+  - fire-cinder-lance
+  - poison-parasitic-fang
+  - poison-caustic-needle
+  - fire-scorch
+  - fire-ash-renewal
+  - poison-miasma-burst
+  - fire-inferno-wave
+  - fire-molten-armor
+  - poison-virulent-bloom
+  - poison-corrosive-bloom
+  - fire-kindle
+  - poison-toxic-fang
+  - fire-phoenix-fang
+  - fire-caldera-rupture
   Front: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   Back: {fileID: -4571828015118065507, guid: ec48e25f37a7edf46ab81e94e4f2366c, type: 3}
   EvolutionFront:

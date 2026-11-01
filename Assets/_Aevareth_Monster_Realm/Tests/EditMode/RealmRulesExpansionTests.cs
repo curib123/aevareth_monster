@@ -34,7 +34,7 @@ namespace Aevareth.Tests.EditMode
             if(Directory.Exists(_folder))Directory.Delete(_folder,true);
         }
         private static MonsterDefinition Monster(string id,int hp,int attack)
-        {var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=attack;m.Defence=6;m.CritPercent=5;return m;}
+        {var m=ScriptableObject.CreateInstance<MonsterDefinition>();m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=attack;m.Defence=6;m.CritPercent=5;m.SkillProgression=BattleSkills.NativeLearnset(MapElement.Grass).Select(s=>s.Id).ToArray();return m;}
         private BattleState Battle()
         {_world.SelectMap(_map);Assert.That(_world.VisitNode(_map,"start",1),Is.EqualTo(NodeVisitResult.Battle));return _world.CreateBattle("hero",Monsters,0);}
         private static object Invoke(object target,string name,params object[] args)
@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
             var reloaded=new WorldSession(_path);Assert.That(reloaded.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,reloaded.LastError);
             var restored=reloaded.CreateBattle("hero",Monsters,99);
             Assert.That(restored.TurnNumber,Is.EqualTo(battle.TurnNumber));Assert.That(restored.EnemyHp,Is.EqualTo(battle.EnemyHp));Assert.That(restored.PlayerHp,Is.EqualTo(battle.PlayerHp));Assert.That(restored.GetSkillUses(0),Is.EqualTo(battle.GetSkillUses(0)));
-            Assert.That(reloaded.TryUseBattleSkill(restored,1),Is.EqualTo(_world.TryUseBattleSkill(battle,1)));Assert.That(restored.LastMessage,Is.EqualTo(battle.LastMessage));
+            Assert.That(reloaded.TryUseBattleSkill(restored,0),Is.EqualTo(_world.TryUseBattleSkill(battle,0)));Assert.That(restored.LastMessage,Is.EqualTo(battle.LastMessage));
         }
         [Test] public void FreeSessionCaptureCannotConsumeTurnOrRoll()
         {var battle=Battle();Assert.That(_world.TryBattleCapture(battle),Is.False);Assert.That(battle.TurnNumber,Is.Zero);Assert.That(battle.IsOver,Is.False);}

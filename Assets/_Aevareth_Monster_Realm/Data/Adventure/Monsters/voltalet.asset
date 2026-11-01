@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Voltalet
   FamilyDescription: "Voltalets watch over the highlands from lofty perches, their bright feathers catching the light before a storm."
   Element: 4
+  SkillProgression:
+  - electric-spark-bolt
+  - light-prismatic-needle
+  - electric-grounding-ward
+  - light-beacon-focus
+  - electric-static-barrier
+  - light-sunward-guard
+  - electric-thunder-claw
+  - light-radiant-ray
+  - light-revealing-ray
+  - electric-arc-needle
+  - electric-circuit-guard
+  - light-halo-shield
+  - electric-ion-corrosion
+  - electric-voltage-drain
+  - light-solar-chorus
+  - electric-thunderbreak
+  - electric-battery-bite
+  - electric-overcharge
+  - light-dazzle
+  - light-purifying-halo
+  - electric-storm-lance
   Front: {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
   Back: {fileID: -4571828015118065507, guid: 0f628df060e60084c8cadd847789174b, type: 3}
   EvolutionFront:

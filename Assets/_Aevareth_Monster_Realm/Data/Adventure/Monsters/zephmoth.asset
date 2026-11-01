@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Zephmoth
   FamilyDescription: "Zephmoths drift among highland flowers at dusk, riding gentle currents from one sheltered blossom to the next."
   Element: 3
+  SkillProgression:
+  - air-gale-dart
+  - grass-leaf-dart
+  - air-clear-skies
+  - air-tailwind
+  - air-sky-talon
+  - air-siphon-talon
+  - grass-earthguard
+  - air-shearing-gust
+  - air-vacuum-needle
+  - air-vacuum-bind
+  - grass-cleansing-grove
+  - air-wind-veil
+  - air-cloudguard
+  - grass-root-aegis
+  - air-tempest-spiral
+  - grass-eroding-roots
+  - grass-seed-lance
+  - grass-grove-focus
+  - grass-thornbind
+  - grass-verdant-surge
+  - air-heavens-divide
   Front: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   Back: {fileID: -4571828015118065507, guid: 57c2b3988441a5c4db307fe8af4094a4, type: 3}
   EvolutionFront:

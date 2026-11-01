@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Mosshellet
   FamilyDescription: "Mosshellets favor damp, peaceful places where soft moss grows over stones and fallen branches."
   Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - grass-seed-lance
+  - water-purifying-tide
+  - grass-grove-focus
+  - grass-cleansing-grove
+  - water-deepwater-guard
+  - grass-vine-lash
+  - water-undertow
+  - grass-bramble-feast
+  - water-pressure-needle
+  - grass-thornbind
+  - grass-worldroot-rupture
+  - water-tide-focus
+  - water-bubble-shot
+  - water-leeching-current
+  - grass-root-aegis
+  - grass-earthguard
+  - grass-eroding-roots
+  - grass-verdant-surge
+  - water-aqua-wall
+  - water-tidal-wave
   Front: {fileID: -2690792559708188323, guid: 70c10fe45f044bb4da35b49f14eafc19, type: 3}
   Back: {fileID: -4571828015118065507, guid: a0634919bc0a420478e71c5defa66063, type: 3}
   EvolutionFront:

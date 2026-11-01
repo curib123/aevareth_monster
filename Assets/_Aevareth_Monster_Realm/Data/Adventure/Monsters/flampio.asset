@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Flampio
   FamilyDescription: "Flampios are spirited companions whose flames glow brightest during play. At rest, they gather close like a circle of embers."
   Element: 2
+  SkillProgression:
+  - electric-battery-bite
+  - electric-thunder-claw
+  - electric-circuit-guard
+  - fire-ember-shot
+  - fire-kindle
+  - electric-overcharge
+  - electric-ion-corrosion
+  - electric-voltage-drain
+  - fire-cinder-lance
+  - fire-flame-ward
+  - fire-scorch
+  - fire-molten-armor
+  - fire-caldera-rupture
+  - fire-inferno-wave
+  - electric-static-barrier
+  - electric-grounding-ward
+  - fire-phoenix-fang
+  - fire-ash-renewal
+  - fire-furnace-focus
+  - fire-blazing-claw
+  - electric-storm-lance
   Front: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   Back: {fileID: -2796314236206107100, guid: 9f53ef9c787845b4f8643dc4fe276125, type: 3}
   EvolutionFront:

@@ -222,7 +222,7 @@ namespace Aevareth.UI
             if (skill == null) return;
             if (!SkillLearning.Eligible(skill, _monster, _session.Progress.GetMonsterLevel(_monster.Id), _session.Progress.GetMonsterStats(_monster)))
             {
-                _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " requires " + skill.Requirements + ". " + skill.Description, false);
+                _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " unlocks at level " + SkillLearning.UnlockLevel(_monster, skill) + ". " + skill.Description, false);
                 AevarethUiSkin.ApplyStatusLabel(_status, "state_lock"); AevarethUiRuntime.PlayCue("ui_locked"); return;
             }
             var equipped = _session.Progress.GetEquippedSkills(_monster);
@@ -336,10 +336,10 @@ namespace Aevareth.UI
                 row.Details.text = skill.Description;
                 row.Border.color = selected ? Gold : new Color(.27f, .36f, .44f);
                 row.State.text = equippedSlot >= 0 ? "LEARNED · EQUIPPED IN SLOT " + (equippedSlot + 1) :
-                    selected ? "SELECTED · CHOOSE A SLOT ABOVE" : learned ? "LEARNED · READY TO EQUIP" : unlocked ? "AVAILABLE TO LEARN · LV. " + skill.UnlockLevel :
-                    "LOCKED · " + skill.Requirements.ToUpperInvariant();
+                    selected ? "SELECTED · CHOOSE A SLOT ABOVE" : learned ? "LEARNED · READY TO EQUIP" : unlocked ? "AVAILABLE TO LEARN" :
+                    "LOCKED · LEVEL " + SkillLearning.UnlockLevel(_monster, skill);
                 row.State.color = _commercePresentation ? CommerceUi.Ink : learned ? Gold : unlocked ? Ivory : Muted;
-                row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + skill.UnlockLevel;
+                row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + SkillLearning.UnlockLevel(_monster, skill);
                 SkillCardPanel.Attach(row.Button).Show(skill,SkillArtworkView.Resolve(skill),learned?progress.GetSkillUses(_monster.Id,skill):-1,row.State.text,!learned&&!unlocked);
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
@@ -432,11 +432,12 @@ namespace Aevareth.UI
 
         private void BuildRows()
         {
-            if (_skillTemplate == null) return;
+            if (_skillTemplate == null || _monster == null) return;
             if (_runeLibrary == null) _runeLibrary = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
-            for (int skillIndex = 0; skillIndex < BattleSkills.All.Count; skillIndex++)
+            var progression = SkillLearning.Progression(_monster);
+            for (int skillIndex = 0; skillIndex < progression.Count; skillIndex++)
             {
-                BattleSkill skill = BattleSkills.All[skillIndex];
+                BattleSkill skill = progression[skillIndex];
                 if (skill == null) continue;
                 Button button = Instantiate(_skillTemplate, _skillTemplate.transform.parent, false);
                 button.name = "TrainSkill_" + skill.Id;

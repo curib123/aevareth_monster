@@ -22,7 +22,9 @@ namespace Aevareth.Tests.EditMode
             {
                 var skill = BattleSkills.Find(id);
                 player.Id = "player"; player.Element = skill.Element; player.EvolutionFront = new Sprite[5];
+                player.SkillProgression = new[] { skill.Id };
                 enemy.Id = "enemy"; enemy.Element = skill.Element; enemy.MaxHp = 100000; enemy.Attack = 1; enemy.CritPercent = 0;
+                enemy.SkillProgression = new[] { BattleSkills.ForElement(skill.Element)[0].Id };
                 var battle = new BattleState(player, enemy, false, 1, skill.UnlockLevel, 1, 5000,
                     new MonsterStats(10000, 100, 20, 0), new[] { skill });
                 Assert.That(battle.TryUseSkill(0), Is.True);
@@ -43,6 +45,8 @@ namespace Aevareth.Tests.EditMode
             {
                 player.Id = "player"; player.EvolutionFront = new Sprite[5];
                 enemy.Id = "enemy"; enemy.MaxHp = 1000; enemy.Attack = 1; enemy.Defence = 0; enemy.CritPercent = 0;
+                player.SkillProgression = new[] { "grass-root-aegis", "grass-worldroot-rupture", "grass-cleansing-grove" };
+                enemy.SkillProgression = new[] { "grass-root-aegis" };
                 var battle = new BattleState(player, enemy, false, 1, 80, 1, null,
                     new MonsterStats(100000, 200, 20, 0), new[] { BattleSkills.Find("grass-root-aegis"), BattleSkills.Find("grass-worldroot-rupture") });
                 for (int i = 0; i < 10 && battle.EnemyIntentSkill?.Kind != SkillKind.Shield; i++) battle.Attack(false);
@@ -55,6 +59,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
 
                 enemy.Element = MapElement.Poison; enemy.MaxHp = 100000;
+                enemy.SkillProgression = new[] { BattleSkills.NativeLearnset(MapElement.Poison)[4].Id };
                 var cleanse = new BattleState(player, enemy, false, 1, 10, 10, null,
                     new MonsterStats(5000, 8, 20, 0), new[] { BattleSkills.Find("grass-cleansing-grove") });
                 for (int i = 0; i < 10 && cleanse.GetStatusTurns(false, StatusKind.Poison) == 0; i++) cleanse.Attack(false);

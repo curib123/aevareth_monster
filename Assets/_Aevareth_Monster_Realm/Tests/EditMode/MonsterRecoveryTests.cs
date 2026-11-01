@@ -29,6 +29,8 @@ namespace Aevareth.Tests.EditMode
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>(); _assets.Add(monster);
             monster.Id = monster.DisplayName = id; monster.MaxHp = 1000; monster.Attack = 10;
+            var native = BattleSkills.ForElement(MapElement.Grass);
+            monster.SkillProgression = new[] { native[0].Id, native[1].Id, native[2].Id, native[3].Id };
             return monster;
         }
         private WorldSession Session()

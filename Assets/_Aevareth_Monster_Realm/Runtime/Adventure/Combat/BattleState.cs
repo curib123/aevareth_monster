@@ -113,14 +113,15 @@ namespace Aevareth.Adventure
                     throw new ArgumentOutOfRangeException(nameof(currentHp), "A battle companion needs positive current HP.");
                 _player.Hp = currentHp.Value;
             }
-            Skills = equippedSkills == null ? BattleSkills.ForElement(PlayerElement) : trustedCheckpoint?ValidateSavedEquipment(equippedSkills):ValidateEquipment(equippedSkills, PlayerLevel, player, _player.Stats);
+            Skills = ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
             IReadOnlyList<BattleSkill> available=enemyEquipment??EnemyLoadouts.For(enemy,EnemyLevel,_enemy.Stats,EnemySkillSeed,Strategy);
+            if(available.Count==0||available.Count>4)throw new ArgumentException("An opponent needs one to four equipped moves.",nameof(enemyEquipment));
             var enemyIds=new HashSet<string>(StringComparer.Ordinal);
             foreach(var move in available)
             {
-                if(move==null||BattleSkills.Find(move.Id)!=move||move.Element!=EnemyElement||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains unknown or duplicate moves.",nameof(enemyEquipment));
+                if(!SkillLearning.Eligible(move,enemy,EnemyLevel,_enemy.Stats)||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.",nameof(enemyEquipment));
                 enemySkills.Add(move);
             }
             _enemySkills = enemySkills.AsReadOnly();
@@ -553,31 +554,32 @@ namespace Aevareth.Adventure
             return summary;
         }
 
-        private static IReadOnlyList<BattleSkill> ValidateSavedEquipment(IReadOnlyList<BattleSkill> saved)
-        {
-            if(saved.Count==0||saved.Count>4)throw new ArgumentException("A saved battle needs one to four equipped moves.",nameof(saved));
-            var copy=new BattleSkill[saved.Count];var ids=new HashSet<string>(StringComparer.Ordinal);
-            for(int i=0;i<saved.Count;i++)
-            {
-                var skill=saved[i];if(skill==null||BattleSkills.Find(skill.Id)!=skill||!ids.Add(skill.Id))throw new ArgumentException("Saved battle equipment contains unknown or duplicate moves.",nameof(saved));
-                copy[i]=skill;
-            }
-            return Array.AsReadOnly(copy);
-        }
-
         private static IReadOnlyList<BattleSkill> ValidateEquipment(IReadOnlyList<BattleSkill> equipped, int level, MonsterDefinition monster, MonsterStats stats)
         {
             if (equipped.Count == 0 || equipped.Count > 4) throw new ArgumentException("Equip one to four known moves.", nameof(equipped));
-            var copy = new BattleSkill[equipped.Count];
+            var copy = new List<BattleSkill>();
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            for (int i = 0; i < copy.Length; i++)
+            for (int i = 0; i < equipped.Count; i++)
             {
                 BattleSkill skill = equipped[i];
+                if (skill == null) continue;
                 if (!SkillLearning.Eligible(skill, monster, level, stats) || !ids.Add(skill.Id))
                     throw new ArgumentException("Equipment contains a locked, duplicate or unknown move.", nameof(equipped));
-                copy[i] = skill;
+                copy.Add(skill);
             }
-            return Array.AsReadOnly(copy);
+            if (copy.Count == 0) throw new ArgumentException("Equip at least one known move.", nameof(equipped));
+            return copy.AsReadOnly();
+        }
+
+        private static IReadOnlyList<BattleSkill> DefaultEquipment(MonsterDefinition monster, int level, MonsterStats stats)
+        {
+            var result = new List<BattleSkill>();
+            foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
+            {
+                if (result.Count == 4) break;
+                result.Add(skill);
+            }
+            return result.AsReadOnly();
         }
 
         private static bool IsDamaging(BattleSkill skill) => skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||

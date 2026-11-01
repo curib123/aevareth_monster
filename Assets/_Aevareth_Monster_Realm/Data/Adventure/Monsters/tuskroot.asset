@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Tuskroot
   FamilyDescription: "Tuskroots nose through the loam beneath old trees, uncovering roots and resting in the shade of the forest."
   Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - poison-toxic-fang
+  - poison-antidote-ward
+  - grass-eroding-roots
+  - poison-spore-shield
+  - grass-vine-lash
+  - grass-earthguard
+  - grass-bramble-feast
+  - grass-grove-focus
+  - poison-corrosive-bloom
+  - poison-virulent-bloom
+  - grass-thornbind
+  - poison-plague-rupture
+  - grass-worldroot-rupture
+  - poison-venom-focus
+  - poison-venom-dart
+  - grass-cleansing-grove
+  - poison-fungal-guard
+  - grass-root-aegis
+  - grass-seed-lance
+  - grass-verdant-surge
   Front: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   Back: {fileID: -2796314236206107100, guid: 67e95849359e15b4296858d95b0e510f, type: 3}
   EvolutionFront:

@@ -820,8 +820,8 @@ namespace Aevareth.Adventure
             {
                 updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
                 updated.MaterializeSkills(Encounter.Enemy);
-                if(battle!=null&&battle.EnemySkills.Count==4)
-                    for(int slot=0;slot<4;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
+                if(battle!=null)
+                    for(int slot=0;slot<battle.EnemySkills.Count;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
             }
             if (battle != null)
                 for (int i = 0; i < battle.PlayerPartyCount; i++)

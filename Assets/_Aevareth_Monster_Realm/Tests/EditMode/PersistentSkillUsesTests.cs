@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -33,6 +34,10 @@ namespace Aevareth.Tests.EditMode
         private MonsterDefinition Monster(string id)
         {
             var m=ScriptableObject.CreateInstance<MonsterDefinition>(); _assets.Add(m); m.Id=m.DisplayName=id;
+            m.SkillProgression=BattleSkills.NativeLearnset(MapElement.Grass).Take(4)
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Take(1))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Grass).Skip(4))
+                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Skip(1).Take(8)).Select(s=>s.Id).ToArray();
             m.MaxHp=100000; m.Attack=1; m.Defence=0; m.CritPercent=0; return m;
         }
         private static T Call<T>(object target,string method,params object[] args)
@@ -89,6 +94,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void ReequippingAndASecondBattleNeverRefillTheSpentMove()
         {
+            File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
             var session=new WorldSession(_path); var battle=Enter(session); var skill=battle.Skills[0];
             Assert.That(Call<bool>(session,"TryUseBattleSkill",battle,0),Is.True); battle.Retreat(); Assert.That(session.ResolveBattle(battle),Is.True);
             string other=BattleSkills.ForElement(MapElement.Water)[0].Id;

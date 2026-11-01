@@ -18,11 +18,12 @@ namespace Aevareth.Tests.EditMode
                 player.Id=player.DisplayName="threshold-player";player.MaxHp=100;player.Attack=12;player.Defence=6;player.CritPercent=0;player.EvolutionFront=new Sprite[5];
                 enemy.Id=enemy.DisplayName="threshold-enemy";enemy.MaxHp=100;enemy.Attack=10;enemy.Defence=6;enemy.CritPercent=0;
                 var stats=MonsterStats.For(player,80);var native=BattleSkills.NativeLearnset(MapElement.Grass);var equipment=new[]{native[11],native[0],native[1],native[3]};
+                player.SkillProgression=native.Select(skill=>skill.Id).ToArray();enemy.SkillProgression=player.SkillProgression.ToArray();
                 var battle=new BattleState(player,enemy,false,5,80,80,null,stats,equipment);
                 var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);var saved=(BattleSnapshot)capture.Invoke(battle,null);
                 changed=Object.Instantiate(GameBalance.Current);changed.EvolutionTwo=90;changed.EvolutionThree=91;changed.EvolutionFour=92;changed.EvolutionFive=93;Assert.That(changed.IsValid,Is.True);current.SetValue(null,changed);
-                Assert.That(SkillLearning.Eligible(native[11],player,80,stats),Is.False);
-                Assert.Throws<ArgumentException>(()=>new BattleState(player,enemy,false,5,80,80,null,stats,equipment),"Ordinary new equipment must still obey the current thresholds.");
+                Assert.That(SkillLearning.Eligible(native[11],player,80,stats),Is.True,"Authored level milestones are independent of evolution threshold tuning.");
+                Assert.DoesNotThrow(()=>new BattleState(player,enemy,false,5,80,80,null,stats,equipment));
                 var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);BattleState resumed=null;
                 Assert.DoesNotThrow(()=>resumed=(BattleState)restore.Invoke(null,new object[]{saved,player,enemy,stats}),"An already accepted known frozen move cannot become an unresumable checkpoint after configuration changes.");
                 Assert.That(resumed.Skills[0].Id,Is.EqualTo(native[11].Id));Assert.That(resumed.TryUseSkill(0),Is.True);Assert.That(resumed.GetSkillUses(0),Is.EqualTo(native[11].MaxUses-1));
@@ -37,7 +38,9 @@ namespace Aevareth.Tests.EditMode
             {
                 player.Id=player.DisplayName="legacy-player";player.MaxHp=100;player.Attack=1;player.Defence=player.CritPercent=0;
                 enemy.Id=enemy.DisplayName="legacy-enemy";enemy.MaxHp=100;enemy.Attack=10;enemy.Defence=enemy.CritPercent=0;
-                var stats=new MonsterStats(100,1,0,0);var battle=new BattleState(player,enemy,false,5,1,1,1,stats);
+                player.SkillProgression=BattleSkills.NativeLearnset(MapElement.Grass).Select(skill=>skill.Id).ToArray();
+                enemy.SkillProgression=player.SkillProgression.ToArray();
+                var stats=new MonsterStats(100,1,0,0);var battle=new BattleState(player,enemy,false,5,15,15,1,stats);
                 var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);
                 var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);
                 var saved=(BattleSnapshot)capture.Invoke(battle,null);saved.version=snapshotVersion;saved.rules.version=1;saved.enemy.hp=40;

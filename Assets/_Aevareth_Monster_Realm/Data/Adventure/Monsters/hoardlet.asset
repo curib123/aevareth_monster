@@ -16,6 +16,28 @@ MonoBehaviour:
   DisplayName: Hoardlet
   FamilyDescription: "Hoardlets keep small treasures in sheltered nooks, carefully guarding the curious objects they find on their travels."
   Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - dark-dark-sphere
+  - dark-umbral-focus
+  - poison-corrosive-bloom
+  - dark-night-feast
+  - dark-dread-mark
+  - dark-hollow-armor
+  - dark-void-cleansing
+  - poison-caustic-needle
+  - poison-fungal-guard
+  - dark-night-mantle
+  - poison-miasma-burst
+  - poison-spore-shield
+  - poison-venom-focus
+  - poison-antidote-ward
+  - poison-virulent-bloom
+  - poison-plague-rupture
+  - dark-veiled-guard
+  - poison-parasitic-fang
+  - poison-venom-dart
+  - dark-oblivion-rupture
   Front: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
   Back: {fileID: -2796314236206107100, guid: da706cc2f309c5645abcec4d514bdfb0, type: 3}
   EvolutionFront:
