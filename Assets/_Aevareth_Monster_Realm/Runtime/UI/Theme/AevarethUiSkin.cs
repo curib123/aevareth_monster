@@ -15,7 +15,7 @@ namespace Aevareth.UI
         {
             { "Enemy Status Panel", "panel" }, { "Player Status Panel", "panel" },
             { "Battle Message Panel", "tooltip" }, { "Battle Intent Strip", "tooltip" },
-            { "Battle Result Card", "modal" }, { "Battle Skill Panel", "panel" },
+            { "Battle Skill Panel", "panel" },
             { "Region Header", "title" }, { "Map Journey Caption", "tooltip" },
             { "Journey Profile HUD", "panel" }, { "Map Bottom Navigation", "footer" },
             { "Atlas Realm Guide", "panel" }, { "Map Modal Card", "dialogue" },

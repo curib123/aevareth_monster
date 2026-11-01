@@ -106,11 +106,8 @@ namespace Aevareth.Tests.PlayMode
             var screen=_root.AddComponent<BattleScreen>();
             var group=new GameObject("Result",typeof(RectTransform),typeof(CanvasGroup)).GetComponent<CanvasGroup>();
             group.transform.SetParent(_root.transform,false);
-            var title=new GameObject("Title",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
-            title.transform.SetParent(group.transform,false);
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;
             typeof(BattleScreen).GetField("_resultCanvasGroup",flags).SetValue(screen,group);
-            typeof(BattleScreen).GetField("_resultTitleArtwork",flags).SetValue(screen,title);
             typeof(BattleScreen).GetField("_initialized",flags).SetValue(screen,true);
             _root.SetActive(true);
             var reveal=typeof(BattleScreen).GetMethod("RevealResult",flags);
@@ -121,13 +118,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(group.alpha,Is.InRange(.01f,.99f));
             screen.enabled=false;
             Assert.That(group.alpha,Is.EqualTo(1f));
-            Assert.That(title.rectTransform.localScale,Is.EqualTo(Vector3.one));
             screen.enabled=true;
             screen.StartCoroutine((IEnumerator)reveal.Invoke(screen,new object[]{false}));
             AevarethUiPreferences.ReducedMotion=true;
             yield return null;
             Assert.That(group.alpha,Is.EqualTo(1f));
-            Assert.That(title.rectTransform.localScale,Is.EqualTo(Vector3.one));
         }
 
         [UnityTest]

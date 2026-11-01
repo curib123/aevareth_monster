@@ -224,9 +224,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(veteranLevel));
             Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(guardian.Level));
             yield return WinCurrentBattle();
-            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
-            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
-            Assert.That(FindText("ResultTitle").enabled, Is.False);
+            Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
             yield return Click(FindButton("BattleReturnButton"));
@@ -447,9 +445,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.IsOver, Is.True);
             Assert.That(state.Victory, Is.True, "The sample trainer must be beatable by the saved starter.");
             Assert.That(state.Captured, Is.False);
-            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
-            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
-            Assert.That(FindText("ResultTitle").enabled, Is.False);
+            Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             WorldProgress saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.HasCompleted(map.Id, trainer.Id), Is.True);
             Assert.That(saved.CapturedMonsterIds, Is.Empty);
@@ -521,7 +517,7 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return LoadScene(BattlePath);
             Assert.That(CurrentBattleScreen().State, Is.Null);
-            Assert.That(FindObject("Battle Result Overlay").activeInHierarchy, Is.True);
+            Assert.That(FindObject("Battle Result Content").activeInHierarchy, Is.True);
             Assert.That(FindText("BattleMessage").text, Does.Contain("No encounter"));
             Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
 
@@ -1015,9 +1011,7 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
-            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
-            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_defeat"));
-            Assert.That(FindText("ResultTitle").enabled, Is.False);
+            Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("RETURN HOME"));
             int coins = AppRoot.Instance.World.Progress.Coins;
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
@@ -1067,8 +1061,7 @@ namespace Aevareth.Tests.PlayMode
 
             int capturedLevel = AppRoot.Instance.World.Progress.GetMonsterLevel(captured.Id);
             Assert.That(CurrentBattleScreen().State, Is.Not.Null,
-                "The selected companion must enter a live battle. Result: " + FindText("ResultTitle").text +
-                " / " + FindText("ResultDescription").text);
+                "The selected companion must enter a live battle. Result: " + FindText("ResultDescription").text);
             Assert.That(FindText("PlayerName").text, Is.EqualTo(captured.DisplayName.ToUpperInvariant() + "  LV. " + capturedLevel));
             Assert.That(FindImage("Player Back Art").sprite,
                 Is.SameAs(captured.GetBackForLevel(capturedLevel)));
@@ -1373,8 +1366,24 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator VictoryKeepsProgressionAndReturnAvailableWithoutTheResultModal()
+        {
+            int initialExperience = MonsterGrowth.ExperienceForLevel(40);
+            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            yield return OpenWildBattle(MapElement.Grass);
+            yield return WinCurrentBattle();
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.GreaterThan(initialExperience));
+            Assert.That(SceneComponent<ProgressionSequenceController>().gameObject.activeInHierarchy, Is.True);
+            Assert.That(FindObject("Battle Result Content").GetComponent<Image>(), Is.Null);
+            yield return Click(FindButton("BattleReturnButton"));
+            yield return WaitForScene(MapPath);
+        }
+
+        [UnityTest]
         public IEnumerator FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce()
         {
+            int initialExperience = MonsterGrowth.ExperienceForLevel(40);
+            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             int reward = MonsterGrowth.RewardExperience(AppRoot.Instance.World.Encounter.Level, false, false,AppRoot.Instance.World.Progress.GetMonsterLevel("flampio"));
             BattleScreen screen=CurrentBattleScreen(); BattleState state=screen.State;
@@ -1399,13 +1408,13 @@ namespace Aevareth.Tests.PlayMode
             {
                 screen.enabled=true;
                 yield return null;
-                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.Zero);
+                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience));
                 Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
                 Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
                 Assert.That(FindText("ResultDescription").text, Does.Contain("could not be saved"));
                 yield return Click(FindButton("BattleReturnButton"));
                 Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(BattlePath));
-                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.Zero);
+                Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience));
                 Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
             }
             finally
@@ -1420,7 +1429,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
             }
             Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(reward));
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience + reward));
         }
 
         private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)
@@ -1931,7 +1940,7 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerator WaitForBattleAction()
         {
             yield return WaitFor(() => CurrentBattleScreen().State.IsOver
-                    ? FindObject("Battle Result Overlay").activeInHierarchy
+                    ? FindObject("Battle Result Content").activeInHierarchy
                     : FindButton("BattleRetreatButton", false).interactable,
                 "The battle action should finish its feedback and enable the next action or result.");
             yield return null;

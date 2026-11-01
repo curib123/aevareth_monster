@@ -111,16 +111,12 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: a75071475f2f5aa8a762e7b58087b9ca, type: 3}
   - Id: nav_train
     Sprite: {fileID: 21300000, guid: 82f71a5425c45a53acd881f3e52e9b64, type: 3}
-  - Id: ornament_defeat
-    Sprite: {fileID: 21300000, guid: 2e5db48f57295e40bcaa50fae947e6f3, type: 3}
   - Id: ornament_evolution
     Sprite: {fileID: 21300000, guid: c96811741e1a5779929ed78f362833d6, type: 3}
   - Id: ornament_levelup
     Sprite: {fileID: 21300000, guid: 7f8ac4e7fbe1552ab4fb61984f1359dd, type: 3}
   - Id: ornament_reward
     Sprite: {fileID: 21300000, guid: 08d970d2197652f5b657bb69d2b3c7be, type: 3}
-  - Id: ornament_victory
-    Sprite: {fileID: 21300000, guid: 19c6ad05e1ca569fbf4811d5eb90960c, type: 3}
   - Id: panel
     Sprite: {fileID: 21300000, guid: 3dd1ca97c36852b0838f40da4164d456, type: 3}
   - Id: progress_fill

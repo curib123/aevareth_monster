@@ -266,14 +266,11 @@ namespace Aevareth.UI
                 }
             }
             // Static battle artwork and source hierarchy are baked by the explicit editor author.
-            RectTransform result = root.Find("Battle Result Overlay") as RectTransform;
+            RectTransform result = root.Find("Battle Result Content") as RectTransform;
             if (result != null)
             {
                 PortraitResponsiveLayout.Stretch(result);
                 float fit = Mathf.Min((width - 64f) / 1080f, (height - 64f) / 1920f);
-                PlaceResult(result, "Battle Result Card", size, fit, 540f, 1008f, 950f, 1630f);
-                PlaceResult(result, "ResultEyebrow", size, fit, 540f, 1740f, 850f, 50f);
-                PlaceResult(result, "ResultTitle", size, fit, 540f, 1660f, 830f, 96f);
                 PlaceResult(result, "ResultDescription", size, fit, 540f, 1545f, 810f, 116f);
                 PlaceResult(result, "BattleReturnButton", size, fit, 540f, 222f, 800f, 132f);
                 PlaceResult(result, "Post Battle Progression", size, fit, 540f, 960f, 1080f, 1920f);

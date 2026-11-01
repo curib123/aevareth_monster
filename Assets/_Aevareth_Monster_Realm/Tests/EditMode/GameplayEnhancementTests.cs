@@ -19,7 +19,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var content=screen.transform.Find("Portrait Content");
-                Assert.That(content.Find("Gilded Battle Feedback").GetSiblingIndex(),Is.LessThan(content.Find("Battle Result Overlay").GetSiblingIndex()),"Turn feedback must never draw over result/progression controls.");
+                Assert.That(content.Find("Gilded Battle Feedback").GetSiblingIndex(),Is.LessThan(content.Find("Battle Result Content").GetSiblingIndex()),"Turn feedback must never draw over result/progression controls.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
@@ -48,7 +48,6 @@ namespace Aevareth.Tests.EditMode
                     "The shared skin must preserve the authored prism action artwork.");
                 var back=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleReturnButton");Assert.That(back.image.sprite.name,Is.EqualTo("CleanButton"));
                 Assert.That(back.GetComponentInChildren<Text>(true).color.r,Is.GreaterThan(.7f),"A primary result action needs a light label over its dark teal face, including while its overlay is inactive.");
-                Assert.That(screen.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Battle Result Card").sprite.name,Is.EqualTo("Paper"));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

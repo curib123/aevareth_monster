@@ -14,7 +14,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test]
-        public void SavedBattleResultHasAnAuthoredTransitionGroup()
+        public void SavedResultContentKeepsProgressionAndReturnWithoutModalArtwork()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -22,51 +22,13 @@ namespace Aevareth.Tests.EditMode
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data=new SerializedObject(screen);
                 var result=(GameObject)data.FindProperty("_resultPanel").objectReferenceValue;
-                var group=data.FindProperty("_resultCanvasGroup");
-                Assert.That(group,Is.Not.Null,"The result presenter needs an authored transition group.");
-                Assert.That(result.GetComponent<CanvasGroup>(),Is.Not.Null);
-                Assert.That(group.objectReferenceValue,Is.SameAs(result.GetComponent<CanvasGroup>()));
-                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
-                var artwork=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
-                var frame=typeof(BattleScreen).GetMethod("ApplyResultEntranceFrame",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
-                Assert.That(artwork,Is.Not.Null);Assert.That(frame,Is.Not.Null);
-                frame.Invoke(screen,new object[]{0f,true});
-                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.Zero);
-                Assert.That(artwork.rectTransform.localScale.x,Is.LessThan(1));
-                frame.Invoke(screen,new object[]{1f,true});
-                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
-                Assert.That(artwork.rectTransform.localScale,Is.EqualTo(Vector3.one));
-                frame.Invoke(screen,new object[]{0f,false});
-                Assert.That(artwork.rectTransform.localScale.x,Is.GreaterThan(.9f));
-                typeof(BattleScreen).GetMethod("ResetResultEntrance",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(screen,null);
-                Assert.That(result.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1));
-                Assert.That(artwork.rectTransform.localScale,Is.EqualTo(Vector3.one));
-            }
-            finally{EditorSceneManager.ClosePreviewScene(scene);}
-        }
-        [Test]
-        public void ResultTitleUsesOutcomeArtworkAndRestoresOtherOutcomeText()
-        {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
-            try
-            {
-                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var data=new SerializedObject(screen);
-                var label=(Text)data.FindProperty("_resultTitle").objectReferenceValue;
-                var image=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
-                var victory=(Sprite)data.FindProperty("_victoryTitleSprite").objectReferenceValue;
-                var defeat=(Sprite)data.FindProperty("_defeatTitleSprite").objectReferenceValue;
-                Assert.NotNull(label);Assert.NotNull(image);Assert.NotNull(victory);Assert.NotNull(defeat);
-                Assert.That(image.transform.parent,Is.SameAs(label.transform));
-                Assert.That(image.raycastTarget,Is.False);
-                var present=typeof(BattleScreen).GetMethod("SetResultTitle",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
-                Assert.NotNull(present);
-                present.Invoke(screen,new object[]{"Victory",victory});
-                Assert.That(image.enabled,Is.True);Assert.That(image.sprite,Is.SameAs(victory));Assert.That(label.enabled,Is.False);
-                present.Invoke(screen,new object[]{"Defeat",defeat});
-                Assert.That(image.enabled,Is.True);Assert.That(image.sprite,Is.SameAs(defeat));Assert.That(label.enabled,Is.False);
-                present.Invoke(screen,new object[]{"A new bond",null});
-                Assert.That(image.enabled,Is.False);Assert.That(label.enabled,Is.True);Assert.That(label.text,Is.EqualTo("A new bond"));
+                Assert.That(result,Is.Not.Null);
+                Assert.That(result.GetComponent<Image>(),Is.Null,"The result content must not have a modal backdrop.");
+                Assert.That(result.transform.Find("Battle Result Card"),Is.Null);
+                Assert.That(result.transform.Find("ResultTitle"),Is.Null);
+                Assert.That(data.FindProperty("_progressionController").objectReferenceValue,Is.Not.Null);
+                Assert.That(data.FindProperty("_returnButton").objectReferenceValue,Is.Not.Null);
+                Assert.That(data.FindProperty("_resultDescription").objectReferenceValue,Is.Not.Null);
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

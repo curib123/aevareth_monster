@@ -236,15 +236,10 @@ namespace Aevareth.Editor
                 Button retreat=ActionButton("BattleRetreatButton",content,"RETREAT",795,55,460,68);
                 BattleSkillPanel skillPanel=SkillPanel(content,skillCatalog,capture,retreat);
 
-                Image resultOverlay = CreateImage("Battle Result Overlay", content, null);
-                Stretch(resultOverlay.rectTransform);
-                resultOverlay.color = new Color(0.008f, 0.025f, 0.065f, 0.88f);
-                resultOverlay.raycastTarget = true;
-                RectTransform resultRoot = resultOverlay.rectTransform;
-                Surface("Battle Result Card", resultRoot, 540, 1008, 950, 1630);
-                Text resultEyebrow = BattleLabel("ResultEyebrow", resultRoot, "A CHAPTER OF YOUR JOURNEY", 540, 1740, 850, 50, 22);
-                resultEyebrow.color = Gold;
-                Text resultTitle = BattleLabel("ResultTitle", resultRoot, "Victory", 540, 1660, 830, 96, 60, true);
+                var resultOverlay = new GameObject("Battle Result Content", typeof(RectTransform));
+                resultOverlay.transform.SetParent(content, false);
+                RectTransform resultRoot = (RectTransform)resultOverlay.transform;
+                Stretch(resultRoot);
                 Text resultDescription = BattleLabel("ResultDescription", resultRoot, "The path ahead is now open.", 540, 1545, 810, 116, 29);
                 ProgressionSequenceController progression = PostBattleProgressionBuilder.Build(resultRoot);
                 Text growthSummary = progression.transform.Find("BattleGrowthSummary").GetComponent<Text>();
@@ -254,7 +249,7 @@ namespace Aevareth.Editor
                 Image evolutionAfter = progression.transform.Find("ProgressionAfterPortrait").GetComponent<Image>();
                 Text evolutionCaption = progression.transform.Find("ProgressionStage").GetComponent<Text>();
                 Button returnButton = ActionButton("BattleReturnButton", resultRoot, "RETURN TO MAP", 540, 222, 800, 104);
-                resultOverlay.gameObject.SetActive(false);
+                resultOverlay.SetActive(false);
 
                 var serialized = new SerializedObject(screen);
                 SerializedProperty definitions = serialized.FindProperty("_monsters");
@@ -288,10 +283,8 @@ namespace Aevareth.Editor
                 Set(serialized, "_skillButton", skill);
                 Set(serialized, "_captureButton", capture);
                 Set(serialized, "_retreatButton", retreat);
-                Set(serialized, "_resultPanel", resultOverlay.gameObject);
-                BattleHudArtworkAuthoring.ConfigureResultTransition(resultOverlay.gameObject, serialized);
-                Set(serialized, "_resultTitle", resultTitle);
-                BattleHudArtworkAuthoring.ConfigureResultTitle(resultTitle, serialized);
+                Set(serialized, "_resultPanel", resultOverlay);
+                BattleHudArtworkAuthoring.ConfigureResultTransition(resultOverlay, serialized);
                 Set(serialized, "_resultDescription", resultDescription);
                 Set(serialized, "_growthSummary", growthSummary);
                 Set(serialized, "_growthProgress", growthProgress);

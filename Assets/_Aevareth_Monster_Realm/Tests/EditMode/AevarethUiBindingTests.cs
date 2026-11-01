@@ -127,11 +127,11 @@ namespace Aevareth.Tests
         }
 
         [Test]
-        public void PendingBattleResultHasNoSuccessOrnamentUntilItsCommitSucceeds()
+        public void BattleResultFeedbackWaitsForSuccessfulCommit()
         {
             Theme();
             var root = new GameObject("Battle", typeof(RectTransform), typeof(BattleScreen));
-            var result = new GameObject("Battle Result Overlay", typeof(RectTransform));
+            var result = new GameObject("Battle Result Content", typeof(RectTransform));
             result.transform.SetParent(root.transform, false);
             MonsterDefinition player = ScriptableObject.CreateInstance<MonsterDefinition>();
             MonsterDefinition enemy = ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -151,14 +151,8 @@ namespace Aevareth.Tests
                 Set(screen, "_resolved", true);
                 Invoke(screen, "ApplyCommittedResultFeedback");
                 Invoke(screen, "ApplyCommittedResultFeedback");
-                Assert.That(result.transform.childCount, Is.EqualTo(1));
-                Image ornament = result.transform.GetChild(0).GetComponent<Image>();
-                Assert.That(ornament.sprite, Is.SameAs(Theme().FindSprite("ornament_victory")));
-                Assert.That(ornament.raycastTarget, Is.False);
+                Assert.That(result.transform.childCount, Is.Zero);
                 Assert.That(Get<bool>(screen, "_resultFeedbackPlayed"), Is.True);
-                Set(screen, "_resolved", false);
-                Invoke(screen, "ApplyCommittedResultFeedback");
-                Assert.That(ornament.gameObject.activeSelf, Is.False, "A pending retry cannot retain a success visual.");
             }
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }

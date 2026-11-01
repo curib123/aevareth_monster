@@ -63,7 +63,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.CapturedMonsterIds,Does.Contain(enemyId));
             screen.gameObject.SetActive(true);
             yield return null;
-            Assert.That(FindObject("Battle Result Overlay").activeInHierarchy,Is.True);
+            Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.True);
         }
 
         [UnityTest]
@@ -147,7 +147,7 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(1.65f);
             Assert.That(FindImage("Enemy Front Art").color.a,Is.LessThan(.1f),"The target is inside the prism while the result is pending.");
             Assert.That(FindObject("Battle Skill Panel").GetComponentsInChildren<Text>(true).Any(t=>t.text.Contains("Encounter complete")),Is.False);
-            Assert.That(FindObject("Battle Result Overlay").activeInHierarchy,Is.False);
+            Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.False);
             Assert.That(CurrentBattleScreen().GetComponent<BattleEnvironmentMotion>().IsAnimating,Is.True,
                 "The arena should remain animated while the capture outcome is concealed.");
             Assert.That(projectile.gameObject.activeInHierarchy,Is.True,"The prism remains visible during the suspense phase.");
@@ -160,14 +160,13 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(maximumAngle,Is.GreaterThan(2f),"The pending prism visibly shakes.");
             yield return new WaitForSecondsRealtime(.8f);
-            Assert.That(FindObject("Battle Result Overlay").activeInHierarchy,Is.False,"The outcome must wait through the suspense phase.");
+            Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.False,"The outcome must wait through the suspense phase.");
             yield return WaitForBattleAction();
             Assert.That(state.Captured&&state.Victory&&state.IsOver,Is.True);Assert.That(CurrentBattleScreen().MusicResultCommitted,Is.True);
             Assert.That(state.TurnNumber,Is.EqualTo(1));Assert.That(state.LastEnemyActed,Is.False);
             Assert.That(state.EnemyHp,Is.EqualTo(state.EnemyMaxHp));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             for(int i=0;i<allPrisms.Length;i++)Assert.That(world.Progress.GetItemCount(allPrisms[i].Id),Is.EqualTo(stock[i]-(allPrisms[i].Id==prism.Id?1:0)),"Only the selected Prism is consumed.");
-            var result=FindObject("Battle Result Overlay");Assert.That(result.activeInHierarchy,Is.True);
-            Assert.That(result.GetComponentsInChildren<Text>().Any(t=>t.text=="A new bond"),Is.True);
+            var result=FindObject("Battle Result Content");Assert.That(result.activeInHierarchy,Is.True);
             Assert.That(result.GetComponentsInChildren<Text>().Any(t=>t.text.Contains(target.DisplayName+" joined your collection")),Is.True);
             Assert.That(world.HasPendingBattle,Is.False);
             var reloaded=new WorldSession(WorldPath);Assert.That(reloaded.HasPendingBattle,Is.False);

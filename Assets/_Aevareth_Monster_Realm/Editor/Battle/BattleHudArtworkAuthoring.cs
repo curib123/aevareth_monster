@@ -43,61 +43,6 @@ namespace Aevareth.Editor
             data.FindProperty("_resultCanvasGroup").objectReferenceValue = group;
         }
 
-        [MenuItem("Tools/Aevareth/Project/Author Battle Result Titles")]
-        public static void AuthorResultTitles()
-        {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
-            try
-            {
-                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var data = new SerializedObject(screen);
-                var title = data.FindProperty("_resultTitle").objectReferenceValue as Text;
-                if (title == null) throw new InvalidOperationException("The authored result title is missing.");
-                ConfigureResultTitle(title, data);
-                data.ApplyModifiedPropertiesWithoutUndo();
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
-            }
-            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
-        }
-
-        internal static void ConfigureResultTitle(Text title, SerializedObject data)
-        {
-            var sprites = new[] { "battle_result_victory", "battle_result_defeat" }.Select(name =>
-            {
-                string path = ArtPath + name + ".png";
-                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (importer == null) throw new InvalidOperationException("Missing result title sprite: " + path);
-                if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single ||
-                    !importer.alphaIsTransparency || importer.mipmapEnabled)
-                {
-                    importer.textureType = TextureImporterType.Sprite;
-                    importer.spriteImportMode = SpriteImportMode.Single;
-                    importer.alphaIsTransparency = true;
-                    importer.mipmapEnabled = false;
-                    importer.SaveAndReimport();
-                }
-                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-                if (sprite == null) throw new InvalidOperationException("Could not import result title sprite: " + path);
-                return sprite;
-            }).ToArray();
-            var existing = title.transform.Find("Result Title Artwork");
-            if (existing != null && existing.GetComponent<Image>() == null)
-                throw new InvalidOperationException("The existing result title artwork has no Image component.");
-            var image = existing != null ? existing.GetComponent<Image>() :
-                new GameObject("Result Title Artwork", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
-            if (existing == null) { image.gameObject.layer = title.gameObject.layer; image.transform.SetParent(title.transform, false); }
-            image.rectTransform.anchorMin = Vector2.zero; image.rectTransform.anchorMax = Vector2.one;
-            image.rectTransform.offsetMin = image.rectTransform.offsetMax = Vector2.zero;
-            image.sprite = sprites[0]; image.preserveAspect = true; image.raycastTarget = false; image.enabled = false;
-            data.FindProperty("_resultTitleArtwork").objectReferenceValue = image;
-            data.FindProperty("_victoryTitleSprite").objectReferenceValue = sprites[0];
-            data.FindProperty("_defeatTitleSprite").objectReferenceValue = sprites[1];
-        }
-
         [MenuItem("Tools/Aevareth/Project/Author Battle HUD Artwork")]
         public static void Author()
         {
