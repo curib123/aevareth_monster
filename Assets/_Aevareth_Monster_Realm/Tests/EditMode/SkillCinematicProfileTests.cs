@@ -164,6 +164,58 @@ namespace Aevareth.Tests.EditMode
             Assert.That(JsonUtility.ToJson(UnityEngine.Random.state), Is.EqualTo(JsonUtility.ToJson(random)));
         }
 
+        [Test] public void AuthoredCameraFollowsReleaseAndMirrorsWithoutMovingForReducedMotion()
+        {
+            int following = 0;
+            foreach (var skill in BattleSkills.All)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ElementalSkillAssetBuilder.PrefabRoot + "/" + skill.Id + ".prefab");
+                var profile = prefab.CinematicProfile;
+                var early = profile.Sample(.29f, false, false, false, false);
+                var later = profile.Sample(.51f, false, false, false, false);
+                var enemy = profile.Sample(.51f, true, false, false, false);
+                Assert.That(enemy.Pan.x, Is.EqualTo(-later.Pan.x).Within(.0001f), skill.Id);
+                Assert.That(enemy.Pan.y, Is.EqualTo(later.Pan.y).Within(.0001f), skill.Id);
+                if (Mathf.Abs(early.Pan.x) > .1f)
+                {
+                    Assert.That(Mathf.Abs(later.Pan.x), Is.LessThan(Mathf.Abs(early.Pan.x)), skill.Id);
+                    following++;
+                }
+                var quiet = profile.Sample(.29f, false, false, true, true);
+                Assert.That(quiet.Pan, Is.EqualTo(Vector2.zero));
+                Assert.That(quiet.CutInFlow, Is.Zero);
+            }
+            Assert.That(following, Is.GreaterThan(100), "Existing authored profiles should visibly follow the release.");
+        }
+
+        [Test] public void CutInSideStreaksMoveAndRemainStillWithReducedMotion()
+        {
+            var root = new GameObject("Cinematic streaks", typeof(RectTransform), typeof(Canvas), typeof(BattleSkillPresentation));
+            var mesh = new Mesh();
+            try
+            {
+                ((RectTransform)root.transform).sizeDelta = new Vector2(1080, 1920);
+                var presentation = root.GetComponent<BattleSkillPresentation>();
+                SkillCinematicAuthoring.ConfigurePrefab(presentation, BattleSkills.All[0]);
+                var cutIn = presentation.CinematicCutIn;
+                presentation.CinematicProfile.CutInTravel = 0f; // Observe the streaks rather than the ribbon slide.
+                var populate = typeof(SkillCinematicCutIn).GetMethod("OnPopulateMesh", BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(VertexHelper) }, null);
+                Vector3[] Capture(float time, bool reduced)
+                {
+                    cutIn.Sample(time, reduced, false);
+                    using (var vertices = new VertexHelper()) { populate.Invoke(cutIn, new object[] { vertices }); vertices.FillMesh(mesh); }
+                    return mesh.vertices;
+                }
+                var first = Capture(.14f, false); var second = Capture(.25f, false);
+                Assert.That(first.Length, Is.EqualTo(second.Length));
+                Assert.That(first.Where((point, i) => Vector3.Distance(point, second[i]) > .1f).Any(), Is.True,
+                    "The side accents should move during the cast.");
+                var quietFirst = Capture(.14f, true); var quietSecond = Capture(.25f, true);
+                Assert.That(quietFirst, Is.EqualTo(quietSecond), "Reduced motion keeps the authored cut-in still.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(mesh); }
+        }
+
         [Test] public void AuthoredPrefabsCarryProfilesAndKeepTheMonsterReferenceTransient()
         {
             foreach (var skill in BattleSkills.All)

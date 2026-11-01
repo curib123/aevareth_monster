@@ -42,7 +42,7 @@ namespace Aevareth.UI
             _frame = _profile == null ? SkillCinematicFrame.Neutral : _profile.Sample(canonicalTime, _enemy, critical, reducedMotion, reducedFlash);
             raycastTarget = false;
             float alpha = _frame.CutInAlpha;
-            Place(_casterPortrait, new Vector2(_enemy ? 808 : 272, 1175), new Vector2(160, 184), alpha * 1.32f, Color.white);
+            Place(_casterPortrait, new Vector2(_enemy ? 808 : 272, 1175), new Vector2(192, 206), alpha * 1.32f, Color.white);
             Place(_skillArtwork, new Vector2(_enemy ? 164 : 916, 1175), new Vector2(100, 124), alpha * 1.25f, Color.white);
             if (_title != null)
             {
@@ -86,6 +86,27 @@ namespace Aevareth.UI
             Quad(vertices, new Vector2(158, 1088 + slope), new Vector2(930, 1088 - slope), new Vector2(960, 1262 - slope), new Vector2(128, 1262 + slope), panel);
             Color primary = _profile.SafePrimary; primary.a = alpha * .64f;
             Color secondary = _profile.SafeSecondary; secondary.a = alpha * .8f;
+            // Side facets and passing light trails give the portrait a sense of speed while
+            // leaving the centre of the ribbon dark enough for the skill name to remain legible.
+            Color facet = _profile.SafePrimary; facet.a = alpha * .16f;
+            Quad(vertices, new Vector2(158,1090+slope), new Vector2(326,1090+slope*.55f),
+                new Vector2(377,1260+slope*.4f), new Vector2(128,1260+slope), facet);
+            facet = _profile.SafeSecondary; facet.a = alpha * .10f;
+            Quad(vertices, new Vector2(775,1090-slope*.55f), new Vector2(930,1090-slope),
+                new Vector2(960,1260-slope), new Vector2(825,1260-slope*.4f), facet);
+            int streaks = Mathf.Clamp(_profile.AccentCount, 3, 10);
+            Color streak = _profile.SafeSecondary; streak.a = alpha * .22f;
+            float travel = (_frame.CutInFlow-.5f) * (32f + Mathf.Abs(_profile.SafePanelSlope) * 100f);
+            for (int i=0; i<streaks; i++)
+            {
+                float jitter = ((_profile.DesignSeed >> (i % 12)) & 7) * 3f;
+                float y = 1107f + i * (130f / streaks) + jitter * .2f;
+                float x = 172f + jitter + travel;
+                float length = 40f + ((_profile.DesignSeed >> (i % 9)) & 15) * 2f;
+                Line(vertices, new Vector2(x,y), new Vector2(x+length,y+8f), 1.8f, streak);
+                x = 854f - jitter - travel;
+                Line(vertices, new Vector2(x,y+5f), new Vector2(x+length*.8f,y+13f), 1.5f, streak);
+            }
             Line(vertices, new Vector2(158, 1088 + slope), new Vector2(930, 1088 - slope), 3, primary);
             Line(vertices, new Vector2(128, 1262 + slope), new Vector2(960, 1262 - slope), 3, secondary);
             // Element-specific silhouettes and role-specific rhythm are authored independently from the artwork.

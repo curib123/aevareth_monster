@@ -38,18 +38,25 @@ namespace Aevareth.UI
             float anticipation = Mathf.Pow(Smooth(Mathf.InverseLerp(Finite(AnticipationStart, .04f, .01f, .12f), .27f, time)), Finite(AnticipationEase, 1.5f, 1f, 3f));
             float recovery = Mathf.Pow(1f - Smooth(Mathf.InverseLerp(Finite(RecoveryStart, .65f, .55f, .78f), 1f, time)), Finite(RecoveryEase, 1.7f, 1f, 3f));
             float envelope = time < .27f ? anticipation : recovery;
+            // Follow the action out of the caster's close-up as the release travels.
+            // The existing per-skill pan remains the authored maximum and mirrors for enemies.
+            float flight = Smooth(Mathf.InverseLerp(.27f, .53f, time));
+            Vector2 authoredPan = Vector2.ClampMagnitude(new Vector2(Finite(Pan.x, -10f, -24f, 24f) * direction,
+                Finite(Pan.y, -5f, -24f, 24f)), 24f);
+            authoredPan.x *= 1f - .72f * flight;
             float hit = time < .53f ? 0f : 1f - Smooth(Mathf.InverseLerp(.53f, .53f + ImpactDuration, time));
             float cutIn = Smooth(Mathf.InverseLerp(.04f, .14f, time)) * (1f - Smooth(Mathf.InverseLerp(.27f, .46f, time)));
             return new SkillCinematicFrame
             {
                 Zoom = reducedMotion ? 1f : 1f + envelope * Finite(Zoom, .035f, 0f, .065f),
-                Pan = reducedMotion ? Vector2.zero : Vector2.ClampMagnitude(new Vector2(Finite(Pan.x, -10f, -24f, 24f) * direction, Finite(Pan.y, -5f, -24f, 24f)), 24f) * envelope,
+                Pan = reducedMotion ? Vector2.zero : authoredPan * envelope,
                 Tilt = reducedMotion ? 0f : Finite(Tilt, 0f, -1f, 1f) * direction * envelope,
                 Windup = reducedMotion || time >= .53f ? 0f : time < .27f ? anticipation : 1f - Smooth(Mathf.InverseLerp(.27f, .53f, time)),
                 Impact = reducedMotion ? 0f : hit * Finite(Impact, .6f, 0f, 1f) * (critical ? 1.15f : 1f),
                 Recovery = reducedMotion ? 0f : recovery,
                 CutInAlpha = cutIn * Finite(CutInOpacity, .6f, 0f, reducedMotion || reducedFlash ? .46f : .74f),
                 CutInOffset = reducedMotion ? 0f : (1f - anticipation) * Finite(CutInTravel, 46f, 0f, 80f) * -direction,
+                CutInFlow = reducedMotion ? 0f : Smooth(Mathf.InverseLerp(.04f, .46f, time)),
                 AccentLight = reducedFlash ? 0f : hit * .12f
             };
         }
@@ -64,7 +71,7 @@ namespace Aevareth.UI
 
     public struct SkillCinematicFrame
     {
-        public float Zoom, Tilt, Windup, Impact, Recovery, CutInAlpha, CutInOffset, AccentLight;
+        public float Zoom, Tilt, Windup, Impact, Recovery, CutInAlpha, CutInOffset, CutInFlow, AccentLight;
         public Vector2 Pan;
         public static SkillCinematicFrame Neutral => new SkillCinematicFrame { Zoom = 1f };
     }
